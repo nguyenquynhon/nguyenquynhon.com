@@ -76,8 +76,11 @@ def nut_ve_lai(ten, goc):
         return ''
     if ten in TRANG_MENU:
         return f'<a class="dau-ve" href="{goc}index.html" aria-label="Về trang chủ Đức Nghiêm Trí"><span aria-hidden="true">←</span> Trang chủ</a>'
-    me = {'tinh-thuc': 'tinh-thuc.html', 'bai-viet': 'tinh-thuc/thu-vien.html'}.get(ten.split('/')[0], 'index.html')
+    me = {'tinh-thuc': 'tinh-thuc.html', 'bai-viet': 'tinh-thuc/thu-vien.html', 'cong-dong': 'dong-hanh.html'}.get(ten.split('/')[0], 'index.html')
     return f'<a class="dau-ve" href="{goc}{me}" data-tro-lai aria-label="Trở lại trang trước"><span aria-hidden="true">←</span> Trở lại</a>'
+
+
+KHONG_CHI_MUC = {'bai-viet.html', 'dang-nhap.html', 'quan-tri.html', 'cong-dong/bai.html'}
 
 
 def trang(ten, tieu_de, mo_ta, than, goc=''):
@@ -92,6 +95,7 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{tieu_de}</title>
 <meta name="description" content="{mo_ta}">
+{'<meta name="robots" content="noindex, nofollow">' if ten in ('quan-tri.html', 'dang-nhap.html') else ''}
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{'website' if ten == 'index.html' else 'article'}">
 <meta property="og:site_name" content="Đức Nghiêm Trí">
@@ -116,8 +120,8 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
       <span><b>Đức Nghiêm Trí</b></span>
     </a>'''}
     <nav aria-label="Menu chính" class="phai">
-      <ul class="menu">{menu}<li class="menu__dn"><a href="{goc}dang-nhap.html">Đăng nhập</a></li></ul>
-      <a class="nut-cong-dong" href="{goc}dang-nhap.html" title="Cổng thành viên Học viện Sức khỏe Tỉnh thức">Đăng nhập</a>
+      <ul class="menu">{menu}<li class="menu__dn"><a href="{goc}dang-ky.html">Đăng ký</a></li></ul>
+      <a class="nut-cong-dong" href="{goc}dang-ky.html" title="Đăng ký thành viên Học viện Sức khỏe Tỉnh thức">Đăng ký</a>
       <button class="nut-tron nut-am" type="button" aria-pressed="false" aria-label="Bật âm thanh nền" data-am="{goc}assets/am-thanh/nen.mp3"><span></span><span></span><span></span><span></span></button>
       <button class="nut-tron nut-menu" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </nav>
@@ -144,11 +148,11 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
       </div>
       <div>
         <h4>Khám phá</h4>
-        <ul>{kham_pha}<li><a href="{goc}dang-nhap.html">Cổng thành viên <i>↗</i></a></li></ul>
+        <ul>{kham_pha}<li><a href="{goc}dang-ky.html">Đăng ký thành viên <i>↗</i></a></li></ul>
       </div>
     </div>
     <p class="chan2__dem" data-luot-xem hidden><span>Lượt truy cập</span> <b></b></p>
-    <p class="chan2__cuoi">© <span data-nam></span> Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt · Giấy phép hành nghề YHCT số {GPHN}</p>
+    <p class="chan2__cuoi"><a class="chan2__qt" href="{goc}quan-tri.html" rel="nofollow" aria-label="Quản trị">©</a> <span data-nam></span> Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt · Giấy phép hành nghề YHCT số {GPHN}</p>
     <p class="chan2__cuoi">Nội dung trên trang mang tính chia sẻ, không thay thế chẩn đoán và điều trị y khoa.</p>
   </div>
 </footer>
@@ -1309,6 +1313,9 @@ TEN_NHOM = {'Đào tạo': 'Đào tạo chuyên môn', 'Cộng đồng': 'Worksh
 NHOM_ID = {'Đào tạo': 'dao-tao', 'Cộng đồng': 'cong-dong', 'Đạo tràng': 'dao-trang', 'Trực tuyến': 'truc-tuyen'}
 
 
+LOI_DAO_TRANG = f'<p class="mo hien-dan" style="margin:4px 0 0">Chùa và đạo tràng muốn mời chương trình, xin nhắn Zalo <a href="{ZALO}" target="_blank" rel="noopener">0915.472.315</a>. Hình ảnh các buổi đã tổ chức có trong <a href="dong-hanh.html#nhat-ky">Nhật ký hoạt động</a>.</p>'
+
+
 def nhom_chuong_trinh():
     out = ''
     for i, (nhom, anh, phu, _) in enumerate(NHOM):
@@ -1317,23 +1324,31 @@ def nhom_chuong_trinh():
         out += f'''<section class="muc{' dai-phu' if i % 2 else ''}" id="{NHOM_ID[nhom]}" style="padding:clamp(60px,8vw,96px) 0"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan"><p class="so-muc"><b>0{i+1}</b><i></i>{phu}</p><h2>{TEN_NHOM.get(nhom, nhom)}</h2>
     <div class="anh-bo" style="aspect-ratio:3/2;margin-top:10px"><img src="assets/img/{anh}" alt="Nguyễn Quý Nhơn trong một buổi {nhom.lower()}" loading="lazy"></div></div>
-  <div class="luoi" style="gap:16px">{ds}</div>
+  <div class="luoi" style="gap:16px">{ds}{LOI_DAO_TRANG if nhom == 'Đạo tràng' else ''}</div>
 </div></section>'''
     return out
 
 
 thuc_hanh = f'''
-{chuong_dau('·', 'Đào Tạo', 'Đào Tạo', 'Hiểu biết chỉ thành sức khỏe khi được thực hành mỗi ngày.', 'Đào tạo chuyên môn, workshop cộng đồng, đạo tràng và học trực tuyến.')}
-<nav class="tt-nav" aria-label="Các nhóm chương trình"><div class="khung">{''.join(f'<a href="#{NHOM_ID[n]}"><span>{i:02d}</span>{n}</a>' for i, (n, *_ ) in enumerate(NHOM, 1))}<a href="#dang-ky"><span>05</span>Đăng ký</a></div></nav>
+{chuong_dau('·', 'Đào Tạo', 'Đào Tạo', 'Hiểu biết chỉ thành sức khỏe khi được thực hành mỗi ngày.', 'Đào tạo chuyên môn, workshop cộng đồng, đạo tràng, học trực tuyến, sách và sản phẩm dưỡng sinh.')}
+<nav class="tt-nav" aria-label="Các nhóm chương trình"><div class="khung">{''.join(f'<a href="#{NHOM_ID[n]}"><span>{i:02d}</span>{n}</a>' for i, (n, *_ ) in enumerate(NHOM, 1))}<a href="#sach"><span>05</span>Sách</a><a href="#san-pham"><span>06</span>Sản phẩm</a><a href="#dang-ky"><span>07</span>Đăng ký</a></div></nav>
 <section class="muc" style="padding-bottom:0"><div class="khung tt-doc hien-dan" style="text-align:center">
   <p>Mỗi chương trình đều đã được tổ chức thực tế. Lịch khai giảng, học phí và hình thức học được thông báo theo từng khóa.</p>
   <p class="mo">Muốn biết khóa gần nhất, bạn nhắn Zalo <a href="tel:0915472315">0915.472.315</a> hoặc để lại đăng ký ở cuối trang.</p>
 </div></section>
 {nhom_chuong_trinh()}
 <section class="muc" style="padding-top:20px"><div class="khung">{khung_le(f"""<div class="trich"><p class="nho">Học trực tuyến</p><h2 class="chu-vua" style="font-size:clamp(28px,3.6vw,44px)">Học mọi lúc, ở bất cứ đâu</h2><p class="mo" style="max-width:640px;margin:18px auto 0">Lớp học trực tuyến của Học viện Sức khỏe Tỉnh thức đang được chuẩn bị: bài học theo lộ trình, hỏi đáp, tài liệu. Bạn đăng ký thành viên để nhận tin khi lớp mở.</p><div class="nhom-nut" style="justify-content:center"><a class="nut" href="dang-ky.html">Đăng ký thành viên</a></div></div>""")}</div></section>
+<section class="muc dai-phu" id="sach"><div class="khung hai-cot" style="align-items:center">
+  <div class="hien-dan"><div class="the-sach">{bia_sach()}<div><p class="so-muc"><b>05</b><i></i>Sách</p><h2 style="font-size:clamp(26px,3vw,36px)">Âm dương Yoga trị liệu ứng dụng</h2><p class="mo">Tư duy âm dương của Y học cổ truyền gặp thực hành Yoga trị liệu.</p></div></div></div>
+  <div class="hien-dan"><p>Cuốn sách đầu tay của Quý Nhơn, đã ra mắt, cũng là tài liệu nền cho các khóa Yoga trị liệu. Sách, tài liệu và ghi chép khác được sắp xếp dần trong <a href="tinh-thuc/thu-vien.html">Thư viện tỉnh thức</a>.</p><div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi mua sách qua Zalo</a></div></div>
+</div></section>
+<section class="muc" id="san-pham"><div class="khung hai-cot" style="align-items:start">
+  <div class="hien-dan"><p class="so-muc"><b>06</b><i></i>Sản phẩm dưỡng sinh</p><h2>Từ thảo dược quen thuộc</h2><p class="mo">Sản phẩm dùng trong chăm sóc hằng ngày, không phải thuốc chữa bệnh. Xin hỏi trực tiếp về thành phần và cách dùng.</p></div>
+  <div class="hien-dan"><ul class="ds">{''.join(f'<li>{t}</li>' for t in SAN_PHAM)}</ul><div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div></div>
+</div></section>
 <section class="muc dai-phu" id="dang-ky"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan">
-    <p class="so-muc"><b>05</b><i></i>Đăng ký</p><h2>Giữ chỗ cho bạn</h2>
+    <p class="so-muc"><b>07</b><i></i>Đăng ký</p><h2>Giữ chỗ cho bạn</h2>
     <p class="mo">Điền vài dòng, tôi sẽ liên hệ lại để trao đổi về chương trình phù hợp với thể trạng và thời gian của bạn.</p>
     <div class="anh-bo" style="aspect-ratio:3/2;margin-top:24px"><img src="assets/img/cham-soc-vai.jpg" alt="Nguyễn Quý Nhơn hướng dẫn học viên thực hành" loading="lazy"></div>
   </div>
@@ -1357,38 +1372,88 @@ HOC_VIEN = [('Cộng đồng miễn phí', 'Bảng tin, hỏi đáp, chia sẻ k
             ('Khóa học chuyên sâu', 'Bài học theo lộ trình, tài liệu và thực hành tại nhà.'),
             ('Mạng lưới phụng sự', 'Kết nối những người muốn lan tỏa sức khỏe tỉnh thức đến cộng đồng.')]
 
+# Cộng đồng bản gọn (Thầy chốt 03/12/2026 22:24): chỉ thông báo, hoạt động sắp diễn ra và nhật ký hoạt động.
+# Bài lấy từ /api/cong-dong/bai (worker/cong-dong.js), vẽ bằng assets/cong-dong.js. Thầy và 2 trợ lý đăng ở quan-tri.html.
+# Đạo tràng, Sách, Sản phẩm chuyển sang trang Đào tạo (Thầy dặn).
+LOAI_HD = ['Học tập', 'Giao lưu', 'Tu tập', 'Ngoại khóa', 'Thiện nguyện', 'Hành pháp']
+
 dong_hanh = f'''
-{chuong_dau('·', 'Cộng Đồng', 'Cộng Đồng', 'Không ai phải đi một mình.', 'Học viện Sức khỏe Tỉnh thức, đạo tràng, sách và sản phẩm dưỡng sinh.')}
-<nav class="tt-nav" aria-label="Các mục Cộng Đồng"><div class="khung"><a href="#hoc-vien"><span>01</span>Học viện</a><a href="#dao-trang"><span>02</span>Đạo tràng</a><a href="#sach"><span>03</span>Sách</a><a href="#san-pham"><span>04</span>Sản phẩm</a><a href="#lien-he"><span>05</span>Kết nối</a></div></nav>
-<section class="muc" id="hoc-vien"><div class="khung">
-  {tieu_muc('01', 'Học viện', 'Học viện Sức khỏe Tỉnh thức', 'Ngôi nhà chung để cùng học, cùng thực hành và nhắc nhau sống tỉnh thức mỗi ngày. Cộng đồng trực tuyến ngay trên web này đang được xây dựng.', lop='chu-vua', sen=False)}
-  <div class="luoi luoi-4">{''.join(f'<div class="the hien-dan"><span class="so">{i:02d}</span><h3>{t}</h3><p>{m}</p></div>' for i, (t, m) in enumerate(HOC_VIEN, 1))}</div>
-  <div class="nhom-nut hien-dan" style="justify-content:center;margin-top:30px"><a class="nut" href="dang-ky.html">Đăng ký thành viên</a><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi Quý Nhơn qua Zalo</a></div>
+{chuong_dau('·', 'Cộng Đồng', 'Cộng Đồng', 'Không ai phải đi một mình.', 'Thông báo, hoạt động sắp diễn ra và nhật ký những việc thầy trò đã cùng nhau làm.')}
+<nav class="tt-nav" aria-label="Các mục Cộng Đồng"><div class="khung"><a href="#thong-bao"><span>01</span>Thông báo</a><a href="#sap-dien-ra"><span>02</span>Sắp diễn ra</a><a href="#nhat-ky"><span>03</span>Nhật ký hoạt động</a></div></nav>
+<div data-cong-dong data-goc="">
+<section class="muc cd-muc" id="thong-bao"><div class="khung">
+  <p class="so-muc hien-dan"><b>01</b><i></i>Thông báo</p>
+  <div class="cd-thong-bao" data-cd-thong-bao><p class="cd-trong">Đang tải…</p></div>
 </div></section>
-<section class="muc dai-phu" id="dao-trang"><div class="khung hai-cot">
-  <div class="anh-bo hien-dan" style="aspect-ratio:4/3"><img src="assets/img/thien-ao-nau.jpg" alt="Nguyễn Quý Nhơn ngồi thiền trong áo tràng nâu" loading="lazy"></div>
-  <div class="hien-dan">
-    <p class="so-muc"><b>02</b><i></i>Đạo tràng</p><h2>Sức khỏe tỉnh thức nơi đạo tràng</h2>
-    <p>Vận động dưỡng sinh, hơi thở, thư giãn và thực hành tỉnh thức cho Quý Tăng Ni trong mùa an cư và cho Phật tử cư sĩ tại các ngôi chùa.</p>
-    <p class="mo">Đã tổ chức khóa An cư cho Quý Tăng Ni và triển khai tại 3 ngôi chùa cho cư sĩ. Chùa và đạo tràng muốn mời, xin liên hệ qua Zalo.</p>
-    <div class="nhom-nut"><a class="nut vien" href="thuc-hanh.html#dao-trang">Xem chương trình đạo tràng →</a></div>
-  </div>
+<section class="muc cd-muc dai-phu" id="sap-dien-ra"><div class="khung">
+  {tieu_muc('02', 'Sắp diễn ra', 'Hoạt động sắp tới', 'Hoạt động nào mở đăng ký, bạn bấm vào để xem chi tiết và đăng ký tham gia.', lop='chu-vua', sen=False)}
+  <div class="cd-sap" data-cd-sap><p class="cd-trong">Đang tải…</p></div>
 </div></section>
-<section class="muc" id="sach"><div class="khung hai-cot" style="align-items:center">
-  <div class="hien-dan"><div class="the-sach">{bia_sach()}<div><p class="so-muc"><b>03</b><i></i>Sách</p><h2 style="font-size:clamp(26px,3vw,36px)">Âm dương Yoga trị liệu ứng dụng</h2><p class="mo">Tư duy âm dương của Y học cổ truyền gặp thực hành Yoga trị liệu.</p></div></div></div>
-  <div class="hien-dan"><p>Cuốn sách đầu tay của Quý Nhơn, đã ra mắt. Sách, tài liệu và ghi chép khác được sắp xếp dần trong <a href="tinh-thuc/thu-vien.html">Thư viện tỉnh thức</a>.</p><div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi mua sách qua Zalo</a></div></div>
+<section class="muc cd-muc" id="nhat-ky"><div class="khung">
+  {tieu_muc('03', 'Nhật ký hoạt động', 'Những việc đã cùng nhau làm', 'Học tập, giao lưu, tu tập, sinh hoạt ngoại khóa, thiện nguyện và hành pháp.', lop='chu-vua', sen=False)}
+  <div class="cd-loc hien-dan" role="group" aria-label="Lọc theo loại hoạt động"><button type="button" class="chip-loc" aria-pressed="true" data-loai="">Tất cả</button>{''.join(f'<button type="button" class="chip-loc" aria-pressed="false" data-loai="{x}">{x}</button>' for x in LOAI_HD)}</div>
+  <div class="cd-luoi" data-cd-nhat-ky><p class="cd-trong">Đang tải…</p></div>
+  <div class="nhom-nut" style="justify-content:center;margin-top:28px"><button class="nut vien" type="button" data-cd-them hidden>Xem thêm</button></div>
 </div></section>
-<section class="muc dai-phu" id="san-pham"><div class="khung hai-cot" style="align-items:start">
-  <div class="hien-dan"><p class="so-muc"><b>04</b><i></i>Sản phẩm dưỡng sinh</p><h2>Từ thảo dược quen thuộc</h2><p class="mo">Sản phẩm dùng trong chăm sóc hằng ngày, không phải thuốc chữa bệnh. Xin hỏi trực tiếp về thành phần và cách dùng.</p></div>
-  <div class="hien-dan"><ul class="ds">{''.join(f'<li>{t}</li>' for t in SAN_PHAM)}</ul><div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div></div>
-</div></section>
-<section class="muc" id="lien-he"><div class="khung">
-  {tieu_muc('05', 'Kết nối', 'Cùng đi một đoạn đường', lop='chu-vua', sen=False)}
+</div>
+<section class="muc dai-phu"><div class="khung">
   <div class="luoi luoi-2">
-    <a class="buoc-tiep hien-dan" href="{ZALO}" target="_blank" rel="noopener"><small>Điện thoại · Zalo</small><b>0915.472.315 →</b><span>Hỏi lớp học, mời workshop, đạo tràng, sách và sản phẩm.</span></a>
-    <a class="buoc-tiep hien-dan" href="y-dao.html#dat-lich"><small>Phòng chăm sóc · Quảng Ngãi</small><b>Đặt lịch chăm sóc →</b><span>Dịch vụ, địa chỉ và cách đặt lịch nằm ở trang Y Đạo.</span></a>
+    <a class="buoc-tiep hien-dan" href="dang-ky.html"><small>Học viện Sức khỏe Tỉnh thức</small><b>Đăng ký thành viên →</b><span>Để lại vài dòng, tôi nhắn Zalo cho bạn khi có hoạt động mới.</span></a>
+    <a class="buoc-tiep hien-dan" href="{ZALO}" target="_blank" rel="noopener"><small>Điện thoại · Zalo</small><b>0915.472.315 →</b><span>Hỏi lịch hoạt động, mời workshop, đạo tràng.</span></a>
   </div>
 </div></section>
+<script src="assets/cong-dong.js" defer></script>
+'''
+
+cd_bai = f'''
+<article class="muc cd-bai" data-cong-dong data-goc="../"><div class="khung bai" data-cd-bai>
+  <p class="cd-trong">Đang tải bài…</p>
+</div></article>
+<script src="../assets/cong-dong.js" defer></script>
+'''
+
+quan_tri = f'''
+<section class="muc qt" data-quan-tri><div class="khung">
+  <p class="so-muc"><b>·</b><i></i>Cộng đồng</p>
+  <h1 class="qt__h1">Trang quản trị</h1>
+  <form class="form the qt__dn" data-qt-dang-nhap hidden>
+    <label>Tài khoản<select name="tai_khoan"><option value="thay">Quý Nhơn</option><option value="tro-ly-1">Trợ lý 1</option><option value="tro-ly-2">Trợ lý 2</option></select></label>
+    <label>Mật khẩu<input name="mat_khau" type="password" required autocomplete="current-password"></label>
+    <button class="nut" type="submit">Đăng nhập</button>
+    <p class="thong-bao" role="status"></p>
+  </form>
+  <div data-qt-chinh hidden>
+    <div class="qt__thanh"><span>Xin chào <b data-qt-ten></b></span><span class="qt__nut"><a class="nut vien" href="dong-hanh.html" target="_blank">Xem trang Cộng đồng ↗</a><button class="nut" type="button" data-qt-moi>+ Bài mới</button><button class="nut vien" type="button" data-qt-thoat>Đăng xuất</button></span></div>
+    <div data-qt-ds></div>
+  </div>
+  <form class="form the qt__sua" data-qt-sua hidden>
+    <h2 data-qt-sua-tieu-de>Bài mới</h2>
+    <div class="hai">
+      <label>Loại <em>*</em><select name="loai" required><option value="">Chọn loại</option></select></label>
+      <label>Tiêu đề <em>*</em><input name="tieu_de" required maxlength="160"></label>
+    </div>
+    <div class="ba">
+      <label>Ngày diễn ra<input name="ngay" type="date"></label>
+      <label>Giờ<input name="gio" maxlength="60" placeholder="7:30 – 11:00"></label>
+      <label>Địa điểm<input name="dia_diem" maxlength="120"></label>
+    </div>
+    <label>Tóm tắt <small>(hai, ba câu hiện ở danh sách)</small><textarea name="tom_tat" rows="2" maxlength="400"></textarea></label>
+    <label>Nội dung <small>(cách một dòng trống để sang đoạn mới)</small><textarea name="noi_dung" rows="12"></textarea></label>
+    <fieldset><legend>Ảnh <small>(ảnh đầu tiên là ảnh bìa; tối đa 10 ảnh, tự thu nhỏ trước khi tải lên)</small></legend>
+      <div class="qt__anh" data-qt-anh></div>
+      <label class="nut vien qt__chon-anh">Chọn ảnh<input type="file" accept="image/*" multiple data-qt-file hidden></label>
+    </fieldset>
+    <div class="chips">
+      <label class="chip"><input type="checkbox" name="ghim"><span>Ghim lên mục Thông báo</span></label>
+      <label class="chip"><input type="checkbox" name="dang_ky"><span>Mở đăng ký tham gia</span></label>
+      <label class="chip"><input type="checkbox" name="hien" checked><span>Hiện trên web</span></label>
+    </div>
+    <div class="nhom-nut"><button class="nut" type="submit">Lưu bài</button><button class="nut vien" type="button" data-qt-huy>Hủy</button></div>
+    <p class="thong-bao" role="status"></p>
+  </form>
+  <div class="the qt__dk" data-qt-dk hidden></div>
+</div></section>
+<script src="assets/quan-tri.js" defer></script>
 '''
 
 # ================= BÀI VIẾT =================
@@ -1537,28 +1602,13 @@ BUOC_TV = [('Đăng ký', 'Điền đơn thành viên trên web này.'),
            ('Quý Nhơn duyệt', 'Tôi đọc đơn và nhắn Zalo để làm quen.'),
            ('Nhận lời mời', 'Khi cộng đồng trên web mở, bạn nhận lời mời qua Zalo.'),
            ('Đăng nhập', 'Bạn đăng nhập ngay tại cổng này để cùng học và thực hành.')]
-dang_nhap = f'''
+# Cổng đăng nhập thành viên đã bỏ (Thầy 03/12/2026 22:24: người xem không cần đăng nhập). Trang cũ chuyển sang Đăng ký.
+dang_nhap = '''
 <section class="muc dn"><div class="khung dn__khung">
-  <p class="so-muc hien-dan" style="justify-content:center"><b>·</b><i></i>Học viện Sức khỏe Tỉnh thức</p>
-  <h1 class="hien-dan">Cổng thành viên</h1>
-  <p class="mo hien-dan">Nơi cùng học, cùng thực hành và nhắc nhau chăm sóc chính mình mỗi ngày.</p>
-  <div class="dn__cua">
-    <div class="the dn__o hien-dan">
-      <small>Đã là thành viên</small>
-      <h2>Đăng nhập Học viện</h2>
-      <p>Cộng đồng trực tuyến của Học viện đang được xây dựng ngay trên web này: bảng tin, bài học, lớp trực tuyến. Khi mở, bạn đăng nhập tại đây.</p>
-      <span class="nhan-bs" style="align-self:flex-start">Sắp mở</span>
-    </div>
-    <div class="the dn__o hien-dan">
-      <small>Chưa là thành viên</small>
-      <h2>Đăng ký thành viên</h2>
-      <p>Điền vài dòng về bạn và điều bạn quan tâm. Tôi sẽ đọc từng đơn và nhắn Zalo cho bạn.</p>
-      <a class="nut vien" href="dang-ky.html">Điền đơn đăng ký →</a>
-    </div>
-  </div>
-  <ol class="dn__buoc hien-dan">{''.join(f'<li><b>{t}</b><span>{m}</span></li>' for t, m in BUOC_TV)}</ol>
-  <p class="dn__hoi hien-dan">Cần giúp? Nhắn Zalo <a href="{ZALO}" target="_blank" rel="noopener">0915.472.315</a></p>
+  <h1>Đăng ký thành viên</h1>
+  <p class="mo">Trang này đã chuyển. <a href="dang-ky.html">Mời bạn sang trang Đăng ký thành viên →</a></p>
 </div></section>
+<script>location.replace('dang-ky.html')</script>
 '''
 
 PAGES = [
@@ -1573,8 +1623,10 @@ PAGES = [
     ('tinh-thuc/loi-cam-ket.html', 'Lời cam kết của Quý Nhơn · Đức Nghiêm Trí', 'Năm nguyên tắc: trung thực, tôn trọng khoa học và y đạo, không tạo lệ thuộc, không thay thế y khoa, lấy con người làm gốc.', loi_cam_ket, '../'),
     ('y-dao.html', 'Y đạo · Đức Nghiêm Trí', 'Triết lý Sức khỏe Tỉnh thức, bốn trụ cột, phương pháp và nền tảng chuyên môn.', y_dao, ''),
     ('thuc-hanh.html', 'Đào tạo Yoga trị liệu, xoa bóp ấn huyệt, workshop · Đức Nghiêm Trí', 'Đào tạo huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, workshop tự chăm sóc, đạo tràng và học trực tuyến cùng Quý Nhơn.', thuc_hanh, ''),
-    ('dong-hanh.html', 'Cộng đồng · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Học viện Sức khỏe Tỉnh thức, sức khỏe tỉnh thức nơi đạo tràng, sách Âm dương Yoga trị liệu ứng dụng và sản phẩm dưỡng sinh.', dong_hanh, ''),
-    ('dang-nhap.html', 'Cổng thành viên · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Cổng thành viên Học viện Sức khỏe Tỉnh thức: đăng ký thành viên mới, cộng đồng trực tuyến sắp mở với Nguyễn Quý Nhơn (Đức Nghiêm Trí).', dang_nhap, ''),
+    ('dong-hanh.html', 'Cộng đồng · Hoạt động của Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Thông báo, hoạt động sắp diễn ra và nhật ký học tập, giao lưu, tu tập, ngoại khóa, thiện nguyện, hành pháp của Quý Nhơn và học viên.', dong_hanh, ''),
+    ('cong-dong/bai.html', 'Hoạt động · Cộng đồng · Đức Nghiêm Trí', 'Hoạt động của Quý Nhơn và học viên Học viện Sức khỏe Tỉnh thức.', cd_bai, '../'),
+    ('quan-tri.html', 'Quản trị Cộng đồng · Đức Nghiêm Trí', 'Trang quản trị bài Cộng đồng.', quan_tri, ''),
+    ('dang-nhap.html', 'Đăng ký thành viên · Đức Nghiêm Trí', 'Trang đã chuyển sang Đăng ký thành viên.', dang_nhap, ''),
     ('dang-ky.html', 'Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Đăng ký thành viên Học viện Sức khỏe Tỉnh thức của Nguyễn Quý Nhơn (Đức Nghiêm Trí): cùng học Yoga trị liệu, dưỡng sinh, thiền và hơi thở, tự chăm sóc sức khỏe tại nhà.', dang_ky, ''),
     ('bai-viet.html', 'Bài viết · Thư viện tỉnh thức · Đức Nghiêm Trí', 'Bài viết đã chuyển vào Thư viện tỉnh thức.', bai_viet, ''),
     ('bai-viet/tho-4-6.html', 'Thở 4–6: một phút trở về · Đức Nghiêm Trí', 'Cách thở 4–6 đơn giản giúp thân và tâm dịu lại trong một phút.', bai_mau, '../'),
@@ -1587,8 +1639,8 @@ if __name__ == '__main__':
         p.write_text(trang(ten, td, mt, than, goc), encoding='utf-8')
         print('đã tạo', ten)
     # Sơ đồ trang cho Google (bỏ trang chuyển hướng bai-viet.html)
-    ds = [t for t, *_ in PAGES if t != 'bai-viet.html']
+    ds = [t for t, *_ in PAGES if t not in KHONG_CHI_MUC]
     (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join(f"  <url><loc>{WEB}/{'' if t == 'index.html' else t}</loc></url>\n" for t in ds) + '</urlset>\n', encoding='utf-8')
-    (SITE / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {WEB}/sitemap.xml\n', encoding='utf-8')
+    (SITE / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /quan-tri\nDisallow: /api/\nSitemap: {WEB}/sitemap.xml\n', encoding='utf-8')
     print('đã tạo sitemap.xml, robots.txt')

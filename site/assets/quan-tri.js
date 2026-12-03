@@ -1,0 +1,159 @@
+// Trang quản trị Cộng đồng: Thầy và 2 trợ lý đăng, sửa, ẩn bài; xem danh sách đăng ký tham gia.
+(function () {
+  const API = '/api/cong-dong/qt/';
+  const $ = s => document.querySelector(s);
+  const fDN = $('[data-qt-dang-nhap]'), oChinh = $('[data-qt-chinh]'), fSua = $('[data-qt-sua]'), oDK = $('[data-qt-dk]');
+  const oDS = $('[data-qt-ds]'), oAnh = $('[data-qt-anh]');
+  let dangSua = null, anh = [], loai = [];
+
+  function h(the, thuoc, ...con) {
+    const el = document.createElement(the);
+    for (const [k, v] of Object.entries(thuoc || {})) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else if (k === 'class') el.className = v; else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of con.flat()) if (c !== null && c !== undefined && c !== false) el.append(c.nodeType ? c : String(c));
+    return el;
+  }
+  function goi(duong, tuy = {}) {
+    const dau = { 'x-qt': '1', ...(tuy.headers || {}) };
+    if (tuy.json !== undefined) { dau['content-type'] = 'application/json'; tuy.body = JSON.stringify(tuy.json); }
+    return fetch(API + duong, { method: tuy.method || 'GET', headers: dau, body: tuy.body, credentials: 'same-origin' })
+      .then(async r => {
+        const d = await r.json().catch(() => ({ loi: 'Có lỗi, xin thử lại.' }));
+        if (r.status === 401 && duong !== 'dang-nhap') { hien('dn'); throw new Error(d.loi); }
+        if (!r.ok) throw new Error(d.loi || 'Có lỗi, xin thử lại.');
+        return d;
+      });
+  }
+  function hien(man) {
+    fDN.hidden = man !== 'dn'; oChinh.hidden = man !== 'ds'; fSua.hidden = man !== 'sua'; oDK.hidden = man !== 'dk';
+    window.scrollTo(0, 0);
+  }
+  const ngayVN = s => s ? s.split('-').reverse().join('/') : '';
+
+  // ---------- Đăng nhập ----------
+  fDN.addEventListener('submit', e => {
+    e.preventDefault();
+    const tb = fDN.querySelector('.thong-bao'); tb.textContent = 'Đang đăng nhập…';
+    goi('dang-nhap', { method: 'POST', json: Object.fromEntries(new FormData(fDN)) })
+      .then(() => { fDN.reset(); tb.textContent = ''; batDau(); })
+      .catch(err => { tb.textContent = err.message; });
+  });
+  $('[data-qt-thoat]').addEventListener('click', () => goi('dang-xuat', { method: 'POST' }).finally(() => hien('dn')));
+
+  function batDau() {
+    goi('toi').then(d => {
+      loai = d.loai;
+      if (!d.nguoi) return hien('dn');
+      $('[data-qt-ten]').textContent = d.nguoi.ten;
+      const sel = fSua.elements.loai;
+      sel.replaceChildren(h('option', { value: '' }, 'Chọn loại'), ...loai.map(x => h('option', {}, x)));
+      taiDS();
+    }).catch(() => hien('dn'));
+  }
+
+  // ---------- Danh sách bài ----------
+  function taiDS() {
+    hien('ds');
+    oDS.replaceChildren(h('p', { class: 'mo' }, 'Đang tải…'));
+    goi('bai').then(d => {
+      if (!d.bai.length) return oDS.replaceChildren(h('p', { class: 'mo' }, 'Chưa có bài nào. Bấm "+ Bài mới" để đăng bài đầu tiên.'));
+      oDS.replaceChildren(h('ul', { class: 'qt__ds' }, d.bai.map(b => h('li', { class: b.trang_thai === 'an' ? 'qt__an' : '' },
+        h('div', {},
+          h('p', { class: 'qt__meta' }, h('span', { class: 'nhan' }, b.loai), b.ghim ? ' ✦ Ghim' : '', b.ngay ? ' · ' + ngayVN(b.ngay) : '',
+            b.trang_thai === 'an' ? ' · Đang ẩn' : '', b.anh.length ? ` · ${b.anh.length} ảnh` : ' · Chưa có ảnh', ' · ', b.tac_gia),
+          h('b', {}, b.tieu_de),
+          b.dang_ky ? h('p', { class: 'qt__meta' }, `Đăng ký tham gia: ${b.so_dk.n} đơn, ${b.so_dk.s} người`) : ''),
+        h('div', { class: 'qt__nut' },
+          h('button', { class: 'nut vien', type: 'button', onclick: () => moSua(b) }, 'Sửa'),
+          b.trang_thai === 'dang' ? h('a', { class: 'nut vien', href: `cong-dong/bai?id=${b.id}`, target: '_blank' }, 'Xem ↗') : '',
+          b.dang_ky || b.so_dk.n ? h('button', { class: 'nut vien', type: 'button', onclick: () => moDK(b) }, 'Danh sách đăng ký') : '',
+          h('button', { class: 'nut vien qt__xoa', type: 'button', onclick: () => xoa(b) }, 'Xóa'))))));
+    }).catch(err => oDS.replaceChildren(h('p', { class: 'mo' }, err.message)));
+  }
+  function xoa(b) {
+    if (!confirm(`Xóa hẳn bài "${b.tieu_de}" cùng ảnh và danh sách đăng ký của bài? Không lấy lại được.\n\nMuốn tạm cất thì bấm Hủy, rồi vào Sửa và bỏ chọn "Hiện trên web".`)) return;
+    goi('bai/' + b.id, { method: 'DELETE' }).then(taiDS).catch(err => alert(err.message));
+  }
+
+  // ---------- Soạn và sửa bài ----------
+  $('[data-qt-moi]').addEventListener('click', () => moSua(null));
+  $('[data-qt-huy]').addEventListener('click', taiDS);
+  function moSua(b) {
+    dangSua = b; fSua.reset();
+    $('[data-qt-sua-tieu-de]').textContent = b ? 'Sửa bài' : 'Bài mới';
+    const e = fSua.elements;
+    if (b) {
+      for (const k of ['loai', 'tieu_de', 'ngay', 'gio', 'dia_diem', 'tom_tat', 'noi_dung']) e[k].value = b[k] || '';
+      e.ghim.checked = b.ghim; e.dang_ky.checked = b.dang_ky; e.hien.checked = b.trang_thai !== 'an';
+    }
+    anh = b ? [...b.anh] : [];
+    veAnh(); fSua.querySelector('.thong-bao').textContent = '';
+    hien('sua');
+  }
+  function veAnh() {
+    oAnh.replaceChildren(...anh.map((id, i) => h('figure', {},
+      h('img', { src: `/api/cong-dong/anh/${id}`, alt: '' }),
+      h('figcaption', {}, i === 0 ? h('span', { class: 'nhan' }, 'Ảnh bìa') : h('button', { type: 'button', onclick: () => { anh.unshift(anh.splice(i, 1)[0]); veAnh(); } }, 'Làm ảnh bìa'),
+        h('button', { type: 'button', onclick: () => { anh.splice(i, 1); veAnh(); } }, 'Bỏ')))));
+  }
+  // Thu nhỏ ảnh trong trình duyệt trước khi tải lên (cạnh dài 1600px)
+  async function thuNho(file) {
+    const bm = await createImageBitmap(file);
+    const k = Math.min(1, 1600 / Math.max(bm.width, bm.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
+    c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+    let blob = await new Promise(r => c.toBlob(r, 'image/webp', 0.82));
+    if (!blob || blob.type !== 'image/webp') blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+    return blob;
+  }
+  $('[data-qt-file]').addEventListener('change', async e => {
+    const tb = fSua.querySelector('.thong-bao');
+    const files = [...e.target.files].slice(0, 10 - anh.length);
+    e.target.value = '';
+    for (const [i, f] of files.entries()) {
+      tb.textContent = `Đang tải ảnh ${i + 1}/${files.length}…`;
+      try {
+        const blob = await thuNho(f);
+        const d = await goi('anh', { method: 'POST', headers: { 'content-type': blob.type }, body: blob });
+        anh.push(d.id); veAnh();
+      } catch (err) { tb.textContent = `Ảnh "${f.name}" chưa tải được: ${err.message}`; return; }
+    }
+    tb.textContent = files.length ? 'Đã tải ảnh. Nhớ bấm "Lưu bài".' : 'Mỗi bài tối đa 10 ảnh.';
+  });
+  fSua.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!fSua.reportValidity()) return;
+    const el = fSua.elements, tb = fSua.querySelector('.thong-bao');
+    const d = { loai: el.loai.value, tieu_de: el.tieu_de.value, ngay: el.ngay.value, gio: el.gio.value, dia_diem: el.dia_diem.value,
+      tom_tat: el.tom_tat.value, noi_dung: el.noi_dung.value, anh, ghim: el.ghim.checked, dang_ky: el.dang_ky.checked,
+      trang_thai: el.hien.checked ? 'dang' : 'an' };
+    tb.textContent = 'Đang lưu…';
+    goi(dangSua ? 'bai/' + dangSua.id : 'bai', { method: dangSua ? 'PUT' : 'POST', json: d })
+      .then(taiDS).catch(err => { tb.textContent = err.message; });
+  });
+
+  // ---------- Danh sách đăng ký tham gia ----------
+  function moDK(b) {
+    hien('dk');
+    oDK.replaceChildren(h('p', { class: 'mo' }, 'Đang tải…'));
+    goi('dang-ky/' + b.id).then(d => {
+      const tong = d.dk.reduce((s, x) => s + x.so_nguoi, 0);
+      const chu = d.dk.map((x, i) => `${i + 1}. ${x.ho_ten} · ${x.dien_thoai} · ${x.so_nguoi} người${x.ghi_chu ? ' · ' + x.ghi_chu : ''}`).join('\n');
+      oDK.replaceChildren(
+        h('h2', {}, b.tieu_de), h('p', { class: 'mo' }, `${d.dk.length} đơn · ${tong} người`),
+        d.dk.length ? h('ol', { class: 'qt__dk-ds' }, d.dk.map(x => h('li', {},
+          h('b', {}, x.ho_ten), ' · ', h('a', { href: 'https://zalo.me/' + x.dien_thoai.replace(/\D/g, ''), target: '_blank', rel: 'noopener' }, x.dien_thoai),
+          ` · ${x.so_nguoi} người`, x.ghi_chu ? h('small', {}, x.ghi_chu) : '',
+          h('small', {}, new Date(x.luc).toLocaleString('vi-VN')),
+          h('button', { type: 'button', class: 'qt__xoa-dk', onclick: () => { if (confirm(`Xóa đơn của ${x.ho_ten}?`)) goi('dang-ky/' + x.id, { method: 'DELETE' }).then(() => moDK(b)); } }, 'Xóa đơn')))) : h('p', {}, 'Chưa có ai đăng ký.'),
+        h('div', { class: 'nhom-nut' },
+          d.dk.length ? h('button', { class: 'nut', type: 'button', onclick: e => navigator.clipboard.writeText(`${b.tieu_de}\n${chu}`).then(() => { e.target.textContent = 'Đã chép ✓'; }) }, 'Chép danh sách') : '',
+          h('button', { class: 'nut vien', type: 'button', onclick: taiDS }, '← Danh sách bài')));
+    }).catch(err => oDK.replaceChildren(h('p', {}, err.message)));
+  }
+
+  batDau();
+})();

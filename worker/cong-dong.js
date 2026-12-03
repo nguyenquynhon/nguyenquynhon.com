@@ -1,0 +1,238 @@
+// Cộng đồng: thông báo, hoạt động sắp diễn ra, nhật ký hoạt động (Thầy chốt 03/12/2026 22:24).
+// Không có tài khoản thành viên, không trao đổi giữa thành viên. Chỉ Thầy và 2 trợ lý đăng bài.
+// Dữ liệu (bài, ảnh, đơn đăng ký tham gia) nằm trong một Durable Object SQLite, gói miễn phí.
+// Mật khẩu quản trị KHÔNG nằm trong mã: Thầy đặt trong Cloudflare (Variables and Secrets):
+//   MK_THAY, MK_TRO_LY_1, MK_TRO_LY_2. Ô nào chưa đặt thì tài khoản đó chưa đăng nhập được.
+
+export const LOAI = ['Thông báo', 'Học tập', 'Giao lưu', 'Tu tập', 'Ngoại khóa', 'Thiện nguyện', 'Hành pháp'];
+const TAI_KHOAN = {
+  'thay': { ten: 'Quý Nhơn', bien: 'MK_THAY' },
+  'tro-ly-1': { ten: 'Trợ lý 1', bien: 'MK_TRO_LY_1' },
+  'tro-ly-2': { ten: 'Trợ lý 2', bien: 'MK_TRO_LY_2' },
+};
+const NGAY_PHIEN = 30;
+const ANH_TOI_DA = 1800000; // byte, sau khi trình duyệt đã thu nhỏ ảnh
+const ANH_MOI_BAI = 10;
+
+// Bài mở đầu (Thầy: "cứ viết tạm bài đăng, hình sẽ gởi hoàn thiện sau"). Chỉ gieo một lần.
+const BAI_MO_DAU = [
+  { loai: 'Thông báo', ghim: 1, tieu_de: 'Trang Cộng đồng đã mở',
+    tom_tat: 'Nơi tôi và các học viên ghi lại những buổi học, buổi tu tập, những chuyến thiện nguyện và hoạt động đã cùng nhau đi qua.',
+    noi_dung: 'Trang Cộng đồng là nơi tôi và các học viên ghi lại những buổi học, buổi tu tập, những chuyến thiện nguyện và các hoạt động đã cùng nhau đi qua.\n\nĐây không phải mạng xã hội. Ở đây chỉ có thông báo, lịch các hoạt động sắp tới và nhật ký những việc đã làm. Hoạt động nào mở đăng ký, bạn bấm "Đăng ký tham gia" ngay trong bài, hoặc nhắn Zalo 0915.472.315.\n\nCảm ơn mọi nhân duyên đã cùng đi đoạn đường này.' },
+  { loai: 'Học tập', tieu_de: 'Khóa K1 Huấn luyện viên Yoga trị liệu 100 giờ tại Đà Nẵng', dia_diem: 'Đà Nẵng',
+    tom_tat: 'Khóa đầu tiên đào tạo người hướng dẫn Yoga trị liệu có nền tảng chuyên môn.',
+    noi_dung: 'Khóa K1 Huấn luyện viên Yoga trị liệu 100 giờ là khóa đào tạo đầu tiên tôi tổ chức tại Đà Nẵng.\n\nCác học viên cùng học nền tảng Yoga trị liệu, cách quan sát tư thế, hơi thở, và cách xây dựng bài tập phù hợp với thể trạng từng người.\n\nTừ khóa này, tôi tiếp tục chuẩn hóa giáo trình, quy trình thực hành và cách đánh giá cho những khóa sau.' },
+  { loai: 'Học tập', tieu_de: 'Hai khóa Kỹ thuật viên xoa bóp ấn huyệt tại Quảng Ngãi', dia_diem: 'Quảng Ngãi',
+    tom_tat: 'Học kỹ thuật xoa bóp, ấn huyệt và chăm sóc cơ thể, chú trọng thực hành.',
+    noi_dung: 'Khóa Kỹ thuật viên xoa bóp ấn huyệt tinh hoa thực chiến đã được tổ chức hai lần tại Quảng Ngãi.\n\nPhần lớn thời gian là thực hành: kỹ thuật xoa bóp, massage, ấn huyệt và chăm sóc cơ thể, để học viên làm được, làm đúng và làm an toàn.' },
+  { loai: 'Học tập', tieu_de: 'Workshop Tự chăm sóc bệnh cơ xương khớp tại nhà', dia_diem: 'Quảng Ngãi',
+    tom_tat: 'Bốn buổi workshop giúp bà con nhận biết vấn đề cơ xương khớp thường gặp và tự vận động mỗi ngày.',
+    noi_dung: 'Workshop Tự chăm sóc bệnh cơ xương khớp tại nhà đã diễn ra bốn lần tại Quảng Ngãi.\n\nTrong mỗi buổi, chúng tôi cùng nhau nhận biết những vấn đề cơ xương khớp thường gặp, tập các động tác vận động, dưỡng sinh nhẹ nhàng và những cách tự chăm sóc có thể làm hằng ngày.\n\nNội dung chỉ mang tính hướng dẫn chung, không thay thế chẩn đoán và điều trị y khoa.' },
+  { loai: 'Tu tập', tieu_de: 'Khóa Sức khỏe Tỉnh thức An cư cho Quý Tăng Ni',
+    tom_tat: 'Vận động dưỡng sinh, hơi thở và thư giãn, phù hợp với đời sống tu học mùa an cư.',
+    noi_dung: 'Trong mùa an cư, tôi có nhân duyên được chia sẻ khóa Sức khỏe Tỉnh thức với Quý Tăng Ni.\n\nKhóa học gồm vận động dưỡng sinh, điều hòa hơi thở, thư giãn và những cách chăm sóc thân thể giản dị, phù hợp với nếp tu học.\n\nXin tri ân Quý Tăng Ni đã tạo điều kiện cho buổi chia sẻ.' },
+  { loai: 'Hành pháp', tieu_de: 'Sức khỏe Tự nhiên Đạo tràng tại ba ngôi chùa',
+    tom_tat: 'Cùng Phật tử cư sĩ vận động, thở, ăn uống cân bằng và thực hành tỉnh thức.',
+    noi_dung: 'Khóa Sức khỏe Tự nhiên Đạo tràng đã được triển khai tại ba ngôi chùa, dành cho Phật tử và cư sĩ.\n\nNội dung gồm vận động dưỡng sinh, chăm sóc cơ thể, dinh dưỡng, hơi thở và thực hành tỉnh thức, để mỗi người mang về nhà một vài thói quen nhỏ.\n\nChùa và đạo tràng muốn mời, xin nhắn Zalo 0915.472.315.' },
+  { loai: 'Giao lưu', tieu_de: 'Workshop Sức khỏe Tự nhiên tại Pleiku và Đà Nẵng', dia_diem: 'Pleiku · Đà Nẵng',
+    tom_tat: 'Những buổi gặp gỡ, chia sẻ về cách chăm sóc sức khỏe thuận tự nhiên.',
+    noi_dung: 'Workshop Sức khỏe Tự nhiên đã được tổ chức tại Pleiku và Đà Nẵng.\n\nĐây là những buổi gặp gỡ để cùng nhau tìm hiểu cách chăm sóc sức khỏe thuận tự nhiên: ăn uống, vận động, nghỉ ngơi và lắng nghe cơ thể mình.' },
+];
+
+const json = (o, s = 200, them = {}) => new Response(JSON.stringify(o), {
+  status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...them },
+});
+const loi = (thong_bao, s = 400) => json({ loi: thong_bao }, s);
+
+function homNay() { return new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); }
+function ngauNhien(n) { const a = new Uint8Array(n); crypto.getRandomValues(a); return [...a].map(b => b.toString(16).padStart(2, '0')).join(''); }
+async function bam(s) { return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))); }
+async function giongNhau(a, b) {
+  const [x, y] = [await bam(a), await bam(b)];
+  let khac = 0; for (let i = 0; i < x.length; i++) khac |= x[i] ^ y[i];
+  return khac === 0;
+}
+function chu(v, toi_da) { return String(v ?? '').replace(/\r/g, '').trim().slice(0, toi_da); }
+function layCookie(req, ten) {
+  const m = (req.headers.get('cookie') || '').match(new RegExp('(?:^|;\\s*)' + ten + '=([^;]+)'));
+  return m ? m[1] : '';
+}
+
+export class CongDong {
+  constructor(ctx, env) {
+    this.ctx = ctx; this.env = env; this.sql = ctx.storage.sql;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS bai (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, loai TEXT, tieu_de TEXT, ngay TEXT DEFAULT '', gio TEXT DEFAULT '',
+      dia_diem TEXT DEFAULT '', tom_tat TEXT DEFAULT '', noi_dung TEXT DEFAULT '', anh TEXT DEFAULT '[]',
+      ghim INTEGER DEFAULT 0, dang_ky INTEGER DEFAULT 0, trang_thai TEXT DEFAULT 'dang',
+      tac_gia TEXT DEFAULT '', tao_luc TEXT, sua_luc TEXT)`);
+    this.sql.exec('CREATE TABLE IF NOT EXISTS anh (id TEXT PRIMARY KEY, kieu TEXT, du_lieu BLOB, luc TEXT)');
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS dk (id INTEGER PRIMARY KEY AUTOINCREMENT, bai_id INTEGER, ho_ten TEXT,
+      dien_thoai TEXT, so_nguoi INTEGER, ghi_chu TEXT, luc TEXT)`);
+    this.sql.exec('CREATE TABLE IF NOT EXISTS phien (token TEXT PRIMARY KEY, tk TEXT, het_han INTEGER, dau TEXT)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS gioi_han (khoa TEXT PRIMARY KEY, so INTEGER, tu INTEGER)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS cai_dat (k TEXT PRIMARY KEY, v TEXT)');
+    const da = this.sql.exec("SELECT v FROM cai_dat WHERE k='da_gieo'").toArray();
+    if (!da.length) {
+      const luc = new Date().toISOString();
+      // Bài ghim trước, rồi các hoạt động theo thứ tự ngược để khóa K1 đứng đầu nhật ký
+      for (const b of [BAI_MO_DAU[0], ...BAI_MO_DAU.slice(1).reverse()]) {
+        this.sql.exec(`INSERT INTO bai (loai, tieu_de, dia_diem, tom_tat, noi_dung, ghim, tac_gia, tao_luc, sua_luc)
+          VALUES (?,?,?,?,?,?,?,?,?)`, b.loai, b.tieu_de, b.dia_diem || '', b.tom_tat, b.noi_dung, b.ghim || 0, 'Quý Nhơn', luc, luc);
+      }
+      this.sql.exec("INSERT INTO cai_dat (k, v) VALUES ('da_gieo', '1')");
+    }
+  }
+
+  // Đếm số lần trong một khoảng thời gian (chống đoán mật khẩu, chống gửi rác)
+  vuotGioiHan(khoa, toi_da, giay) {
+    const bay_gio = Date.now();
+    const r = this.sql.exec('SELECT so, tu FROM gioi_han WHERE khoa=?', khoa).toArray()[0];
+    if (!r || bay_gio - r.tu > giay * 1000) { this.sql.exec('INSERT OR REPLACE INTO gioi_han VALUES (?,?,?)', khoa, 1, bay_gio); return false; }
+    if (r.so >= toi_da) return true;
+    this.sql.exec('UPDATE gioi_han SET so=so+1 WHERE khoa=?', khoa);
+    return false;
+  }
+
+  docBai(r, qt = false) {
+    const b = { id: r.id, loai: r.loai, tieu_de: r.tieu_de, ngay: r.ngay, gio: r.gio, dia_diem: r.dia_diem,
+      tom_tat: r.tom_tat, noi_dung: r.noi_dung, anh: JSON.parse(r.anh || '[]'), ghim: !!r.ghim, dang_ky: !!r.dang_ky,
+      tao_luc: r.tao_luc };
+    if (qt) { b.trang_thai = r.trang_thai; b.tac_gia = r.tac_gia; b.sua_luc = r.sua_luc;
+      b.so_dk = this.sql.exec('SELECT COUNT(*) AS n, COALESCE(SUM(so_nguoi),0) AS s FROM dk WHERE bai_id=?', r.id).toArray()[0]; }
+    return b;
+  }
+
+  // Đổi mật khẩu trong Cloudflare thì mọi phiên cũ của tài khoản đó tự hết hiệu lực
+  async dauMk(tk) { const mk = this.env[TAI_KHOAN[tk].bien]; return mk ? [...(await bam('phien:' + mk))].slice(0, 8).join('.') : ''; }
+
+  async taiKhoan(req) {
+    const t = layCookie(req, 'qt');
+    if (!t) return null;
+    const r = this.sql.exec('SELECT tk, het_han, dau FROM phien WHERE token=?', t).toArray()[0];
+    if (!r || r.het_han < Date.now() || !TAI_KHOAN[r.tk] || !this.env[TAI_KHOAN[r.tk].bien]) return null;
+    if (r.dau !== await this.dauMk(r.tk)) return null;
+    return { tk: r.tk, ten: TAI_KHOAN[r.tk].ten, token: t };
+  }
+
+  async fetch(req) {
+    const url = new URL(req.url);
+    const duong = url.pathname.replace(/^\/api\/cong-dong\//, '').split('/').filter(Boolean);
+    const ip = req.headers.get('x-ip') || 'khong-ro';
+    const m = req.method;
+    try {
+      // ---------- Công khai ----------
+      if (duong[0] === 'bai' && m === 'GET') {
+        if (duong[1]) {
+          const r = this.sql.exec("SELECT * FROM bai WHERE id=? AND trang_thai='dang'", parseInt(duong[1], 10)).toArray()[0];
+          return r ? json({ bai: this.docBai(r), hom_nay: homNay() }) : loi('Không tìm thấy bài.', 404);
+        }
+        const ds = this.sql.exec("SELECT * FROM bai WHERE trang_thai='dang' ORDER BY ngay DESC, id DESC").toArray().map(r => this.docBai(r));
+        return json({ bai: ds, hom_nay: homNay(), loai: LOAI });
+      }
+      if (duong[0] === 'anh' && duong[1] && m === 'GET') {
+        const r = this.sql.exec('SELECT kieu, du_lieu FROM anh WHERE id=?', duong[1]).toArray()[0];
+        if (!r) return new Response('', { status: 404 });
+        return new Response(r.du_lieu, { headers: { 'content-type': r.kieu, 'cache-control': 'public, max-age=31536000, immutable' } });
+      }
+      if (duong[0] === 'dang-ky' && duong[1] && m === 'POST') {
+        const d = await req.json().catch(() => ({}));
+        if (d.website) return json({ ok: true });
+        const b = this.sql.exec("SELECT * FROM bai WHERE id=? AND trang_thai='dang'", parseInt(duong[1], 10)).toArray()[0];
+        if (!b || !b.dang_ky || (b.ngay && b.ngay < homNay())) return loi('Hoạt động này không còn nhận đăng ký.');
+        const ho_ten = chu(d.ho_ten, 80), dt = chu(d.dien_thoai, 20);
+        if (!ho_ten || !/^[0-9 .+]{9,20}$/.test(dt)) return loi('Xin ghi họ tên và số điện thoại.');
+        if (d.dong_y !== true) return loi('Xin đánh dấu ô đồng ý.');
+        if (this.vuotGioiHan('dk:' + ip, 10, 3600)) return loi('Bạn gửi nhiều quá, xin thử lại sau.', 429);
+        const so = Math.min(Math.max(parseInt(d.so_nguoi, 10) || 1, 1), 20);
+        this.sql.exec('INSERT INTO dk (bai_id, ho_ten, dien_thoai, so_nguoi, ghi_chu, luc) VALUES (?,?,?,?,?,?)',
+          b.id, ho_ten, dt, so, chu(d.ghi_chu, 300), new Date().toISOString());
+        return json({ ok: true });
+      }
+
+      // ---------- Quản trị ----------
+      if (duong[0] !== 'qt') return loi('Không có đường này.', 404);
+      if (m !== 'GET' && req.headers.get('x-qt') !== '1') return loi('Yêu cầu không hợp lệ.', 403);
+
+      if (duong[1] === 'dang-nhap' && m === 'POST') {
+        if (this.vuotGioiHan('dn:' + ip, 6, 900)) return loi('Sai nhiều lần. Xin đợi 15 phút rồi thử lại.', 429);
+        const d = await req.json().catch(() => ({}));
+        const tk = TAI_KHOAN[d.tai_khoan];
+        const mk = tk && this.env[tk.bien];
+        if (!tk) return loi('Sai tài khoản hoặc mật khẩu.', 401);
+        if (!mk) return loi('Tài khoản này chưa được đặt mật khẩu trong Cloudflare.', 401);
+        if (!(await giongNhau(String(d.mat_khau || ''), mk))) return loi('Sai tài khoản hoặc mật khẩu.', 401);
+        const token = ngauNhien(32);
+        this.sql.exec('DELETE FROM phien WHERE het_han < ?', Date.now());
+        this.sql.exec('INSERT INTO phien VALUES (?,?,?,?)', token, d.tai_khoan, Date.now() + NGAY_PHIEN * 864e5, await this.dauMk(d.tai_khoan));
+        return json({ ok: true, ten: tk.ten }, 200, {
+          'set-cookie': `qt=${token}; Path=/api/cong-dong; HttpOnly; Secure; SameSite=Strict; Max-Age=${NGAY_PHIEN * 86400}` });
+      }
+
+      const nguoi = await this.taiKhoan(req);
+      if (duong[1] === 'toi' && m === 'GET') return json({ nguoi: nguoi ? { tk: nguoi.tk, ten: nguoi.ten } : null, loai: LOAI, hom_nay: homNay() });
+      if (!nguoi) return loi('Xin đăng nhập lại.', 401);
+
+      if (duong[1] === 'dang-xuat' && m === 'POST') {
+        this.sql.exec('DELETE FROM phien WHERE token=?', nguoi.token);
+        return json({ ok: true }, 200, { 'set-cookie': 'qt=; Path=/api/cong-dong; HttpOnly; Secure; SameSite=Strict; Max-Age=0' });
+      }
+      if (duong[1] === 'bai' && m === 'GET') {
+        return json({ bai: this.sql.exec('SELECT * FROM bai ORDER BY id DESC').toArray().map(r => this.docBai(r, true)) });
+      }
+      if (duong[1] === 'bai' && (m === 'POST' || m === 'PUT')) {
+        const d = await req.json().catch(() => ({}));
+        const b = {
+          loai: LOAI.includes(d.loai) ? d.loai : '', tieu_de: chu(d.tieu_de, 160),
+          ngay: /^\d{4}-\d{2}-\d{2}$/.test(d.ngay || '') ? d.ngay : '', gio: chu(d.gio, 60), dia_diem: chu(d.dia_diem, 120),
+          tom_tat: chu(d.tom_tat, 400), noi_dung: chu(d.noi_dung, 20000),
+          anh: (Array.isArray(d.anh) ? d.anh : []).filter(x => /^[0-9a-f]{32}$/.test(x)).slice(0, ANH_MOI_BAI),
+          ghim: d.ghim ? 1 : 0, dang_ky: d.dang_ky ? 1 : 0, trang_thai: d.trang_thai === 'an' ? 'an' : 'dang',
+        };
+        if (!b.loai || !b.tieu_de) return loi('Xin chọn loại hoạt động và ghi tiêu đề.');
+        const luc = new Date().toISOString();
+        if (m === 'POST') {
+          const r = this.sql.exec(`INSERT INTO bai (loai, tieu_de, ngay, gio, dia_diem, tom_tat, noi_dung, anh, ghim, dang_ky, trang_thai, tac_gia, tao_luc, sua_luc)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id`, b.loai, b.tieu_de, b.ngay, b.gio, b.dia_diem, b.tom_tat, b.noi_dung,
+            JSON.stringify(b.anh), b.ghim, b.dang_ky, b.trang_thai, nguoi.ten, luc, luc).toArray()[0];
+          return json({ ok: true, id: r.id });
+        }
+        const id = parseInt(duong[2], 10);
+        const cu = this.sql.exec('SELECT anh FROM bai WHERE id=?', id).toArray()[0];
+        if (!cu) return loi('Không tìm thấy bài.', 404);
+        for (const a of JSON.parse(cu.anh || '[]')) if (!b.anh.includes(a)) this.sql.exec('DELETE FROM anh WHERE id=?', a);
+        this.sql.exec(`UPDATE bai SET loai=?, tieu_de=?, ngay=?, gio=?, dia_diem=?, tom_tat=?, noi_dung=?, anh=?, ghim=?, dang_ky=?, trang_thai=?, sua_luc=? WHERE id=?`,
+          b.loai, b.tieu_de, b.ngay, b.gio, b.dia_diem, b.tom_tat, b.noi_dung, JSON.stringify(b.anh), b.ghim, b.dang_ky, b.trang_thai, luc, id);
+        return json({ ok: true, id });
+      }
+      if (duong[1] === 'bai' && duong[2] && m === 'DELETE') {
+        const id = parseInt(duong[2], 10);
+        const cu = this.sql.exec('SELECT anh FROM bai WHERE id=?', id).toArray()[0];
+        if (!cu) return loi('Không tìm thấy bài.', 404);
+        for (const a of JSON.parse(cu.anh || '[]')) this.sql.exec('DELETE FROM anh WHERE id=?', a);
+        this.sql.exec('DELETE FROM dk WHERE bai_id=?', id);
+        this.sql.exec('DELETE FROM bai WHERE id=?', id);
+        return json({ ok: true });
+      }
+      if (duong[1] === 'anh' && m === 'POST') {
+        const kieu = (req.headers.get('content-type') || '').split(';')[0];
+        if (!['image/webp', 'image/jpeg', 'image/png'].includes(kieu)) return loi('Chỉ nhận ảnh JPG, PNG hoặc WebP.');
+        const du_lieu = await req.arrayBuffer();
+        if (!du_lieu.byteLength || du_lieu.byteLength > ANH_TOI_DA) return loi('Ảnh quá lớn.');
+        const id = ngauNhien(16);
+        this.sql.exec('INSERT INTO anh VALUES (?,?,?,?)', id, kieu, du_lieu, new Date().toISOString());
+        return json({ ok: true, id });
+      }
+      if (duong[1] === 'dang-ky' && duong[2] && m === 'GET') {
+        return json({ dk: this.sql.exec('SELECT * FROM dk WHERE bai_id=? ORDER BY id', parseInt(duong[2], 10)).toArray() });
+      }
+      if (duong[1] === 'dang-ky' && duong[2] && m === 'DELETE') {
+        this.sql.exec('DELETE FROM dk WHERE id=?', parseInt(duong[2], 10));
+        return json({ ok: true });
+      }
+      return loi('Không có đường này.', 404);
+    } catch (e) {
+      return loi('Có lỗi, xin thử lại.', 500);
+    }
+  }
+}
