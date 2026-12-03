@@ -1,0 +1,2 @@
+Đặt file âm thanh nền ở đây, đặt tên đúng: nen.mp3
+Nên dài 2–5 phút, lặp mượt (đầu và cuối khớp nhau), dung lượng dưới 3 MB.

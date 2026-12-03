@@ -1,0 +1,183 @@
+# CLAUDE.md · Dự án website nguyenquynhon.com
+
+Tệp này để Claude Code đọc đầu tiên. Nó tóm tắt mọi điều đã thống nhất với chủ dự án trước khi chuyển sang đây.
+
+## 1. Chủ dự án và thương hiệu
+
+- **Chủ dự án:** Nguyễn Quý Nhơn, Y sĩ YHCT tại Quảng Ngãi. Pháp danh là **Đức Nghiêm Trí**, cũng là tên thương hiệu. Trong chat, gọi là "Thầy", xưng "con". Trên website, tên hiển thị là **"Quý Nhơn"** (chưa chốt việc đổi sang "Thầy Nhơn").
+- **Thương hiệu:** Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt.
+- **Khẩu hiệu:** Hiểu mình · Biết chăm sóc · Sống tỉnh thức.
+- **Liên hệ** (chỉ dùng các thông tin này):
+  - Điện thoại / Zalo: 0915.472.315
+  - Email: ducnghiemtri@gmail.com
+  - Địa chỉ: 5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi
+- **Cộng đồng Connecty "Sức khoẻ Tỉnh Thức Việt":**
+  - Thảo luận: https://connecty.vn/com/459/discussion
+  - Học: https://connecty.vn/com/459/learning
+  - Chưa xác nhận Connecty có API, SSO hay cho nhúng trang. Không được giả định là có.
+- **Logo "Tỉnh thức nở hoa":** vòng hơi thở để hở, bên trong có 5 cánh sen và một mặt trời vàng.
+  - (Bản 02/12/2026, Thầy duyệt hướng) 5 cánh sen mang màu ngũ hành, xếp theo vòng tương sinh từ trái sang phải: ngoài trái Thủy (lam) → trong trái Mộc (lục) → giữa Hỏa (đỏ son, vươn lên mặt trời Thức) → trong phải Thổ (vàng nghệ) → ngoài phải Kim (trắng ngà); hai cánh ngoài gặp nhau ở gốc khép vòng Kim → Thủy. Không còn dùng cách gán ngũ đại cũ (Địa/Thủy/Hỏa/Phong/Không) cho cánh logo.
+  - Cánh sen bầu tròn như sen thật, đầu cánh tròn, không có mũi nhọn hướng lên ngọn đèn (Thầy dặn).
+  - Vòng hơi thở đậm (nét 10/120), hở phía trên; bên trong nét vòng khắc ẩn chú Dược Sư bằng tiếng Phạn (Thầy chọn, 02/12/2026): "Tadyathā · Oṃ · Bhaiṣajye · Bhaiṣajye · Bhaiṣajya · Samudgate · Svāhā", ứng với bản Hán của ngài Huyền Trang (Đát điệt tha · Án · Bệ sát thệ · Bệ sát thệ · Bệ sát xã · Tam một yết đế · Tóa ha). Chú này không có bản Pali vì kinh Dược Sư thuộc Đại thừa. Chỉ thấy rõ khi logo lớn.
+  - Sinh logo bằng `python3 logo/tao_logo.py` (ghi 4 bản SVG + site/assets/logo.svg); build.py dùng chung dữ liệu cánh/chú từ file này cho đèn trang chủ; đảo Về nhà có bản sao màu cánh trong main.js (veNguoi).
+  - Mặt trời vàng là **Thức**. Năm cánh cộng mặt trời thành **lục đại**.
+  - File logo nằm trong `logo/`. Tre trúc không dùng trong logo; chỉ dùng cho ảnh nền, ảnh minh họa (Thầy chốt 03/12/2026).
+
+## 2. Quy tắc bắt buộc
+
+1. Dùng ngôn ngữ đơn giản. Không làm chức năng thừa.
+2. Không xoá dữ liệu. Không đổi tên miền hay DNS. Không ghi đè website đang chạy. Không đổi cấu hình quan trọng khi Thầy chưa đồng ý.
+3. Không bao giờ hỏi mật khẩu, OTP hay khoá bí mật trong chat.
+4. Chưa kiểm tra thì không nói một kết nối "đã chạy".
+5. **Nội dung sức khoẻ phải được Thầy duyệt trước khi đăng.** AI không chẩn đoán, không kê đơn, không đưa phác đồ cá nhân.
+6. Chân trang luôn có câu: "không thay thế chẩn đoán và điều trị y khoa".
+7. **Ảnh:** chỉ dùng ảnh thật của Thầy, và **ảnh nào cũng phải thấy mặt Thầy**.
+8. Ưu tiên chi phí thấp, miễn phí trước.
+9. Không sao chép mã hay tài nguyên của chuahunglong.com. Chỉ học cách bố cục và tự viết lại.
+10. Pháp mang tính tâm linh hoặc văn hoá (thần số học, tần số, màu sắc, phong thuỷ, năng lượng bàn tay…) phải gắn nhãn "Góc nhìn văn hóa · tâm linh". Không ghi là chữa bệnh. Ghi rõ "hỗ trợ thư giãn, không thay thế điều trị".
+
+## 2b. Bản 2 (01/12/2026)
+
+- Trang chủ dựng lại theo nhịp bố cục chuahunglong.com (tự viết lại mã): màn thắp đèn → 01 Lời mở → 02 Nơi đồng hành (biển vàng Học viện + 4 điểm đến) → 03 Hành trình (khung lễ + sách lật + 3 thẻ số) → 04 Vòng sáu cánh (4 trụ cột + Về nhà + 108 Pháp Lành "sắp ra mắt") → 05 Thẻ khung vàng các chương trình → 06 Sách · 07 Sản phẩm → 08 Bài viết → chân trang.
+- Menu (Thầy chốt 02/12/2026 tối, theo ảnh bìa): Về Nhà (ve-nha) · Tỉnh Thức (tinh-thuc) · Y Đạo (y-dao) · Đào Tạo (thuc-hanh) · Cộng Đồng (dong-hanh) + nút "Đăng nhập" (mở Connecty). Bài viết chỉ còn ở chân trang. Tên "Pháp lành" để dành cho trang 108 Pháp Lành sau này.
+- Nội dung chứng chỉ, chương trình, sản phẩm lấy theo hồ sơ tổng thể Thầy gửi (Yoga Therapy 100 giờ IYA, GPHN 802/QNG-GPHN…). Danh sách cũ (Yoga 200H, Yin Yoga, Reiki cấp 1–2…) đã bỏ, chờ Thầy xác nhận.
+- Trang chủ: màn "Thắp đèn tâm" theo cấu trúc cũ (THAP_DEN_GOC, Thầy chốt 02/12/2026): lúc đầu chỉ có ngọn đèn + nút "Nhấn giữ, bình tâm hơi thở để thắp ngọn đèn tâm"; giữ 4 giây xong mới hiện tên Đức Nghiêm Trí, khẩu hiệu và "Bước vào nhà ↓". THAP_DEN_DEN (bản tên hiện sẵn) để dành. Cảnh vườn tâm chỉ dùng ở trang Về nhà. Cảnh cây bên hồ cũ để dành trong KHONG_GIAN_CAY (không hiển thị).
+- (Cũ) Màn đầu · Không gian (02/12/2026): tranh SVG cây đại thụ bên hồ, 8 cánh cổng Yoga dọc thân cây từ gốc (Yama) lên ngọn (Samadhi), mặt trời Thức trên ngọn, người ngồi thiền quay lưng trong vòng hơi thở + 5 cánh sen của logo. Sửa trong build.py: TAM_CHI, VI_TRI_CONG, canh_cay(). Muốn thay bằng ảnh riêng: chép ảnh vào site/assets/img/, ghi tên vào ANH_KHONG_GIAN, chỉnh VI_TRI_CONG cho khớp thân cây.
+- Trang Về nhà (02/12/2026): đảo nhỏ kéo để xoay (vẽ bằng JS trong main.js), 8 cánh cổng Yoga có ghim số vàng, biển vàng, thanh menu 8 cổng; nội dung 8 con đường nguyên văn lời Thầy (CONG trong build.py). Vị trí cổng: VI_TRI_DAO. Menu có thêm "Về nhà".
+- Xem trước: artifact https://claude.ai/artifact/THEV6CJk4GZHz6ZTdZ3RWJ
+
+## 3. Kỹ thuật hiện tại
+
+- Website tĩnh: HTML, CSS và JS thuần. Không có framework, không có backend.
+- `build.py` sinh ra mọi trang trong `site/` từ một khuôn chung. **Sửa nội dung trong build.py rồi chạy `python3 build.py`.** Không sửa tay file .html rồi chạy lại build.py, vì build.py sẽ ghi đè.
+- Xem thử: `cd site && python3 -m http.server 8000`.
+- Hosting đề xuất: Netlify hoặc Cloudflare Pages, đều miễn phí. Tên miền **nguyenquynhon.com chưa mua** (đã kiểm tra RDAP ngày 27/11/2026, trả về 404).
+- Biểu mẫu: `CAI_DAT.formEndpoint` trong `main.js` đang để trống. Khi trống, form gửi qua mailto và Zalo. Muốn nhận form qua Formspree thì điền endpoint vào đây.
+
+### Cấu trúc
+
+```
+build.py                 Bộ sinh trang (MENU, THAP_DEN, CHUONG, sach(), BANG_TIN…)
+site/index.html          Trang chủ: tháp đèn (giữ 4 giây để thắp) + sách lật 5 chương + bảng tin
+site/ve-nha.html         Cửa 01 · Về nhà (vòng thở 4s/6s × 6, 5 câu tự soi)
+site/tinh-thuc.html      Cửa 02 · Tỉnh thức (câu chuyện, pháp danh)
+site/y-dao.html          Cửa 03 · Y đạo (triết lý, phương pháp, bằng cấp)
+site/thuc-hanh.html      Cửa 04 · Thực hành (lớp 7/21/30 ngày + form)
+site/dong-hanh.html      Cửa 05 · Đồng hành (dịch vụ, đặt lịch, bản đồ)
+site/bai-viet.html       Danh sách bài · site/bai-viet/tho-4-6.html là bài mẫu
+site/assets/style.css    Giao diện tối: --nen #071011, --chu #F4EDDF, --vang #E1B65B
+                         Phông Cormorant Garamond (tiêu đề) + Be Vietnam Pro (chữ)
+site/assets/main.js      Menu, hiện dần khi cuộn, vòng thở, form, đom đóm (canvas),
+                         thắp đèn (sessionStorage 'da-thap-den'), sách lật (phím, vuốt),
+                         bảng tin hiện 1 lần mỗi phiên, nút âm thanh
+site/assets/logo.svg     Logo bản tối · favicon.png, apple-touch-icon.png
+site/assets/img/         12 ảnh thật của Thầy (lấy từ Google Drive)
+site/assets/am-thanh/    CHỜ file nen.mp3 do Thầy gửi
+du-lieu/108-phap-lanh.json|csv   Dữ liệu 108 Pháp Lành (bản nháp, đang chờ duyệt)
+logo/                    Bộ logo SVG: sáng, tối, đơn sắc, âm bản
+```
+
+### Ảnh và chương sách (trong build.py)
+
+| Chương | Ảnh |
+|---|---|
+| 01 Người kỹ sư | bang-day.jpg |
+| 02 Đau bệnh | tinh-lang.jpg |
+| 03 Gặp Y đạo | cham-soc-vai.jpg |
+| 04 Đức Nghiêm Trí | nguyen-nguyen.jpg |
+| 05 Con đường hôm nay | dang-tram.jpg |
+
+Ảnh chân dung chính là `chan-dung.jpg`. Ô `<p class="cho">[Quý Nhơn bổ sung…]</p>` là chỗ Thầy cần tự viết, hiện có ở chương 02, chương 04, lịch lớp, học phí và giờ mở cửa.
+
+## 4. 108 Pháp Lành: cốt lõi nội dung
+
+Đây là phần song song với "99 Âm Nguyện" của chùa Hưng Long. Thầy là Phật tử chùa Hưng Long, nên chỉ học cách làm, không sao chép.
+
+- **Trục:** lục đại × 18 = 108. Có **12 góc nhìn** = 6 đại × (Thân / Tâm), mỗi góc nhìn 9 pháp.
+
+  | Số | Đại | Góc nhìn |
+  |---|---|---|
+  | 1–9 | Địa | Thân Vững Như Đất |
+  | 10–18 | Địa | Tâm Vững Như Đất |
+  | 19–27 | Thủy | Thân Mềm Như Nước |
+  | 28–36 | Thủy | Tâm Trong Như Nước |
+  | 37–45 | Hỏa | Thân Ấm Như Lửa |
+  | 46–54 | Hỏa | Tâm Sáng Như Lửa |
+  | 55–63 | Phong | Thân Thông Như Gió |
+  | 64–72 | Phong | Tâm Nhẹ Như Gió |
+  | 73–81 | Không | Thân Thoáng Như Không |
+  | 82–90 | Không | Tâm Rộng Như Không |
+  | 91–99 | Thức | Thân Biết Mình |
+  | 100–108 | Thức | Tâm Sáng Biết Mình |
+
+- **Cách đặt tên:** "Pháp Lành [số] · [tên 4 âm]", kèm một dòng phụ đề.
+- **Mỗi trang pháp có:**
+  - Hiểu (kiến thức)
+  - Hành (thực hành)
+  - Ngộ (chân lý sống)
+  - Khi nào không nên làm
+  - Thẻ liên quan
+- **Dữ liệu:** `du-lieu/108-phap-lanh.json`. Nguồn gốc là bảng Claude Sheets "108 Pháp Lành · Bản nháp để Thầy duyệt". **Cả 108 pháp đang "Chờ duyệt"**, chưa được đăng lên web khi Thầy chưa chuyển sang "Đồng ý".
+- **Thầy đã chốt:**
+  - Giữ chữ "Yoga".
+  - "Năng lượng số" = thần số học và số huyền học (gắn với sách *Bản đồ số học chữa lành*).
+  - Có thêm thuốc nam: mía gừng, sắn dây, cháo hành, nước chanh, lá trinh nữ.
+  - Có thêm: sấy chân, sấy gáy, nhịn ăn, tần số, màu sắc, ngôn từ, năng lượng bàn tay, rải tâm từ, bố thí tâm pháp.
+  - Thầy sẽ còn bổ sung thêm góc nhìn.
+
+### Trang "108 Pháp Lành" cần dựng (chưa làm)
+
+Khách tìm pháp theo nỗi lo của họ, không theo lục đại. Thiết kế đề xuất:
+
+1. **Cửa "Tôi đang…":** khó ngủ, đau mỏi vai gáy và lưng, căng thẳng, mệt, tiêu hoá kém, cảm lạnh hoặc nóng trong, buồn giận, dính điện thoại, muốn sống chậm. Mỗi nỗi lo dẫn tới 5–9 pháp.
+2. **Bộ lọc:** thời gian (1 phút / 5–15 phút / 30 phút trở lên), nơi làm, dụng cụ, Thân/Tâm, có hoặc không có góc nhìn tâm linh.
+3. **Lọc an toàn:** có thai, tiểu đường, cao huyết áp, đau gối. Ẩn pháp không hợp và ghi lý do.
+4. **Gợi ý sẵn:**
+   - 9 Pháp Khởi Đầu
+   - "Pháp của giờ này" theo 12 canh giờ
+   - Trắc nghiệm 3 câu, trả về 3 pháp
+   - Lộ trình 7 ngày / 21 ngày (nối sang Connecty)
+5. **Danh sách:** có chip theo đại và ô tìm kiếm hiểu từ đồng nghĩa ("đau cổ" ra pháp vai gáy).
+6. **Trang chi tiết:** Hiểu · Hành · Ngộ. Có chuỗi 108 hạt để đánh dấu tiến độ, lưu trong localStorage và bọc try/catch.
+
+Dữ liệu còn thiếu cột cho các bộ lọc trên: `giup_gi`, `noi_lo[]`, `thoi_gian`, `noi_lam`, `dung_cu`, `gio_hop`, `khong_nen[]`. Thầy cần duyệt các cột này trước khi dựng trang.
+
+## 5. Việc đang chờ Thầy quyết
+
+- [ ] Gọi "Thầy Nhơn" hay "Quý Nhơn" trên web
+- [ ] Giữ nền tối hiện tại, hay đổi sang bảng màu sáng
+- [ ] Menu: đề xuất 4 mục, có chữ dọc 德嚴智 làm nền mờ và nút "Vào cộng đồng"
+- [ ] Mua tên miền nguyenquynhon.com
+- [ ] Gửi file âm thanh nền → `site/assets/am-thanh/nen.mp3`
+- [ ] Viết các ô `[Quý Nhơn bổ sung…]`
+- [ ] Duyệt 108 Pháp Lành, rồi viết Hiểu – Hành – Ngộ (bắt đầu từ đại Phong)
+- [ ] (Tuỳ chọn) Supabase để đếm số người thắp đèn và số lời nguyện. Đăng nhập và khoá học thì để Connecty lo, không tự xây.
+
+## 6. Thứ tự làm tiếp theo gợi ý
+
+1. Thêm `site/108-phap-lanh.html` và trang chi tiết, sinh từ JSON trong build.py.
+2. Thêm "108 Pháp Lành" vào MENU.
+3. Kiểm tra trên điện thoại (390px) và máy tính (1280px). Có thể chụp màn hình bằng Playwright.
+4. Đưa lên Netlify hoặc Cloudflare Pages bằng tên miền tạm, chờ Thầy duyệt rồi mới gắn tên miền thật.
+
+
+## Về nhà · bản ảnh (02/12/2026, Thầy gửi ảnh)
+- Ảnh "Bình minh thiền bên hồ sen" của Thầy: site/assets/img/ve-nha-tam-canh-cong.jpg (+ bản -900). 8 vòng sáng trên ảnh là 8 nút bấm (.vn-nut), tâm đặt theo VI_TRI_ANH (pixel trên ảnh 1448×1086). Đổi ảnh thì đo lại VI_TRI_ANH.
+- 8 vòng trên ảnh đồng bộ với 8 nút vàng (.dao__menu): bấm bên nào cũng chọn cùng một cổng, biển vàng cố định "GIÁC NGỘ TỰ THÂN" + dòng "Mỗi cánh cổng là con đường quay về ngôi nhà tỉnh thức" (Thầy chốt); khi chọn cổng thì tên cổng + tóm lược hiện dưới biển; nút "Đường về nhà"; đầu trang chỉ còn dòng nhỏ "01 Về nhà" (bỏ chữ "Về nhà" to và dòng phụ theo lời Thầy; h1 ẩn cho máy đọc). Tên cổng ghi tiếng Việt kèm (tiếng Phạn), ví dụ "Điều hòa hơi thở (Pranayama)". Nút cổng 8 Samadhi không có mũi tên.
+- TOM_TAT trong build.py: tóm lược nguyên văn của Thầy (bản mới). SAU: phần "Tìm hiểu sâu hơn" (dòng phụ · Ý nghĩa · Con đường quay vào trong), nguyên văn Thầy, hiện có cổng 3–8; cổng 1–2 chờ Thầy gửi. Lời giải thích dài trước đó (CONG) nằm trong mục "Tìm hiểu sâu hơn" của mỗi thẻ cổng.
+- Đảo xoay 3D cũ không còn dùng trên trang (mã JS vẫn để, chỉ chạy khi có [data-dao]).
+- Biểu tượng 8 thẻ cổng (Bát chi Yoga) cắt từ chính ảnh Về nhà: site/assets/img/cong/cong-1..8.webp (đồng bộ với 8 vòng sáng trên hình, Thầy dặn 02/12/2026). Đổi ảnh thì cắt lại theo VI_TRI_ANH.
+- Trang bìa (02/12/2026, Thầy yêu cầu theo bố cục bìa chùa Hưng Long, tự vẽ lại): THAP_DEN_BIA trong build.py, hình đèn trong den_minh_tam(). "Đèn Minh Tâm" chính là logo Hơi thở tỉnh thức: vòng khắc chú Dược Sư ôm bầu đèn, 5 cánh sen ngũ hành trong bầu kính, mặt trời Thức là ngọn lửa. Chữ lớn: "Đức" (dòng nhỏ) / "Nghiêm" / "Trí", phụ đề "Đèn Minh Tâm · Hơi Thở Tỉnh Thức", chữ dọc 德嚴智 bên phải. Nhấn giữ 4 giây để thắp đèn (bầu kính sáng, lửa lay, tia sáng chéo), sau đó hiện "Bước vào nhà ↗". THAP_DEN_GOC và THAP_DEN_DEN để dành.
+- Trang bìa hiện tại (02/12/2026, 22:26): ảnh "Không gian Tỉnh thức Việt" Thầy gửi, THAP_DEN_ANH trong build.py. Ảnh có sẵn chữ; thanh menu vẽ trong ảnh đã xoá. Máy tính: ảnh đủ khung, 3 lối vào (Y Đạo, Thiền học, Dưỡng sinh) là vùng bấm trên ảnh. Điện thoại: ảnh cắt phần đèn + người ngồi (bia-...-dt.jpg), chữ và 3 lối vào viết bằng HTML. Đèn Minh Tâm tỏa sáng bằng lớp CSS .bia-anh__den đặt đúng tâm đèn (35% / 27.4%). Bìa SVG vẽ tay (THAP_DEN_BIA) để dành.
+- Chữ thương hiệu góc trái đầu trang: chỉ còn "Đức Nghiêm Trí" (bỏ dòng "Sức khỏe tỉnh thức Việt"), viết hoa phông Cormorant đậm, màu ngà-vàng giống tiêu đề ảnh bìa (Thầy dặn 02/12/2026).
+- Mục 01 Lời mở trang chủ: nội dung Thầy viết lại (02/12/2026, 23:04), con chỉ sắp câu: đoạn mở + 3 trụ Hiểu mình / Biết chăm sóc / Sống tỉnh thức + 2 đoạn + câu kết. Có JSON-LD Person (tên, pháp danh, điện thoại, địa chỉ) và mô tả meta trang chủ mới.
+- Ảnh đoạn Lời mở (02/12/2026, Thầy gửi): nguyen-quy-nhon-duc-nghiem-tri-560/1080 (.webp + .jpg, tỉ lệ 4:5, <picture> + srcset, lazy). Ảnh này cũng là og:image khi chia sẻ link. chan-dung.jpg (áo tràng nâu) vẫn giữ trong thư mục, không còn ở Lời mở.
+
+- Lời mở (ảnh Thầy): tên "Nguyễn Quý Nhơn" + "Y sĩ Y học cổ truyền · Giấy phép hành nghề số 802/QNG-GPHN" nằm trên cạnh dưới ảnh (figcaption.khung-anh__ten). Đã xoá dòng chu-ky "Đức Nghiêm Trí · Y sĩ YHCT…" theo yêu cầu Thầy.
+- Trang chủ mục 02 (Thầy, 03/12/2026): bỏ "Nơi đồng hành" (bốn nơi, liên kết trang Đồng hành). Nay là "02 · Không gian · Về nhà": ảnh 8 cánh cổng (canh_ve_nha_tc, mỗi vòng sáng dẫn sang ve-nha.html#cong-N), biển vàng GIÁC NGỘ TỰ THÂN dẫn sang ve-nha.html, menu 8 cổng. Trang dong-hanh.html (menu Cộng Đồng) vẫn giữ.
+- Trang chủ mục 02 (Thầy, 03/12/2026, học bố cục màn "Không gian" của chùa Hưng Long, không chép mã): màn chuyển chương toàn màn hình section.chuong#khong-gian: dòng dẫn "Thắp đèn Minh Tâm quay về Chân Tánh.", "02 —— Không gian", chữ lớn "MINH TÂM", dòng nhỏ "Tám cánh cổng về nhà thắp sáng đèn Minh Tâm.", vạch vàng chảy xuống; nền hoa văn sen trong vòng (SVG tự vẽ). JS [data-chuong]: chữ hiện dần, trôi và mờ khi cuộn qua.
+- Màn chương 02 (bản chỉnh 03/12/2026 theo ảnh Thầy): thẻ bo góc trên, viền vàng mảnh, trượt phủ lên cuối mục Lời mở; trên cùng có hoa văn "vạch vàng · hạt thoi · logo nhỏ · hạt thoi · vạch vàng", dưới là dòng dẫn cỡ vừa; dòng phụ cỡ nhỏ vừa đọc.
+- Logo chốt (Thầy, 03/12/2026): giữ đèn Minh Tâm trên năm cánh sen. Tre trúc chỉ dùng cho ảnh nền và ảnh minh họa (master prompt ghi "cây tre" là không áp dụng).
+- Menu Tỉnh Thức (Thầy duyệt master prompt + 5 điểm, 03/12/2026): tinh-thuc.html (tổng quan: Hiểu·Ngộ·Hành·Thức, 5 thẻ, "Một việc nhỏ hôm nay", cam kết rút gọn) + tinh-thuc/triet-ly.html, den-minh-tam.html, mot-ngay.html, thu-vien.html, loi-cam-ket.html. Chữ Triết lý, Lời cam kết, thông điệp Đèn Minh Tâm, Một ngày lấy nguyên văn master prompt. Chỗ chưa có nội dung ghi "Đang biên soạn" (.nhan-bs), không nội dung giả. Thêm bài vào thư viện: thêm dòng vào BAI_TV trong build.py. bai-viet.html nay chuyển thẳng sang Thư viện. Hành trình cá nhân không nằm ở Tỉnh Thức, giữ ở trang chủ (#hanh-trinh).
+- Mỗi nội dung một nhà: Về Nhà giữ bài thở + 5 câu tự soi; Góc YHCT là bài kiến thức, Y Đạo là dịch vụ/chuyên môn. Xưng "Quý Nhơn"/"tôi" trên web.
+- Không hiệu ứng phát sáng quá mức: đèn bìa chỉ thở dịu (bỏ tia xoay), 8 vòng Về Nhà không nhấp nháy, sáng nhẹ khi rê chuột.

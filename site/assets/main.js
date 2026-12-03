@@ -1,0 +1,580 @@
+/* Đức Nghiêm Trí · nguyenquynhon.com — các tương tác nhỏ của trang */
+
+/* ===== CÀI ĐẶT: sửa ở đây ===== */
+const CAI_DAT = {
+  email: 'ducnghiemtri@gmail.com',
+  zalo: '0915472315',
+  // Khi có tài khoản Formspree (miễn phí), dán địa chỉ form vào đây, ví dụ 'https://formspree.io/f/abcdwxyz'.
+  // Để trống: biểu mẫu sẽ mở ứng dụng email với nội dung đã điền sẵn.
+  formEndpoint: ''
+};
+
+/* Menu trên điện thoại */
+const nutMenu = document.querySelector('.nut-menu');
+const menu = document.querySelector('.menu');
+if (nutMenu && menu) {
+  nutMenu.addEventListener('click', () => {
+    const mo = menu.classList.toggle('mo-ra');
+    nutMenu.setAttribute('aria-expanded', mo);
+  });
+}
+
+/* Hiện dần khi cuộn tới */
+const quanSat = new IntersectionObserver((ds) => {
+  ds.forEach((m) => { if (m.isIntersecting) { m.target.classList.add('da-hien'); quanSat.unobserve(m.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.hien-dan').forEach((el) => quanSat.observe(el));
+
+/* Vòng thở: hít vào 4 giây, thở ra 6 giây, 6 nhịp = 1 phút */
+function chayVongTho(khung) {
+  const vong = khung.querySelector('.vong-tho');
+  const loi = khung.querySelector('.loi-tho');
+  const dem = khung.querySelector('.dem');
+  const nut = khung.querySelector('[data-bat-dau]');
+  let nhip = 0, hen = [];
+  const dung = () => { hen.forEach(clearTimeout); hen = []; vong.classList.remove('hit', 'tha'); };
+  const motNhip = () => {
+    if (nhip >= 6) {
+      vong.classList.remove('hit', 'tha');
+      loi.textContent = 'Cảm ơn bạn đã dừng lại.';
+      dem.textContent = 'Mang nhịp thở này theo bạn vào phần còn lại của ngày.';
+      if (nut) { nut.textContent = 'Thở thêm một phút'; nut.hidden = false; }
+      return;
+    }
+    nhip++;
+    dem.textContent = `Nhịp ${nhip} / 6`;
+    vong.classList.remove('tha'); vong.classList.add('hit'); loi.textContent = 'Hít vào…';
+    hen.push(setTimeout(() => { vong.classList.remove('hit'); vong.classList.add('tha'); loi.textContent = 'Thở ra…'; }, 4000));
+    hen.push(setTimeout(motNhip, 10000));
+  };
+  if (nut) nut.addEventListener('click', () => { dung(); nhip = 0; nut.hidden = true; motNhip(); });
+  return dung;
+}
+document.querySelectorAll('[data-vong-tho]').forEach((k) => chayVongTho(k));
+
+/* Hộp thoại "Thở cùng tôi 1 phút" */
+const hop = document.getElementById('hop-tho');
+if (hop) {
+  const dung = chayVongTho(hop);
+  document.querySelectorAll('[data-mo-tho]').forEach((n) => n.addEventListener('click', (e) => {
+    e.preventDefault(); hop.classList.add('mo-ra'); hop.querySelector('[data-bat-dau]').click();
+  }));
+  const dong = () => { dung(); hop.classList.remove('mo-ra'); const n = hop.querySelector('[data-bat-dau]'); n.hidden = false; n.textContent = 'Bắt đầu'; };
+  hop.querySelector('.dong').addEventListener('click', dong);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') dong(); });
+}
+
+/* Biểu mẫu đăng ký */
+document.querySelectorAll('form[data-dang-ky]').forEach((f) => {
+  const bao = f.querySelector('.thong-bao');
+  const noiDung = () => {
+    const d = new FormData(f);
+    return [...d.entries()].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
+  };
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    const tieuDe = f.dataset.dangKy;
+    if (CAI_DAT.formEndpoint) {
+      try {
+        const r = await fetch(CAI_DAT.formEndpoint, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+        if (!r.ok) throw new Error();
+        bao.textContent = 'Đã nhận thông tin của bạn. Quý Nhơn sẽ liên hệ lại sớm.';
+        bao.classList.add('hien'); f.reset(); return;
+      } catch { /* lỗi mạng: chuyển sang email */ }
+    }
+    location.href = `mailto:${CAI_DAT.email}?subject=${encodeURIComponent(tieuDe)}&body=${encodeURIComponent(noiDung())}`;
+    bao.textContent = 'Ứng dụng email của bạn vừa mở với nội dung đã điền sẵn, bạn chỉ cần bấm Gửi. Hoặc nhắn Zalo 0915.472.315.';
+    bao.classList.add('hien');
+  });
+  const nutZalo = f.querySelector('[data-gui-zalo]');
+  if (nutZalo) nutZalo.addEventListener('click', async () => {
+    if (!f.reportValidity()) return;
+    try { await navigator.clipboard.writeText(`${f.dataset.dangKy}\n${noiDung()}`); } catch {}
+    bao.textContent = 'Nội dung đã được chép. Zalo đang mở, bạn dán vào khung chat và gửi nhé.';
+    bao.classList.add('hien');
+    window.open(`https://zalo.me/${CAI_DAT.zalo}`, '_blank', 'noopener');
+  });
+});
+
+/* Năm ở chân trang */
+document.querySelectorAll('[data-nam]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+/* Đom đóm: những đốm sáng vàng trôi chậm trên nền đêm */
+document.querySelectorAll('canvas.dom-dom').forEach((cv) => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, dots = [];
+  const doCo = () => {
+    const r = devicePixelRatio || 1;
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+    dots = Array.from({ length: Math.round(W * H / 26000) + 12 }, () => ({
+      x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + .5,
+      vx: (Math.random() - .5) * .18, vy: -Math.random() * .22 - .04, p: Math.random() * 6.28
+    }));
+  };
+  const ve = (t) => {
+    if (window.__dungDomDom) { requestAnimationFrame(ve); return; }
+    ctx.clearRect(0, 0, W, H);
+    for (const d of dots) {
+      d.x += d.vx; d.y += d.vy;
+      if (d.y < -10) { d.y = H + 10; d.x = Math.random() * W; }
+      if (d.x < -10) d.x = W + 10; if (d.x > W + 10) d.x = -10;
+      const a = .35 + .45 * Math.sin(t / 900 + d.p);
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r * 3, 0, 6.29);
+      ctx.fillStyle = `rgba(243,211,134,${a * .12})`; ctx.fill();
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.29);
+      ctx.fillStyle = `rgba(255,241,193,${a})`; ctx.fill();
+    }
+    requestAnimationFrame(ve);
+  };
+  const theoDoi = new ResizeObserver(doCo); theoDoi.observe(cv);
+  doCo(); requestAnimationFrame(ve);
+});
+
+/* ===== Lời nhắn nhỏ ở cuối màn hình ===== */
+const loiNhan = document.querySelector('.loi-nhan');
+let henNhan;
+function nhan(chu) {
+  if (!loiNhan) return;
+  loiNhan.textContent = chu; loiNhan.classList.add('hien');
+  clearTimeout(henNhan); henNhan = setTimeout(() => loiNhan.classList.remove('hien'), 3800);
+}
+
+/* ===== Thắp đèn tâm: giữ 4 giây (một hơi thở vào) ===== */
+{
+  const vung = document.getElementById('thap-den');
+  if (vung) {
+    const nut = vung.querySelector('[data-thap-den]');
+    const vong = vung.querySelector('.tien-do');
+    const mt = vung.querySelector('.mat-troi');
+    const DAI = parseFloat(vong.getAttribute('stroke-dasharray')) || 87.97, THOI_GIAN = 4000;
+    const chuNut = nut.innerHTML;
+    let batDau = 0, khung = 0;
+    const thap = () => {
+      vung.classList.remove('dang-giu'); vung.classList.add('da-thap');
+      try { sessionStorage.setItem('da-thap-den', '1'); } catch {}
+    };
+    const chay = (t) => {
+      const p = Math.min(1, (t - batDau) / THOI_GIAN);
+      vong.style.strokeDashoffset = DAI * (1 - p);
+      mt.style.opacity = .35 + .65 * p;
+      mt.style.transform = `scale(${1 + .25 * p})`;
+      if (p < 1) khung = requestAnimationFrame(chay); else thap();
+    };
+    const giu = (e) => {
+      if (vung.classList.contains('da-thap')) return;
+      e.preventDefault();
+      try { if (e.pointerId !== undefined) nut.setPointerCapture(e.pointerId); } catch {}
+      vung.classList.add('dang-giu'); nut.textContent = 'Hít vào… giữ nhẹ…';
+      batDau = performance.now(); khung = requestAnimationFrame(chay);
+    };
+    const tha = () => {
+      if (vung.classList.contains('da-thap')) return;
+      cancelAnimationFrame(khung); vung.classList.remove('dang-giu');
+      vong.style.strokeDashoffset = DAI; mt.style.opacity = ''; mt.style.transform = '';
+      nut.innerHTML = chuNut;
+    };
+    nut.addEventListener('pointerdown', giu);
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => nut.addEventListener(ev, tha));
+    nut.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) giu(e); });
+    nut.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') tha(); });
+    nut.addEventListener('contextmenu', (e) => e.preventDefault());
+    let daThap = false;
+    try { daThap = sessionStorage.getItem('da-thap-den') === '1'; } catch {}
+    if (daThap || matchMedia('(prefers-reduced-motion: reduce)').matches) thap();
+  }
+}
+
+/* ===== Hành trình lật trang ===== */
+document.querySelectorAll('[data-sach]').forEach((sach) => {
+  const trang = [...sach.querySelectorAll('.sach__trang')];
+  const cham = [...sach.querySelectorAll('[data-den]')];
+  let hien = 0;
+  const den = (i) => {
+    i = (i + trang.length) % trang.length;
+    if (i === hien) return;
+    const lui = i < hien;
+    trang[hien].hidden = true;
+    trang[i].hidden = false;
+    trang[i].classList.toggle('lui', lui);
+    trang[i].style.animation = 'none'; void trang[i].offsetWidth; trang[i].style.animation = '';
+    cham.forEach((c, k) => c.setAttribute('aria-current', k === i));
+    hien = i;
+  };
+  sach.querySelectorAll('[data-lat]').forEach((n) => n.addEventListener('click', () => den(hien + Number(n.dataset.lat))));
+  cham.forEach((c) => c.addEventListener('click', () => den(Number(c.dataset.den))));
+  sach.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); den(hien + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); den(hien - 1); }
+  });
+  let x0 = null;
+  sach.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  sach.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) den(hien + (dx < 0 ? 1 : -1));
+  });
+});
+
+/* ===== Bảng tin: mở một lần mỗi phiên ===== */
+{
+  const bt = document.getElementById('bang-tin');
+  if (bt) {
+    let daXem = false;
+    try { daXem = sessionStorage.getItem('da-xem-bang-tin') === '1'; } catch {}
+    const dong = () => { bt.hidden = true; try { sessionStorage.setItem('da-xem-bang-tin', '1'); } catch {} };
+    bt.querySelector('.bang-tin__dong').addEventListener('click', dong);
+    bt.addEventListener('click', (e) => { if (e.target === bt) dong(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !bt.hidden) dong(); });
+    // Hiện sau khi khách đã thắp đèn hoặc sau 8 giây, để không che màn mở đầu
+    const mo = () => { if (!daXem && bt.hidden) { bt.hidden = false; bt.querySelector('.bang-tin__dong').focus(); daXem = true; } };
+    const vung = document.getElementById('thap-den');
+    if (vung && !vung.classList.contains('da-thap')) {
+      new MutationObserver((m, o) => { if (vung.classList.contains('da-thap')) { o.disconnect(); setTimeout(mo, 2600); } }).observe(vung, { attributes: true });
+      setTimeout(mo, 8000);
+    } else setTimeout(mo, document.getElementById('bia') ? 6000 : 1500);
+  }
+}
+
+/* ===== Âm thanh nền (file đặt tại assets/am-thanh/nen.mp3) ===== */
+document.querySelectorAll('.nut-am').forEach((nut) => {
+  let am = null;
+  nut.addEventListener('click', async () => {
+    if (am && !am.paused) { am.pause(); nut.setAttribute('aria-pressed', 'false'); nut.setAttribute('aria-label', 'Bật âm thanh nền'); return; }
+    if (!am) { am = new Audio(nut.dataset.am); am.loop = true; am.volume = .35; }
+    try {
+      await am.play();
+      nut.setAttribute('aria-pressed', 'true'); nut.setAttribute('aria-label', 'Tắt âm thanh nền');
+    } catch {
+      am = null;
+      nhan('Âm thanh nền sẽ có sớm.');
+    }
+  });
+});
+
+/* ===== Bản 2: các tương tác theo bố cục mới ===== */
+
+/* Đầu trang có nền khi cuộn xuống */
+{
+  const dau = document.querySelector('.dau');
+  if (dau && !dau.classList.contains('luon-nen')) {
+    const kt = () => dau.classList.toggle('da-cuon', scrollY > 40);
+    addEventListener('scroll', kt, { passive: true }); kt();
+  }
+}
+
+/* Vòng sáu cánh: chạm một cánh để xem lời giới thiệu */
+document.querySelectorAll('[data-banh-xe]').forEach((bx) => {
+  const o = document.querySelector(bx.dataset.banhXe);
+  const canh = [...bx.querySelectorAll('.canh')];
+  const chon = (c) => {
+    canh.forEach((k) => k.setAttribute('aria-pressed', k === c));
+    if (!o) return;
+    o.querySelector('h3').textContent = c.dataset.ten;
+    o.querySelector('p').textContent = c.dataset.mota;
+    const a = o.querySelector('a');
+    a.href = c.dataset.link; a.textContent = c.dataset.nut;
+    o.classList.remove('hien-lai'); void o.offsetWidth; o.classList.add('hien-lai');
+  };
+  canh.forEach((c) => {
+    c.addEventListener('click', (e) => {
+      if (c.getAttribute('aria-pressed') !== 'true') { e.preventDefault(); chon(c); }
+    });
+  });
+  if (canh[0]) chon(canh[0]);
+});
+
+/* Số đếm dần khi cuộn tới */
+{
+  const dem = new IntersectionObserver((ds) => ds.forEach((m) => {
+    if (!m.isIntersecting) return;
+    dem.unobserve(m.target);
+    const el = m.target, dich = +el.dataset.dem, duoi = el.dataset.duoi || '';
+    const t0 = performance.now();
+    const b = (t) => { const p = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(dich * (1 - Math.pow(1 - p, 3))) + duoi; if (p < 1) requestAnimationFrame(b); };
+    requestAnimationFrame(b);
+  }), { threshold: .4 });
+  document.querySelectorAll('[data-dem]').forEach((el) => dem.observe(el));
+}
+
+/* Nút tạm dừng chuyển động ở màn đầu */
+document.querySelectorAll('[data-dung-chuyen-dong]').forEach((n) => n.addEventListener('click', () => {
+  const dung = document.documentElement.classList.toggle('khong-chuyen-dong');
+  window.__dungDomDom = dung;
+  n.setAttribute('aria-pressed', dung);
+  n.textContent = dung ? '▶' : 'II';
+  n.setAttribute('aria-label', dung ? 'Tiếp tục chuyển động' : 'Tạm dừng chuyển động');
+}));
+
+/* ===== Tám nhánh Yoga ở màn đầu ===== */
+{
+  const vung = document.getElementById('thap-den');
+  const ds = vung ? [...vung.querySelectorAll('.nhanh')] : [];
+  if (ds.length) {
+    const nut = [...vung.querySelectorAll('.tam-chi [data-chi]')];
+    const mo = vung.querySelector('.tam-chi__mo');
+    const chon = (i) => {
+      ds.forEach((n, k) => n.classList.toggle('chon', k === i));
+      nut.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+      mo.textContent = i < 0 ? mo.dataset.macDinh : `${i + 1}. ${nut[i].querySelector('b').textContent} · ${nut[i].querySelector('small').textContent}: ${nut[i].dataset.mo}`;
+      mo.classList.remove('hien-lai'); void mo.offsetWidth; mo.classList.add('hien-lai');
+    };
+    nut.forEach((b, i) => b.addEventListener('click', () => chon(i)));
+    ds.forEach((n, i) => {
+      n.addEventListener('click', () => chon(i));
+      n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chon(i); } });
+    });
+    // Khi giữ nút thắp đèn: tám nhánh sáng dần theo hơi thở
+    const mt = vung.querySelector('.mat-troi');
+    const capNhat = () => {
+      const p = vung.classList.contains('da-thap') ? 1 : Math.min(1, Math.max(0, (parseFloat(mt.style.opacity) || .35) - .35) / .65);
+      ds.forEach((n, k) => n.classList.toggle('sang', p >= (k + 1) / 8 - .001));
+      requestAnimationFrame(capNhat);
+    };
+    requestAnimationFrame(capNhat);
+  }
+}
+
+/* ===== Về nhà: đảo nhỏ 8 cánh cổng, kéo để xoay ===== */
+{
+  const san = document.querySelector('[data-dao]');
+  const dl = document.getElementById('du-lieu-cong');
+  if (san && dl) {
+    const CONG = JSON.parse(dl.textContent);
+    const svg = san.querySelector('.dao__svg');
+    const lop = san.querySelector('.dao__ghim');
+    const W = 1000, H = 660, CX = 500, CY = 392, S = 270, T = 44;
+    let goc = 0.5, chonI = -1;
+    const hep = matchMedia('(max-width:640px)');
+    hep.addEventListener('change', () => ve());
+    const NS = 'http://www.w3.org/2000/svg';
+    const f = (n) => n.toFixed(1);
+    // cụm lá cố định
+    let hat = 7; const ngau = () => { hat = (hat * 9301 + 49297) % 233280; return hat / 233280; };
+    const la = Array.from({ length: 70 }, (_, k) => {
+      const lp = k < 34 ? 0 : k < 58 ? 1 : 2;
+      const a = ngau() * 6.283, rr = Math.sqrt(ngau());
+      return { x: Math.cos(a) * rr * (125 - lp * 25) + lp * 14, y: -185 + Math.sin(a) * rr * (58 - lp * 10) - lp * 8,
+        r: [22, 16, 9][lp] + ngau() * [16, 12, 6][lp], c: [['#14322A', '#183A2E', '#1C4232'], ['#24503A', '#2C5D40', '#33664A'], ['#5F8F5A', '#7FA86A', '#A9C86E']][lp][Math.floor(ngau() * 3)] };
+    });
+    const tanLa = la.map((l) => `<circle cx="${f(l.x)}" cy="${f(l.y)}" r="${f(l.r)}" fill="${l.c}"/>`).join('');
+    const ho = Array.from({ length: 28 }, (_, k) => { const a = k / 28 * 6.283; const r = .4 * (1 + .09 * Math.sin(3 * a) + .05 * Math.cos(5 * a)); return [.45 + Math.cos(a) * r, -.33 + Math.sin(a) * r]; });
+    const senHo = [[.3, -.25], [.62, -.45], [.52, -.08], [.25, -.55], [.72, -.22]];
+    const bui = [[.86, -.86], [-.88, -.86], [.88, .3], [-.9, .9], [.1, -.88]];
+
+    const P = (x, z, y = 0) => {
+      const c = Math.cos(goc), s = Math.sin(goc);
+      const xr = x * c - z * s, zr = x * s + z * c;
+      return { x: CX + xr * S, y: CY + zr * S * .5 - y, d: zr };
+    };
+    const da = (pts) => 'M' + pts.map((p) => `${f(p.x)},${f(p.y)}`).join(' L') + 'Z';
+
+    const CAY = `<g filter="url(#dLa)">${tanLa}</g>`;
+    const veCay = (p) => `<g transform="translate(${f(p.x)} ${f(p.y)})">
+      <ellipse rx="70" ry="14" fill="#000" opacity=".3"/>
+      <path d="M-20,2 C-40,8 -60,10 -78,18 M18,2 C40,8 58,12 74,20 M-6,4 C-10,12 -14,20 -22,28" stroke="#3A2414" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M-26,2 C-20,-40 -16,-90 -12,-140 C-30,-160 -55,-168 -80,-170 L-78,-178 C-50,-176 -26,-166 -10,-150 C-8,-172 -12,-196 -18,-216 L-8,-218 C2,-196 6,-172 4,-148 C20,-170 50,-182 84,-186 L86,-176 C56,-172 28,-158 14,-136 C16,-90 20,-40 30,2Z" fill="url(#dThan)"/>
+      <path d="M8,-130 C10,-90 14,-40 22,0" stroke="#D9AE76" stroke-opacity=".35" stroke-width="2" fill="none"/>
+      ${CAY}
+      <circle cx="0" cy="-268" r="30" fill="url(#dHao)"/><circle cx="0" cy="-268" r="12" fill="url(#dMT)"/></g>`;
+    const veNguoi = (p) => `<g transform="translate(${f(p.x)} ${f(p.y)})">
+      <ellipse rx="46" ry="9" fill="#000" opacity=".3"/>
+      <path d="M14,-108 A52,52 0 1,1 -14,-108" fill="none" stroke="#F4EDDF" stroke-opacity=".9" stroke-width="7" stroke-linecap="round" class="dao__vong"/>
+      <g transform="translate(0 -4) scale(1.45) translate(-60 -95)"><defs><linearGradient id="dSen0" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1E4466"/><stop offset="1" stop-color="#3F79A6"/></linearGradient><linearGradient id="dSen1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#BDB49E"/><stop offset="1" stop-color="#F3EEE2"/></linearGradient><linearGradient id="dSen2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3F7A3A"/><stop offset="1" stop-color="#7DB36A"/></linearGradient><linearGradient id="dSen3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#A8761F"/><stop offset="1" stop-color="#E6B957"/></linearGradient><linearGradient id="dSen4" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9E3424"/><stop offset="1" stop-color="#E0694A"/></linearGradient></defs><path d="M57.50,94.00 C50.14,96.42 39.10,93.03 32.77,86.77 C27.94,81.04 32.90,73.12 40.16,74.95 C48.56,77.89 56.45,86.33 57.50,94.00Z" fill="url(#dSen0)"/><path d="M62.50,94.00 C63.55,86.33 71.44,77.89 79.84,74.95 C87.10,73.12 92.06,81.04 87.23,86.77 C80.90,93.03 69.86,96.42 62.50,94.00Z" fill="url(#dSen1)"/><path d="M58.50,94.50 C50.27,92.66 41.41,83.16 38.47,73.59 C36.69,65.37 45.35,60.57 51.38,66.43 C57.94,74.00 61.30,86.55 58.50,94.50Z" fill="url(#dSen2)"/><path d="M61.50,94.50 C58.70,86.55 62.06,74.00 68.62,66.43 C74.65,60.57 83.31,65.37 81.53,73.59 C78.59,83.16 69.73,92.66 61.50,94.50Z" fill="url(#dSen3)"/><path d="M60.00,95.00 C52.65,88.60 48.98,74.20 51.39,63.00 C54.23,53.80 65.78,53.80 68.61,63.00 C71.03,74.20 67.35,88.60 60.00,95.00Z" fill="url(#dSen4)"/></g>
+      <path d="M-36,-2 C-34,-20 -21,-27 0,-27 C21,-27 34,-20 36,-2 C26,4 -26,4 -36,-2Z" fill="url(#dAo)"/>
+      <path d="M-17,-25 C-21,-46 -19,-62 -11,-72 C-5,-77 5,-77 11,-72 C19,-62 21,-46 17,-25Z" fill="url(#dAo)"/>
+      <path d="M0,-72 L0,-26" stroke="#2A140C" stroke-opacity=".45" stroke-width="1.5"/>
+      <rect x="-5" y="-84" width="10" height="12" rx="4" fill="#8E5A3B"/>
+      <ellipse cx="-11" cy="-93" rx="2.5" ry="4.5" fill="#9C6A47"/><ellipse cx="11" cy="-93" rx="2.5" ry="4.5" fill="#B98058"/>
+      <ellipse cx="0" cy="-95" rx="12" ry="14" fill="url(#dDau)"/></g>`;
+    const veCong = (p, i) => `<g class="cong3d${i === chonI ? ' chon' : ''}" data-i="${i}" transform="translate(${f(p.x)} ${f(p.y)})">
+      <ellipse rx="24" ry="5" fill="#000" opacity=".3"/>
+      <rect class="cong3d__anh" x="-11" y="-42" width="22" height="42" rx="2"/>
+      <rect x="-17" y="-44" width="6" height="44" fill="#7A4630"/><rect x="11" y="-44" width="6" height="44" fill="#5E321F"/>
+      <rect x="-22" y="-49" width="44" height="5" fill="#4A2A18"/>
+      <path d="M-30,-49 Q0,-60 30,-49 L26,-56 Q0,-68 -26,-56Z" fill="#1F4A35" stroke="#E1B65B" stroke-opacity=".8"/>
+      <line x1="0" y1="-64" x2="0" y2="-96" stroke="#F3D386" stroke-opacity=".7"/><circle cx="0" cy="-64" r="2.5" fill="#F3D386"/></g>`;
+    const veBui = (p) => `<g transform="translate(${f(p.x)} ${f(p.y)})"><ellipse rx="22" ry="5" fill="#000" opacity=".3"/><circle cx="-8" cy="-14" r="14" fill="#1C4232"/><circle cx="8" cy="-16" r="13" fill="#24503A"/><circle cx="2" cy="-26" r="11" fill="#3F6E43"/></g>`;
+
+    const DEFS = `<defs>
+      <linearGradient id="dThan" x1="0" x2="1"><stop offset="0" stop-color="#22150C"/><stop offset=".6" stop-color="#4A2F1C"/><stop offset="1" stop-color="#9A7048"/></linearGradient>
+      <linearGradient id="dCo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C5D40"/><stop offset="1" stop-color="#1A3D30"/></linearGradient>
+      <linearGradient id="dNuoc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E6B66"/><stop offset=".6" stop-color="#1F4A47"/><stop offset="1" stop-color="#C9A465" stop-opacity=".8"/></linearGradient>
+      <linearGradient id="dAo" x1="0" x2="1"><stop offset="0" stop-color="#3B1E13"/><stop offset=".6" stop-color="#5E321F"/><stop offset="1" stop-color="#9A5A37"/></linearGradient>
+      <radialGradient id="dDau" cx=".7" cy=".35" r=".8"><stop offset="0" stop-color="#E9B98C"/><stop offset=".6" stop-color="#A8714C"/><stop offset="1" stop-color="#6E4329"/></radialGradient>
+      <radialGradient id="dMT" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFF1C1"/><stop offset=".55" stop-color="#E1B65B"/><stop offset="1" stop-color="#9A6F22"/></radialGradient>
+      <radialGradient id="dHao"><stop offset="0" stop-color="#F3D386" stop-opacity=".7"/><stop offset="1" stop-color="#F3D386" stop-opacity="0"/></radialGradient>
+      <filter id="dLa" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="12"/></filter>
+    </defs>`;
+
+    const ve = () => {
+      const g = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+      const tren = g.map(([x, z]) => P(x, z));
+      let out = DEFS + `<ellipse cx="${CX}" cy="${CY + T + 40}" rx="${S * 1.5}" ry="${S * .42}" fill="#000" opacity=".4"/>`;
+      // mặt bên đá
+      g.forEach(([x, z], k) => {
+        const [x2, z2] = g[(k + 1) % 4];
+        const nx = (z2 - z) / 2, nz = -(x2 - x) / 2; // pháp tuyến ra ngoài
+        const c = Math.cos(goc), s = Math.sin(goc);
+        if (nx * s + nz * c <= 0) return;
+        const a = P(x, z), b = P(x2, z2);
+        const sang = nx * c - nz * s > 0;
+        out += `<path d="${da([a, b, { x: b.x, y: b.y + T }, { x: a.x, y: a.y + T }])}" fill="${sang ? '#CDB98C' : '#8A7550'}"/>`;
+        out += `<path d="M${f(a.x)},${f(a.y + T)} L${f(b.x)},${f(b.y + T)}" stroke="#E1B65B" stroke-opacity=".5"/>`;
+      });
+      out += `<path d="${da(tren)}" fill="#E9DDBF" stroke="#E1B65B" stroke-opacity=".8"/>`;
+      out += `<path d="${da(g.map(([x, z]) => P(x * .93, z * .93)))}" fill="url(#dCo)"/>`;
+      out += `<path d="${da(ho.map(([x, z]) => P(x, z)))}" fill="url(#dNuoc)" stroke="#9FC1B4" stroke-opacity=".5"/>`;
+      senHo.forEach(([x, z]) => { const p = P(x, z); out += `<ellipse cx="${f(p.x)}" cy="${f(p.y)}" rx="9" ry="3.5" fill="#4E7F4A"/><circle cx="${f(p.x + 2)}" cy="${f(p.y - 3)}" r="2.6" fill="#F0B8AE"/>`; });
+      // đá lát nối các cổng và dẫn vào người ngồi
+      const duong = CONG.map((c) => [c.x, c.z]).concat([[-.22, -.12]]);
+      for (let k = 0; k < duong.length - 1; k++) for (const t of [.33, .66]) {
+        const p = P(duong[k][0] + (duong[k + 1][0] - duong[k][0]) * t, duong[k][1] + (duong[k + 1][1] - duong[k][1]) * t);
+        out += `<ellipse cx="${f(p.x)}" cy="${f(p.y)}" rx="8" ry="3.5" fill="#EFE3C4" opacity=".85"/>`;
+      }
+      // vật đứng: xếp xa trước gần sau
+      const vat = [];
+      vat.push({ p: P(-.42, -.55), v: (p) => veCay(p) });
+      vat.push({ p: P(-.22, -.18), v: (p) => veNguoi(p) });
+      bui.forEach(([x, z]) => vat.push({ p: P(x, z), v: veBui }));
+      CONG.forEach((c, i) => vat.push({ p: P(c.x, c.z), v: (p) => veCong(p, i) }));
+      vat.sort((a, b) => a.p.d - b.p.d).forEach((o) => { out += o.v(o.p); });
+      const VB = hep.matches ? [90, 10, 820, 640] : [0, 0, W, H];
+      svg.setAttribute('viewBox', VB.join(' '));
+      san.style.aspectRatio = `${VB[2]}/${VB[3]}`;
+      svg.innerHTML = out;
+      // ghim số vàng (HTML)
+      CONG.forEach((c, i) => {
+        const p = P(c.x, c.z, 112);
+        const n = lop.children[i];
+        n.style.left = ((p.x - VB[0]) / VB[2] * 100) + '%'; n.style.top = ((p.y - VB[1]) / VB[3] * 100) + '%';
+        n.style.zIndex = Math.round(p.d * 100) + 200;
+      });
+    };
+    lop.innerHTML = CONG.map((c, i) => `<button type="button" class="ghim" data-cong="${i}" aria-label="Cánh cổng ${i + 1}: ${c.ten}">${String(i + 1).padStart(2, '0')}</button>`).join('');
+
+    const bienTen = document.querySelector('[data-bien-ten]'), bienNhan = document.querySelector('[data-bien-nhan]');
+    const menuCong = [...document.querySelectorAll('.dao__menu [data-cong]')];
+    const chon = (i) => {
+      chonI = i;
+      bienTen.textContent = `Cổng ${i + 1} · ${CONG[i].ten}`;
+      bienNhan.textContent = CONG[i].nhan;
+      document.querySelectorAll('[data-vao-cong]').forEach((a) => { a.href = `#cong-${i + 1}`; });
+      menuCong.forEach((a, k) => a.setAttribute('aria-current', k === i));
+      [...lop.children].forEach((b, k) => b.classList.toggle('chon', k === i));
+      document.querySelectorAll('.the-cong').forEach((t, k) => t.classList.toggle('chon', k === i));
+      ve();
+    };
+    lop.addEventListener('click', (e) => { const b = e.target.closest('[data-cong]'); if (b) chon(+b.dataset.cong); });
+    menuCong.forEach((a, i) => a.addEventListener('click', (e) => {
+      if (chonI !== i) { e.preventDefault(); chon(i); }
+    }));
+    svg.addEventListener('click', (e) => { const g = e.target.closest('.cong3d'); if (g) chon(+g.dataset.i); });
+
+    // kéo để xoay
+    let x0 = null, keo = 0;
+    san.addEventListener('pointerdown', (e) => { if (e.target.closest('.ghim')) return; x0 = e.clientX; keo = 0; try { san.setPointerCapture(e.pointerId); } catch {} });
+    san.addEventListener('pointermove', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = e.clientX; keo += Math.abs(dx);
+      goc -= dx * .006; ve();
+    });
+    ['pointerup', 'pointercancel'].forEach((ev) => san.addEventListener(ev, () => { x0 = null; }));
+    san.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { goc += .15; ve(); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { goc -= .15; ve(); e.preventDefault(); }
+    });
+    ve();
+    // mở thẳng một cổng khi địa chỉ có #cong-N
+    const m = location.hash.match(/^#cong-(\d)$/);
+    if (m) chon(+m[1] - 1);
+  }
+}
+
+/* ===== Về nhà (bản ảnh): 8 vòng sáng trên cây đồng bộ với 8 nút vàng ===== */
+{
+  const canh = document.querySelector('[data-canh-cong]');
+  const dl = document.getElementById('du-lieu-cong');
+  if (canh && dl) {
+    const CONG = JSON.parse(dl.textContent);
+    const nutAnh = [...canh.querySelectorAll('.vn-nut')];
+    const menuCong = [...document.querySelectorAll('.dao__menu [data-cong]')];
+    const bienTen = document.querySelector('[data-bien-ten]'), bienHop = document.querySelector('[data-bien-hop]');
+    const bienTom = document.querySelector('[data-bien-tom]');
+    let chonI = -1;
+    const chon = (i) => {
+      chonI = i;
+      bienTen.textContent = `Cánh cổng ${i + 1} · ${CONG[i].nhan} (${CONG[i].ten})`;
+      bienTom.textContent = CONG[i].tom;
+      bienHop.hidden = false;
+      document.querySelectorAll('[data-vao-cong]').forEach((a) => { a.href = `#cong-${i + 1}`; });
+      menuCong.forEach((a, k) => a.setAttribute('aria-current', k === i));
+      nutAnh.forEach((b, k) => { b.classList.toggle('chon', k === i); b.setAttribute('aria-pressed', k === i); });
+      canh.classList.add('co-chon');
+      document.querySelectorAll('.the-cong').forEach((t, k) => t.classList.toggle('chon', k === i));
+    };
+    const moThe = (i) => {
+      const the = document.getElementById(`cong-${i + 1}`);
+      const d = the && the.querySelector('details'); if (d) d.open = true;
+    };
+    nutAnh.forEach((b, i) => {
+      b.addEventListener('click', () => chon(i));
+      b.addEventListener('mouseenter', () => menuCong[i] && menuCong[i].classList.add('sang'));
+      b.addEventListener('mouseleave', () => menuCong[i] && menuCong[i].classList.remove('sang'));
+    });
+    menuCong.forEach((a, i) => {
+      a.addEventListener('click', (e) => { if (chonI !== i) { e.preventDefault(); chon(i); } else moThe(i); });
+      a.addEventListener('mouseenter', () => nutAnh[i].classList.add('sang'));
+      a.addEventListener('mouseleave', () => nutAnh[i].classList.remove('sang'));
+    });
+    document.querySelectorAll('[data-vao-cong]').forEach((a) => a.addEventListener('click', () => { if (chonI >= 0) moThe(chonI); }));
+    const m = location.hash.match(/^#cong-(\d)$/);
+    if (m) { chon(+m[1] - 1); moThe(+m[1] - 1); }
+  }
+}
+
+// Màn chuyển chương: chữ hiện dần khi tới, trôi nhẹ và mờ dần khi cuộn qua
+document.querySelectorAll('[data-chuong]').forEach((ch) => {
+  new IntersectionObserver((ds, o) => ds.forEach((m) => { if (m.isIntersecting) { ch.classList.add('mo'); o.disconnect(); } }), { threshold: 0.35 }).observe(ch);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let cho = false;
+  const tinh = () => {
+    cho = false;
+    const r = ch.getBoundingClientRect();
+    const t = Math.min(1, Math.max(0, -r.top / (r.height * 0.8)));
+    ch.style.setProperty('--troi', t.toFixed(3));
+  };
+  addEventListener('scroll', () => { if (!cho) { cho = true; requestAnimationFrame(tinh); } }, { passive: true });
+  tinh();
+});
+
+// Thư viện tỉnh thức: lọc theo góc và tìm theo chữ (không cần máy chủ)
+document.querySelectorAll('[data-thu-vien]').forEach((tv) => {
+  const bai = [...tv.querySelectorAll('.tv-bai')];
+  const tim = tv.querySelector('[data-tv-tim]');
+  const trong = tv.querySelector('[data-tv-trong]');
+  const bo = (x) => x.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase();
+  let goc = '';
+  const loc = () => {
+    const q = bo(tim.value.trim());
+    let con = 0;
+    bai.forEach((b) => {
+      const hien = (!goc || b.dataset.goc === goc) && (!q || bo(b.textContent).includes(q));
+      b.hidden = !hien; if (hien) { con++; b.classList.add('da-hien'); }
+    });
+    trong.hidden = con > 0;
+  };
+  tv.querySelectorAll('[data-tv-goc]').forEach((n) => n.addEventListener('click', () => {
+    goc = n.dataset.tvGoc;
+    tv.querySelectorAll('[data-tv-goc]').forEach((m) => m.setAttribute('aria-pressed', String(m === n)));
+    loc();
+  }));
+  tim.addEventListener('input', loc);
+});
+
+// Thanh chuyên mục Tỉnh Thức: cuộn sẵn tới mục đang xem (điện thoại)
+document.querySelectorAll('.tt-nav [aria-current=page]').forEach((a) => {
+  const k = a.parentElement; k.scrollLeft = a.offsetLeft - (k.clientWidth - a.offsetWidth) / 2;
+});
