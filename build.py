@@ -909,16 +909,7 @@ home = f'''
   </div>
 </section>
 
-<section class="muc dai-phu" style="padding-top:clamp(60px,8vw,100px)">
-  <div class="khung">
-    <div class="dau-hang hien-dan">
-      <div><p class="so-muc"><b>08</b><i></i>Bài viết</p><h2 class="chu-vua">Đọc chậm, thở sâu</h2></div>
-      <a class="nut vien" href="tinh-thuc/thu-vien.html">Vào thư viện →</a>
-    </div>
-    <div class="luoi luoi-3" style="margin-top:20px">{the_bai()}</div>
-  </div>
-</section>
-
+<!-- Mục 08 Bài viết đã bỏ khỏi trang chủ (Thầy, 03/12/2026 22:16); bài viết chuyển về Cộng đồng. -->
 <p class="cau-noi">Hiểu để thương mình · Thực hành để chuyển hóa · Sống để trở về.</p>
 '''
 
