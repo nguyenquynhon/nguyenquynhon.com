@@ -1042,30 +1042,7 @@ def buoc_tiep(so_ke, goc='../', loi=''):
 
 
 # ---------- Trang tổng quan ----------
-tinh_thuc = f'''
-{chuong_dau('·', 'Tỉnh Thức', 'Tỉnh Thức', 'Sức khỏe bắt đầu từ sự hiểu mình.', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức')}
-{duong_tt('', 'tq')}
-<section class="muc"><div class="khung tt-doc hien-dan">
-  <p>Sức khỏe không chỉ là điều chúng ta tìm kiếm khi đau ốm. Đó còn là cách chúng ta lắng nghe cơ thể, chăm sóc tâm trí, điều chỉnh lối sống và chủ động nuôi dưỡng sức khỏe mỗi ngày.</p>
-  <p>Sức khỏe Tỉnh thức Việt hướng mỗi người trở về với những điều căn bản: hiểu mình, biết chăm sóc và sống hài hòa với tự nhiên.</p>
-</div></section>
-<section class="muc dai-phu" style="padding-top:clamp(50px,7vw,90px)"><div class="khung">
-  {tieu_muc('·', 'Con đường', 'Hiểu · Ngộ · Hành · Thức', 'Bốn bước nhỏ, đi lại nhiều lần trong đời sống hằng ngày. Không phải cấp bậc, cũng không phải trạng thái đặc biệt.', lop='chu-vua', sen=False)}
-  <ol class="tt-buoc">{''.join(f'<li class="hien-dan"><a href="{h}"><b>{t}</b><span>{m}</span></a></li>' for t, m, h in TT_BUOC)}</ol>
-</div></section>
-<section class="muc"><div class="khung">
-  {tieu_muc('·', 'Năm chuyên mục', 'Bắt đầu từ đâu cũng được', lop='chu-vua', sen=False)}
-  <div class="tt-the">{''.join(f'<a class="the anh-tren hien-dan" href="{h}"><img src="assets/img/{a}" alt="" loading="lazy" width="600" height="400"><div class="than"><span class="so">{s} · {b}</span><h3>{t}</h3><p>{m}</p><span class="kham-pha">Khám phá →</span></div></a>' for s, t, h, b, m, a in TT_TRANG)}</div>
-</div></section>
-<section class="muc" style="padding-top:0"><div class="khung" style="max-width:760px">{khung_le("""<div class="trich hien-dan"><p class="nho">Một việc nhỏ hôm nay</p>
-  <blockquote>Dừng lại một phút. Hít vào 4 nhịp, thở ra 6 nhịp, sáu lần.</blockquote>
-  <div class="nhom-nut" style="justify-content:center;margin-top:20px"><a href="#" class="nut" data-mo-tho>Thở cùng tôi 1 phút</a><a class="nut vien" href="tinh-thuc/mot-ngay.html">Xem một ngày tỉnh thức</a></div></div>""")}</div></section>
-<section class="muc" style="padding-top:0"><div class="khung tt-doc hien-dan">
-  <p class="so-muc"><b>05</b><i></i>Lời cam kết</p>
-  <p class="mo">Trung thực trong chia sẻ · Tôn trọng khoa học và y đạo · Không tạo sự lệ thuộc · Không thay thế y khoa · Lấy con người làm gốc.</p>
-  <p><a href="tinh-thuc/loi-cam-ket.html">Đọc lời cam kết đầy đủ →</a></p>
-</div></section>
-'''
+# (trang tổng quan Tỉnh Thức nay dựng ở cuối file, sau BA_LOI, BUOI, BO_TH, CAM_KET)
 
 # ---------- 01 Triết lý ----------
 BA_LOI = [('Hiểu mình', 'Hiểu cơ thể, cảm xúc, thói quen, giới hạn và nhu cầu của bản thân.', 'Hôm nay cơ thể và tâm trí tôi đang như thế nào?'),
@@ -1389,6 +1366,57 @@ bai_mau = '''
   <p>Trước một cuộc gọi khó, sau khi đọc một tin làm bạn lo, khi nằm mãi không ngủ được, hoặc đơn giản là giữa hai việc trong ngày. Một phút ngắn ngủi ấy là lúc bạn trở về nhà.</p>
   <p class="mo">Bạn muốn thực hành đều đặn cùng cộng đồng? Mời bạn ghé <a href="../thuc-hanh.html">Thực hành</a> hoặc vào cộng đồng trên Connecty.</p>
 </div></article>
+'''
+
+# ---------- Trang tổng quan Tỉnh Thức · 6 phần theo 6 mục tiêu Thầy đặt (03/12/2026) ----------
+HOI_VAI_TRO = ['Hôm nay cơ thể tôi đang nói điều gì?', 'Thói quen nào đang giúp tôi, thói quen nào đang làm tôi mệt?', 'Một việc nhỏ nào tôi có thể tự làm cho mình ngay hôm nay?']
+_VIEC_NHO = khung_le('''<div class="trich hien-dan"><blockquote>Dừng lại một phút. Hít vào 4 nhịp, thở ra 6 nhịp, sáu lần.</blockquote>
+  <div class="nhom-nut" style="justify-content:center;margin-top:20px"><a href="#" class="nut" data-mo-tho>Thở cùng tôi 1 phút</a></div></div>''')
+tinh_thuc = f'''
+{chuong_dau('·', 'Tỉnh Thức', 'Tỉnh Thức', 'Sức khỏe bắt đầu từ sự hiểu mình.', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức')}
+{duong_tt('', 'tq')}
+<section class="muc tt-phan" id="la-gi"><div class="khung">
+  {tieu_muc('01', 'Sức khỏe tỉnh thức', 'Sức khỏe tỉnh thức là gì?', lop='chu-vua', sen=False)}
+  <div class="tt-doc hien-dan">
+    <p>Sức khỏe không chỉ là điều chúng ta tìm kiếm khi đau ốm. Đó còn là cách chúng ta lắng nghe cơ thể, chăm sóc tâm trí, điều chỉnh lối sống và chủ động nuôi dưỡng sức khỏe mỗi ngày.</p>
+    <p>Sức khỏe Tỉnh thức Việt hướng mỗi người trở về với những điều căn bản: hiểu mình, biết chăm sóc và sống hài hòa với tự nhiên.</p>
+  </div>
+  <div class="tt-ba-loi">{''.join(f'<div class="hien-dan"><b>{t}</b><p>{m}</p><small>{h}</small></div>' for t, m, h in BA_LOI)}</div>
+</div></section>
+<section class="muc tt-phan dai-phu" id="vai-tro"><div class="khung tt-doc">
+  {tieu_muc('02', 'Vai trò của bạn', 'Người chăm sóc bạn mỗi ngày là chính bạn', lop='chu-vua', sen=False)}
+  <p class="hien-dan">Người thầy thuốc, người hướng dẫn có thể đồng hành một đoạn đường. Nhưng những bữa ăn, giấc ngủ, hơi thở và thói quen mỗi ngày là do chính bạn lựa chọn. Tỉnh thức bắt đầu khi mình chịu dừng lại và hỏi:</p>
+  <ul class="tt-hoi-ds hien-dan">{''.join(f'<li>{x}</li>' for x in HOI_VAI_TRO)}</ul>
+  <p class="hien-dan"><a href="ve-nha.html">Hỏi thăm mình bằng năm câu tự soi ở Về Nhà →</a></p>
+</div></section>
+<section class="muc tt-phan" id="viec-nho"><div class="khung">
+  {tieu_muc('03', 'Bắt đầu từ việc nhỏ', 'Một việc nhỏ hôm nay', 'Không cần thay đổi cuộc sống quá lớn.', lop='chu-vua', sen=False)}
+  <div style="max-width:760px;margin:0 auto">{_VIEC_NHO}</div>
+  <div class="tt-ba-buoi">{''.join(f'<a class="hien-dan" href="tinh-thuc/mot-ngay.html"><small>{b} · {g}</small><b>{t}</b><span>{ds[0]}</span></a>' for b, t, g, ds in BUOI)}</div>
+</div></section>
+<section class="muc tt-phan dai-phu" id="he-thong"><div class="khung">
+  {tieu_muc('04', 'Học có hệ thống', 'Hiểu · Ngộ · Hành · Thức', 'Bốn bước nhỏ, đi lại nhiều lần trong đời sống hằng ngày. Không phải cấp bậc giác ngộ, cũng không phải trạng thái tâm linh đặc biệt.', lop='chu-vua', sen=False)}
+  <ol class="tt-buoc">{''.join(f'<li class="hien-dan"><a href="{h}"><b>{t}</b><span>{m}</span></a></li>' for t, m, h in TT_BUOC)}</ol>
+  <div class="tt-the" style="margin-top:clamp(36px,5vw,60px)">{''.join(f'<a class="the anh-tren hien-dan" href="{h}"><img src="assets/img/{a}" alt="" loading="lazy" width="600" height="400"><div class="than"><span class="so">{s} · {b}</span><h3>{t}</h3><p>{m}</p><span class="kham-pha">Khám phá →</span></div></a>' for s, t, h, b, m, a in TT_TRANG)}</div>
+</div></section>
+<section class="muc tt-phan" id="giu-thoi-quen"><div class="khung tt-doc">
+  {tieu_muc('05', 'Giữ thói quen', 'Bảy ngày, mỗi ngày một việc nhỏ', 'Đánh dấu khi bạn đã làm. Dấu chỉ lưu trên máy của bạn, không gửi đi đâu.', lop='chu-vua', sen=False)}
+  <div class="chuoi-7 hien-dan" data-chuoi-7>
+    <ol>{''.join(f'<li><span>{i}</span></li>' for i in range(1, 8))}</ol>
+    <button type="button" class="nut" data-danh-dau>Hôm nay tôi đã làm một việc nhỏ</button>
+    <p class="chuoi-7__loi" aria-live="polite"></p>
+  </div>
+  <div class="tt-lo-trinh hien-dan">{''.join(f'<span>{x} {DANG_BS}</span>' for x in BO_TH)}</div>
+</div></section>
+<section class="muc tt-phan dai-phu" id="dong-hanh"><div class="khung tt-doc">
+  {tieu_muc('06', 'Đồng hành', 'Đi cùng nhau, tôn trọng và chân thành', lop='chu-vua', sen=False)}
+  <p class="mo hien-dan">{' · '.join(t for t, _ in CAM_KET)}.</p>
+  <p class="hien-dan"><a href="tinh-thuc/loi-cam-ket.html">Đọc lời cam kết đầy đủ →</a></p>
+  <div class="nhom-nut hien-dan" style="justify-content:center;margin-top:22px">
+    <a class="nut" href="{CONNECTY}" target="_blank" rel="noopener">Vào Học viện trên Connecty</a>
+    <a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi Quý Nhơn qua Zalo</a>
+  </div>
+</div></section>
 '''
 
 # ---------- Trang Hành trình của Quý Nhơn (nút "Đọc hành trình" ở Lời mở, Thầy 03/12/2026) ----------

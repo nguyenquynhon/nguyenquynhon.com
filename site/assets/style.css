@@ -950,3 +950,28 @@ a.the:hover{border-color:var(--soi-vang);transform:translateY(-3px);color:var(--
 .bon-cua__ghi{max-width:640px;margin:26px auto 0;text-align:center;font-size:13.5px;color:var(--mo)}
 @media (max-width:860px){.bon-cua{grid-template-columns:1fr 1fr}}
 @media (max-width:420px){.cua a{padding:28px 12px 20px}.cua__ten{font-size:30px}.cua__y{font-size:13px}}
+
+/* ===== Tỉnh Thức tổng quan · 6 phần (03/12/2026) ===== */
+.tt-phan .tieu-muc{margin-bottom:clamp(22px,3vw,36px)}
+.tt-ba-loi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(26px,3vw,40px)}
+.tt-ba-loi>div{padding:22px 22px 20px;border:1px solid var(--soi-vang);border-radius:14px;background:linear-gradient(180deg,rgba(225,182,91,.06),transparent)}
+.tt-ba-loi b{display:block;font:500 clamp(24px,2.2vw,30px)/1.1 var(--serif);color:var(--vang-2)}
+.tt-ba-loi p{margin:10px 0 12px;font-size:14.5px;color:var(--chu)}
+.tt-ba-loi small{display:block;font:italic 400 16px/1.45 var(--serif);color:var(--mo)}
+.tt-hoi-ds{list-style:none;margin:18px 0 20px;padding:0;display:grid;gap:10px}
+.tt-hoi-ds li{padding:12px 18px;border-left:2px solid var(--vang);background:linear-gradient(90deg,rgba(225,182,91,.07),transparent);font:italic 400 clamp(18px,1.6vw,21px)/1.45 var(--serif)}
+.tt-ba-buoi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.tt-ba-buoi a{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid var(--soi);border-radius:12px;text-decoration:none;color:var(--chu);transition:border-color .3s}
+.tt-ba-buoi a:hover{border-color:var(--vang)}
+.tt-ba-buoi small{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--vang)}
+.tt-ba-buoi b{font:500 22px/1.2 var(--serif)}
+.tt-ba-buoi span{font-size:14px;color:var(--mo)}
+.chuoi-7{text-align:center;padding:24px 18px;border:1px solid var(--soi-vang);border-radius:16px}
+.chuoi-7 ol{list-style:none;margin:0 0 20px;padding:0;display:flex;justify-content:center;gap:clamp(8px,1.6vw,14px);flex-wrap:wrap}
+.chuoi-7 li span{display:grid;place-items:center;width:clamp(36px,5vw,46px);aspect-ratio:1;border-radius:50%;border:1px solid var(--soi-vang);font:500 18px/1 var(--serif);color:var(--mo);transition:all .4s}
+.chuoi-7 li.xong span{background:radial-gradient(circle,#F6DFA0,#C9A45A);color:#071011;border-color:transparent}
+.chuoi-7__loi{margin:14px 0 0;min-height:1.4em;font:italic 400 18px/1.4 var(--serif);color:var(--vang-2)}
+.tt-lo-trinh{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.tt-lo-trinh>span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--soi);border-radius:999px;font-size:13.5px}
+@media (max-width:760px){.tt-ba-loi,.tt-ba-buoi{grid-template-columns:1fr}}
+.tt-phan .tieu-muc h2{font-size:clamp(28px,3.4vw,46px)}

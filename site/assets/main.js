@@ -630,3 +630,25 @@ document.querySelectorAll('[data-chon-ct]').forEach((a) => a.addEventListener('c
     muc.prepend(lop);
   }
 }
+
+/* ===== Tỉnh Thức · chuỗi 7 ngày (chỉ lưu trên máy khách) ===== */
+document.querySelectorAll('[data-chuoi-7]').forEach((k) => {
+  const KHOA = 'chuoi-7-ngay';
+  const homNay = () => new Date().toISOString().slice(0, 10);
+  const doc = () => { try { return JSON.parse(localStorage.getItem(KHOA) || '[]'); } catch { return []; } };
+  const ghi = (d) => { try { localStorage.setItem(KHOA, JSON.stringify(d)); } catch {} };
+  const o = [...k.querySelectorAll('li')], nut = k.querySelector('[data-danh-dau]'), loi = k.querySelector('.chuoi-7__loi');
+  const ve = () => {
+    const d = doc();
+    o.forEach((li, i) => li.classList.toggle('xong', i < d.length));
+    const xong = d.includes(homNay());
+    nut.disabled = xong;
+    loi.textContent = d.length >= 7 ? 'Bạn đã đi trọn bảy ngày. Cứ nhẹ nhàng đi tiếp nhé.' : xong ? `Hôm nay đã xong. Hẹn bạn ngày mai (${d.length}/7).` : '';
+  };
+  nut.addEventListener('click', () => {
+    let d = doc(); if (d.length >= 7) d = [];
+    if (!d.includes(homNay())) d.push(homNay());
+    ghi(d); ve();
+  });
+  ve();
+});
