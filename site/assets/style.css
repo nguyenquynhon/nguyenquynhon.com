@@ -975,3 +975,4 @@ a.the:hover{border-color:var(--soi-vang);transform:translateY(-3px);color:var(--
 .tt-lo-trinh>span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--soi);border-radius:999px;font-size:13.5px}
 @media (max-width:760px){.tt-ba-loi,.tt-ba-buoi{grid-template-columns:1fr}}
 .tt-phan .tieu-muc h2{font-size:clamp(28px,3.4vw,46px)}
+.tt-cam-ket h2{display:block;margin:0 0 6px;font:600 15px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--chu)}

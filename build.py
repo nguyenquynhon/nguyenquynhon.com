@@ -1,7 +1,9 @@
 # Tạo các trang HTML cho nguyenquynhon.com từ một khuôn chung (bản 2, bố cục học theo nhịp chuahunglong.com).
 # Chạy: python3 build.py  → các file .html nằm trong thư mục site/
 # Sửa chữ trong file này rồi chạy lại. Không sửa tay file .html, vì lần chạy sau sẽ ghi đè.
+import json
 import pathlib
+import re
 
 SITE = pathlib.Path(__file__).parent / 'site'
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -9,6 +11,22 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 CONNECTY = 'https://connecty.vn/com/459/discussion'
 CONNECTY_HOC = 'https://connecty.vn/com/459/learning'
 ZALO = 'https://zalo.me/0915472315'
+# Địa chỉ web: đang dùng tên miền tạm của Cloudflare. Khi gắn nguyenquynhon.com chỉ cần đổi dòng này rồi chạy lại build.py.
+WEB = 'https://nguyenquynhon-com.nguyenquynhon.workers.dev'
+# Mô tả ảnh (alt) cho máy đọc và Google; ảnh nào có trong đây sẽ tự được điền alt.
+ALT_ANH = {
+    'chap-tay.jpg': 'Quý Nhơn áo trắng ngồi thiền, hai tay đặt trên gối, bên bình hoa ly trắng',
+    'thien-ao-nau.jpg': 'Quý Nhơn áo tràng nâu ngồi thiền bên bình sen hồng',
+    'bang-day.jpg': 'Quý Nhơn áo tràng nâu giơ tay ấn quyết trong làn khói hương',
+    'ban-tay.jpg': 'Quý Nhơn áo tràng nâu lần tràng hạt bên bàn trà',
+    'cham-soc-vai.jpg': 'Quý Nhơn hướng dẫn học viên thực hành xoa bóp lưng trong lớp học',
+}
+# Ảnh chia sẻ (Open Graph) riêng cho từng trang; trang không có trong đây dùng ảnh chân dung Lời mở.
+ANH_OG = {'tinh-thuc.html': 'chap-tay.jpg', 'tinh-thuc/triet-ly.html': 'chap-tay.jpg', 'tinh-thuc/den-minh-tam.html': 'thien-ao-nau.jpg',
+          'tinh-thuc/mot-ngay.html': 'bang-day.jpg', 'tinh-thuc/thu-vien.html': 'ban-tay.jpg', 'tinh-thuc/loi-cam-ket.html': 'cham-soc-vai.jpg'}
+# Đường dẫn "breadcrumb" cho máy tìm kiếm
+TEN_SEO = {'tinh-thuc.html': 'Tỉnh Thức', 'tinh-thuc/triet-ly.html': 'Triết lý', 'tinh-thuc/den-minh-tam.html': 'Đèn Minh Tâm',
+            'tinh-thuc/mot-ngay.html': 'Một ngày tỉnh thức', 'tinh-thuc/thu-vien.html': 'Thư viện tỉnh thức', 'tinh-thuc/loi-cam-ket.html': 'Lời cam kết'}
 GPHN = '802/QNG-GPHN'
 
 # Menu chính: 5 mục, giống nhịp 4–5 mục của trang mẫu
@@ -28,7 +46,30 @@ def tieu_muc(so, nhan, tieu_de, phu='', lop='chu-lon', trai=False, sen=True):
             + (f'<p class="nghieng">{phu}</p>' if phu else '') + '</header>')
 
 
+def schema_trang(ten, tieu_de, mo_ta, url):
+    """JSON-LD cho máy tìm kiếm: trang Tỉnh Thức có WebPage + BreadcrumbList."""
+    if ten not in TEN_SEO:
+        return ''
+    buoc = [('Trang chủ', WEB + '/')] + [(TEN_SEO['tinh-thuc.html'], WEB + '/tinh-thuc.html')]
+    if ten != 'tinh-thuc.html':
+        buoc.append((TEN_SEO[ten], url))
+    du_lieu = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'CollectionPage' if ten in ('tinh-thuc.html', 'tinh-thuc/thu-vien.html') else 'WebPage', '@id': url + '#trang', 'url': url, 'name': tieu_de, 'description': mo_ta, 'inLanguage': 'vi',
+         'isPartOf': {'@type': 'WebSite', 'name': 'Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt', 'url': WEB + '/'},
+         'author': {'@type': 'Person', 'name': 'Nguyễn Quý Nhơn', 'alternateName': 'Đức Nghiêm Trí'},
+         'about': ['Sức khỏe tỉnh thức', 'Chăm sóc sức khỏe chủ động', 'Sức khỏe tự nhiên']},
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(buoc)]}]}
+    return '<script type="application/ld+json">' + json.dumps(du_lieu, ensure_ascii=False) + '</script>'
+
+
+def dien_alt(html):
+    """Điền alt cho ảnh có mô tả trong ALT_ANH (chỉ thay alt đang để trống)."""
+    return re.sub(r'(src="[^"]*assets/img/([^"/]+)"[^>]*?)alt=""', lambda m: m.group(1) + f'alt="{ALT_ANH[m.group(2)]}"' if m.group(2) in ALT_ANH else m.group(0), html)
+
+
 def trang(ten, tieu_de, mo_ta, than, goc=''):
+    url = f"{WEB}/{'' if ten == 'index.html' else ten}"
+    than = dien_alt(than)
     menu = ''.join(f'<li><a href="{goc}{h}"{" aria-current=page" if h == ten else ""}>{t}</a></li>' for h, t in MENU)
     kham_pha = ''.join(f'<li><a href="{goc}{h}">{t}</a></li>' for h, t in KHAM_PHA)
     return f'''<!doctype html>
@@ -38,9 +79,16 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{tieu_de}</title>
 <meta name="description" content="{mo_ta}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="{'website' if ten == 'index.html' else 'article'}">
+<meta property="og:site_name" content="Đức Nghiêm Trí">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="{url}">
 <meta property="og:title" content="{tieu_de}">
 <meta property="og:description" content="{mo_ta}">
-<meta property="og:image" content="{goc}assets/img/nguyen-quy-nhon-duc-nghiem-tri-1080.jpg">
+<meta property="og:image" content="{WEB}/assets/img/{ANH_OG.get(ten, 'nguyen-quy-nhon-duc-nghiem-tri-1080.jpg')}">
+<meta name="twitter:card" content="summary_large_image">
+{schema_trang(ten, tieu_de, mo_ta, url)}
 <meta name="theme-color" content="#071011">
 <link rel="icon" href="{goc}assets/favicon.png">
 <link rel="apple-touch-icon" href="{goc}assets/apple-touch-icon.png">
@@ -1197,7 +1245,7 @@ loi_cam_ket = f'''
 <section class="muc"><div class="khung tt-doc hien-dan">
   <p>Tôi tin rằng mỗi người đều cần được tôn trọng, lắng nghe và trao cơ hội để hiểu rõ hơn về sức khỏe của chính mình.</p>
   <p>Vì vậy, tôi nguyện giữ những nguyên tắc:</p>
-  <ol class="tt-cam-ket">{''.join(f'<li><b>{t}</b><span>{m}</span></li>' for t, m in CAM_KET)}</ol>
+  <ol class="tt-cam-ket">{''.join(f'<li><h2>{t}</h2><span>{m}</span></li>' for t, m in CAM_KET)}</ol>
 </div></section>
 <section class="muc" style="padding-top:0"><div class="khung" style="max-width:820px">{khung_le("""<div class="trich hien-dan">
   <blockquote>Tôi không mong trở thành người quyết định sức khỏe thay bạn. Tôi mong được đồng hành để bạn hiểu mình hơn, biết chăm sóc mình tốt hơn và sống tỉnh thức hơn mỗi ngày.</blockquote>
@@ -1442,11 +1490,11 @@ PAGES = [
     ('hanh-trinh.html', 'Hành trình của Quý Nhơn · Đức Nghiêm Trí', 'Hành trình của Quý Nhơn (Đức Nghiêm Trí): từ người kỹ sư từng bị đau bệnh đến người thực hành và chia sẻ Sức khỏe Tỉnh thức.', hanh_trinh, ''),
     ('index.html', 'Đức Nghiêm Trí · Sức khỏe tỉnh thức Việt', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí): hơn 7 năm thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', home, ''),
     ('ve-nha.html', 'Về nhà · Đức Nghiêm Trí', 'Tám cánh cổng quay về ngôi nhà thân xác này: Bát chi Yoga, một phút thở và năm câu tự soi.', ve_nha, ''),
-    ('tinh-thuc.html', 'Tỉnh Thức · Sức khỏe tỉnh thức · Đức Nghiêm Trí', 'Sức khỏe bắt đầu từ sự hiểu mình. Triết lý Sức khỏe Tỉnh thức Việt, Đèn Minh Tâm, một ngày tỉnh thức, thư viện và lời cam kết của Quý Nhơn.', tinh_thuc, ''),
-    ('tinh-thuc/triet-ly.html', 'Triết lý Sức khỏe Tỉnh thức Việt · Đức Nghiêm Trí', 'Ba lời nhắc Hiểu mình, Biết chăm sóc, Sống tỉnh thức và bốn trụ cột: tâm tỉnh thức, vận động dưỡng sinh, ăn uống cân bằng, chăm sóc YHCT.', triet_ly, '../'),
-    ('tinh-thuc/den-minh-tam.html', 'Đèn Minh Tâm · Góc nhìn văn hóa, tâm linh · Đức Nghiêm Trí', 'Suy ngẫm về văn hóa phương Đông, thiền trong đời sống và nhân sinh. Góc nhìn văn hóa, không phải kết luận khoa học.', den_minh_tam_trang, '../'),
-    ('tinh-thuc/mot-ngay.html', 'Một ngày tỉnh thức · Tự chăm sóc sức khỏe tại nhà · Đức Nghiêm Trí', 'Những việc nhỏ buổi sáng, trưa, tối để chủ động chăm sóc sức khỏe tại nhà: hơi thở, vận động nhẹ, ăn chậm, nghỉ ngơi.', mot_ngay, '../'),
-    ('tinh-thuc/thu-vien.html', 'Thư viện tỉnh thức · Đức Nghiêm Trí', 'Bài viết, bài thiền, sách và tài liệu về sức khỏe tự nhiên, Yoga trị liệu, dưỡng sinh và Y học cổ truyền.', thu_vien, '../'),
+    ('tinh-thuc.html', 'Sức khỏe tỉnh thức · Tự chăm sóc sức khỏe · Đức Nghiêm Trí', 'Sức khỏe tỉnh thức là gì và bắt đầu từ đâu: hiểu mình, chăm sóc sức khỏe chủ động bằng những việc nhỏ mỗi ngày, học có hệ thống cùng Quý Nhơn.', tinh_thuc, ''),
+    ('tinh-thuc/triet-ly.html', 'Triết lý Sức khỏe Tỉnh thức Việt · Đức Nghiêm Trí', 'Ba lời nhắc Hiểu mình, Biết chăm sóc, Sống tỉnh thức và bốn trụ cột: tâm tỉnh thức, vận động dưỡng sinh, ăn uống cân bằng, chăm sóc Y học cổ truyền.', triet_ly, '../'),
+    ('tinh-thuc/den-minh-tam.html', 'Đèn Minh Tâm · Thiền và đời sống · Đức Nghiêm Trí', 'Góc suy ngẫm về văn hóa phương Đông, thiền và hơi thở trong đời sống, nhân sinh. Góc nhìn văn hóa · tâm linh, không phải kết luận khoa học.', den_minh_tam_trang, '../'),
+    ('tinh-thuc/mot-ngay.html', 'Một ngày tỉnh thức · Tự chăm sóc tại nhà · Đức Nghiêm Trí', 'Những việc nhỏ buổi sáng, trưa, tối để chủ động chăm sóc sức khỏe tại nhà: hơi thở, vận động nhẹ, ăn chậm, nghỉ ngơi.', mot_ngay, '../'),
+    ('tinh-thuc/thu-vien.html', 'Thư viện tỉnh thức · Sức khỏe tự nhiên · Đức Nghiêm Trí', 'Bài viết, bài thiền, sách và tài liệu về sức khỏe tự nhiên, Yoga trị liệu, dưỡng sinh, Y học cổ truyền, thiền và hơi thở. Học dần, đọc lâu.', thu_vien, '../'),
     ('tinh-thuc/loi-cam-ket.html', 'Lời cam kết của Quý Nhơn · Đức Nghiêm Trí', 'Năm nguyên tắc: trung thực, tôn trọng khoa học và y đạo, không tạo lệ thuộc, không thay thế y khoa, lấy con người làm gốc.', loi_cam_ket, '../'),
     ('y-dao.html', 'Y đạo · Đức Nghiêm Trí', 'Triết lý Sức khỏe Tỉnh thức, bốn trụ cột, phương pháp và nền tảng chuyên môn.', y_dao, ''),
     ('thuc-hanh.html', 'Đào tạo Yoga trị liệu, xoa bóp ấn huyệt, workshop · Đức Nghiêm Trí', 'Đào tạo huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, workshop tự chăm sóc, đạo tràng và học trực tuyến cùng Quý Nhơn.', thuc_hanh, ''),
@@ -1461,3 +1509,9 @@ if __name__ == '__main__':
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(trang(ten, td, mt, than, goc), encoding='utf-8')
         print('đã tạo', ten)
+    # Sơ đồ trang cho Google (bỏ trang chuyển hướng bai-viet.html)
+    ds = [t for t, *_ in PAGES if t != 'bai-viet.html']
+    (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + ''.join(f"  <url><loc>{WEB}/{'' if t == 'index.html' else t}</loc></url>\n" for t in ds) + '</urlset>\n', encoding='utf-8')
+    (SITE / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {WEB}/sitemap.xml\n', encoding='utf-8')
+    print('đã tạo sitemap.xml, robots.txt')
