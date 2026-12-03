@@ -1,0 +1,6 @@
+// Cấu hình Cloudflare: web tĩnh, lấy các trang trong thư mục site/
+{
+  "name": "nguyenquynhon-com",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site" }
+}
