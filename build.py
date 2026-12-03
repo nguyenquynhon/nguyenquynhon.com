@@ -144,7 +144,7 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
       </div>
       <div>
         <h4>Khám phá</h4>
-        <ul>{kham_pha}<li><a href="{CONNECTY}" target="_blank" rel="noopener">Học viện trên Connecty <i>↗</i></a></li></ul>
+        <ul>{kham_pha}<li><a href="{goc}dang-nhap.html">Cổng thành viên <i>↗</i></a></li></ul>
       </div>
     </div>
     <p class="chan2__dem" data-luot-xem hidden><span>Lượt truy cập</span> <b></b></p>
@@ -705,7 +705,7 @@ CANH = [
     ('Vận động dưỡng sinh', 'Trụ cột 2', 'bang-day.jpg', 'Yoga trị liệu, khí công, điều hòa hơi thở. Vận động vừa sức để thân thể mềm mại và linh hoạt.', 'thuc-hanh.html', 'Xem lớp thực hành →'),
     ('Ăn uống cân bằng', 'Trụ cột 3', 'ban-tay.jpg', 'Ăn thuận tự nhiên, hiểu âm dương trong thực phẩm, xây thói quen ăn uống hợp với thể trạng mình.', 'y-dao.html#tru-cot', 'Tìm hiểu thêm →'),
     ('Trị liệu YHCT', 'Trụ cột 4', 'cham-soc-vai.jpg', 'Xoa bóp, bấm huyệt, châm cứu trong phạm vi chuyên môn, tác động cột sống, massage trị liệu.', 'y-dao.html#dat-lich', 'Đặt lịch chăm sóc →'),
-    ('108 Pháp Lành', 'Sắp ra mắt', 'nguyen-cau.jpg', 'Một trăm lẻ tám pháp nhỏ để tự chăm sóc thân và tâm mỗi ngày. Đang được biên soạn và duyệt từng pháp.', CONNECTY, 'Theo dõi trong cộng đồng →'),
+    ('108 Pháp Lành', 'Sắp ra mắt', 'nguyen-cau.jpg', 'Một trăm lẻ tám pháp nhỏ để tự chăm sóc thân và tâm mỗi ngày. Đang được biên soạn và duyệt từng pháp.', 'dang-ky.html', 'Đăng ký để nhận tin →'),
 ]
 VI_TRI = [(50, 19), (76.8, 34.5), (76.8, 65.5), (50, 81), (23.2, 65.5), (23.2, 34.5)]
 
@@ -1260,7 +1260,7 @@ loi_cam_ket = f'''
   <blockquote>Tôi không mong trở thành người quyết định sức khỏe thay bạn. Tôi mong được đồng hành để bạn hiểu mình hơn, biết chăm sóc mình tốt hơn và sống tỉnh thức hơn mỗi ngày.</blockquote>
   <cite>QUÝ NHƠN · ĐỨC NGHIÊM TRÍ</cite></div>""")}</div></section>
 <section class="muc" style="padding-top:0"><div class="khung" style="text-align:center">
-  <a class="buoc-tiep hien-dan" href="{CONNECTY}" target="_blank" rel="noopener"><small>Tiếp tục cùng nhau</small><b>Học viện Sức khỏe Tỉnh thức →</b><span>Cộng đồng học và thực hành trên Connecty, tham gia miễn phí.</span></a>
+  <a class="buoc-tiep hien-dan" href="dang-ky.html"><small>Tiếp tục cùng nhau</small><b>Học viện Sức khỏe Tỉnh thức →</b><span>Đăng ký thành viên để cùng học và thực hành, tham gia miễn phí.</span></a>
   <p class="tt-cam-ket-nho"><a href="../tinh-thuc.html">← Về trang Tỉnh Thức</a></p>
 </div></section>
 '''
@@ -1339,7 +1339,7 @@ thuc_hanh = f'''
   <p class="mo">Muốn biết khóa gần nhất, bạn nhắn Zalo <a href="tel:0915472315">0915.472.315</a> hoặc để lại đăng ký ở cuối trang.</p>
 </div></section>
 {nhom_chuong_trinh()}
-<section class="muc" style="padding-top:20px"><div class="khung">{khung_le(f"""<div class="trich"><p class="nho">Học trực tuyến</p><h2 class="chu-vua" style="font-size:clamp(28px,3.6vw,44px)">Học mọi lúc, ở bất cứ đâu</h2><p class="mo" style="max-width:640px;margin:18px auto 0">Các khóa học online nằm trong cộng đồng Sức khỏe Tỉnh thức Việt trên Connecty: bài học theo lộ trình, hỏi đáp, tài liệu.</p><div class="nhom-nut" style="justify-content:center"><a class="nut" href="{CONNECTY_HOC}" target="_blank" rel="noopener">Vào lớp học trên Connecty</a></div></div>""")}</div></section>
+<section class="muc" style="padding-top:20px"><div class="khung">{khung_le(f"""<div class="trich"><p class="nho">Học trực tuyến</p><h2 class="chu-vua" style="font-size:clamp(28px,3.6vw,44px)">Học mọi lúc, ở bất cứ đâu</h2><p class="mo" style="max-width:640px;margin:18px auto 0">Lớp học trực tuyến của Học viện Sức khỏe Tỉnh thức đang được chuẩn bị: bài học theo lộ trình, hỏi đáp, tài liệu. Bạn đăng ký thành viên để nhận tin khi lớp mở.</p><div class="nhom-nut" style="justify-content:center"><a class="nut" href="dang-ky.html">Đăng ký thành viên</a></div></div>""")}</div></section>
 <section class="muc dai-phu" id="dang-ky"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan">
     <p class="so-muc"><b>05</b><i></i>Đăng ký</p><h2>Giữ chỗ cho bạn</h2>
@@ -1370,9 +1370,9 @@ dong_hanh = f'''
 {chuong_dau('·', 'Cộng Đồng', 'Cộng Đồng', 'Không ai phải đi một mình.', 'Học viện Sức khỏe Tỉnh thức, đạo tràng, sách và sản phẩm dưỡng sinh.')}
 <nav class="tt-nav" aria-label="Các mục Cộng Đồng"><div class="khung"><a href="#hoc-vien"><span>01</span>Học viện</a><a href="#dao-trang"><span>02</span>Đạo tràng</a><a href="#sach"><span>03</span>Sách</a><a href="#san-pham"><span>04</span>Sản phẩm</a><a href="#lien-he"><span>05</span>Kết nối</a></div></nav>
 <section class="muc" id="hoc-vien"><div class="khung">
-  {tieu_muc('01', 'Học viện', 'Học viện Sức khỏe Tỉnh thức', 'Ngôi nhà chung trên Connecty để cùng học, cùng thực hành và nhắc nhau sống tỉnh thức mỗi ngày.', lop='chu-vua', sen=False)}
+  {tieu_muc('01', 'Học viện', 'Học viện Sức khỏe Tỉnh thức', 'Ngôi nhà chung để cùng học, cùng thực hành và nhắc nhau sống tỉnh thức mỗi ngày. Cộng đồng trực tuyến ngay trên web này đang được xây dựng.', lop='chu-vua', sen=False)}
   <div class="luoi luoi-4">{''.join(f'<div class="the hien-dan"><span class="so">{i:02d}</span><h3>{t}</h3><p>{m}</p></div>' for i, (t, m) in enumerate(HOC_VIEN, 1))}</div>
-  <div class="nhom-nut hien-dan" style="justify-content:center;margin-top:30px"><a class="nut" href="{CONNECTY}" target="_blank" rel="noopener">Vào cộng đồng miễn phí</a><a class="nut vien" href="{CONNECTY_HOC}" target="_blank" rel="noopener">Vào lớp học trực tuyến</a></div>
+  <div class="nhom-nut hien-dan" style="justify-content:center;margin-top:30px"><a class="nut" href="dang-ky.html">Đăng ký thành viên</a><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi Quý Nhơn qua Zalo</a></div>
 </div></section>
 <section class="muc dai-phu" id="dao-trang"><div class="khung hai-cot">
   <div class="anh-bo hien-dan" style="aspect-ratio:4/3"><img src="assets/img/thien-ao-nau.jpg" alt="Nguyễn Quý Nhơn ngồi thiền trong áo tràng nâu" loading="lazy"></div>
@@ -1421,7 +1421,7 @@ bai_mau = '''
   <div class="khung-le" style="margin:40px 0">''' + vong_tho() + '''</div>
   <h2>Khi nào nên thở 4–6?</h2>
   <p>Trước một cuộc gọi khó, sau khi đọc một tin làm bạn lo, khi nằm mãi không ngủ được, hoặc đơn giản là giữa hai việc trong ngày. Một phút ngắn ngủi ấy là lúc bạn trở về nhà.</p>
-  <p class="mo">Bạn muốn thực hành đều đặn cùng cộng đồng? Mời bạn ghé <a href="../thuc-hanh.html">Thực hành</a> hoặc vào cộng đồng trên Connecty.</p>
+  <p class="mo">Bạn muốn thực hành đều đặn cùng cộng đồng? Mời bạn ghé <a href="../thuc-hanh.html">Đào tạo</a> hoặc <a href="../dang-ky.html">đăng ký thành viên</a>.</p>
 </div></article>
 '''
 
@@ -1470,7 +1470,7 @@ tinh_thuc = f'''
   <p class="mo hien-dan">{' · '.join(t for t, _ in CAM_KET)}.</p>
   <p class="hien-dan"><a href="tinh-thuc/loi-cam-ket.html">Đọc lời cam kết đầy đủ →</a></p>
   <div class="nhom-nut hien-dan" style="justify-content:center;margin-top:22px">
-    <a class="nut" href="{CONNECTY}" target="_blank" rel="noopener">Vào Học viện trên Connecty</a>
+    <a class="nut" href="../dang-ky.html">Đăng ký thành viên</a>
     <a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi Quý Nhơn qua Zalo</a>
   </div>
 </div></section>
@@ -1515,7 +1515,7 @@ dang_ky = f'''
     <h1>Đăng ký thành viên</h1>
     <p class="mo">Học viện Sức khỏe Tỉnh thức là nơi cùng học, cùng thực hành và nhắc nhau chăm sóc chính mình mỗi ngày. Bạn điền vài dòng, tôi sẽ liên hệ qua Zalo để mời bạn vào cộng đồng và gợi ý lộ trình phù hợp.</p>
     <ul class="dk__loi">{''.join(f'<li><b>{t}</b><span>{m}</span></li>' for t, m in HOC_VIEN[:3])}</ul>
-    <p class="dk__da-co">Đã là thành viên? <a href="{CONNECTY}" target="_blank" rel="noopener">Vào Học viện trên Connecty ↗</a></p>
+
   </div>
   <form class="form the dk__form hien-dan" data-dang-ky="Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức" data-gui="sheet" novalidate>
     <label class="dk__bay" aria-hidden="true">Bỏ trống ô này<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -1541,11 +1541,11 @@ dang_ky = f'''
 
 
 # ================= CỔNG ĐĂNG NHẬP (Thầy giao 03/12/2026 21:55) =================
-# Tài khoản, mật khẩu, quên mật khẩu do Học viện trên Connecty lo. Web không lưu mật khẩu.
+# Cộng đồng trực tuyến ngay trên web đang được xây dựng (Thầy bỏ Connecty 03/12/2026 21:58).
 BUOC_TV = [('Đăng ký', 'Điền đơn thành viên trên web này.'),
            ('Quý Nhơn duyệt', 'Tôi đọc đơn và nhắn Zalo để làm quen.'),
-           ('Nhận lời mời', 'Bạn nhận đường dẫn vào Học viện trên Connecty.'),
-           ('Đăng nhập', 'Từ đó, bạn đăng nhập Học viện bằng tài khoản Connecty của mình.')]
+           ('Nhận lời mời', 'Khi cộng đồng trên web mở, bạn nhận lời mời qua Zalo.'),
+           ('Đăng nhập', 'Bạn đăng nhập ngay tại cổng này để cùng học và thực hành.')]
 dang_nhap = f'''
 <section class="muc dn"><div class="khung dn__khung">
   <p class="so-muc hien-dan" style="justify-content:center"><b>·</b><i></i>Học viện Sức khỏe Tỉnh thức</p>
@@ -1555,8 +1555,8 @@ dang_nhap = f'''
     <div class="the dn__o hien-dan">
       <small>Đã là thành viên</small>
       <h2>Đăng nhập Học viện</h2>
-      <p>Bài học, lớp trực tuyến và bảng tin của Học viện nằm trên Connecty. Bạn đăng nhập bằng tài khoản Connecty của mình. Quên mật khẩu thì bạn làm theo hướng dẫn lấy lại mật khẩu của Connecty, hoặc nhắn Zalo để tôi giúp.</p>
-      <a class="nut" href="{CONNECTY}" target="_blank" rel="noopener">Đăng nhập Học viện ↗</a>
+      <p>Cộng đồng trực tuyến của Học viện đang được xây dựng ngay trên web này: bảng tin, bài học, lớp trực tuyến. Khi mở, bạn đăng nhập tại đây.</p>
+      <span class="nhan-bs" style="align-self:flex-start">Sắp mở</span>
     </div>
     <div class="the dn__o hien-dan">
       <small>Chưa là thành viên</small>
@@ -1582,8 +1582,8 @@ PAGES = [
     ('tinh-thuc/loi-cam-ket.html', 'Lời cam kết của Quý Nhơn · Đức Nghiêm Trí', 'Năm nguyên tắc: trung thực, tôn trọng khoa học và y đạo, không tạo lệ thuộc, không thay thế y khoa, lấy con người làm gốc.', loi_cam_ket, '../'),
     ('y-dao.html', 'Y đạo · Đức Nghiêm Trí', 'Triết lý Sức khỏe Tỉnh thức, bốn trụ cột, phương pháp và nền tảng chuyên môn.', y_dao, ''),
     ('thuc-hanh.html', 'Đào tạo Yoga trị liệu, xoa bóp ấn huyệt, workshop · Đức Nghiêm Trí', 'Đào tạo huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, workshop tự chăm sóc, đạo tràng và học trực tuyến cùng Quý Nhơn.', thuc_hanh, ''),
-    ('dong-hanh.html', 'Cộng đồng · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Học viện Sức khỏe Tỉnh thức trên Connecty, sức khỏe tỉnh thức nơi đạo tràng, sách Âm dương Yoga trị liệu ứng dụng và sản phẩm dưỡng sinh.', dong_hanh, ''),
-    ('dang-nhap.html', 'Cổng thành viên · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Cổng thành viên Học viện Sức khỏe Tỉnh thức: đăng nhập Học viện trên Connecty hoặc đăng ký thành viên mới với Nguyễn Quý Nhơn (Đức Nghiêm Trí).', dang_nhap, ''),
+    ('dong-hanh.html', 'Cộng đồng · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Học viện Sức khỏe Tỉnh thức, sức khỏe tỉnh thức nơi đạo tràng, sách Âm dương Yoga trị liệu ứng dụng và sản phẩm dưỡng sinh.', dong_hanh, ''),
+    ('dang-nhap.html', 'Cổng thành viên · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Cổng thành viên Học viện Sức khỏe Tỉnh thức: đăng ký thành viên mới, cộng đồng trực tuyến sắp mở với Nguyễn Quý Nhơn (Đức Nghiêm Trí).', dang_nhap, ''),
     ('dang-ky.html', 'Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Đăng ký thành viên Học viện Sức khỏe Tỉnh thức của Nguyễn Quý Nhơn (Đức Nghiêm Trí): cùng học Yoga trị liệu, dưỡng sinh, thiền và hơi thở, tự chăm sóc sức khỏe tại nhà.', dang_ky, ''),
     ('bai-viet.html', 'Bài viết · Thư viện tỉnh thức · Đức Nghiêm Trí', 'Bài viết đã chuyển vào Thư viện tỉnh thức.', bai_viet, ''),
     ('bai-viet/tho-4-6.html', 'Thở 4–6: một phút trở về · Đức Nghiêm Trí', 'Cách thở 4–6 đơn giản giúp thân và tâm dịu lại trong một phút.', bai_mau, '../'),
