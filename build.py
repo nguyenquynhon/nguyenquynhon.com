@@ -526,7 +526,23 @@ THAP_DEN_ANH = f"""<section class="bia-anh" id="bia" aria-label="Trang bìa · K
   </div>
   <a class="bia-anh__xuong" href="#loi-mo">Khám phá</a>
 </section>"""
-THAP_DEN = THAP_DEN_ANH
+THAP_DEN = THAP_DEN_ANH  # bìa ảnh, để dành
+
+# Trang bìa tối giản (Thầy, 03/12/2026): theo bố cục bìa chùa Hưng Long, tự vẽ lại.
+# Đầu trang gọn, Đèn Minh Tâm ở giữa, chữ dọc 德嚴智 bên phải, tên thương hiệu lớn căn trái, dòng phụ và "Khám phá".
+THAP_DEN_GON = f"""<section class="bia bia--gon da-thap" id="bia" aria-label="Trang bìa · Đèn Minh Tâm">
+  <div class="bia__tia" aria-hidden="true"></div>
+  {den_minh_tam()}
+  <div class="bia__doc" aria-hidden="true"><i></i><b>德嚴智</b><small>Đức Nghiêm Trí</small><i></i></div>
+  <div class="bia__chu">
+    <p class="bia__tren" aria-hidden="true">Đức <i></i></p>
+    <h1><span class="an-chu">Đức </span><span>Nghiêm</span><span class="bia__lui">Trí</span></h1>
+    <p class="bia__phu">Đèn Minh Tâm · Hơi Thở Tỉnh Thức</p>
+    <i class="bia__vach" aria-hidden="true"></i>
+    <a class="bia__vao" href="#loi-mo">Khám phá ↗</a>
+  </div>
+</section>"""
+THAP_DEN = THAP_DEN_GON
 
 
 # ---------------- Năm chương hành trình (sách lật) ----------------

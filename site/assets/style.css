@@ -822,3 +822,36 @@ a.the:hover{border-color:var(--soi-vang);transform:translateY(-3px);color:var(--
 .tv-bai[hidden]{display:none}
 @media (max-width:900px){.tt-the{grid-template-columns:1fr 1fr}.tt-the>a,.tt-the>a:nth-child(4){grid-column:auto}.tt-nhom,.tt-buoi{grid-template-columns:1fr 1fr}.tt-buoc{grid-template-columns:1fr 1fr;row-gap:28px}.tt-buoc::before{display:none}}
 @media (max-width:640px){.tt-nav{top:64px}.tt-the,.tt-nhom,.tt-buoi,.tv-ds{grid-template-columns:1fr}.tt-tru,.tt-tru:nth-of-type(even){grid-template-columns:1fr}.tt-tru:nth-of-type(even) img{order:0}.tt-tru img{aspect-ratio:16/10}.tt-buoc{grid-template-columns:1fr}.tt-cam-ket li{padding-left:48px}}
+
+/* ===== Trang bìa tối giản (03/12/2026, theo bố cục bìa chùa Hưng Long, tự viết lại) ===== */
+.dau{border-bottom:1px solid rgba(225,182,91,.12)}
+.thuonghieu b{font:500 17px/1 var(--serif);letter-spacing:.3em;filter:none}
+.thuonghieu img{width:40px;height:40px}
+@media (max-width:760px){.thuonghieu b{font-size:15px;letter-spacing:.24em}.thuonghieu img{width:36px;height:36px}}
+.bia--gon .tien-do{display:none}
+.bia--gon.da-thap .mat-troi{opacity:1;filter:drop-shadow(0 0 10px rgba(255,220,140,.6))}
+.bia--gon.da-thap .bia__hao{opacity:.55;animation:tho-sang 7s ease-in-out infinite}
+.bia--gon.da-thap .bia__tia{opacity:.7}
+.bia--gon .bia__vao{display:inline-block;margin-top:4px}
+.bia--gon .bia__chu{padding-bottom:110px}
+@media (min-width:761px){.bia--gon .bia__chu{padding-top:clamp(170px,24vh,260px)}}
+@media (max-width:760px){
+  .bia--gon{display:block;text-align:left;padding-top:64px}
+  .bia--gon .bia__den{display:block;width:min(80vw,380px);margin:8px auto -40px;position:relative;left:-4vw}
+  .bia--gon .bia__doc{display:flex;position:absolute;right:14px;top:130px;transform:none;gap:12px}
+  .bia--gon .bia__doc b{font-size:38px}
+  .bia--gon .bia__doc small{font-size:8px}
+  .bia--gon .bia__doc i{height:44px}
+  .bia--gon .bia__chu{align-items:flex-start;padding:0 26px 90px}
+  .bia--gon .bia__tren{font-size:20px;letter-spacing:.34em}
+  .bia--gon .bia__tren i{width:110px}
+  .bia--gon h1{font-size:clamp(64px,21vw,104px);align-items:flex-start;line-height:.95}
+  .bia--gon h1 .bia__lui{padding-left:1.05em}
+  .bia--gon .bia__phu{font-size:clamp(18px,5.2vw,22px);margin:22px 0 0}
+  .bia--gon .bia__vach{margin:16px 0 18px}
+  .bia--gon .bia__vao{margin-left:0;font-size:20px}
+}
+@media (max-width:760px){
+  .bia--gon .bia__den{width:min(92vw,440px);left:-5vw;margin:0 auto 6px}
+  .bia--gon .bia__chu{margin-top:-4px}
+}
