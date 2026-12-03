@@ -148,7 +148,7 @@ Dữ liệu còn thiếu cột cho các bộ lọc trên: `giup_gi`, `noi_lo[]`,
 - [ ] Giữ nền tối hiện tại, hay đổi sang bảng màu sáng
 - [ ] Menu: đề xuất 4 mục, có chữ dọc 德嚴智 làm nền mờ và nút "Vào cộng đồng"
 - [ ] Mua tên miền nguyenquynhon.com
-- [ ] Gửi file âm thanh nền → `site/assets/am-thanh/nen.mp3`
+- [x] Âm thanh nền: nen.mp3 (bài 1, 0:00–3:00, cắt từ file nhạc cổ phong Thầy gửi; Thầy đồng ý dùng 03/12/2026). Phát khi bấm nút loa, tiếp tục khi chuyển trang.
 - [ ] Viết các ô `[Quý Nhơn bổ sung…]`
 - [ ] Duyệt 108 Pháp Lành, rồi viết Hiểu – Hành – Ngộ (bắt đầu từ đại Phong)
 - [ ] (Tuỳ chọn) Supabase để đếm số người thắp đèn và số lời nguyện. Đăng nhập và khoá học thì để Connecty lo, không tự xây.
