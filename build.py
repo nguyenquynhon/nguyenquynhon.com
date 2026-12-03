@@ -1289,30 +1289,42 @@ thuc_hanh = f'''
 '''
 
 # ================= ĐỒNG HÀNH =================
+HOC_VIEN = [('Cộng đồng miễn phí', 'Bảng tin, hỏi đáp, chia sẻ kinh nghiệm thực hành cùng nhau.'),
+            ('Hội viên đồng hành', 'Đi cùng nhau đều đặn theo lộ trình, có người nhắc và người nghe.'),
+            ('Khóa học chuyên sâu', 'Bài học theo lộ trình, tài liệu và thực hành tại nhà.'),
+            ('Mạng lưới phụng sự', 'Kết nối những người muốn lan tỏa sức khỏe tỉnh thức đến cộng đồng.')]
+
 dong_hanh = f'''
-{dau_trang('05', 'Cộng đồng', 'Cộng đồng', 'Không ai phải đi một mình trên con đường chăm sóc chính mình.')}
-<section class="muc" style="padding-top:10px"><div class="khung">
+{chuong_dau('·', 'Cộng Đồng', 'Cộng Đồng', 'Không ai phải đi một mình.', 'Học viện Sức khỏe Tỉnh thức, đạo tràng, sách và sản phẩm dưỡng sinh.')}
+<nav class="tt-nav" aria-label="Các mục Cộng Đồng"><div class="khung"><a href="#hoc-vien"><span>01</span>Học viện</a><a href="#dao-trang"><span>02</span>Đạo tràng</a><a href="#sach"><span>03</span>Sách</a><a href="#san-pham"><span>04</span>Sản phẩm</a><a href="#lien-he"><span>05</span>Kết nối</a></div></nav>
+<section class="muc" id="hoc-vien"><div class="khung">
+  {tieu_muc('01', 'Học viện', 'Học viện Sức khỏe Tỉnh thức', 'Ngôi nhà chung trên Connecty để cùng học, cùng thực hành và nhắc nhau sống tỉnh thức mỗi ngày.', lop='chu-vua', sen=False)}
+  <div class="luoi luoi-4">{''.join(f'<div class="the hien-dan"><span class="so">{i:02d}</span><h3>{t}</h3><p>{m}</p></div>' for i, (t, m) in enumerate(HOC_VIEN, 1))}</div>
+  <div class="nhom-nut hien-dan" style="justify-content:center;margin-top:30px"><a class="nut" href="{CONNECTY}" target="_blank" rel="noopener">Vào cộng đồng miễn phí</a><a class="nut vien" href="{CONNECTY_HOC}" target="_blank" rel="noopener">Vào lớp học trực tuyến</a></div>
+</div></section>
+<section class="muc dai-phu" id="dao-trang"><div class="khung hai-cot">
+  <div class="anh-bo hien-dan" style="aspect-ratio:4/3"><img src="assets/img/thien-ao-nau.jpg" alt="Nguyễn Quý Nhơn ngồi thiền trong áo tràng nâu" loading="lazy"></div>
+  <div class="hien-dan">
+    <p class="so-muc"><b>02</b><i></i>Đạo tràng</p><h2>Sức khỏe tỉnh thức nơi đạo tràng</h2>
+    <p>Vận động dưỡng sinh, hơi thở, thư giãn và thực hành tỉnh thức cho Quý Tăng Ni trong mùa an cư và cho Phật tử cư sĩ tại các ngôi chùa.</p>
+    <p class="mo">Đã tổ chức khóa An cư cho Quý Tăng Ni và triển khai tại 3 ngôi chùa cho cư sĩ. Chùa và đạo tràng muốn mời, xin liên hệ qua Zalo.</p>
+    <div class="nhom-nut"><a class="nut vien" href="thuc-hanh.html#dao-trang">Xem chương trình đạo tràng →</a></div>
+  </div>
+</div></section>
+<section class="muc" id="sach"><div class="khung hai-cot" style="align-items:center">
+  <div class="hien-dan"><div class="the-sach">{bia_sach()}<div><p class="so-muc"><b>03</b><i></i>Sách</p><h2 style="font-size:clamp(26px,3vw,36px)">Âm dương Yoga trị liệu ứng dụng</h2><p class="mo">Tư duy âm dương của Y học cổ truyền gặp thực hành Yoga trị liệu.</p></div></div></div>
+  <div class="hien-dan"><p>Cuốn sách đầu tay của Quý Nhơn, đã ra mắt. Sách, tài liệu và ghi chép khác được sắp xếp dần trong <a href="tinh-thuc/thu-vien.html">Thư viện tỉnh thức</a>.</p><div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi mua sách qua Zalo</a></div></div>
+</div></section>
+<section class="muc dai-phu" id="san-pham"><div class="khung hai-cot" style="align-items:start">
+  <div class="hien-dan"><p class="so-muc"><b>04</b><i></i>Sản phẩm dưỡng sinh</p><h2>Từ thảo dược quen thuộc</h2><p class="mo">Sản phẩm dùng trong chăm sóc hằng ngày, không phải thuốc chữa bệnh. Xin hỏi trực tiếp về thành phần và cách dùng.</p></div>
+  <div class="hien-dan"><ul class="ds">{''.join(f'<li>{t}</li>' for t in SAN_PHAM)}</ul><div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div></div>
+</div></section>
+<section class="muc" id="lien-he"><div class="khung">
+  {tieu_muc('05', 'Kết nối', 'Cùng đi một đoạn đường', lop='chu-vua', sen=False)}
   <div class="luoi luoi-2">
-    <div class="the anh-tren hien-dan"><img src="assets/img/cham-soc-truc-tiep.jpg" alt="Nguyễn Quý Nhơn trong áo lanh ngà, mỉm cười, nâng lư trầm" loading="lazy"><div class="than"><h3>Chăm sóc trực tiếp</h3><p>Tại phòng chăm sóc sức khỏe 5/5/3 Lê Lợi, Quảng Ngãi. Lắng nghe, xoa bóp bấm huyệt, Yoga trị liệu và hướng dẫn thay đổi lối sống.</p></div></div>
-    <div class="the anh-tren hien-dan"><img src="assets/img/lop-thuc-hanh.jpg" alt="Nguyễn Quý Nhơn đứng lớp đào tạo" loading="lazy"><div class="than"><h3>Đào tạo</h3><p>Huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, các chương trình chăm sóc sức khỏe cộng đồng.</p><p style="margin-top:12px"><a href="thuc-hanh.html#dao-tao">Xem chương trình →</a></p></div></div>
-    <div class="the anh-tren hien-dan"><img src="assets/img/thien-ao-nau.jpg" alt="Nguyễn Quý Nhơn ngồi thiền trong áo tràng nâu" loading="lazy"><div class="than"><h3>Đạo tràng · An cư</h3><p>Chương trình sức khỏe cho Quý Tăng Ni mùa an cư và cho Phật tử cư sĩ tại các đạo tràng.</p><p style="margin-top:12px"><a href="thuc-hanh.html#dao-trang">Xem chương trình →</a></p></div></div>
-    <div class="the anh-tren hien-dan"><img src="assets/img/ban-tay.jpg" alt="Nguyễn Quý Nhơn thưởng trà" loading="lazy"><div class="than"><h3>Học viện Sức khỏe Tỉnh thức</h3><p>Cộng đồng trên Connecty: bảng tin, lớp học theo lộ trình, tài liệu. Tham gia miễn phí, có hội viên đồng hành và khóa chuyên sâu.</p><p style="margin-top:12px"><a href="{CONNECTY}" target="_blank" rel="noopener">Vào cộng đồng →</a></p></div></div>
+    <a class="buoc-tiep hien-dan" href="{ZALO}" target="_blank" rel="noopener"><small>Điện thoại · Zalo</small><b>0915.472.315 →</b><span>Hỏi lớp học, mời workshop, đạo tràng, sách và sản phẩm.</span></a>
+    <a class="buoc-tiep hien-dan" href="y-dao.html#dat-lich"><small>Phòng chăm sóc · Quảng Ngãi</small><b>Đặt lịch chăm sóc →</b><span>Dịch vụ, địa chỉ và cách đặt lịch nằm ở trang Y Đạo.</span></a>
   </div>
-</div></section>
-<section class="muc dai-phu hoa-van" id="san-pham"><div class="khung hai-cot" style="align-items:start">
-  <div class="hien-dan">
-    <p class="so-muc"><b>·</b><i></i>Sách</p>
-    <div class="the-sach">{bia_sach()}<div><h2 style="font-size:clamp(26px,3vw,36px)">Âm dương Yoga trị liệu ứng dụng</h2><p class="mo">Tư duy âm dương của Y học cổ truyền gặp thực hành Yoga trị liệu.</p></div></div>
-  </div>
-  <div class="hien-dan">
-    <p class="so-muc"><b>·</b><i></i>Sản phẩm dưỡng sinh</p>
-    <ul class="ds">{''.join(f'<li>{t}</li>' for t in SAN_PHAM)}</ul>
-    <p class="ghi-chu">Sản phẩm dùng trong chăm sóc hằng ngày, không phải thuốc chữa bệnh. Xin hỏi trực tiếp về thành phần và cách dùng.</p>
-    <div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div>
-  </div>
-</div></section>
-<section class="muc" style="padding-top:0"><div class="khung">
-  <a class="buoc-tiep hien-dan" href="y-dao.html#dat-lich"><small>Phòng chăm sóc · Quảng Ngãi</small><b>Đặt lịch chăm sóc →</b><span>Dịch vụ, địa chỉ và cách đặt lịch nằm ở trang Y Đạo.</span></a>
 </div></section>
 '''
 
@@ -1352,7 +1364,7 @@ PAGES = [
     ('tinh-thuc/loi-cam-ket.html', 'Lời cam kết của Quý Nhơn · Đức Nghiêm Trí', 'Năm nguyên tắc: trung thực, tôn trọng khoa học và y đạo, không tạo lệ thuộc, không thay thế y khoa, lấy con người làm gốc.', loi_cam_ket, '../'),
     ('y-dao.html', 'Y đạo · Đức Nghiêm Trí', 'Triết lý Sức khỏe Tỉnh thức, bốn trụ cột, phương pháp và nền tảng chuyên môn.', y_dao, ''),
     ('thuc-hanh.html', 'Đào tạo Yoga trị liệu, xoa bóp ấn huyệt, workshop · Đức Nghiêm Trí', 'Đào tạo huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, workshop tự chăm sóc, đạo tràng và học trực tuyến cùng Quý Nhơn.', thuc_hanh, ''),
-    ('dong-hanh.html', 'Cộng đồng · Đức Nghiêm Trí', 'Chăm sóc trực tiếp tại Quảng Ngãi, đào tạo, đạo tràng, sách và sản phẩm dưỡng sinh.', dong_hanh, ''),
+    ('dong-hanh.html', 'Cộng đồng · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Học viện Sức khỏe Tỉnh thức trên Connecty, sức khỏe tỉnh thức nơi đạo tràng, sách Âm dương Yoga trị liệu ứng dụng và sản phẩm dưỡng sinh.', dong_hanh, ''),
     ('bai-viet.html', 'Bài viết · Thư viện tỉnh thức · Đức Nghiêm Trí', 'Bài viết đã chuyển vào Thư viện tỉnh thức.', bai_viet, ''),
     ('bai-viet/tho-4-6.html', 'Thở 4–6: một phút trở về · Đức Nghiêm Trí', 'Cách thở 4–6 đơn giản giúp thân và tâm dịu lại trong một phút.', bai_mau, '../'),
 ]
