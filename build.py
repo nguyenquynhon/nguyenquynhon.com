@@ -116,8 +116,8 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
       <span><b>Đức Nghiêm Trí</b></span>
     </a>'''}
     <nav aria-label="Menu chính" class="phai">
-      <ul class="menu">{menu}<li class="menu__dn"><a href="{goc}dang-ky.html">Đăng nhập</a></li></ul>
-      <a class="nut-cong-dong" href="{goc}dang-ky.html" title="Đăng ký thành viên Học viện Sức khỏe Tỉnh thức">Đăng nhập</a>
+      <ul class="menu">{menu}<li class="menu__dn"><a href="{goc}dang-nhap.html">Đăng nhập</a></li></ul>
+      <a class="nut-cong-dong" href="{goc}dang-nhap.html" title="Cổng thành viên Học viện Sức khỏe Tỉnh thức">Đăng nhập</a>
       <button class="nut-tron nut-am" type="button" aria-pressed="false" aria-label="Bật âm thanh nền" data-am="{goc}assets/am-thanh/nen.mp3"><span></span><span></span><span></span><span></span></button>
       <button class="nut-tron nut-menu" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </nav>
@@ -1517,7 +1517,8 @@ dang_ky = f'''
     <ul class="dk__loi">{''.join(f'<li><b>{t}</b><span>{m}</span></li>' for t, m in HOC_VIEN[:3])}</ul>
     <p class="dk__da-co">Đã là thành viên? <a href="{CONNECTY}" target="_blank" rel="noopener">Vào Học viện trên Connecty ↗</a></p>
   </div>
-  <form class="form the dk__form hien-dan" data-dang-ky="Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức" novalidate>
+  <form class="form the dk__form hien-dan" data-dang-ky="Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức" data-gui="sheet" novalidate>
+    <label class="dk__bay" aria-hidden="true">Bỏ trống ô này<input name="website" tabindex="-1" autocomplete="off"></label>
     <label>Họ và tên <em>*</em><input name="Họ tên" required autocomplete="name"></label>
     <div class="hai">
       <label>Ngày tháng năm sinh <em>*</em><input name="Ngày sinh" type="date" required autocomplete="bday" min="1920-01-01"></label>
@@ -1538,6 +1539,37 @@ dang_ky = f'''
 </div></section>
 '''
 
+
+# ================= CỔNG ĐĂNG NHẬP (Thầy giao 03/12/2026 21:55) =================
+# Tài khoản, mật khẩu, quên mật khẩu do Học viện trên Connecty lo. Web không lưu mật khẩu.
+BUOC_TV = [('Đăng ký', 'Điền đơn thành viên trên web này.'),
+           ('Quý Nhơn duyệt', 'Tôi đọc đơn và nhắn Zalo để làm quen.'),
+           ('Nhận lời mời', 'Bạn nhận đường dẫn vào Học viện trên Connecty.'),
+           ('Đăng nhập', 'Từ đó, bạn đăng nhập Học viện bằng tài khoản Connecty của mình.')]
+dang_nhap = f'''
+<section class="muc dn"><div class="khung dn__khung">
+  <p class="so-muc hien-dan" style="justify-content:center"><b>·</b><i></i>Học viện Sức khỏe Tỉnh thức</p>
+  <h1 class="hien-dan">Cổng thành viên</h1>
+  <p class="mo hien-dan">Nơi cùng học, cùng thực hành và nhắc nhau chăm sóc chính mình mỗi ngày.</p>
+  <div class="dn__cua">
+    <div class="the dn__o hien-dan">
+      <small>Đã là thành viên</small>
+      <h2>Đăng nhập Học viện</h2>
+      <p>Bài học, lớp trực tuyến và bảng tin của Học viện nằm trên Connecty. Bạn đăng nhập bằng tài khoản Connecty của mình. Quên mật khẩu thì bạn làm theo hướng dẫn lấy lại mật khẩu của Connecty, hoặc nhắn Zalo để tôi giúp.</p>
+      <a class="nut" href="{CONNECTY}" target="_blank" rel="noopener">Đăng nhập Học viện ↗</a>
+    </div>
+    <div class="the dn__o hien-dan">
+      <small>Chưa là thành viên</small>
+      <h2>Đăng ký thành viên</h2>
+      <p>Điền vài dòng về bạn và điều bạn quan tâm. Tôi sẽ đọc từng đơn và nhắn Zalo cho bạn.</p>
+      <a class="nut vien" href="dang-ky.html">Điền đơn đăng ký →</a>
+    </div>
+  </div>
+  <ol class="dn__buoc hien-dan">{''.join(f'<li><b>{t}</b><span>{m}</span></li>' for t, m in BUOC_TV)}</ol>
+  <p class="dn__hoi hien-dan">Cần giúp? Nhắn Zalo <a href="{ZALO}" target="_blank" rel="noopener">0915.472.315</a></p>
+</div></section>
+'''
+
 PAGES = [
     ('hanh-trinh.html', 'Hành trình của Quý Nhơn · Đức Nghiêm Trí', 'Hành trình của Quý Nhơn (Đức Nghiêm Trí): từ người kỹ sư từng bị đau bệnh đến người thực hành và chia sẻ Sức khỏe Tỉnh thức.', hanh_trinh, ''),
     ('index.html', 'Đức Nghiêm Trí · Sức khỏe tỉnh thức Việt', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí): hơn 7 năm thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', home, ''),
@@ -1551,6 +1583,7 @@ PAGES = [
     ('y-dao.html', 'Y đạo · Đức Nghiêm Trí', 'Triết lý Sức khỏe Tỉnh thức, bốn trụ cột, phương pháp và nền tảng chuyên môn.', y_dao, ''),
     ('thuc-hanh.html', 'Đào tạo Yoga trị liệu, xoa bóp ấn huyệt, workshop · Đức Nghiêm Trí', 'Đào tạo huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, workshop tự chăm sóc, đạo tràng và học trực tuyến cùng Quý Nhơn.', thuc_hanh, ''),
     ('dong-hanh.html', 'Cộng đồng · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Học viện Sức khỏe Tỉnh thức trên Connecty, sức khỏe tỉnh thức nơi đạo tràng, sách Âm dương Yoga trị liệu ứng dụng và sản phẩm dưỡng sinh.', dong_hanh, ''),
+    ('dang-nhap.html', 'Cổng thành viên · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Cổng thành viên Học viện Sức khỏe Tỉnh thức: đăng nhập Học viện trên Connecty hoặc đăng ký thành viên mới với Nguyễn Quý Nhơn (Đức Nghiêm Trí).', dang_nhap, ''),
     ('dang-ky.html', 'Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Đăng ký thành viên Học viện Sức khỏe Tỉnh thức của Nguyễn Quý Nhơn (Đức Nghiêm Trí): cùng học Yoga trị liệu, dưỡng sinh, thiền và hơi thở, tự chăm sóc sức khỏe tại nhà.', dang_ky, ''),
     ('bai-viet.html', 'Bài viết · Thư viện tỉnh thức · Đức Nghiêm Trí', 'Bài viết đã chuyển vào Thư viện tỉnh thức.', bai_viet, ''),
     ('bai-viet/tho-4-6.html', 'Thở 4–6: một phút trở về · Đức Nghiêm Trí', 'Cách thở 4–6 đơn giản giúp thân và tâm dịu lại trong một phút.', bai_mau, '../'),

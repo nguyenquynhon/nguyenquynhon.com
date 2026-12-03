@@ -203,3 +203,7 @@ Dữ liệu còn thiếu cột cho các bộ lọc trên: `giup_gi`, `noi_lo[]`,
   - Ô bắt buộc: Họ tên, Ngày sinh, Số điện thoại Zalo, Tỉnh thành (34 tỉnh thành sau sáp nhập 2025 + Ngoài Việt Nam), Mối quan tâm (chọn nhiều, QUAN_TAM), ô đồng ý lưu và liên hệ (Nghị định 13/2023).
   - Ô con đề xuất, chưa bắt buộc: Email, Hình thức (trực tuyến/trực tiếp/cả hai), Biết đến qua đâu (BIET_QUA), Điều mong muốn (dặn không ghi bệnh lý).
   - Gửi: tạm thời vẫn qua email soạn sẵn hoặc chép sang Zalo (như form Đào tạo). Chưa có nơi lưu dữ liệu, chờ Thầy chọn.
+- Lưu đơn vào Google Sheet + Cổng thành viên (Thầy chốt 03/12/2026 21:55):
+  - Bảng "Thành viên Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí" trong Drive của Thầy (id 1G7lcTpCjmJMdVK1_-lj0Qd58BMPQtgitymuihyP5Ucw), trang tính "Đơn đăng ký", cột Trạng thái (Chờ duyệt / Đã duyệt / Đã mời vào Connecty / Chưa phù hợp) để Thầy duyệt.
+  - Mã nhận đơn: google-sheet/nhan-don.gs (Apps Script gắn với bảng, triển khai Ứng dụng web, gửi thư báo về ducnghiemtri@gmail.com). Thầy tự dán và triển khai; địa chỉ /exec điền vào CAI_DAT.sheetDangKy trong main.js. Trống thì form đăng ký gửi qua email như cũ. Có ô bẫy "website" chống gửi rác.
+  - dang-nhap.html = Cổng thành viên: "Đăng nhập Học viện" (Connecty lo tài khoản, mật khẩu, quên mật khẩu) + "Đăng ký thành viên" + 4 bước Đăng ký → Quý Nhơn duyệt → Nhận lời mời → Đăng nhập. Nút "Đăng nhập" đầu trang dẫn vào đây. Web KHÔNG lưu mật khẩu; tài khoản riêng trên web chỉ làm khi Thầy quyết.

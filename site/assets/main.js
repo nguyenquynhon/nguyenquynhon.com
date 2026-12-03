@@ -6,7 +6,10 @@ const CAI_DAT = {
   zalo: '0915472315',
   // Khi có tài khoản Formspree (miễn phí), dán địa chỉ form vào đây, ví dụ 'https://formspree.io/f/abcdwxyz'.
   // Để trống: biểu mẫu sẽ mở ứng dụng email với nội dung đã điền sẵn.
-  formEndpoint: ''
+  formEndpoint: '',
+  // Địa chỉ Ứng dụng web Apps Script của bảng Google Sheet "Thành viên" (dạng https://script.google.com/macros/s/.../exec).
+  // Có địa chỉ: đơn Đăng ký thành viên ghi thẳng vào bảng. Để trống: gửi qua email như các form khác.
+  sheetDangKy: ''
 };
 
 /* Menu trên điện thoại */
@@ -77,6 +80,18 @@ document.querySelectorAll('form[data-dang-ky]').forEach((f) => {
     e.preventDefault();
     if (!f.reportValidity()) return;
     const tieuDe = f.dataset.dangKy;
+    if (f.dataset.gui === 'sheet' && CAI_DAT.sheetDangKy) {
+      const nut = f.querySelector('[type=submit]');
+      try {
+        nut.disabled = true;
+        const du = new URLSearchParams();
+        for (const [k, v] of new FormData(f).entries()) du.has(k) ? du.set(k, `${du.get(k)}, ${v}`) : du.append(k, v);
+        await fetch(CAI_DAT.sheetDangKy, { method: 'POST', mode: 'no-cors', body: du });
+        bao.textContent = 'Cảm ơn bạn đã đăng ký. Quý Nhơn sẽ nhắn Zalo cho bạn trong vài ngày tới.';
+        bao.classList.add('hien'); f.reset(); f.querySelectorAll('[data-it-nhat-mot] input')[0]?.dispatchEvent(new Event('change'));
+        return;
+      } catch { /* lỗi mạng: chuyển sang email */ } finally { nut.disabled = false; }
+    }
     if (CAI_DAT.formEndpoint) {
       try {
         const r = await fetch(CAI_DAT.formEndpoint, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
