@@ -583,6 +583,13 @@ CHUONG = [
 ]
 
 
+# Bốn cánh cửa Hành trình tỉnh thức (lời Thầy, 03/12/2026). Dùng chung cho trang chủ mục 03 và trang Tỉnh Thức.
+CUA_TT = [('Hiểu', 'Tiếp nhận kiến thức đơn giản, đúng đắn và dễ hiểu.', 'tinh-thuc/triet-ly.html'),
+          ('Ngộ', 'Tự nhận ra những điều cần thay đổi thông qua quan sát và trải nghiệm.', 'tinh-thuc/den-minh-tam.html'),
+          ('Hành', 'Bắt đầu thực hành trong đời sống.', 'tinh-thuc/mot-ngay.html'),
+          ('Thức', 'Duy trì khả năng nhận biết, tự điều chỉnh và sống có trách nhiệm.', 'tinh-thuc/thu-vien.html')]
+
+
 def sach(goc=''):
     trang_html = ''.join(f"""<article class="sach__trang" data-trang="{i}" aria-roledescription="trang" aria-label="Chương {s}: {t}"{'' if i == 0 else ' hidden'}>
       <div class="sach__anh"><img src="{goc}assets/img/{a}" alt="{alt}" loading="lazy"></div>
@@ -752,7 +759,7 @@ home = f'''
       <p class="loi-mo__ket"><strong>Đức Nghiêm Trí</strong> · một nơi để cùng học hỏi, thực hành và trở về với chính mình.</p>
       <div class="nhom-nut">
         <a href="#" class="nut" data-mo-tho>Thở cùng tôi 1 phút</a>
-        <a href="#hanh-trinh" class="nut vien">Đọc hành trình</a>
+        <a href="hanh-trinh.html" class="nut vien">Đọc hành trình</a>
       </div>
     </article>
   </div>
@@ -789,18 +796,14 @@ home = f'''
 
 <section class="muc hoa-van" id="hanh-trinh">
   <div class="khung">
-    {khung_le(f"""<div class="hanh-trinh-dau hien-dan">
-        <p class="so-muc"><b>03</b><i></i>Hành trình</p>
-        <h2 class="chu-lon">Hành trình<br>tỉnh thức</h2>
-        <div class="hoa-sen-nho" aria-hidden="true">✿</div>
-        <p class="nghieng" style="margin-top:16px">Từ một người kỹ sư từng bị đau bệnh giam cầm, đến người thực hành và chia sẻ.</p>
-      </div>
-      {sach()}""")}
-    <div class="the-so">
-      <div class="hien-dan"><span class="nhan-so">Năm thực hành</span><strong data-dem="7" data-duoi="+">7+</strong><p>Chăm sóc sức khỏe tự nhiên và trị liệu</p></div>
-      <div class="hien-dan"><span class="nhan-so">Chương trình</span><strong data-dem="{len(CHUONG_TRINH)}">{len(CHUONG_TRINH)}</strong><p>Đào tạo, workshop, đạo tràng, trực tuyến</p></div>
-      <div class="hien-dan"><span class="nhan-so">Ngôi chùa</span><strong data-dem="3">3</strong><p>Có lớp Sức khỏe Tự nhiên Đạo tràng</p></div>
+    <div class="tieu-de-giua hien-dan">
+      <p class="so-muc"><b>03</b><i></i>Hành trình</p>
+      <h2 class="chu-lon">Hành trình<br>tỉnh thức</h2>
+      <p class="nghieng" style="margin-top:14px">Bốn cánh cửa cho người đọc và học viên trên con đường chăm sóc chính mình.</p>
     </div>
+    <ol class="bon-cua">{''.join(f"""<li class="cua hien-dan"><a href="{h}">
+      <span class="cua__so">0{i + 1}</span><b class="cua__ten">{t}</b><span class="cua__y">{m}</span><span class="cua__mo">Mở cửa →</span></a></li>""" for i, (t, m, h) in enumerate(CUA_TT))}</ol>
+    <p class="bon-cua__ghi hien-dan">Hiểu → Ngộ → Hành → Thức là một vòng thực hành trong đời sống hằng ngày. Đây không phải cấp bậc giác ngộ hay một trạng thái tâm linh đặc biệt.</p>
   </div>
 </section>
 
@@ -1003,10 +1006,7 @@ TT_TRANG = [  # (số, tên, đường dẫn, bước, mô tả ngắn, ảnh)
     ('05', 'Lời cam kết', 'tinh-thuc/loi-cam-ket.html', 'Nền',
      'Năm nguyên tắc Quý Nhơn giữ khi chia sẻ và chăm sóc.', 'cham-soc-vai.jpg'),
 ]
-TT_BUOC = [('Hiểu', 'Tiếp nhận kiến thức đơn giản, đúng đắn và dễ hiểu.', 'tinh-thuc/triet-ly.html'),
-           ('Ngộ', 'Tự nhận ra những điều cần thay đổi qua quan sát và trải nghiệm.', 'tinh-thuc/den-minh-tam.html'),
-           ('Hành', 'Bắt đầu thực hành trong đời sống.', 'tinh-thuc/mot-ngay.html'),
-           ('Thức', 'Duy trì khả năng nhận biết, tự điều chỉnh và sống có trách nhiệm.', 'tinh-thuc/thu-vien.html')]
+TT_BUOC = CUA_TT
 DANG_BS = '<span class="nhan-bs">Đang biên soạn</span>'
 
 
@@ -1391,7 +1391,27 @@ bai_mau = '''
 </div></article>
 '''
 
+# ---------- Trang Hành trình của Quý Nhơn (nút "Đọc hành trình" ở Lời mở, Thầy 03/12/2026) ----------
+hanh_trinh = f'''
+{chuong_dau('·', 'Hành trình', 'Hành trình của Quý Nhơn', 'Từ một người kỹ sư từng bị đau bệnh giam cầm,', 'đến người thực hành và chia sẻ Sức khỏe Tỉnh thức.')}
+<section class="muc" style="padding-top:clamp(30px,4vw,60px)">
+  <div class="khung">
+    {sach()}
+    <div class="the-so">
+      <div class="hien-dan"><span class="nhan-so">Năm thực hành</span><strong data-dem="7" data-duoi="+">7+</strong><p>Chăm sóc sức khỏe tự nhiên và trị liệu</p></div>
+      <div class="hien-dan"><span class="nhan-so">Chương trình</span><strong data-dem="{len(CHUONG_TRINH)}">{len(CHUONG_TRINH)}</strong><p>Đào tạo, workshop, đạo tràng, trực tuyến</p></div>
+      <div class="hien-dan"><span class="nhan-so">Ngôi chùa</span><strong data-dem="3">3</strong><p>Có lớp Sức khỏe Tự nhiên Đạo tràng</p></div>
+    
+  </div>
+</section>
+<section class="muc" style="padding-top:0"><div class="khung">
+  <a class="buoc-tiep hien-dan" href="index.html#hanh-trinh"><small>Con đường của bạn</small><b>Bốn cánh cửa Hiểu · Ngộ · Hành · Thức →</b><span>Hành trình tỉnh thức dành cho người đọc và học viên.</span></a>
+</div></section>
+'''
+
+
 PAGES = [
+    ('hanh-trinh.html', 'Hành trình của Quý Nhơn · Đức Nghiêm Trí', 'Hành trình của Quý Nhơn (Đức Nghiêm Trí): từ người kỹ sư từng bị đau bệnh đến người thực hành và chia sẻ Sức khỏe Tỉnh thức.', hanh_trinh, ''),
     ('index.html', 'Đức Nghiêm Trí · Sức khỏe tỉnh thức Việt', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí): hơn 7 năm thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', home, ''),
     ('ve-nha.html', 'Về nhà · Đức Nghiêm Trí', 'Tám cánh cổng quay về ngôi nhà thân xác này: Bát chi Yoga, một phút thở và năm câu tự soi.', ve_nha, ''),
     ('tinh-thuc.html', 'Tỉnh Thức · Sức khỏe tỉnh thức · Đức Nghiêm Trí', 'Sức khỏe bắt đầu từ sự hiểu mình. Triết lý Sức khỏe Tỉnh thức Việt, Đèn Minh Tâm, một ngày tỉnh thức, thư viện và lời cam kết của Quý Nhơn.', tinh_thuc, ''),
