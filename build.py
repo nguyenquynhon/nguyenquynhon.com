@@ -575,7 +575,7 @@ BANG_TIN = """<div class="bang-tin" id="bang-tin" role="dialog" aria-modal="true
       <ul class="bang-tin__ds">
         <li><a href="ve-nha.html"><img src="assets/img/chap-tay.jpg" alt=""><span><small>Về nhà</small>Thở cùng tôi một phút</span></a></li>
         <li><a href="bai-viet/tho-4-6.html"><img src="assets/img/nguyen-cau.jpg" alt=""><span><small>Bài viết mới</small>Thở 4–6: một phút trở về</span></a></li>
-        <li><a href="dong-hanh.html#dat-lich"><img src="assets/img/cham-soc-vai.jpg" alt=""><span><small>Phòng chăm sóc</small>Đặt lịch qua Zalo 0915.472.315</span></a></li>
+        <li><a href="y-dao.html#dat-lich"><img src="assets/img/cham-soc-vai.jpg" alt=""><span><small>Phòng chăm sóc</small>Đặt lịch qua Zalo 0915.472.315</span></a></li>
       </ul>
     </div>
     <p class="ghi-chu">Nội dung bảng tin là mẫu, sửa trong build.py (mục BANG_TIN).</p>
@@ -602,7 +602,7 @@ CANH = [
     ('Tâm tỉnh thức', 'Trụ cột 1', 'thien-ao-nau.jpg', 'Quan sát bản thân, thực hành chánh niệm, nuôi dưỡng sự an ổn bên trong. Sống có nhận thức và trách nhiệm.', 'tinh-thuc/triet-ly.html#tam', 'Tìm hiểu →'),
     ('Vận động dưỡng sinh', 'Trụ cột 2', 'bang-day.jpg', 'Yoga trị liệu, khí công, điều hòa hơi thở. Vận động vừa sức để thân thể mềm mại và linh hoạt.', 'thuc-hanh.html', 'Xem lớp thực hành →'),
     ('Ăn uống cân bằng', 'Trụ cột 3', 'ban-tay.jpg', 'Ăn thuận tự nhiên, hiểu âm dương trong thực phẩm, xây thói quen ăn uống hợp với thể trạng mình.', 'y-dao.html#tru-cot', 'Tìm hiểu thêm →'),
-    ('Trị liệu YHCT', 'Trụ cột 4', 'cham-soc-vai.jpg', 'Xoa bóp, bấm huyệt, châm cứu trong phạm vi chuyên môn, tác động cột sống, massage trị liệu.', 'dong-hanh.html#dat-lich', 'Đặt lịch chăm sóc →'),
+    ('Trị liệu YHCT', 'Trụ cột 4', 'cham-soc-vai.jpg', 'Xoa bóp, bấm huyệt, châm cứu trong phạm vi chuyên môn, tác động cột sống, massage trị liệu.', 'y-dao.html#dat-lich', 'Đặt lịch chăm sóc →'),
     ('108 Pháp Lành', 'Sắp ra mắt', 'nguyen-cau.jpg', 'Một trăm lẻ tám pháp nhỏ để tự chăm sóc thân và tâm mỗi ngày. Đang được biên soạn và duyệt từng pháp.', CONNECTY, 'Theo dõi trong cộng đồng →'),
 ]
 VI_TRI = [(50, 19), (76.8, 34.5), (76.8, 65.5), (50, 81), (23.2, 65.5), (23.2, 34.5)]
@@ -948,133 +948,6 @@ TRU_COT = [('01', 'Tâm tỉnh thức', 'Quan sát bản thân, chánh niệm, q
 DAO_DUC = ['Khiêm tốn trong học tập và hành nghề', 'Tôn trọng người bệnh và người học', 'Không hứa chữa khỏi mọi bệnh',
            'Không tạo sự lệ thuộc', 'Không tuyệt đối hóa một trường phái', 'Kết hợp kinh nghiệm truyền thống với tư duy khoa học']
 
-y_dao = f'''
-{dau_trang('03', 'Y đạo', 'Y đạo', 'Chăm sóc không chỉ là kỹ thuật. Đó là một lối sống, một con đường.')}
-<section class="muc" style="padding-top:10px"><div class="khung hai-cot">
-  <div class="hien-dan">
-    <p class="so-muc"><b>·</b><i></i>Triết lý</p>
-    <h2>Sức khỏe tỉnh thức, sống thuận tự nhiên, chủ động chăm sóc chính mình</h2>
-    <p>Sức khỏe không chỉ là không có bệnh. Đó là khả năng hiểu cơ thể, nhận ra những tín hiệu mất cân bằng, biết chăm sóc bản thân và sống hài hòa với tự nhiên.</p>
-    <p class="mo">Tôi không hứa chữa khỏi mọi bệnh. Tôi đồng hành, lắng nghe, và cùng bạn tìm cách sống thuận với cơ thể. Với những bệnh cần can thiệp y khoa, tôi luôn khuyên bạn gặp bác sĩ chuyên khoa.</p>
-  </div>
-  <div class="anh-bo hien-dan" style="aspect-ratio:1"><img src="assets/img/ban-tay.jpg" alt="Nguyễn Quý Nhơn thưởng trà trong chánh niệm" loading="lazy"></div>
-</div></section>
-<section class="muc dai-phu hoa-van" id="tru-cot"><div class="khung">
-  {tieu_muc('·', 'Bốn trụ cột', 'Sức khỏe tỉnh thức', lop='chu-vua')}
-  <div class="luoi luoi-4">{''.join(f'<div class="the hien-dan"><span class="so">{s}</span><h3>{t}</h3><p>{m}</p></div>' for s, t, m in TRU_COT)}</div>
-</div></section>
-<section class="muc"><div class="khung">
-  {tieu_muc('·', 'Phương pháp', 'Những phương tiện tôi sử dụng', lop='chu-vua')}
-  <div class="luoi luoi-3">{''.join(f'<div class="the hien-dan">' + (f'<span class="nhan tam-linh" style="margin-bottom:14px">Góc nhìn văn hóa · tâm linh</span>' if k else '') + f'<h3>{t}</h3><p>{m}</p></div>' for t, m, k in PP)}</div>
-</div></section>
-<section class="muc dai-phu"><div class="khung hai-cot" style="align-items:start">
-  <div class="hien-dan"><p class="so-muc"><b>·</b><i></i>Học tập và giấy phép</p><h2>Nền tảng chuyên môn</h2><p class="mo">Hành nghề có giấy phép, học tập liên tục và thực hành mỗi ngày.</p></div>
-  <ul class="ds hien-dan">{''.join(f'<li>{b}</li>' for b in BANG)}</ul>
-</div></section>
-<section class="muc"><div class="khung">{khung_le(f"""<div class="trich hien-dan"><p class="nho">Đạo đức làm nghề</p>
-  <ul class="ds" style="max-width:640px;margin:18px auto 0;text-align:left">{''.join(f'<li>{d}</li>' for d in DAO_DUC)}</ul></div>""")}</div></section>
-'''
-
-# ================= THỰC HÀNH =================
-NHOM_ID = {'Đào tạo': 'dao-tao', 'Cộng đồng': 'cong-dong', 'Đạo tràng': 'dao-trang', 'Trực tuyến': 'truc-tuyen'}
-
-
-def nhom_chuong_trinh():
-    out = ''
-    for i, (nhom, anh, phu, _) in enumerate(NHOM):
-        ds = ''.join(f'<div class="the hien-dan"><span class="nhan">{noi}</span><h3 style="margin-top:14px">{t}</h3><p>{m}</p></div>'
-                     for n, t, noi, m in CHUONG_TRINH if n == nhom)
-        out += f'''<section class="muc{' dai-phu' if i % 2 else ''}" id="{NHOM_ID[nhom]}" style="padding:clamp(60px,8vw,96px) 0"><div class="khung hai-cot" style="align-items:start">
-  <div class="hien-dan"><p class="so-muc"><b>0{i+1}</b><i></i>{phu}</p><h2>{nhom}</h2>
-    <div class="anh-bo" style="aspect-ratio:3/2;margin-top:10px"><img src="assets/img/{anh}" alt="Nguyễn Quý Nhơn trong một buổi {nhom.lower()}" loading="lazy"></div></div>
-  <div class="luoi" style="gap:16px">{ds}</div>
-</div></section>'''
-    return out
-
-
-thuc_hanh = f'''
-{dau_trang('04', 'Đào tạo', 'Đào tạo', 'Hiểu biết chỉ thành sức khỏe khi được thực hành mỗi ngày.')}
-<div class="khung" style="text-align:center;margin-bottom:20px"><p class="mo cho" style="display:inline-block">[Quý Nhơn bổ sung: lịch khai giảng sắp tới, học phí, hình thức trực tiếp hay trực tuyến.]</p></div>
-{nhom_chuong_trinh()}
-<section class="muc" style="padding-top:20px"><div class="khung">{khung_le(f"""<div class="trich"><p class="nho">Học trực tuyến</p><h2 class="chu-vua" style="font-size:clamp(28px,3.6vw,44px)">Học mọi lúc, ở bất cứ đâu</h2><p class="mo" style="max-width:640px;margin:18px auto 0">Các khóa học online nằm trong cộng đồng Sức khỏe Tỉnh thức Việt trên Connecty: bài học theo lộ trình, hỏi đáp, tài liệu.</p><div class="nhom-nut" style="justify-content:center"><a class="nut" href="{CONNECTY_HOC}" target="_blank" rel="noopener">Vào lớp học trên Connecty</a></div></div>""")}</div></section>
-<section class="muc dai-phu" id="dang-ky"><div class="khung hai-cot" style="align-items:start">
-  <div class="hien-dan">
-    <p class="so-muc"><b>·</b><i></i>Đăng ký</p><h2>Giữ chỗ cho bạn</h2>
-    <p class="mo">Điền vài dòng, tôi sẽ liên hệ lại để trao đổi về chương trình phù hợp với thể trạng và thời gian của bạn.</p>
-    <div class="anh-bo" style="aspect-ratio:3/2;margin-top:24px"><img src="assets/img/cham-soc-vai.jpg" alt="Nguyễn Quý Nhơn hướng dẫn học viên thực hành" loading="lazy"></div>
-  </div>
-  <form class="form the hien-dan" data-dang-ky="Đăng ký chương trình · nguyenquynhon.com">
-    <label>Họ và tên<input name="Họ tên" required autocomplete="name"></label>
-    <div class="hai">
-      <label>Số điện thoại / Zalo<input name="Điện thoại" type="tel" required autocomplete="tel"></label>
-      <label>Email (không bắt buộc)<input name="Email" type="email" autocomplete="email"></label>
-    </div>
-    <label>Chương trình quan tâm<select name="Chương trình" required><option value="">Chọn chương trình</option>{''.join(f'<option>{t}</option>' for n, t, noi, m in CHUONG_TRINH)}<option>Chưa biết, cần tư vấn</option></select></label>
-    <label>Điều bạn mong muốn (không bắt buộc)<textarea name="Mong muốn" rows="4"></textarea></label>
-    <div class="nhom-nut" style="margin-top:4px"><button class="nut" type="submit">Gửi đăng ký</button><button class="nut vien" type="button" data-gui-zalo>Gửi qua Zalo</button></div>
-    <p class="thong-bao" role="status"></p>
-  </form>
-</div></section>
-'''
-
-# ================= ĐỒNG HÀNH =================
-dong_hanh = f'''
-{dau_trang('05', 'Cộng đồng', 'Cộng đồng', 'Không ai phải đi một mình trên con đường chăm sóc chính mình.')}
-<section class="muc" style="padding-top:10px"><div class="khung">
-  <div class="luoi luoi-2">
-    <div class="the anh-tren hien-dan"><img src="assets/img/cham-soc-truc-tiep.jpg" alt="Nguyễn Quý Nhơn trong áo lanh ngà, mỉm cười, nâng lư trầm" loading="lazy"><div class="than"><h3>Chăm sóc trực tiếp</h3><p>Tại phòng chăm sóc sức khỏe 5/5/3 Lê Lợi, Quảng Ngãi. Lắng nghe, xoa bóp bấm huyệt, Yoga trị liệu và hướng dẫn thay đổi lối sống.</p></div></div>
-    <div class="the anh-tren hien-dan"><img src="assets/img/lop-thuc-hanh.jpg" alt="Nguyễn Quý Nhơn đứng lớp đào tạo" loading="lazy"><div class="than"><h3>Đào tạo</h3><p>Huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, các chương trình chăm sóc sức khỏe cộng đồng.</p><p style="margin-top:12px"><a href="thuc-hanh.html#dao-tao">Xem chương trình →</a></p></div></div>
-    <div class="the anh-tren hien-dan"><img src="assets/img/thien-ao-nau.jpg" alt="Nguyễn Quý Nhơn ngồi thiền trong áo tràng nâu" loading="lazy"><div class="than"><h3>Đạo tràng · An cư</h3><p>Chương trình sức khỏe cho Quý Tăng Ni mùa an cư và cho Phật tử cư sĩ tại các đạo tràng.</p><p style="margin-top:12px"><a href="thuc-hanh.html#dao-trang">Xem chương trình →</a></p></div></div>
-    <div class="the anh-tren hien-dan"><img src="assets/img/ban-tay.jpg" alt="Nguyễn Quý Nhơn thưởng trà" loading="lazy"><div class="than"><h3>Học viện Sức khỏe Tỉnh thức</h3><p>Cộng đồng trên Connecty: bảng tin, lớp học theo lộ trình, tài liệu. Tham gia miễn phí, có hội viên đồng hành và khóa chuyên sâu.</p><p style="margin-top:12px"><a href="{CONNECTY}" target="_blank" rel="noopener">Vào cộng đồng →</a></p></div></div>
-  </div>
-</div></section>
-<section class="muc dai-phu hoa-van" id="san-pham"><div class="khung hai-cot" style="align-items:start">
-  <div class="hien-dan">
-    <p class="so-muc"><b>·</b><i></i>Sách</p>
-    <div class="the-sach">{bia_sach()}<div><h2 style="font-size:clamp(26px,3vw,36px)">Âm dương Yoga trị liệu ứng dụng</h2><p class="mo">Tư duy âm dương của Y học cổ truyền gặp thực hành Yoga trị liệu.</p></div></div>
-  </div>
-  <div class="hien-dan">
-    <p class="so-muc"><b>·</b><i></i>Sản phẩm dưỡng sinh</p>
-    <ul class="ds">{''.join(f'<li>{t}</li>' for t in SAN_PHAM)}</ul>
-    <p class="ghi-chu">Sản phẩm dùng trong chăm sóc hằng ngày, không phải thuốc chữa bệnh. Xin hỏi trực tiếp về thành phần và cách dùng.</p>
-    <div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div>
-  </div>
-</div></section>
-<section class="muc" id="dat-lich"><div class="khung hai-cot" style="align-items:start">
-  <div class="hien-dan">
-    <p class="so-muc"><b>·</b><i></i>Đặt lịch chăm sóc</p><h2>Phòng chăm sóc sức khỏe</h2>
-    <ul class="ds"><li>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi</li><li>Điện thoại · Zalo: <a href="tel:0915472315">0915.472.315</a></li><li>Email: <a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></li><li class="cho">[Quý Nhơn bổ sung: giờ mở cửa]</li></ul>
-    <div class="nhom-nut"><a class="nut" href="{ZALO}" target="_blank" rel="noopener">Đặt lịch qua Zalo</a><a class="nut vien" href="tel:0915472315">Gọi 0915.472.315</a></div>
-  </div>
-  <iframe class="ban-do hien-dan" title="Bản đồ đến phòng chăm sóc sức khỏe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=5%2F5%2F3%20L%C3%AA%20L%E1%BB%A3i%2C%20C%E1%BA%A9m%20Th%C3%A0nh%2C%20Qu%E1%BA%A3ng%20Ng%C3%A3i&output=embed"></iframe>
-</div></section>
-'''
-
-# ================= BÀI VIẾT =================
-bai_mau = '''
-<article class="muc" style="padding-top:130px"><div class="khung bai">
-  <p class="nho"><a href="../tinh-thuc/thu-vien.html" style="text-decoration:none;color:inherit">← Thư viện</a> · Tỉnh thức</p>
-  <h1 style="font-size:clamp(36px,5vw,54px)">Thở 4–6: một phút trở về với chính mình</h1>
-  <p class="meta">Nguyễn Quý Nhơn · 4 phút đọc</p>
-  <img src="../assets/img/chap-tay.jpg" alt="Nguyễn Quý Nhơn ngồi thiền trong áo lanh trắng">
-  <p class="nghieng">Bạn không cần một căn phòng yên tĩnh hay một giờ rảnh rỗi. Chỉ cần một phút, và hơi thở bạn vẫn luôn mang theo.</p>
-  <h2>Vì sao lại là 4 và 6?</h2>
-  <p>Khi thở ra dài hơn hít vào, cơ thể thường dịu lại. Nhịp tim chậm hơn, vai hạ xuống, tâm trí bớt chạy. Hít vào 4 giây, thở ra 6 giây, mỗi phút chừng sáu nhịp, là một nhịp dễ theo với nhiều người.</p>
-  <h2>Cách thực hành</h2>
-  <ol>
-    <li>Ngồi thẳng lưng, hai bàn chân chạm đất, thả lỏng vai và hàm.</li>
-    <li>Hít vào bằng mũi, đếm thầm 1, 2, 3, 4. Để bụng phồng nhẹ.</li>
-    <li>Thở ra chậm bằng mũi hoặc miệng, đếm 1 đến 6. Để bụng xẹp tự nhiên.</li>
-    <li>Lặp lại sáu lần. Nếu tâm trí đi lạc, nhẹ nhàng đưa nó về với con số.</li>
-  </ol>
-  <p>Nếu thấy hụt hơi, hãy rút ngắn còn 3 và 5. Thở không phải là một bài kiểm tra. Nếu thấy chóng mặt hay khó chịu, hãy dừng lại và thở bình thường.</p>
-  <div class="khung-le" style="margin:40px 0">''' + vong_tho() + '''</div>
-  <h2>Khi nào nên thở 4–6?</h2>
-  <p>Trước một cuộc gọi khó, sau khi đọc một tin làm bạn lo, khi nằm mãi không ngủ được, hoặc đơn giản là giữa hai việc trong ngày. Một phút ngắn ngủi ấy là lúc bạn trở về nhà.</p>
-  <p class="mo">Bạn muốn thực hành đều đặn cùng cộng đồng? Mời bạn ghé <a href="../thuc-hanh.html">Thực hành</a> hoặc vào cộng đồng trên Connecty.</p>
-</div></article>
-'''
-
 # ================= MENU TỈNH THỨC (03/12/2026, theo master prompt Thầy duyệt) =================
 # Trang tổng quan tinh-thuc.html + 5 trang con trong thư mục tinh-thuc/.
 # Chữ in nguyên văn từ master prompt ở Triết lý, Lời cam kết, thông điệp Đèn Minh Tâm, Một ngày tỉnh thức.
@@ -1329,6 +1202,139 @@ bai_viet = '''
 <script>location.replace('tinh-thuc/thu-vien.html')</script>
 '''
 
+
+DICH_VU = [('Xoa bóp · bấm huyệt', 'Thư giãn cơ, giảm mỏi theo nguyên lý kinh lạc của Y học cổ truyền.'),
+           ('Châm cứu', 'Thực hiện trong phạm vi chuyên môn được cấp phép.'),
+           ('Tác động cột sống', 'Theo phương pháp Tác động cột sống Việt Nam.'),
+           ('Massage trị liệu', 'Chăm sóc vùng cổ vai gáy, lưng và các nhóm cơ hay căng mỏi.'),
+           ('Yoga trị liệu', 'Bài tập điều chỉnh theo thể trạng, hướng dẫn để tự tập tại nhà.'),
+           ('Hướng dẫn lối sống', 'Ăn uống, vận động, nghỉ ngơi và hơi thở, phù hợp với hoàn cảnh mỗi người.')]
+
+y_dao = f'''
+{chuong_dau('·', 'Y Đạo', 'Y Đạo', 'Chăm sóc không chỉ là kỹ thuật.', 'Dịch vụ chăm sóc và nền tảng chuyên môn của Quý Nhơn tại Quảng Ngãi.')}
+<section class="muc" id="dich-vu"><div class="khung">
+  {tieu_muc('01', 'Dịch vụ', 'Chăm sóc trực tiếp', 'Tại phòng chăm sóc sức khỏe 5/5/3 Lê Lợi, Quảng Ngãi. Lắng nghe trước, rồi mới chọn cách chăm sóc phù hợp.', lop='chu-vua', sen=False)}
+  <div class="luoi luoi-3">{''.join(f'<div class="the hien-dan"><span class="so">{i:02d}</span><h3>{t}</h3><p>{m}</p></div>' for i, (t, m) in enumerate(DICH_VU, 1))}</div>
+  <div class="tt-doc hien-dan"><div class="tt-an-toan"><b>Trước khi đến</b><p>Tôi không hứa chữa khỏi mọi bệnh. Với những bệnh cần can thiệp y khoa, tôi luôn khuyên bạn gặp bác sĩ chuyên khoa. Nếu bạn đang mang thai, có bệnh tim mạch, huyết áp hay vừa chấn thương, xin báo trước để tôi cân nhắc cách chăm sóc an toàn.</p></div></div>
+</div></section>
+<section class="muc dai-phu" id="dat-lich"><div class="khung hai-cot" style="align-items:start">
+  <div class="hien-dan">
+    <p class="so-muc"><b>02</b><i></i>Đặt lịch</p><h2>Phòng chăm sóc sức khỏe</h2>
+    <ul class="ds"><li>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi</li><li>Điện thoại · Zalo: <a href="tel:0915472315">0915.472.315</a></li><li>Email: <a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></li><li>Giờ hẹn và chi phí: xin hỏi qua Zalo trước khi đến</li></ul>
+    <div class="nhom-nut"><a class="nut" href="{ZALO}" target="_blank" rel="noopener">Đặt lịch qua Zalo</a><a class="nut vien" href="tel:0915472315">Gọi 0915.472.315</a></div>
+  </div>
+  <iframe class="ban-do hien-dan" title="Bản đồ đến phòng chăm sóc sức khỏe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=5%2F5%2F3%20L%C3%AA%20L%E1%BB%A3i%2C%20Qu%E1%BA%A3ng%20Ng%C3%A3i&output=embed"></iframe>
+</div></section>
+<section class="muc"><div class="khung">
+  {tieu_muc('03', 'Phương pháp', 'Những phương tiện tôi sử dụng', lop='chu-vua', sen=False)}
+  <div class="luoi luoi-3">{''.join(f'<div class="the hien-dan">' + (f'<span class="nhan tam-linh" style="margin-bottom:14px">Góc nhìn văn hóa · tâm linh</span>' if k else '') + f'<h3>{t}</h3><p>{m}</p></div>' for t, m, k in PP)}</div>
+</div></section>
+<section class="muc dai-phu"><div class="khung hai-cot" style="align-items:start">
+  <div class="hien-dan"><p class="so-muc"><b>04</b><i></i>Học tập và giấy phép</p><h2>Nền tảng chuyên môn</h2><p class="mo">Hành nghề có giấy phép, học tập liên tục và thực hành mỗi ngày.</p></div>
+  <ul class="ds hien-dan">{''.join(f'<li>{b}</li>' for b in BANG)}</ul>
+</div></section>
+<section class="muc"><div class="khung">
+  <div class="luoi luoi-2">
+    <a class="buoc-tiep hien-dan" href="tinh-thuc/triet-ly.html"><small>Tỉnh Thức · Hiểu</small><b>Triết lý và bốn trụ cột →</b><span>Nền tảng tư tưởng phía sau mọi cách chăm sóc.</span></a>
+    <a class="buoc-tiep hien-dan" href="tinh-thuc/loi-cam-ket.html"><small>Đạo đức làm nghề</small><b>Lời cam kết →</b><span>Năm nguyên tắc tôi giữ khi chia sẻ và chăm sóc.</span></a>
+  </div>
+</div></section>
+'''
+
+# ================= THỰC HÀNH =================
+NHOM_ID = {'Đào tạo': 'dao-tao', 'Cộng đồng': 'cong-dong', 'Đạo tràng': 'dao-trang', 'Trực tuyến': 'truc-tuyen'}
+
+
+def nhom_chuong_trinh():
+    out = ''
+    for i, (nhom, anh, phu, _) in enumerate(NHOM):
+        ds = ''.join(f'<div class="the hien-dan"><span class="nhan">{noi}</span><h3 style="margin-top:14px">{t}</h3><p>{m}</p></div>'
+                     for n, t, noi, m in CHUONG_TRINH if n == nhom)
+        out += f'''<section class="muc{' dai-phu' if i % 2 else ''}" id="{NHOM_ID[nhom]}" style="padding:clamp(60px,8vw,96px) 0"><div class="khung hai-cot" style="align-items:start">
+  <div class="hien-dan"><p class="so-muc"><b>0{i+1}</b><i></i>{phu}</p><h2>{nhom}</h2>
+    <div class="anh-bo" style="aspect-ratio:3/2;margin-top:10px"><img src="assets/img/{anh}" alt="Nguyễn Quý Nhơn trong một buổi {nhom.lower()}" loading="lazy"></div></div>
+  <div class="luoi" style="gap:16px">{ds}</div>
+</div></section>'''
+    return out
+
+
+thuc_hanh = f'''
+{dau_trang('04', 'Đào tạo', 'Đào tạo', 'Hiểu biết chỉ thành sức khỏe khi được thực hành mỗi ngày.')}
+<div class="khung" style="text-align:center;margin-bottom:20px"><p class="mo cho" style="display:inline-block">[Quý Nhơn bổ sung: lịch khai giảng sắp tới, học phí, hình thức trực tiếp hay trực tuyến.]</p></div>
+{nhom_chuong_trinh()}
+<section class="muc" style="padding-top:20px"><div class="khung">{khung_le(f"""<div class="trich"><p class="nho">Học trực tuyến</p><h2 class="chu-vua" style="font-size:clamp(28px,3.6vw,44px)">Học mọi lúc, ở bất cứ đâu</h2><p class="mo" style="max-width:640px;margin:18px auto 0">Các khóa học online nằm trong cộng đồng Sức khỏe Tỉnh thức Việt trên Connecty: bài học theo lộ trình, hỏi đáp, tài liệu.</p><div class="nhom-nut" style="justify-content:center"><a class="nut" href="{CONNECTY_HOC}" target="_blank" rel="noopener">Vào lớp học trên Connecty</a></div></div>""")}</div></section>
+<section class="muc dai-phu" id="dang-ky"><div class="khung hai-cot" style="align-items:start">
+  <div class="hien-dan">
+    <p class="so-muc"><b>·</b><i></i>Đăng ký</p><h2>Giữ chỗ cho bạn</h2>
+    <p class="mo">Điền vài dòng, tôi sẽ liên hệ lại để trao đổi về chương trình phù hợp với thể trạng và thời gian của bạn.</p>
+    <div class="anh-bo" style="aspect-ratio:3/2;margin-top:24px"><img src="assets/img/cham-soc-vai.jpg" alt="Nguyễn Quý Nhơn hướng dẫn học viên thực hành" loading="lazy"></div>
+  </div>
+  <form class="form the hien-dan" data-dang-ky="Đăng ký chương trình · nguyenquynhon.com">
+    <label>Họ và tên<input name="Họ tên" required autocomplete="name"></label>
+    <div class="hai">
+      <label>Số điện thoại / Zalo<input name="Điện thoại" type="tel" required autocomplete="tel"></label>
+      <label>Email (không bắt buộc)<input name="Email" type="email" autocomplete="email"></label>
+    </div>
+    <label>Chương trình quan tâm<select name="Chương trình" required><option value="">Chọn chương trình</option>{''.join(f'<option>{t}</option>' for n, t, noi, m in CHUONG_TRINH)}<option>Chưa biết, cần tư vấn</option></select></label>
+    <label>Điều bạn mong muốn (không bắt buộc)<textarea name="Mong muốn" rows="4"></textarea></label>
+    <div class="nhom-nut" style="margin-top:4px"><button class="nut" type="submit">Gửi đăng ký</button><button class="nut vien" type="button" data-gui-zalo>Gửi qua Zalo</button></div>
+    <p class="thong-bao" role="status"></p>
+  </form>
+</div></section>
+'''
+
+# ================= ĐỒNG HÀNH =================
+dong_hanh = f'''
+{dau_trang('05', 'Cộng đồng', 'Cộng đồng', 'Không ai phải đi một mình trên con đường chăm sóc chính mình.')}
+<section class="muc" style="padding-top:10px"><div class="khung">
+  <div class="luoi luoi-2">
+    <div class="the anh-tren hien-dan"><img src="assets/img/cham-soc-truc-tiep.jpg" alt="Nguyễn Quý Nhơn trong áo lanh ngà, mỉm cười, nâng lư trầm" loading="lazy"><div class="than"><h3>Chăm sóc trực tiếp</h3><p>Tại phòng chăm sóc sức khỏe 5/5/3 Lê Lợi, Quảng Ngãi. Lắng nghe, xoa bóp bấm huyệt, Yoga trị liệu và hướng dẫn thay đổi lối sống.</p></div></div>
+    <div class="the anh-tren hien-dan"><img src="assets/img/lop-thuc-hanh.jpg" alt="Nguyễn Quý Nhơn đứng lớp đào tạo" loading="lazy"><div class="than"><h3>Đào tạo</h3><p>Huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, các chương trình chăm sóc sức khỏe cộng đồng.</p><p style="margin-top:12px"><a href="thuc-hanh.html#dao-tao">Xem chương trình →</a></p></div></div>
+    <div class="the anh-tren hien-dan"><img src="assets/img/thien-ao-nau.jpg" alt="Nguyễn Quý Nhơn ngồi thiền trong áo tràng nâu" loading="lazy"><div class="than"><h3>Đạo tràng · An cư</h3><p>Chương trình sức khỏe cho Quý Tăng Ni mùa an cư và cho Phật tử cư sĩ tại các đạo tràng.</p><p style="margin-top:12px"><a href="thuc-hanh.html#dao-trang">Xem chương trình →</a></p></div></div>
+    <div class="the anh-tren hien-dan"><img src="assets/img/ban-tay.jpg" alt="Nguyễn Quý Nhơn thưởng trà" loading="lazy"><div class="than"><h3>Học viện Sức khỏe Tỉnh thức</h3><p>Cộng đồng trên Connecty: bảng tin, lớp học theo lộ trình, tài liệu. Tham gia miễn phí, có hội viên đồng hành và khóa chuyên sâu.</p><p style="margin-top:12px"><a href="{CONNECTY}" target="_blank" rel="noopener">Vào cộng đồng →</a></p></div></div>
+  </div>
+</div></section>
+<section class="muc dai-phu hoa-van" id="san-pham"><div class="khung hai-cot" style="align-items:start">
+  <div class="hien-dan">
+    <p class="so-muc"><b>·</b><i></i>Sách</p>
+    <div class="the-sach">{bia_sach()}<div><h2 style="font-size:clamp(26px,3vw,36px)">Âm dương Yoga trị liệu ứng dụng</h2><p class="mo">Tư duy âm dương của Y học cổ truyền gặp thực hành Yoga trị liệu.</p></div></div>
+  </div>
+  <div class="hien-dan">
+    <p class="so-muc"><b>·</b><i></i>Sản phẩm dưỡng sinh</p>
+    <ul class="ds">{''.join(f'<li>{t}</li>' for t in SAN_PHAM)}</ul>
+    <p class="ghi-chu">Sản phẩm dùng trong chăm sóc hằng ngày, không phải thuốc chữa bệnh. Xin hỏi trực tiếp về thành phần và cách dùng.</p>
+    <div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div>
+  </div>
+</div></section>
+<section class="muc" style="padding-top:0"><div class="khung">
+  <a class="buoc-tiep hien-dan" href="y-dao.html#dat-lich"><small>Phòng chăm sóc · Quảng Ngãi</small><b>Đặt lịch chăm sóc →</b><span>Dịch vụ, địa chỉ và cách đặt lịch nằm ở trang Y Đạo.</span></a>
+</div></section>
+'''
+
+# ================= BÀI VIẾT =================
+bai_mau = '''
+<article class="muc" style="padding-top:130px"><div class="khung bai">
+  <p class="nho"><a href="../tinh-thuc/thu-vien.html" style="text-decoration:none;color:inherit">← Thư viện</a> · Tỉnh thức</p>
+  <h1 style="font-size:clamp(36px,5vw,54px)">Thở 4–6: một phút trở về với chính mình</h1>
+  <p class="meta">Nguyễn Quý Nhơn · 4 phút đọc</p>
+  <img src="../assets/img/chap-tay.jpg" alt="Nguyễn Quý Nhơn ngồi thiền trong áo lanh trắng">
+  <p class="nghieng">Bạn không cần một căn phòng yên tĩnh hay một giờ rảnh rỗi. Chỉ cần một phút, và hơi thở bạn vẫn luôn mang theo.</p>
+  <h2>Vì sao lại là 4 và 6?</h2>
+  <p>Khi thở ra dài hơn hít vào, cơ thể thường dịu lại. Nhịp tim chậm hơn, vai hạ xuống, tâm trí bớt chạy. Hít vào 4 giây, thở ra 6 giây, mỗi phút chừng sáu nhịp, là một nhịp dễ theo với nhiều người.</p>
+  <h2>Cách thực hành</h2>
+  <ol>
+    <li>Ngồi thẳng lưng, hai bàn chân chạm đất, thả lỏng vai và hàm.</li>
+    <li>Hít vào bằng mũi, đếm thầm 1, 2, 3, 4. Để bụng phồng nhẹ.</li>
+    <li>Thở ra chậm bằng mũi hoặc miệng, đếm 1 đến 6. Để bụng xẹp tự nhiên.</li>
+    <li>Lặp lại sáu lần. Nếu tâm trí đi lạc, nhẹ nhàng đưa nó về với con số.</li>
+  </ol>
+  <p>Nếu thấy hụt hơi, hãy rút ngắn còn 3 và 5. Thở không phải là một bài kiểm tra. Nếu thấy chóng mặt hay khó chịu, hãy dừng lại và thở bình thường.</p>
+  <div class="khung-le" style="margin:40px 0">''' + vong_tho() + '''</div>
+  <h2>Khi nào nên thở 4–6?</h2>
+  <p>Trước một cuộc gọi khó, sau khi đọc một tin làm bạn lo, khi nằm mãi không ngủ được, hoặc đơn giản là giữa hai việc trong ngày. Một phút ngắn ngủi ấy là lúc bạn trở về nhà.</p>
+  <p class="mo">Bạn muốn thực hành đều đặn cùng cộng đồng? Mời bạn ghé <a href="../thuc-hanh.html">Thực hành</a> hoặc vào cộng đồng trên Connecty.</p>
+</div></article>
+'''
 
 PAGES = [
     ('index.html', 'Đức Nghiêm Trí · Sức khỏe tỉnh thức Việt', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí): hơn 7 năm thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', home, ''),
