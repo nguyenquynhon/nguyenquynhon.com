@@ -610,3 +610,23 @@ document.querySelectorAll('[data-chon-ct]').forEach((a) => a.addEventListener('c
   const o = document.querySelector('#dang-ky select[name="Chương trình"]');
   if (o) o.value = a.dataset.chonCt;
 }));
+
+/* ===== Logo chìm màu trắng trôi trong nền mục 01 Lời mở ===== */
+{
+  const muc = document.getElementById('loi-mo');
+  const src = document.querySelector('link[rel=stylesheet][href$="style.css"]');
+  if (muc && src) {
+    const goc = src.getAttribute('href').replace('assets/style.css', '');
+    const lop = document.createElement('div'); lop.className = 'logo-troi'; lop.setAttribute('aria-hidden', 'true');
+    const n = innerWidth < 700 ? 9 : 14;
+    for (let i = 0; i < n; i++) {
+      const im = document.createElement('img'); im.src = goc + 'assets/logo-trang.svg'; im.alt = '';
+      const kt = 22 + Math.random() * 90;
+      im.style.cssText = `width:${kt}px;left:${Math.random() * 96}%;top:${8 + Math.random() * 86}%;` +
+        `--o:${(.04 + Math.random() * .07).toFixed(3)};--dx:${Math.round(Math.random() * 80 - 40)}px;--r:${Math.round(Math.random() * 60 - 30)}deg;` +
+        `animation-duration:${18 + Math.random() * 22}s;animation-delay:-${Math.random() * 30}s`;
+      lop.appendChild(im);
+    }
+    muc.prepend(lop);
+  }
+}

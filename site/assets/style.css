@@ -892,3 +892,45 @@ a.the:hover{border-color:var(--soi-vang);transform:translateY(-3px);color:var(--
   .bia-g__vach{margin:10px 0}
   .bia-g__vao{margin-top:6px}
 }
+
+/* ===== Đầu trang, khoảng cách, logo trôi (Thầy, 03/12/2026 tối) ===== */
+/* Nút nhạc: tắt = xám + dấu chéo; mở = vàng + sóng chạy */
+.nut-am{position:relative;border-color:rgba(200,200,200,.35)}
+.nut-am span{background:#9AA09C;transition:background .3s}
+.nut-am::before,.nut-am::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:1.5px;background:#9AA09C;border-radius:1px;transition:opacity .3s}
+.nut-am::before{transform:translate(-50%,-50%) rotate(45deg)}
+.nut-am::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.nut-am span{opacity:.55}
+.nut-am[aria-pressed=true]{border-color:var(--vang);box-shadow:0 0 14px rgba(225,182,91,.25)}
+.nut-am[aria-pressed=true] span{background:var(--vang-2);opacity:1}
+.nut-am[aria-pressed=true]::before,.nut-am[aria-pressed=true]::after{opacity:0}
+@keyframes song{from{transform:scaleY(.35)}to{transform:scaleY(1.25)}}
+.nut-am span{transform-origin:50% 100%}
+/* Nút menu: hộp vuông, ba gạch ở giữa */
+.nut-menu{border-radius:0;width:44px;height:44px;justify-content:center;align-items:center;gap:5px;border-color:rgba(225,182,91,.35)}
+.nut-menu span{width:18px;margin:0}
+/* Menu: "Về Nhà" sáng nhẹ */
+.menu a[href$="ve-nha.html"]{color:var(--vang-2);opacity:1;text-shadow:0 0 12px rgba(243,211,134,.55)}
+/* Logo chìm màu trắng trôi trong nền mục 01 */
+.logo-troi{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.logo-troi img{position:absolute;opacity:0;animation:logo-troi linear infinite}
+@keyframes logo-troi{0%{transform:translate(0,40px) rotate(0);opacity:0}15%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translate(var(--dx),-160px) rotate(var(--r));opacity:0}}
+#loi-mo > .khung{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.logo-troi img{animation:none;opacity:var(--o)}}
+/* Khoảng cách gọn hơn */
+.chuong{min-height:72svh}
+.chuong__ten{font-size:clamp(44px,8vw,112px)}
+@media (max-width:760px){
+  .muc{padding:52px 0}
+  .bia-g__chu{padding-bottom:36px}
+  #loi-mo{padding-top:28px}
+  .chuong{min-height:0;padding:64px 20px 84px}
+  .chuong__ten{font-size:clamp(38px,12vw,60px)}
+  .chuong--dau{min-height:0;padding-top:110px}
+}
+@media (max-width:1080px){.menu{background:#071011}}
+.nut-am[aria-pressed=false] span,.nut-am:not([aria-pressed=true]) span{opacity:.35}
+@media (max-width:760px){
+  .chuong__dau,.chuong--dau .chuong__dau{position:static;padding:0;margin-bottom:26px}
+  .chuong__day{bottom:16px;height:54px}
+}
