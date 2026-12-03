@@ -239,24 +239,27 @@ document.querySelectorAll('[data-sach]').forEach((sach) => {
   }
 }
 
-/* ===== Âm thanh nền (file đặt tại assets/am-thanh/nen.mp3) =====
-   Bật một lần, sang trang khác nhạc vẫn tiếp tục từ chỗ đang nghe.
-   Âm lượng nhỏ, tăng dần trong 3 giây. */
+/* ===== Âm thanh nền (assets/am-thanh/nen.mp3) =====
+   Mặc định mở. Người xem tắt một lần thì các trang sau vẫn tắt cho tới khi họ mở lại
+   (ghi nhớ trong localStorage 'am-nen-tat'). Đang mở thì sang trang khác nhạc phát tiếp từ chỗ đang nghe.
+   Trình duyệt chặn tự phát nhạc trước khi người xem chạm vào trang, nên nhạc bắt đầu ở lần chạm đầu tiên. */
 {
   const nuts = [...document.querySelectorAll('.nut-am')];
   const AM_TOI_DA = 0.28;
-  const doc = (k) => { try { return sessionStorage.getItem(k); } catch { return null; } };
-  const ghi = (k, v) => { try { sessionStorage.setItem(k, v); } catch {} };
-  let am = null;
+  const doc = (kho, k) => { try { return kho.getItem(k); } catch { return null; } };
+  const ghi = (kho, k, v) => { try { kho.setItem(k, v); } catch {} };
+  const daTat = () => doc(localStorage, 'am-nen-tat') === '1';
+  let am = null, dangCho = false;
   const hien = (bat) => nuts.forEach((n) => {
     n.setAttribute('aria-pressed', bat ? 'true' : 'false');
-    n.setAttribute('aria-label', bat ? 'Tắt âm thanh nền' : 'Bật âm thanh nền');
+    n.setAttribute('aria-label', bat ? 'Tắt âm thanh nền' : 'Mở âm thanh nền');
   });
   const tao = () => {
     if (am || !nuts.length) return am;
     am = new Audio(nuts[0].dataset.am); am.loop = true; am.volume = 0; am.preload = 'auto';
-    const t = parseFloat(doc('am-nen-t') || '0');
+    const t = parseFloat(doc(sessionStorage, 'am-nen-t') || '0');
     if (t > 0) am.addEventListener('loadedmetadata', () => { try { am.currentTime = t % (am.duration || 1e9); } catch {} }, { once: true });
+    am.addEventListener('playing', () => hien(true));
     return am;
   };
   const tangDan = () => {
@@ -264,20 +267,24 @@ document.querySelectorAll('[data-sach]').forEach((sach) => {
     const b = (now) => { if (!am || am.paused) return; am.volume = Math.min(AM_TOI_DA, AM_TOI_DA * (now - bd) / 3000); if (am.volume < AM_TOI_DA) requestAnimationFrame(b); };
     requestAnimationFrame(b);
   };
-  const phat = async () => { tao(); await am.play(); hien(true); ghi('am-nen', '1'); tangDan(); };
-  const dung = () => { if (am) am.pause(); hien(false); ghi('am-nen', '0'); };
+  const phat = async () => { tao(); await am.play(); hien(true); tangDan(); };
+  const SU_KIEN = ['pointerup', 'touchend', 'keydown', 'click'];
+  const boCho = () => { dangCho = false; SU_KIEN.forEach((k) => removeEventListener(k, cho, true)); };
+  function cho(e) {
+    if (e.target.closest && e.target.closest('.nut-am')) return; // bấm nút loa thì nút tự lo
+    if (daTat()) return boCho();
+    phat().then(boCho).catch(() => {});
+  }
   nuts.forEach((nut) => nut.addEventListener('click', async (e) => {
     e.stopPropagation();
-    if (am && !am.paused) return dung();
-    try { await phat(); } catch { am = null; nhan('Âm thanh nền sẽ có sớm.'); }
+    if ((am && !am.paused) || dangCho) { boCho(); if (am) am.pause(); hien(false); ghi(localStorage, 'am-nen-tat', '1'); return; }
+    ghi(localStorage, 'am-nen-tat', '0'); boCho();
+    try { await phat(); } catch { hien(false); nhan('Chưa mở được âm thanh, bạn chạm lại nút loa nhé.'); }
   }));
-  addEventListener('pagehide', () => { if (am && !am.paused) ghi('am-nen-t', String(am.currentTime)); });
-  /* Đã bật ở trang trước: phát tiếp; nếu trình duyệt chặn thì chờ lần chạm đầu tiên */
-  if (nuts.length && doc('am-nen') === '1') {
-    phat().catch(() => {
-      const cho = () => { removeEventListener('pointerdown', cho); removeEventListener('keydown', cho); if (doc('am-nen') === '1') phat().catch(() => {}); };
-      addEventListener('pointerdown', cho); addEventListener('keydown', cho);
-    });
+  addEventListener('pagehide', () => { if (am && !am.paused) ghi(sessionStorage, 'am-nen-t', String(am.currentTime)); });
+  if (nuts.length) {
+    hien(!daTat());
+    if (!daTat()) phat().catch(() => { dangCho = true; SU_KIEN.forEach((k) => addEventListener(k, cho, true)); });
   }
 }
 
@@ -653,3 +660,21 @@ document.querySelectorAll('[data-chuoi-7]').forEach((k) => {
   });
   ve();
 });
+
+/* Nút "← Trở lại": về đúng trang vừa xem nếu đến từ trong web */
+document.querySelectorAll('[data-tro-lai]').forEach((a) => a.addEventListener('click', (e) => {
+  try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch {}
+}));
+
+/* Đếm lượt truy cập: mỗi phiên xem web đếm một lần, số lấy từ máy chủ Cloudflare */
+{
+  const o = document.querySelector('[data-luot-xem]');
+  if (o && location.protocol.startsWith('http')) {
+    let moi = false;
+    try { moi = !sessionStorage.getItem('da-dem'); sessionStorage.setItem('da-dem', '1'); } catch {}
+    fetch('/api/luot-xem', { method: moi ? 'POST' : 'GET', cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => { if (typeof d.so === 'number' && d.so > 0) { o.querySelector('b').textContent = d.so.toLocaleString('vi-VN'); o.hidden = false; } })
+      .catch(() => { try { if (moi) sessionStorage.removeItem('da-dem'); } catch {} });
+  }
+}

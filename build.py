@@ -67,6 +67,19 @@ def dien_alt(html):
     return re.sub(r'(src="[^"]*assets/img/([^"/]+)"[^>]*?)alt=""', lambda m: m.group(1) + f'alt="{ALT_ANH[m.group(2)]}"' if m.group(2) in ALT_ANH else m.group(0), html)
 
 
+TRANG_MENU = {h for h, _ in MENU}
+
+
+def nut_ve_lai(ten, goc):
+    """Trang menu chính: "← Trang chủ". Trang nhỏ: "← Trở lại" (về trang trước, nếu không có thì về trang mẹ)."""
+    if ten == 'index.html' or ten == 'bai-viet.html':
+        return ''
+    if ten in TRANG_MENU:
+        return f'<a class="ve-lai" href="{goc}index.html">← Trang chủ</a>\n'
+    me = {'tinh-thuc': 'tinh-thuc.html', 'bai-viet': 'tinh-thuc/thu-vien.html'}.get(ten.split('/')[0], 'index.html')
+    return f'<a class="ve-lai" href="{goc}{me}" data-tro-lai>← Trở lại</a>\n'
+
+
 def trang(ten, tieu_de, mo_ta, than, goc=''):
     url = f"{WEB}/{'' if ten == 'index.html' else ten}"
     than = dien_alt(than)
@@ -111,7 +124,7 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
   </div>
 </header>
 <main>
-{than}
+{nut_ve_lai(ten, goc)}{than}
 </main>
 <footer class="chan">
   <div class="khung">
@@ -140,6 +153,7 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
         <li><a href="{ZALO}" target="_blank" rel="noopener">Nhắn Zalo</a></li>
       </ul>
     </div>
+    <p class="luot-xem" data-luot-xem hidden>Lượt truy cập: <b></b></p>
     <p class="ban-quyen"><span>© <span data-nam></span> Đức Nghiêm Trí · Nguyễn Quý Nhơn · Giấy phép hành nghề YHCT số {GPHN}</span><span>Nội dung trên trang mang tính chia sẻ, không thay thế chẩn đoán và điều trị y khoa.</span></p>
   </div>
 </footer>

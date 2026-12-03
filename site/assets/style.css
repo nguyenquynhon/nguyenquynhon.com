@@ -994,3 +994,13 @@ a.the:hover{border-color:var(--soi-vang);transform:translateY(-3px);color:var(--
   .menu a,.menu a[aria-current]{font-size:15px;letter-spacing:.08em;padding:18px 2px}
   .menu li{border-bottom-color:rgba(225,182,91,.12)}
 }
+/* Nút trở lại (03/12/2026) */
+.ve-lai{position:absolute;z-index:6;top:86px;left:max(16px,calc((100vw - 1320px)/2 + 16px));display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border:1px solid rgba(225,182,91,.32);border-radius:999px;background:rgba(7,16,17,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--chu);font:400 13px/1.2 var(--sans);letter-spacing:.06em;text-decoration:none;opacity:.88;transition:opacity .2s,border-color .2s}
+.ve-lai:hover{opacity:1;border-color:var(--vang);color:var(--vang-2)}
+@media (max-width:720px){.ve-lai{top:82px;font-size:12.5px;padding:6px 13px}}
+/* Đếm lượt truy cập ở chân trang */
+.luot-xem{grid-column:1/-1;margin:34px 0 -16px;font-size:13px;letter-spacing:.06em;color:rgba(244,237,223,.6)}
+.luot-xem b{color:var(--vang-2);font-weight:500}
+/* Nút loa: tắt = một gạch chéo "/" (bỏ dấu chéo X) */
+.nut-am::after{display:none}
+.nut-am::before{transform:translate(-50%,-50%) rotate(-55deg);width:22px}

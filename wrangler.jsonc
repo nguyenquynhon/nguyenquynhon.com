@@ -1,6 +1,9 @@
-// Cấu hình Cloudflare: web tĩnh, lấy các trang trong thư mục site/
+// Cấu hình Cloudflare: web tĩnh trong thư mục site/ + một worker nhỏ đếm lượt truy cập
 {
   "name": "nguyenquynhon-com",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./site" }
+  "main": "worker/index.js",
+  "assets": { "directory": "./site", "binding": "ASSETS" },
+  "durable_objects": { "bindings": [{ "name": "LUOT_XEM", "class_name": "LuotXem" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LuotXem"] }]
 }
