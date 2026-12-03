@@ -1039,3 +1039,28 @@ a.the:hover{border-color:var(--soi-vang);transform:translateY(-3px);color:var(--
   .chan2__ten small{margin-left:0}
   .chan2__cuoi{text-align:left}
 }
+/* ===== Trang Đăng ký thành viên (03/12/2026) ===== */
+.dk{padding-top:clamp(110px,12vw,150px)}
+.dk__luoi{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,5vw,72px);align-items:start}
+.dk__gioi-thieu h1{font:400 clamp(38px,4.6vw,60px)/1.1 var(--serif);margin:14px 0 18px;color:var(--chu)}
+.dk__loi{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:16px}
+.dk__loi li{padding-left:18px;border-left:1px solid rgba(225,182,91,.4)}
+.dk__loi b{display:block;font:500 17px/1.3 var(--serif);color:var(--vang-2);letter-spacing:.02em}
+.dk__loi span{font-size:14.5px;color:var(--mo)}
+.dk__da-co{margin-top:28px;font-size:14.5px;color:var(--mo)}
+.dk__da-co a{color:var(--vang-2)}
+.dk__form{padding:clamp(22px,3vw,36px)}
+.dk__form em{font-style:normal;color:var(--vang)}
+.dk__form label small,.dk__form legend small{color:rgba(244,237,223,.45)}
+.dk__form fieldset{border:0;margin:0 0 18px;padding:0}
+.dk__form legend{font-size:13.5px;color:var(--mo);margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;margin:0!important}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-block;padding:9px 15px;border:1px solid var(--soi-vang);border-radius:999px;font-size:14px;color:var(--chu);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chip input:checked+span{background:rgba(225,182,91,.16);border-color:var(--vang);color:var(--vang-2)}
+.chip input:focus-visible+span{outline:2px solid var(--vang);outline-offset:2px}
+.dk__goi-y{display:block;margin-top:6px;font-size:12.5px;color:rgba(244,237,223,.5)}
+.dk__dong-y{display:flex!important;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.6}
+.dk__dong-y input{flex:none;width:18px!important;height:18px;margin:3px 0 0!important;accent-color:var(--vang)}
+@media (max-width:900px){.dk__luoi{grid-template-columns:1fr}.dk{padding-top:110px}}

@@ -69,8 +69,9 @@ if (hop) {
 document.querySelectorAll('form[data-dang-ky]').forEach((f) => {
   const bao = f.querySelector('.thong-bao');
   const noiDung = () => {
-    const d = new FormData(f);
-    return [...d.entries()].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
+    const nhom = new Map();
+    for (const [k, v] of new FormData(f).entries()) if (v) nhom.set(k, nhom.has(k) ? `${nhom.get(k)}, ${v}` : v);
+    return [...nhom].map(([k, v]) => `${k}: ${v}`).join('\n');
   };
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -678,3 +679,10 @@ document.querySelectorAll('[data-tro-lai]').forEach((a) => a.addEventListener('c
       .catch(() => { try { if (moi) sessionStorage.removeItem('da-dem'); } catch {} });
   }
 }
+
+/* Đăng ký thành viên: "Mối quan tâm" phải chọn ít nhất một ô */
+document.querySelectorAll('[data-it-nhat-mot]').forEach((nhom) => {
+  const o = [...nhom.querySelectorAll('input[type=checkbox]')];
+  const kt = () => o[0].setCustomValidity(o.some((x) => x.checked) ? '' : 'Bạn chọn ít nhất một mối quan tâm nhé.');
+  o.forEach((x) => x.addEventListener('change', kt)); kt();
+});

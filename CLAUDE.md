@@ -199,3 +199,7 @@ Dữ liệu còn thiếu cột cho các bộ lọc trên: `giup_gi`, `noi_lo[]`,
 - Đầu trang và chân trang theo bố cục Hưng Long (Thầy, 03/12/2026 21:38, tự viết lại mã):
   - Trang con (mọi trang trừ trang chủ): góc trái đầu trang là "← TRANG CHỦ" (trang menu chính) hoặc "← TRỞ LẠI" (trang nhỏ), chữ vàng giãn, thay chỗ chữ thương hiệu. Trang chủ vẫn giữ logo + Đức Nghiêm Trí.
   - Chân trang mới footer.chan2: câu nghiêng khẩu hiệu · logo + ĐỨC NGHIÊM TRÍ + dòng phụ · Liên hệ (Địa chỉ + Xem bản đồ ↗ sang y-dao.html#dat-lich, Điện thoại, Email) · Khám phá (KHAM_PHA + Học viện Connecty, mũi tên ↗) · vạch · LƯỢT TRUY CẬP + số · © + GPHN · câu "không thay thế chẩn đoán và điều trị y khoa". Nền xanh rêu đậm, hoa văn sen trong vòng (tự vẽ) rất mờ. Dòng tên miền chưa thêm vì nguyenquynhon.com chưa mua.
+- Đăng ký thành viên (Thầy giao 03/12/2026 21:50): trang dang-ky.html (biến dang_ky trong build.py). Nút "Đăng nhập" ở đầu trang và trong menu nay dẫn tới trang này; trong trang có dòng "Đã là thành viên? Vào Học viện trên Connecty".
+  - Ô bắt buộc: Họ tên, Ngày sinh, Số điện thoại Zalo, Tỉnh thành (34 tỉnh thành sau sáp nhập 2025 + Ngoài Việt Nam), Mối quan tâm (chọn nhiều, QUAN_TAM), ô đồng ý lưu và liên hệ (Nghị định 13/2023).
+  - Ô con đề xuất, chưa bắt buộc: Email, Hình thức (trực tuyến/trực tiếp/cả hai), Biết đến qua đâu (BIET_QUA), Điều mong muốn (dặn không ghi bệnh lý).
+  - Gửi: tạm thời vẫn qua email soạn sẵn hoặc chép sang Zalo (như form Đào tạo). Chưa có nơi lưu dữ liệu, chờ Thầy chọn.

@@ -116,8 +116,8 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
       <span><b>Đức Nghiêm Trí</b></span>
     </a>'''}
     <nav aria-label="Menu chính" class="phai">
-      <ul class="menu">{menu}<li class="menu__dn"><a href="{CONNECTY}" target="_blank" rel="noopener">Đăng nhập</a></li></ul>
-      <a class="nut-cong-dong" href="{CONNECTY}" target="_blank" rel="noopener" title="Đăng nhập Học viện Sức khỏe Tỉnh thức trên Connecty">Đăng nhập</a>
+      <ul class="menu">{menu}<li class="menu__dn"><a href="{goc}dang-ky.html">Đăng nhập</a></li></ul>
+      <a class="nut-cong-dong" href="{goc}dang-ky.html" title="Đăng ký thành viên Học viện Sức khỏe Tỉnh thức">Đăng nhập</a>
       <button class="nut-tron nut-am" type="button" aria-pressed="false" aria-label="Bật âm thanh nền" data-am="{goc}assets/am-thanh/nen.mp3"><span></span><span></span><span></span><span></span></button>
       <button class="nut-tron nut-menu" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </nav>
@@ -1495,6 +1495,49 @@ hanh_trinh = f'''
 '''
 
 
+# ================= ĐĂNG KÝ THÀNH VIÊN (Thầy giao 03/12/2026 21:50) =================
+TINH_THANH = ['Hà Nội', 'Huế', 'Hải Phòng', 'Đà Nẵng', 'TP. Hồ Chí Minh', 'Cần Thơ',
+              'An Giang', 'Bắc Ninh', 'Cà Mau', 'Cao Bằng', 'Đắk Lắk', 'Điện Biên', 'Đồng Nai', 'Đồng Tháp',
+              'Gia Lai', 'Hà Tĩnh', 'Hưng Yên', 'Khánh Hòa', 'Lai Châu', 'Lâm Đồng', 'Lạng Sơn', 'Lào Cai',
+              'Nghệ An', 'Ninh Bình', 'Phú Thọ', 'Quảng Ngãi', 'Quảng Ninh', 'Quảng Trị', 'Sơn La', 'Tây Ninh',
+              'Thái Nguyên', 'Thanh Hóa', 'Tuyên Quang', 'Vĩnh Long']
+QUAN_TAM = ['Yoga trị liệu', 'Xoa bóp, bấm huyệt (YHCT)', 'Dưỡng sinh, khí công', 'Thiền và hơi thở',
+            'Ăn uống cân bằng', 'Khóa đào tạo HLV / KTV', 'Sản phẩm dưỡng sinh', 'Đạo tràng, sinh hoạt cộng đồng']
+BIET_QUA = ['Facebook', 'Zalo', 'Người quen giới thiệu', 'Chùa, đạo tràng', 'Tìm trên Google', 'Khác']
+
+def _chon(ten, ds, kieu='checkbox'):
+    return ''.join(f'<label class="chip"><input type="{kieu}" name="{ten}" value="{x}"><span>{x}</span></label>' for x in ds)
+
+dang_ky = f'''
+<section class="muc dk"><div class="khung dk__luoi">
+  <div class="dk__gioi-thieu hien-dan">
+    <p class="so-muc"><b>·</b><i></i>Thành viên</p>
+    <h1>Đăng ký thành viên</h1>
+    <p class="mo">Học viện Sức khỏe Tỉnh thức là nơi cùng học, cùng thực hành và nhắc nhau chăm sóc chính mình mỗi ngày. Bạn điền vài dòng, tôi sẽ liên hệ qua Zalo để mời bạn vào cộng đồng và gợi ý lộ trình phù hợp.</p>
+    <ul class="dk__loi">{''.join(f'<li><b>{t}</b><span>{m}</span></li>' for t, m in HOC_VIEN[:3])}</ul>
+    <p class="dk__da-co">Đã là thành viên? <a href="{CONNECTY}" target="_blank" rel="noopener">Vào Học viện trên Connecty ↗</a></p>
+  </div>
+  <form class="form the dk__form hien-dan" data-dang-ky="Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức" novalidate>
+    <label>Họ và tên <em>*</em><input name="Họ tên" required autocomplete="name"></label>
+    <div class="hai">
+      <label>Ngày tháng năm sinh <em>*</em><input name="Ngày sinh" type="date" required autocomplete="bday" min="1920-01-01"></label>
+      <label>Số điện thoại Zalo <em>*</em><input name="Điện thoại Zalo" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9 .+]{{9,15}}" placeholder="09xx xxx xxx"></label>
+    </div>
+    <div class="hai">
+      <label>Tỉnh, thành đang sống <em>*</em><select name="Tỉnh thành" required><option value="">Chọn tỉnh, thành</option>{''.join(f'<option>{t}</option>' for t in TINH_THANH)}<option>Ngoài Việt Nam</option></select></label>
+      <label>Email <small>(không bắt buộc)</small><input name="Email" type="email" autocomplete="email"></label>
+    </div>
+    <fieldset data-it-nhat-mot><legend>Mối quan tâm <em>*</em> <small>(chọn một hoặc nhiều)</small></legend><div class="chips">{_chon('Mối quan tâm', QUAN_TAM)}</div></fieldset>
+    <fieldset><legend>Bạn muốn tham gia theo cách nào?</legend><div class="chips">{_chon('Hình thức', ['Trực tuyến', 'Trực tiếp tại Quảng Ngãi', 'Cả hai'], 'radio')}</div></fieldset>
+    <label>Bạn biết đến Quý Nhơn qua đâu?<select name="Biết đến qua"><option value="">Chọn một</option>{''.join(f'<option>{t}</option>' for t in BIET_QUA)}</select></label>
+    <label>Điều bạn mong muốn <small>(không bắt buộc)</small><textarea name="Mong muốn" rows="3" maxlength="500"></textarea><small class="dk__goi-y">Xin đừng ghi chi tiết bệnh lý ở đây. Khi cần, tôi sẽ hỏi trực tiếp khi trao đổi.</small></label>
+    <label class="dk__dong-y"><input type="checkbox" name="Đồng ý lưu và liên hệ" value="Có" required><span>Tôi đồng ý để Đức Nghiêm Trí lưu các thông tin trên và liên hệ với tôi qua Zalo hoặc điện thoại về hoạt động của Học viện. Tôi có thể yêu cầu xóa thông tin bất cứ lúc nào qua Zalo 0915.472.315. <em>*</em></span></label>
+    <div class="nhom-nut" style="margin-top:6px"><button class="nut" type="submit">Gửi đăng ký</button><button class="nut vien" type="button" data-gui-zalo>Gửi qua Zalo</button></div>
+    <p class="thong-bao" role="status"></p>
+  </form>
+</div></section>
+'''
+
 PAGES = [
     ('hanh-trinh.html', 'Hành trình của Quý Nhơn · Đức Nghiêm Trí', 'Hành trình của Quý Nhơn (Đức Nghiêm Trí): từ người kỹ sư từng bị đau bệnh đến người thực hành và chia sẻ Sức khỏe Tỉnh thức.', hanh_trinh, ''),
     ('index.html', 'Đức Nghiêm Trí · Sức khỏe tỉnh thức Việt', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí): hơn 7 năm thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', home, ''),
@@ -1508,6 +1551,7 @@ PAGES = [
     ('y-dao.html', 'Y đạo · Đức Nghiêm Trí', 'Triết lý Sức khỏe Tỉnh thức, bốn trụ cột, phương pháp và nền tảng chuyên môn.', y_dao, ''),
     ('thuc-hanh.html', 'Đào tạo Yoga trị liệu, xoa bóp ấn huyệt, workshop · Đức Nghiêm Trí', 'Đào tạo huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, workshop tự chăm sóc, đạo tràng và học trực tuyến cùng Quý Nhơn.', thuc_hanh, ''),
     ('dong-hanh.html', 'Cộng đồng · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Học viện Sức khỏe Tỉnh thức trên Connecty, sức khỏe tỉnh thức nơi đạo tràng, sách Âm dương Yoga trị liệu ứng dụng và sản phẩm dưỡng sinh.', dong_hanh, ''),
+    ('dang-ky.html', 'Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Đăng ký thành viên Học viện Sức khỏe Tỉnh thức của Nguyễn Quý Nhơn (Đức Nghiêm Trí): cùng học Yoga trị liệu, dưỡng sinh, thiền và hơi thở, tự chăm sóc sức khỏe tại nhà.', dang_ky, ''),
     ('bai-viet.html', 'Bài viết · Thư viện tỉnh thức · Đức Nghiêm Trí', 'Bài viết đã chuyển vào Thư viện tỉnh thức.', bai_viet, ''),
     ('bai-viet/tho-4-6.html', 'Thở 4–6: một phút trở về · Đức Nghiêm Trí', 'Cách thở 4–6 đơn giản giúp thân và tâm dịu lại trong một phút.', bai_mau, '../'),
 ]
