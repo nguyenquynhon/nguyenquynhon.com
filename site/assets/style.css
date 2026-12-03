@@ -855,3 +855,40 @@ a.the:hover{border-color:var(--soi-vang);transform:translateY(-3px);color:var(--
   .bia--gon .bia__den{width:min(92vw,440px);left:-5vw;margin:0 auto 6px}
   .bia--gon .bia__chu{margin-top:-4px}
 }
+
+/* ===== Trang bìa ảnh + chữ theo bố cục Hưng Long (03/12/2026 tối) ===== */
+.bia-g{position:relative;background:#071011;overflow:hidden}
+.bia-g__anh{position:relative}
+.bia-g__anh img{display:block;width:100%;height:auto}
+.bia-g__anh::before{content:"";position:absolute;inset:0 0 auto 0;height:130px;z-index:1;pointer-events:none;background:linear-gradient(rgba(5,14,11,.7),transparent)}
+.bia-g__anh::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;pointer-events:none;background:linear-gradient(transparent,#071011)}
+.bia-g .bia-anh__den .loi{display:block}
+.bia-g__chu{display:flex;flex-direction:column;align-items:flex-start;color:var(--chu)}
+.bia-g__tren{display:flex;align-items:center;gap:16px;margin:0;font:500 clamp(18px,1.7vw,26px)/1 var(--serif);letter-spacing:.34em;text-transform:uppercase}
+.bia-g__tren i{display:block;width:clamp(90px,10vw,170px);height:1px;background:linear-gradient(90deg,var(--vang),transparent);position:relative}
+.bia-g__tren i::before{content:"";position:absolute;left:-2px;top:-4px;width:8px;height:8px;background:var(--vang);transform:rotate(45deg)}
+.bia-g__ten{margin:.1em 0 0;display:flex;flex-direction:column;font:500 clamp(60px,7.6vw,132px)/.92 var(--serif);letter-spacing:.02em;text-transform:uppercase;
+  background:linear-gradient(180deg,#FBF4E2 0%,#E9D9AE 60%,#C9A45A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bia-g__lui{padding-left:1.1em}
+.bia-g__phu{margin:clamp(14px,1.6vw,22px) 0 0;font:italic 400 clamp(17px,1.4vw,21px)/1.35 var(--serif);color:var(--chu);opacity:.92}
+.bia-g__vach{display:block;margin:14px 0 14px;width:130px;height:1px;background:linear-gradient(90deg,var(--vang),transparent);position:relative}
+.bia-g__vach::before{content:"";position:absolute;left:-2px;top:-4px;width:8px;height:8px;background:var(--vang);transform:rotate(45deg)}
+.bia-g__ba{font:500 12px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mo)}
+.bia-g__ba a{color:var(--chu);text-decoration:none;opacity:.8}.bia-g__ba a:hover{opacity:1;color:var(--vang-2)}
+.bia-g__vao{margin-top:12px;font:italic 400 clamp(18px,1.5vw,22px)/1.3 var(--serif);color:var(--chu);text-decoration:none}
+.bia-g__vao:hover{color:var(--vang-2)}
+@media (min-width:761px){
+  .bia-g__chu{position:absolute;z-index:2;left:52%;top:50%;transform:translateY(-54%)}
+}
+@media (max-width:760px){
+  .bia-g__chu{padding:0 26px 80px;margin-top:-34px;position:relative;z-index:2}
+  .bia-g__ten{font-size:clamp(58px,19vw,96px)}
+  .bia-g__ba{font-size:11px;letter-spacing:.16em}
+}
+@media (min-width:761px){
+  .bia-g__chu{top:12.5%;transform:none;left:51%}
+  .bia-g__ten{font-size:clamp(52px,6vw,112px)}
+  .bia-g__phu{margin-top:12px}
+  .bia-g__vach{margin:10px 0}
+  .bia-g__vao{margin-top:6px}
+}

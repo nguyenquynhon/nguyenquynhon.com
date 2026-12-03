@@ -542,7 +542,30 @@ THAP_DEN_GON = f"""<section class="bia bia--gon da-thap" id="bia" aria-label="Tr
     <a class="bia__vao" href="#loi-mo">Khám phá ↗</a>
   </div>
 </section>"""
-THAP_DEN = THAP_DEN_GON
+THAP_DEN = THAP_DEN_GON  # bìa đèn trên lá sen, để dành
+
+# Trang bìa (Thầy chốt 03/12/2026 tối): giữ ảnh Thầy ngồi soạn bài dưới Đèn Minh Tâm.
+# Máy tính dùng bản ảnh đã xoá chữ (bia-khong-gian-sach), chữ viết bằng HTML theo bố cục bìa chùa Hưng Long (tự viết lại):
+# "Đức" nhỏ + vạch vàng, "NGHIÊM / TRÍ" lớn căn trái, khẩu hiệu nhỏ, ba lối vào gọn, "Khám phá ↗".
+THAP_DEN_ANH_GON = f"""<section class="bia-g" id="bia" aria-label="Trang bìa · Không gian Tỉnh thức Việt">
+  <div class="bia-g__anh">
+    <picture>
+      <source media="(max-width: 760px)" srcset="assets/img/bia-khong-gian-tinh-thuc-dt.jpg" width="840" height="877">
+      <img src="assets/img/bia-khong-gian-sach.jpg" srcset="assets/img/bia-khong-gian-sach-1200.jpg 1200w, assets/img/bia-khong-gian-sach.jpg 1794w" sizes="100vw" width="1794" height="877"
+        alt="Quý Nhơn ngồi viết bên bàn có sách, chén trà và thảo dược, phía trên là Đèn Minh Tâm treo dưới mái hiên tre, hoa sen phía trước.">
+    </picture>
+    <span class="bia-anh__den" aria-hidden="true"><i class="loi"></i></span>
+  </div>
+  <div class="bia-g__chu">
+    <p class="bia-g__tren" aria-hidden="true">Đức <i></i></p>
+    <h1 class="bia-g__ten"><span class="an-chu">Đức </span><span>Nghiêm</span><span class="bia-g__lui">Trí</span></h1>
+    <p class="bia-g__phu">Hiểu mình · Biết chăm sóc · Sống tỉnh thức</p>
+    <i class="bia-g__vach" aria-hidden="true"></i>
+    <nav class="bia-g__ba" aria-label="Ba lối vào">{' · '.join(f'<a href="{h}">{t}</a>' for h, t, _, _ in TRU)}</nav>
+    <a class="bia-g__vao" href="#loi-mo">Khám phá ↗</a>
+  </div>
+</section>"""
+THAP_DEN = THAP_DEN_ANH_GON
 
 
 # ---------------- Năm chương hành trình (sách lật) ----------------
