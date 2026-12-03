@@ -238,21 +238,47 @@ document.querySelectorAll('[data-sach]').forEach((sach) => {
   }
 }
 
-/* ===== Âm thanh nền (file đặt tại assets/am-thanh/nen.mp3) ===== */
-document.querySelectorAll('.nut-am').forEach((nut) => {
+/* ===== Âm thanh nền (file đặt tại assets/am-thanh/nen.mp3) =====
+   Bật một lần, sang trang khác nhạc vẫn tiếp tục từ chỗ đang nghe.
+   Âm lượng nhỏ, tăng dần trong 3 giây. */
+{
+  const nuts = [...document.querySelectorAll('.nut-am')];
+  const AM_TOI_DA = 0.28;
+  const doc = (k) => { try { return sessionStorage.getItem(k); } catch { return null; } };
+  const ghi = (k, v) => { try { sessionStorage.setItem(k, v); } catch {} };
   let am = null;
-  nut.addEventListener('click', async () => {
-    if (am && !am.paused) { am.pause(); nut.setAttribute('aria-pressed', 'false'); nut.setAttribute('aria-label', 'Bật âm thanh nền'); return; }
-    if (!am) { am = new Audio(nut.dataset.am); am.loop = true; am.volume = .35; }
-    try {
-      await am.play();
-      nut.setAttribute('aria-pressed', 'true'); nut.setAttribute('aria-label', 'Tắt âm thanh nền');
-    } catch {
-      am = null;
-      nhan('Âm thanh nền sẽ có sớm.');
-    }
+  const hien = (bat) => nuts.forEach((n) => {
+    n.setAttribute('aria-pressed', bat ? 'true' : 'false');
+    n.setAttribute('aria-label', bat ? 'Tắt âm thanh nền' : 'Bật âm thanh nền');
   });
-});
+  const tao = () => {
+    if (am || !nuts.length) return am;
+    am = new Audio(nuts[0].dataset.am); am.loop = true; am.volume = 0; am.preload = 'auto';
+    const t = parseFloat(doc('am-nen-t') || '0');
+    if (t > 0) am.addEventListener('loadedmetadata', () => { try { am.currentTime = t % (am.duration || 1e9); } catch {} }, { once: true });
+    return am;
+  };
+  const tangDan = () => {
+    const bd = performance.now();
+    const b = (now) => { if (!am || am.paused) return; am.volume = Math.min(AM_TOI_DA, AM_TOI_DA * (now - bd) / 3000); if (am.volume < AM_TOI_DA) requestAnimationFrame(b); };
+    requestAnimationFrame(b);
+  };
+  const phat = async () => { tao(); await am.play(); hien(true); ghi('am-nen', '1'); tangDan(); };
+  const dung = () => { if (am) am.pause(); hien(false); ghi('am-nen', '0'); };
+  nuts.forEach((nut) => nut.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    if (am && !am.paused) return dung();
+    try { await phat(); } catch { am = null; nhan('Âm thanh nền sẽ có sớm.'); }
+  }));
+  addEventListener('pagehide', () => { if (am && !am.paused) ghi('am-nen-t', String(am.currentTime)); });
+  /* Đã bật ở trang trước: phát tiếp; nếu trình duyệt chặn thì chờ lần chạm đầu tiên */
+  if (nuts.length && doc('am-nen') === '1') {
+    phat().catch(() => {
+      const cho = () => { removeEventListener('pointerdown', cho); removeEventListener('keydown', cho); if (doc('am-nen') === '1') phat().catch(() => {}); };
+      addEventListener('pointerdown', cho); addEventListener('keydown', cho);
+    });
+  }
+}
 
 /* ===== Bản 2: các tương tác theo bố cục mới ===== */
 
