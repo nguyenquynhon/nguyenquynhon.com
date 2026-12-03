@@ -1004,3 +1004,38 @@ a.the:hover{border-color:var(--soi-vang);transform:translateY(-3px);color:var(--
 /* Nút loa: tắt = một gạch chéo "/" (bỏ dấu chéo X) */
 .nut-am::after{display:none}
 .nut-am::before{transform:translate(-50%,-50%) rotate(-55deg);width:22px}
+/* ===== Đầu trang trang con: "← Trang chủ / Trở lại" thay chữ thương hiệu (theo bố cục Hưng Long, 03/12/2026) ===== */
+.dau-ve{display:inline-flex;align-items:center;gap:10px;color:var(--vang-2);text-decoration:none;font:500 13px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;padding:10px 0;opacity:.92;transition:opacity .2s}
+.dau-ve span{font-size:16px;letter-spacing:0;transition:transform .25s}
+.dau-ve:hover{opacity:1}.dau-ve:hover span{transform:translateX(-4px)}
+
+/* ===== Chân trang gọn (03/12/2026) ===== */
+.chan2{position:relative;overflow:hidden;padding:clamp(56px,7vw,90px) 0 calc(36px + env(safe-area-inset-bottom));border-top:1px solid rgba(225,182,91,.16);background:linear-gradient(180deg,#0B1716,#102421 55%,#0E1F1C)}
+.chan2::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='164' viewBox='0 0 220 164'%3E%3Cg fill='none' stroke='%23E1B65B' stroke-width='1.2'%3E%3Ccircle cx='55' cy='41' r='22'/%3E%3Ccircle cx='55' cy='41' r='15'/%3E%3Cpath d='M55 52c-4-6-4-13 0-19 4 6 4 13 0 19zM55 52c-7-1-12-6-13-12 6 1 11 6 13 12zM55 52c7-1 12-6 13-12-6 1-11 6-13 12z'/%3E%3Ccircle cx='55' cy='27' r='2.4'/%3E%3Ccircle cx='165' cy='123' r='22'/%3E%3Ccircle cx='165' cy='123' r='15'/%3E%3Cpath d='M165 134c-4-6-4-13 0-19 4 6 4 13 0 19zM165 134c-7-1-12-6-13-12 6 1 11 6 13 12zM165 134c7-1 12-6 13-12-6 1-11 6-13 12z'/%3E%3Ccircle cx='165' cy='109' r='2.4'/%3E%3C/g%3E%3C/svg%3E");background-size:220px}
+.chan2 .khung{position:relative}
+.chan2__cau{margin:0 0 clamp(36px,5vw,56px);text-align:center;font:italic 400 clamp(20px,2.2vw,26px)/1.5 var(--serif);color:rgba(244,237,223,.72)}
+.chan2__luoi{display:grid;grid-template-columns:1.3fr 1.3fr 1fr;gap:clamp(36px,5vw,64px)}
+.chan2__ten b{display:flex;align-items:center;gap:16px;font:400 clamp(30px,3.4vw,44px)/1.1 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--chu);white-space:nowrap}
+.chan2__ten img{width:34px;height:34px;flex:none}
+.chan2__ten small{display:block;margin:12px 0 0 50px;font-size:14px;color:rgba(244,237,223,.55)}
+.chan2 h4{margin:0 0 20px;font:600 12.5px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--vang)}
+.chan2 dl{display:grid;grid-template-columns:auto 1fr;gap:14px 26px;margin:0;font-size:15px}
+.chan2 dt{color:rgba(244,237,223,.5)}
+.chan2 dd{margin:0;color:var(--chu)}
+.chan2 ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.chan2 a{color:var(--chu);text-decoration:none;transition:color .2s}
+.chan2 a:hover{color:var(--vang-2)}
+.chan2 a i{font-style:normal;color:var(--vang);font-size:.85em;margin-left:4px}
+.chan2 li a{font-size:15.5px}
+.chan2__dem{margin:clamp(40px,5vw,56px) 0 0;padding-top:28px;border-top:1px solid rgba(225,182,91,.16);display:flex;align-items:baseline;justify-content:center;gap:22px}
+.chan2__dem span{font:600 12.5px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--vang)}
+.chan2__dem b{font:400 clamp(28px,3vw,36px)/1 var(--serif);color:var(--chu);letter-spacing:.04em}
+.chan2__cuoi{margin:16px 0 0;font-size:13px;line-height:1.7;color:rgba(244,237,223,.45);text-align:center}
+.chan2__dem[hidden]+.chan2__cuoi{margin-top:clamp(40px,5vw,56px);padding-top:28px;border-top:1px solid rgba(225,182,91,.16)}
+@media (max-width:900px){
+  .chan2__luoi{grid-template-columns:1fr;gap:38px}
+  .chan2__ten b{font-size:clamp(26px,7.4vw,38px);letter-spacing:.08em;gap:12px}
+  .chan2__ten small{margin-left:0}
+  .chan2__cuoi{text-align:left}
+}

@@ -34,7 +34,7 @@ GPHN = '802/QNG-GPHN'
 MENU = [('ve-nha.html', 'Về nhà'), ('tinh-thuc.html', 'Tỉnh thức'), ('y-dao.html', 'Y đạo'),
         ('thuc-hanh.html', 'Đào tạo'), ('dong-hanh.html', 'Cộng đồng')]
 # Chân trang giữ thêm lối vào trang Hành trình (câu chuyện của Thầy)
-KHAM_PHA = MENU + [('tinh-thuc/thu-vien.html', 'Thư viện'), ('tinh-thuc/loi-cam-ket.html', 'Lời cam kết')]
+KHAM_PHA = [('hanh-trinh.html', 'Hành trình')] + MENU + [('tinh-thuc/thu-vien.html', 'Thư viện')]
 
 
 def tieu_muc(so, nhan, tieu_de, phu='', lop='chu-lon', trai=False, sen=True):
@@ -75,16 +75,16 @@ def nut_ve_lai(ten, goc):
     if ten == 'index.html' or ten == 'bai-viet.html':
         return ''
     if ten in TRANG_MENU:
-        return f'<a class="ve-lai" href="{goc}index.html">← Trang chủ</a>\n'
+        return f'<a class="dau-ve" href="{goc}index.html" aria-label="Về trang chủ Đức Nghiêm Trí"><span aria-hidden="true">←</span> Trang chủ</a>'
     me = {'tinh-thuc': 'tinh-thuc.html', 'bai-viet': 'tinh-thuc/thu-vien.html'}.get(ten.split('/')[0], 'index.html')
-    return f'<a class="ve-lai" href="{goc}{me}" data-tro-lai>← Trở lại</a>\n'
+    return f'<a class="dau-ve" href="{goc}{me}" data-tro-lai aria-label="Trở lại trang trước"><span aria-hidden="true">←</span> Trở lại</a>'
 
 
 def trang(ten, tieu_de, mo_ta, than, goc=''):
     url = f"{WEB}/{'' if ten == 'index.html' else ten}"
     than = dien_alt(than)
     menu = ''.join(f'<li><a href="{goc}{h}"{" aria-current=page" if h == ten else ""}>{t}</a></li>' for h, t in MENU)
-    kham_pha = ''.join(f'<li><a href="{goc}{h}">{t}</a></li>' for h, t in KHAM_PHA)
+    kham_pha = ''.join(f'<li><a href="{goc}{h}">{t} <i>↗</i></a></li>' for h, t in KHAM_PHA)
     return f'''<!doctype html>
 <html lang="vi">
 <head>
@@ -111,10 +111,10 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
 <body>
 <header class="dau{'' if ten == 'index.html' else ' luon-nen'}">
   <div class="khung">
-    <a class="thuonghieu" href="{goc}index.html" aria-label="Đức Nghiêm Trí, về trang chủ">
+    {nut_ve_lai(ten, goc) or f'''<a class="thuonghieu" href="{goc}index.html" aria-label="Đức Nghiêm Trí, về trang chủ">
       <img src="{goc}assets/logo.svg" alt="" width="40" height="40">
       <span><b>Đức Nghiêm Trí</b></span>
-    </a>
+    </a>'''}
     <nav aria-label="Menu chính" class="phai">
       <ul class="menu">{menu}<li class="menu__dn"><a href="{CONNECTY}" target="_blank" rel="noopener">Đăng nhập</a></li></ul>
       <a class="nut-cong-dong" href="{CONNECTY}" target="_blank" rel="noopener" title="Đăng nhập Học viện Sức khỏe Tỉnh thức trên Connecty">Đăng nhập</a>
@@ -124,37 +124,32 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
   </div>
 </header>
 <main>
-{nut_ve_lai(ten, goc)}{than}
+{than}
 </main>
-<footer class="chan">
+<footer class="chan2">
   <div class="khung">
-    <div class="chan-thuong-hieu">
-      <b>ĐỨC NGHIÊM TRÍ</b>
-      <small>SỨC KHỎE TỈNH THỨC VIỆT</small>
-      <p class="mo" style="margin-top:22px;max-width:340px;font-size:14.5px">Hiểu mình · Biết chăm sóc · Sống tỉnh thức. Một hành trình học tập, thực hành và phụng sự.</p>
+    <p class="chan2__cau">Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</p>
+    <div class="chan2__luoi">
+      <div class="chan2__ten">
+        <b><img src="{goc}assets/logo.svg" alt="" width="34" height="34">Đức Nghiêm Trí</b>
+        <small>Sức khỏe Tỉnh thức Việt · Nguyễn Quý Nhơn</small>
+      </div>
+      <div>
+        <h4>Liên hệ</h4>
+        <dl>
+          <dt>Địa chỉ</dt><dd>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi · <a href="{goc}y-dao.html#dat-lich">Xem bản đồ <i>↗</i></a></dd>
+          <dt>Điện thoại</dt><dd><a href="tel:0915472315">0915.472.315</a></dd>
+          <dt>Email</dt><dd><a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></dd>
+        </dl>
+      </div>
+      <div>
+        <h4>Khám phá</h4>
+        <ul>{kham_pha}<li><a href="{CONNECTY}" target="_blank" rel="noopener">Học viện trên Connecty <i>↗</i></a></li></ul>
+      </div>
     </div>
-    <div>
-      <h4>LIÊN HỆ</h4>
-      <ul>
-        <li><small>Điện thoại · Zalo</small><a href="tel:0915472315">0915.472.315</a></li>
-        <li><small>Email</small><a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></li>
-        <li><small>Địa chỉ</small>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi</li>
-      </ul>
-    </div>
-    <div>
-      <h4>KHÁM PHÁ</h4>
-      <ul>{kham_pha}</ul>
-    </div>
-    <div>
-      <h4>CỘNG ĐỒNG</h4>
-      <ul>
-        <li><a href="{CONNECTY}" target="_blank" rel="noopener">Học viện Sức khỏe Tỉnh thức</a></li>
-        <li><a href="{CONNECTY_HOC}" target="_blank" rel="noopener">Lớp học trực tuyến</a></li>
-        <li><a href="{ZALO}" target="_blank" rel="noopener">Nhắn Zalo</a></li>
-      </ul>
-    </div>
-    <p class="luot-xem" data-luot-xem hidden>Lượt truy cập: <b></b></p>
-    <p class="ban-quyen"><span>© <span data-nam></span> Đức Nghiêm Trí · Nguyễn Quý Nhơn · Giấy phép hành nghề YHCT số {GPHN}</span><span>Nội dung trên trang mang tính chia sẻ, không thay thế chẩn đoán và điều trị y khoa.</span></p>
+    <p class="chan2__dem" data-luot-xem hidden><span>Lượt truy cập</span> <b></b></p>
+    <p class="chan2__cuoi">© <span data-nam></span> Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt · Giấy phép hành nghề YHCT số {GPHN}</p>
+    <p class="chan2__cuoi">Nội dung trên trang mang tính chia sẻ, không thay thế chẩn đoán và điều trị y khoa.</p>
   </div>
 </footer>
 <div class="noi" aria-label="Liên hệ nhanh">
