@@ -578,7 +578,6 @@ BANG_TIN = """<div class="bang-tin" id="bang-tin" role="dialog" aria-modal="true
         <li><a href="y-dao.html#dat-lich"><img src="assets/img/cham-soc-vai.jpg" alt=""><span><small>Phòng chăm sóc</small>Đặt lịch qua Zalo 0915.472.315</span></a></li>
       </ul>
     </div>
-    <p class="ghi-chu">Nội dung bảng tin là mẫu, sửa trong build.py (mục BANG_TIN).</p>
   </div>
 </div>"""
 
