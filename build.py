@@ -31,8 +31,8 @@ GPHN = '802/QNG-GPHN'
 
 # Menu chính: 5 mục, giống nhịp 4–5 mục của trang mẫu
 # Thầy chốt 02/12/2026 theo ảnh bìa: Về Nhà · Tỉnh Thức · Y Đạo · Đào Tạo · Cộng Đồng + nút Đăng nhập
-MENU = [('ve-nha.html', 'Về Nhà'), ('tinh-thuc.html', 'Tỉnh Thức'), ('y-dao.html', 'Y Đạo'),
-        ('thuc-hanh.html', 'Đào Tạo'), ('dong-hanh.html', 'Cộng Đồng')]
+MENU = [('ve-nha.html', 'Về nhà'), ('tinh-thuc.html', 'Tỉnh thức'), ('y-dao.html', 'Y đạo'),
+        ('thuc-hanh.html', 'Đào tạo'), ('dong-hanh.html', 'Cộng đồng')]
 # Chân trang giữ thêm lối vào trang Hành trình (câu chuyện của Thầy)
 KHAM_PHA = MENU + [('tinh-thuc/thu-vien.html', 'Thư viện'), ('tinh-thuc/loi-cam-ket.html', 'Lời cam kết')]
 
@@ -103,7 +103,7 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
       <span><b>Đức Nghiêm Trí</b></span>
     </a>
     <nav aria-label="Menu chính" class="phai">
-      <ul class="menu">{menu}</ul>
+      <ul class="menu">{menu}<li class="menu__dn"><a href="{CONNECTY}" target="_blank" rel="noopener">Đăng nhập</a></li></ul>
       <a class="nut-cong-dong" href="{CONNECTY}" target="_blank" rel="noopener" title="Đăng nhập Học viện Sức khỏe Tỉnh thức trên Connecty">Đăng nhập</a>
       <button class="nut-tron nut-am" type="button" aria-pressed="false" aria-label="Bật âm thanh nền" data-am="{goc}assets/am-thanh/nen.mp3"><span></span><span></span><span></span><span></span></button>
       <button class="nut-tron nut-menu" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>

@@ -976,3 +976,21 @@ a.the:hover{border-color:var(--soi-vang);transform:translateY(-3px);color:var(--
 @media (max-width:760px){.tt-ba-loi,.tt-ba-buoi{grid-template-columns:1fr}}
 .tt-phan .tieu-muc h2{font-size:clamp(28px,3.4vw,46px)}
 .tt-cam-ket h2{display:block;margin:0 0 6px;font:600 15px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--chu)}
+
+/* ===== Menu điện thoại mềm mại (Thầy, 03/12/2026 21:06, học cách trình bày menu chùa Hưng Long) ===== */
+.menu__dn{display:none}
+@media (max-width:1080px){
+  .menu{background:rgba(7,16,17,.8);padding:4px 26px 26px;border-bottom:1px solid rgba(225,182,91,.14);gap:0}
+  .menu li{border-bottom:1px solid rgba(225,182,91,.14)}
+  .menu a,.menu a[aria-current]{font:300 16px/1.3 var(--sans);letter-spacing:.14em;padding:19px 2px;border-radius:0;background:none;opacity:.92}
+  .menu a[aria-current]{color:var(--vang-2)}
+  .menu__dn{display:block;border-bottom:0!important;margin-top:20px}
+  .menu__dn a{display:inline-block;padding:11px 30px!important;border:1px solid rgba(225,182,91,.4);border-radius:999px!important;font-size:14px!important}
+}
+/* Menu điện thoại: phủ kín, nền mờ nhòe nhìn thấy nhẹ nội dung phía sau (03/12/2026) */
+@media (max-width:1080px){
+  body.menu-dang-mo .dau{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#071011!important}
+  .menu{bottom:0;overflow-y:auto;background:rgba(7,16,17,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-top:18px}
+  .menu a,.menu a[aria-current]{font-size:15px;letter-spacing:.08em;padding:18px 2px}
+  .menu li{border-bottom-color:rgba(225,182,91,.12)}
+}

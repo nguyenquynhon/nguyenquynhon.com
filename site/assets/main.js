@@ -16,6 +16,7 @@ if (nutMenu && menu) {
   nutMenu.addEventListener('click', () => {
     const mo = menu.classList.toggle('mo-ra');
     nutMenu.setAttribute('aria-expanded', mo);
+    document.body.classList.toggle('menu-dang-mo', mo);
   });
 }
 
