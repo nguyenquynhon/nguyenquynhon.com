@@ -578,3 +578,9 @@ document.querySelectorAll('[data-thu-vien]').forEach((tv) => {
 document.querySelectorAll('.tt-nav [aria-current=page]').forEach((a) => {
   const k = a.parentElement; k.scrollLeft = a.offsetLeft - (k.clientWidth - a.offsetWidth) / 2;
 });
+
+// Đào tạo: bấm "Đăng ký quan tâm" thì chọn sẵn chương trình trong biểu mẫu
+document.querySelectorAll('[data-chon-ct]').forEach((a) => a.addEventListener('click', () => {
+  const o = document.querySelector('#dang-ky select[name="Chương trình"]');
+  if (o) o.value = a.dataset.chonCt;
+}));

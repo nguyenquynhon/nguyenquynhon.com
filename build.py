@@ -1242,16 +1242,17 @@ y_dao = f'''
 '''
 
 # ================= THỰC HÀNH =================
+TEN_NHOM = {'Đào tạo': 'Đào tạo chuyên môn', 'Cộng đồng': 'Workshop cộng đồng', 'Trực tuyến': 'Học trực tuyến'}
 NHOM_ID = {'Đào tạo': 'dao-tao', 'Cộng đồng': 'cong-dong', 'Đạo tràng': 'dao-trang', 'Trực tuyến': 'truc-tuyen'}
 
 
 def nhom_chuong_trinh():
     out = ''
     for i, (nhom, anh, phu, _) in enumerate(NHOM):
-        ds = ''.join(f'<div class="the hien-dan"><span class="nhan">{noi}</span><h3 style="margin-top:14px">{t}</h3><p>{m}</p></div>'
+        ds = ''.join(f'<div class="the hien-dan"><span class="nhan">{noi}</span><h3 style="margin-top:14px">{t}</h3><p>{m}</p><a class="kham-pha" href="#dang-ky" data-chon-ct="{t}">Đăng ký quan tâm →</a></div>'
                      for n, t, noi, m in CHUONG_TRINH if n == nhom)
         out += f'''<section class="muc{' dai-phu' if i % 2 else ''}" id="{NHOM_ID[nhom]}" style="padding:clamp(60px,8vw,96px) 0"><div class="khung hai-cot" style="align-items:start">
-  <div class="hien-dan"><p class="so-muc"><b>0{i+1}</b><i></i>{phu}</p><h2>{nhom}</h2>
+  <div class="hien-dan"><p class="so-muc"><b>0{i+1}</b><i></i>{phu}</p><h2>{TEN_NHOM.get(nhom, nhom)}</h2>
     <div class="anh-bo" style="aspect-ratio:3/2;margin-top:10px"><img src="assets/img/{anh}" alt="Nguyễn Quý Nhơn trong một buổi {nhom.lower()}" loading="lazy"></div></div>
   <div class="luoi" style="gap:16px">{ds}</div>
 </div></section>'''
@@ -1259,13 +1260,17 @@ def nhom_chuong_trinh():
 
 
 thuc_hanh = f'''
-{dau_trang('04', 'Đào tạo', 'Đào tạo', 'Hiểu biết chỉ thành sức khỏe khi được thực hành mỗi ngày.')}
-<div class="khung" style="text-align:center;margin-bottom:20px"><p class="mo cho" style="display:inline-block">[Quý Nhơn bổ sung: lịch khai giảng sắp tới, học phí, hình thức trực tiếp hay trực tuyến.]</p></div>
+{chuong_dau('·', 'Đào Tạo', 'Đào Tạo', 'Hiểu biết chỉ thành sức khỏe khi được thực hành mỗi ngày.', 'Đào tạo chuyên môn, workshop cộng đồng, đạo tràng và học trực tuyến.')}
+<nav class="tt-nav" aria-label="Các nhóm chương trình"><div class="khung">{''.join(f'<a href="#{NHOM_ID[n]}"><span>{i:02d}</span>{n}</a>' for i, (n, *_ ) in enumerate(NHOM, 1))}<a href="#dang-ky"><span>05</span>Đăng ký</a></div></nav>
+<section class="muc" style="padding-bottom:0"><div class="khung tt-doc hien-dan" style="text-align:center">
+  <p>Mỗi chương trình đều đã được tổ chức thực tế. Lịch khai giảng, học phí và hình thức học được thông báo theo từng khóa.</p>
+  <p class="mo">Muốn biết khóa gần nhất, bạn nhắn Zalo <a href="tel:0915472315">0915.472.315</a> hoặc để lại đăng ký ở cuối trang.</p>
+</div></section>
 {nhom_chuong_trinh()}
 <section class="muc" style="padding-top:20px"><div class="khung">{khung_le(f"""<div class="trich"><p class="nho">Học trực tuyến</p><h2 class="chu-vua" style="font-size:clamp(28px,3.6vw,44px)">Học mọi lúc, ở bất cứ đâu</h2><p class="mo" style="max-width:640px;margin:18px auto 0">Các khóa học online nằm trong cộng đồng Sức khỏe Tỉnh thức Việt trên Connecty: bài học theo lộ trình, hỏi đáp, tài liệu.</p><div class="nhom-nut" style="justify-content:center"><a class="nut" href="{CONNECTY_HOC}" target="_blank" rel="noopener">Vào lớp học trên Connecty</a></div></div>""")}</div></section>
 <section class="muc dai-phu" id="dang-ky"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan">
-    <p class="so-muc"><b>·</b><i></i>Đăng ký</p><h2>Giữ chỗ cho bạn</h2>
+    <p class="so-muc"><b>05</b><i></i>Đăng ký</p><h2>Giữ chỗ cho bạn</h2>
     <p class="mo">Điền vài dòng, tôi sẽ liên hệ lại để trao đổi về chương trình phù hợp với thể trạng và thời gian của bạn.</p>
     <div class="anh-bo" style="aspect-ratio:3/2;margin-top:24px"><img src="assets/img/cham-soc-vai.jpg" alt="Nguyễn Quý Nhơn hướng dẫn học viên thực hành" loading="lazy"></div>
   </div>
@@ -1346,7 +1351,7 @@ PAGES = [
     ('tinh-thuc/thu-vien.html', 'Thư viện tỉnh thức · Đức Nghiêm Trí', 'Bài viết, bài thiền, sách và tài liệu về sức khỏe tự nhiên, Yoga trị liệu, dưỡng sinh và Y học cổ truyền.', thu_vien, '../'),
     ('tinh-thuc/loi-cam-ket.html', 'Lời cam kết của Quý Nhơn · Đức Nghiêm Trí', 'Năm nguyên tắc: trung thực, tôn trọng khoa học và y đạo, không tạo lệ thuộc, không thay thế y khoa, lấy con người làm gốc.', loi_cam_ket, '../'),
     ('y-dao.html', 'Y đạo · Đức Nghiêm Trí', 'Triết lý Sức khỏe Tỉnh thức, bốn trụ cột, phương pháp và nền tảng chuyên môn.', y_dao, ''),
-    ('thuc-hanh.html', 'Đào tạo · Đức Nghiêm Trí', 'Các chương trình đào tạo, workshop, đạo tràng và học trực tuyến.', thuc_hanh, ''),
+    ('thuc-hanh.html', 'Đào tạo Yoga trị liệu, xoa bóp ấn huyệt, workshop · Đức Nghiêm Trí', 'Đào tạo huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, workshop tự chăm sóc, đạo tràng và học trực tuyến cùng Quý Nhơn.', thuc_hanh, ''),
     ('dong-hanh.html', 'Cộng đồng · Đức Nghiêm Trí', 'Chăm sóc trực tiếp tại Quảng Ngãi, đào tạo, đạo tràng, sách và sản phẩm dưỡng sinh.', dong_hanh, ''),
     ('bai-viet.html', 'Bài viết · Thư viện tỉnh thức · Đức Nghiêm Trí', 'Bài viết đã chuyển vào Thư viện tỉnh thức.', bai_viet, ''),
     ('bai-viet/tho-4-6.html', 'Thở 4–6: một phút trở về · Đức Nghiêm Trí', 'Cách thở 4–6 đơn giản giúp thân và tâm dịu lại trong một phút.', bai_mau, '../'),
