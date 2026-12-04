@@ -300,7 +300,13 @@ document.querySelectorAll('[data-sach]').forEach((sach) => {
   addEventListener('pagehide', () => { if (am && !am.paused) ghi(sessionStorage, 'am-nen-t', String(am.currentTime)); });
   if (nuts.length) {
     hien(!daTat());
-    if (!daTat()) phat().catch(() => { dangCho = true; SU_KIEN.forEach((k) => addEventListener(k, cho, true)); });
+    // Chỉ tải nhạc (2 MB) khi cần: đang nghe dở từ trang trước thì phát tiếp ngay,
+    // còn lần đầu vào web thì chờ lần chạm đầu tiên rồi mới tải (04/12/2026, để trang mở nhanh trên điện thoại).
+    const choCham = () => { dangCho = true; SU_KIEN.forEach((k) => addEventListener(k, cho, true)); };
+    if (!daTat()) {
+      if (parseFloat(doc(sessionStorage, 'am-nen-t') || '0') > 0) phat().catch(choCham);
+      else choCham();
+    }
   }
 }
 

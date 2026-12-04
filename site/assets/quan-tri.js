@@ -68,7 +68,7 @@
           b.dang_ky ? h('p', { class: 'qt__meta' }, `Đăng ký tham gia: ${b.so_dk.n} đơn, ${b.so_dk.s} người`) : ''),
         h('div', { class: 'qt__nut' },
           h('button', { class: 'nut vien', type: 'button', onclick: () => moSua(b) }, 'Sửa'),
-          b.trang_thai === 'dang' ? h('a', { class: 'nut vien', href: `cong-dong/bai?id=${b.id}`, target: '_blank' }, 'Xem ↗') : '',
+          b.trang_thai === 'dang' ? h('a', { class: 'nut vien', href: `/cong-dong/bai?id=${b.id}`, target: '_blank' }, 'Xem ↗') : '',
           b.dang_ky || b.so_dk.n ? h('button', { class: 'nut vien', type: 'button', onclick: () => moDK(b) }, 'Danh sách đăng ký') : '',
           h('button', { class: 'nut vien qt__xoa', type: 'button', onclick: () => xoa(b) }, 'Xóa'))))));
     }).catch(err => oDS.replaceChildren(h('p', { class: 'mo' }, err.message)));
