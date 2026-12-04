@@ -570,7 +570,7 @@ THAP_DEN = THAP_DEN_GOC  # bản cũ, để dành
 # ================= TRANG BÌA · Đèn Minh Tâm (02/12/2026) =================
 # Bố cục học theo trang bìa chùa Hưng Long (đèn bên trái, chữ lớn bên phải, chữ dọc bên phải); mã và hình tự vẽ.
 # Ngọn đèn chính là logo "Hơi thở tỉnh thức": vòng hơi thở khắc chú Dược Sư ôm lấy bầu đèn,
-# năm cánh sen ngũ hành trong bầu kính, mặt trời Thức là ngọn lửa.
+# năm cánh sen hồng trong bầu kính, mặt trời Thức là ngọn lửa.
 def _hoa_sen(cx, cy, s, xoay=0):
     canh = ''
     for goc, dai, rong, mau in [(-62, 58, 22, '#E9E1CC'), (62, 58, 22, '#E9E1CC'), (-34, 70, 24, '#F4EFE2'),
@@ -628,7 +628,7 @@ def den_minh_tam():
   <path class="bia__kinh" d="{bau}" fill="url(#bKinhSang)"/>
   <path d="M262,330 C238,400 240,490 262,556" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/>
   <path d="{bau}" fill="none" stroke="#E8D7A8" stroke-opacity=".45" stroke-width="2"/>
-  <!-- năm cánh sen ngũ hành + mặt trời Thức (ngọn lửa) -->
+  <!-- năm cánh sen hồng + mặt trời Thức (ngọn lửa) -->
   <path class="bia__lua" d="M350,318 C360,346 378,370 375,396 C372,418 328,418 325,396 C322,370 340,346 350,318Z" fill="url(#bLua)"/>
   <circle class="tien-do" cx="350" cy="422" r="44" fill="none" stroke="#F3D386" stroke-width="2.5" stroke-dasharray="276.46" stroke-dashoffset="276.46" transform="rotate(-90 350 422)"/>
   <circle class="mat-troi" cx="350" cy="422" r="28.5" fill="url(#bMT)"/>
