@@ -3,6 +3,7 @@
 # Sửa chữ trong file này rồi chạy lại. Không sửa tay file .html, vì lần chạy sau sẽ ghi đè.
 import json
 import pathlib
+import urllib.parse
 import re
 
 SITE = pathlib.Path(__file__).parent / 'site'
@@ -24,18 +25,120 @@ ALT_ANH = {
 # Ảnh chia sẻ (Open Graph) riêng cho từng trang; trang không có trong đây dùng ảnh chân dung Lời mở.
 ANH_OG = {'y-dao.html': 'cham-soc-vai.jpg', 'tinh-thuc.html': 'chap-tay.jpg', 'tinh-thuc/triet-ly.html': 'chap-tay.jpg', 'tinh-thuc/den-minh-tam.html': 'thien-ao-nau.jpg',
           'tinh-thuc/mot-ngay.html': 'bang-day.jpg', 'tinh-thuc/thu-vien.html': 'ban-tay.jpg', 'tinh-thuc/loi-cam-ket.html': 'cham-soc-vai.jpg',
-          'cau-chuyen-cua-toi.html': 'chan-dung.jpg'}
+          'hanh-trinh.html': 'chan-dung.jpg'}
 # Đường dẫn "breadcrumb" cho máy tìm kiếm
 TEN_SEO = {'tinh-thuc.html': 'Tỉnh Thức', 'tinh-thuc/triet-ly.html': 'Triết lý', 'tinh-thuc/den-minh-tam.html': 'Đèn Minh Tâm',
             'tinh-thuc/mot-ngay.html': 'Một ngày tỉnh thức', 'tinh-thuc/thu-vien.html': 'Thư viện tỉnh thức', 'tinh-thuc/loi-cam-ket.html': 'Lời cam kết'}
 GPHN = '802/QNG-GPHN'
 
-# Menu chính: 5 mục, giống nhịp 4–5 mục của trang mẫu
-# Thầy chốt 02/12/2026 theo ảnh bìa: Về Nhà · Tỉnh Thức · Y Đạo · Đào Tạo · Cộng Đồng + nút Đăng nhập
-MENU = [('ve-nha.html', 'Về nhà'), ('tinh-thuc.html', 'Tỉnh thức'), ('y-dao.html', 'Nhân Y Đạo'),
-        ('thuc-hanh.html', 'Đào tạo & Dịch vụ'), ('dong-hanh.html', 'Cộng đồng')]
-# Chân trang giữ thêm lối vào trang Câu chuyện của tôi (thay trang Hành trình cũ, 04/12/2026)
-KHAM_PHA = [('cau-chuyen-cua-toi.html', 'Câu chuyện của tôi')] + MENU + [('tinh-thuc/thu-vien.html', 'Thư viện')]
+# Menu chính: 4 khu vực (Thầy duyệt phương án tổng thể 04/12/2026, 22:23).
+# Không Gian mở bằng cửa Tỉnh thức; Về nhà và các trang Tỉnh thức nằm trong Không Gian.
+# Khóa trong MENU/PAGES vẫn là tên file cũ; địa chỉ thật trên web lấy theo DUONG bên dưới.
+MENU = [('tinh-thuc.html', 'Không gian'), ('y-dao.html', 'Nhân Y Đạo'),
+        ('thuc-hanh.html', 'Học viện'), ('dong-hanh.html', 'Cộng đồng')]
+# Chân trang: lối vào các trang chính
+KHAM_PHA = [('tinh-thuc.html', 'Không gian'), ('ve-nha.html', 'Về nhà'), ('tinh-thuc/mot-ngay.html', 'Thực hành mỗi ngày'),
+            ('tinh-thuc/thu-vien.html', 'Tri thức sức khỏe'), ('cham-soc.html', 'Chăm sóc sức khỏe'), ('hanh-trinh.html', 'Câu chuyện của tôi'),
+            ('y-dao.html', 'Nhân Y Đạo'), ('thuc-hanh.html', 'Học viện'), ('dong-hanh.html', 'Cộng đồng'), ('dat-lich.html', 'Đặt lịch')]
+
+# Địa chỉ dạng thư mục (Thầy đồng ý 04/12/2026). Khóa = tên file cũ, giá trị = địa chỉ mới (không có "/" đầu).
+# Địa chỉ cũ tự chuyển sang địa chỉ mới nhờ site/_redirects (sinh ở cuối file này).
+DUONG = {
+    'index.html': '',
+    'tinh-thuc.html': 'khong-gian/',
+    've-nha.html': 'khong-gian/ve-nha/',
+    'tinh-thuc/triet-ly.html': 'khong-gian/triet-ly/',
+    'tinh-thuc/den-minh-tam.html': 'khong-gian/den-minh-tam/',
+    'tinh-thuc/mot-ngay.html': 'khong-gian/thuc-hanh/',
+    'bai-viet/tho-4-6.html': 'khong-gian/thuc-hanh/tho-4-6/',
+    'tinh-thuc/thu-vien.html': 'khong-gian/tri-thuc/',
+    'tinh-thuc/loi-cam-ket.html': 'khong-gian/loi-cam-ket/',
+    'cham-soc.html': 'khong-gian/cham-soc-suc-khoe/',
+    'hanh-trinh.html': 'khong-gian/cau-chuyen/',
+    'y-dao.html': 'nhan-y-dao/',
+    'thuc-hanh.html': 'hoc-vien/',
+    'dong-hanh.html': 'cong-dong/',
+    'cong-dong/bai.html': 'cong-dong/bai',
+    'dat-lich.html': 'dat-lich/',
+    'dang-ky.html': 'dang-ky/',
+    'tim-kiem.html': 'tim-kiem/',
+    'quan-tri.html': 'quan-tri/',
+}
+for _c in ('nhan-dao', 'y-thuat', 'y-hanh', 'tu-duong', 'y-duc', 'nghien-cuu'):
+    DUONG[f'y-dao/{_c}.html'] = f'nhan-y-dao/{_c}/'
+# Trang đã bỏ: chuyển hướng thẳng
+CHUYEN_THEM = {'bai-viet.html': 'khong-gian/tri-thuc/', 'dang-nhap.html': 'dang-ky/', 'dang-nhap/': 'dang-ky/'}
+# Tên ngắn cho breadcrumb (theo địa chỉ mới)
+TEN_DUONG = {
+    '': 'Trang chủ', 'khong-gian/': 'Không gian', 'khong-gian/ve-nha/': 'Về nhà', 'khong-gian/triet-ly/': 'Triết lý',
+    'khong-gian/den-minh-tam/': 'Đèn Minh Tâm', 'khong-gian/thuc-hanh/': 'Thực hành mỗi ngày', 'khong-gian/thuc-hanh/tho-4-6/': 'Thở 4–6',
+    'khong-gian/tri-thuc/': 'Tri thức sức khỏe', 'khong-gian/loi-cam-ket/': 'Lời cam kết', 'khong-gian/cham-soc-suc-khoe/': 'Chăm sóc sức khỏe',
+    'khong-gian/cau-chuyen/': 'Câu chuyện của tôi', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'cong-dong/': 'Cộng đồng',
+    'cong-dong/bai': 'Hoạt động', 'dat-lich/': 'Đặt lịch', 'dang-ky/': 'Đăng ký thành viên', 'tim-kiem/': 'Tìm kiếm', 'quan-tri/': 'Quản trị',
+    'nhan-y-dao/nhan-dao/': 'Nhân Đạo', 'nhan-y-dao/y-thuat/': 'Y Thuật', 'nhan-y-dao/y-hanh/': 'Y Hành', 'nhan-y-dao/tu-duong/': 'Tu Dưỡng',
+    'nhan-y-dao/y-duc/': 'Y Đức', 'nhan-y-dao/nghien-cuu/': 'Nghiên cứu',
+}
+
+
+def cha(d):
+    """Trang cha theo địa chỉ mới: 'khong-gian/ve-nha/' → 'khong-gian/'; trang cấp một → '' (trang chủ)."""
+    phan = [x for x in d.strip('/').split('/') if x]
+    while phan:
+        phan.pop()
+        c = '/'.join(phan) + ('/' if phan else '')
+        if c in TEN_DUONG:
+            return c
+    return ''
+
+
+def chuoi_cha(d):
+    """Danh sách (địa chỉ, tên) từ trang chủ tới trang hiện tại."""
+    ds = [d]
+    while ds[-1] != '':
+        ds.append(cha(ds[-1]))
+    return [(x, TEN_DUONG.get(x, '')) for x in reversed(ds)]
+
+
+def vet(d):
+    """Breadcrumb hiện trên trang + JSON-LD BreadcrumbList."""
+    if d == '' or d == 'quan-tri/':
+        return ''
+    ds = chuoi_cha(d)
+    the = ''.join((f'<li><a href="/{x}">{t}</a></li>' if i < len(ds) - 1 else f'<li aria-current="page">{t}</li>') for i, (x, t) in enumerate(ds))
+    ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList',
+          'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': t, 'item': f'{WEB}/{x}'} for i, (x, t) in enumerate(ds)]}
+    return (f'<nav class="vet" aria-label="Bạn đang ở"><div class="khung"><ol>{the}</ol></div></nav>'
+            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
+
+
+_BO_QUA = ('http:', 'https:', '//', 'mailto:', 'tel:', '#', 'data:', 'javascript:', '/', '{', '?')
+
+
+def _doi_mot(v, ten):
+    """Đổi một đường dẫn tương đối (tính theo vị trí file cũ) sang địa chỉ tuyệt đối theo DUONG."""
+    v = v.strip()
+    if not v or v.startswith(_BO_QUA):
+        return v
+    duoi = ''
+    m = re.search(r'[?#]', v)
+    if m:
+        v, duoi = v[:m.start()], v[m.start():]
+    tuyet = urllib.parse.urljoin('/' + ten, v)
+    khoa = tuyet.lstrip('/')
+    if khoa in DUONG:
+        tuyet = '/' + DUONG[khoa]
+    elif khoa in CHUYEN_THEM:
+        tuyet = '/' + CHUYEN_THEM[khoa]
+    return tuyet + duoi
+
+
+def doi_link(html, ten):
+    """Mọi href/src/action/srcset/url() tương đối trong trang → địa chỉ tuyệt đối mới."""
+    html = re.sub(r'\b(href|src|action|data-am|data-link|poster)="([^"]*)"', lambda m: f'{m.group(1)}="{_doi_mot(m.group(2), ten)}"', html)
+    html = re.sub(r'\bsrcset="([^"]*)"', lambda m: 'srcset="' + ', '.join(
+        ' '.join([_doi_mot(x.strip().split(' ')[0], ten)] + x.strip().split(' ')[1:]) for x in m.group(1).split(',')) + '"', html)
+    html = re.sub(r"url\(([^)#'\"]+)\)", lambda m: f'url({_doi_mot(m.group(1), ten)})', html)
+    return html
 
 
 def tieu_muc(so, nhan, tieu_de, phu='', lop='chu-lon', trai=False, sen=True):
@@ -48,18 +151,13 @@ def tieu_muc(so, nhan, tieu_de, phu='', lop='chu-lon', trai=False, sen=True):
 
 
 def schema_trang(ten, tieu_de, mo_ta, url):
-    """JSON-LD cho máy tìm kiếm: trang Tỉnh Thức có WebPage + BreadcrumbList."""
+    """JSON-LD cho máy tìm kiếm: trang Không gian/Tỉnh thức có WebPage (breadcrumb nằm trong vet())."""
     if ten not in TEN_SEO:
         return ''
-    buoc = [('Trang chủ', WEB + '/')] + [(TEN_SEO['tinh-thuc.html'], WEB + '/tinh-thuc.html')]
-    if ten != 'tinh-thuc.html':
-        buoc.append((TEN_SEO[ten], url))
-    du_lieu = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'CollectionPage' if ten in ('tinh-thuc.html', 'tinh-thuc/thu-vien.html') else 'WebPage', '@id': url + '#trang', 'url': url, 'name': tieu_de, 'description': mo_ta, 'inLanguage': 'vi',
-         'isPartOf': {'@type': 'WebSite', 'name': 'Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt', 'url': WEB + '/'},
-         'author': {'@type': 'Person', 'name': 'Nguyễn Quý Nhơn', 'alternateName': 'Đức Nghiêm Trí'},
-         'about': ['Sức khỏe tỉnh thức', 'Chăm sóc sức khỏe chủ động', 'Sức khỏe tự nhiên']},
-        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(buoc)]}]}
+    du_lieu = {'@context': 'https://schema.org', '@type': 'CollectionPage' if ten in ('tinh-thuc.html', 'tinh-thuc/thu-vien.html') else 'WebPage',
+               '@id': url + '#trang', 'url': url, 'name': tieu_de, 'description': mo_ta, 'inLanguage': 'vi',
+               'isPartOf': {'@type': 'WebSite', 'name': 'Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt', 'url': WEB + '/'},
+               'about': ['Sức khỏe tỉnh thức', 'Chăm sóc sức khỏe chủ động', 'Sức khỏe tự nhiên']}
     return '<script type="application/ld+json">' + json.dumps(du_lieu, ensure_ascii=False) + '</script>'
 
 
@@ -72,34 +170,46 @@ TRANG_MENU = {h for h, _ in MENU}
 
 
 def nut_ve_lai(ten, goc):
-    """Trang menu chính: "← Trang chủ". Trang nhỏ: "← Trở lại" (về trang trước, nếu không có thì về trang mẹ)."""
-    if ten == 'index.html' or ten == 'bai-viet.html':
+    """Trang menu chính: "← Trang chủ". Trang nhỏ: "← Trở lại" (về trang trước, nếu không có thì về trang cha)."""
+    if ten == 'index.html':
         return ''
     if ten in TRANG_MENU:
-        return f'<a class="dau-ve" href="{goc}index.html" aria-label="Về trang chủ Đức Nghiêm Trí"><span aria-hidden="true">←</span> Trang chủ</a>'
-    me = {'tinh-thuc': 'tinh-thuc.html', 'bai-viet': 'tinh-thuc/thu-vien.html', 'cong-dong': 'dong-hanh.html', 'y-dao': 'y-dao.html'}.get(ten.split('/')[0], 'index.html')
-    return f'<a class="dau-ve" href="{goc}{me}" data-tro-lai aria-label="Trở lại trang trước"><span aria-hidden="true">←</span> Trở lại</a>'
+        return '<a class="dau-ve" href="/" aria-label="Về trang chủ Đức Nghiêm Trí"><span aria-hidden="true">←</span> Trang chủ</a>'
+    return f'<a class="dau-ve" href="/{cha(DUONG[ten])}" data-tro-lai aria-label="Trở lại trang trước"><span aria-hidden="true">←</span> Trở lại</a>'
 
 
-KHONG_CHI_MUC = {'hanh-trinh.html', 'bai-viet.html', 'dang-nhap.html', 'quan-tri.html', 'cong-dong/bai.html'}
+def khu_cua(ten):
+    """Mục menu chính chứa trang này (để tô sáng)."""
+    d = DUONG.get(ten, '')
+    for h, _ in MENU:
+        if d and d.startswith(DUONG[h]):
+            return h
+    if d in ('khong-gian/', ) or d.startswith('khong-gian/'):
+        return 'tinh-thuc.html'
+    return ''
+
+
+KHONG_CHI_MUC = {'quan-tri.html', 'cong-dong/bai.html', 'tim-kiem.html'}
 # Trang chờ hoàn thiện: không đưa vào sitemap, báo máy tìm kiếm chưa lập chỉ mục (Nhân Y Đạo, 04/12/2026)
 CHO_HOAN_THIEN = {'y-dao/nhan-dao.html'}  # 5 chuyên mục kia đã có lời giới thiệu Thầy duyệt 04/12/2026
 KHONG_CHI_MUC |= CHO_HOAN_THIEN
 
 
 def trang(ten, tieu_de, mo_ta, than, goc=''):
-    url = f"{WEB}/{'' if ten == 'index.html' else ten}"
+    d = DUONG[ten]
+    url = f"{WEB}/{d}"
     than = dien_alt(than)
-    menu = ''.join(f'<li><a href="{goc}{h}"{" aria-current=page" if h == ten else ""}>{t}</a></li>' for h, t in MENU)
+    khu = khu_cua(ten)
+    menu = ''.join(f'<li><a href="{goc}{h}"{" aria-current=page" if h == khu else ""}>{t}</a></li>' for h, t in MENU)
     kham_pha = ''.join(f'<li><a href="{goc}{h}">{t} <i>↗</i></a></li>' for h, t in KHAM_PHA)
-    return f'''<!doctype html>
+    return doi_link(f'''<!doctype html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{tieu_de}</title>
 <meta name="description" content="{mo_ta}">
-{'<meta name="robots" content="noindex, nofollow">' if ten in ('quan-tri.html', 'dang-nhap.html', 'hanh-trinh.html') or ten in CHO_HOAN_THIEN else ''}
+{'<meta name="robots" content="noindex, nofollow">' if ten in ('quan-tri.html', 'tim-kiem.html') or ten in CHO_HOAN_THIEN else ''}
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{'website' if ten == 'index.html' else 'article'}">
 <meta property="og:site_name" content="Đức Nghiêm Trí">
@@ -124,14 +234,17 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
       <span><b>Đức Nghiêm Trí</b></span>
     </a>'''}
     <nav aria-label="Menu chính" class="phai">
-      <ul class="menu">{menu}<li class="menu__dn"><a href="{goc}dang-ky.html">Đăng ký</a></li></ul>
-      <a class="nut-cong-dong" href="{goc}dang-ky.html" title="Đăng ký thành viên Học viện Sức khỏe Tỉnh thức">Đăng ký</a>
+      <ul class="menu">{menu}<li class="menu__phu"><a href="{goc}tim-kiem.html">Tìm kiếm</a></li><li class="menu__phu"><a href="{goc}dang-ky.html">Đăng ký thành viên</a></li><li class="menu__dn"><a href="{goc}dat-lich.html">Đặt lịch chăm sóc</a></li></ul>
+      <a class="nut-tron nut-tien" href="{goc}tim-kiem.html" aria-label="Tìm kiếm" title="Tìm kiếm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <a class="nut-tron nut-tien nut-tk" href="{goc}dang-ky.html" aria-label="Tài khoản · Đăng ký thành viên" title="Tài khoản · Đăng ký thành viên"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="nut-cong-dong" href="{goc}dat-lich.html" title="Đặt lịch chăm sóc sức khỏe">Đặt lịch</a>
       <button class="nut-tron nut-am" type="button" aria-pressed="false" aria-label="Bật âm thanh nền" data-am="{goc}assets/am-thanh/nen.mp3"><span></span><span></span><span></span><span></span></button>
       <button class="nut-tron nut-menu" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </nav>
   </div>
 </header>
 <main>
+{vet(d)}
 {than}
 </main>
 <footer class="chan2">
@@ -145,14 +258,14 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
       <div>
         <h4>Liên hệ</h4>
         <dl>
-          <dt>Địa chỉ</dt><dd>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi · <a href="{goc}thuc-hanh.html#dat-lich">Xem bản đồ <i>↗</i></a></dd>
+          <dt>Địa chỉ</dt><dd>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi · <a href="{goc}dat-lich.html">Xem bản đồ <i>↗</i></a></dd>
           <dt>Điện thoại</dt><dd><a href="tel:0915472315">0915.472.315</a></dd>
           <dt>Email</dt><dd><a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></dd>
         </dl>
       </div>
       <div>
         <h4>Khám phá</h4>
-        <ul>{kham_pha}<li><a href="{goc}dang-ky.html">Đăng ký thành viên <i>↗</i></a></li></ul>
+        <ul>{kham_pha}<li><a href="{goc}dang-ky.html">Đăng ký thành viên <i>↗</i></a></li><li><a href="{goc}tim-kiem.html">Tìm kiếm <i>↗</i></a></li></ul>
       </div>
     </div>
     <p class="chan2__dem" data-luot-xem hidden><span>Lượt truy cập</span> <b></b></p>
@@ -179,7 +292,7 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
 <script src="{goc}assets/main.js"></script>
 </body>
 </html>
-'''
+''', ten)
 
 
 def vong_tho():
@@ -458,7 +571,7 @@ THAP_DEN = THAP_DEN_GOC  # bản cũ, để dành
 # ================= TRANG BÌA · Đèn Minh Tâm (02/12/2026) =================
 # Bố cục học theo trang bìa chùa Hưng Long (đèn bên trái, chữ lớn bên phải, chữ dọc bên phải); mã và hình tự vẽ.
 # Ngọn đèn chính là logo "Hơi thở tỉnh thức": vòng hơi thở khắc chú Dược Sư ôm lấy bầu đèn,
-# năm cánh sen ngũ hành trong bầu kính, mặt trời Thức là ngọn lửa.
+# năm cánh sen hồng trong bầu kính, mặt trời Thức là ngọn lửa.
 def _hoa_sen(cx, cy, s, xoay=0):
     canh = ''
     for goc, dai, rong, mau in [(-62, 58, 22, '#E9E1CC'), (62, 58, 22, '#E9E1CC'), (-34, 70, 24, '#F4EFE2'),
@@ -516,7 +629,7 @@ def den_minh_tam():
   <path class="bia__kinh" d="{bau}" fill="url(#bKinhSang)"/>
   <path d="M262,330 C238,400 240,490 262,556" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/>
   <path d="{bau}" fill="none" stroke="#E8D7A8" stroke-opacity=".45" stroke-width="2"/>
-  <!-- năm cánh sen ngũ hành + mặt trời Thức (ngọn lửa) -->
+  <!-- năm cánh sen hồng + mặt trời Thức (ngọn lửa) -->
   <path class="bia__lua" d="M350,318 C360,346 378,370 375,396 C372,418 328,418 325,396 C322,370 340,346 350,318Z" fill="url(#bLua)"/>
   <circle class="tien-do" cx="350" cy="422" r="44" fill="none" stroke="#F3D386" stroke-width="2.5" stroke-dasharray="276.46" stroke-dashoffset="276.46" transform="rotate(-90 350 422)"/>
   <circle class="mat-troi" cx="350" cy="422" r="28.5" fill="url(#bMT)"/>
@@ -824,7 +937,7 @@ home = f'''
       <p class="loi-mo__ket"><strong>Đức Nghiêm Trí</strong> · một nơi để cùng học hỏi, thực hành và trở về với chính mình.</p>
       <div class="nhom-nut">
         <a href="#" class="nut" data-mo-tho>Thở cùng tôi 1 phút</a>
-        <a href="cau-chuyen-cua-toi.html" class="nut vien">Đọc câu chuyện của tôi</a>
+        <a href="hanh-trinh.html" class="nut vien">Đọc câu chuyện của tôi</a>
       </div>
     </article>
   </div>
@@ -1305,6 +1418,28 @@ DICH_VU_KHOI = f'''<section class="muc" id="dich-vu"><div class="khung">
 </div></section>
 '''
 
+# Thầy chốt 04/12/2026 22:23 (phương án tổng thể): dịch vụ chăm sóc nằm ở Không Gian, đặt lịch là trang tiện ích riêng.
+_MOC_DL = '<section class="muc dai-phu" id="dat-lich">'
+_MOC_PP = '<section class="muc" id="phuong-phap">'
+DAT_LICH_KHOI = DICH_VU_KHOI[DICH_VU_KHOI.index(_MOC_DL):DICH_VU_KHOI.index(_MOC_PP)]
+CHAM_SOC_KHOI = DICH_VU_KHOI.replace(DAT_LICH_KHOI, '')
+
+cham_soc = f'''
+{chuong_dau('·', 'Không gian · Chăm sóc sức khỏe', 'Chăm sóc sức khỏe', 'Lắng nghe trước, rồi mới chọn cách chăm sóc phù hợp.', 'Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi, những phương pháp tôi sử dụng và nền tảng chuyên môn.')}
+{CHAM_SOC_KHOI}
+<section class="muc"><div class="khung"><div class="luoi luoi-2">
+  <a class="buoc-tiep hien-dan" href="dat-lich.html"><small>Phòng chăm sóc sức khỏe · Quảng Ngãi</small><b>Đặt lịch chăm sóc →</b><span>Hỏi giờ hẹn và chi phí qua Zalo trước khi đến.</span></a>
+  <a class="buoc-tiep hien-dan" href="tinh-thuc/mot-ngay.html"><small>Không gian</small><b>Tự chăm sóc tại nhà →</b><span>Những việc nhỏ buổi sáng, trưa, tối bạn tự làm được.</span></a>
+</div></div></section>
+'''
+
+dat_lich = f'''
+{chuong_dau('·', 'Đặt lịch', 'Đặt lịch chăm sóc', 'Lắng nghe trước, rồi mới chọn cách chăm sóc phù hợp.', 'Phòng chăm sóc sức khỏe 5/5/3 Lê Lợi, Quảng Ngãi. Đặt lịch qua Zalo hoặc điện thoại.')}
+{DAT_LICH_KHOI}
+<section class="muc"><div class="khung tt-doc hien-dan"><div class="tt-an-toan"><b>Trước khi đến</b><p>Tôi không hứa chữa khỏi mọi bệnh. Với những bệnh cần can thiệp y khoa, tôi luôn khuyên bạn gặp bác sĩ chuyên khoa. Nếu bạn đang mang thai, có bệnh tim mạch, huyết áp hay vừa chấn thương, xin báo trước để tôi cân nhắc cách chăm sóc an toàn.</p></div>
+<p class="mo" style="margin-top:22px">Muốn biết các cách chăm sóc, mời bạn xem trang <a href="cham-soc.html">Chăm sóc sức khỏe</a>.</p></div></section>
+'''
+
 # ================= NHÂN Y ĐẠO (Thầy giao 04/12/2026: đổi tên trang Y Đạo thành Nhân Y Đạo) =================
 # Chữ trên trang lấy nguyên văn bản chỉ dẫn dự án Nhân Y Đạo của Thầy (04/12/2026): định vị, thông điệp,
 # hai phương diện, hai nhóm đối tượng, sáu chuyên mục, nguyên tắc nội dung, tinh thần xuyên suốt.
@@ -1510,14 +1645,15 @@ def nhom_chuong_trinh():
     return out
 
 
+HV_PHAP_LY = 'Chương trình giáo dục sức khỏe của Đức Nghiêm Trí, không phải cơ sở giáo dục nghề nghiệp hay đại học được cấp phép.'  # câu Thầy chốt 04/12/2026
 thuc_hanh = f'''
-{chuong_dau('·', 'Đào tạo & Dịch vụ', 'Đào tạo &amp; Dịch vụ', 'Hiểu biết chỉ thành sức khỏe khi được thực hành mỗi ngày.', 'Dịch vụ chăm sóc tại Quảng Ngãi, đào tạo chuyên môn, workshop cộng đồng, đạo tràng, học trực tuyến, sách và sản phẩm dưỡng sinh.')}
-<nav class="tt-nav" aria-label="Các nhóm chương trình"><div class="khung"><a href="#dich-vu"><span>DV</span>Dịch vụ</a><a href="#dat-lich"><span>DV</span>Đặt lịch</a>{''.join(f'<a href="#{NHOM_ID[n]}"><span>{i:02d}</span>{n}</a>' for i, (n, *_ ) in enumerate(NHOM, 1))}<a href="#sach"><span>05</span>Sách</a><a href="#san-pham"><span>06</span>Sản phẩm</a><a href="#dang-ky"><span>07</span>Đăng ký</a></div></nav>
+{chuong_dau('·', 'Học viện', 'Học viện Sức khỏe Tỉnh thức', 'Hiểu biết chỉ thành sức khỏe khi được thực hành mỗi ngày.', 'Đào tạo chuyên môn, workshop cộng đồng, đạo tràng, học trực tuyến, sách và sản phẩm dưỡng sinh.')}
+<nav class="tt-nav" aria-label="Các nhóm chương trình"><div class="khung">{''.join(f'<a href="#{NHOM_ID[n]}"><span>{i:02d}</span>{n}</a>' for i, (n, *_ ) in enumerate(NHOM, 1))}<a href="#sach"><span>05</span>Sách</a><a href="#san-pham"><span>06</span>Sản phẩm</a><a href="#dang-ky"><span>07</span>Đăng ký</a></div></nav>
 <section class="muc" style="padding-bottom:0"><div class="khung tt-doc hien-dan" style="text-align:center">
   <p>Mỗi chương trình đều đã được tổ chức thực tế. Lịch khai giảng, học phí và hình thức học được thông báo theo từng khóa.</p>
   <p class="mo">Muốn biết khóa gần nhất, bạn nhắn Zalo <a href="tel:0915472315">0915.472.315</a> hoặc để lại đăng ký ở cuối trang.</p>
+  <p class="nho" style="margin-top:18px;letter-spacing:.08em;text-transform:none">{HV_PHAP_LY}</p>
 </div></section>
-{DICH_VU_KHOI}
 {nhom_chuong_trinh()}
 <section class="muc" style="padding-top:20px"><div class="khung">{khung_le(f"""<div class="trich"><p class="nho">Học trực tuyến</p><h2 class="chu-vua" style="font-size:clamp(28px,3.6vw,44px)">Học mọi lúc, ở bất cứ đâu</h2><p class="mo" style="max-width:640px;margin:18px auto 0">Lớp học trực tuyến của Học viện Sức khỏe Tỉnh thức đang được chuẩn bị: bài học theo lộ trình, hỏi đáp, tài liệu. Bạn đăng ký thành viên để nhận tin khi lớp mở.</p><div class="nhom-nut" style="justify-content:center"><a class="nut" href="dang-ky.html">Đăng ký thành viên</a></div></div>""")}</div></section>
 <section class="muc dai-phu" id="sach"><div class="khung hai-cot" style="align-items:center">
@@ -1562,7 +1698,7 @@ LOAI_HD = ['Học tập', 'Giao lưu', 'Tu tập', 'Ngoại khóa', 'Thiện ngu
 dong_hanh = f'''
 {chuong_dau('·', 'Cộng Đồng', 'Cộng Đồng', 'Không ai phải đi một mình.', 'Thông báo, hoạt động sắp diễn ra và nhật ký những việc thầy trò đã cùng nhau làm.')}
 <nav class="tt-nav" aria-label="Các mục Cộng Đồng"><div class="khung"><a href="#thong-bao"><span>01</span>Thông báo</a><a href="#sap-dien-ra"><span>02</span>Sắp diễn ra</a><a href="#nhat-ky"><span>03</span>Nhật ký hoạt động</a></div></nav>
-<div data-cong-dong data-goc="">
+<div data-cong-dong data-goc="/">
 <section class="muc cd-muc" id="thong-bao"><div class="khung">
   <p class="so-muc hien-dan"><b>01</b><i></i>Thông báo</p>
   <div class="cd-thong-bao" data-cd-thong-bao><p class="cd-trong">Đang tải…</p></div>
@@ -1588,7 +1724,7 @@ dong_hanh = f'''
 '''
 
 cd_bai = f'''
-<article class="muc cd-bai" data-cong-dong data-goc="../"><div class="khung bai" data-cd-bai>
+<article class="muc cd-bai" data-cong-dong data-goc="/"><div class="khung bai" data-cd-bai>
   <p class="cd-trong">Đang tải bài…</p>
 </div></article>
 <script src="../assets/cong-dong.js" defer></script>
@@ -1667,8 +1803,20 @@ bai_mau = '''
 HOI_VAI_TRO = ['Hôm nay cơ thể tôi đang nói điều gì?', 'Thói quen nào đang giúp tôi, thói quen nào đang làm tôi mệt?', 'Một việc nhỏ nào tôi có thể tự làm cho mình ngay hôm nay?']
 _VIEC_NHO = khung_le('''<div class="trich hien-dan"><blockquote>Dừng lại một phút. Hít vào 4 nhịp, thở ra 6 nhịp, sáu lần.</blockquote>
   <div class="nhom-nut" style="justify-content:center;margin-top:20px"><a href="#" class="nut" data-mo-tho>Thở cùng tôi 1 phút</a></div></div>''')
+# Các cửa của Không Gian (Thầy duyệt 04/12/2026: Tỉnh thức là cửa đầu tiên)
+KG_CUA = [('ve-nha.html', 'Về nhà', 'Tám cánh cổng, một phút thở, năm câu tự soi.'),
+          ('tinh-thuc/mot-ngay.html', 'Thực hành mỗi ngày', 'Việc nhỏ buổi sáng, trưa, tối.'),
+          ('tinh-thuc/thu-vien.html', 'Tri thức sức khỏe', 'Bài viết, tài liệu, học dần.'),
+          ('cham-soc.html', 'Chăm sóc sức khỏe', 'Dịch vụ, phương pháp, đặt lịch.'),
+          ('hanh-trinh.html', 'Câu chuyện của tôi', 'Hành trình của Nguyễn Quý Nhơn.'),
+          ('', '108 Pháp lành', 'Sắp ra mắt.')]
+KG_CUA_KHOI = f'''<section class="muc dai-phu kg-cua"><div class="khung">
+  {tieu_muc('KG', 'Không gian', 'Các cửa khác', 'Mỗi cửa một việc nhỏ để hiểu mình, chăm sóc mình.', lop='chu-vua', sen=False)}
+  <div class="kg-cua__luoi">{''.join((f'<a class="kg-cua__the hien-dan" href="{h}">' if h else '<div class="kg-cua__the kg-cua__the--cho hien-dan">') + f'<b>{t}</b><span>{m}</span>' + ('</a>' if h else '</div>') for h, t, m in KG_CUA)}</div>
+</div></section>'''
+
 tinh_thuc = f'''
-{chuong_dau('·', 'Tỉnh Thức', 'Tỉnh Thức', 'Sức khỏe bắt đầu từ sự hiểu mình.', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức')}
+{chuong_dau('·', 'Không gian · Cửa đầu tiên', 'Tỉnh Thức', 'Sức khỏe bắt đầu từ sự hiểu mình.', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức')}
 {duong_tt('', 'tq')}
 <section class="muc tt-phan" id="la-gi"><div class="khung">
   {tieu_muc('01', 'Sức khỏe tỉnh thức', 'Sức khỏe tỉnh thức là gì?', lop='chu-vua', sen=False)}
@@ -1712,6 +1860,7 @@ tinh_thuc = f'''
     <a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi Quý Nhơn qua Zalo</a>
   </div>
 </div></section>
+{KG_CUA_KHOI}
 '''
 
 # ================= ĐĂNG KÝ THÀNH VIÊN (Thầy giao 03/12/2026 21:50) =================
@@ -1774,11 +1923,22 @@ dang_nhap = '''
 <script>location.replace('dang-ky.html')</script>
 '''
 
+tim_kiem = '''
+<section class="muc tk"><div class="khung tt-doc">
+  <p class="so-muc"><b>·</b><i></i>Tiện ích</p>
+  <h1 class="chu-vua tk__h1">Tìm kiếm</h1>
+  <form class="tk__o" role="search" action="" data-tk-form><label class="an" for="tk-o">Tìm trong web</label>
+    <input id="tk-o" name="q" type="search" placeholder="Ví dụ: vai gáy, hơi thở, Yoga trị liệu" autocomplete="off" enterkeyhint="search"></form>
+  <p class="tk__dem" role="status" aria-live="polite"></p>
+  <div class="tk__kq" data-tk-kq></div>
+</div></section>
+<script src="assets/tim-kiem.js" defer></script>
+'''
 
 # ================= CÂU CHUYỆN CỦA TÔI (Thầy giao 04/12/2026) =================
 # Bài kể chuyện nguyên văn của Thầy (bản Tellstory 04/12/2026). Chỉ chia đoạn, đặt tiêu đề phần và khối trích dẫn,
-# không đổi lời. Thay cho trang Hành trình cũ (hanh-trinh.html nay chuyển thẳng sang đây, xem site/_redirects).
-CC_TEN = 'cau-chuyen-cua-toi.html'
+# không đổi lời. Thay cho trang Hành trình cũ (sách lật CHUONG, để dành).
+CC_TEN = 'hanh-trinh.html'  # khóa cũ; địa chỉ thật /khong-gian/cau-chuyen/ (DUONG)
 
 
 def cc_anh(ten, rong_webp, w, h, alt, chu_thich, lop=''):
@@ -1927,10 +2087,10 @@ CC_PHAN = [
 ]
 
 # Liên kết cuối trang: chỉ tới những trang đã có thật trên web.
-CC_DI_TIEP = [('thuc-hanh.html#chuyen-mon', 'Giới thiệu chuyên môn', 'Học tập, chứng chỉ và giấy phép hành nghề.'),
+CC_DI_TIEP = [('cham-soc.html#chuyen-mon', 'Giới thiệu chuyên môn', 'Học tập, chứng chỉ và giấy phép hành nghề.'),
               ('tinh-thuc/triet-ly.html', 'Sức khỏe Tỉnh thức Việt', 'Ba lời nhắc và bốn trụ cột chăm sóc chính mình.'),
               ('y-dao.html', 'Nhân Y Đạo', 'Lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành.'),
-              ('thuc-hanh.html', 'Chương trình học tập', 'Đào tạo, workshop, đạo tràng và học trực tuyến.'),
+              ('thuc-hanh.html', 'Học viện', 'Đào tạo, workshop, đạo tràng và học trực tuyến.'),
               ('dong-hanh.html', 'Chia sẻ cộng đồng', 'Thông báo và nhật ký hoạt động của học viên.')]
 
 CC_MO_TA = 'Câu chuyện thật của Nguyễn Quý Nhơn (Đức Nghiêm Trí): từ người kỹ sư nhiều năm đau bệnh đến Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tỉnh thức.'
@@ -1939,7 +2099,7 @@ CC_NGAY = '2026-12-04'
 
 
 def cc_schema():
-    url = f'{WEB}/{CC_TEN}'
+    url = f'{WEB}/{DUONG[CC_TEN]}'
     nguoi = {'@type': 'Person', '@id': f'{WEB}/#nguyen-quy-nhon', 'name': 'Nguyễn Quý Nhơn', 'alternateName': 'Đức Nghiêm Trí',
              'jobTitle': 'Y sĩ Y học cổ truyền', 'url': url, 'image': f'{WEB}/assets/img/chan-dung.jpg',
              'telephone': '+84915472315', 'email': 'ducnghiemtri@gmail.com',
@@ -1951,10 +2111,7 @@ def cc_schema():
         {'@type': 'ProfilePage', '@id': url + '#trang', 'url': url, 'name': CC_TIEU_DE, 'headline': 'Con đường tỉnh thức của tôi',
          'description': CC_MO_TA, 'inLanguage': 'vi', 'dateCreated': CC_NGAY, 'datePublished': CC_NGAY, 'dateModified': CC_NGAY,
          'image': f'{WEB}/assets/img/chan-dung.jpg', 'author': {'@id': nguoi['@id']}, 'mainEntity': nguoi,
-         'isPartOf': {'@type': 'WebSite', 'name': 'Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt', 'url': WEB + '/'}},
-        {'@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': 'Trang chủ', 'item': WEB + '/'},
-            {'@type': 'ListItem', 'position': 2, 'name': 'Câu chuyện của tôi', 'item': url}]}]}
+         'isPartOf': {'@type': 'WebSite', 'name': 'Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt', 'url': WEB + '/'}}]}
     return '<script type="application/ld+json">' + json.dumps(du_lieu, ensure_ascii=False) + '</script>'
 
 
@@ -1967,7 +2124,6 @@ cau_chuyen = f'''
         alt="Chân dung Nguyễn Quý Nhơn (Đức Nghiêm Trí) mặc áo tràng nâu, hai tay bắt ấn trước ngực, nhìn thẳng">
     </picture></figure>
     <div class="cc-dau__chu">
-      <nav class="cc-duong" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a> <span aria-hidden="true">/</span> <span aria-current="page">Câu chuyện của tôi</span></nav>
       <p class="so-muc"><b>·</b><i></i>Câu chuyện của tôi</p>
       <h1 id="h1-trang">Con đường<br><em>tỉnh thức</em> của tôi</h1>
       <p class="cc-dau__phu">Từ một người kỹ sư đau bệnh đến hành trình hiểu mình, chăm sóc sức khỏe và phụng sự con người</p>
@@ -2014,19 +2170,9 @@ cau_chuyen = f'''
 {cc_schema()}
 '''
 
-# Trang Hành trình cũ: nội dung đã gộp vào Câu chuyện của tôi. Giữ file để link cũ không gãy (Cloudflare chuyển 301 qua site/_redirects).
-hanh_trinh = f'''
-<section class="muc" style="padding-top:160px;text-align:center"><div class="khung tt-doc">
-  <h1 class="chu-vua">Hành trình nay là “Câu chuyện của tôi”</h1>
-  <p><a class="nut" href="{CC_TEN}">Đọc câu chuyện →</a></p>
-</div></section>
-<script>location.replace('{CC_TEN}')</script>
-'''
-
 
 PAGES = [
     (CC_TEN, CC_TIEU_DE, CC_MO_TA, cau_chuyen, ''),
-    ('hanh-trinh.html', 'Câu chuyện của tôi · Đức Nghiêm Trí', 'Trang Hành trình đã chuyển sang Câu chuyện của tôi.', hanh_trinh, ''),
     ('index.html', 'Đức Nghiêm Trí · Sức khỏe tỉnh thức Việt', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí): hơn 7 năm thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', home, ''),
     ('ve-nha.html', 'Về nhà · Đức Nghiêm Trí', 'Tám cánh cổng quay về ngôi nhà thân xác này: Bát chi Yoga, một phút thở và năm câu tự soi.', ve_nha, ''),
     ('tinh-thuc.html', 'Sức khỏe tỉnh thức · Tự chăm sóc sức khỏe · Đức Nghiêm Trí', 'Sức khỏe tỉnh thức là gì và bắt đầu từ đâu: hiểu mình, chăm sóc sức khỏe chủ động bằng những việc nhỏ mỗi ngày, học có hệ thống cùng Quý Nhơn.', tinh_thuc, ''),
@@ -2038,25 +2184,63 @@ PAGES = [
     ('y-dao.html', 'Nhân Y Đạo · Y thuật, y đức và tu dưỡng · Đức Nghiêm Trí', 'Nhân Y Đạo: lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành. Tri thức Y học cổ truyền, thực hành chăm sóc an toàn, y đức và tu dưỡng.', y_dao, ''),
 ] + [(h, f'{t} · Nhân Y Đạo · Đức Nghiêm Trí', f'{t}: {p.lower()}. Chuyên mục Nhân Y Đạo của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', nyd_trang_con(i), '../')
      for i, (s, t, p, h, _) in enumerate(NYD_CM)] + [
-    ('thuc-hanh.html', 'Đào tạo & Dịch vụ · Xoa bóp bấm huyệt, Yoga trị liệu · Đức Nghiêm Trí', 'Xoa bóp bấm huyệt, Yoga trị liệu tại Quảng Ngãi; đào tạo huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, workshop, đạo tràng và học trực tuyến cùng Quý Nhơn.', thuc_hanh, ''),
+    ('thuc-hanh.html', 'Học viện Sức khỏe Tỉnh thức · Đào tạo Yoga trị liệu, xoa bóp ấn huyệt · Đức Nghiêm Trí', 'Chương trình giáo dục sức khỏe của Đức Nghiêm Trí: đào tạo huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, workshop, đạo tràng và học trực tuyến cùng Quý Nhơn.', thuc_hanh, ''),
+    ('cham-soc.html', 'Chăm sóc sức khỏe · Xoa bóp bấm huyệt, Yoga trị liệu tại Quảng Ngãi · Đức Nghiêm Trí', 'Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi: xoa bóp bấm huyệt, châm cứu, tác động cột sống, massage trị liệu, Yoga trị liệu, hướng dẫn lối sống. Phương pháp và nền tảng chuyên môn của Nguyễn Quý Nhơn.', cham_soc, ''),
+    ('dat-lich.html', 'Đặt lịch chăm sóc · Đức Nghiêm Trí', 'Đặt lịch chăm sóc sức khỏe tại 5/5/3 Lê Lợi, Quảng Ngãi qua Zalo hoặc điện thoại 0915.472.315.', dat_lich, ''),
+    ('tim-kiem.html', 'Tìm kiếm · Đức Nghiêm Trí', 'Tìm bài viết, thực hành, chương trình và hoạt động trên web Đức Nghiêm Trí.', tim_kiem, ''),
     ('dong-hanh.html', 'Cộng đồng · Hoạt động của Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Thông báo, hoạt động sắp diễn ra và nhật ký học tập, giao lưu, tu tập, ngoại khóa, thiện nguyện, hành pháp của Quý Nhơn và học viên.', dong_hanh, ''),
     ('cong-dong/bai.html', 'Hoạt động · Cộng đồng · Đức Nghiêm Trí', 'Hoạt động của Quý Nhơn và học viên Học viện Sức khỏe Tỉnh thức.', cd_bai, '../'),
     ('quan-tri.html', 'Quản trị Cộng đồng · Đức Nghiêm Trí', 'Trang quản trị bài Cộng đồng.', quan_tri, ''),
-    ('dang-nhap.html', 'Đăng ký thành viên · Đức Nghiêm Trí', 'Trang đã chuyển sang Đăng ký thành viên.', dang_nhap, ''),
     ('dang-ky.html', 'Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Đăng ký thành viên Học viện Sức khỏe Tỉnh thức của Nguyễn Quý Nhơn (Đức Nghiêm Trí): cùng học Yoga trị liệu, dưỡng sinh, thiền và hơi thở, tự chăm sóc sức khỏe tại nhà.', dang_ky, ''),
-    ('bai-viet.html', 'Bài viết · Thư viện tỉnh thức · Đức Nghiêm Trí', 'Bài viết đã chuyển vào Thư viện tỉnh thức.', bai_viet, ''),
     ('bai-viet/tho-4-6.html', 'Thở 4–6: một phút trở về · Đức Nghiêm Trí', 'Cách thở 4–6 đơn giản giúp thân và tâm dịu lại trong một phút.', bai_mau, '../'),
 ]
 
+def file_ra(d):
+    """Địa chỉ mới → file trong site/: '' → index.html, 'x/' → x/index.html, 'cong-dong/bai' → cong-dong/bai.html."""
+    if d == '':
+        return SITE / 'index.html'
+    if d.endswith('/'):
+        return SITE / d / 'index.html'
+    return SITE / (d + '.html')
+
+
+def chi_muc_tim_kiem():
+    """Chỉ mục cho trang Tìm kiếm: tên, địa chỉ, mô tả, các tiêu đề mục và chữ của từng trang."""
+    ds = []
+    for ten, td, mt, than, goc in PAGES:
+        if ten in KHONG_CHI_MUC:
+            continue
+        d = DUONG[ten]
+        h = re.sub(r'<(script|style|svg|nav|form)\b.*?</\1>', ' ', than, flags=re.S)
+        muc = [re.sub(r'<[^>]+>', '', x).strip() for x in re.findall(r'<h2[^>]*>(.*?)</h2>', h, re.S)]
+        chu = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h)).strip()
+        chu = re.sub(r'&amp;', '&', chu)
+        khu = TEN_DUONG.get(d.split('/')[0] + '/', 'Trang chủ') if d else 'Trang chủ'
+        ds.append({'t': td.replace(' · Đức Nghiêm Trí', ''), 'u': '/' + d, 'k': khu, 'm': mt, 'h': [x for x in muc if x][:20], 'c': chu[:6000]})
+    return ds
+
+
 if __name__ == '__main__':
     for ten, td, mt, than, goc in PAGES:
-        p = SITE / ten
+        p = file_ra(DUONG[ten])
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(trang(ten, td, mt, than, goc), encoding='utf-8')
-        print('đã tạo', ten)
-    # Sơ đồ trang cho Google (bỏ trang chuyển hướng bai-viet.html)
+        print('đã tạo', p.relative_to(SITE))
+    # Chỉ mục tìm kiếm (trình duyệt tự tìm, không cần máy chủ)
+    (SITE / 'tim-kiem' / 'chi-muc.json').write_text(json.dumps(chi_muc_tim_kiem(), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    # Chuyển hướng địa chỉ cũ (.html) sang địa chỉ mới, giữ link đã chia sẻ không bị hỏng
+    dong = ['# Sinh tự động bởi build.py. Địa chỉ cũ → địa chỉ mới (301).']
+    for cu, moi in list(DUONG.items()) + list(CHUYEN_THEM.items()):
+        if cu in ('index.html', 'cong-dong/bai.html') or cu.endswith('/'):
+            if cu.endswith('/'):
+                dong.append(f'/{cu} /{moi} 301')
+            continue
+        dong.append(f'/{cu} /{moi} 301')
+        dong.append(f'/{cu[:-5]} /{moi} 301')
+    (SITE / '_redirects').write_text('\n'.join(dong) + '\n', encoding='utf-8')
+    # Sơ đồ trang cho Google
     ds = [t for t, *_ in PAGES if t not in KHONG_CHI_MUC]
     (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + ''.join(f"  <url><loc>{WEB}/{'' if t == 'index.html' else t}</loc></url>\n" for t in ds) + '</urlset>\n', encoding='utf-8')
+        + ''.join(f"  <url><loc>{WEB}/{DUONG[t]}</loc></url>\n" for t in ds) + '</urlset>\n', encoding='utf-8')
     (SITE / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /quan-tri\nDisallow: /api/\nSitemap: {WEB}/sitemap.xml\n', encoding='utf-8')
-    print('đã tạo sitemap.xml, robots.txt')
+    print('đã tạo tim-kiem/chi-muc.json, _redirects, sitemap.xml, robots.txt')

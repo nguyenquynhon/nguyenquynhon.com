@@ -300,7 +300,13 @@ document.querySelectorAll('[data-sach]').forEach((sach) => {
   addEventListener('pagehide', () => { if (am && !am.paused) ghi(sessionStorage, 'am-nen-t', String(am.currentTime)); });
   if (nuts.length) {
     hien(!daTat());
-    if (!daTat()) phat().catch(() => { dangCho = true; SU_KIEN.forEach((k) => addEventListener(k, cho, true)); });
+    // Chỉ tải nhạc (2 MB) khi cần: đang nghe dở từ trang trước thì phát tiếp ngay,
+    // còn lần đầu vào web thì chờ lần chạm đầu tiên rồi mới tải (04/12/2026, để trang mở nhanh trên điện thoại).
+    const choCham = () => { dangCho = true; SU_KIEN.forEach((k) => addEventListener(k, cho, true)); };
+    if (!daTat()) {
+      if (parseFloat(doc(sessionStorage, 'am-nen-t') || '0') > 0) phat().catch(choCham);
+      else choCham();
+    }
   }
 }
 
@@ -432,7 +438,7 @@ document.querySelectorAll('[data-dung-chuyen-dong]').forEach((n) => n.addEventLi
     const veNguoi = (p) => `<g transform="translate(${f(p.x)} ${f(p.y)})">
       <ellipse rx="46" ry="9" fill="#000" opacity=".3"/>
       <path d="M14,-108 A52,52 0 1,1 -14,-108" fill="none" stroke="#F4EDDF" stroke-opacity=".9" stroke-width="7" stroke-linecap="round" class="dao__vong"/>
-      <g transform="translate(0 -4) scale(1.45) translate(-60 -95)"><defs><linearGradient id="dSen0" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1E4466"/><stop offset="1" stop-color="#3F79A6"/></linearGradient><linearGradient id="dSen1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#BDB49E"/><stop offset="1" stop-color="#F3EEE2"/></linearGradient><linearGradient id="dSen2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3F7A3A"/><stop offset="1" stop-color="#7DB36A"/></linearGradient><linearGradient id="dSen3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#A8761F"/><stop offset="1" stop-color="#E6B957"/></linearGradient><linearGradient id="dSen4" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9E3424"/><stop offset="1" stop-color="#E0694A"/></linearGradient></defs><path d="M57.50,94.00 C50.14,96.42 39.10,93.03 32.77,86.77 C27.94,81.04 32.90,73.12 40.16,74.95 C48.56,77.89 56.45,86.33 57.50,94.00Z" fill="url(#dSen0)"/><path d="M62.50,94.00 C63.55,86.33 71.44,77.89 79.84,74.95 C87.10,73.12 92.06,81.04 87.23,86.77 C80.90,93.03 69.86,96.42 62.50,94.00Z" fill="url(#dSen1)"/><path d="M58.50,94.50 C50.27,92.66 41.41,83.16 38.47,73.59 C36.69,65.37 45.35,60.57 51.38,66.43 C57.94,74.00 61.30,86.55 58.50,94.50Z" fill="url(#dSen2)"/><path d="M61.50,94.50 C58.70,86.55 62.06,74.00 68.62,66.43 C74.65,60.57 83.31,65.37 81.53,73.59 C78.59,83.16 69.73,92.66 61.50,94.50Z" fill="url(#dSen3)"/><path d="M60.00,95.00 C52.65,88.60 48.98,74.20 51.39,63.00 C54.23,53.80 65.78,53.80 68.61,63.00 C71.03,74.20 67.35,88.60 60.00,95.00Z" fill="url(#dSen4)"/></g>
+      <g transform="translate(0 -4) scale(1.45) translate(-60 -95)"><defs><linearGradient id="dSen0" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C98F98"/><stop offset="1" stop-color="#F3D3D6"/></linearGradient><linearGradient id="dSen1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C98F98"/><stop offset="1" stop-color="#F3D3D6"/></linearGradient><linearGradient id="dSen2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#B9707E"/><stop offset="1" stop-color="#EBB3BC"/></linearGradient><linearGradient id="dSen3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#B9707E"/><stop offset="1" stop-color="#EBB3BC"/></linearGradient><linearGradient id="dSen4" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#A85567"/><stop offset="1" stop-color="#E393A1"/></linearGradient></defs><path d="M57.50,94.00 C50.14,96.42 39.10,93.03 32.77,86.77 C27.94,81.04 32.90,73.12 40.16,74.95 C48.56,77.89 56.45,86.33 57.50,94.00Z" fill="url(#dSen0)"/><path d="M62.50,94.00 C63.55,86.33 71.44,77.89 79.84,74.95 C87.10,73.12 92.06,81.04 87.23,86.77 C80.90,93.03 69.86,96.42 62.50,94.00Z" fill="url(#dSen1)"/><path d="M58.50,94.50 C50.27,92.66 41.41,83.16 38.47,73.59 C36.69,65.37 45.35,60.57 51.38,66.43 C57.94,74.00 61.30,86.55 58.50,94.50Z" fill="url(#dSen2)"/><path d="M61.50,94.50 C58.70,86.55 62.06,74.00 68.62,66.43 C74.65,60.57 83.31,65.37 81.53,73.59 C78.59,83.16 69.73,92.66 61.50,94.50Z" fill="url(#dSen3)"/><path d="M60.00,95.00 C52.65,88.60 48.98,74.20 51.39,63.00 C54.23,53.80 65.78,53.80 68.61,63.00 C71.03,74.20 67.35,88.60 60.00,95.00Z" fill="url(#dSen4)"/></g>
       <path d="M-36,-2 C-34,-20 -21,-27 0,-27 C21,-27 34,-20 36,-2 C26,4 -26,4 -36,-2Z" fill="url(#dAo)"/>
       <path d="M-17,-25 C-21,-46 -19,-62 -11,-72 C-5,-77 5,-77 11,-72 C19,-62 21,-46 17,-25Z" fill="url(#dAo)"/>
       <path d="M0,-72 L0,-26" stroke="#2A140C" stroke-opacity=".45" stroke-width="1.5"/>

@@ -64,7 +64,7 @@
             h('b', {}, b.tieu_de), b.tom_tat ? h('span', { class: 'cd-the__tom' }, b.tom_tat) : ''),
           h('span', { class: 'nut' + (b.dang_ky ? '' : ' vien') }, b.dang_ky ? 'Đăng ký tham gia' : 'Xem chi tiết'));
       }) : [h('p', { class: 'cd-trong' }, 'Chưa có lịch hoạt động mới. ',
-        h('a', { href: `${goc}dang-ky.html` }, 'Đăng ký thành viên'), ' để được báo khi có lịch.')]));
+        h('a', { href: `${goc}dang-ky/` }, 'Đăng ký thành viên'), ' để được báo khi có lịch.')]));
       veNhatKy();
     }).catch(() => {
       [oTB, oSap, oNK].forEach(o => o.replaceChildren(h('p', { class: 'cd-trong' }, 'Chưa tải được bài. Xin tải lại trang sau ít phút.')));
@@ -81,7 +81,7 @@
   const oBai = document.querySelector('[data-cd-bai]');
   if (oBai) {
     const id = new URLSearchParams(location.search).get('id');
-    const veCD = h('p', { class: 'nho' }, h('a', { href: `${goc}dong-hanh.html`, style: 'text-decoration:none;color:inherit' }, '← Cộng đồng'));
+    const veCD = h('p', { class: 'nho' }, h('a', { href: `${goc}cong-dong/`, style: 'text-decoration:none;color:inherit' }, '← Cộng đồng'));
     if (!id) { oBai.replaceChildren(veCD, h('p', { class: 'cd-trong' }, 'Không tìm thấy bài.')); return; }
     fetch(API + 'bai/' + encodeURIComponent(id)).then(r => r.json()).then(d => {
       const b = d.bai;
@@ -96,7 +96,7 @@
         h('h1', { style: 'font-size:clamp(32px,4.6vw,50px)' }, b.tieu_de), meta ? h('p', { class: 'meta' }, meta) : '', hinh, ...doan];
       if (b.dang_ky && sap) ds.push(formDangKy(b));
       else if (sap) ds.push(h('p', { class: 'mo' }, 'Muốn tham gia, bạn nhắn Zalo ', h('a', { href: 'https://zalo.me/0915472315', target: '_blank', rel: 'noopener' }, '0915.472.315'), '.'));
-      ds.push(h('p', { class: 'cd-bai__cuoi' }, h('a', { class: 'nut vien', href: `${goc}dong-hanh.html#nhat-ky` }, '← Các hoạt động khác')));
+      ds.push(h('p', { class: 'cd-bai__cuoi' }, h('a', { class: 'nut vien', href: `${goc}cong-dong/#nhat-ky` }, '← Các hoạt động khác')));
       oBai.replaceChildren(...ds);
     }).catch(() => oBai.replaceChildren(veCD, h('p', { class: 'cd-trong' }, 'Chưa tải được bài. Xin tải lại trang sau ít phút.')));
   }

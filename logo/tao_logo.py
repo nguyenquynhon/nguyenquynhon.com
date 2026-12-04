@@ -4,9 +4,8 @@
 # - Vòng hơi thở đậm hơn (nét 10/120), hở ở phía trên.
 # - Bên trong nét vòng khắc ẩn chú Dược Sư bằng tiếng Phạn, chỉ thấy rõ khi logo lớn.
 # - Cánh sen bầu tròn như sen thật, đầu cánh tròn, không mũi nhọn hướng lên đèn.
-# - Năm cánh sen theo ngũ hành, xếp theo vòng tương sinh từ trái sang phải:
-#   Thủy → Mộc → Hỏa → Thổ → Kim, và hai cánh ngoài gặp nhau ở gốc khép vòng Kim → Thủy.
-#   Cánh giữa là Hỏa, vươn lên gặp mặt trời vàng (Thức).
+# - Năm cánh sen một tông hồng sen (Thầy chọn 04/12/2026, bỏ 5 màu ngũ hành vì dễ rối mắt):
+#   cánh giữa hồng đậm nhất, vươn lên mặt trời vàng (Thức); hai cánh trong nhạt hơn, hai cánh ngoài nhạt nhất.
 import pathlib
 
 GOC = pathlib.Path(__file__).resolve().parent
@@ -15,13 +14,13 @@ GOC = pathlib.Path(__file__).resolve().parent
 CHU = 'TADYATHĀ · OṂ · BHAIṢAJYE · BHAIṢAJYE · BHAIṢAJYA · SAMUDGATE · SVĀHĀ ·'
 VONG = 'M70.82,11.19 A50,50 0 1,1 49.18,11.19'
 
-# (đường cánh, tên hành, màu sáng, màu đậm) theo thứ tự vẽ: hai cánh ngoài, hai cánh trong, cánh giữa
+# (đường cánh, vị trí, màu sáng, màu đậm) theo thứ tự vẽ: hai cánh ngoài, hai cánh trong, cánh giữa
 CANH = [
-    ('M57.50,94.00 C50.14,96.42 39.10,93.03 32.77,86.77 C27.94,81.04 32.90,73.12 40.16,74.95 C48.56,77.89 56.45,86.33 57.50,94.00Z', 'Thủy', '#3F79A6', '#1E4466'),   # ngoài trái
-    ('M62.50,94.00 C63.55,86.33 71.44,77.89 79.84,74.95 C87.10,73.12 92.06,81.04 87.23,86.77 C80.90,93.03 69.86,96.42 62.50,94.00Z', 'Kim', '#F3EEE2', '#BDB49E'),    # ngoài phải
-    ('M58.50,94.50 C50.27,92.66 41.41,83.16 38.47,73.59 C36.69,65.37 45.35,60.57 51.38,66.43 C57.94,74.00 61.30,86.55 58.50,94.50Z', 'Mộc', '#7DB36A', '#3F7A3A'),    # trong trái
-    ('M61.50,94.50 C58.70,86.55 62.06,74.00 68.62,66.43 C74.65,60.57 83.31,65.37 81.53,73.59 C78.59,83.16 69.73,92.66 61.50,94.50Z', 'Thổ', '#E6B957', '#A8761F'),    # trong phải
-    ('M60.00,95.00 C52.65,88.60 48.98,74.20 51.39,63.00 C54.23,53.80 65.78,53.80 68.61,63.00 C71.03,74.20 67.35,88.60 60.00,95.00Z', 'Hỏa', '#E0694A', '#9E3424'),        # giữa
+    ('M57.50,94.00 C50.14,96.42 39.10,93.03 32.77,86.77 C27.94,81.04 32.90,73.12 40.16,74.95 C48.56,77.89 56.45,86.33 57.50,94.00Z', 'Cánh ngoài trái', '#F3D3D6', '#C98F98'),   # ngoài trái
+    ('M62.50,94.00 C63.55,86.33 71.44,77.89 79.84,74.95 C87.10,73.12 92.06,81.04 87.23,86.77 C80.90,93.03 69.86,96.42 62.50,94.00Z', 'Cánh ngoài phải', '#F3D3D6', '#C98F98'),    # ngoài phải
+    ('M58.50,94.50 C50.27,92.66 41.41,83.16 38.47,73.59 C36.69,65.37 45.35,60.57 51.38,66.43 C57.94,74.00 61.30,86.55 58.50,94.50Z', 'Cánh trong trái', '#EBB3BC', '#B9707E'),    # trong trái
+    ('M61.50,94.50 C58.70,86.55 62.06,74.00 68.62,66.43 C74.65,60.57 83.31,65.37 81.53,73.59 C78.59,83.16 69.73,92.66 61.50,94.50Z', 'Cánh trong phải', '#EBB3BC', '#B9707E'),    # trong phải
+    ('M60.00,95.00 C52.65,88.60 48.98,74.20 51.39,63.00 C54.23,53.80 65.78,53.80 68.61,63.00 C71.03,74.20 67.35,88.60 60.00,95.00Z', 'Cánh giữa', '#E393A1', '#A85567'),        # giữa
 ]
 
 
@@ -37,8 +36,6 @@ def svg(mau_vong, mau_chu, mau_mt, canh='mau', vien=None, id_='l'):
     for k, (d, ten, s, dd) in enumerate(CANH):
         fill = f'url(#{id_}{k})' if canh == 'mau' else canh
         net = f' stroke="{vien}" stroke-width="1.6" stroke-linejoin="round"' if vien else ''
-        if canh == 'mau' and ten == 'Kim':
-            net = ' stroke="#A79C80" stroke-width=".6" stroke-linejoin="round"'
         canh_svg += f'<path d="{d}" fill="{fill}"{net}><title>{ten}</title></path>'
     chu = ''
     if mau_chu:
