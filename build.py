@@ -82,7 +82,7 @@ def nut_ve_lai(ten, goc):
 
 KHONG_CHI_MUC = {'bai-viet.html', 'dang-nhap.html', 'quan-tri.html', 'cong-dong/bai.html'}
 # Trang chờ hoàn thiện: không đưa vào sitemap, báo máy tìm kiếm chưa lập chỉ mục (Nhân Y Đạo, 04/12/2026)
-CHO_HOAN_THIEN = {f'y-dao/{x}.html' for x in ('nhan-dao', 'y-thuat', 'y-hanh', 'tu-duong', 'y-duc', 'nghien-cuu')}
+CHO_HOAN_THIEN = {'y-dao/nhan-dao.html'}  # 5 chuyên mục kia đã có lời giới thiệu Thầy duyệt 04/12/2026
 KHONG_CHI_MUC |= CHO_HOAN_THIEN
 
 
@@ -1330,7 +1330,7 @@ NYD_CM = [
     ('06', 'Nghiên cứu', 'Học hỏi và kế thừa', 'y-dao/nghien-cuu.html',
      ['Nghiên cứu YHCT', 'Đối chiếu YHCT và khoa học', 'Nghiên cứu phương pháp chăm sóc', 'Tài liệu và giáo trình', 'Công trình nghiên cứu riêng']),
 ]
-NYD_CHO_DUYET = {'Mười nguyên tắc Nhân Y Đạo'}  # nội dung đề xuất, chỉ công bố khi Thầy duyệt
+NYD_CHO_DUYET = set()  # Mười nguyên tắc Thầy duyệt 04/12/2026
 NYD_NHOM = [('Cộng đồng', 'Giúp người đọc hiểu cơ thể, nâng cao nhận thức sức khỏe, biết chăm sóc bản thân và gia đình, thực hành dưỡng sinh an toàn, biết khi nào cần tìm đến cơ sở y tế.'),
             ('Người học nghề và hành nghề', 'Cung cấp kiến thức chuyên môn, tư duy thực hành, quy trình chăm sóc, y đức, giới hạn nghề nghiệp, phương pháp tự học và nghiên cứu.')]
 NYD_CAM_KET = ['Lấy con người làm trung tâm, không lấy kỹ thuật hay phương pháp làm trung tâm.',
@@ -1394,22 +1394,95 @@ y_dao = f'''
 '''
 
 
+# Lời giới thiệu, ranh giới và câu mở từng chuyên mục con: Thầy duyệt 04/12/2026 (bản nháp Giai đoạn 2).
+# Nhân Đạo đổi mục con theo chỉ dẫn mới nên chưa có chữ, chờ biên soạn.
+NYD_GT = {
+    'y-thuat': ('Hiểu cơ thể là nền của mọi cách chăm sóc. Ở đây tôi chia sẻ tri thức Y học cổ truyền và các phương pháp tôi đã học, mỗi phương pháp được giới thiệu đúng nguồn gốc, nguyên lý và giới hạn của nó.',
+                'Không trộn Y học cổ truyền, Yoga, Ayurveda và khoa học hiện đại thành một hệ thống. Mỗi bài có nhãn nguồn gốc. Không đưa liều lượng hay công thức thảo dược để tự dùng.',
+                ['Âm dương, ngũ hành, tạng phủ, khí huyết: những khái niệm nền, giải thích để hiểu chứ không để thần bí hóa.',
+                 'Đường kinh, huyệt đạo, nguyên lý và cách ứng dụng có kiểm soát.',
+                 'Cơ, khớp, tư thế và chức năng vận động, nhìn theo cả Y học cổ truyền lẫn giải phẫu hiện đại.',
+                 'Yoga trị liệu, Naturopathy, Kinesiology, Ayurveda, khí công: mỗi phương pháp một trang giới thiệu riêng.',
+                 'Hiểu tính vị thảo dược và cách ăn uống dưỡng sinh theo Y học cổ truyền.']),
+    'y-hanh': ('Hiểu rồi phải làm cho đúng và an toàn. Chuyên mục này nói về nguyên tắc thực hành, cách tiếp nhận người được chăm sóc và những lúc cần dừng tay.',
+               'Trang chỉ nêu nguyên tắc và cách tự chăm sóc an toàn. Kỹ thuật nghề (bấm huyệt chuyên sâu, châm cứu, tác động cột sống) chỉ dạy trong khóa học có người hướng dẫn trực tiếp. Mỗi bài gồm: Mục đích · Đối tượng phù hợp · Nguyên lý · Các bước · Lưu ý an toàn · Chống chỉ định · Khi nào cần tìm nhân viên y tế.',
+               ['Lắng nghe trước khi chạm tay: hỏi, quan sát và biết điều gì nằm ngoài phạm vi của mình.',
+                'Nguyên tắc chung và các động tác tự xoa bóp đơn giản, an toàn tại nhà.',
+                'Tự chăm sóc vùng cổ vai gáy, lưng, gối trong đời sống hằng ngày.',
+                'Bài tập nhẹ, vừa sức, có ghi rõ ai nên và ai không nên tập.',
+                'Những dấu hiệu cảnh báo cần ngừng lại và đi khám, và cách chuyển người bệnh đến cơ sở y tế.']),
+    'tu-duong': ('Người chăm sóc người khác cũng cần được chăm sóc từ bên trong. Ở đây tôi chia sẻ những gì mình đang tập: quan sát chính mình, giữ tâm bình tĩnh và nuôi lòng cảm thông.',
+                 'Có tinh thần Phật học nhẹ nhàng nhưng đây không phải trang tôn giáo. Không thần bí hóa thiền định, không xem tu tập là điều kiện để được chữa lành. Bài có yếu tố tâm linh mang nhãn "Góc nhìn văn hóa · tâm linh".',
+                 ['Quan sát hành vi của mình, điều chỉnh và chịu trách nhiệm với lựa chọn.',
+                  'Nhận biết cảm xúc, nuôi sự bình tĩnh và lòng cảm thông.',
+                  'Thiền và hơi thở như phương pháp chánh niệm và thư giãn. Bài tập thở có ở trang <a href="../ve-nha.html">Về Nhà</a>.',
+                  'Giữ tỉnh táo để cái tôi, thành kiến hay lợi ích không chi phối việc chăm sóc.',
+                  'Trách nhiệm với bản thân, gia đình, cộng đồng và người được chăm sóc.']),
+    'y-duc': ('Kỹ thuật có thể học trong vài tháng, nhưng cách đối xử với người bệnh phải giữ suốt đời. Chuyên mục này bàn về chuẩn mực ứng xử và trách nhiệm nghề nghiệp.',
+              'Đây là chuẩn mực riêng của Đức Nghiêm Trí, không thay thế quy định pháp luật về hành nghề. <a href="../tinh-thuc/loi-cam-ket.html">Lời cam kết</a> là lời hứa với người được chăm sóc; Mười nguyên tắc Nhân Y Đạo là chuẩn mực cho người làm nghề.',
+              ['Trung thực, khiêm tốn, kiên nhẫn và tôn trọng sự sống.',
+               'Nói đúng, nói đủ, không làm người bệnh sợ hãi hay hy vọng sai.',
+               'Biết việc gì mình được làm, việc gì phải nhường cho bác sĩ.',
+               'Bảo mật thông tin, không lợi dụng nỗi đau hay niềm tin, dám nhận sai.',
+               'Bộ nguyên tắc định hướng của Đức Nghiêm Trí, đọc ngay dưới đây.']),
+    'nghien-cuu': ('Kế thừa tri thức xưa cần cả lòng kính trọng lẫn tư duy phản biện. Đây là nơi tôi đối chiếu, ghi chép và hệ thống hóa những gì đang tìm hiểu.',
+                   'Mỗi công trình ghi rõ trạng thái nghiên cứu. Không trình bày mô hình riêng như hệ thống đã được kiểm chứng.',
+                   ['Đọc lại lý luận Y học cổ truyền bằng tư duy phản biện, bắt đầu từ sách kinh điển như <i>Hải Thượng y tông tâm lĩnh</i>.',
+                    'Điều truyền thống nói gì, bằng chứng hiện có nói gì, chỗ nào còn chưa rõ.',
+                    'Ghi chép kinh nghiệm thực hành, phân biệt rõ với bằng chứng khoa học.',
+                    'Sách Âm dương Yoga trị liệu ứng dụng, giáo trình các khóa và tài liệu tham khảo.',
+                    'Bản đồ năng lượng nhân sinh. <span class="nhan">Đang hoàn thiện</span>']),
+}
+MUOI_NT = [('Trung thực', 'Tôi nói đúng điều mình biết, nói rõ điều mình chưa biết, trong cả tư vấn lẫn thực hành.'),
+           ('Tôn trọng', 'Người được chăm sóc là một con người trọn vẹn, không phải một ca bệnh hay một vùng đau.'),
+           ('Không lợi dụng', 'Tôi không dùng nỗi đau, sự sợ hãi hay niềm tin của người bệnh để giữ họ lại hay bán thêm điều gì.'),
+           ('Không hứa chữa khỏi', 'Tôi không cam kết kết quả khi không có cơ sở. Điều tôi hứa được là sự tận tâm và cẩn trọng.'),
+           ('Đúng phạm vi', 'Tôi chỉ làm trong năng lực đã được đào tạo và phạm vi giấy phép hành nghề.'),
+           ('Bảo mật', 'Câu chuyện, bệnh tình và hình ảnh của người được chăm sóc chỉ được chia sẻ khi họ đồng ý.'),
+           ('Tôn trọng quyền quyết định', 'Tôi giải thích đủ để người bệnh tự chọn, kể cả khi họ chọn khác lời khuyên của tôi.'),
+           ('Biết chuyển tuyến', 'Khi vượt quá khả năng, tôi giới thiệu người bệnh tới bác sĩ hoặc cơ sở y tế phù hợp, không giữ lại.'),
+           ('Học suốt đời', 'Tôi liên tục học và cập nhật, sẵn sàng bỏ điều cũ khi có hiểu biết đúng hơn.'),
+           ('Tự soi và chịu trách nhiệm', 'Tôi tự đánh giá việc mình làm, dám nhận sai, sửa sai và chịu trách nhiệm.')]
+MUOI_NT_KET = 'Mười điều này không phải để tôi tự khen, mà để tự soi mỗi ngày. Nếu bạn thấy tôi chưa giữ được điều nào, xin nói với tôi.'
+
+
+def nyd_muoi_nt():
+    return f'''<section class="muc dai-phu" id="muoi-nguyen-tac"><div class="khung tt-doc">
+  {tieu_muc('05.5', 'Y Đức', 'Mười nguyên tắc Nhân Y Đạo', lop='chu-vua', sen=False)}
+  <ol class="tt-cam-ket hien-dan">{''.join(f'<li><h3>{t}</h3><span>{m}</span></li>' for t, m in MUOI_NT)}</ol>
+  <p class="nghieng hien-dan" style="text-align:center;margin-top:28px">{MUOI_NT_KET}</p>
+</div></section>'''
+
+
 def nyd_trang_con(i):
     s, t, p, h, con = NYD_CM[i]
+    slug = h.split('/')[1][:-5]
+    gt = NYD_GT.get(slug)
     truoc, sau = NYD_CM[i - 1] if i else None, NYD_CM[i + 1] if i + 1 < len(NYD_CM) else None
     di = ''.join(f'<a class="buoc-tiep" href="../{x[3]}"><small>{nhan}</small><b>{x[0]} · {x[1]} →</b><span>{x[2]}</span></a>'
                  for nhan, x in (('Chuyên mục trước', truoc), ('Chuyên mục tiếp', sau)) if x)
+    if gt:
+        mo = f'''<section class="muc"><div class="khung tt-doc hien-dan">
+  <p>{gt[0]}</p>
+  <div class="tt-an-toan"><b>Phạm vi và giới hạn</b><p>{gt[1]}</p></div>
+  <p class="mo" style="text-align:center">Bài viết sẽ được đăng dần sau khi Quý Nhơn duyệt.</p>
+</div></section>'''
+    else:
+        mo = f'''<section class="muc"><div class="khung tt-doc hien-dan" style="text-align:center">
+  <p>Chuyên mục <b>{t}</b> đang được biên soạn. Bài viết sẽ được đăng dần sau khi Quý Nhơn duyệt.</p>
+  <span class="nhan-bs">Đang biên soạn</span>
+</div></section>'''
+    the = ''.join(f'<div class="the hien-dan"><span class="so">{s}.{k}</span><h2 class="nyd-con">{c}</h2>'
+                  + (f'<p>{gt[2][k - 1]}</p>' if gt else '') + ('<a class="kham-pha" href="#muoi-nguyen-tac">Đọc mười nguyên tắc ↓</a>' if c == 'Mười nguyên tắc Nhân Y Đạo' else DANG_BS) + '</div>' for k, c in enumerate(con, 1))
     return f'''
 {chuong_dau(s, 'Nhân Y Đạo', t, NYD_DINH_VI, p, '../')}
 {nyd_nav('../', s)}
-<section class="muc"><div class="khung tt-doc hien-dan" style="text-align:center">
-  <p>Chuyên mục <b>{t}</b> đang được biên soạn. Bài viết sẽ được đăng dần sau khi Quý Nhơn duyệt.</p>
-  <span class="nhan-bs">Đang biên soạn</span>
-</div></section>
+{mo}
 <section class="muc" style="padding-top:0"><div class="khung">
-  <div class="luoi luoi-3">{''.join(f'<div class="the hien-dan"><span class="so">{s}.{k}</span><h2 class="nyd-con">{c}</h2>' + ('<span class="nhan">Nội dung đề xuất · chờ duyệt</span>' if c in NYD_CHO_DUYET else DANG_BS) + '</div>' for k, c in enumerate(con, 1))}</div>
+  <div class="luoi luoi-3">{the}</div>
 </div></section>
-<section class="muc" style="padding-top:0"><div class="khung"><div class="luoi luoi-2 nyd-di-tiep">{di}</div>
+{nyd_muoi_nt() if slug == 'y-duc' else ''}
+<section class="muc"><div class="khung"><div class="luoi luoi-2 nyd-di-tiep">{di}</div>
   <p class="tt-cam-ket-nho"><a href="../y-dao.html">← Về Nhân Y Đạo</a> · Nội dung mang tính chia sẻ, không thay thế chẩn đoán và điều trị y khoa.</p>
 </div></section>
 '''
@@ -1730,7 +1803,7 @@ PAGES = [
     ('tinh-thuc/thu-vien.html', 'Thư viện tỉnh thức · Sức khỏe tự nhiên · Đức Nghiêm Trí', 'Bài viết, bài thiền, sách và tài liệu về sức khỏe tự nhiên, Yoga trị liệu, dưỡng sinh, Y học cổ truyền, thiền và hơi thở. Học dần, đọc lâu.', thu_vien, '../'),
     ('tinh-thuc/loi-cam-ket.html', 'Lời cam kết của Quý Nhơn · Đức Nghiêm Trí', 'Năm nguyên tắc: trung thực, tôn trọng khoa học và y đạo, không tạo lệ thuộc, không thay thế y khoa, lấy con người làm gốc.', loi_cam_ket, '../'),
     ('y-dao.html', 'Nhân Y Đạo · Y thuật, y đức và tu dưỡng · Đức Nghiêm Trí', 'Nhân Y Đạo: lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành. Tri thức Y học cổ truyền, thực hành chăm sóc an toàn, y đức và tu dưỡng.', y_dao, ''),
-] + [(h, f'{t} · Nhân Y Đạo · Đức Nghiêm Trí', f'{t}: {p.lower()}. Chuyên mục Nhân Y Đạo của Nguyễn Quý Nhơn, đang biên soạn.', nyd_trang_con(i), '../')
+] + [(h, f'{t} · Nhân Y Đạo · Đức Nghiêm Trí', f'{t}: {p.lower()}. Chuyên mục Nhân Y Đạo của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', nyd_trang_con(i), '../')
      for i, (s, t, p, h, _) in enumerate(NYD_CM)] + [
     ('thuc-hanh.html', 'Đào tạo & Dịch vụ · Xoa bóp bấm huyệt, Yoga trị liệu · Đức Nghiêm Trí', 'Xoa bóp bấm huyệt, Yoga trị liệu tại Quảng Ngãi; đào tạo huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, workshop, đạo tràng và học trực tuyến cùng Quý Nhơn.', thuc_hanh, ''),
     ('dong-hanh.html', 'Cộng đồng · Hoạt động của Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Thông báo, hoạt động sắp diễn ra và nhật ký học tập, giao lưu, tu tập, ngoại khóa, thiện nguyện, hành pháp của Quý Nhơn và học viên.', dong_hanh, ''),
