@@ -1161,3 +1161,23 @@ a.the:hover{border-color:var(--soi-vang);transform:translateY(-3px);color:var(--
 .qt__dk-ds small{display:block;color:var(--mo)}
 @media (max-width:640px){.qt__sua .ba{grid-template-columns:1fr}}
 .chan2__qt{color:inherit;text-decoration:none}
+
+/* ===== Nhân Y Đạo (04/12/2026) ===== */
+.nyd-nhom{margin-top:22px;gap:16px}
+.nyd-nhom .the{padding:22px}
+.nyd-nhom h3{font-size:22px;margin:10px 0 6px}
+.nyd-ba{text-align:center;overflow:hidden}
+.nyd-ba__chu{display:block;font:500 clamp(64px,7vw,92px)/1 var(--serif);color:var(--vang);margin-bottom:6px}
+.nyd-ba h3{font:italic 400 22px/1.3 var(--serif);color:var(--vang-2)}
+.nyd-ba .nyd-ba__cau{color:var(--chu);font-size:16.5px;margin:14px 0 8px}
+.nyd-cm{display:flex;flex-direction:column}
+.nyd-cm .nyd-cm__phu{font:italic 400 19px/1.3 var(--serif);color:var(--vang-2);margin-bottom:14px}
+.nyd-cm ul{list-style:none;margin:0 0 6px;padding:0;font-size:14.5px;color:var(--mo)}
+.nyd-cm li{padding:6px 0;border-bottom:1px solid var(--soi)}
+.nyd-cm li .nhan{margin-left:6px;font-size:9.5px;padding:1px 7px}
+.nyd-cm .nhan-bs{align-self:flex-start}
+.nyd-cm .kham-pha{margin-top:auto;padding-top:16px;color:var(--vang);font-size:14px}
+.nyd-di{justify-content:center;margin-top:34px}
+.nyd-con{font-size:23px;margin-bottom:4px}
+.nyd-di-tiep .buoc-tiep{max-width:none;margin:0}
+@media (max-width:860px){.nyd-di .nut{width:100%;text-align:center}}

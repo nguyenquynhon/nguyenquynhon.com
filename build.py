@@ -31,8 +31,8 @@ GPHN = '802/QNG-GPHN'
 
 # Menu chính: 5 mục, giống nhịp 4–5 mục của trang mẫu
 # Thầy chốt 02/12/2026 theo ảnh bìa: Về Nhà · Tỉnh Thức · Y Đạo · Đào Tạo · Cộng Đồng + nút Đăng nhập
-MENU = [('ve-nha.html', 'Về nhà'), ('tinh-thuc.html', 'Tỉnh thức'), ('y-dao.html', 'Y đạo'),
-        ('thuc-hanh.html', 'Đào tạo'), ('dong-hanh.html', 'Cộng đồng')]
+MENU = [('ve-nha.html', 'Về nhà'), ('tinh-thuc.html', 'Tỉnh thức'), ('y-dao.html', 'Nhân Y Đạo'),
+        ('thuc-hanh.html', 'Đào tạo & Dịch vụ'), ('dong-hanh.html', 'Cộng đồng')]
 # Chân trang giữ thêm lối vào trang Hành trình (câu chuyện của Thầy)
 KHAM_PHA = [('hanh-trinh.html', 'Hành trình')] + MENU + [('tinh-thuc/thu-vien.html', 'Thư viện')]
 
@@ -76,11 +76,14 @@ def nut_ve_lai(ten, goc):
         return ''
     if ten in TRANG_MENU:
         return f'<a class="dau-ve" href="{goc}index.html" aria-label="Về trang chủ Đức Nghiêm Trí"><span aria-hidden="true">←</span> Trang chủ</a>'
-    me = {'tinh-thuc': 'tinh-thuc.html', 'bai-viet': 'tinh-thuc/thu-vien.html', 'cong-dong': 'dong-hanh.html'}.get(ten.split('/')[0], 'index.html')
+    me = {'tinh-thuc': 'tinh-thuc.html', 'bai-viet': 'tinh-thuc/thu-vien.html', 'cong-dong': 'dong-hanh.html', 'y-dao': 'y-dao.html'}.get(ten.split('/')[0], 'index.html')
     return f'<a class="dau-ve" href="{goc}{me}" data-tro-lai aria-label="Trở lại trang trước"><span aria-hidden="true">←</span> Trở lại</a>'
 
 
 KHONG_CHI_MUC = {'bai-viet.html', 'dang-nhap.html', 'quan-tri.html', 'cong-dong/bai.html'}
+# Trang chờ hoàn thiện: không đưa vào sitemap, báo máy tìm kiếm chưa lập chỉ mục (Nhân Y Đạo, 04/12/2026)
+CHO_HOAN_THIEN = {f'y-dao/{x}.html' for x in ('nhan-dao', 'y-thuat', 'y-hanh', 'tu-duong', 'y-duc', 'nghien-cuu')}
+KHONG_CHI_MUC |= CHO_HOAN_THIEN
 
 
 def trang(ten, tieu_de, mo_ta, than, goc=''):
@@ -95,7 +98,7 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{tieu_de}</title>
 <meta name="description" content="{mo_ta}">
-{'<meta name="robots" content="noindex, nofollow">' if ten in ('quan-tri.html', 'dang-nhap.html') else ''}
+{'<meta name="robots" content="noindex, nofollow">' if ten in ('quan-tri.html', 'dang-nhap.html') or ten in CHO_HOAN_THIEN else ''}
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{'website' if ten == 'index.html' else 'article'}">
 <meta property="og:site_name" content="Đức Nghiêm Trí">
@@ -141,7 +144,7 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
       <div>
         <h4>Liên hệ</h4>
         <dl>
-          <dt>Địa chỉ</dt><dd>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi · <a href="{goc}y-dao.html#dat-lich">Xem bản đồ <i>↗</i></a></dd>
+          <dt>Địa chỉ</dt><dd>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi · <a href="{goc}thuc-hanh.html#dat-lich">Xem bản đồ <i>↗</i></a></dd>
           <dt>Điện thoại</dt><dd><a href="tel:0915472315">0915.472.315</a></dd>
           <dt>Email</dt><dd><a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></dd>
         </dl>
@@ -682,7 +685,7 @@ BANG_TIN = """<div class="bang-tin" id="bang-tin" role="dialog" aria-modal="true
       <ul class="bang-tin__ds">
         <li><a href="ve-nha.html"><img src="assets/img/chap-tay.jpg" alt=""><span><small>Về nhà</small>Thở cùng tôi một phút</span></a></li>
         <li><a href="bai-viet/tho-4-6.html"><img src="assets/img/nguyen-cau.jpg" alt=""><span><small>Bài viết mới</small>Thở 4–6: một phút trở về</span></a></li>
-        <li><a href="y-dao.html#dat-lich"><img src="assets/img/cham-soc-vai.jpg" alt=""><span><small>Phòng chăm sóc</small>Đặt lịch qua Zalo 0915.472.315</span></a></li>
+        <li><a href="thuc-hanh.html#dat-lich"><img src="assets/img/cham-soc-vai.jpg" alt=""><span><small>Phòng chăm sóc</small>Đặt lịch qua Zalo 0915.472.315</span></a></li>
       </ul>
     </div>
   </div>
@@ -707,8 +710,8 @@ CANH = [
     ('Về nhà', 'Thở 1 phút', 'chap-tay.jpg', 'Dừng lại một nhịp. Thở cùng tôi một phút và hỏi thăm chính mình bằng năm câu tự soi.', 've-nha.html', 'Bắt đầu thở →'),
     ('Tâm tỉnh thức', 'Trụ cột 1', 'thien-ao-nau.jpg', 'Quan sát bản thân, thực hành chánh niệm, nuôi dưỡng sự an ổn bên trong. Sống có nhận thức và trách nhiệm.', 'tinh-thuc/triet-ly.html#tam', 'Tìm hiểu →'),
     ('Vận động dưỡng sinh', 'Trụ cột 2', 'bang-day.jpg', 'Yoga trị liệu, khí công, điều hòa hơi thở. Vận động vừa sức để thân thể mềm mại và linh hoạt.', 'thuc-hanh.html', 'Xem lớp thực hành →'),
-    ('Ăn uống cân bằng', 'Trụ cột 3', 'ban-tay.jpg', 'Ăn thuận tự nhiên, hiểu âm dương trong thực phẩm, xây thói quen ăn uống hợp với thể trạng mình.', 'y-dao.html#tru-cot', 'Tìm hiểu thêm →'),
-    ('Trị liệu YHCT', 'Trụ cột 4', 'cham-soc-vai.jpg', 'Xoa bóp, bấm huyệt, châm cứu trong phạm vi chuyên môn, tác động cột sống, massage trị liệu.', 'y-dao.html#dat-lich', 'Đặt lịch chăm sóc →'),
+    ('Ăn uống cân bằng', 'Trụ cột 3', 'ban-tay.jpg', 'Ăn thuận tự nhiên, hiểu âm dương trong thực phẩm, xây thói quen ăn uống hợp với thể trạng mình.', 'tinh-thuc/triet-ly.html', 'Tìm hiểu thêm →'),
+    ('Trị liệu YHCT', 'Trụ cột 4', 'cham-soc-vai.jpg', 'Xoa bóp, bấm huyệt, châm cứu trong phạm vi chuyên môn, tác động cột sống, massage trị liệu.', 'thuc-hanh.html#dat-lich', 'Đặt lịch chăm sóc →'),
     ('108 Pháp Lành', 'Sắp ra mắt', 'nguyen-cau.jpg', 'Một trăm lẻ tám pháp nhỏ để tự chăm sóc thân và tâm mỗi ngày. Đang được biên soạn và duyệt từng pháp.', 'dang-ky.html', 'Đăng ký để nhận tin →'),
 ]
 VI_TRI = [(50, 19), (76.8, 34.5), (76.8, 65.5), (50, 81), (23.2, 65.5), (23.2, 34.5)]
@@ -1113,7 +1116,7 @@ BON_TRU = [
      [], ('Vào góc Dưỡng sinh của thư viện', 'tinh-thuc/thu-vien.html#duong-sinh')),
     ('yhct', 'Trị liệu và chăm sóc YHCT', 'cham-soc-vai.jpg', 'Xoa bóp, bấm huyệt, châm cứu theo phạm vi chuyên môn, massage trị liệu.',
      ['Kiến thức Y học cổ truyền', 'Xoa bóp và bấm huyệt', 'Chăm sóc sức khỏe tự nhiên', 'Nguyên lý âm dương, ngũ hành', 'Dưỡng sinh và phòng bệnh', 'Nhận biết giới hạn của các phương pháp chăm sóc'],
-     [], ('Tìm hiểu Y Đạo', 'y-dao.html')),
+     [], ('Tìm hiểu Nhân Y Đạo', 'y-dao.html')),
 ]
 
 
@@ -1207,7 +1210,7 @@ GOC_TV = [('hieu-minh', 'Góc hiểu mình', ['Cơ thể', 'Tâm trí', 'Cảm x
           ('nghien-cuu', 'Công trình nghiên cứu', ['Bản đồ năng lượng nhân sinh', 'Các công trình tổng hợp và nghiên cứu riêng của Quý Nhơn'])]
 # Bài trong thư viện: (tiêu đề, góc, loại, link, mô tả). Thêm bài mới: thêm một dòng vào đây.
 BAI_TV = [('Thở 4–6: một phút trở về với chính mình', 'thien-tap', 'Bài viết', 'bai-viet/tho-4-6.html', 'Một cách thở đơn giản ai cũng làm được, ở bất cứ đâu, để thân và tâm dịu lại.'),
-          ('Âm dương Yoga trị liệu ứng dụng', 'doc', 'Sách', 'index.html#san-pham', 'Tư duy âm dương của Y học cổ truyền gặp thực hành Yoga trị liệu.')]
+          ('Âm dương Yoga trị liệu ứng dụng', 'doc', 'Sách', 'thuc-hanh.html#sach', 'Tư duy âm dương của Y học cổ truyền gặp thực hành Yoga trị liệu.')]
 TRANG_THAI = ['Đã chuẩn hóa', 'Đang nghiên cứu', 'Đang hoàn thiện', 'Chờ xác nhận']
 TEN_GOC = {k: t for k, t, _ in GOC_TV}
 
@@ -1255,7 +1258,7 @@ loi_cam_ket = f'''
   <blockquote>Tôi không mong trở thành người quyết định sức khỏe thay bạn. Tôi mong được đồng hành để bạn hiểu mình hơn, biết chăm sóc mình tốt hơn và sống tỉnh thức hơn mỗi ngày.</blockquote>
   <cite>QUÝ NHƠN · ĐỨC NGHIÊM TRÍ</cite></div>""")}</div></section>
 <section class="muc" style="padding-top:0"><div class="khung" style="text-align:center">
-  <a class="buoc-tiep hien-dan" href="dang-ky.html"><small>Tiếp tục cùng nhau</small><b>Học viện Sức khỏe Tỉnh thức →</b><span>Đăng ký thành viên để cùng học và thực hành, tham gia miễn phí.</span></a>
+  <a class="buoc-tiep hien-dan" href="../dang-ky.html"><small>Tiếp tục cùng nhau</small><b>Học viện Sức khỏe Tỉnh thức →</b><span>Đăng ký thành viên để cùng học và thực hành, tham gia miễn phí.</span></a>
   <p class="tt-cam-ket-nho"><a href="../tinh-thuc.html">← Về trang Tỉnh Thức</a></p>
 </div></section>
 '''
@@ -1277,36 +1280,140 @@ DICH_VU = [('Xoa bóp · bấm huyệt', 'Thư giãn cơ, giảm mỏi theo nguy
            ('Yoga trị liệu', 'Bài tập điều chỉnh theo thể trạng, hướng dẫn để tự tập tại nhà.'),
            ('Hướng dẫn lối sống', 'Ăn uống, vận động, nghỉ ngơi và hơi thở, phù hợp với hoàn cảnh mỗi người.')]
 
-y_dao = f'''
-{chuong_dau('·', 'Y Đạo', 'Y Đạo', 'Chăm sóc không chỉ là kỹ thuật.', 'Dịch vụ chăm sóc và nền tảng chuyên môn của Quý Nhơn tại Quảng Ngãi.')}
-<section class="muc" id="dich-vu"><div class="khung">
-  {tieu_muc('01', 'Dịch vụ', 'Chăm sóc trực tiếp', 'Tại phòng chăm sóc sức khỏe 5/5/3 Lê Lợi, Quảng Ngãi. Lắng nghe trước, rồi mới chọn cách chăm sóc phù hợp.', lop='chu-vua', sen=False)}
+# Dịch vụ chăm sóc (chuyển từ trang Y Đạo cũ sang Đào tạo & Dịch vụ, 04/12/2026, nội dung giữ nguyên)
+DICH_VU_KHOI = f'''<section class="muc" id="dich-vu"><div class="khung">
+  {tieu_muc('DV', 'Dịch vụ', 'Chăm sóc trực tiếp', 'Tại phòng chăm sóc sức khỏe 5/5/3 Lê Lợi, Quảng Ngãi. Lắng nghe trước, rồi mới chọn cách chăm sóc phù hợp.', lop='chu-vua', sen=False)}
   <div class="luoi luoi-3">{''.join(f'<div class="the hien-dan"><span class="so">{i:02d}</span><h3>{t}</h3><p>{m}</p></div>' for i, (t, m) in enumerate(DICH_VU, 1))}</div>
   <div class="tt-doc hien-dan"><div class="tt-an-toan"><b>Trước khi đến</b><p>Tôi không hứa chữa khỏi mọi bệnh. Với những bệnh cần can thiệp y khoa, tôi luôn khuyên bạn gặp bác sĩ chuyên khoa. Nếu bạn đang mang thai, có bệnh tim mạch, huyết áp hay vừa chấn thương, xin báo trước để tôi cân nhắc cách chăm sóc an toàn.</p></div></div>
 </div></section>
 <section class="muc dai-phu" id="dat-lich"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan">
-    <p class="so-muc"><b>02</b><i></i>Đặt lịch</p><h2>Phòng chăm sóc sức khỏe</h2>
+    <p class="so-muc"><b>DV</b><i></i>Đặt lịch</p><h2>Phòng chăm sóc sức khỏe</h2>
     <ul class="ds"><li>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi</li><li>Điện thoại · Zalo: <a href="tel:0915472315">0915.472.315</a></li><li>Email: <a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></li><li>Giờ hẹn và chi phí: xin hỏi qua Zalo trước khi đến</li></ul>
     <div class="nhom-nut"><a class="nut" href="{ZALO}" target="_blank" rel="noopener">Đặt lịch qua Zalo</a><a class="nut vien" href="tel:0915472315">Gọi 0915.472.315</a></div>
   </div>
   <iframe class="ban-do hien-dan" title="Bản đồ đến phòng chăm sóc sức khỏe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=5%2F5%2F3%20L%C3%AA%20L%E1%BB%A3i%2C%20Qu%E1%BA%A3ng%20Ng%C3%A3i&output=embed"></iframe>
 </div></section>
-<section class="muc"><div class="khung">
-  {tieu_muc('03', 'Phương pháp', 'Những phương tiện tôi sử dụng', lop='chu-vua', sen=False)}
+<section class="muc" id="phuong-phap"><div class="khung">
+  {tieu_muc('DV', 'Phương pháp', 'Những phương tiện tôi sử dụng', lop='chu-vua', sen=False)}
   <div class="luoi luoi-3">{''.join(f'<div class="the hien-dan">' + (f'<span class="nhan tam-linh" style="margin-bottom:14px">Góc nhìn văn hóa · tâm linh</span>' if k else '') + f'<h3>{t}</h3><p>{m}</p></div>' for t, m, k in PP)}</div>
 </div></section>
-<section class="muc dai-phu"><div class="khung hai-cot" style="align-items:start">
-  <div class="hien-dan"><p class="so-muc"><b>04</b><i></i>Học tập và giấy phép</p><h2>Nền tảng chuyên môn</h2><p class="mo">Hành nghề có giấy phép, học tập liên tục và thực hành mỗi ngày.</p></div>
+<section class="muc dai-phu" id="chuyen-mon"><div class="khung hai-cot" style="align-items:start">
+  <div class="hien-dan"><p class="so-muc"><b>DV</b><i></i>Học tập và giấy phép</p><h2>Nền tảng chuyên môn</h2><p class="mo">Hành nghề có giấy phép, học tập liên tục và thực hành mỗi ngày.</p></div>
   <ul class="ds hien-dan">{''.join(f'<li>{b}</li>' for b in BANG)}</ul>
 </div></section>
-<section class="muc"><div class="khung">
-  <div class="luoi luoi-2">
-    <a class="buoc-tiep hien-dan" href="tinh-thuc/triet-ly.html"><small>Tỉnh Thức · Hiểu</small><b>Triết lý và bốn trụ cột →</b><span>Nền tảng tư tưởng phía sau mọi cách chăm sóc.</span></a>
-    <a class="buoc-tiep hien-dan" href="tinh-thuc/loi-cam-ket.html"><small>Đạo đức làm nghề</small><b>Lời cam kết →</b><span>Năm nguyên tắc tôi giữ khi chia sẻ và chăm sóc.</span></a>
+'''
+
+# ================= NHÂN Y ĐẠO (Thầy giao 04/12/2026: đổi tên trang Y Đạo thành Nhân Y Đạo) =================
+# Chữ trên trang lấy nguyên văn bản chỉ dẫn dự án Nhân Y Đạo của Thầy (04/12/2026): định vị, thông điệp,
+# hai phương diện, hai nhóm đối tượng, sáu chuyên mục, nguyên tắc nội dung, tinh thần xuyên suốt.
+# Sáu trang chuyên mục (y-dao/*.html) chưa có bài: hiện "Đang biên soạn", không đưa vào sitemap, noindex.
+# Dịch vụ, Đặt lịch, Phương pháp, Nền tảng chuyên môn đã chuyển sang trang Đào tạo & Dịch vụ (thuc-hanh.html).
+NYD_DINH_VI = 'Lấy nhân làm gốc · Lấy y làm phương tiện · Lấy đạo làm đường hành.'
+NYD_THONG_DIEP = 'Hiểu người để chăm sóc. Hiểu y để hành nghề. Tu dưỡng để phụng sự.'
+# Ba nền tảng: mỗi chữ ghép một vế định vị + một câu thông điệp + một câu tinh thần xuyên suốt (đều là lời Thầy)
+NYD_BA = [('Nhân', 'Lấy nhân làm gốc', 'Hiểu người để chăm sóc.', 'Có lòng nhân để biết trân trọng con người.'),
+          ('Y', 'Lấy y làm phương tiện', 'Hiểu y để hành nghề.', 'Có tri thức để biết cách chăm sóc.'),
+          ('Đạo', 'Lấy đạo làm đường hành', 'Tu dưỡng để phụng sự.', 'Có tu dưỡng để biết soi lại chính mình.')]
+# (số, tên, dòng phụ, đường dẫn, [5 chuyên mục con])
+NYD_CM = [
+    ('01', 'Nhân Đạo', 'Con người là gốc', 'y-dao/nhan-dao.html',
+     ['Con người và sức khỏe', 'Lòng nhân trong chăm sóc', 'Thấu hiểu người bệnh', 'Tôn trọng sự sống', 'Đạo lý phụng sự']),
+    ('02', 'Y Thuật', 'Tri thức chuyên môn', 'y-dao/y-thuat.html',
+     ['Y học cổ truyền', 'Kinh lạc và huyệt đạo', 'Cơ xương khớp và vận động', 'Phương pháp chăm sóc bổ trợ', 'Thảo dược và dưỡng sinh']),
+    ('03', 'Y Hành', 'Thực hành chăm sóc', 'y-dao/y-hanh.html',
+     ['Tiếp nhận và đánh giá', 'Xoa bóp và bấm huyệt', 'Chăm sóc cơ xương khớp', 'Yoga trị liệu và vận động', 'Quy trình và an toàn thực hành']),
+    ('04', 'Tu Dưỡng', 'Tu thân dưỡng tâm', 'y-dao/tu-duong.html',
+     ['Tu thân', 'Dưỡng tâm', 'Thiền và hơi thở', 'Tu dưỡng người làm nghề', 'Sống và hành nghề bằng lòng nhân']),
+    ('05', 'Y Đức', 'Trách nhiệm người hành nghề', 'y-dao/y-duc.html',
+     ['Phẩm chất người hành nghề', 'Giao tiếp và lắng nghe', 'Giới hạn chuyên môn', 'Đạo đức và trách nhiệm', 'Mười nguyên tắc Nhân Y Đạo']),
+    ('06', 'Nghiên cứu', 'Học hỏi và kế thừa', 'y-dao/nghien-cuu.html',
+     ['Nghiên cứu YHCT', 'Đối chiếu YHCT và khoa học', 'Nghiên cứu phương pháp chăm sóc', 'Tài liệu và giáo trình', 'Công trình nghiên cứu riêng']),
+]
+NYD_CHO_DUYET = {'Mười nguyên tắc Nhân Y Đạo'}  # nội dung đề xuất, chỉ công bố khi Thầy duyệt
+NYD_NHOM = [('Cộng đồng', 'Giúp người đọc hiểu cơ thể, nâng cao nhận thức sức khỏe, biết chăm sóc bản thân và gia đình, thực hành dưỡng sinh an toàn, biết khi nào cần tìm đến cơ sở y tế.'),
+            ('Người học nghề và hành nghề', 'Cung cấp kiến thức chuyên môn, tư duy thực hành, quy trình chăm sóc, y đức, giới hạn nghề nghiệp, phương pháp tự học và nghiên cứu.')]
+NYD_CAM_KET = ['Lấy con người làm trung tâm, không lấy kỹ thuật hay phương pháp làm trung tâm.',
+               'Tri thức phải đi cùng trách nhiệm.',
+               'Lòng nhân không thay thế chuyên môn.',
+               'Chuyên môn không thể thiếu đạo đức.',
+               'Không tạo sự lệ thuộc vào người trị liệu.',
+               'Khuyến khích năng lực tự chăm sóc phù hợp, không cổ súy tự điều trị bệnh nguy hiểm.',
+               'Không hứa hẹn chữa khỏi, không thần bí hóa năng lượng, thiền hoặc tâm linh.',
+               'Không biến triết lý Nhân Y Đạo thành công cụ quảng cáo dịch vụ.']
+NYD_KET = 'Có tri thức để biết cách chăm sóc. Có lòng nhân để biết trân trọng con người. Có tu dưỡng để biết soi lại chính mình.'
+
+
+def nyd_nav(goc='', hien=''):
+    """Thanh nhỏ Nhân Y Đạo: tổng quan + 6 chuyên mục, đánh dấu trang đang xem."""
+    o = [f'<a href="{goc}y-dao.html"{" aria-current=page" if hien == "tq" else ""}>Tổng quan</a>']
+    o += [f'<a href="{goc}{h}"{" aria-current=page" if hien == s else ""}><span>{s}</span>{t}</a>' for s, t, _, h, _ in NYD_CM]
+    return f'<nav class="tt-nav" aria-label="Các chuyên mục Nhân Y Đạo"><div class="khung">{"".join(o)}</div></nav>'
+
+
+def nyd_con(c):
+    return f'<li>{c}' + (' <span class="nhan">Chờ duyệt</span>' if c in NYD_CHO_DUYET else '') + '</li>'
+
+
+y_dao = f'''
+{chuong_dau('·', 'Đức Nghiêm Trí', 'Nhân Y Đạo', NYD_DINH_VI, NYD_THONG_DIEP)}
+{nyd_nav('', 'tq')}
+<section class="muc" id="gioi-thieu"><div class="khung hai-cot" style="align-items:start">
+  <div class="hien-dan">
+    <p class="so-muc"><b>01</b><i></i>Giới thiệu</p>
+    <h2>Nhân Y Đạo là gì</h2>
+    <p>Nhân Y Đạo là triết lý định hướng riêng của thương hiệu Đức Nghiêm Trí, kết hợp hai phương diện:</p>
+    <ul class="ds"><li>Xây dựng nhận thức và năng lực chăm sóc sức khỏe cho cộng đồng.</li><li>Bồi dưỡng tri thức, phẩm chất, y đức và trách nhiệm cho người hành nghề chăm sóc sức khỏe.</li></ul>
+  </div>
+  <div class="hien-dan">
+    <div class="anh-bo" style="aspect-ratio:3/2"><img src="assets/img/cham-soc-vai.jpg" alt="Nguyễn Quý Nhơn hướng dẫn học viên thực hành xoa bóp trong lớp học" loading="lazy" width="900" height="600"></div>
+    <div class="luoi nyd-nhom">{''.join(f'<div class="the"><span class="nhan">Dành cho</span><h3>{t}</h3><p>{m}</p></div>' for t, m in NYD_NHOM)}</div>
   </div>
 </div></section>
+<section class="muc dai-phu" id="ba-nen-tang"><div class="khung">
+  {tieu_muc('02', 'Ba nền tảng', 'Nhân · Y · Đạo', lop='chu-vua', sen=False)}
+  <div class="luoi luoi-3">{''.join(f'<div class="the nyd-ba hien-dan"><b class="nyd-ba__chu" aria-hidden="true">{c}</b><h3>{v}</h3><p class="nyd-ba__cau">{td}</p><p>{tt}</p></div>' for c, v, td, tt in NYD_BA)}</div>
+</div></section>
+<section class="muc" id="chuyen-muc"><div class="khung">
+  {tieu_muc('03', 'Sáu chuyên mục', 'Không gian Nhân Y Đạo', 'Các chuyên mục đang được biên soạn, bài viết sẽ được đăng dần sau khi Quý Nhơn duyệt.', lop='chu-vua', sen=False)}
+  <div class="luoi luoi-3">{''.join(f"""<a class="the nyd-cm hien-dan" href="{h}"><span class="so">{s}</span><h3>{t}</h3><p class="nyd-cm__phu">{p}</p><ul>{''.join(nyd_con(c) for c in con)}</ul><span class="nhan-bs">Đang biên soạn</span><span class="kham-pha">Vào chuyên mục →</span></a>""" for s, t, p, h, con in NYD_CM)}</div>
+</div></section>
+<section class="muc dai-phu" id="loi-cam-ket"><div class="khung hai-cot" style="align-items:start">
+  <div class="hien-dan"><p class="so-muc"><b>04</b><i></i>Lời cam kết</p><h2>Những điều Nhân Y Đạo giữ gìn</h2>
+    <p class="mo">Khi chia sẻ tri thức và chăm sóc con người. Xem thêm <a href="tinh-thuc/loi-cam-ket.html">Lời cam kết của Quý Nhơn</a> ở trang Tỉnh Thức.</p></div>
+  <ul class="ds hien-dan">{''.join(f'<li>{c}</li>' for c in NYD_CAM_KET)}</ul>
+</div></section>
+<section class="muc" id="loi-ket"><div class="khung" style="max-width:900px">
+  {khung_le(f"""<div class="trich hien-dan"><blockquote>{NYD_KET}</blockquote><cite>NHÂN Y ĐẠO · ĐỨC NGHIÊM TRÍ</cite></div>""")}
+  <nav class="nhom-nut nyd-di" aria-label="Đi tiếp">
+    <a class="nut" href="y-dao/nhan-dao.html">Bắt đầu từ Nhân Đạo</a>
+    <a class="nut vien" href="thuc-hanh.html">Đào tạo &amp; Dịch vụ</a>
+    <a class="nut vien" href="tinh-thuc.html">Tự chăm sóc mỗi ngày ở Tỉnh Thức</a>
+  </nav>
+</div></section>
 '''
+
+
+def nyd_trang_con(i):
+    s, t, p, h, con = NYD_CM[i]
+    truoc, sau = NYD_CM[i - 1] if i else None, NYD_CM[i + 1] if i + 1 < len(NYD_CM) else None
+    di = ''.join(f'<a class="buoc-tiep" href="../{x[3]}"><small>{nhan}</small><b>{x[0]} · {x[1]} →</b><span>{x[2]}</span></a>'
+                 for nhan, x in (('Chuyên mục trước', truoc), ('Chuyên mục tiếp', sau)) if x)
+    return f'''
+{chuong_dau(s, 'Nhân Y Đạo', t, NYD_DINH_VI, p, '../')}
+{nyd_nav('../', s)}
+<section class="muc"><div class="khung tt-doc hien-dan" style="text-align:center">
+  <p>Chuyên mục <b>{t}</b> đang được biên soạn. Bài viết sẽ được đăng dần sau khi Quý Nhơn duyệt.</p>
+  <span class="nhan-bs">Đang biên soạn</span>
+</div></section>
+<section class="muc" style="padding-top:0"><div class="khung">
+  <div class="luoi luoi-3">{''.join(f'<div class="the hien-dan"><span class="so">{s}.{k}</span><h2 class="nyd-con">{c}</h2>' + ('<span class="nhan">Nội dung đề xuất · chờ duyệt</span>' if c in NYD_CHO_DUYET else DANG_BS) + '</div>' for k, c in enumerate(con, 1))}</div>
+</div></section>
+<section class="muc" style="padding-top:0"><div class="khung"><div class="luoi luoi-2 nyd-di-tiep">{di}</div>
+  <p class="tt-cam-ket-nho"><a href="../y-dao.html">← Về Nhân Y Đạo</a> · Nội dung mang tính chia sẻ, không thay thế chẩn đoán và điều trị y khoa.</p>
+</div></section>
+'''
+
 
 # ================= THỰC HÀNH =================
 TEN_NHOM = {'Đào tạo': 'Đào tạo chuyên môn', 'Cộng đồng': 'Workshop cộng đồng', 'Trực tuyến': 'Học trực tuyến'}
@@ -1330,12 +1437,13 @@ def nhom_chuong_trinh():
 
 
 thuc_hanh = f'''
-{chuong_dau('·', 'Đào Tạo', 'Đào Tạo', 'Hiểu biết chỉ thành sức khỏe khi được thực hành mỗi ngày.', 'Đào tạo chuyên môn, workshop cộng đồng, đạo tràng, học trực tuyến, sách và sản phẩm dưỡng sinh.')}
-<nav class="tt-nav" aria-label="Các nhóm chương trình"><div class="khung">{''.join(f'<a href="#{NHOM_ID[n]}"><span>{i:02d}</span>{n}</a>' for i, (n, *_ ) in enumerate(NHOM, 1))}<a href="#sach"><span>05</span>Sách</a><a href="#san-pham"><span>06</span>Sản phẩm</a><a href="#dang-ky"><span>07</span>Đăng ký</a></div></nav>
+{chuong_dau('·', 'Đào tạo & Dịch vụ', 'Đào tạo &amp; Dịch vụ', 'Hiểu biết chỉ thành sức khỏe khi được thực hành mỗi ngày.', 'Dịch vụ chăm sóc tại Quảng Ngãi, đào tạo chuyên môn, workshop cộng đồng, đạo tràng, học trực tuyến, sách và sản phẩm dưỡng sinh.')}
+<nav class="tt-nav" aria-label="Các nhóm chương trình"><div class="khung"><a href="#dich-vu"><span>DV</span>Dịch vụ</a><a href="#dat-lich"><span>DV</span>Đặt lịch</a>{''.join(f'<a href="#{NHOM_ID[n]}"><span>{i:02d}</span>{n}</a>' for i, (n, *_ ) in enumerate(NHOM, 1))}<a href="#sach"><span>05</span>Sách</a><a href="#san-pham"><span>06</span>Sản phẩm</a><a href="#dang-ky"><span>07</span>Đăng ký</a></div></nav>
 <section class="muc" style="padding-bottom:0"><div class="khung tt-doc hien-dan" style="text-align:center">
   <p>Mỗi chương trình đều đã được tổ chức thực tế. Lịch khai giảng, học phí và hình thức học được thông báo theo từng khóa.</p>
   <p class="mo">Muốn biết khóa gần nhất, bạn nhắn Zalo <a href="tel:0915472315">0915.472.315</a> hoặc để lại đăng ký ở cuối trang.</p>
 </div></section>
+{DICH_VU_KHOI}
 {nhom_chuong_trinh()}
 <section class="muc" style="padding-top:20px"><div class="khung">{khung_le(f"""<div class="trich"><p class="nho">Học trực tuyến</p><h2 class="chu-vua" style="font-size:clamp(28px,3.6vw,44px)">Học mọi lúc, ở bất cứ đâu</h2><p class="mo" style="max-width:640px;margin:18px auto 0">Lớp học trực tuyến của Học viện Sức khỏe Tỉnh thức đang được chuẩn bị: bài học theo lộ trình, hỏi đáp, tài liệu. Bạn đăng ký thành viên để nhận tin khi lớp mở.</p><div class="nhom-nut" style="justify-content:center"><a class="nut" href="dang-ky.html">Đăng ký thành viên</a></div></div>""")}</div></section>
 <section class="muc dai-phu" id="sach"><div class="khung hai-cot" style="align-items:center">
@@ -1477,7 +1585,7 @@ bai_mau = '''
   <div class="khung-le" style="margin:40px 0">''' + vong_tho() + '''</div>
   <h2>Khi nào nên thở 4–6?</h2>
   <p>Trước một cuộc gọi khó, sau khi đọc một tin làm bạn lo, khi nằm mãi không ngủ được, hoặc đơn giản là giữa hai việc trong ngày. Một phút ngắn ngủi ấy là lúc bạn trở về nhà.</p>
-  <p class="mo">Bạn muốn thực hành đều đặn cùng cộng đồng? Mời bạn ghé <a href="../thuc-hanh.html">Đào tạo</a> hoặc <a href="../dang-ky.html">đăng ký thành viên</a>.</p>
+  <p class="mo">Bạn muốn thực hành đều đặn cùng cộng đồng? Mời bạn ghé <a href="../thuc-hanh.html">Đào tạo &amp; Dịch vụ</a> hoặc <a href="../dang-ky.html">đăng ký thành viên</a>.</p>
 </div></article>
 '''
 
@@ -1526,7 +1634,7 @@ tinh_thuc = f'''
   <p class="mo hien-dan">{' · '.join(t for t, _ in CAM_KET)}.</p>
   <p class="hien-dan"><a href="tinh-thuc/loi-cam-ket.html">Đọc lời cam kết đầy đủ →</a></p>
   <div class="nhom-nut hien-dan" style="justify-content:center;margin-top:22px">
-    <a class="nut" href="../dang-ky.html">Đăng ký thành viên</a>
+    <a class="nut" href="dang-ky.html">Đăng ký thành viên</a>
     <a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi Quý Nhơn qua Zalo</a>
   </div>
 </div></section>
@@ -1621,8 +1729,10 @@ PAGES = [
     ('tinh-thuc/mot-ngay.html', 'Một ngày tỉnh thức · Tự chăm sóc tại nhà · Đức Nghiêm Trí', 'Những việc nhỏ buổi sáng, trưa, tối để chủ động chăm sóc sức khỏe tại nhà: hơi thở, vận động nhẹ, ăn chậm, nghỉ ngơi.', mot_ngay, '../'),
     ('tinh-thuc/thu-vien.html', 'Thư viện tỉnh thức · Sức khỏe tự nhiên · Đức Nghiêm Trí', 'Bài viết, bài thiền, sách và tài liệu về sức khỏe tự nhiên, Yoga trị liệu, dưỡng sinh, Y học cổ truyền, thiền và hơi thở. Học dần, đọc lâu.', thu_vien, '../'),
     ('tinh-thuc/loi-cam-ket.html', 'Lời cam kết của Quý Nhơn · Đức Nghiêm Trí', 'Năm nguyên tắc: trung thực, tôn trọng khoa học và y đạo, không tạo lệ thuộc, không thay thế y khoa, lấy con người làm gốc.', loi_cam_ket, '../'),
-    ('y-dao.html', 'Y đạo · Đức Nghiêm Trí', 'Triết lý Sức khỏe Tỉnh thức, bốn trụ cột, phương pháp và nền tảng chuyên môn.', y_dao, ''),
-    ('thuc-hanh.html', 'Đào tạo Yoga trị liệu, xoa bóp ấn huyệt, workshop · Đức Nghiêm Trí', 'Đào tạo huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, workshop tự chăm sóc, đạo tràng và học trực tuyến cùng Quý Nhơn.', thuc_hanh, ''),
+    ('y-dao.html', 'Nhân Y Đạo · Y thuật, y đức và tu dưỡng · Đức Nghiêm Trí', 'Nhân Y Đạo: lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành. Tri thức Y học cổ truyền, thực hành chăm sóc an toàn, y đức và tu dưỡng.', y_dao, ''),
+] + [(h, f'{t} · Nhân Y Đạo · Đức Nghiêm Trí', f'{t}: {p.lower()}. Chuyên mục Nhân Y Đạo của Nguyễn Quý Nhơn, đang biên soạn.', nyd_trang_con(i), '../')
+     for i, (s, t, p, h, _) in enumerate(NYD_CM)] + [
+    ('thuc-hanh.html', 'Đào tạo & Dịch vụ · Xoa bóp bấm huyệt, Yoga trị liệu · Đức Nghiêm Trí', 'Xoa bóp bấm huyệt, Yoga trị liệu tại Quảng Ngãi; đào tạo huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, workshop, đạo tràng và học trực tuyến cùng Quý Nhơn.', thuc_hanh, ''),
     ('dong-hanh.html', 'Cộng đồng · Hoạt động của Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Thông báo, hoạt động sắp diễn ra và nhật ký học tập, giao lưu, tu tập, ngoại khóa, thiện nguyện, hành pháp của Quý Nhơn và học viên.', dong_hanh, ''),
     ('cong-dong/bai.html', 'Hoạt động · Cộng đồng · Đức Nghiêm Trí', 'Hoạt động của Quý Nhơn và học viên Học viện Sức khỏe Tỉnh thức.', cd_bai, '../'),
     ('quan-tri.html', 'Quản trị Cộng đồng · Đức Nghiêm Trí', 'Trang quản trị bài Cộng đồng.', quan_tri, ''),
