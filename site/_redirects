@@ -17,8 +17,8 @@
 /tinh-thuc/loi-cam-ket /khong-gian/loi-cam-ket/ 301
 /cham-soc.html /khong-gian/cham-soc-suc-khoe/ 301
 /cham-soc /khong-gian/cham-soc-suc-khoe/ 301
-/hanh-trinh.html /khong-gian/cau-chuyen/ 301
-/hanh-trinh /khong-gian/cau-chuyen/ 301
+/hanh-trinh.html /khong-gian/hanh-trinh/ 301
+/hanh-trinh /khong-gian/hanh-trinh/ 301
 /chung-nhan.html /khong-gian/chung-nhan/ 301
 /chung-nhan /khong-gian/chung-nhan/ 301
 /phap-lanh.html /phap-lanh/ 301
@@ -87,6 +87,7 @@
 /phap-lanh/nhom-sinh-phap /phap-lanh/nhom/sinh-phap/ 301
 /phap-lanh/nhom-dao-phap.html /phap-lanh/nhom/dao-phap/ 301
 /phap-lanh/nhom-dao-phap /phap-lanh/nhom/dao-phap/ 301
+/khong-gian/cau-chuyen/ /khong-gian/hanh-trinh/ 301
 /bai-viet.html /khong-gian/tri-thuc/ 301
 /bai-viet /khong-gian/tri-thuc/ 301
 /dang-nhap.html /dang-ky/ 301

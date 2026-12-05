@@ -24,7 +24,8 @@ ALT_ANH = {
 }
 # Ảnh chia sẻ (Open Graph) riêng cho từng trang; trang không có trong đây dùng ảnh chân dung Lời mở.
 ANH_OG = {'y-dao.html': 'cham-soc-vai.jpg', 'tinh-thuc.html': 'chap-tay.jpg', 'tinh-thuc/triet-ly.html': 'chap-tay.jpg', 'tinh-thuc/den-minh-tam.html': 'thien-ao-nau.jpg',
-          'tinh-thuc/mot-ngay.html': 'bang-day.jpg', 'tinh-thuc/thu-vien.html': 'ban-tay.jpg', 'tinh-thuc/loi-cam-ket.html': 'cham-soc-vai.jpg'}
+          'tinh-thuc/mot-ngay.html': 'bang-day.jpg', 'tinh-thuc/thu-vien.html': 'ban-tay.jpg', 'tinh-thuc/loi-cam-ket.html': 'cham-soc-vai.jpg',
+          'hanh-trinh.html': 'chan-dung.jpg'}
 # Đường dẫn "breadcrumb" cho máy tìm kiếm
 TEN_SEO = {'tinh-thuc.html': 'Tỉnh Thức', 'tinh-thuc/triet-ly.html': 'Triết lý', 'tinh-thuc/den-minh-tam.html': 'Đèn Minh Tâm',
             'tinh-thuc/mot-ngay.html': 'Một ngày tỉnh thức', 'tinh-thuc/thu-vien.html': 'Thư viện tỉnh thức', 'tinh-thuc/loi-cam-ket.html': 'Lời cam kết'}
@@ -38,7 +39,7 @@ MENU = [('tinh-thuc.html', 'Không gian'), ('phap-lanh.html', 'Pháp Lành'), ('
         ('thuc-hanh.html', 'Học viện'), ('dong-hanh.html', 'Cộng đồng')]
 # Chân trang: lối vào các trang chính
 KHAM_PHA = [('tinh-thuc.html', 'Không gian'), ('ve-nha.html', 'Về nhà'), ('tinh-thuc/mot-ngay.html', 'Thực hành mỗi ngày'),
-            ('tinh-thuc/thu-vien.html', 'Tri thức sức khỏe'), ('cham-soc.html', 'Chăm sóc sức khỏe'), ('hanh-trinh.html', 'Câu chuyện của tôi'),
+            ('tinh-thuc/thu-vien.html', 'Tri thức sức khỏe'), ('cham-soc.html', 'Chăm sóc sức khỏe'), ('hanh-trinh.html', 'Hành trình của tôi'),
             ('phap-lanh.html', 'Pháp Lành'), ('y-dao.html', 'Nhân Y Đạo'), ('thuc-hanh.html', 'Học viện'), ('dong-hanh.html', 'Cộng đồng'), ('dat-lich.html', 'Đặt lịch')]
 
 # Địa chỉ dạng thư mục (Thầy đồng ý 04/12/2026). Khóa = tên file cũ, giá trị = địa chỉ mới (không có "/" đầu).
@@ -54,7 +55,7 @@ DUONG = {
     'tinh-thuc/thu-vien.html': 'khong-gian/tri-thuc/',
     'tinh-thuc/loi-cam-ket.html': 'khong-gian/loi-cam-ket/',
     'cham-soc.html': 'khong-gian/cham-soc-suc-khoe/',
-    'hanh-trinh.html': 'khong-gian/cau-chuyen/',
+    'hanh-trinh.html': 'khong-gian/hanh-trinh/',
     'chung-nhan.html': 'khong-gian/chung-nhan/',
     'phap-lanh.html': 'phap-lanh/',
     'y-dao.html': 'nhan-y-dao/',
@@ -71,14 +72,14 @@ DUONG['phap-lanh/lo-trinh.html'] = 'phap-lanh/lo-trinh/'
 for _c in ('nhan-dao', 'y-thuat', 'y-hanh', 'tu-duong', 'y-duc', 'nghien-cuu'):
     DUONG[f'y-dao/{_c}.html'] = f'nhan-y-dao/{_c}/'
 # Trang đã bỏ: chuyển hướng thẳng
-CHUYEN_THEM = {'bai-viet.html': 'khong-gian/tri-thuc/', 'dang-nhap.html': 'dang-ky/', 'dang-nhap/': 'dang-ky/',
+CHUYEN_THEM = {'khong-gian/cau-chuyen/': 'khong-gian/hanh-trinh/', 'bai-viet.html': 'khong-gian/tri-thuc/', 'dang-nhap.html': 'dang-ky/', 'dang-nhap/': 'dang-ky/',
                'khong-gian/phap-lanh/': 'phap-lanh/', '108-phap-lanh/': 'phap-lanh/', '108-phap-lanh.html': 'phap-lanh/'}
 # Tên ngắn cho breadcrumb (theo địa chỉ mới)
 TEN_DUONG = {
     '': 'Trang chủ', 'khong-gian/': 'Không gian', 'khong-gian/ve-nha/': 'Về nhà', 'khong-gian/triet-ly/': 'Triết lý',
     'khong-gian/den-minh-tam/': 'Đèn Minh Tâm', 'khong-gian/thuc-hanh/': 'Thực hành mỗi ngày', 'khong-gian/thuc-hanh/tho-4-6/': 'Thở 4–6',
     'khong-gian/tri-thuc/': 'Tri thức sức khỏe', 'khong-gian/loi-cam-ket/': 'Lời cam kết', 'khong-gian/cham-soc-suc-khoe/': 'Chăm sóc sức khỏe',
-    'khong-gian/cau-chuyen/': 'Câu chuyện của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'phap-lanh/': 'Pháp Lành', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'cong-dong/': 'Cộng đồng',
+    'khong-gian/hanh-trinh/': 'Hành trình của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'phap-lanh/': 'Pháp Lành', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'cong-dong/': 'Cộng đồng',
     'cong-dong/bai': 'Hoạt động', 'dat-lich/': 'Đặt lịch', 'dang-ky/': 'Đăng ký thành viên', 'tim-kiem/': 'Tìm kiếm', 'quan-tri/': 'Quản trị',
     'nhan-y-dao/nhan-dao/': 'Nhân Đạo', 'nhan-y-dao/y-thuat/': 'Y Thuật', 'nhan-y-dao/y-hanh/': 'Y Hành', 'nhan-y-dao/tu-duong/': 'Tu Dưỡng',
     'nhan-y-dao/y-duc/': 'Y Đức', 'nhan-y-dao/nghien-cuu/': 'Nghiên cứu',
@@ -942,7 +943,7 @@ home = f'''
       <p class="loi-mo__ket"><strong>Đức Nghiêm Trí</strong> · một nơi để cùng học hỏi, thực hành và trở về với chính mình.</p>
       <div class="nhom-nut">
         <a href="#" class="nut" data-mo-tho>Thở cùng tôi 1 phút</a>
-        <a href="hanh-trinh.html" class="nut vien">Đọc hành trình</a>
+        <a href="hanh-trinh.html" class="nut vien">Đọc hành trình của tôi</a>
       </div>
     </article>
   </div>
@@ -1919,7 +1920,7 @@ KG_CUA = [('ve-nha.html', 'Về nhà', 'Tám cánh cổng, một phút thở, n�
           ('tinh-thuc/mot-ngay.html', 'Thực hành mỗi ngày', 'Việc nhỏ buổi sáng, trưa, tối.'),
           ('tinh-thuc/thu-vien.html', 'Tri thức sức khỏe', 'Bài viết, tài liệu, học dần.'),
           ('cham-soc.html', 'Chăm sóc sức khỏe', 'Dịch vụ, phương pháp, đặt lịch.'),
-          ('hanh-trinh.html', 'Câu chuyện của tôi', 'Hành trình của Nguyễn Quý Nhơn.')]
+          ('hanh-trinh.html', 'Hành trình của tôi', 'Hành trình của Nguyễn Quý Nhơn.')]
 KG_CUA_KHOI = f'''<section class="muc dai-phu kg-cua"><div class="khung">
   {tieu_muc('KG', 'Không gian', 'Các cửa khác', 'Mỗi cửa một việc nhỏ để hiểu mình, chăm sóc mình.', lop='chu-vua', sen=False)}
   <div class="kg-cua__luoi">{''.join((f'<a class="kg-cua__the hien-dan" href="{h}">' if h else '<div class="kg-cua__the kg-cua__the--cho hien-dan">') + f'<b>{t}</b><span>{m}</span>' + ('</a>' if h else '</div>') for h, t, m in KG_CUA)}</div>
@@ -1972,25 +1973,6 @@ tinh_thuc = f'''
 </div></section>
 {KG_CUA_KHOI}
 '''
-
-# ---------- Trang Hành trình của Quý Nhơn (nút "Đọc hành trình" ở Lời mở, Thầy 03/12/2026) ----------
-hanh_trinh = f'''
-{chuong_dau('·', 'Hành trình', 'Hành trình của Quý Nhơn', 'Từ một người kỹ sư từng bị đau bệnh giam cầm,', 'đến người thực hành và chia sẻ Sức khỏe Tỉnh thức.')}
-<section class="muc" style="padding-top:clamp(30px,4vw,60px)">
-  <div class="khung">
-    {sach()}
-    <div class="the-so">
-      <div class="hien-dan"><span class="nhan-so">Năm thực hành</span><strong data-dem="7" data-duoi="+">7+</strong><p>Chăm sóc sức khỏe tự nhiên và trị liệu</p></div>
-      <div class="hien-dan"><span class="nhan-so">Chương trình</span><strong data-dem="{len(CHUONG_TRINH)}">{len(CHUONG_TRINH)}</strong><p>Đào tạo, workshop, đạo tràng, trực tuyến</p></div>
-      <div class="hien-dan"><span class="nhan-so">Ngôi chùa</span><strong data-dem="3">3</strong><p>Có lớp Sức khỏe Tự nhiên Đạo tràng</p></div>
-    
-  </div>
-</section>
-<section class="muc" style="padding-top:0"><div class="khung">
-  <a class="buoc-tiep hien-dan" href="index.html#hanh-trinh"><small>Con đường của bạn</small><b>Bốn cánh cửa Hiểu · Ngộ · Hành · Thức →</b><span>Hành trình tỉnh thức dành cho người đọc và học viên.</span></a>
-</div></section>
-'''
-
 
 chung_nhan = f'''
 {chuong_dau('·', 'Không gian', 'Bằng cấp và chứng nhận', 'Những lớp học tôi đã đi qua,', 'ghi lại ngay thẳng để bạn yên tâm khi đồng hành.')}
@@ -2409,8 +2391,244 @@ _PL_CHO = {f'phap-lanh/loi-{x[0]}.html' for x in PL_LOI} | {f'phap-lanh/nhom-{x[
 CHO_HOAN_THIEN |= _PL_CHO
 KHONG_CHI_MUC |= _PL_CHO
 
+# ================= CÂU CHUYỆN CỦA TÔI (Thầy giao 04/12/2026) =================
+# Bài kể chuyện nguyên văn của Thầy (bản Tellstory 04/12/2026). Chỉ chia đoạn, đặt tiêu đề phần và khối trích dẫn,
+# không đổi lời. Thay cho trang Hành trình cũ (sách lật CHUONG, để dành).
+CC_TEN = 'hanh-trinh.html'  # khóa cũ; địa chỉ thật /khong-gian/hanh-trinh/ (Thầy đổi tên 05/12/2026) (DUONG)
+
+
+def cc_anh(ten, rong_webp, w, h, alt, chu_thich, lop=''):
+    """Ảnh minh họa trong bài: WebP + JPG dự phòng, tải lười, có chú thích."""
+    return (f'<figure class="cc-anh {lop}"><picture><source type="image/webp" srcset="assets/img/{ten}-{rong_webp}.webp">'
+            f'<img src="assets/img/{ten}.jpg" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt}"></picture>'
+            f'<figcaption>{chu_thich}</figcaption></figure>')
+
+
+def cc_trich(cau, nguon=''):
+    return f'<blockquote class="cc-trich"><p>{cau}</p>' + (f'<cite>{nguon}</cite>' if nguon else '') + '</blockquote>'
+
+
+# (id, số, tiêu đề phần, nội dung HTML)
+CC_PHAN = [
+    ('dau-benh', '01', 'Đã có một thời, tôi sống cùng bệnh tật nhiều hơn những gì mình mong muốn', f'''
+<p>Từ nhỏ, tôi đã có thể trạng gầy yếu, sức đề kháng không tốt, thường xuyên cảm sốt.</p>
+<p>Khoảng 8–9 tuổi, tôi bắt đầu bị đau đầu thường xuyên. Tình trạng này kéo dài đến năm 33 tuổi, trong nhiều năm tôi phải sử dụng thuốc để kiểm soát những cơn đau.</p>
+<p>Đến khoảng 15–16 tuổi, tôi tiếp tục gặp vấn đề về dạ dày kéo dài. Khoảng 16–17 tuổi, những triệu chứng viêm họng, amidan thường xuyên xuất hiện. Đến khoảng 19–20 tuổi, tôi lại phải đối mặt với tình trạng viêm xoang, đa xoang kéo dài.</p>
+<p>Khi trưởng thành hơn, những vấn đề sức khỏe khác tiếp tục xuất hiện. Khoảng 24–25 tuổi, tôi được chẩn đoán thiểu năng tuần hoàn não. Đến khoảng 27–28 tuổi, tôi thường xuyên đau vai cổ gáy, đau lưng và gặp những vấn đề liên quan đến thoái hóa.</p>
+<p>Có những bệnh đã được chẩn đoán y khoa, cũng có những triệu chứng kéo dài theo trải nghiệm của bản thân. Nhưng dù ở dạng nào, chúng đều khiến cuộc sống của tôi trở nên nặng nề.</p>
+{cc_anh('tinh-lang', 720, 1000, 1500, 'Nguyễn Quý Nhơn mặc áo tràng nâu ngồi lặng trong phòng tối, bên bình sen hồng và ngọn nến', 'Có những lúc cơ thể buộc mình dừng lại.', 'cc-anh--doc')}
+<p>Tôi thường xuyên phải xin nghỉ làm để đi khám ở nhiều nơi. Có những thời điểm, vừa đi làm vừa lo chữa bệnh. Tiền bạc tích lũy được phần lớn dành cho thuốc men và khám chữa bệnh.</p>
+<p>Thuốc có thể giúp tôi giảm đau, cải thiện triệu chứng trong một khoảng thời gian, nhưng rồi những vấn đề sức khỏe lại tiếp tục quay trở lại. Cứ hết vấn đề này đến vấn đề khác, cơ thể mệt mỏi, tinh thần bất an, còn bản thân thì ngày càng nản lòng.</p>
+<p>Có những lúc nằm trên giường, tôi chỉ biết lo lắng và tự hỏi không biết bao giờ mình mới thực sự khỏe mạnh.</p>
+<p>Công việc vốn đã có nhiều áp lực, cộng thêm những cơn đau kéo dài khiến cuộc sống càng trở nên khó khăn.</p>
+<p>Tôi từng tự hỏi:</p>
+<p class="cc-tu-hoi">Người thường xuyên đau bệnh, kiếm tiền rồi lại dành phần lớn số tiền ấy để mua thuốc và đi khám bệnh. Vậy rốt cuộc mình đi làm để làm gì? Liệu có một con đường nào khác giúp mình hiểu cơ thể và chủ động chăm sóc sức khỏe tốt hơn không?</p>
+<p>Đó không phải là suy nghĩ phủ nhận y học hay thuốc men. Đó là câu hỏi của một người đã quá mệt mỏi với tình trạng sức khỏe của mình và mong muốn tìm hiểu sâu hơn về nguyên nhân, lối sống cũng như những khả năng chăm sóc sức khỏe khác.</p>
+<p>Khoảng năm 33 tuổi, tôi bắt đầu có một sự chuyển biến lớn. Đó vừa là dấu mốc nhận thức của tôi về sức khỏe và cuộc sống, vừa là giai đoạn sức khỏe có những thay đổi rõ rệt theo trải nghiệm cá nhân.</p>
+<p>Từ đây, một hành trình mới bắt đầu.</p>'''),
+    ('ky-su', '02', 'Từ nghề kỹ sư đến con đường chăm sóc sức khỏe', '''
+<p>Trước khi bước vào lĩnh vực chăm sóc sức khỏe, tôi từng học chuyên ngành Điện công nghiệp tại Trường Đại học Sư phạm Kỹ thuật TP. Hồ Chí Minh.</p>
+<p>Sau khi tốt nghiệp, tôi làm kỹ sư dự án, kỹ sư bảo trì công nghiệp và từng đảm nhiệm vị trí Phó phòng Kỹ thuật tại một công ty FDI ở khu vực Đà Nẵng – Quảng Ngãi.</p>
+<p>Đó là một con đường nghề nghiệp tương đối rõ ràng, có công việc, có thu nhập và có những cơ hội phát triển.</p>
+<p>Nhưng những áp lực công việc, cuộc sống và đặc biệt là những vấn đề sức khỏe kéo dài khiến tôi bắt đầu suy nghĩ nghiêm túc về hướng đi của mình.</p>
+<p>Tôi nhận ra rằng mình cần dành nhiều thời gian hơn để tìm hiểu cơ thể, nghiên cứu những phương pháp chăm sóc sức khỏe và tự thực hành những điều phù hợp.</p>
+<p>Năm 2019, tôi quyết định chuyển hướng nghề nghiệp. Từ công việc toàn thời gian, tôi chuyển sang làm bán thời gian để có thêm thời gian học hỏi, nghiên cứu và thực hành chăm sóc sức khỏe tự nhiên.</p>
+<p>Tôi bắt đầu tìm hiểu nhiều lĩnh vực khác nhau như <a href="y-dao/y-thuat.html">Y học cổ truyền</a>, vận động trị liệu, Yoga, dưỡng sinh, dinh dưỡng, hơi thở, thiền và những phương pháp chăm sóc sức khỏe có nguồn gốc từ truyền thống lẫn hiện đại.</p>
+<p>Càng học, tôi càng nhận ra cơ thể con người không đơn giản chỉ là một tập hợp các cơ quan riêng biệt.</p>
+<p>Sức khỏe chịu ảnh hưởng từ nhiều yếu tố: thể chất, tinh thần, dinh dưỡng, vận động, giấc ngủ, môi trường sống và những thói quen được hình thành qua nhiều năm.</p>
+<p>Một vấn đề sức khỏe đôi khi không thể được nhìn nhận đầy đủ nếu chỉ quan tâm đến triệu chứng trước mắt.</p>
+<p>Tôi bắt đầu hiểu rằng muốn chăm sóc một con người, cần nhìn nhận họ một cách toàn diện hơn.</p>
+<p>Và cũng từ đó, việc học tập không còn đơn thuần là tìm một phương pháp giúp giảm đau hay cải thiện triệu chứng. Tôi muốn hiểu sâu hơn về cơ thể, về cơ chế vận hành của sức khỏe và về cách con người có thể chủ động chăm sóc chính mình.</p>'''),
+    ('gioi-han', '03', 'Những giới hạn trong hành trình chăm sóc – bài học về sự khiêm tốn', f'''
+<p>Những ngày đầu học hỏi và thực hành, mọi thứ không dễ dàng như tôi từng nghĩ.</p>
+<p>Tôi mong muốn sức khỏe của mình cải thiện nhanh chóng, nhưng thực tế lại cần nhiều thời gian và sự kiên trì. Có những lúc cơ thể mệt mỏi, những triệu chứng chưa cải thiện như mong muốn, tôi không tránh khỏi cảm giác nản lòng.</p>
+<p>Tôi từng so sánh tốc độ giảm đau của những phương pháp mình đang tìm hiểu với tác dụng của thuốc Tây. Có những lúc tôi hoài nghi về lựa chọn của bản thân.</p>
+<p>Nhưng nhớ lại những tháng năm đã sống trong đau bệnh, tôi tiếp tục học, tiếp tục tìm hiểu và điều chỉnh cách chăm sóc mình.</p>
+<p>Dần dần, tôi có những trải nghiệm tích cực hơn. Điều đó giúp tôi có thêm động lực, nhưng đồng thời cũng dạy tôi một điều: mỗi cơ thể là một cá thể khác nhau, không có một phương pháp nào phù hợp với tất cả mọi người.</p>
+<p>Một trải nghiệm khác khiến tôi suy nghĩ rất nhiều là khi con còn nhỏ, khoảng 1–2 tuổi, bị sốt và cảm.</p>
+<p>Là một người cha, tôi lo lắng. Là người đang học về chăm sóc sức khỏe, tôi cũng tự hỏi liệu những kiến thức mình có đã đủ để chăm sóc con hay chưa.</p>
+<p>Tôi tìm hiểu thêm tài liệu y khoa, học hỏi từ nhiều nguồn chuyên môn, cố gắng hiểu tình trạng của con, theo dõi diễn biến và tìm hiểu những phương pháp đánh giá phù hợp, trong đó có cả việc sàng lọc và xét nghiệm khi cần thiết.</p>
+<p>Trải nghiệm ấy giúp tôi nhận thức rõ hơn về trách nhiệm của người chăm sóc: tình thương thôi chưa đủ, cần có kiến thức, sự thận trọng và khả năng nhận biết giới hạn chuyên môn.</p>
+<p>Trẻ nhỏ, đặc biệt khi sốt hoặc có dấu hiệu bất thường, cần được đánh giá y tế đúng lúc. Không thể lấy một trải nghiệm cá nhân để khẳng định rằng chỉ cần chăm sóc tự nhiên là có thể xử lý mọi tình trạng bệnh.</p>
+{cc_anh('lop-thuc-hanh', 1000, 1400, 933, 'Nguyễn Quý Nhơn áo trắng hướng dẫn học viên thực hành xoa bóp lưng trên thảm tập', 'Trong lớp thực hành xoa bóp: học kỹ thuật, và học cả sự thận trọng.')}
+<p>Trong quá trình thực hành, tôi cũng gặp nhiều người có hoàn cảnh khó khăn, sức khỏe yếu, mang trong mình nhiều vấn đề kéo dài. Tôi luôn mong muốn họ sớm khỏe mạnh, nhưng không phải ai cũng có đủ niềm tin, thời gian hoặc sự kiên trì để duy trì những thay đổi cần thiết.</p>
+<p>Có những người bắt đầu rất quyết tâm nhưng sau đó bỏ dở. Có người mong muốn kết quả nhanh chóng nhưng chưa sẵn sàng thay đổi thói quen sống. Cũng có những trường hợp tình trạng sức khỏe vượt quá khả năng hỗ trợ của một phương pháp chăm sóc bổ trợ.</p>
+<p>Tôi từng buồn và trăn trở vì không thể giúp tất cả mọi người đạt được kết quả như mình mong muốn.</p>
+<p>Nhưng theo thời gian, tôi hiểu ra một điều:</p>
+<p class="cc-nhan">Người chăm sóc không thể sống thay, thực hành thay hay quyết định thay cho người được chăm sóc.</p>
+<p>Mỗi người đều có hoàn cảnh, nhận thức, thể trạng và khả năng thay đổi khác nhau.</p>
+<p>Có người cần được hỗ trợ chuyên môn. Có người cần được lắng nghe và chia sẻ. Có người cần được hướng dẫn cách tự chăm sóc. Và cũng có người cần được giới thiệu đến cơ sở y tế hoặc chuyên gia phù hợp hơn.</p>
+<p>Tôi không còn cố chấp rằng ai đến với mình cũng phải đi hết một hành trình trị liệu.</p>
+<p>Người đến là một nhân duyên, nhưng không phải nhân duyên nào cũng cần dẫn đến một quá trình đồng hành dài lâu.</p>
+<p>Đôi khi, điều người ta cần chỉ là một lời giải thích đúng, một sự lắng nghe chân thành hay một hướng đi phù hợp.</p>
+<p>Tôi dần hiểu rằng:</p>
+{cc_trich('Làm nghề chăm sóc không chỉ là học cách giúp người khác, mà còn là học cách hiểu giới hạn của chính mình.')}
+<p>Không chấp vào một phương pháp. Không xem bản thân là người có thể giải quyết mọi vấn đề sức khỏe. Không lấy mong muốn giúp người làm lý do để vượt quá năng lực và trách nhiệm chuyên môn.</p>
+<p>Đó là bài học tôi luôn muốn nhắc mình trên con đường hành nghề.</p>'''),
+    ('kim-chi-nam', '04', 'Một niềm tin làm kim chỉ nam: Bác sĩ tốt nhất trước hết là chính mình', f'''
+<p>Tôi muốn nhấn mạnh rằng câu chuyện của tôi là một câu chuyện thật, được hình thành từ trải nghiệm cá nhân, quá trình học hỏi và những chiêm nghiệm của chính mình.</p>
+<p><strong>Đây không phải là một phương pháp chữa bệnh. Cũng không phải là công thức để bất kỳ ai áp dụng và mong đợi sẽ có kết quả giống tôi.</strong></p>
+<p>Nhưng hành trình ấy đã giúp tôi hình thành một niềm tin, một kim chỉ nam cho con đường chăm sóc sức khỏe mà tôi đang theo đuổi:</p>
+{cc_trich('Bác sĩ tốt nhất, trước hết, là chính mình.')}
+<p>Cơ thể con người là một hệ thống sống vô cùng kỳ diệu. Sự phức tạp và khả năng thích nghi của nó vượt xa những cỗ máy do con người tạo ra.</p>
+<p>Trong mỗi cơ thể đều tồn tại những cơ chế tự điều hòa, bảo vệ, sửa chữa và phục hồi. Cơ thể không ngừng điều chỉnh để thích nghi với môi trường và duy trì sự sống.</p>
+<p>Thế nhưng, chúng ta thường có thói quen tìm kiếm sự cứu chữa từ bên ngoài mà đôi khi quên mất việc tìm hiểu, lắng nghe và chăm sóc chính cơ thể mình.</p>
+<p>Chúng ta chưa thực sự hiểu những nguyên tắc vận hành của cơ thể. Chưa biết cách nhận diện những tín hiệu mà cơ thể gửi đến. Chưa biết nuôi dưỡng sức khỏe bằng những thói quen phù hợp. Và đôi khi, chúng ta cũng chưa đủ niềm tin để chủ động thay đổi chính mình.</p>
+<p>Tôi gọi đó là hành trình học cách hiểu và đánh thức khả năng tự chăm sóc của mỗi người.</p>
+<p>Tôi tin rằng sức khỏe không chỉ là việc tìm cách xử lý khi cơ thể đã xuất hiện bệnh tật, mà còn là quá trình chủ động nuôi dưỡng thân thể, điều hòa tinh thần và xây dựng một lối sống lành mạnh mỗi ngày.</p>
+<p>Tuy nhiên, tin vào khả năng phục hồi tự nhiên không có nghĩa là phủ nhận vai trò của y học hiện đại, thuốc men hay sự can thiệp của bác sĩ.</p>
+<p class="cc-nhan">Tự hiểu cơ thể không đồng nghĩa với tự chẩn đoán. Tự chăm sóc không đồng nghĩa với tự điều trị mọi bệnh. Biết chủ động với sức khỏe cũng bao gồm cả việc biết khi nào cần tìm đến sự hỗ trợ chuyên môn.</p>
+<p>Tôi không mong muốn con người lệ thuộc vào một phương pháp, một người trị liệu hay một lời hứa chữa lành nào đó.</p>
+<p>Điều tôi mong muốn là mỗi người có thể hiểu mình hơn, biết chăm sóc bản thân và có trách nhiệm hơn với sức khỏe của chính mình.</p>
+<p>Bởi người đồng hành tốt nhất với sức khỏe của chúng ta, trước hết phải là chính chúng ta.</p>'''),
+    ('quy-y', '05', 'Nhân duyên quy y – pháp danh Đức Nghiêm Trí và hành trình tìm về bên trong', f'''
+<p>Không chỉ sức khỏe thể chất, những biến động trong cuộc sống cũng khiến tôi có nhiều thời gian suy ngẫm về chính mình.</p>
+<p>Sau những khó khăn, những tháng năm đau bệnh và những câu hỏi chưa có lời giải, tôi bắt đầu tìm hiểu sâu hơn về Phật pháp.</p>
+<p>Tôi suy ngẫm về nhân quả, vô thường, về những điều đến và đi trong cuộc đời. Tôi tự nhìn lại những gì mình đã trải qua và xem đó như những cơ hội để học hỏi, sửa mình và trưởng thành.</p>
+<p>Tôi hiểu rằng nhân quả là một vấn đề sâu sắc, không thể đơn giản dùng để quy kết bệnh tật hay nghịch cảnh của một người là do họ đã làm điều gì sai trong quá khứ.</p>
+<p>Với riêng tôi, việc chiêm nghiệm về nhân quả giúp bản thân sống có trách nhiệm hơn với từng suy nghĩ, lời nói và hành động của mình.</p>
+<p>Năm 2025, tôi có duyên quy y Tam Bảo tại chùa Hưng Long, dưới sự hướng dẫn của Thầy Thích Nhuận Hiếu.</p>
+<p>Đó là một dấu mốc có ý nghĩa trong hành trình tìm về sự bình an bên trong.</p>
+<p>Tôi nhìn nhận Đức Phật là bậc giác ngộ, người chỉ ra con đường để mỗi người tự quan sát, nhận diện và chuyển hóa khổ đau nơi chính mình.</p>
+<p>Tôi không xem việc tu tập là tìm kiếm một phép màu để cuộc sống không còn khó khăn, mà là học cách nhìn sâu vào bản chất của cuộc sống, hiểu về vô thường và nuôi dưỡng sự an nhiên trước những biến động.</p>
+{cc_anh('nguyen-nguyen', 720, 1000, 1500, 'Nguyễn Quý Nhơn mặc áo tràng nâu ngồi thiền chắp tay, bên bình sen hồng và khói trầm', 'Đức Nghiêm Trí: ba chữ nhắc mình soi lại chính mình.', 'cc-anh--doc cc-anh--phai')}
+<p>Pháp danh tôi được nhận là Đức Nghiêm Trí.</p>
+<p>Với tôi, ba chữ ấy mang một ý nghĩa rất riêng:</p>
+<ul class="cc-ba-chu">
+  <li><b>Đức</b> là gốc con người, là nền tảng đạo đức cần được nuôi dưỡng trong mỗi suy nghĩ và hành động.</li>
+  <li><b>Nghiêm</b> là kỷ luật, thanh tịnh; là sự nghiêm túc trong tu dưỡng và giữ gìn chính mình.</li>
+  <li><b>Trí</b> là trí tuệ, là ánh sáng giúp con người nhìn nhận sự việc sáng rõ hơn, không bị cuốn theo vô minh và những định kiến của bản thân.</li>
+</ul>
+<p>Tôi cảm nhận pháp danh ấy như một ngọn <a href="tinh-thuc/den-minh-tam.html">đèn Minh Tâm</a>, nhắc mình luôn biết soi sáng lại chính mình trước khi muốn soi sáng hay dẫn dắt người khác.</p>
+<p>Tôi hiểu rằng học hỏi có thể giúp mình tích lũy kiến thức, nhưng tu dưỡng mới giúp mình biết sử dụng kiến thức ấy như thế nào cho đúng.</p>
+<p>Có chuyên môn mà thiếu lòng nhân thì dễ trở nên lạnh lùng. Có lòng tốt mà thiếu hiểu biết thì đôi khi lại vô tình gây ra những điều không mong muốn.</p>
+<p>Vì vậy, tôi mong muốn tiếp tục học tập, rèn luyện cả thân và tâm, lấy sự khiêm cung làm nền tảng, lấy trí tuệ làm phương hướng và lấy lòng nhân làm động lực để phụng sự.</p>
+<p>Tôi cũng dần nhận ra rằng chăm sóc sức khỏe không đơn thuần là cố gắng sống thật lâu hay tìm mọi cách để thân thể không mắc bệnh.</p>
+<p>Thân thể có sinh có diệt, cuộc sống luôn vận hành trong quy luật vô thường. Điều quan trọng là biết trân trọng thân thể khi còn có thể chăm sóc, hiểu rõ những giới hạn của nó và không quên nuôi dưỡng đời sống tinh thần.</p>
+<p>Sức khỏe thể chất là điều quý giá, nhưng sự an nhiên, trí tuệ và khả năng sống tỉnh thức cũng là những giá trị không thể thiếu trên hành trình làm người.</p>'''),
+    ('gui-nguoi-hoc-nghe', '06', 'Điều tôi muốn gửi gắm đến những người đang học nghề chăm sóc sức khỏe', f'''
+<p>Sau những năm tháng học tập, thực hành và đồng hành cùng nhiều người, có một điều tôi luôn muốn nhắn nhủ đến những ai đang lựa chọn con đường chăm sóc sức khỏe:</p>
+<p class="cc-nhan">Hãy học cho vững chuyên môn, giữ cho sáng cái tâm và luôn nhớ rằng người trước mặt mình không phải là một căn bệnh, mà là một con người cần được thấu hiểu và tôn trọng.</p>
+<p>Người làm nghề chăm sóc sức khỏe không chỉ cần biết kỹ thuật, mà còn cần hiểu rõ lợi ích, giới hạn và nguy cơ của những phương pháp mình sử dụng.</p>
+<p>Không phải cứ có lòng tốt là có thể giúp được người khác. Không phải cứ có kiến thức là có thể hiểu hết một con người.</p>
+<p>Cần biết lắng nghe trước khi đưa ra lời khuyên. Biết đánh giá trước khi thực hành. Biết nhận ra giới hạn trước khi can thiệp. Và quan trọng hơn, phải biết khi nào cần giới thiệu người được chăm sóc đến bác sĩ hoặc cơ sở y tế phù hợp.</p>
+{cc_trich('Đừng để lòng tốt thay thế kiến thức. Cũng đừng để kiến thức làm mất đi lòng nhân.')}
+<p>Tôi mong những người đang học nghề không chỉ học để có một kỹ năng kiếm sống, mà còn học để trở thành người có trách nhiệm với sức khỏe, niềm tin và sự an toàn của người khác.</p>
+<p>Hãy giúp người được chăm sóc hiểu cơ thể họ hơn, biết tự chăm sóc tốt hơn và từng bước làm chủ những lựa chọn liên quan đến sức khỏe của mình.</p>
+<p>Đừng tạo ra sự lệ thuộc. Đừng hứa hẹn những điều vượt quá khả năng. Và đừng bao giờ quên rằng phía sau mỗi người tìm đến mình là một cuộc đời, một hoàn cảnh và một câu chuyện rất riêng.</p>
+<p class="cc-lien-ket">Đọc thêm: <a href="y-dao/y-duc.html#muoi-nguyen-tac">Mười nguyên tắc Nhân Y Đạo →</a></p>'''),
+    ('con-duong-phia-truoc', '07', 'Con đường phía trước – Hiểu mình, biết chăm sóc, sống tỉnh thức', f'''
+<p>Nhìn lại chặng đường đã qua, tôi không cho rằng mình đã đi đến đích hay đã hiểu hết những điều kỳ diệu của cơ thể và cuộc sống.</p>
+<p>Tôi vẫn đang học. Vẫn đang thực hành. Vẫn còn nhiều điều cần nghiên cứu, điều chỉnh và hoàn thiện.</p>
+<p>Từ một người từng đau bệnh, từng loay hoay đi tìm sức khỏe, tôi có duyên bước vào con đường chăm sóc sức khỏe cho bản thân và đồng hành cùng những người hữu duyên.</p>
+<p>Từ một người kỹ sư quen với những nguyên lý vận hành của máy móc, tôi có cơ hội tìm hiểu một hệ thống sống phức tạp và kỳ diệu hơn rất nhiều: cơ thể con người.</p>
+<p>Từ những trải nghiệm cá nhân, tôi học được sự khiêm tốn trước bệnh tật, sự thận trọng trước chuyên môn và lòng biết ơn đối với những người đã đồng hành cùng mình.</p>
+<p>Ngày hôm nay, tôi chọn tiếp tục con đường ấy với một tâm nguyện giản dị:</p>
+<p class="cc-nhan">Chia sẻ những kiến thức và kinh nghiệm chăm sóc sức khỏe có trách nhiệm. Giúp mọi người hiểu cơ thể, biết lắng nghe bản thân, chủ động chăm sóc sức khỏe và biết tìm kiếm sự hỗ trợ y tế phù hợp khi cần thiết.</p>
+<p>Tôi mong muốn xây dựng một cộng đồng nơi mọi người không chỉ học cách chăm sóc thân thể, mà còn biết nuôi dưỡng tâm trí, rèn luyện trí tuệ và sống có trách nhiệm với chính mình, gia đình và xã hội.</p>
+<p>Tôi gọi đó là hành trình <a href="tinh-thuc/triet-ly.html">Sức khỏe Tỉnh thức Việt</a>.</p>
+<p>Và sâu xa hơn, đó cũng là tinh thần mà tôi muốn gửi gắm qua triết lý <a href="y-dao.html">Nhân Y Đạo</a>:</p>
+<ul class="cc-ba-chu">
+  <li>Lấy <b>Nhân</b> làm gốc – biết thấu hiểu và tôn trọng con người.</li>
+  <li>Lấy <b>Y</b> làm phương tiện – không ngừng học hỏi và thực hành chuyên môn có trách nhiệm.</li>
+  <li>Lấy <b>Đạo</b> làm đường hành – tu dưỡng bản thân, giữ gìn y đức và sống có trí tuệ.</li>
+</ul>
+<p>Tôi không mong mọi người phải tin vào những gì tôi nói. Tôi mong mỗi người biết tìm hiểu, suy xét, thực hành phù hợp và tự nhận ra điều gì thực sự có ích cho mình.</p>
+<p>Bởi hành trình tỉnh thức không phải là đi tìm một người có thể sống thay mình, chữa lành thay mình hay quyết định thay mình.</p>
+<p>Đó là hành trình mỗi người tự quay về hiểu chính mình, biết chăm sóc chính mình và từng bước sống có ý thức hơn.</p>
+{cc_anh('nguyen-cau', 1000, 1400, 932, 'Nguyễn Quý Nhơn mặc áo trắng, đeo tràng hạt, bên bình hoa ly trắng', 'Tôi vẫn đang đi trên con đường ấy.')}
+<p>Tôi vẫn đang đi trên con đường ấy.</p>
+<p>Với lòng biết ơn những người đã đến, những người đã đồng hành và cả những trải nghiệm đã giúp tôi trưởng thành.</p>
+<p>Nếu có thể dùng những điều mình đã học hỏi và trải nghiệm để giúp thêm một người biết chăm sóc sức khỏe tốt hơn, hiểu cuộc sống sâu sắc hơn và sống an nhiên hơn, với tôi, đó đã là một điều đáng quý.</p>'''),
+]
+
+# Liên kết cuối trang: chỉ tới những trang đã có thật trên web.
+CC_DI_TIEP = [('cham-soc.html#chuyen-mon', 'Giới thiệu chuyên môn', 'Học tập, chứng chỉ và giấy phép hành nghề.'),
+              ('tinh-thuc/triet-ly.html', 'Sức khỏe Tỉnh thức Việt', 'Ba lời nhắc và bốn trụ cột chăm sóc chính mình.'),
+              ('y-dao.html', 'Nhân Y Đạo', 'Lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành.'),
+              ('thuc-hanh.html', 'Học viện', 'Đào tạo, workshop, đạo tràng và học trực tuyến.'),
+              ('dong-hanh.html', 'Chia sẻ cộng đồng', 'Thông báo và nhật ký hoạt động của học viên.')]
+
+CC_MO_TA = 'Hành trình thật của Nguyễn Quý Nhơn (Đức Nghiêm Trí): từ người kỹ sư nhiều năm đau bệnh đến Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tỉnh thức.'
+CC_TIEU_DE = 'Hành trình của tôi · Nguyễn Quý Nhơn (Đức Nghiêm Trí)'
+CC_NGAY = '2026-12-04'
+
+
+def cc_schema():
+    url = f'{WEB}/{DUONG[CC_TEN]}'
+    nguoi = {'@type': 'Person', '@id': f'{WEB}/#nguyen-quy-nhon', 'name': 'Nguyễn Quý Nhơn', 'alternateName': 'Đức Nghiêm Trí',
+             'jobTitle': 'Y sĩ Y học cổ truyền', 'url': url, 'image': f'{WEB}/assets/img/chan-dung.jpg',
+             'telephone': '+84915472315', 'email': 'ducnghiemtri@gmail.com',
+             'address': {'@type': 'PostalAddress', 'streetAddress': '5/5/3 Lê Lợi, P. Cẩm Thành', 'addressLocality': 'Quảng Ngãi', 'addressCountry': 'VN'},
+             'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Trường Đại học Sư phạm Kỹ thuật TP. Hồ Chí Minh'},
+             'knowsAbout': ['Y học cổ truyền', 'Yoga trị liệu', 'Naturopathy', 'Dưỡng sinh', 'Thiền', 'Chăm sóc sức khỏe chủ động'],
+             'hasCredential': {'@type': 'EducationalOccupationalCredential', 'name': f'Giấy phép hành nghề Y học cổ truyền số {GPHN}', 'credentialCategory': 'license'}}
+    du_lieu = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'ProfilePage', '@id': url + '#trang', 'url': url, 'name': CC_TIEU_DE, 'headline': 'Con đường tỉnh thức của tôi',
+         'description': CC_MO_TA, 'inLanguage': 'vi', 'dateCreated': CC_NGAY, 'datePublished': CC_NGAY, 'dateModified': CC_NGAY,
+         'image': f'{WEB}/assets/img/chan-dung.jpg', 'author': {'@id': nguoi['@id']}, 'mainEntity': nguoi,
+         'isPartOf': {'@type': 'WebSite', 'name': 'Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt', 'url': WEB + '/'}}]}
+    return '<script type="application/ld+json">' + json.dumps(du_lieu, ensure_ascii=False) + '</script>'
+
+
+cau_chuyen = f'''
+<section class="cc-dau" aria-labelledby="h1-trang">
+  <div class="khung cc-dau__luoi">
+    <figure class="khung-anh cc-dau__anh"><picture>
+      <source type="image/webp" srcset="assets/img/chan-dung-560.webp 560w, assets/img/chan-dung-1040.webp 1040w" sizes="(max-width: 900px) min(380px, 86vw), 40vw">
+      <img src="assets/img/chan-dung.jpg" width="1040" height="1300" fetchpriority="high" decoding="async"
+        alt="Chân dung Nguyễn Quý Nhơn (Đức Nghiêm Trí) mặc áo tràng nâu, hai tay bắt ấn trước ngực, nhìn thẳng">
+    </picture></figure>
+    <div class="cc-dau__chu">
+      <p class="so-muc"><b>·</b><i></i>Hành trình của tôi</p>
+      <h1 id="h1-trang">Con đường<br><em>tỉnh thức</em> của tôi</h1>
+      <p class="cc-dau__phu">Từ một người kỹ sư đau bệnh đến hành trình hiểu mình, chăm sóc sức khỏe và phụng sự con người</p>
+      <p class="nghieng cc-dau__dan">Từ những năm tháng đau bệnh, chuyển hướng nghề nghiệp đến con đường Y học cổ truyền, Yoga trị liệu, chăm sóc sức khỏe tự nhiên và tỉnh thức.</p>
+      <p class="cc-tac-gia"><b>Nguyễn Quý Nhơn</b> · pháp danh Đức Nghiêm Trí<br><span>Y sĩ Y học cổ truyền · Giấy phép hành nghề số {GPHN}</span></p>
+      <a class="nut" href="#cau-chuyen">Đọc hành trình ↓</a>
+    </div>
+  </div>
+</section>
+
+<article class="muc cc-bai" id="cau-chuyen">
+  <div class="khung cc-luoi">
+    <aside class="cc-muc-luc" aria-labelledby="cc-ml">
+      <p class="nho" id="cc-ml">Mục lục</p>
+      <ol>{''.join(f'<li><a href="#{i}"><span>{s}</span>{t}</a></li>' for i, s, t, _ in CC_PHAN)}</ol>
+    </aside>
+    <div class="cc-doc">
+      <div class="cc-mo">
+        <p class="cc-mo__dau">Có những hành trình không bắt đầu bằng một ước mơ lớn lao, mà bắt đầu từ chính những khó khăn trong cuộc sống.</p>
+        <p>Với tôi, hành trình đến với Y học cổ truyền, Yoga trị liệu, chăm sóc sức khỏe tự nhiên và con đường tỉnh thức cũng bắt đầu như thế.</p>
+        <p>Tôi từng là một người thường xuyên đau bệnh. Tôi từng đi tìm sức khỏe ở nhiều nơi, từng hy vọng vào những phương pháp điều trị khác nhau và từng có những lúc cảm thấy bất lực trước chính cơ thể mình.</p>
+        <p>Nhưng cũng từ những tháng năm ấy, tôi bắt đầu đặt ra những câu hỏi sâu sắc hơn về sức khỏe, về cuộc sống và về trách nhiệm của mỗi người đối với chính bản thân mình.</p>
+        <p>Đến hôm nay, nhìn lại hành trình đã qua, tôi hiểu rằng điều quý giá nhất mình nhận được không chỉ là những kiến thức hay phương pháp chăm sóc sức khỏe, mà còn là sự thay đổi trong nhận thức, cách sống và cách nhìn về con người.</p>
+      </div>
+      {''.join(f"""<section class="cc-phan" id="{i}" aria-labelledby="{i}-td">
+        <h2 id="{i}-td"><span class="cc-so">{s}</span>{t}</h2>{nd}
+      </section>""" for i, s, t, nd in CC_PHAN)}
+      <footer class="cc-ky">
+        {cc_trich('Hiểu mình · Biết chăm sóc · Sống tỉnh thức.')}
+        <p class="cc-ky__ten"><b>Đức Nghiêm Trí – Nguyễn Quý Nhơn</b><span>Người sáng lập Đức Nghiêm Trí – Sức khỏe Tỉnh thức Việt</span></p>
+      </footer>
+      <aside class="cc-luu-y" aria-label="Lưu ý về nội dung">
+        <p><b>Về câu chuyện này.</b> Đây là trải nghiệm cá nhân của người viết, không phải phương pháp chữa bệnh hay lời khuyên điều trị. Khi có vấn đề sức khỏe, xin hãy thăm khám tại cơ sở y tế. Trang đăng ngày <time datetime="{CC_NGAY}">04/12/2026</time>.</p>
+      </aside>
+    </div>
+  </div>
+</article>
+
+<section class="muc dai-phu cc-tiep" aria-labelledby="cc-tiep-td"><div class="khung">
+  <p class="so-muc"><b>·</b><i></i>Đi tiếp</p>
+  <h2 id="cc-tiep-td" class="chu-vua">Tìm hiểu thêm</h2>
+  <ul class="cc-tiep__ds">{''.join(f'<li><a href="{h}"><b>{t} →</b><span>{m}</span></a></li>' for h, t, m in CC_DI_TIEP)}</ul>
+</div></section>
+{cc_schema()}
+'''
+
+
 PAGES = [
-    ('hanh-trinh.html', 'Hành trình của Quý Nhơn · Đức Nghiêm Trí', 'Hành trình của Quý Nhơn (Đức Nghiêm Trí): từ người kỹ sư từng bị đau bệnh đến người thực hành và chia sẻ Sức khỏe Tỉnh thức.', hanh_trinh, ''),
+    (CC_TEN, CC_TIEU_DE, CC_MO_TA, cau_chuyen, ''),
     ('index.html', 'Đức Nghiêm Trí · Sức khỏe tỉnh thức Việt', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí): hơn 7 năm thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', home, ''),
     ('ve-nha.html', 'Về nhà · Đức Nghiêm Trí', 'Tám cánh cổng quay về ngôi nhà thân xác này: Bát chi Yoga, một phút thở và năm câu tự soi.', ve_nha, ''),
     ('tinh-thuc.html', 'Sức khỏe tỉnh thức · Tự chăm sóc sức khỏe · Đức Nghiêm Trí', 'Sức khỏe tỉnh thức là gì và bắt đầu từ đâu: hiểu mình, chăm sóc sức khỏe chủ động bằng những việc nhỏ mỗi ngày, học có hệ thống cùng Quý Nhơn.', tinh_thuc, ''),
