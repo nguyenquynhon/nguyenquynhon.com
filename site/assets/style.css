@@ -1569,3 +1569,65 @@ body.hv-trang .mo,body.hv-trang .nho{color:rgba(31,58,46,.72)}
   .cc-dau__chu{order:1}
   .cc-anh--doc,.cc-anh--phai{float:none;width:auto;max-width:340px;margin:30px auto}
 }
+
+/* ===== Pháp Lành P2 (05/12/2026): thẻ pháp, trang một pháp, thực hành cùng trang, trang An toàn ===== */
+.pl-luoi-phap{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));margin:0 0 16px;text-align:left}
+.pl-luoi-phap:empty{display:none}
+body.pl-trang main a.pl-the-phap{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:14px;background:#FFFBF2;border:1px solid rgba(150,112,40,.32);color:#1F3A2E;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+body.pl-trang main a.pl-the-phap:hover{border-color:#C9A14E;box-shadow:0 6px 18px rgba(31,58,46,.08)}
+.pl-the-phap small{font-size:12.5px;letter-spacing:.04em;color:#8A6418}
+.pl-the-phap b{font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.2}
+.pl-the-phap span{font-size:14px;color:rgba(31,58,46,.72)}
+.pl-ph{max-width:760px;margin:0 auto}
+.pl-ph__dau{text-align:center;padding-bottom:26px;border-bottom:1px solid rgba(150,112,40,.25);margin-bottom:26px}
+.pl-ph__nhom{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+body.pl-trang main .pl-ph__nhom a{color:var(--m);font-weight:600;text-decoration:none}
+.pl-ph__dau h1{font-size:clamp(36px,5vw,54px);margin:0 0 8px;color:#1F3A2E}
+.pl-ph__phu{font-style:italic;font-size:18px;color:rgba(31,58,46,.78);margin:0 0 18px}
+.pl-ph__meta{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pl-ph__meta li{padding:8px 14px;border-radius:999px;background:#FFFBF2;border:1px solid rgba(150,112,40,.28);font-size:14px}
+.pl-ph__meta b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8A6418;font-weight:600}
+.pl-ph__phan{margin:0 0 30px}
+.pl-ph__phan h2{font-size:26px;color:#1F3A2E;margin:0 0 10px}
+.pl-ph__phan p,.pl-ph__phan li{font-size:16.5px;line-height:1.75}
+.pl-ph__phan--luu-y{padding:18px 20px;border-radius:14px;background:#FDF3E3;border:1px solid #E5C78F}
+.pl-ph__phan--nho p,.pl-ph__phan--nho li{font-size:14px}
+.pl-ph__buoc{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.pl-ph__buoc li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:#FFFBF2;border:1px solid rgba(150,112,40,.22)}
+.pl-ph__buoc p{margin:0 0 4px}
+.pl-ph__buoc small{color:#8A6418;font-size:13px}
+.pl-ph__so{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--m);color:#fff;font-weight:600}
+.pl-ph__tap{padding:22px;border-radius:16px;background:#EEF3EC;border:1px solid rgba(31,58,46,.18)}
+.pl-tap__so{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8A6418;margin:16px 0 6px}
+.pl-tap__chu{font-size:18px;line-height:1.7;margin-bottom:12px}
+.pl-tap__dong{font-family:'Cormorant Garamond',serif;font-size:40px;margin:0 0 12px;color:#1E5A45}
+.pl-tap__nut{display:flex;flex-wrap:wrap;gap:10px}
+.pl-tap__nut button[disabled]{opacity:.45;cursor:not-allowed}
+.pl-ph__chan{font-size:14px;color:rgba(31,58,46,.7);border-top:1px solid rgba(150,112,40,.25);padding-top:16px}
+.pl-at h2{margin-top:34px}
+.pl-at .pl-canh-bao h2{font-size:22px;margin:0 0 8px;color:#5A2418}
+.pl-at ul{padding-left:20px}
+.pl-at li{margin-bottom:8px;line-height:1.65}
+.pl-at__bang{display:grid;gap:10px}
+.pl-at__bang div{padding:12px 16px;border-left:4px solid var(--m);background:#FFFBF2;border-radius:0 10px 10px 0}
+.pl-at__bang b{color:var(--m)}
+.pl-at__bang p{margin:4px 0 0;font-size:15px}
+.pl-at__nguon li{font-size:14px}
+
+/* Quản trị chung: thẻ khu + biểu mẫu Pháp Lành */
+.qt__tab{display:flex;gap:4px;padding:4px;border:1px solid var(--soi-vang);border-radius:999px}
+.qt__tab button{background:none;border:0;color:var(--chu);font:inherit;font-size:14px;padding:8px 18px;border-radius:999px;cursor:pointer}
+.qt__tab button[aria-selected="true"]{background:var(--vang);color:#071011}
+.qt__tab button[hidden]{display:none}
+.qt__dang-loc{background:rgba(225,182,91,.18)!important}
+.qt__pl fieldset{border:1px solid var(--soi);border-radius:12px;padding:16px;margin:0 0 18px}
+.qt__pl legend{padding:0 6px}
+.qt__nhan-o{font-size:13.5px;color:var(--mo);margin:12px 0 6px}
+.qt__pl small{color:var(--mo)}
+.qt__buoc{padding-left:22px;display:grid;gap:12px;margin:0 0 10px}
+.qt__buoc textarea{width:100%}
+.qt__buoc-so{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:6px}
+.qt__buoc-so label{font-size:12.5px;margin:0}
+.qt__buoc-so input[type=number]{width:110px}
+.qt__buoc-so button{background:none;border:1px solid var(--soi-vang);color:var(--vang);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
+.qt__pb{margin-top:18px;font-size:14px}
