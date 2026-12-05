@@ -231,7 +231,7 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
 {FONTS}
 <link rel="stylesheet" href="{goc}assets/style.css">
 </head>
-<body>
+<body{' class="pl-trang"' if ten.startswith('phap-lanh') else ''}>
 <header class="dau{'' if ten == 'index.html' else ' luon-nen'}">
   <div class="khung">
     {nut_ve_lai(ten, goc) or f'''<a class="thuonghieu" href="{goc}index.html" aria-label="Đức Nghiêm Trí, về trang chủ">
@@ -2163,7 +2163,7 @@ def pl_luoi_loi(goc):
 
 def pl_luoi_nhom(goc):
     return ('<div class="pl-nhom-luoi">' + ''.join(
-        f'<a class="pl-o pl-nhom-o" href="{goc}phap-lanh/nhom-{k}.html" title="{m}">{pl_huy(PL_ICON_NHOM[k], pl_so_nhom(k))}<b>{t}</b><small>{pl_so_nhom(k)}/12</small></a>' for k, t, m in PL_NHOM)
+        f'<a class="pl-o pl-nhom-o" href="{goc}phap-lanh/nhom-{k}.html" title="{m}" style="--m:{PL_MAU[k]}">{pl_huy(PL_ICON_NHOM[k], pl_so_nhom(k))}<b>{t}</b><small>{pl_so_nhom(k)}/12</small></a>' for k, t, m in PL_NHOM)
         + '</div><p class="pl-ghi" style="text-align:center">Mỗi chấm quanh biểu tượng là một pháp; chấm sáng là pháp đã đăng.</p>')
 
 
@@ -2173,52 +2173,95 @@ def pl_nav(goc, dang=''):
         f'<a href="{goc}{h}"{" aria-current=page" if h == dang else ""}>{t}</a>' for h, t in ds) + '</div></nav>'
 
 
+PL_MAU = {'than-phap': '#D9824A', 'khi-phap': '#5B8FC9', 'duong-phap': '#D2A03A', 'nghi-phap': '#7A7FC4', 'tam-phap': '#4E9A6B',
+          'tri-phap': '#8E877C', 'nhan-phap': '#CF7A88', 'sinh-phap': '#6E9F4F', 'dao-phap': '#B98A33'}
+PL_LA = ('<svg class="pl-la" viewBox="0 0 32 24" aria-hidden="true"><path d="M16 22C15 12 9 5 2 4c0 9 6 16 14 18z" fill="#6E9F4F"/>'
+         '<path d="M16 22c1-10 7-17 14-18 0 9-6 16-14 18z" fill="#8DBA62"/><path d="M16 22V10" stroke="#4E7F3A" stroke-width="1.2"/></svg>')
+PL_GACH = ('<svg class="pl-gach" viewBox="0 0 300 20" aria-hidden="true"><path d="M4 14C80 2 220 2 296 14" fill="none" stroke="#C99A3F" stroke-width="2.4" stroke-linecap="round"/></svg>')
+PL_SEN = ('<svg class="pl-sen" viewBox="0 0 120 60" aria-hidden="true" fill="none" stroke="#C99A3F" stroke-width="2">'
+          '<path d="M60 56C50 44 50 22 60 6c10 16 10 38 0 50z"/><path d="M60 56C44 52 32 38 30 20c16 4 28 18 30 36z"/>'
+          '<path d="M60 56c16-4 28-18 30-36-16 4-28 18-30 36z"/><path d="M60 56C40 58 22 50 12 36c18-2 36 6 48 20z"/>'
+          '<path d="M60 56c20 2 38-6 48-20-18-2-36 6-48 20z"/></svg>')
+
+
+def pl_anh(ten, alt, lop='', rong='560', cao='249', tai='lazy'):
+    return (f'<picture><source type="image/webp" srcset="assets/img/phap-lanh/{ten}.webp">'
+            f'<img class="{lop}" src="assets/img/phap-lanh/{ten}.jpg" alt="{alt}" width="{rong}" height="{cao}" loading="{tai}" decoding="async"></picture>')
+
+
+def pl_vong9():
+    import math
+    h = ''
+    for i, (k, t, m) in enumerate(PL_NHOM):
+        g = i / 9 * 2 * math.pi - math.pi / 2
+        x, y = 50 + 40 * math.cos(g), 50 + 40 * math.sin(g)
+        h += (f'<a class="pl-v9__o" href="phap-lanh/nhom-{k}.html" style="left:{x:.1f}%;top:{y:.1f}%;--m:{PL_MAU[k]}" title="{t}: {m}">'
+              f'{pl_icon(PL_ICON_NHOM[k])}<span class="an">{t}</span></a>')
+    return f'<div class="pl-v9">{h}<div class="pl-v9__tam">{PL_SEN}<b>108</b><small>Pháp Lành</small></div></div>'
+
+
 phap_lanh = f'''
-<section class="pl-hero"><div class="khung pl-hero__luoi">
-  <div class="hien-dan"><p class="so-muc"><b>·</b><i></i>Thế giới Pháp Lành</p>
-    <h1 class="pl-hero__ten">Thế giới Pháp Lành</h1>
-    <p class="pl-hero__dan">Nơi bạn tìm thấy những phương pháp chăm sóc bản thân, thực hành mỗi ngày và nuôi dưỡng sức khỏe tỉnh thức.</p>
-    <p class="pl-hero__ba">Hiểu mình · Biết chăm sóc · Sống tỉnh thức</p>
-    <div class="nhom-nut"><a class="nut" href="#chin-nhom">Khám phá Pháp Lành</a><a class="nut vien" href="#tim-pl">Tìm pháp theo nhu cầu</a></div></div>
-  <div class="hien-dan">{PL_CANH}</div>
-</div></section>
-{pl_nav('', 'phap-lanh.html')}
-<section class="pl-band pl-rung" id="tim-pl"><div class="khung pl-hep">
-  <h2 class="pl-h2">Hôm nay, bạn muốn dành sự quan tâm cho điều gì nơi chính mình?</h2>
-  {pl_o_tim()}
-  <p class="pl-ghi">Tìm theo biểu hiện thường gặp (thư mục định hướng chăm sóc, không phải công cụ chẩn đoán):</p>
-  <div class="pl-chips">{''.join(pl_chip(t, '') for t in PL_BIEU_HIEN)}</div>
-</div></section>
+<section class="pl-bia">
+  <picture class="pl-bia__anh"><source media="(max-width:760px)" type="image/webp" srcset="assets/img/phap-lanh/pl-bia-dt.webp"><source media="(max-width:760px)" srcset="assets/img/phap-lanh/pl-bia-dt.jpg"><source type="image/webp" srcset="assets/img/phap-lanh/pl-bia.webp"><img src="assets/img/phap-lanh/pl-bia.jpg" alt="Người ngồi thiền trên tảng đá bên hồ, núi rừng mờ sương buổi sớm" width="1600" height="722" fetchpriority="high"></picture>
+  <div class="khung pl-bia__chu">
+    {PL_SEN}
+    <h1 class="pl-bia__ten"><small>Thế giới</small>Pháp Lành</h1>
+    {PL_GACH}
+    <p class="pl-bia__dan">Nơi bạn tìm thấy những phương pháp chăm sóc bản thân, thực hành mỗi ngày và nuôi dưỡng sức khỏe tỉnh thức.</p>
+    <p class="pl-bia__ba">{PL_LA}Hiểu mình · Biết chăm sóc · Sống tỉnh thức</p>
+    <div class="pl-bia__nut"><a class="pl-nut pl-nut--vang" href="#tam-loi">Khám phá Pháp Lành <span aria-hidden="true">→</span></a><a class="pl-nut pl-nut--vien" href="#tim-pl">Tìm pháp theo nhu cầu</a></div>
+  </div>
+</section>
+<section class="pl-tim-the khung" id="tim-pl">
+  <h2 class="pl-tim-the__hoi">{PL_LA}Hôm nay, bạn muốn dành sự quan tâm cho điều gì nơi chính mình?</h2>
+  {pl_o_tim().replace('>Tìm</button>', '>Tìm ngay</button>')}
+  <div class="pl-chips"><span class="pl-goi-y">Gợi ý tìm kiếm:</span>{''.join(pl_chip(t, '') for t in ['Đau lưng', 'Mất ngủ', 'Thư giãn', 'Dinh dưỡng', 'Thiền định', 'Đau cổ vai gáy', 'Căng thẳng', 'Mệt mỏi'])}</div>
+  <p class="pl-ghi">Gợi ý hướng chăm sóc, không phải công cụ chẩn đoán.</p>
+</section>
 <section class="pl-band" id="tam-loi"><div class="khung">
-  <h2 class="pl-h2 giua">Tám lối chăm sóc</h2><p class="pl-dan giua">Đi vào từ điều bạn đang cần, không cần biết trước tên pháp.</p>
-  {pl_luoi_loi('')}
+  <h2 class="pl-tieu"><i></i>Khám phá Tám lối chăm sóc<i></i></h2>
+  <div class="pl-loi-anh">{''.join(f'<a class="pl-o pl-loi-a" href="phap-lanh/loi-{k}.html">{pl_anh("loi-" + k, "")}<span class="pl-loi-a__chu"><b>{t}</b><i aria-hidden="true">→</i></span></a>' for k, t, m, _, _ in PL_LOI)}</div>
 </div></section>
-<section class="pl-band pl-rung" id="chin-nhom"><div class="khung">
-  <h2 class="pl-h2 giua">Chín nhóm pháp</h2><p class="pl-dan giua">Hệ tri thức 108 Pháp Lành, mỗi nhóm dự kiến 12 pháp.</p>
+<section class="pl-band pl-band--sat"><div class="khung pl-doi">
+  <div class="pl-the-lon">
+    <div><h2 class="pl-the-lon__ten">Khám phá 9 nhóm pháp</h2><p>108 Pháp Lành, hành trang cho một cuộc sống khỏe mạnh, an vui và tỉnh thức.</p>
+    <a class="pl-nut pl-nut--xanh" href="#chin-nhom">Khám phá ngay <span aria-hidden="true">→</span></a></div>
+    {pl_vong9()}
+  </div>
+  <div class="pl-the-lon pl-the-lon--nhat">
+    <div><h2 class="pl-the-lon__ten">Tra cứu theo triệu chứng và trạng thái</h2><p>Tìm pháp phù hợp với nhu cầu của bạn.</p>
+    <a class="pl-nut pl-nut--vien" href="phap-lanh/tim.html">Bắt đầu tra cứu <span aria-hidden="true">→</span></a></div>
+    {pl_anh('pl-tra-cuu', '', 'pl-the-lon__hinh', '320', '409')}
+  </div>
+</div></section>
+<section class="pl-band" id="chin-nhom"><div class="khung">
+  <h2 class="pl-tieu"><i></i>Chín nhóm pháp<i></i></h2><p class="pl-dan giua">Hệ tri thức 108 Pháp Lành, mỗi nhóm dự kiến 12 pháp.</p>
   {pl_luoi_nhom('')}
 </div></section>
-<section class="pl-band"><div class="khung pl-hep" style="text-align:center">
-  <h2 class="pl-h2">Pháp Lành nổi bật</h2>
-  <p class="pl-dan">Những pháp đầu tiên đang được biên soạn. Mỗi pháp sẽ được tôi đọc, thực hành và duyệt trước khi đăng.</p>
+<section class="pl-band pl-band--sat"><div class="khung pl-hep" style="text-align:center">
+  <h2 class="pl-tieu"><i></i>Pháp Lành nổi bật<i></i></h2>
+  <p class="pl-dan giua">Những pháp đầu tiên đang được biên soạn. Mỗi pháp sẽ được tôi đọc, thực hành và duyệt trước khi đăng.</p>
   <span class="nhan-bs">Đang biên soạn</span>
   <a class="pl-o pl-cho-tho" href="bai-viet/tho-4-6.html"><small>Trong lúc chờ, mời bạn thực hành</small><b>Thở 4–6: một phút trở về với chính mình →</b></a>
 </div></section>
-<section class="pl-band pl-rung"><div class="khung">
-  <h2 class="pl-h2 giua">Hành trình thực hành</h2><p class="pl-dan giua">Biết mình đang ở đâu, đi về đâu.</p>
+<section class="pl-band"><div class="khung">
+  <h2 class="pl-tieu"><i></i>Hành trình thực hành<i></i></h2><p class="pl-dan giua">Biết mình đang ở đâu, đi về đâu.</p>
   {PL_BAN_DO}
   <p class="giua" style="margin-top:18px"><a href="phap-lanh/lo-trinh.html">Xem bản đồ hành trình →</a></p>
+  <div class="pl-ba" style="margin-top:44px">
+    <div class="pl-the-cho"><span class="pl-nhan">Góc trắc nghiệm và trò chơi</span><h3>Học mà vui</h3><p>Trắc nghiệm nhanh, đúng hay sai, ghép đôi, tình huống, vòng quay khám phá.</p><span class="nhan-bs">Sắp mở</span></div>
+    <div class="pl-the-cho"><span class="pl-nhan">Nhật ký tỉnh thức</span><h3>Ghi lại điều bạn nhận ra</h3><p>Cảm nhận sau thực hành, thói quen mới, thay đổi theo thời gian. Mặc định riêng tư.</p><span class="nhan-bs">Sắp mở</span></div>
+    <div class="pl-the-cho"><span class="pl-nhan">Hành trình Pháp Lành của tôi</span><h3>Theo dõi việc thực hành</h3><p>Số lượt hoàn thành, pháp đã thực hành, lộ trình đang đi. Cần tài khoản thành viên.</p><span class="nhan-bs">Sắp mở</span></div>
+  </div>
 </div></section>
-<section class="pl-band"><div class="khung"><div class="pl-ba">
-  <div class="the pl-the-cho"><span class="pl-nhan">Góc trắc nghiệm và trò chơi</span><h3>Học mà vui</h3><p>Trắc nghiệm nhanh, đúng hay sai, ghép đôi, tình huống, vòng quay khám phá.</p><span class="nhan-bs">Sắp mở</span></div>
-  <div class="the pl-the-cho"><span class="pl-nhan">Nhật ký tỉnh thức</span><h3>Ghi lại điều bạn nhận ra</h3><p>Cảm nhận sau thực hành, thói quen mới, thay đổi theo thời gian. Mặc định riêng tư.</p><span class="nhan-bs">Sắp mở</span></div>
-  <div class="the pl-the-cho"><span class="pl-nhan">Hành trình Pháp Lành của tôi</span><h3>Theo dõi việc thực hành</h3><p>Số lượt hoàn thành, pháp đã thực hành, lộ trình đang đi. Cần tài khoản thành viên.</p><span class="nhan-bs">Sắp mở</span></div>
-</div></div></section>
-<section class="pl-band pl-rung"><div class="khung pl-cong-tu">
-  <div class="hien-dan">{PL_CONG_TU}</div>
-  <div class="hien-dan"><p class="so-muc"><b>·</b><i></i>Pháp Lành cộng tu</p><h2 class="pl-h2">Cùng nhau thực hành</h2>
-    <p class="pl-dan">Một pháp, cùng một giờ, mỗi người một nơi. Hoặc ngồi chung trong buổi cộng tu tại đạo tràng, lớp học. Thực hành cùng nhau giúp mình bền lòng hơn.</p>
-    <div class="pl-ba hai"><div class="the pl-the-cho"><h3>Lịch cộng tu trực tuyến</h3><span class="nhan-bs">Đang chuẩn bị</span></div><div class="the pl-the-cho"><h3>Cộng tu tại đạo tràng</h3><span class="nhan-bs">Đang chuẩn bị</span></div></div>
-    <div class="nhom-nut" style="margin-top:18px"><a class="nut vien" href="dong-hanh.html">Xem hoạt động Cộng đồng</a><a class="nut vien" href="dang-ky.html">Đăng ký nhận tin</a></div></div>
+<section class="pl-band pl-band--cuoi"><div class="khung">
+  <div class="pl-cong-tu2">
+    {pl_anh('pl-cong-tu', 'Nhóm người ngồi thiền giơ tay đón nắng trên đồi cỏ', 'pl-cong-tu2__anh', '700', '395')}
+    <div class="pl-cong-tu2__chu"><p class="pl-cong-tu2__nhan">Pháp Lành cộng tu</p>
+      <h2>{PL_LA}Cùng nhau thực hành, lan tỏa Pháp Lành</h2>
+      <p>Một pháp, cùng một giờ, mỗi người một nơi, hoặc ngồi chung tại đạo tràng. Lịch cộng tu trực tuyến và tại đạo tràng đang chuẩn bị.</p>
+      <a class="pl-nut pl-nut--trang" href="dang-ky.html">Đăng ký nhận tin <span aria-hidden="true">→</span></a></div>
+  </div>
 </div></section>
 <script src="assets/phap-lanh.js" defer></script>
 '''
@@ -2270,7 +2313,7 @@ def pl_trang_nhom(i):
     return f'''
 <div class="pl-dem"></div>
 {pl_nav('../')}
-<section class="pl-band"><div class="khung pl-hep" style="text-align:center">
+<section class="pl-band"><div class="khung pl-hep" style="text-align:center;--m:{PL_MAU[k]}">
   {pl_huy(PL_ICON_NHOM[k], n)}
   <p class="so-muc" style="justify-content:center"><b>{i + 1}</b><i></i>Nhóm pháp</p>
   <h1 class="pl-h2">{t}</h1><p class="pl-dan">{m}</p><p class="pl-ghi">{n}/12 pháp đã đăng</p>
