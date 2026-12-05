@@ -1453,3 +1453,56 @@ body.pl-trang main a.pl-nut--xanh,body.pl-trang main a.pl-nut--xanh:hover{color:
 body.pl-trang main a.pl-nut--vang,body.pl-trang main a.pl-nut--vien,body.pl-trang main a.pl-nut--trang{color:#1F3A2E}
 .pl-loi-a img{height:auto}
 @media(min-width:900px){body.pl-trang .pl-ba:not(.hai){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ===== Học viện nền sáng ngà theo bản mẫu Thầy gửi (05/12/2026) ===== */
+body.hv-trang main{--nen:#FAF6EC;--nen-2:#F3ECDD}
+.hv-bia{min-height:clamp(560px,46vw,660px)}
+.hv-bia .pl-bia__anh img{object-position:72% 50%}
+.hv-bia__ten{font-size:clamp(56px,7vw,88px)}
+.hv-bia__ba{font:500 clamp(16px,1.6vw,20px)/1.4 var(--serif);color:#1F4A38;margin:10px 0 0}
+.pl-nut svg{width:20px;height:20px}
+.hv-gia-tri{position:relative;z-index:3;margin-top:-70px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#FFFBF2;border-radius:22px;box-shadow:0 18px 50px -24px rgba(60,50,20,.35);padding:22px 10px}
+.hv-gia-tri__o{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:6px 10px;border-left:1px solid rgba(150,112,40,.22)}
+.hv-gia-tri__o:first-child{border-left:0}
+.hv-gia-tri__o svg{width:38px;height:38px;color:#1E5A45;margin-bottom:6px}
+.hv-gia-tri__o b{font:600 15.5px/1.3 var(--sans);color:#1F3A2E}
+.hv-gia-tri__o small{font-size:13px;color:rgba(31,58,46,.7)}
+@media(max-width:900px){.hv-gia-tri{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0;margin-top:-40px}.hv-gia-tri__o{border-left:0}.hv-gia-tri__o:last-child{grid-column:1/-1}}
+.hv-the{display:grid;gap:18px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px}
+.hv-the__o{display:block;border-radius:16px;overflow:hidden;background:#FFF6E4;border:1px solid rgba(150,112,40,.16);box-shadow:0 10px 26px -18px rgba(60,50,20,.5);text-decoration:none;transition:box-shadow .2s,transform .2s}
+.hv-the__o img{width:100%;height:auto;aspect-ratio:640/156;object-fit:cover;display:block}
+.hv-the__chu{position:relative;display:block;padding:14px 56px 16px 18px;background:linear-gradient(180deg,#FFF8EA,#F9EBD0)}
+.hv-the__chu b{display:block;font:600 16.5px/1.3 var(--sans);color:#1F3A2E}
+.hv-the__chu small{display:block;font-size:13px;color:rgba(31,58,46,.75);margin-top:3px}
+.hv-the__chu i{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#1E5A45;color:#fff;font-style:normal}
+.hv-the__o:hover{transform:translateY(-2px);box-shadow:0 0 0 2px #E1B65B,0 14px 30px -14px rgba(201,154,63,.7)}
+@media(max-width:900px){.hv-the{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hv-the__o img{aspect-ratio:2/1}}
+@media(max-width:480px){.hv-the{grid-template-columns:1fr}}
+.hv-loi{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);align-items:center;gap:20px;border-radius:34px;overflow:hidden;padding:30px clamp(20px,4vw,44px);background:linear-gradient(100deg,#EEF1E2 0%,#9DB98A 45%,#2F6A45 75%,#1E4A33 100%)}
+.hv-loi__cau{margin:0;text-align:center}
+.hv-loi__cau p{font:italic 500 clamp(20px,2.4vw,28px)/1.4 var(--serif);color:#1F3A2E;margin:0 0 10px}
+.hv-loi__cau footer{font-size:14px;color:#1F4A38}
+.hv-loi__bon{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.hv-loi__bon span{display:flex;flex-direction:column;align-items:center;gap:6px;color:#FFF8E8;font-size:14px}
+.hv-loi__bon svg{width:56px;height:56px;padding:12px;border-radius:50%;border:1.5px solid #E1B65B;color:#FFF8E8;background:rgba(255,255,255,.08)}
+.hv-loi__bon b{font-weight:500}
+.hv-loi__sen{width:100%;height:auto;border-radius:18px}
+@media(max-width:900px){.hv-loi{grid-template-columns:1fr;background:linear-gradient(180deg,#EEF1E2 0%,#9DB98A 40%,#2F6A45 70%,#1E4A33 100%)}}
+/* Phần còn lại của trang Học viện ở nền sáng */
+body.hv-trang .muc.dai-phu{background:#F3ECDD}
+body.hv-trang .the{background:#FFFBF2;border-color:rgba(150,112,40,.22);color:#1F3A2E}
+body.hv-trang .the h3{color:#1F3A2E}
+body.hv-trang main h2,body.hv-trang main h3{color:#1F3A2E}
+body.hv-trang .so-muc{color:rgba(31,58,46,.7)}
+body.hv-trang .so-muc b{color:#9A6F22}
+body.hv-trang .ds li{color:#1F3A2E}
+body.hv-trang .khung-le{background:#FFFBF2}
+body.hv-trang .form input,body.hv-trang .form select,body.hv-trang .form textarea{background:#fff;color:#1F3A2E;border-color:rgba(150,112,40,.35)}
+body.hv-trang .form select option{background:#fff}
+body.hv-trang .tt-nav{background:rgba(250,246,236,.95);border-color:rgba(150,112,40,.2)}
+body.hv-trang .tt-nav a{color:rgba(31,58,46,.8)}
+body.hv-trang .nut:not(.vien){background:#1E5A45;color:#fff;box-shadow:none}
+body.hv-trang .nut.vien{background:rgba(255,255,255,.6);color:#1F3A2E;border-color:rgba(31,58,46,.4)}
+body.hv-trang .kham-pha{color:#1E5A45}
+body.hv-trang .mo,body.hv-trang .nho{color:rgba(31,58,46,.72)}
+@media(max-width:760px){.hv-bia{padding-top:72px}.hv-bia .pl-bia__anh img{aspect-ratio:900/600;object-position:30% 30%}.hv-bia .pl-bia__chu{margin-top:-30px}.hv-the__o img{aspect-ratio:3/1}}

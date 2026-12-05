@@ -231,7 +231,7 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
 {FONTS}
 <link rel="stylesheet" href="{goc}assets/style.css">
 </head>
-<body{' class="pl-trang"' if ten.startswith('phap-lanh') else ''}>
+<body{' class="pl-trang"' if ten.startswith('phap-lanh') else ' class="pl-trang hv-trang"' if ten == 'thuc-hanh.html' else ''}>
 <header class="dau{'' if ten == 'index.html' else ' luon-nen'}">
   <div class="khung">
     {nut_ve_lai(ten, goc) or f'''<a class="thuonghieu" href="{goc}index.html" aria-label="Đức Nghiêm Trí, về trang chủ">
@@ -1697,9 +1697,68 @@ def nhom_chuong_trinh():
     return out
 
 
+PL_LA = ('<svg class="pl-la" viewBox="0 0 32 24" aria-hidden="true"><path d="M16 22C15 12 9 5 2 4c0 9 6 16 14 18z" fill="#6E9F4F"/>'
+         '<path d="M16 22c1-10 7-17 14-18 0 9-6 16-14 18z" fill="#8DBA62"/><path d="M16 22V10" stroke="#4E7F3A" stroke-width="1.2"/></svg>')
+PL_GACH = ('<svg class="pl-gach" viewBox="0 0 300 20" aria-hidden="true"><path d="M4 14C80 2 220 2 296 14" fill="none" stroke="#C99A3F" stroke-width="2.4" stroke-linecap="round"/></svg>')
+PL_SEN = ('<svg class="pl-sen" viewBox="0 0 120 60" aria-hidden="true" fill="none" stroke="#C99A3F" stroke-width="2">'
+          '<path d="M60 56C50 44 50 22 60 6c10 16 10 38 0 50z"/><path d="M60 56C44 52 32 38 30 20c16 4 28 18 30 36z"/>'
+          '<path d="M60 56c16-4 28-18 30-36-16 4-28 18-30 36z"/><path d="M60 56C40 58 22 50 12 36c18-2 36 6 48 20z"/>'
+          '<path d="M60 56c20 2 38-6 48-20-18-2-36 6-48 20z"/></svg>')
+
+
+HV_ICON = {
+    'he-thong': '<path d="M32 50c-7-7-7-19 0-28 7 9 7 21 0 28z"/><path d="M32 50c-11-2-17-11-17-21 8 2 15 9 17 21zM32 50c11-2 17-11 17-21-8 2-15 9-17 21z"/><path d="M12 52h40"/>',
+    'thuc-hanh': '<circle cx="32" cy="14" r="5"/><path d="M32 20c-6 0-9 6-9 13M32 20c6 0 9 6 9 13M23 33c-4 3-5 7-1 9M41 33c4 3 5 7 1 9"/><path d="M12 47c8-5 32-5 40 0-8 6-32 6-40 0z"/>',
+    'dong-hanh': '<circle cx="22" cy="20" r="5"/><circle cx="42" cy="20" r="5"/><circle cx="32" cy="16" r="5"/><path d="M10 48c0-9 5-15 12-15M54 48c0-9-5-15-12-15M20 50c0-10 5-17 12-17s12 7 12 17"/>',
+    'toan-dien': '<path d="M32 52S12 40 12 25a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 15-20 27-20 27z"/>',
+    'lan-toa': '<path d="M32 54V26"/><path d="M32 34c-10 0-16-6-16-16 10 0 16 6 16 16zM32 28c0-10 6-16 16-16 0 10-6 16-16 16z"/>',
+    'sach': '<path d="M32 18c-6-4-14-5-22-4v34c8-1 16 0 22 4 6-4 14-5 22-4V14c-8-1-16 0-22 4zM32 18v34"/>',
+    'tim': '<path d="M32 52S12 40 12 25a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 15-20 27-20 27z"/>',
+}
+HV_GIA_TRI = [('he-thong', 'Học tập có hệ thống', 'Theo lộ trình khóa học'), ('thuc-hanh', 'Thực hành thực tế', 'Dễ hiểu, dễ áp dụng'),
+              ('dong-hanh', 'Đồng hành cùng bạn', 'Cộng đồng tích cực'), ('toan-dien', 'Phát triển toàn diện', 'Thân – Tâm – Trí'),
+              ('lan-toa', 'Lan tỏa giá trị', 'Sống khỏe, sống thiện')]
+HV_THE = [('hv-the-1', 'Đào tạo chuyên môn', 'Yoga trị liệu · Xoa bóp ấn huyệt', '#dao-tao'),
+          ('hv-the-2', 'Workshop cộng đồng', 'Tự chăm sóc tại nhà', '#cong-dong'),
+          ('hv-the-3', 'Đạo tràng', 'Tăng Ni · Phật tử cư sĩ', '#dao-trang'),
+          ('hv-the-4', 'Học trực tuyến', 'Học ở bất cứ đâu', '#truc-tuyen')]
+
+
+def hv_icon(k):
+    return f'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{HV_ICON[k]}</svg>'
+
+
+def hv_anh(ten, alt='', rong='640', cao='156', lop=''):
+    return (f'<picture><source type="image/webp" srcset="assets/img/hoc-vien/{ten}.webp">'
+            f'<img class="{lop}" src="assets/img/hoc-vien/{ten}.jpg" alt="{alt}" width="{rong}" height="{cao}" loading="lazy" decoding="async"></picture>')
+
+
+HV_BIA = f'''<section class="pl-bia hv-bia">
+  <picture class="pl-bia__anh"><source media="(max-width:760px)" type="image/webp" srcset="assets/img/hoc-vien/hv-bia-dt.webp"><source media="(max-width:760px)" srcset="assets/img/hoc-vien/hv-bia-dt.jpg"><source type="image/webp" srcset="assets/img/hoc-vien/hv-bia.webp"><img src="assets/img/hoc-vien/hv-bia.jpg" alt="Người đọc sách bên hiên nhà gỗ cạnh hồ, núi xa mờ sương" width="1800" height="478" fetchpriority="high"></picture>
+  <div class="khung pl-bia__chu">
+    {PL_SEN}
+    <h1 class="pl-bia__ten hv-bia__ten">Học viện<span class="an"> Sức khỏe Tỉnh thức</span></h1>
+    <p class="hv-bia__ba">Tri thức tỉnh thức · Thực hành sâu sắc · Chuyển hóa bền vững</p>
+    {PL_GACH}
+    <p class="pl-bia__dan">Nơi bạn khám phá, học hỏi và thực hành những giá trị Pháp Lành để chăm sóc sức khỏe toàn diện Thân – Tâm – Trí.</p>
+    <div class="pl-bia__nut"><a class="pl-nut pl-nut--xanh" href="#dao-tao">{hv_icon('sach')}Khám phá các khóa học <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+<section class="khung hv-gia-tri">{''.join(f'<div class="hv-gia-tri__o">{hv_icon(k)}<b>{t}</b><small>{m}</small></div>' for k, t, m in HV_GIA_TRI)}</section>
+<section class="pl-band"><div class="khung">
+  <h2 class="pl-tieu"><i></i>Khám phá Học viện<i></i></h2><p class="pl-dan giua">Nhiều hình thức học tập, phù hợp với mỗi nhu cầu.</p>
+  <div class="hv-the">{''.join(f'<a class="hv-the__o" href="{h}">{hv_anh(a)}<span class="hv-the__chu"><b>{t}</b><small>{m}</small><i aria-hidden="true">→</i></span></a>' for a, t, m, h in HV_THE)}</div>
+</div></section>
+<section class="pl-band" style="padding-top:0"><div class="khung"><div class="hv-loi">
+  <blockquote class="hv-loi__cau"><p>“Học để hiểu, thực hành để chuyển hóa, và lan tỏa để cùng sống an lành.”</p><footer>— Đức Nghiêm Trí —</footer></blockquote>
+  <div class="hv-loi__bon">{''.join(f'<span>{hv_icon(k)}<b>{t}</b></span>' for k, t in [('sach', 'Học hỏi'), ('he-thong', 'Thực hành'), ('tim', 'Chuyển hóa'), ('dong-hanh', 'Lan tỏa')])}</div>
+  {hv_anh('hv-sen', '', '520', '237', 'hv-loi__sen')}
+</div></div></section>'''
+
+
 HV_PHAP_LY = 'Chương trình giáo dục sức khỏe của Đức Nghiêm Trí, không phải cơ sở giáo dục nghề nghiệp hay đại học được cấp phép.'  # câu Thầy chốt 04/12/2026
 thuc_hanh = f'''
-{chuong_dau('·', 'Học viện', 'Học viện Sức khỏe Tỉnh thức', 'Hiểu biết chỉ thành sức khỏe khi được thực hành mỗi ngày.', 'Đào tạo chuyên môn, workshop cộng đồng, đạo tràng, học trực tuyến, sách và sản phẩm dưỡng sinh.')}
+{HV_BIA}
 <nav class="tt-nav" aria-label="Các nhóm chương trình"><div class="khung">{''.join(f'<a href="#{NHOM_ID[n]}"><span>{i:02d}</span>{n}</a>' for i, (n, *_ ) in enumerate(NHOM, 1))}<a href="#sach"><span>05</span>Sách</a><a href="#san-pham"><span>06</span>Sản phẩm</a><a href="#dang-ky"><span>07</span>Đăng ký</a></div></nav>
 <section class="muc" style="padding-bottom:0"><div class="khung tt-doc hien-dan" style="text-align:center">
   <p>Mỗi chương trình đều đã được tổ chức thực tế. Lịch khai giảng, học phí và hình thức học được thông báo theo từng khóa.</p>
@@ -2175,15 +2234,6 @@ def pl_nav(goc, dang=''):
 
 PL_MAU = {'than-phap': '#D9824A', 'khi-phap': '#5B8FC9', 'duong-phap': '#D2A03A', 'nghi-phap': '#7A7FC4', 'tam-phap': '#4E9A6B',
           'tri-phap': '#8E877C', 'nhan-phap': '#CF7A88', 'sinh-phap': '#6E9F4F', 'dao-phap': '#B98A33'}
-PL_LA = ('<svg class="pl-la" viewBox="0 0 32 24" aria-hidden="true"><path d="M16 22C15 12 9 5 2 4c0 9 6 16 14 18z" fill="#6E9F4F"/>'
-         '<path d="M16 22c1-10 7-17 14-18 0 9-6 16-14 18z" fill="#8DBA62"/><path d="M16 22V10" stroke="#4E7F3A" stroke-width="1.2"/></svg>')
-PL_GACH = ('<svg class="pl-gach" viewBox="0 0 300 20" aria-hidden="true"><path d="M4 14C80 2 220 2 296 14" fill="none" stroke="#C99A3F" stroke-width="2.4" stroke-linecap="round"/></svg>')
-PL_SEN = ('<svg class="pl-sen" viewBox="0 0 120 60" aria-hidden="true" fill="none" stroke="#C99A3F" stroke-width="2">'
-          '<path d="M60 56C50 44 50 22 60 6c10 16 10 38 0 50z"/><path d="M60 56C44 52 32 38 30 20c16 4 28 18 30 36z"/>'
-          '<path d="M60 56c16-4 28-18 30-36-16 4-28 18-30 36z"/><path d="M60 56C40 58 22 50 12 36c18-2 36 6 48 20z"/>'
-          '<path d="M60 56c20 2 38-6 48-20-18-2-36 6-48 20z"/></svg>')
-
-
 def pl_anh(ten, alt, lop='', rong='560', cao='249', tai='lazy'):
     return (f'<picture><source type="image/webp" srcset="assets/img/phap-lanh/{ten}.webp">'
             f'<img class="{lop}" src="assets/img/phap-lanh/{ten}.jpg" alt="{alt}" width="{rong}" height="{cao}" loading="{tai}" decoding="async"></picture>')
