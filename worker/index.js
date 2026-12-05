@@ -1,10 +1,13 @@
 // Worker nhỏ cho web nguyenquynhon.com
 // - /api/luot-xem: đếm lượt truy cập (số thật, lưu trong Durable Object của Cloudflare)
 // - /api/cong-dong/*: bài Cộng đồng, ảnh, đăng ký tham gia, trang quản trị (Durable Object "CongDong")
+// - /api/phap-lanh/*: Pháp Lành (Durable Object "PhapLanh"); quản trị dùng chung đăng nhập của /quan-tri/
+// - /phap-lanh/phap/<MÃ>/: trang một pháp đã đăng, worker điền nội dung vào khuôn
 // - /cong-dong/bai?id=N: trang một bài, điền sẵn tiêu đề và ảnh để chia sẻ Zalo/Facebook đẹp
 // - Mọi đường dẫn khác: trả các trang tĩnh trong thư mục site/
 import { CongDong } from './cong-dong.js';
-export { CongDong };
+import { PhapLanh, veTrangPhap } from './phap-lanh.js';
+export { CongDong, PhapLanh };
 
 export class LuotXem {
   constructor(ctx) { this.ctx = ctx; }
@@ -17,6 +20,73 @@ export class LuotXem {
 
 function congDong(env) {
   return env.CONG_DONG.get(env.CONG_DONG.idFromName('cong-dong'));
+}
+function phapLanh(env) {
+  return env.PHAP_LANH.get(env.PHAP_LANH.idFromName('phap-lanh'));
+}
+
+// Một hệ đăng nhập cho cả web: hỏi CongDong (nơi giữ phiên) xem ai đang đăng nhập
+async function nguoiQuanTri(req, env, url) {
+  const r = await congDong(env).fetch(new Request(`${url.origin}/api/cong-dong/qt/toi`, { headers: { cookie: req.headers.get('cookie') || '' } }));
+  if (!r.ok) return null;
+  return (await r.json()).nguoi;
+}
+
+async function apiPhapLanh(req, env, url) {
+  const dau = new Headers(req.headers);
+  for (const k of ['x-tk', 'x-ten', 'x-quyen']) dau.delete(k);  // không tin đầu do trình duyệt gửi
+  if (url.pathname.startsWith('/api/phap-lanh/qt/')) {
+    const nguoi = await nguoiQuanTri(req, env, url);
+    if (nguoi) { dau.set('x-tk', nguoi.tk); dau.set('x-ten', encodeURIComponent(nguoi.ten)); dau.set('x-quyen', (nguoi.quyen || []).join(',')); }
+    // Xem thử bản chưa đăng, đúng giao diện trang thật (chỉ người quản trị)
+    const xt = url.pathname.match(/^\/api\/phap-lanh\/qt\/xem-thu\/([A-Za-z]\d{2})$/);
+    if (xt && req.method === 'GET') {
+      if (!nguoi) return new Response('Xin đăng nhập ở trang quản trị.', { status: 401, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+      const r = await phapLanh(env).fetch(new Request(`${url.origin}/api/phap-lanh/qt/phap/${xt[1].toUpperCase()}`, { headers: dau }));
+      if (!r.ok) return r;
+      return trangPhap(req, env, url, xt[1].toUpperCase(), (await r.json()).phap);
+    }
+  }
+  return phapLanh(env).fetch(new Request(req, { headers: dau }));
+}
+
+class XoaThe { element(el) { el.remove(); } }
+class DatHtml {
+  constructor(gt) { this.gt = gt; }
+  element(el) { el.setInnerContent(this.gt, { html: true }); }
+}
+
+async function trangPhap(req, env, url, ma, ban_nhap = null) {
+  const khuon = await env.ASSETS.fetch(new Request(new URL('/phap-lanh/phap/', url)));
+  if (!khuon.ok) return khuon;
+  let p = ban_nhap;
+  if (!p && /^[A-Z]\d{2}$/.test(ma)) {
+    try {
+      const r = await phapLanh(env).fetch(new Request(`${url.origin}/api/phap-lanh/phap/${ma}`));
+      if (r.ok) p = (await r.json()).phap;
+    } catch (e) { p = null; }
+  }
+  if (!p) return new Response(khuon.body, { status: 404, headers: khuon.headers });
+  const tieuDe = `${p.ten} · ${ma} · Pháp Lành · Đức Nghiêm Trí`;
+  const moTa = (p.phu_de || p.gioi_thieu || '').replace(/\s+/g, ' ').slice(0, 180);
+  const dauUrl = `${url.origin}/phap-lanh/phap/${ma}/`;
+  let ra = new HTMLRewriter();
+  if (!ban_nhap) ra = ra.on('meta[name="robots"]', new XoaThe());
+  const nhan = { nhap: 'Bản nháp', cho_duyet: 'Chờ duyệt', da_dang: 'Đã đăng', luu_tru: 'Lưu trữ' };
+  ra = ra
+    .on('title', new DatChu((ban_nhap ? '[Xem thử] ' : '') + tieuDe))
+    .on('script[type="application/ld+json"]', new XoaThe())
+    .on('meta[property="og:title"]', new DatThuocTinh(tieuDe))
+    .on('meta[name="description"]', new DatThuocTinh(moTa))
+    .on('meta[property="og:description"]', new DatThuocTinh(moTa))
+    .on('meta[property="og:url"]', new DatThuocTinh(dauUrl))
+    .on('link[rel="canonical"]', new DatHref(dauUrl))
+    .on('.vet li[aria-current]', new DatChu(p.ten))
+    .on('[data-pl-phap]', new DatHtml((ban_nhap ? `<p class="pl-canh-bao">Bản xem thử, chỉ người quản trị thấy. Trạng thái: ${nhan[p.trang_thai] || ''}.</p>` : '') + veTrangPhap(p)));
+  const ket_qua = ra.transform(khuon);
+  const h = new Headers(ket_qua.headers);
+  h.set('cache-control', ban_nhap ? 'no-store' : 'public, max-age=60');
+  return new Response(ket_qua.body, { status: 200, headers: h });
 }
 
 class DatThuocTinh {
@@ -68,6 +138,12 @@ export default {
       const dau = new Headers(req.headers);
       dau.set('x-ip', req.headers.get('cf-connecting-ip') || '');
       return congDong(env).fetch(new Request(req, { headers: dau }));
+    }
+    if (url.pathname.startsWith('/api/phap-lanh/')) return apiPhapLanh(req, env, url);
+    const mp = url.pathname.match(/^\/phap-lanh\/phap\/([A-Za-z]\d{2})\/?$/);
+    if (mp && req.method === 'GET') {
+      if (!url.pathname.endsWith('/')) return Response.redirect(`${url.origin}${url.pathname}/`, 301);
+      return trangPhap(req, env, url, mp[1].toUpperCase());
     }
     if (url.pathname === '/cong-dong/bai' && req.method === 'GET') return trangBai(req, env, url);
     return env.ASSETS.fetch(req);

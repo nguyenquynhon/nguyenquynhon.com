@@ -1,4 +1,5 @@
-// Trang quản trị Cộng đồng: Thầy và 2 trợ lý đăng, sửa, ẩn bài; xem danh sách đăng ký tham gia.
+// Trang quản trị chung của web (một đăng nhập, Thầy chốt 05/12/2026). Thẻ Cộng đồng: đăng, sửa, ẩn bài;
+// xem danh sách đăng ký tham gia. Thẻ Pháp Lành nằm ở quan-tri-pl.js, dùng window.QT bên dưới.
 (function () {
   const API = '/api/cong-dong/qt/';
   const $ = s => document.querySelector(s);
@@ -27,10 +28,19 @@
         return d;
       });
   }
+  const oThanh = $('[data-qt-thanh]'), oPL = $('[data-pl-qt]');
+  let nguoi = null;
   function hien(man) {
     fDN.hidden = man !== 'dn'; oChinh.hidden = man !== 'ds'; fSua.hidden = man !== 'sua'; oDK.hidden = man !== 'dk';
+    oPL.hidden = man !== 'pl'; oThanh.hidden = man === 'dn';
+    document.querySelectorAll('[data-qt-tab]').forEach(b => b.setAttribute('aria-selected', String((man === 'pl') === (b.dataset.qtTab === 'pl'))));
     window.scrollTo(0, 0);
   }
+  const coQuyen = q => !!nguoi && (nguoi.quyen.includes('*') || nguoi.quyen.includes(q));
+  window.QT = { hien, h, coQuyen, nguoi: () => nguoi };
+  document.querySelectorAll('[data-qt-tab]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.qtTab === 'pl') { hien('pl'); document.dispatchEvent(new Event('qt:pl')); } else taiDS();
+  }));
   const ngayVN = s => s ? s.split('-').reverse().join('/') : '';
 
   // ---------- Đăng nhập ----------
@@ -47,10 +57,14 @@
     goi('toi').then(d => {
       loai = d.loai;
       if (!d.nguoi) return hien('dn');
+      nguoi = { ...d.nguoi, quyen: d.nguoi.quyen || [] };
       $('[data-qt-ten]').textContent = d.nguoi.ten;
+      $('[data-qt-tab="cd"]').hidden = !coQuyen('cong_dong');
+      $('[data-qt-tab="pl"]').hidden = !(coQuyen('pl_soan') || coQuyen('pl_dang'));
       const sel = fSua.elements.loai;
       sel.replaceChildren(h('option', { value: '' }, 'Chọn loại'), ...loai.map(x => h('option', {}, x)));
-      taiDS();
+      if (location.hash === '#phap-lanh' || !coQuyen('cong_dong')) { hien('pl'); document.dispatchEvent(new Event('qt:pl')); }
+      else taiDS();
     }).catch(() => hien('dn'));
   }
 

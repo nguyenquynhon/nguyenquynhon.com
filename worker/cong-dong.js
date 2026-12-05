@@ -5,11 +5,16 @@
 //   MK_THAY, MK_TRO_LY_1, MK_TRO_LY_2. Ô nào chưa đặt thì tài khoản đó chưa đăng nhập được.
 
 export const LOAI = ['Thông báo', 'Học tập', 'Giao lưu', 'Tu tập', 'Ngoại khóa', 'Thiện nguyện', 'Hành pháp'];
-const TAI_KHOAN = {
-  'thay': { ten: 'Quý Nhơn', bien: 'MK_THAY' },
-  'tro-ly-1': { ten: 'Trợ lý 1', bien: 'MK_TRO_LY_1' },
-  'tro-ly-2': { ten: 'Trợ lý 2', bien: 'MK_TRO_LY_2' },
+// MỘT hệ đăng nhập quản trị cho cả web (Thầy chốt 05/12/2026): Quý Nhơn là tài khoản master
+// có mọi quyền ('*'); hai trợ lý được giao từng việc. Thêm khu mới thì thêm quyền vào đây.
+//   cong_dong: đăng, sửa bài Cộng đồng, xem đăng ký tham gia
+//   pl_soan:   soạn nháp Pháp Lành, gửi Thầy duyệt (chỉ Thầy đăng pháp)
+export const TAI_KHOAN = {
+  'thay': { ten: 'Quý Nhơn', bien: 'MK_THAY', quyen: ['*'] },
+  'tro-ly-1': { ten: 'Trợ lý 1', bien: 'MK_TRO_LY_1', quyen: ['cong_dong', 'pl_soan'] },
+  'tro-ly-2': { ten: 'Trợ lý 2', bien: 'MK_TRO_LY_2', quyen: ['cong_dong', 'pl_soan'] },
 };
+export const coQuyen = (tk, q) => !!TAI_KHOAN[tk] && (TAI_KHOAN[tk].quyen.includes('*') || TAI_KHOAN[tk].quyen.includes(q));
 const NGAY_PHIEN = 30;
 const ANH_TOI_DA = 1800000; // byte, sau khi trình duyệt đã thu nhỏ ảnh
 const ANH_MOI_BAI = 10;
@@ -166,17 +171,21 @@ export class CongDong {
         this.sql.exec('DELETE FROM phien WHERE het_han < ?', Date.now());
         this.sql.exec('INSERT INTO phien VALUES (?,?,?,?)', token, d.tai_khoan, Date.now() + NGAY_PHIEN * 864e5, await this.dauMk(d.tai_khoan));
         return json({ ok: true, ten: tk.ten }, 200, {
-          'set-cookie': `qt=${token}; Path=/api/cong-dong; HttpOnly; Secure; SameSite=Strict; Max-Age=${NGAY_PHIEN * 86400}` });
+          'set-cookie': `qt=${token}; Path=/api; HttpOnly; Secure; SameSite=Strict; Max-Age=${NGAY_PHIEN * 86400}` });
       }
 
       const nguoi = await this.taiKhoan(req);
-      if (duong[1] === 'toi' && m === 'GET') return json({ nguoi: nguoi ? { tk: nguoi.tk, ten: nguoi.ten } : null, loai: LOAI, hom_nay: homNay() });
+      if (duong[1] === 'toi' && m === 'GET') return json({ nguoi: nguoi ? { tk: nguoi.tk, ten: nguoi.ten, quyen: TAI_KHOAN[nguoi.tk].quyen } : null, loai: LOAI, hom_nay: homNay() });
       if (!nguoi) return loi('Xin đăng nhập lại.', 401);
 
       if (duong[1] === 'dang-xuat' && m === 'POST') {
         this.sql.exec('DELETE FROM phien WHERE token=?', nguoi.token);
-        return json({ ok: true }, 200, { 'set-cookie': 'qt=; Path=/api/cong-dong; HttpOnly; Secure; SameSite=Strict; Max-Age=0' });
+        const h = new Headers({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
+        h.append('set-cookie', 'qt=; Path=/api; HttpOnly; Secure; SameSite=Strict; Max-Age=0');
+        h.append('set-cookie', 'qt=; Path=/api/cong-dong; HttpOnly; Secure; SameSite=Strict; Max-Age=0');
+        return new Response(JSON.stringify({ ok: true }), { headers: h });
       }
+      if (!coQuyen(nguoi.tk, 'cong_dong')) return loi('Tài khoản này chưa được giao việc Cộng đồng.', 403);
       if (duong[1] === 'bai' && m === 'GET') {
         return json({ bai: this.sql.exec('SELECT * FROM bai ORDER BY id DESC').toArray().map(r => this.docBai(r, true)) });
       }

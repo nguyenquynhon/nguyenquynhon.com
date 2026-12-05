@@ -1,0 +1,92 @@
+{
+ "nhom": [
+  [
+   "than-phap",
+   "Thân Pháp",
+   "T",
+   "#D9824A"
+  ],
+  [
+   "khi-phap",
+   "Khí Pháp",
+   "K",
+   "#5B8FC9"
+  ],
+  [
+   "duong-phap",
+   "Dưỡng Pháp",
+   "D",
+   "#D2A03A"
+  ],
+  [
+   "nghi-phap",
+   "Nghỉ Pháp",
+   "G",
+   "#7A7FC4"
+  ],
+  [
+   "tam-phap",
+   "Tâm Pháp",
+   "M",
+   "#4E9A6B"
+  ],
+  [
+   "tri-phap",
+   "Trí Pháp",
+   "R",
+   "#8E877C"
+  ],
+  [
+   "nhan-phap",
+   "Nhân Pháp",
+   "N",
+   "#CF7A88"
+  ],
+  [
+   "sinh-phap",
+   "Sinh Pháp",
+   "S",
+   "#6E9F4F"
+  ],
+  [
+   "dao-phap",
+   "Đạo Pháp",
+   "O",
+   "#B98A33"
+  ]
+ ],
+ "loi": [
+  [
+   "dau-moi",
+   "Đau mỏi và phục hồi cơ thể"
+  ],
+  [
+   "the-luc",
+   "Mệt mỏi và nuôi dưỡng thể lực"
+  ],
+  [
+   "hoi-tho",
+   "Hơi thở và điều hòa cơ thể"
+  ],
+  [
+   "giac-ngu",
+   "Giấc ngủ và phục hồi"
+  ],
+  [
+   "dinh-duong",
+   "Dinh dưỡng và tiêu hóa"
+  ],
+  [
+   "cam-xuc",
+   "Cảm xúc và cân bằng nội tâm"
+  ],
+  [
+   "tinh-thuc",
+   "Tâm trí và tỉnh thức"
+  ],
+  [
+   "song-lanh",
+   "Sống lành và phát triển toàn diện"
+  ]
+ ]
+}

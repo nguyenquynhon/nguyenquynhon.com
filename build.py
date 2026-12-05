@@ -1843,7 +1843,7 @@ cd_bai = f'''
 
 quan_tri = f'''
 <section class="muc qt" data-quan-tri><div class="khung">
-  <p class="so-muc"><b>·</b><i></i>Cộng đồng</p>
+  <p class="so-muc"><b>·</b><i></i>Một đăng nhập cho cả web</p>
   <h1 class="qt__h1">Trang quản trị</h1>
   <form class="form the qt__dn" data-qt-dang-nhap hidden>
     <label>Tài khoản<select name="tai_khoan"><option value="thay">Quý Nhơn</option><option value="tro-ly-1">Trợ lý 1</option><option value="tro-ly-2">Trợ lý 2</option></select></label>
@@ -1851,10 +1851,14 @@ quan_tri = f'''
     <button class="nut" type="submit">Đăng nhập</button>
     <p class="thong-bao" role="status"></p>
   </form>
+  <div class="qt__thanh" data-qt-thanh hidden><span>Xin chào <b data-qt-ten></b></span>
+    <span class="qt__tab" role="tablist"><button type="button" role="tab" data-qt-tab="cd">Cộng đồng</button><button type="button" role="tab" data-qt-tab="pl">Pháp Lành</button></span>
+    <button class="nut vien" type="button" data-qt-thoat>Đăng xuất</button></div>
   <div data-qt-chinh hidden>
-    <div class="qt__thanh"><span>Xin chào <b data-qt-ten></b></span><span class="qt__nut"><a class="nut vien" href="dong-hanh.html" target="_blank">Xem trang Cộng đồng ↗</a><button class="nut" type="button" data-qt-moi>+ Bài mới</button><button class="nut vien" type="button" data-qt-thoat>Đăng xuất</button></span></div>
+    <div class="qt__thanh"><span class="qt__nut"><a class="nut vien" href="dong-hanh.html" target="_blank">Xem trang Cộng đồng ↗</a><button class="nut" type="button" data-qt-moi>+ Bài mới</button></span></div>
     <div data-qt-ds></div>
   </div>
+  <div data-pl-qt hidden></div>
   <form class="form the qt__sua" data-qt-sua hidden>
     <h2 data-qt-sua-tieu-de>Bài mới</h2>
     <div class="hai">
@@ -1883,6 +1887,7 @@ quan_tri = f'''
   <div class="the qt__dk" data-qt-dk hidden></div>
 </div></section>
 <script src="assets/quan-tri.js" defer></script>
+<script src="assets/quan-tri-pl.js" defer></script>
 '''
 
 # ================= BÀI VIẾT =================
@@ -2104,6 +2109,8 @@ PL_NHOM = [  # (địa chỉ, tên, mô tả) theo master prompt của Thầy
     ('sinh-phap', 'Sinh Pháp', 'Môi trường, thiên nhiên, nhịp sinh học.'),
     ('dao-phap', 'Đạo Pháp', 'Đạo đức, từ ái, nghệ thuật sống tỉnh thức.'),
 ]
+# Mã pháp = chữ cái của nhóm + 2 số (GĐ C, Thầy đồng ý 05/12/2026): T01, K01…
+PL_CHU = {'than-phap': 'T', 'khi-phap': 'K', 'duong-phap': 'D', 'nghi-phap': 'G', 'tam-phap': 'M', 'tri-phap': 'R', 'nhan-phap': 'N', 'sinh-phap': 'S', 'dao-phap': 'O'}
 PL_LO_TRINH = ['Chăm sóc cổ vai gáy', 'Nuôi dưỡng giấc ngủ', 'Thư giãn và cân bằng nội tâm', 'Nuôi dưỡng thể lực', 'Chăm sóc sức khỏe chủ động']
 PL_BIEU_HIEN = ['Đau cổ vai gáy', 'Đau lưng', 'Cứng khớp', 'Mỏi cơ', 'Khó ngủ', 'Mệt mỏi', 'Căng thẳng', 'Lo lắng', 'Ăn uống thất thường', 'Khó tập trung', 'Ít vận động']
 # Từ đồng nghĩa cho ô tìm (không dấu): người gõ → từ khóa trong PL_LOI
@@ -2227,7 +2234,7 @@ def pl_luoi_nhom(goc):
 
 
 def pl_nav(goc, dang=''):
-    ds = [('phap-lanh.html', 'Trang chủ Pháp Lành'), ('phap-lanh/tim.html', 'Tìm theo nhu cầu'), ('phap-lanh.html#tam-loi', 'Tám lối'), ('phap-lanh.html#chin-nhom', 'Chín nhóm'), ('phap-lanh/lo-trinh.html', 'Bản đồ hành trình')]
+    ds = [('phap-lanh.html', 'Trang chủ Pháp Lành'), ('phap-lanh/tim.html', 'Tìm theo nhu cầu'), ('phap-lanh.html#tam-loi', 'Tám lối'), ('phap-lanh.html#chin-nhom', 'Chín nhóm'), ('phap-lanh/lo-trinh.html', 'Bản đồ hành trình'), ('phap-lanh/an-toan.html', 'An toàn')]
     return '<nav class="pl-nav" aria-label="Thế giới Pháp Lành"><div class="khung">' + ''.join(
         f'<a href="{goc}{h}"{" aria-current=page" if h == dang else ""}>{t}</a>' for h, t in ds) + '</div></nav>'
 
@@ -2266,7 +2273,7 @@ phap_lanh = f'''
   <h2 class="pl-tim-the__hoi">{PL_LA}Hôm nay, bạn muốn dành sự quan tâm cho điều gì nơi chính mình?</h2>
   {pl_o_tim().replace('>Tìm</button>', '>Tìm ngay</button>')}
   <div class="pl-chips"><span class="pl-goi-y">Gợi ý tìm kiếm:</span>{''.join(pl_chip(t, '') for t in ['Đau lưng', 'Mất ngủ', 'Thư giãn', 'Dinh dưỡng', 'Thiền định', 'Đau cổ vai gáy', 'Căng thẳng', 'Mệt mỏi'])}</div>
-  <p class="pl-ghi">Gợi ý hướng chăm sóc, không phải công cụ chẩn đoán.</p>
+  <p class="pl-ghi">Gợi ý hướng chăm sóc, không phải công cụ chẩn đoán. <a href="phap-lanh/an-toan.html">An toàn khi thực hành →</a></p>
 </section>
 <section class="pl-band" id="tam-loi"><div class="khung">
   <h2 class="pl-tieu"><i></i>Khám phá Tám lối chăm sóc<i></i></h2>
@@ -2290,8 +2297,8 @@ phap_lanh = f'''
 </div></section>
 <section class="pl-band pl-band--sat"><div class="khung pl-hep" style="text-align:center">
   <h2 class="pl-tieu"><i></i>Pháp Lành nổi bật<i></i></h2>
-  <p class="pl-dan giua">Những pháp đầu tiên đang được biên soạn. Mỗi pháp sẽ được tôi đọc, thực hành và duyệt trước khi đăng.</p>
-  <span class="nhan-bs">Đang biên soạn</span>
+  <div data-pl-ds="moi"><p class="pl-dan giua">Những pháp đầu tiên đang được biên soạn. Mỗi pháp sẽ được tôi đọc, thực hành và duyệt trước khi đăng.</p>
+  <span class="nhan-bs">Đang biên soạn</span></div>
   <a class="pl-o pl-cho-tho" href="bai-viet/tho-4-6.html"><small>Trong lúc chờ, mời bạn thực hành</small><b>Thở 4–6: một phút trở về với chính mình →</b></a>
 </div></section>
 <section class="pl-band"><div class="khung">
@@ -2348,7 +2355,7 @@ def pl_trang_loi(i):
   <h2 class="pl-h3">Nhu cầu thường gặp</h2>
   <div class="pl-chips">{''.join(pl_chip(x, '../') for x in nhu_cau)}</div>
   <h2 class="pl-h3" style="margin-top:34px">Pháp phù hợp</h2>
-  <p class="pl-dan">Các pháp cho lối này đang được biên soạn và sẽ được duyệt trước khi đăng.</p><span class="nhan-bs">Đang biên soạn</span>
+  <div data-pl-ds="loi:{k}"><p class="pl-dan">Các pháp cho lối này đang được biên soạn và sẽ được duyệt trước khi đăng.</p><span class="nhan-bs">Đang biên soạn</span></div>
   <h2 class="pl-h3" style="margin-top:34px">Các lối khác</h2><div class="pl-chips">{khac}</div>
 </div></section>
 <script src="../assets/phap-lanh.js" defer></script>
@@ -2366,9 +2373,10 @@ def pl_trang_nhom(i):
 <section class="pl-band"><div class="khung pl-hep" style="text-align:center;--m:{PL_MAU[k]}">
   {pl_huy(PL_ICON_NHOM[k], n)}
   <p class="so-muc" style="justify-content:center"><b>{i + 1}</b><i></i>Nhóm pháp</p>
-  <h1 class="pl-h2">{t}</h1><p class="pl-dan">{m}</p><p class="pl-ghi">{n}/12 pháp đã đăng</p>
+  <h1 class="pl-h2">{t}</h1><p class="pl-dan">{m}</p><p class="pl-ghi"><span data-pl-dem="{k}">{n}</span>/12 pháp đã đăng</p>
 </div></section>
 <section class="pl-band pl-rung"><div class="khung">
+  <div class="pl-luoi-phap" data-pl-ds="nhom:{k}"></div>
   <div class="pl-luoi-trong">{o}</div>
   <h2 class="pl-h3" style="margin-top:34px;text-align:center">Các nhóm khác</h2><div class="pl-chips" style="justify-content:center">{khac}</div>
 </div></section>
@@ -2396,6 +2404,103 @@ pl_lo_trinh = f'''
 '''
 
 
+# Trang An toàn (nháp con soạn, Thầy duyệt 4 ý 05/12/2026: phần hỏi bác sĩ là lời khuyên, không phải chỉ định;
+# giữ câu chờ 1–2 giờ sau ăn no; sấy, xông thuộc Khí Pháp; không thêm số đường dây hỗ trợ tâm lý)
+PL_AN_TOAN_NHOM = [
+    ('than-phap', 'Vận động chậm, khởi động trước. Có bệnh khớp, cột sống thì làm biên độ nhỏ.'),
+    ('khi-phap', 'Thở nhẹ, không gắng. Chóng mặt thì trở về thở tự nhiên. Pháp sấy, xông nóng (sấy chân, sấy gáy): cẩn thận bỏng, nhất là người tê bì chân tay.'),
+    ('duong-phap', 'Thảo mộc và món ăn dưỡng sinh không thay thuốc. Tiểu đường, bệnh thận, có thai, đang dùng thuốc: hỏi bác sĩ trước khi nhịn ăn hay dùng thảo mộc.'),
+    ('nghi-phap', 'Mất ngủ kéo dài trên vài tuần, ngáy to kèm ngưng thở: nên đi khám.'),
+    ('tam-phap', 'Thiền không thay điều trị trầm cảm, lo âu. Cảm xúc dâng mạnh thì dừng và tìm người hỗ trợ.'),
+    ('tri-phap', 'Thực hành quan sát và suy ngẫm, không có lưu ý thể chất riêng.'),
+    ('nhan-phap', 'Thực hành tình thương và kết nối; tôn trọng ranh giới của mình và người khác.'),
+    ('sinh-phap', 'Ra nắng tránh giờ nắng gắt; đi bộ ngoài trời cần chỗ an toàn.'),
+    ('dao-phap', 'Pháp mang tính văn hóa, tâm linh được gắn nhãn "Góc nhìn văn hóa · tâm linh", hỗ trợ thư giãn, không phải cách chữa bệnh.'),
+]
+_li = lambda ds: '<ul>' + ''.join(f'<li><b>{a}</b>{b}</li>' if b else f'<li>{a}</li>' for a, b in ds) + '</ul>'
+pl_an_toan = f"""
+<div class="pl-dem"></div>
+{pl_nav('../')}
+<section class="pl-band"><div class="khung pl-hep pl-at">
+  <p class="so-muc"><b>·</b><i></i>Thực hành an toàn</p>
+  <h1 class="pl-h2">An toàn khi thực hành Pháp Lành</h1>
+  <p class="pl-dan">Mỗi pháp lành là một cách tự chăm sóc nhẹ nhàng. Để thực hành được lâu và an toàn, mời bạn đọc trang này một lần trước khi bắt đầu.</p>
+
+  <div class="pl-canh-bao" id="goi-115"><h2>Gọi 115 ngay khi có một trong các dấu hiệu sau</h2>
+  <p>Đây không phải lúc thực hành pháp lành. Hãy gọi <a href="tel:115">115</a> hoặc nhờ người đưa đến cơ sở y tế có cấp cứu gần nhất.</p>
+  <p><b>Dấu hiệu đột quỵ (nhớ BE FAST):</b></p>
+  {_li([('Thăng bằng: ', 'đột ngột chóng mặt, mất thăng bằng, đi đứng loạng choạng.'), ('Mắt: ', 'đột ngột mờ mắt, mất thị lực hoặc nhìn đôi.'),
+        ('Mặt: ', 'một bên mặt xệ xuống, méo miệng khi cười.'), ('Tay chân: ', 'yếu hoặc tê một bên, không giơ được hai tay lên.'),
+        ('Lời nói: ', 'nói ngọng, nói khó, lời nói lẫn lộn.'), ('Thời gian: ', 'gọi 115 ngay, kể cả khi các dấu hiệu đã tự hết sau ít phút.')])}
+  <p><b>Dấu hiệu khác cần cấp cứu:</b></p>
+  {_li([('Đau ngực kiểu bó chặt, đè ép, có thể lan ra tay, cổ hoặc hàm.', ''), ('Khó thở dữ dội, thở hổn hển, không nói được thành câu.', ''),
+        ('Môi hoặc da tái, xanh, xám.', ''), ('Ngất, lơ mơ, gọi không tỉnh hẳn; co giật.', ''), ('Đau đầu dữ dội đột ngột, khác hẳn mọi lần.', '')])}
+  <p>Khi đau ngực, không tự lái xe đến bệnh viện.</p></div>
+
+  <h2 class="pl-h3" id="hoi-bac-si">Lời khuyên: nên hỏi ý kiến bác sĩ trước nếu bạn</h2>
+  <p>Đây là lời khuyên và hướng dẫn chung từ kinh nghiệm làm nghề, không phải chỉ định y khoa. Những trường hợp dưới đây vẫn có thể thực hành, nhưng nên hỏi bác sĩ đang theo dõi mình trước, và thường cần điều chỉnh cách làm. Mỗi trang pháp có mục "Khi nào cần thận trọng" ghi rõ hơn cho pháp đó.</p>
+  {_li([('Đang mang thai', ' hoặc vừa sinh: tránh môi trường nóng, tránh nằm ngửa lâu.'),
+        ('Cao huyết áp chưa ổn định, bệnh tim, tăng nhãn áp:', ' một số tư thế và cách thở cần thay đổi.'),
+        ('Vừa chấn thương, vừa mổ, đang đau cột sống hoặc khớp', ' (gối, háng, lưng).'),
+        ('Loãng xương', ' hoặc từng gãy xương do va chạm nhẹ.'),
+        ('Hay chóng mặt, dễ mất thăng bằng', ', hoặc từ 65 tuổi trở lên.'),
+        ('Tiểu đường đang dùng thuốc hoặc tiêm insulin:', ' hỏi bác sĩ trước mọi pháp có nhịn ăn hay thay đổi bữa ăn, vì dễ bị hạ đường huyết.'),
+        ('Đang dùng thuốc chống đông, có rối loạn đông máu, từng bị huyết khối:', ' hỏi trước các pháp xoa bóp, ấn huyệt.'),
+        ('Đang điều trị ung thư:', ' vùng bệnh và vùng xạ trị cần tránh ấn mạnh.'),
+        ('Bệnh hô hấp', ' (hen, phổi tắc nghẽn): hỏi trước các pháp thở.'),
+        ('Đang dùng thuốc điều trị:', ' hỏi bác sĩ hoặc dược sĩ trước khi dùng thảo mộc, vì một số vị có thể tương tác với thuốc.')])}
+  <p>Không ngừng hay giảm thuốc bác sĩ đã kê vì đang thực hành pháp lành.</p>
+
+  <h2 class="pl-h3" id="trong-khi-tap">Trong khi thực hành</h2>
+  <p>Pháp lành làm trong sự dịu dàng. Cơ thể báo gì, mình lắng nghe điều đó.</p>
+  {_li([('Dừng ngay khi đau nhói, đau tăng dần hay khó chịu.', ' Cảm giác căng nhẹ là bình thường; đau thì không.'),
+        ('Chóng mặt khi tập thở:', ' trở về thở tự nhiên, ngồi hoặc nằm nhắm mắt vài phút. Mở mắt, thấy ổn rồi mới từ từ đứng dậy.'),
+        ('Không nín thở gắng sức, không thở mạnh và nhanh', ' nếu pháp không hướng dẫn như vậy.'),
+        ('Người mới bắt đầu:', ' chưa làm các tư thế đứng bằng đầu, trồng chuối vai, ngồi kiết già khi chưa có người hướng dẫn trực tiếp.'),
+        ('Không so sánh với hình mẫu.', ' Làm tới mức cơ thể mình cho phép hôm nay.'),
+        ('Chọn chỗ an toàn:', ' sàn không trơn, đủ chỗ xung quanh, không quá nóng, có nước uống.'),
+        ('Sau khi ăn no:', ' chờ khoảng 1 đến 2 giờ trước các pháp vận động.'),
+        ('Pháp khiến cảm xúc dâng mạnh:', ' dừng lại, trở về với hơi thở và bàn chân chạm đất. Nếu nỗi buồn, lo âu kéo dài, hãy tìm gặp bác sĩ hoặc chuyên gia tâm lý.')])}
+
+  <h2 class="pl-h3" id="theo-nhom">Lưu ý theo nhóm pháp</h2>
+  <div class="pl-at__bang">{''.join(f'<div style="--m:{PL_MAU[k]}"><b>{dict((x[0], x[1]) for x in PL_NHOM)[k]}</b><p>{v}</p></div>' for k, v in PL_AN_TOAN_NHOM)}</div>
+
+  <h2 class="pl-h3">Pháp Lành là gì, không là gì</h2>
+  <p>Pháp Lành là những cách tự chăm sóc hằng ngày mà tôi đã học, thực hành và duyệt trước khi đăng. Chúng giúp bạn hiểu cơ thể mình hơn và chủ động giữ gìn sức khỏe.</p>
+  <p>Pháp Lành không chẩn đoán bệnh, không kê đơn và không thay thế chẩn đoán và điều trị y khoa. Ô tìm theo biểu hiện chỉ gợi ý hướng chăm sóc, không cho biết bạn mắc bệnh gì. Đừng dùng pháp lành để trì hoãn việc đi khám khi cơ thể có dấu hiệu bất thường.</p>
+  <p>Nếu còn băn khoăn một pháp có hợp với mình không, bạn có thể hỏi bác sĩ đang theo dõi mình, hoặc nhắn tôi qua Zalo <a href="https://zalo.me/0915472315">0915.472.315</a>.</p>
+
+  <h2 class="pl-h3">Nguồn tham khảo</h2>
+  <ul class="pl-at__nguon">
+    <li><a href="https://tamanhhospital.vn/be-fast/" rel="noopener" target="_blank">Quy tắc BE FAST nhận biết đột quỵ</a>, Bệnh viện Đa khoa Tâm Anh</li>
+    <li><a href="https://www.nhs.uk/conditions/stroke/symptoms" rel="noopener" target="_blank">Stroke: symptoms</a>, NHS (Anh)</li>
+    <li><a href="https://www.nhs.uk/conditions/heart-attack/symptoms/" rel="noopener" target="_blank">Heart attack: symptoms</a>, NHS (Anh)</li>
+    <li><a href="https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety" rel="noopener" target="_blank">Yoga: Effectiveness and Safety</a>, NCCIH, Viện Y tế Quốc gia Hoa Kỳ</li>
+    <li><a href="https://www.nccih.nih.gov/health/massage-therapy-what-you-need-to-know" rel="noopener" target="_blank">Massage Therapy: What You Need To Know</a>, NCCIH</li>
+    <li><a href="https://www.nhsinform.scot/healthy-living/mental-wellbeing/breathing-and-relaxation-exercises/tips-for-doing-breathing-and-relaxation-exercises" rel="noopener" target="_blank">Tips for doing breathing and relaxation exercises</a>, NHS Inform (Scotland)</li>
+    <li><a href="https://www.diabetes.org.uk/living-with-diabetes/eating/fasting" rel="noopener" target="_blank">Fasting and diabetes</a>, Diabetes UK</li>
+  </ul>
+</div></section>
+<script src="../assets/phap-lanh.js" defer></script>
+"""
+DUONG['phap-lanh/an-toan.html'] = 'phap-lanh/an-toan/'
+TEN_DUONG['phap-lanh/an-toan/'] = 'An toàn khi thực hành'
+
+# Khuôn trang một pháp: worker điền nội dung pháp đã đăng vào [data-pl-phap] (worker/phap-lanh.js veTrangPhap)
+pl_phap_khuon = f'''
+<div class="pl-dem"></div>
+{pl_nav('../')}
+<section class="pl-band"><div class="khung pl-hep" data-pl-phap>
+  <h1 class="pl-h2">Không tìm thấy pháp này</h1>
+  <p class="pl-dan">Pháp bạn tìm chưa được đăng hoặc đã đổi mã. Mời bạn <a href="tim.html">tìm theo nhu cầu</a> hoặc xem <a href="../phap-lanh.html#chin-nhom">Chín nhóm pháp</a>.</p>
+</div></section>
+<script src="../assets/phap-lanh.js" defer></script>
+'''
+DUONG['phap-lanh/phap.html'] = 'phap-lanh/phap/'
+TEN_DUONG['phap-lanh/phap/'] = 'Pháp'
+CHO_HOAN_THIEN.add('phap-lanh/phap.html')
+KHONG_CHI_MUC.add('phap-lanh/phap.html')
+
 for _x in PL_LOI:
     DUONG[f'phap-lanh/loi-{_x[0]}.html'] = f'phap-lanh/loi/{_x[0]}/'
     TEN_DUONG[f'phap-lanh/loi/{_x[0]}/'] = _x[1]
@@ -2421,6 +2526,8 @@ PAGES = [
     ('tinh-thuc/loi-cam-ket.html', 'Lời cam kết của Quý Nhơn · Đức Nghiêm Trí', 'Năm nguyên tắc: trung thực, tôn trọng khoa học và y đạo, không tạo lệ thuộc, không thay thế y khoa, lấy con người làm gốc.', loi_cam_ket, '../'),
     ('phap-lanh.html', 'Thế giới Pháp Lành · 108 Pháp Lành · Đức Nghiêm Trí', 'Thế giới Pháp Lành: tìm phương pháp chăm sóc bản thân theo nhu cầu, tám lối chăm sóc, chín nhóm pháp và bản đồ hành trình thực hành mỗi ngày.', phap_lanh, ''),
     ('phap-lanh/tim.html', 'Tìm pháp theo nhu cầu · Pháp Lành · Đức Nghiêm Trí', 'Tìm Pháp Lành theo điều bạn đang cần: mỏi vai gáy, khó ngủ, căng thẳng, mệt mỏi.', pl_tim, '../'),
+    ('phap-lanh/an-toan.html', 'An toàn khi thực hành · Pháp Lành · Đức Nghiêm Trí', 'Khi nào gọi 115, khi nào nên hỏi bác sĩ trước, và những điều cần nhớ trong khi thực hành Pháp Lành. Pháp Lành không thay thế chẩn đoán và điều trị y khoa.', pl_an_toan, '../'),
+    ('phap-lanh/phap.html', 'Pháp Lành · Đức Nghiêm Trí', 'Một pháp trong 108 Pháp Lành.', pl_phap_khuon, '../'),
     ('phap-lanh/lo-trinh.html', 'Bản đồ hành trình · Pháp Lành · Đức Nghiêm Trí', 'Bản đồ hành trình thực hành Pháp Lành: từ một pháp đầu tiên, qua lộ trình theo chủ đề, tới Hành trình Thân – Tâm – Trí.', pl_lo_trinh, '../'),
 ] + [(f'phap-lanh/loi-{x[0]}.html', f'{x[1]} · Pháp Lành · Đức Nghiêm Trí', f'Lối chăm sóc {x[1].lower()}: {x[2]}', pl_trang_loi(i), '../') for i, x in enumerate(PL_LOI)
 ] + [(f'phap-lanh/nhom-{x[0]}.html', f'{x[1]} · 108 Pháp Lành · Đức Nghiêm Trí', f'{x[1]} trong 108 Pháp Lành: {x[2]}', pl_trang_nhom(i), '../') for i, x in enumerate(PL_NHOM)
@@ -2435,7 +2542,7 @@ PAGES = [
     ('tim-kiem.html', 'Tìm kiếm · Đức Nghiêm Trí', 'Tìm bài viết, thực hành, chương trình và hoạt động trên web Đức Nghiêm Trí.', tim_kiem, ''),
     ('dong-hanh.html', 'Cộng đồng · Hoạt động của Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Thông báo, hoạt động sắp diễn ra và nhật ký học tập, giao lưu, tu tập, ngoại khóa, thiện nguyện, hành pháp của Quý Nhơn và học viên.', dong_hanh, ''),
     ('cong-dong/bai.html', 'Hoạt động · Cộng đồng · Đức Nghiêm Trí', 'Hoạt động của Quý Nhơn và học viên Học viện Sức khỏe Tỉnh thức.', cd_bai, '../'),
-    ('quan-tri.html', 'Quản trị Cộng đồng · Đức Nghiêm Trí', 'Trang quản trị bài Cộng đồng.', quan_tri, ''),
+    ('quan-tri.html', 'Quản trị · Đức Nghiêm Trí', 'Trang quản trị chung của web: Cộng đồng, Pháp Lành.', quan_tri, ''),
     ('dang-ky.html', 'Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Đăng ký thành viên Học viện Sức khỏe Tỉnh thức của Nguyễn Quý Nhơn (Đức Nghiêm Trí): cùng học Yoga trị liệu, dưỡng sinh, thiền và hơi thở, tự chăm sóc sức khỏe tại nhà.', dang_ky, ''),
     ('bai-viet/tho-4-6.html', 'Thở 4–6: một phút trở về · Đức Nghiêm Trí', 'Cách thở 4–6 đơn giản giúp thân và tâm dịu lại trong một phút.', bai_mau, '../'),
 ]
@@ -2471,6 +2578,9 @@ if __name__ == '__main__':
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(trang(ten, td, mt, than, goc), encoding='utf-8')
         print('đã tạo', p.relative_to(SITE))
+    # Khung Pháp Lành cho worker (tên nhóm, chữ mã, màu, tên lối): một nguồn duy nhất là build.py
+    (pathlib.Path(__file__).parent / 'worker' / 'pl-khung.json').write_text(json.dumps({
+        'nhom': [[k, t, PL_CHU[k], PL_MAU[k]] for k, t, _ in PL_NHOM], 'loi': [[k, t] for k, t, *_ in PL_LOI]}, ensure_ascii=False, indent=1), encoding='utf-8')
     # Chỉ mục tìm kiếm (trình duyệt tự tìm, không cần máy chủ)
     (SITE / 'tim-kiem' / 'chi-muc.json').write_text(json.dumps(chi_muc_tim_kiem(), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     # Chuyển hướng địa chỉ cũ (.html) sang địa chỉ mới, giữ link đã chia sẻ không bị hỏng
