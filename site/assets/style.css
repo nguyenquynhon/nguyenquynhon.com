@@ -1224,3 +1224,15 @@ a.kg-cua__the:hover{border-color:var(--vang-2);background:rgba(14,28,24,.85)}
 .chuong--dau{justify-content:flex-start;padding-top:clamp(124px,11vw,150px)}
 .chuong--dau .chuong__dau{position:static;margin-bottom:clamp(26px,4vh,48px)}
 .chuong--dau .chuong__giua{margin-block:auto}
+
+/* Bằng cấp và chứng nhận (05/12/2026) */
+.cn-luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),380px));justify-content:center;gap:26px;margin-top:10px}
+.cn-luoi--mot{grid-template-columns:minmax(0,520px);justify-content:center}
+.cn{margin:0;display:flex;flex-direction:column;border:1px solid var(--soi);border-radius:14px;overflow:hidden;background:linear-gradient(180deg,rgba(18,48,41,.55),rgba(11,24,23,.7))}
+.cn__anh{display:block;background:#F4EDDF;padding:10px;line-height:0}
+.cn__anh img{width:100%;height:auto;max-height:420px;object-fit:contain;transition:transform .3s}
+.cn__anh:hover img{transform:scale(1.02)}
+.cn figcaption{padding:20px 22px 24px}
+.cn h3{font-size:22px;line-height:1.25;margin:12px 0 8px}
+.cn__noi{color:var(--vang-2);font-size:14px;margin:0 0 8px}
+.cn figcaption p:last-child{font-size:14.5px;color:var(--mo);margin:0}

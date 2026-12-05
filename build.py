@@ -54,6 +54,7 @@ DUONG = {
     'tinh-thuc/loi-cam-ket.html': 'khong-gian/loi-cam-ket/',
     'cham-soc.html': 'khong-gian/cham-soc-suc-khoe/',
     'hanh-trinh.html': 'khong-gian/cau-chuyen/',
+    'chung-nhan.html': 'khong-gian/chung-nhan/',
     'y-dao.html': 'nhan-y-dao/',
     'thuc-hanh.html': 'hoc-vien/',
     'dong-hanh.html': 'cong-dong/',
@@ -72,7 +73,7 @@ TEN_DUONG = {
     '': 'Trang chủ', 'khong-gian/': 'Không gian', 'khong-gian/ve-nha/': 'Về nhà', 'khong-gian/triet-ly/': 'Triết lý',
     'khong-gian/den-minh-tam/': 'Đèn Minh Tâm', 'khong-gian/thuc-hanh/': 'Thực hành mỗi ngày', 'khong-gian/thuc-hanh/tho-4-6/': 'Thở 4–6',
     'khong-gian/tri-thuc/': 'Tri thức sức khỏe', 'khong-gian/loi-cam-ket/': 'Lời cam kết', 'khong-gian/cham-soc-suc-khoe/': 'Chăm sóc sức khỏe',
-    'khong-gian/cau-chuyen/': 'Câu chuyện của tôi', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'cong-dong/': 'Cộng đồng',
+    'khong-gian/cau-chuyen/': 'Câu chuyện của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'cong-dong/': 'Cộng đồng',
     'cong-dong/bai': 'Hoạt động', 'dat-lich/': 'Đặt lịch', 'dang-ky/': 'Đăng ký thành viên', 'tim-kiem/': 'Tìm kiếm', 'quan-tri/': 'Quản trị',
     'nhan-y-dao/nhan-dao/': 'Nhân Đạo', 'nhan-y-dao/y-thuat/': 'Y Thuật', 'nhan-y-dao/y-hanh/': 'Y Hành', 'nhan-y-dao/tu-duong/': 'Tu Dưỡng',
     'nhan-y-dao/y-duc/': 'Y Đức', 'nhan-y-dao/nghien-cuu/': 'Nghiên cứu',
@@ -1143,13 +1144,60 @@ PP = [('Y học cổ truyền Việt Nam', 'Âm dương, ngũ hành, tạng ph�
       ('Ayurveda', 'Dosha, dinh dưỡng và lối sống theo Ayurveda, Marma và chăm sóc cơ thể.', ''),
       ('Khí công · Thiền · Hơi thở', 'Nền tảng để thân tâm lắng dịu, nghe được tín hiệu của cơ thể.', ''),
       ('Reiki · Năng lượng bàn tay', 'Thực hành nhẹ nhàng để thư giãn. Hỗ trợ thư giãn, không thay thế điều trị.', 'tam-linh')]
-BANG = ['Trung cấp Y học cổ truyền',
-        f'Giấy phép hành nghề Y học cổ truyền số {GPHN}',
-        'Đào tạo Tác động cột sống Việt Nam tại cơ sở Y dược Tuệ Tĩnh',
-        'Chứng chỉ Yoga Therapy 100 giờ, hệ thống International Yoga Alliance (IYA)',
-        'Chứng nhận quốc tế Naturopathy',
-        'Chứng nhận quốc tế Kinesiology',
-        'Chứng nhận quốc tế Ayurveda']
+BANG = [f'Giấy phép hành nghề khám bệnh, chữa bệnh số 000{GPHN}, Sở Y tế Quảng Ngãi, chức danh Y sỹ, phạm vi Y học cổ truyền',
+        'Chứng chỉ đào tạo Chăm sóc sức khỏe cộng đồng bằng Tác động cột sống, Trường Trung cấp Y Dược Tuệ Tĩnh Hà Nội (6 tháng, 2022)',
+        'Hội viên Hội Đông y thành phố Quảng Ngãi',
+        'Chứng nhận đào tạo Giáo viên Yoga Việt Nam, Học viện Yoga Việt Nam (2020)',
+        'Chứng nhận tập huấn người hướng dẫn tập luyện Yoga, Liên đoàn Yoga Việt Nam (2022)',
+        'Chứng nhận quốc tế Naturopathy, Kinesiology (2025) và Ayurveda (2026)',
+        '<a href="chung-nhan.html">Xem ảnh bằng cấp và chứng nhận →</a>']
+
+# ================= BẰNG CẤP VÀ CHỨNG NHẬN (Thầy gửi ảnh 05/12/2026) =================
+# Ảnh trong site/assets/img/chung-nhan/ đã che ngày sinh, số căn cước, ngày cấp căn cước và địa chỉ (không đăng ảnh gốc).
+# (khóa ảnh, nhãn loại, tên giấy tờ, đơn vị cấp · ngày, ghi chú)
+CHUNG_NHAN = [
+    ('01', 'Giấy phép hành nghề', 'Được phép hành nghề trong phạm vi Y học cổ truyền.', [
+        ('gphn', 'Giấy phép hành nghề', 'Giấy phép hành nghề khám bệnh, chữa bệnh', 'Sở Y tế tỉnh Quảng Ngãi · 27/01/2026',
+         'Số 000802/QNG-GPHN. Chức danh chuyên môn: Y sỹ. Phạm vi hành nghề: Y học cổ truyền. Có thời hạn đến 27/01/2031.')]),
+    ('02', 'Y học cổ truyền và chăm sóc sức khỏe', 'Học để chăm sóc bằng đôi bàn tay, trong khuôn khổ được phép.', [
+        ('tac-dong-cot-song', 'Chứng chỉ đào tạo', 'Chăm sóc sức khỏe cộng đồng bằng Tác động cột sống', 'Trường Trung cấp Y Dược Tuệ Tĩnh Hà Nội · 30/11/2022',
+         'Khóa học 6 tháng, từ 01/06/2022 đến 30/11/2022, xếp loại Giỏi. Tên đầy đủ ghi trên chứng chỉ: “Chăm sóc sức khỏe cộng đồng (Chữa bệnh không dùng thuốc) bằng Tác động cột sống”.'),
+        ('hoi-dong-y', 'Hội viên', 'Hội viên Hội Đông y thành phố Quảng Ngãi', 'Hội Đông y Việt Nam',
+         'Trình độ chuyên môn ghi trên thẻ: Y sĩ Y học cổ truyền. Tôi giữ mười tám chữ vàng của Hội làm lời nhắc: “Y đức trong sáng, Y thuật chuyên sâu, Vì sự nghiệp Đông y, Vì sức khỏe nhân dân”.')]),
+    ('03', 'Yoga', 'Học để hướng dẫn người khác tập an toàn.', [
+        ('yoga-hoc-vien', 'Chứng nhận đào tạo', 'Hoàn thành chương trình đào tạo Giáo viên Yoga Việt Nam', 'Học viện Yoga Việt Nam · Hà Nội, 06/05/2020',
+         'Xếp loại Xuất sắc. Số 368/CN-YOGAVN.'),
+        ('yoga-lien-doan', 'Chứng nhận tập huấn', 'Tập huấn chuyên môn thể thao đối với người hướng dẫn tập luyện, môn Yoga', 'Liên đoàn Yoga Việt Nam · Hà Nội, 21/11/2022',
+         'Khóa tập huấn từ 22/10/2022 đến 20/11/2022. Quyết định số 86/QĐ-LĐYVN.')]),
+    ('04', 'Chứng nhận quốc tế', 'Học thêm để hiểu cơ thể từ nhiều góc nhìn. Đây là chứng nhận học tập, không phải giấy phép hành nghề.', [
+        ('naturopathy', 'Chứng nhận quốc tế', 'Naturopathy Certification', 'Cấp ngày 14/09/2025 · Số 25-13974',
+         'Chăm sóc sức khỏe tự nhiên: dinh dưỡng, lối sống, vận động và nghỉ ngơi.'),
+        ('kinesiology', 'Chứng nhận quốc tế', 'Kinesiology Certification', 'Cấp ngày 14/09/2025 · Số 25-13980',
+         'Quan sát vận động, mối liên hệ giữa cơ, khớp, tư thế và chức năng.'),
+        ('ayurveda', 'Chứng nhận quốc tế', 'Ayurvedic Practitioner Certification', 'Cấp ngày 23/08/2026 · Số 26-24952',
+         'Y học cổ truyền Ấn Độ: Dosha, dinh dưỡng và lối sống, Marma.')]),
+    ('05', 'Trước khi đến với Y đạo', 'Tôi từng học và làm nghề kỹ thuật.', [
+        ('ky-su', 'Bằng đại học', 'Bằng tốt nghiệp Đại học, danh hiệu Kỹ sư', 'Trường Đại học Sư phạm Kỹ thuật TP.HCM · 2009',
+         'Ngành Điện khí hóa và Cung cấp điện, hệ chính quy, xếp hạng Khá.'),
+        ('su-pham', 'Chứng chỉ', 'Chứng chỉ Sư phạm bậc 2', 'Trường Đại học Sư phạm Kỹ thuật TP.HCM · 10/04/2009',
+         'Hoàn thành chương trình Sư phạm bậc 2.')]),
+]
+_KICH_CN = {}  # (rộng, cao) ảnh 640, đọc khi build để tránh nhảy trang
+def _kich_cn(k):
+    if k not in _KICH_CN:
+        try:
+            from PIL import Image
+            _KICH_CN[k] = Image.open(SITE / 'assets' / 'img' / 'chung-nhan' / f'{k}-640.webp').size
+        except Exception:
+            _KICH_CN[k] = (640, 460)
+    return _KICH_CN[k]
+
+def the_cn(k, loai, ten, noi, ghi):
+    w, h = _kich_cn(k)
+    return (f'<figure class="cn hien-dan"><a class="cn__anh" href="assets/img/chung-nhan/{k}.webp" target="_blank" rel="noopener" aria-label="Xem ảnh lớn: {ten}">'
+            f'<img src="assets/img/chung-nhan/{k}-640.webp" width="{w}" height="{h}" alt="{ten}, cấp cho Nguyễn Quý Nhơn" loading="lazy"></a>'
+            f'<figcaption><span class="nhan">{loai}</span><h3>{ten}</h3><p class="cn__noi">{noi}</p><p>{ghi}</p></figcaption></figure>')
+
 TRU_COT = [('01', 'Tâm tỉnh thức', 'Quan sát bản thân, chánh niệm, quản lý cảm xúc, sống có nhận thức.'),
            ('02', 'Vận động dưỡng sinh', 'Yoga trị liệu, khí công, hơi thở, phục hồi chức năng vận động.'),
            ('03', 'Ăn uống cân bằng', 'Ăn thuận tự nhiên, hiểu âm dương và đặc tính thực phẩm.'),
@@ -1881,6 +1929,21 @@ hanh_trinh = f'''
 '''
 
 
+chung_nhan = f'''
+{chuong_dau('·', 'Không gian', 'Bằng cấp và chứng nhận', 'Những lớp học tôi đã đi qua,', 'ghi lại ngay thẳng để bạn yên tâm khi đồng hành.')}
+<section class="muc" style="padding-top:clamp(30px,4vw,60px)"><div class="khung tt-doc hien-dan">
+  <p class="mo">Tôi chia sẻ những giấy tờ dưới đây không phải để kể thành tích. Người tìm đến để được chăm sóc hay để học có quyền biết tôi được phép hành nghề trong phạm vi nào và đã học ở đâu. Mỗi giấy tờ ghi đúng tên gọi, đơn vị cấp và ngày cấp. Bấm vào ảnh để xem lớn.</p>
+  <div class="tt-an-toan"><b>Cách đọc trang này</b><p>Giấy phép hành nghề do Sở Y tế cấp, cho phép tôi hành nghề trong phạm vi Y học cổ truyền. Các chứng chỉ, chứng nhận còn lại ghi nhận quá trình học tập, không mở rộng phạm vi hành nghề. Trên ảnh, tôi đã che ngày sinh, số căn cước và địa chỉ.</p></div>
+</div></section>
+''' + ''.join(f'''<section class="muc{' dai-phu' if i % 2 == 0 else ''}" id="cn-{so}"><div class="khung">
+  {tieu_muc(so, 'Bằng cấp và chứng nhận', nhan, phu, lop='chu-vua', sen=False)}
+  <div class="cn-luoi{' cn-luoi--mot' if len(ds) == 1 else ''}">{''.join(the_cn(*x) for x in ds)}</div>
+</div></section>
+''' for i, (so, nhan, phu, ds) in enumerate(CHUNG_NHAN)) + '''<section class="muc" style="padding-top:0"><div class="khung">
+  <a class="buoc-tiep hien-dan" href="cham-soc.html"><small>Chăm sóc sức khỏe</small><b>Những phương tiện tôi sử dụng →</b><span>Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi, phương pháp và lưu ý an toàn.</span></a>
+</div></section>
+'''
+
 # ================= ĐĂNG KÝ THÀNH VIÊN (Thầy giao 03/12/2026 21:50) =================
 TINH_THANH = ['Hà Nội', 'Huế', 'Hải Phòng', 'Đà Nẵng', 'TP. Hồ Chí Minh', 'Cần Thơ',
               'An Giang', 'Bắc Ninh', 'Cà Mau', 'Cao Bằng', 'Đắk Lắk', 'Điện Biên', 'Đồng Nai', 'Đồng Tháp',
@@ -1968,6 +2031,7 @@ PAGES = [
      for i, (s, t, p, h, _) in enumerate(NYD_CM)] + [
     ('thuc-hanh.html', 'Học viện Sức khỏe Tỉnh thức · Đào tạo Yoga trị liệu, xoa bóp ấn huyệt · Đức Nghiêm Trí', 'Chương trình giáo dục sức khỏe của Đức Nghiêm Trí: đào tạo huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, workshop, đạo tràng và học trực tuyến cùng Quý Nhơn.', thuc_hanh, ''),
     ('cham-soc.html', 'Chăm sóc sức khỏe · Xoa bóp bấm huyệt, Yoga trị liệu tại Quảng Ngãi · Đức Nghiêm Trí', 'Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi: xoa bóp bấm huyệt, châm cứu, tác động cột sống, massage trị liệu, Yoga trị liệu, hướng dẫn lối sống. Phương pháp và nền tảng chuyên môn của Nguyễn Quý Nhơn.', cham_soc, ''),
+    ('chung-nhan.html', 'Bằng cấp và chứng nhận của Nguyễn Quý Nhơn · Y sỹ Y học cổ truyền · Đức Nghiêm Trí', 'Giấy phép hành nghề Y học cổ truyền số 000802/QNG-GPHN, chứng chỉ Tác động cột sống, chứng nhận Yoga, Naturopathy, Kinesiology, Ayurveda và bằng kỹ sư của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', chung_nhan, ''),
     ('dat-lich.html', 'Đặt lịch chăm sóc · Đức Nghiêm Trí', 'Đặt lịch chăm sóc sức khỏe tại 5/5/3 Lê Lợi, Quảng Ngãi qua Zalo hoặc điện thoại 0915.472.315.', dat_lich, ''),
     ('tim-kiem.html', 'Tìm kiếm · Đức Nghiêm Trí', 'Tìm bài viết, thực hành, chương trình và hoạt động trên web Đức Nghiêm Trí.', tim_kiem, ''),
     ('dong-hanh.html', 'Cộng đồng · Hoạt động của Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Thông báo, hoạt động sắp diễn ra và nhật ký học tập, giao lưu, tu tập, ngoại khóa, thiện nguyện, hành pháp của Quý Nhơn và học viên.', dong_hanh, ''),
