@@ -1979,13 +1979,48 @@ tinh_thuc = f'''
 {KG_CUA_KHOI}
 '''
 
+# Dấu ấn hành trình (Thầy gửi infographic 05/12/2026). Con số và mốc theo lời Thầy.
+# Mốc có giấy tờ đã đăng thì trỏ tới mục tương ứng (#cn-xx); mốc chưa có ảnh giấy tờ thì ghi "Giấy tờ đang bổ sung".
+DAU_SO = [('Trên', '300', 'học viên tham gia Yoga'), ('Trên', '1.000', 'người từng được chăm sóc sức khỏe'),
+          ('Gần', '100', 'học viên đào tạo nghề'), ('', '8', 'khóa học có cấp chứng nhận'),
+          ('Trên', '10.000', 'giờ trực tiếp đứng lớp giảng dạy (2020 đến nay)'), ('', '4', 'tỉnh, thành đã tổ chức hoạt động đào tạo'),
+          ('', '3', 'chương trình đào tạo đã hoàn thành')]
+# (năm, việc, neo giấy tờ hoặc '', nhãn tâm linh)
+MOC_HT = [('2018', 'Thực hành Đồng ứng liệu pháp Việt Nam', '', False),
+          ('2020', 'Hoàn thành chương trình đào tạo Giáo viên Yoga, Học viện Yoga Việt Nam', 'cn-03', False),
+          ('2022', 'Hoàn thành khóa Chăm sóc sức khỏe cộng đồng bằng Tác động cột sống, Trường Trung cấp Y Dược Tuệ Tĩnh Hà Nội', 'cn-02', False),
+          ('2022', 'Tập huấn người hướng dẫn tập luyện Yoga, Liên đoàn Yoga Việt Nam', 'cn-03', False),
+          ('2023', 'Hoàn thành khóa Yoga trị liệu Master Karmal', '', False),
+          ('2023', 'Hoàn thành chứng chỉ Huấn luyện viên Yin Yoga', '', False),
+          ('2024', 'Tốt nghiệp Trung cấp Y sĩ Y học cổ truyền', '', False),
+          ('2024', 'Hoàn thành chứng chỉ Nhà trị liệu Reiki (cấp cơ bản và nâng cao)', '', True),
+          ('2024', 'Hoàn thành chứng chỉ Nhà trị liệu Reiki và Luân xa', '', True),
+          ('2025', 'Hoàn thành chứng nhận Naturopathy và Kinesiology (học trực tuyến)', 'cn-04', False),
+          ('01/2026', 'Được cấp giấy phép hành nghề Y học cổ truyền, Sở Y tế Quảng Ngãi', 'cn-01', False),
+          ('2026', 'Hoàn thành chứng nhận Ayurveda (học trực tuyến)', 'cn-04', False)]
+
+def dau_an_ht():
+    so = ''.join(f'<div class="dau-so__o hien-dan"><small>{t}</small><strong>{n}</strong><p>{m}</p></div>' for t, n, m in DAU_SO)
+    moc = ''.join(f'<li class="moc hien-dan"><span class="moc__nam">{n}</span><div><p>{v}</p>'
+                  + ('<span class="nhan tam-linh">Góc nhìn văn hóa · tâm linh</span> ' if tl else '')
+                  + (f'<a class="moc__xem" href="#{neo}">Xem giấy tờ ↓</a>' if neo else '<span class="moc__bs">Giấy tờ đang bổ sung</span>')
+                  + '</div></li>' for n, v, neo, tl in MOC_HT)
+    return f'''<section class="muc dai-phu" id="dau-an"><div class="khung">
+  {tieu_muc('·', 'Học hỏi · Thực hành · Đào tạo · Phụng sự', 'Dấu ấn hành trình', 'Những con số này tôi ghi lại để nhìn lại, không phải để so sánh.', lop='chu-vua', sen=False)}
+  <div class="dau-so">{so}</div>
+  <h3 class="moc-tieu hien-dan">Dòng thời gian học tập và hành nghề</h3>
+  <ol class="moc-ds">{moc}</ol>
+  <p class="nghieng moc-ket hien-dan">Giá trị của hành trình không chỉ nằm ở những con số, mà ở khả năng giúp mỗi người hiểu cơ thể, biết chăm sóc bản thân và chủ động hơn trong hành trình sống khỏe.</p>
+</div></section>'''
+
+
 chung_nhan = f'''
 {chuong_dau('·', 'Không gian', 'Bằng cấp và chứng nhận', 'Những lớp học tôi đã đi qua,', 'ghi lại ngay thẳng để bạn yên tâm khi đồng hành.')}
 <section class="muc" style="padding-top:clamp(30px,4vw,60px)"><div class="khung tt-doc hien-dan">
   <p class="mo">Tôi chia sẻ những giấy tờ dưới đây không phải để kể thành tích. Người tìm đến để được chăm sóc hay để học có quyền biết tôi được phép hành nghề trong phạm vi nào và đã học ở đâu. Mỗi giấy tờ ghi đúng tên gọi, đơn vị cấp và ngày cấp. Bấm vào ảnh để xem lớn.</p>
   <div class="tt-an-toan"><b>Cách đọc trang này</b><p>Giấy phép hành nghề do Sở Y tế cấp, cho phép tôi hành nghề trong phạm vi Y học cổ truyền. Các chứng chỉ, chứng nhận còn lại ghi nhận quá trình học tập, không mở rộng phạm vi hành nghề. Trên ảnh, tôi đã che ngày sinh, số căn cước và địa chỉ.</p></div>
 </div></section>
-''' + ''.join(f'''<section class="muc{' dai-phu' if i % 2 == 0 else ''}" id="cn-{so}"><div class="khung">
+''' + dau_an_ht() + ''.join(f'''<section class="muc{' dai-phu' if i % 2 == 0 else ''}" id="cn-{so}"><div class="khung">
   {tieu_muc(so, 'Bằng cấp và chứng nhận', nhan, phu, lop='chu-vua', sen=False)}
   <div class="cn-luoi{' cn-luoi--mot' if len(ds) == 1 else ''}">{''.join(the_cn(*x) for x in ds)}</div>
 </div></section>
