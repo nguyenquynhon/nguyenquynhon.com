@@ -33,12 +33,13 @@ GPHN = '000802/QNG-GPHN'  # đúng số trên giấy phép (Thầy đồng ý 05
 # Menu chính: 4 khu vực (Thầy duyệt phương án tổng thể 04/12/2026, 22:23).
 # Không Gian mở bằng cửa Tỉnh thức; Về nhà và các trang Tỉnh thức nằm trong Không Gian.
 # Khóa trong MENU/PAGES vẫn là tên file cũ; địa chỉ thật trên web lấy theo DUONG bên dưới.
-MENU = [('tinh-thuc.html', 'Không gian'), ('y-dao.html', 'Nhân Y Đạo'),
+# 05/12/2026: Thầy tách Pháp Lành khỏi Không gian thành mục đồng cấp → menu 5 mục.
+MENU = [('tinh-thuc.html', 'Không gian'), ('phap-lanh.html', 'Pháp Lành'), ('y-dao.html', 'Nhân Y Đạo'),
         ('thuc-hanh.html', 'Học viện'), ('dong-hanh.html', 'Cộng đồng')]
 # Chân trang: lối vào các trang chính
 KHAM_PHA = [('tinh-thuc.html', 'Không gian'), ('ve-nha.html', 'Về nhà'), ('tinh-thuc/mot-ngay.html', 'Thực hành mỗi ngày'),
             ('tinh-thuc/thu-vien.html', 'Tri thức sức khỏe'), ('cham-soc.html', 'Chăm sóc sức khỏe'), ('hanh-trinh.html', 'Câu chuyện của tôi'),
-            ('y-dao.html', 'Nhân Y Đạo'), ('thuc-hanh.html', 'Học viện'), ('dong-hanh.html', 'Cộng đồng'), ('dat-lich.html', 'Đặt lịch')]
+            ('phap-lanh.html', 'Pháp Lành'), ('y-dao.html', 'Nhân Y Đạo'), ('thuc-hanh.html', 'Học viện'), ('dong-hanh.html', 'Cộng đồng'), ('dat-lich.html', 'Đặt lịch')]
 
 # Địa chỉ dạng thư mục (Thầy đồng ý 04/12/2026). Khóa = tên file cũ, giá trị = địa chỉ mới (không có "/" đầu).
 # Địa chỉ cũ tự chuyển sang địa chỉ mới nhờ site/_redirects (sinh ở cuối file này).
@@ -55,6 +56,7 @@ DUONG = {
     'cham-soc.html': 'khong-gian/cham-soc-suc-khoe/',
     'hanh-trinh.html': 'khong-gian/cau-chuyen/',
     'chung-nhan.html': 'khong-gian/chung-nhan/',
+    'phap-lanh.html': 'phap-lanh/',
     'y-dao.html': 'nhan-y-dao/',
     'thuc-hanh.html': 'hoc-vien/',
     'dong-hanh.html': 'cong-dong/',
@@ -67,13 +69,14 @@ DUONG = {
 for _c in ('nhan-dao', 'y-thuat', 'y-hanh', 'tu-duong', 'y-duc', 'nghien-cuu'):
     DUONG[f'y-dao/{_c}.html'] = f'nhan-y-dao/{_c}/'
 # Trang đã bỏ: chuyển hướng thẳng
-CHUYEN_THEM = {'bai-viet.html': 'khong-gian/tri-thuc/', 'dang-nhap.html': 'dang-ky/', 'dang-nhap/': 'dang-ky/'}
+CHUYEN_THEM = {'bai-viet.html': 'khong-gian/tri-thuc/', 'dang-nhap.html': 'dang-ky/', 'dang-nhap/': 'dang-ky/',
+               'khong-gian/phap-lanh/': 'phap-lanh/', '108-phap-lanh/': 'phap-lanh/', '108-phap-lanh.html': 'phap-lanh/'}
 # Tên ngắn cho breadcrumb (theo địa chỉ mới)
 TEN_DUONG = {
     '': 'Trang chủ', 'khong-gian/': 'Không gian', 'khong-gian/ve-nha/': 'Về nhà', 'khong-gian/triet-ly/': 'Triết lý',
     'khong-gian/den-minh-tam/': 'Đèn Minh Tâm', 'khong-gian/thuc-hanh/': 'Thực hành mỗi ngày', 'khong-gian/thuc-hanh/tho-4-6/': 'Thở 4–6',
     'khong-gian/tri-thuc/': 'Tri thức sức khỏe', 'khong-gian/loi-cam-ket/': 'Lời cam kết', 'khong-gian/cham-soc-suc-khoe/': 'Chăm sóc sức khỏe',
-    'khong-gian/cau-chuyen/': 'Câu chuyện của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'cong-dong/': 'Cộng đồng',
+    'khong-gian/cau-chuyen/': 'Câu chuyện của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'phap-lanh/': 'Pháp Lành', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'cong-dong/': 'Cộng đồng',
     'cong-dong/bai': 'Hoạt động', 'dat-lich/': 'Đặt lịch', 'dang-ky/': 'Đăng ký thành viên', 'tim-kiem/': 'Tìm kiếm', 'quan-tri/': 'Quản trị',
     'nhan-y-dao/nhan-dao/': 'Nhân Đạo', 'nhan-y-dao/y-thuat/': 'Y Thuật', 'nhan-y-dao/y-hanh/': 'Y Hành', 'nhan-y-dao/tu-duong/': 'Tu Dưỡng',
     'nhan-y-dao/y-duc/': 'Y Đức', 'nhan-y-dao/nghien-cuu/': 'Nghiên cứu',
@@ -191,7 +194,7 @@ def khu_cua(ten):
 
 KHONG_CHI_MUC = {'quan-tri.html', 'cong-dong/bai.html', 'tim-kiem.html'}
 # Trang chờ hoàn thiện: không đưa vào sitemap, báo máy tìm kiếm chưa lập chỉ mục (Nhân Y Đạo, 04/12/2026)
-CHO_HOAN_THIEN = {'y-dao/nhan-dao.html'}  # 5 chuyên mục kia đã có lời giới thiệu Thầy duyệt 04/12/2026
+CHO_HOAN_THIEN = {'y-dao/nhan-dao.html', 'phap-lanh.html'}  # Pháp Lành: chờ Thầy duyệt thiết kế (05/12/2026)  # 5 chuyên mục kia đã có lời giới thiệu Thầy duyệt 04/12/2026
 KHONG_CHI_MUC |= CHO_HOAN_THIEN
 
 
@@ -826,7 +829,7 @@ CANH = [
     ('Vận động dưỡng sinh', 'Trụ cột 2', 'bang-day.jpg', 'Yoga trị liệu, khí công, điều hòa hơi thở. Vận động vừa sức để thân thể mềm mại và linh hoạt.', 'thuc-hanh.html', 'Xem lớp thực hành →'),
     ('Ăn uống cân bằng', 'Trụ cột 3', 'ban-tay.jpg', 'Ăn thuận tự nhiên, hiểu âm dương trong thực phẩm, xây thói quen ăn uống hợp với thể trạng mình.', 'tinh-thuc/triet-ly.html', 'Tìm hiểu thêm →'),
     ('Trị liệu YHCT', 'Trụ cột 4', 'cham-soc-vai.jpg', 'Xoa bóp, bấm huyệt, châm cứu trong phạm vi chuyên môn, tác động cột sống, massage trị liệu.', 'thuc-hanh.html#dat-lich', 'Đặt lịch chăm sóc →'),
-    ('108 Pháp Lành', 'Sắp ra mắt', 'nguyen-cau.jpg', 'Một trăm lẻ tám pháp nhỏ để tự chăm sóc thân và tâm mỗi ngày. Đang được biên soạn và duyệt từng pháp.', 'dang-ky.html', 'Đăng ký để nhận tin →'),
+    ('108 Pháp Lành', 'Sắp ra mắt', 'nguyen-cau.jpg', 'Một trăm lẻ tám pháp nhỏ để tự chăm sóc thân và tâm mỗi ngày. Đang được biên soạn và duyệt từng pháp.', 'phap-lanh.html', 'Xem Thế giới Pháp Lành →'),
 ]
 VI_TRI = [(50, 19), (76.8, 34.5), (76.8, 65.5), (50, 81), (23.2, 65.5), (23.2, 34.5)]
 
@@ -1855,8 +1858,7 @@ KG_CUA = [('ve-nha.html', 'Về nhà', 'Tám cánh cổng, một phút thở, n�
           ('tinh-thuc/mot-ngay.html', 'Thực hành mỗi ngày', 'Việc nhỏ buổi sáng, trưa, tối.'),
           ('tinh-thuc/thu-vien.html', 'Tri thức sức khỏe', 'Bài viết, tài liệu, học dần.'),
           ('cham-soc.html', 'Chăm sóc sức khỏe', 'Dịch vụ, phương pháp, đặt lịch.'),
-          ('hanh-trinh.html', 'Câu chuyện của tôi', 'Hành trình của Nguyễn Quý Nhơn.'),
-          ('', '108 Pháp lành', 'Sắp ra mắt.')]
+          ('hanh-trinh.html', 'Câu chuyện của tôi', 'Hành trình của Nguyễn Quý Nhơn.')]
 KG_CUA_KHOI = f'''<section class="muc dai-phu kg-cua"><div class="khung">
   {tieu_muc('KG', 'Không gian', 'Các cửa khác', 'Mỗi cửa một việc nhỏ để hiểu mình, chăm sóc mình.', lop='chu-vua', sen=False)}
   <div class="kg-cua__luoi">{''.join((f'<a class="kg-cua__the hien-dan" href="{h}">' if h else '<div class="kg-cua__the kg-cua__the--cho hien-dan">') + f'<b>{t}</b><span>{m}</span>' + ('</a>' if h else '</div>') for h, t, m in KG_CUA)}</div>
@@ -2016,6 +2018,17 @@ tim_kiem = '''
 <script src="assets/tim-kiem.js" defer></script>
 '''
 
+# ---------- Thế giới Pháp Lành (mục menu riêng từ 05/12/2026) ----------
+# Trang tạm trong lúc thiết kế (giai đoạn A–E chờ Thầy duyệt). Chưa đăng pháp nào; không lập chỉ mục.
+phap_lanh = f'''
+{chuong_dau('·', 'Thế giới Pháp Lành', '108 Pháp Lành', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức', 'Nơi bạn tìm thấy những phương pháp chăm sóc bản thân, thực hành mỗi ngày và nuôi dưỡng sức khỏe tỉnh thức.')}
+<section class="muc"><div class="khung tt-doc hien-dan" style="text-align:center">
+  <p>Thế giới Pháp Lành đang được thiết kế và biên soạn. Mỗi pháp sẽ được tôi đọc, thực hành và duyệt trước khi đăng.</p>
+  <span class="nhan-bs">Đang biên soạn</span>
+  <p class="mo" style="margin-top:28px">Trong lúc chờ, mời bạn dừng lại một phút ở <a href="ve-nha.html">Về nhà</a>, hoặc <a href="dang-ky.html">đăng ký thành viên</a> để nhận tin khi Pháp Lành ra mắt.</p>
+</div></section>
+'''
+
 PAGES = [
     ('hanh-trinh.html', 'Hành trình của Quý Nhơn · Đức Nghiêm Trí', 'Hành trình của Quý Nhơn (Đức Nghiêm Trí): từ người kỹ sư từng bị đau bệnh đến người thực hành và chia sẻ Sức khỏe Tỉnh thức.', hanh_trinh, ''),
     ('index.html', 'Đức Nghiêm Trí · Sức khỏe tỉnh thức Việt', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí): hơn 7 năm thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', home, ''),
@@ -2026,6 +2039,7 @@ PAGES = [
     ('tinh-thuc/mot-ngay.html', 'Một ngày tỉnh thức · Tự chăm sóc tại nhà · Đức Nghiêm Trí', 'Những việc nhỏ buổi sáng, trưa, tối để chủ động chăm sóc sức khỏe tại nhà: hơi thở, vận động nhẹ, ăn chậm, nghỉ ngơi.', mot_ngay, '../'),
     ('tinh-thuc/thu-vien.html', 'Thư viện tỉnh thức · Sức khỏe tự nhiên · Đức Nghiêm Trí', 'Bài viết, bài thiền, sách và tài liệu về sức khỏe tự nhiên, Yoga trị liệu, dưỡng sinh, Y học cổ truyền, thiền và hơi thở. Học dần, đọc lâu.', thu_vien, '../'),
     ('tinh-thuc/loi-cam-ket.html', 'Lời cam kết của Quý Nhơn · Đức Nghiêm Trí', 'Năm nguyên tắc: trung thực, tôn trọng khoa học và y đạo, không tạo lệ thuộc, không thay thế y khoa, lấy con người làm gốc.', loi_cam_ket, '../'),
+    ('phap-lanh.html', 'Thế giới Pháp Lành · 108 Pháp Lành · Đức Nghiêm Trí', 'Thế giới Pháp Lành: nơi tìm phương pháp chăm sóc bản thân, thực hành mỗi ngày và nuôi dưỡng sức khỏe tỉnh thức. Đang biên soạn.', phap_lanh, ''),
     ('y-dao.html', 'Nhân Y Đạo · Y thuật, y đức và tu dưỡng · Đức Nghiêm Trí', 'Nhân Y Đạo: lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành. Tri thức Y học cổ truyền, thực hành chăm sóc an toàn, y đức và tu dưỡng.', y_dao, ''),
 ] + [(h, f'{t} · Nhân Y Đạo · Đức Nghiêm Trí', f'{t}: {p.lower()}. Chuyên mục Nhân Y Đạo của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', nyd_trang_con(i), '../')
      for i, (s, t, p, h, _) in enumerate(NYD_CM)] + [
