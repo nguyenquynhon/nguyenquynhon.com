@@ -28,7 +28,7 @@ ANH_OG = {'y-dao.html': 'cham-soc-vai.jpg', 'tinh-thuc.html': 'chap-tay.jpg', 't
 # Đường dẫn "breadcrumb" cho máy tìm kiếm
 TEN_SEO = {'tinh-thuc.html': 'Tỉnh Thức', 'tinh-thuc/triet-ly.html': 'Triết lý', 'tinh-thuc/den-minh-tam.html': 'Đèn Minh Tâm',
             'tinh-thuc/mot-ngay.html': 'Một ngày tỉnh thức', 'tinh-thuc/thu-vien.html': 'Thư viện tỉnh thức', 'tinh-thuc/loi-cam-ket.html': 'Lời cam kết'}
-GPHN = '802/QNG-GPHN'
+GPHN = '000802/QNG-GPHN'  # đúng số trên giấy phép (Thầy đồng ý 05/12/2026)
 
 # Menu chính: 4 khu vực (Thầy duyệt phương án tổng thể 04/12/2026, 22:23).
 # Không Gian mở bằng cửa Tỉnh thức; Về nhà và các trang Tỉnh thức nằm trong Không Gian.
@@ -1144,12 +1144,12 @@ PP = [('Y học cổ truyền Việt Nam', 'Âm dương, ngũ hành, tạng ph�
       ('Ayurveda', 'Dosha, dinh dưỡng và lối sống theo Ayurveda, Marma và chăm sóc cơ thể.', ''),
       ('Khí công · Thiền · Hơi thở', 'Nền tảng để thân tâm lắng dịu, nghe được tín hiệu của cơ thể.', ''),
       ('Reiki · Năng lượng bàn tay', 'Thực hành nhẹ nhàng để thư giãn. Hỗ trợ thư giãn, không thay thế điều trị.', 'tam-linh')]
-BANG = [f'Giấy phép hành nghề khám bệnh, chữa bệnh số 000{GPHN}, Sở Y tế Quảng Ngãi, chức danh Y sỹ, phạm vi Y học cổ truyền',
+BANG = [f'Giấy phép hành nghề khám bệnh, chữa bệnh số {GPHN}, Sở Y tế Quảng Ngãi, chức danh Y sỹ, phạm vi Y học cổ truyền',
         'Chứng chỉ đào tạo Chăm sóc sức khỏe cộng đồng bằng Tác động cột sống, Trường Trung cấp Y Dược Tuệ Tĩnh Hà Nội (6 tháng, 2022)',
         'Hội viên Hội Đông y thành phố Quảng Ngãi',
         'Chứng nhận đào tạo Giáo viên Yoga Việt Nam, Học viện Yoga Việt Nam (2020)',
         'Chứng nhận tập huấn người hướng dẫn tập luyện Yoga, Liên đoàn Yoga Việt Nam (2022)',
-        'Chứng nhận quốc tế Naturopathy, Kinesiology (2025) và Ayurveda (2026)',
+        'Chứng nhận quốc tế (học trực tuyến) Naturopathy, Kinesiology (2025) và Ayurveda (2026)',
         '<a href="chung-nhan.html">Xem ảnh bằng cấp và chứng nhận →</a>']
 
 # ================= BẰNG CẤP VÀ CHỨNG NHẬN (Thầy gửi ảnh 05/12/2026) =================
@@ -1169,12 +1169,12 @@ CHUNG_NHAN = [
          'Xếp loại Xuất sắc. Số 368/CN-YOGAVN.'),
         ('yoga-lien-doan', 'Chứng nhận tập huấn', 'Tập huấn chuyên môn thể thao đối với người hướng dẫn tập luyện, môn Yoga', 'Liên đoàn Yoga Việt Nam · Hà Nội, 21/11/2022',
          'Khóa tập huấn từ 22/10/2022 đến 20/11/2022. Quyết định số 86/QĐ-LĐYVN.')]),
-    ('04', 'Chứng nhận quốc tế', 'Học thêm để hiểu cơ thể từ nhiều góc nhìn. Đây là chứng nhận học tập, không phải giấy phép hành nghề.', [
-        ('naturopathy', 'Chứng nhận quốc tế', 'Naturopathy Certification', 'Cấp ngày 14/09/2025 · Số 25-13974',
+    ('04', 'Chứng nhận quốc tế', 'Học trực tuyến để hiểu cơ thể từ nhiều góc nhìn. Đây là chứng nhận học tập, không phải giấy phép hành nghề.', [
+        ('naturopathy', 'Học trực tuyến', 'Naturopathy Certification', 'Cấp ngày 14/09/2025 · Số 25-13974',
          'Chăm sóc sức khỏe tự nhiên: dinh dưỡng, lối sống, vận động và nghỉ ngơi.'),
-        ('kinesiology', 'Chứng nhận quốc tế', 'Kinesiology Certification', 'Cấp ngày 14/09/2025 · Số 25-13980',
+        ('kinesiology', 'Học trực tuyến', 'Kinesiology Certification', 'Cấp ngày 14/09/2025 · Số 25-13980',
          'Quan sát vận động, mối liên hệ giữa cơ, khớp, tư thế và chức năng.'),
-        ('ayurveda', 'Chứng nhận quốc tế', 'Ayurvedic Practitioner Certification', 'Cấp ngày 23/08/2026 · Số 26-24952',
+        ('ayurveda', 'Học trực tuyến', 'Ayurvedic Practitioner Certification', 'Cấp ngày 23/08/2026 · Số 26-24952',
          'Y học cổ truyền Ấn Độ: Dosha, dinh dưỡng và lối sống, Marma.')]),
     ('05', 'Trước khi đến với Y đạo', 'Tôi từng học và làm nghề kỹ thuật.', [
         ('ky-su', 'Bằng đại học', 'Bằng tốt nghiệp Đại học, danh hiệu Kỹ sư', 'Trường Đại học Sư phạm Kỹ thuật TP.HCM · 2009',
