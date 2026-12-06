@@ -236,7 +236,7 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
 <header class="dau{'' if ten == 'index.html' else ' luon-nen'}">
   <div class="khung">
     {nut_ve_lai(ten, goc) or f'''<a class="thuonghieu" href="{goc}index.html" aria-label="Đức Nghiêm Trí, về trang chủ">
-      <img src="{goc}assets/hoa-huong-duong-tinh-thuc-96.png" alt="" width="40" height="40">
+      <img src="{goc}assets/hoi-tho-tinh-thuc-96.png" alt="" width="40" height="40">
       <span><b>Đức Nghiêm Trí</b></span>
     </a>'''}
     <nav aria-label="Menu chính" class="phai">
@@ -258,7 +258,7 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
     <p class="chan2__cau">Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</p>
     <div class="chan2__luoi">
       <div class="chan2__ten">
-        <b><img src="{goc}assets/hoa-huong-duong-tinh-thuc-96.png" alt="" width="34" height="34">Đức Nghiêm Trí</b>
+        <b><img src="{goc}assets/hoi-tho-tinh-thuc-96.png" alt="" width="34" height="34">Đức Nghiêm Trí</b>
         <small>Sức khỏe Tỉnh thức Việt · Nguyễn Quý Nhơn</small>
       </div>
       <div>
@@ -857,7 +857,7 @@ def banh_xe():
     return f'''<div class="banh-xe hien-dan" data-banh-xe="#chi-tiet-canh">
     {BANH_XE_NEN}
     <span class="mat-troi-tren" aria-hidden="true"></span><span class="mat-trang-duoi" aria-hidden="true"></span>
-    <img class="tam-sen" src="assets/hoa-huong-duong-tinh-thuc-160.png" alt="">
+    <img class="tam-sen" src="assets/hoi-tho-tinh-thuc-160.png" alt="">
     {canh}
   </div>'''
 
@@ -899,7 +899,7 @@ def the_dien():
 
 
 def bia_sach(goc=''):
-    return f'<div class="bia-sach" aria-hidden="true"><small>NGUYỄN QUÝ NHƠN</small><b>Âm dương<br>Yoga trị liệu<br>ứng dụng</b><img src="{goc}assets/hoa-huong-duong-tinh-thuc-160.png" alt=""></div>'
+    return f'<div class="bia-sach" aria-hidden="true"><small>NGUYỄN QUÝ NHƠN</small><b>Âm dương<br>Yoga trị liệu<br>ứng dụng</b><img src="{goc}assets/hoi-tho-tinh-thuc-160.png" alt=""></div>'
 
 
 def canh_ve_nha_tc():
@@ -952,7 +952,7 @@ home = f'''
 
 <section class="chuong" id="khong-gian" aria-labelledby="chuong-02" data-chuong>
   <div class="chuong__dau">
-    <span class="chuong__hoa" aria-hidden="true"><i></i><b></b><img src="assets/hoa-huong-duong-tinh-thuc-96.png" alt="" width="34" height="34"><b></b><i></i></span>
+    <span class="chuong__hoa" aria-hidden="true"><i></i><b></b><img src="assets/hoi-tho-tinh-thuc-96.png" alt="" width="34" height="34"><b></b><i></i></span>
     <p class="chuong__dan">Thắp đèn Minh Tâm quay về Chân Tánh.</p>
   </div>
   <div class="chuong__giua">
@@ -1236,7 +1236,7 @@ def chuong_dau(so, nhan, ten, dan, phu, goc=''):
     """Màn mở đầu trang con, cùng kiểu màn chương Minh Tâm; tên là H1 duy nhất của trang."""
     return f'''<section class="chuong chuong--dau" aria-labelledby="h1-trang" data-chuong>
   <div class="chuong__dau">
-    <span class="chuong__hoa" aria-hidden="true"><i></i><b></b><img src="{goc}assets/hoa-huong-duong-tinh-thuc-96.png" alt="" width="34" height="34"><b></b><i></i></span>
+    <span class="chuong__hoa" aria-hidden="true"><i></i><b></b><img src="{goc}assets/hoi-tho-tinh-thuc-96.png" alt="" width="34" height="34"><b></b><i></i></span>
     <p class="chuong__dan">{dan}</p>
   </div>
   <div class="chuong__giua">
