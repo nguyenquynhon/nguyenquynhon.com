@@ -707,3 +707,12 @@ document.querySelectorAll('[data-it-nhat-mot]').forEach((nhom) => {
   const kt = () => o[0].setCustomValidity(o.some((x) => x.checked) ? '' : 'Bạn chọn ít nhất một mối quan tâm nhé.');
   o.forEach((x) => x.addEventListener('change', kt)); kt();
 });
+
+/* Nút "Chép số" (số tài khoản Đèn Minh Tâm) */
+document.addEventListener('click', function (e) {
+  var n = e.target.closest && e.target.closest('[data-chep]');
+  if (!n) return;
+  var g = n.getAttribute('data-chep'), cu = n.textContent;
+  function xong(ok) { n.textContent = ok ? 'Đã chép' : 'Chép tay giúp'; setTimeout(function () { n.textContent = cu; }, 1800); }
+  try { navigator.clipboard.writeText(g).then(function () { xong(true); }, function () { xong(false); }); } catch (_) { xong(false); }
+});

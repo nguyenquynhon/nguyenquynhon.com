@@ -1468,7 +1468,16 @@ def thap_den_mt():
   {tieu_muc('·', 'Câu hỏi tự vấn', 'Câu hỏi tự vấn', lop='chu-vua', sen=False)}
   <ul class="tt-hoi-ds hien-dan">{''.join(f'<li>{x}</li>' for x in TDMT_HOI)}</ul>
   <div class="cc-trich hien-dan"><p>Thắp một ngọn đèn không làm thế giới hết bóng tối. Nhưng nó giúp ta nhìn rõ hơn con đường mình đang đi.</p><cite>THÔNG ĐIỆP MINH TÂM</cite></div>
-  <div class="tt-an-toan hien-dan" id="dong-gop-minh-tam"><b>Đóng góp tùy tâm</b><p>Thực hành Thắp đèn Minh Tâm là bằng sự đóng góp tuỳ tâm để duy trì trang web - chương trình phụng sự cộng đồng ĐỨC NGHIÊM TRÍ.</p><p class="mo" style="margin:0">Thông tin nhận đóng góp đang được hoàn thiện. Bạn muốn góp tâm, xin nhắn Zalo <a href="{ZALO}" target="_blank" rel="noopener">0915.472.315</a>.</p></div>
+  <div class="tt-an-toan hien-dan" id="dong-gop-minh-tam"><b>Đóng góp tùy tâm</b><p>Thực hành Thắp đèn Minh Tâm là bằng sự đóng góp tuỳ tâm để duy trì trang web - chương trình phụng sự cộng đồng ĐỨC NGHIÊM TRÍ.</p><div class="mt-tk">
+    <img class="mt-tk__qr" src="../assets/img/minh-tam-vietqr.svg" alt="Mã VietQR tài khoản MB Bank 34175117686688, Nguyen Quy Nhon, nội dung Thap den Minh Tam" width="264" height="264" loading="lazy">
+    <dl class="mt-tk__ds">
+      <div><dt>Ngân hàng</dt><dd>MB Bank (Ngân hàng Quân đội)</dd></div>
+      <div><dt>Số tài khoản</dt><dd><b>34175117686688</b> <button type="button" class="mt-tk__chep" data-chep="34175117686688">Chép số</button></dd></div>
+      <div><dt>Chủ tài khoản</dt><dd>NGUYEN QUY NHON</dd></div>
+      <div><dt>Nội dung gợi ý</dt><dd>Thap den Minh Tam</dd></div>
+    </dl>
+  </div>
+  <p class="mo" style="margin:14px 0 0">Quét mã bằng ứng dụng ngân hàng, số tiền tùy tâm. Đây là tài khoản riêng cho Đèn Minh Tâm, tách với học phí khóa học. Web không thu tiền trực tuyến và không lưu thông tin chuyển khoản. Cần hỏi thêm, xin nhắn Zalo <a href="{ZALO}" target="_blank" rel="noopener">0915.472.315</a>.</p></div>
 </div></section>
 """
 

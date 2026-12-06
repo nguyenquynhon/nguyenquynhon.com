@@ -1810,3 +1810,14 @@ body:not(.pl-trang):not(.hv-trang)::before{content:"";position:fixed;z-index:-1;
 .yn-nhac li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 12px;border:1px solid var(--soi-vang);border-radius:16px}
 .yn-khau{text-align:center;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--mo);margin-top:14px}
 @media(max-width:760px){.yn-mo{grid-template-columns:1fr}.yn-logo img{max-width:240px}.yn-bon{grid-template-columns:1fr}.yn-nhac{grid-template-columns:1fr}}
+/* ===== Tài khoản Đèn Minh Tâm (06/12/2026) ===== */
+.mt-tk{display:flex;gap:22px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.mt-tk__qr{flex:none;width:200px;height:200px;border-radius:14px;background:#fff;padding:6px}
+.mt-tk__ds{margin:0;display:grid;gap:10px;flex:1;min-width:220px}
+.mt-tk__ds div{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:baseline}
+.mt-tk__ds dt{font-size:13px;color:var(--mo);letter-spacing:.03em}
+.mt-tk__ds dd{margin:0;color:var(--chu)}
+.mt-tk__ds dd b{font-weight:600;font-size:19px;letter-spacing:.05em;font-variant-numeric:lining-nums tabular-nums;color:var(--vang-2)}
+.mt-tk__chep{margin-left:8px;padding:4px 12px;border:1px solid var(--soi-vang);border-radius:999px;background:transparent;color:var(--vang);font-size:12.5px;cursor:pointer}
+.mt-tk__chep:hover{border-color:var(--vang)}
+@media(max-width:560px){.mt-tk{justify-content:center}.mt-tk__ds div{grid-template-columns:1fr;gap:2px}}
