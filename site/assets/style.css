@@ -88,7 +88,7 @@ p{margin:0 0 1em}
 .hoa-sen-nho::after{transform:scaleX(-1)}
 .tieu-muc.trai .hoa-sen-nho{justify-content:flex-start}
 
-.muc{position:relative;padding:clamp(80px,11vw,140px) 0}
+.muc{position:relative;padding:clamp(48px,6.5vw,88px) 0}
 .muc.dai-phu{background:var(--nen-2)}
 .vach-doc{width:1px;height:70px;margin:0 auto;background:linear-gradient(var(--vang),transparent)}
 
@@ -219,7 +219,7 @@ p{margin:0 0 1em}
 .the-dien__chu small{display:block;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:#8A6420}
 .the-dien__chu b{display:block;font:600 21px/1.2 var(--serif);margin-top:6px}
 .the-dien__chu p{font-size:13.5px;line-height:1.55;margin:8px 0 0;color:#4C3A1C}
-.cau-noi{text-align:center;padding:56px 20px;font:italic 400 clamp(22px,3vw,32px)/1.4 var(--serif);color:var(--vang-2);border-block:1px solid var(--soi)}
+.cau-noi{text-align:center;padding:clamp(30px,4vw,48px) 20px;font:italic 400 clamp(22px,3vw,32px)/1.4 var(--serif);color:var(--vang-2);border-block:1px solid var(--soi)}
 
 /* ===== Thẻ chung ===== */
 .the{position:relative;display:block;padding:28px;border-radius:14px;border:1px solid var(--soi);background:linear-gradient(180deg,rgba(18,48,41,.55),rgba(11,24,23,.7));color:var(--chu);text-decoration:none;transition:border-color .25s,transform .25s}
@@ -738,7 +738,7 @@ a.the:hover{border-color:var(--soi-vang);transform:translateY(-3px);color:var(--
 .chuong__phu{font-size:clamp(16px,1.6vw,21px)}
 .chuong .so-muc{font-size:12px}
 @media (max-width:640px){.chuong__hoa i{width:48px}.chuong .so-muc{font-size:11px}}
-#loi-mo{padding-bottom:calc(clamp(80px,11vw,140px) + 50px)}
+#loi-mo{padding-bottom:clamp(28px,4vw,56px)}
 
 /* ===== Giảm phát sáng (Thầy chốt 03/12/2026: không hiệu ứng phát sáng quá mức) ===== */
 .bia-anh__den .tia{display:none}
@@ -921,7 +921,7 @@ a.the:hover{border-color:var(--soi-vang);transform:translateY(-3px);color:var(--
 .chuong{min-height:72svh}
 .chuong__ten{font-size:clamp(44px,8vw,112px)}
 @media (max-width:760px){
-  .muc{padding:52px 0}
+  .muc{padding:34px 0}
   .bia-g__chu{padding-bottom:36px}
   #loi-mo{padding-top:28px}
   .chuong{min-height:0;padding:64px 20px 84px}
@@ -1669,7 +1669,7 @@ body.pl-trang main .pl-ph__nhom a{color:var(--m);font-weight:600;text-decoration
 @media(max-width:760px){.bt-dai ol{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:4px;padding-bottom:4px}.bt-dai li{flex:0 0 84px;scroll-snap-align:start}
   .tt-cam-ket li{padding-left:64px}.tt-cam-ket li::before{display:none}.tt-cam-ket .bt-ck{left:0;width:44px;height:44px}}
 /* ===== Dải phân cách giữa các phần (06/12/2026, học bố cục Hưng Long, tự vẽ lại) ===== */
-.phan-cach{position:relative;overflow:hidden;text-align:center;padding:clamp(44px,6.5vw,84px) 22px;background:#0a1112;border-block:1px solid rgba(225,182,91,.08)}
+.phan-cach{position:relative;overflow:hidden;text-align:center;padding:clamp(28px,4vw,52px) 22px;background:#0a1112;border-block:1px solid rgba(225,182,91,.08)}
 .phan-cach::before,.phan-cach::after{content:"";position:absolute;width:clamp(150px,20vw,260px);aspect-ratio:1;background:url(hoi-van.svg) 0 0/64px;opacity:.14;pointer-events:none}
 .phan-cach::before{left:-30px;top:-40px;-webkit-mask:radial-gradient(circle at 30% 30%,#000 20%,transparent 70%);mask:radial-gradient(circle at 30% 30%,#000 20%,transparent 70%)}
 .phan-cach::after{right:-30px;bottom:-40px;-webkit-mask:radial-gradient(circle at 70% 70%,#000 20%,transparent 70%);mask:radial-gradient(circle at 70% 70%,#000 20%,transparent 70%)}
@@ -1877,8 +1877,8 @@ body.pl-trang main .pl-ph__nhom a{color:var(--m);font-weight:600;text-decoration
 .the-cong.chon{border-color:var(--vang)}
 
 /* ===== ĐỒNG BỘ TOÀN WEB (06/12/2026, Thầy): một bộ màu nền tối, logo âm bản chìm, khoảng trống chung, nút đang chọn màu vàng ===== */
-:root{--khoang:clamp(64px,8.5vw,112px);--chon-nen:linear-gradient(180deg,#F6D98C,#E1B65B);--chon-chu:#1D1606}
-@media(max-width:760px){:root{--khoang:52px}}
+:root{--khoang:clamp(40px,5.5vw,72px);--chon-nen:linear-gradient(180deg,#F6D98C,#E1B65B);--chon-chu:#1D1606}
+@media(max-width:760px){:root{--khoang:34px}}
 .muc,body.pl-trang .pl-band,.pl-band{padding-block:var(--khoang)}
 .muc[style*="padding-top:0"]{padding-top:0}
 /* Nút, thẻ, cánh cổng: rê chuột chỉ sáng viền nhẹ; ĐANG CHỌN (đang ở trang đó, đang bật) hoặc ĐANG BẤM = nền vàng, chữ đậm tối */
@@ -2224,3 +2224,7 @@ details[open] .dx-mo{transform:rotate(45deg)}
 /* Câu chuyện của tôi trên trang Không gian */
 .kg-cc{text-align:center}
 .kg-cc__trich{margin:6px auto 22px;max-width:560px;font:italic 400 clamp(22px,3.4vw,30px)/1.4 var(--serif);color:#E9DCC0;border:0;padding:0}
+
+/* Thầy 06/12/2026: khoảng cách các khối gần hơn; ô bông sen trên tranh Lời Nguyện không cần viền chạm */
+.ln-bia .bia-tranh__o{border:0!important;box-shadow:none!important;background:none!important}
+.ln-bia .ln-tho{text-transform:uppercase;letter-spacing:.12em}
