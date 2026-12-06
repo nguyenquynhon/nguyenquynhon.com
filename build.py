@@ -1198,6 +1198,15 @@ LM_O = [('tinh-thuc/den-minh-tam.html', 'Thắp đèn Minh tâm', 2.4, 57.8, 47.
         ('giai-ma.html', 'Giải mã Đức Nghiêm Trí', 51, 70.8, 46.7, 12),
         ('phap-lanh.html', '108 Pháp Lành tu tập', 2.4, 84.1, 95.2, 10.3)]
 
+# Tranh "01 · Lời mở · Hiểu mình · Biết chăm sóc · Sống tỉnh thức" (Thầy gửi 06/12/2026): thay đoạn chữ giới thiệu + 3 trụ (cả điện thoại).
+# Logo cũ + "Tinh" thiếu dấu đã đổi sang hoa hướng dương (anh-goc/bia/sua_chu_hieu_minh.py). 3 thẻ + ảnh Thầy là nút.
+LM_HM_O = [('hanh-trinh.html', 'Nguyễn Quý Nhơn · Đọc hành trình của tôi', 0, 12, 30, 30),
+           ('ve-nha.html', 'Hiểu mình · Về nhà, thở và tự soi', 6.6, 43, 27, 36),
+           ('phap-lanh.html', 'Biết chăm sóc · Thế giới Pháp Lành', 36, 43, 28, 36),
+           ('tinh-thuc/mot-ngay.html', 'Sống tỉnh thức · Một ngày tỉnh thức', 65.3, 43, 28, 36)]
+LM_HM_BIA = bia_tranh('hieu-minh', 'Tranh Lời mở: Nguyễn Quý Nhơn, pháp danh Đức Nghiêm Trí, áo blouse trắng giữa núi rừng lúc bình minh. Qua hơn bảy năm học tập và thực hành Y học cổ truyền, Yoga trị liệu cùng các phương pháp chăm sóc sức khỏe tự nhiên, đồng hành cùng hơn 1.000 người, tôi nhận ra rằng: sức khỏe bền vững bắt đầu từ sự hiểu biết và ý thức chăm sóc chính mình. Ba thẻ: Hiểu mình (hiểu cơ thể, cảm xúc, thói quen và những nhu cầu thật sự của bản thân), Biết chăm sóc (có kiến thức và phương pháp phù hợp để chủ động chăm sóc sức khỏe), Sống tỉnh thức (biết sống chậm lại, lắng nghe, cân bằng và có trách nhiệm với sức khỏe, cuộc sống)',
+                      'Lời mở · Hiểu mình · Biết chăm sóc · Sống tỉnh thức', vung=LM_HM_O, the='h2', ma='loi-mo-tieu-de', lop='lm-hm-bia', ca_tranh=True)
+
 # Icon cho 5 thẻ chủ đề bản điện thoại (Thầy, 06/12/2026: "thay các dòng chữ thành icon sinh động")
 LM_ICON = {'tinh-thuc/den-minh-tam.html': ('den', bt('den', 'bt')),
            'hoi-tho.html': ('tho', bt('tho', 'bt')),
@@ -1314,17 +1323,11 @@ home = f'''
 {THAP_DEN}
 
 <section class="muc hoa-van loi-mo-tranh" id="loi-mo" aria-labelledby="loi-mo-tieu-de">
-  {bia_tranh('loi-mo', 'Tranh Lời mở: góc thiền bên rặng tre với ấm trà, sách và ngọn đèn hoa sen, núi rừng lúc bình minh; năm thẻ chủ đề Thắp đèn Minh tâm, Hơi thở tỉnh thức, Ý nghĩa logo Thức tỉnh, Giải mã Đức Nghiêm Trí, 108 Pháp Lành tu tập', 'Lời mở · Hiểu mình · Biết chăm sóc · Sống tỉnh thức',
+  {LM_HM_BIA}
+  {bia_tranh('loi-mo', 'Tranh Lời mở: góc thiền bên rặng tre với ấm trà, sách và ngọn đèn hoa sen, núi rừng lúc bình minh; năm thẻ chủ đề Thắp đèn Minh tâm, Hơi thở tỉnh thức, Ý nghĩa logo Thức tỉnh, Giải mã Đức Nghiêm Trí, 108 Pháp Lành tu tập', 'Cùng lan tỏa các ý niệm lành',
     vung=[(h, t, x, y, w, c) for h, t, x, y, w, c in LM_O if h],
-    them='''<p class="mo loi-mo__dan">Tôi là <strong>Nguyễn Quý Nhơn</strong>, pháp danh <strong>Đức Nghiêm Trí</strong>. Qua hơn bảy năm học tập và thực hành <strong>Y học cổ truyền</strong>, <strong>Yoga trị liệu</strong> cùng các phương pháp <strong>chăm sóc sức khỏe tự nhiên</strong>, đồng hành cùng hơn 1.000 người, tôi nhận ra rằng: sức khỏe bền vững bắt đầu từ sự hiểu biết và ý thức chăm sóc chính mình.</p>
-      <ul class="ba-tru">
-        <li><b>Hiểu mình</b><span>Hiểu cơ thể, cảm xúc, thói quen và những nhu cầu thật sự của bản thân.</span></li>
-        <li><b>Biết chăm sóc</b><span>Có kiến thức và phương pháp phù hợp để chủ động chăm sóc sức khỏe.</span></li>
-        <li><b>Sống tỉnh thức</b><span>Biết sống chậm lại, lắng nghe, cân bằng và có trách nhiệm với sức khỏe, cuộc sống.</span></li>
-      </ul>
-      <p class="bia-tranh__nhan">Cùng lan tỏa các ý niệm lành</p>
-      <ul class="bia-tranh__o4">''' + LM_O4 + '</ul>',
-    w=1024, h=1536, the='h2', ma='loi-mo-tieu-de', lop='bia-tranh--doc')}
+    them='<p class="bia-tranh__nhan">Cùng lan tỏa các ý niệm lành</p><ul class="bia-tranh__o4">' + LM_O4 + '</ul>',
+    w=1024, h=1536, the='h3', ma='loi-mo-y-niem', lop='bia-tranh--doc lm-o4-bia')}
   <div class="khung loi-mo">
     <figure class="khung-anh hien-dan"><picture>
       <source type="image/webp" srcset="assets/img/nguyen-quy-nhon-duc-nghiem-tri-560.webp 560w, assets/img/nguyen-quy-nhon-duc-nghiem-tri-1080.webp 1080w" sizes="(max-width: 900px) min(420px, 92vw), 44vw">

@@ -2120,3 +2120,20 @@ details[open] .dx-mo{transform:rotate(45deg)}
 .dmt-buoc li:target{background:rgba(225,182,91,.1);border-radius:10px}
 #thap-den,#y-nghia-den,#ba-anh-sang,#thuc-hanh-thap-den,#tu-van-minh-tam{scroll-margin-top:70px}
 @media (hover:none){.mt5-bia .bia-tranh__o{box-shadow:0 0 0 1.5px rgba(225,182,91,.55)}}
+/* Lời mở: tranh "Hiểu mình · Biết chăm sóc · Sống tỉnh thức" thay đoạn chữ (06/12/2026) */
+.lm-hm-bia{padding:0 20px clamp(28px,4vw,48px);background:none}
+.lm-hm-bia .bia-tranh__khung{max-width:900px}
+@media (hover:none){.lm-hm-bia .bia-tranh__o{box-shadow:0 0 0 1.5px rgba(225,182,91,.5)}}
+@media(max-width:760px){
+  .lm-hm-bia{padding:0 0 8px}
+  .lm-hm-bia .bia-tranh__khung{border-radius:20px;margin:0 14px}
+  .lm-o4-bia .bia-tranh__them{padding-top:8px}
+  .lm-o4-bia .bia-tranh__o4{grid-template-columns:1fr 1fr}
+}
+/* Tranh Lời mở cũ trùng chữ với tranh mới: chỉ giữ 5 thẻ "Cùng lan tỏa các ý niệm lành" (cả máy tính) */
+.lm-o4-bia .bia-tranh__khung{display:none}
+.lm-o4-bia .bia-tranh__them{position:static!important;width:auto;height:auto;overflow:visible;clip:auto;max-width:900px;margin:0 auto;padding:8px 18px 6px}
+.lm-o4-bia .bia-tranh__nhan{margin:8px 0 14px;text-align:center;font:600 13px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--vang)}
+.lm-o4-bia .bia-tranh__o4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.lm-o4-bia .bia-tranh__o4 a{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;border-radius:14px;border:1px solid rgba(225,182,91,.5);background:rgba(225,182,91,.07);color:var(--chu);text-decoration:none}
+.lm-o4-bia .bia-tranh__o4 a:hover{border-color:var(--vang);background:rgba(225,182,91,.14)}
