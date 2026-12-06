@@ -1628,8 +1628,14 @@ def nyd_con(c):
     return f'<li>{c}' + (' <span class="nhan">Chờ duyệt</span>' if c in NYD_CHO_DUYET else '') + '</li>'
 
 
+NYD_O = [('#ba-nen-tang', 'Triết lý Nhân Y Đạo'), ('y-dao/y-thuat.html', 'Kiến thức & Chia sẻ'), ('y-dao/y-hanh.html', 'Thực hành & Ứng dụng'), ('dong-hanh.html', 'Hoạt động & Lan tỏa')]
+
 y_dao = f'''
-{chuong_dau('·', 'Đức Nghiêm Trí', 'Nhân Y Đạo', NYD_DINH_VI, NYD_THONG_DIEP)}
+{bia_tranh('nhan-y-dao', 'Tranh Nhân Y Đạo: cối đá thuốc nam, dược liệu, sách Y học cổ truyền và hoa sen trên tảng đá giữa núi rừng lúc bình minh', 'Nhân Y Đạo',
+    vung=[(h, t, x, 58.8, w, 12.4) for (h, t), x, w in zip(NYD_O, (7.5, 28.8, 50.5, 73.8), (17.5, 20.4, 21.3, 19.6))],
+    them='<p class="bia-tranh__dan">Ấn nhân · Hành y · Dưỡng đạo. Con đường kết hợp giữa lòng nhân, tri thức y học và đạo sống tỉnh thức, hướng đến chăm sóc sức khỏe toàn diện, tự nhiên và bền vững.</p>'
+         + '<ul class="bia-tranh__o4">' + ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NYD_O) + '</ul>'
+         + '<div class="bia-tranh__ghi"><b>Giá trị của Nhân Y Đạo</b><ul class="bia-tranh__gt"><li>Lấy con người làm trung tâm.</li><li>Kết hợp y học cổ truyền và phương pháp tự nhiên.</li><li>Nuôi dưỡng thân – tâm – trí hài hòa, sống khỏe và có ý nghĩa.</li></ul></div>')}
 {nyd_nav('', 'tq')}
 <section class="muc" id="gioi-thieu"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan">
