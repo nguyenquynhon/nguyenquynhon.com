@@ -114,11 +114,13 @@ def so_do_vong(tam, nut, lop='', goc='', mui_ten=False, nhan=''):
     n = len(nut)
     r = 39  # bán kính, % khung
     o = []
-    for i, (h, ic, t, m) in enumerate(nut):
+    for i, (h, ic, t, m, *phu) in enumerate(nut):
         g = -90 + 360 * i / n
         x, y = 50 + r * _math.cos(_math.radians(g)), 50 + r * _math.sin(_math.radians(g))
         hinh = bt(ic, 'bt') if ic in BT else f'<b class="so-do__chu">{ic}</b>'
-        o.append(f'<li style="left:{x:.2f}%;top:{y:.2f}%"><a href="{h}" data-mo="{m}"><span class="so-do__hat">{hinh}</span><span class="so-do__ten">{t}</span></a></li>')
+        the, mo = (f'a href="{h}"', 'a') if h else ('button type="button"', 'button')
+        nho = f'<small class="so-do__phu">{phu[0]}</small>' if phu else ''
+        o.append(f'<li style="left:{x:.2f}%;top:{y:.2f}%;--r:{g - 45:.0f}deg"><{the} data-mo="{m}"><span class="so-do__hat">{hinh}</span><span class="so-do__ten">{t}</span>{nho}</{mo}></li>')
     global _SO_DO_DEM
     _SO_DO_DEM += 1
     mid = f'mt-{_SO_DO_DEM}'
@@ -242,6 +244,44 @@ TEN_DUONG = {
     'nhan-y-dao/nhan-dao/': 'Nhân Đạo', 'nhan-y-dao/y-thuat/': 'Y Thuật', 'nhan-y-dao/y-hanh/': 'Y Hành', 'nhan-y-dao/tu-duong/': 'Tu Dưỡng',
     'nhan-y-dao/y-duc/': 'Y Đức', 'nhan-y-dao/nghien-cuu/': 'Nghiên cứu',
 }
+
+
+def kim_tu_thap(tang, lop=''):
+    """Sơ đồ núi / kim tự tháp (học từ mẫu pyramid): tầng trên hẹp, tầng dưới rộng.
+    tang = [(nhãn tầng, [(đường dẫn, khóa biểu tượng hoặc '_hoa', tên)])], từ ĐỈNH xuống CHÂN."""
+    n = len(tang)
+    o = []
+    for i, (nhan, ds) in enumerate(tang):
+        nut = ''.join(f'<a href="{h}">{_hat_hinh(ic, "") if ic == "_hoa" else bt(ic, "bt")}<span>{t}</span></a>' for h, ic, t in ds)
+        o.append(f'<li class="ktt__tang ktt__tang--{i + 1}" style="--i:{i};--n:{n}"><b class="ktt__nhan">{nhan}</b><div class="ktt__nut">{nut}</div></li>')
+    return f'<ol class="ktt {lop}">{"".join(o)}</ol>'
+
+
+def duong_di(nut, lop=''):
+    """Sơ đồ con đường uốn lượn (học từ mẫu timeline lượn sóng): các trạm nối bằng một đường cong.
+    nut = [(đường dẫn, khóa biểu tượng, tên, dòng nhỏ)]. Máy tính: đường ngang lượn lên xuống. Điện thoại: đường dọc lượn trái phải."""
+    n = len(nut)
+    ngang = [(100 * (i + .5) / n, 30 if i % 2 == 0 else 70) for i in range(n)]
+    doc = [(28 if i % 2 == 0 else 72, 100 * (i + .5) / n) for i in range(n)]
+
+    def cong(ds, truc):
+        d = f'M{ds[0][0]:.1f} {ds[0][1]:.1f}'
+        for (x1, y1), (x2, y2) in zip(ds, ds[1:]):
+            if truc == 'x':
+                m = (x1 + x2) / 2
+                d += f' C{m:.1f} {y1:.1f} {m:.1f} {y2:.1f} {x2:.1f} {y2:.1f}'
+            else:
+                m = (y1 + y2) / 2
+                d += f' C{x1:.1f} {m:.1f} {x2:.1f} {m:.1f} {x2:.1f} {y2:.1f}'
+        return d
+    o = ''.join(
+        f'<li style="--x:{x:.1f}%;--y:{y:.1f}%;--xd:{xd:.1f}%;--yd:{yd:.1f}%"><a href="{h}">'
+        f'<span class="so-do__hat">{bt(ic, "bt")}</span><span class="so-do__ten">{t}</span><small>{m}</small></a></li>'
+        for (h, ic, t, m), (x, y), (xd, yd) in zip(nut, ngang, doc))
+    return (f'<div class="duong-di {lop}" style="--n:{n}">'
+            f'<svg class="duong-di__ngang" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="{cong(ngang, "x")}"/></svg>'
+            f'<svg class="duong-di__doc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="{cong(doc, "y")}"/></svg>'
+            f'<ol>{o}</ol></div>')
 
 
 def cha(d):
@@ -1688,6 +1728,8 @@ bai_viet = '''
 '''
 
 
+DV_NGAN = ['Bấm huyệt', 'Châm cứu', 'Cột sống', 'Massage', 'Yoga trị liệu', 'Lối sống']
+PP_NGAN = ['YHCT', 'Yoga trị liệu', 'Naturopathy', 'Kinesiology', 'Ayurveda', 'Khí công · Thiền', 'Reiki']
 DICH_VU = [('Xoa bóp · bấm huyệt', 'Thư giãn cơ, giảm mỏi theo nguyên lý kinh lạc của Y học cổ truyền.'),
            ('Châm cứu', 'Thực hiện trong phạm vi chuyên môn được cấp phép.'),
            ('Tác động cột sống', 'Theo phương pháp Tác động cột sống Việt Nam.'),
@@ -1698,7 +1740,7 @@ DICH_VU = [('Xoa bóp · bấm huyệt', 'Thư giãn cơ, giảm mỏi theo nguy
 # Dịch vụ chăm sóc (chuyển từ trang Y Đạo cũ sang Đào tạo & Dịch vụ, 04/12/2026, nội dung giữ nguyên)
 DICH_VU_KHOI = f'''<section class="muc" id="dich-vu"><div class="khung">
   {tieu_muc('DV', 'Dịch vụ', 'Chăm sóc trực tiếp', 'Tại phòng chăm sóc sức khỏe 5/5/3 Lê Lợi, Quảng Ngãi. Lắng nghe trước, rồi mới chọn cách chăm sóc phù hợp.', lop='chu-vua', sen=False)}
-  <div class="luoi luoi-3">{''.join(f'<div class="the hien-dan">{bt(DV_BT[i - 1], "bt bt-the")}<h3>{t}</h3><p>{m}</p></div>' for i, (t, m) in enumerate(DICH_VU, 1))}</div>
+  {so_do_vong('Chăm sóc', [('', ic, ngan, f'{t}: {m}') for (t, m), ic, ngan in zip(DICH_VU, DV_BT, DV_NGAN)], 'so-do--canh', nhan='Chạm từng cách chăm sóc để xem')}
   <div class="tt-doc hien-dan"><div class="tt-an-toan"><b>Trước khi đến</b><p>Tôi không hứa chữa khỏi mọi bệnh. Với những bệnh cần can thiệp y khoa, tôi luôn khuyên bạn gặp bác sĩ chuyên khoa. Nếu bạn đang mang thai, có bệnh tim mạch, huyết áp hay vừa chấn thương, xin báo trước để tôi cân nhắc cách chăm sóc an toàn.</p></div></div>
 </div></section>
 <section class="muc dai-phu" id="dat-lich"><div class="khung hai-cot" style="align-items:start">
@@ -1711,7 +1753,7 @@ DICH_VU_KHOI = f'''<section class="muc" id="dich-vu"><div class="khung">
 </div></section>
 <section class="muc" id="phuong-phap"><div class="khung">
   {tieu_muc('DV', 'Phương pháp', 'Những phương tiện tôi sử dụng', lop='chu-vua', sen=False)}
-  <div class="luoi luoi-3">{''.join(f'<div class="the hien-dan">' + (f'<span class="nhan tam-linh" style="margin-bottom:14px">Góc nhìn văn hóa · tâm linh</span>' if k else '') + f'{bt(ic, "bt bt-the")}<h3>{t}</h3><p>{m}</p></div>' for (t, m, k), ic in zip(PP, PP_BT))}</div>
+  {so_do_vong('Phương pháp', [('', ic, ngan, f'{t}: {m}', *(['Góc nhìn văn hóa · tâm linh'] if k else [])) for (t, m, k), ic, ngan in zip(PP, PP_BT, PP_NGAN)], 'so-do--luc', nhan='Chạm từng phương pháp để xem')}
 </div></section>
 <section class="muc dai-phu" id="chuyen-mon"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan"><p class="so-muc"><b>DV</b><i></i>Học tập và giấy phép</p><h2>Nền tảng chuyên môn</h2><p class="mo">Hành nghề có giấy phép, học tập liên tục và thực hành mỗi ngày.</p></div>
@@ -2015,9 +2057,10 @@ HV_PHAP_LY = 'Chương trình giáo dục sức khỏe của Đức Nghiêm Trí
 thuc_hanh = f'''
 {HV_BIA}
 <nav class="tt-nav" aria-label="Các nhóm chương trình"><div class="khung">{''.join(f'<a href="#{NHOM_ID[n]}"><span>{i:02d}</span>{n}</a>' for i, (n, *_ ) in enumerate(NHOM, 1))}<a href="#sach"><span>05</span>Sách</a><a href="#san-pham"><span>06</span>Sản phẩm</a><a href="#dang-ky"><span>07</span>Đăng ký</a></div></nav>
-<section class="muc" style="padding-bottom:0"><div class="khung tt-doc hien-dan" style="text-align:center">
-  <p>Mỗi chương trình đều đã được tổ chức thực tế. Lịch khai giảng, học phí và hình thức học được thông báo theo từng khóa.</p>
-  <p class="mo">Muốn biết khóa gần nhất, bạn nhắn Zalo <a href="tel:0915472315">0915.472.315</a> hoặc để lại đăng ký ở cuối trang.</p>
+<section class="muc" style="padding-bottom:0"><div class="khung tt-doc" style="text-align:center;max-width:1000px">
+  <h2 class="hien-dan" style="font-size:clamp(26px,3.4vw,38px);margin:0">Bốn con đường học</h2>
+  {duong_di([(f'#{NHOM_ID[n]}', ic, TEN_NHOM.get(n, n), phu) for (n, _, phu, _), ic in zip(NHOM, ['sach', 'nguoi', 'sen', 'mat'])])}
+  <p class="mo">Mỗi chương trình đều đã tổ chức thực tế. Lịch, học phí báo theo từng khóa · Zalo <a href="tel:0915472315">0915.472.315</a></p>
   <p class="nho" style="margin-top:18px;letter-spacing:.08em;text-transform:none">{HV_PHAP_LY}</p>
 </div></section>
 {nhom_chuong_trinh()}
@@ -2504,11 +2547,12 @@ PL_HT_O = [('phap-lanh/tim.html', 'Cấp 1 · Pháp đầu tiên', 'Một pháp 
 def pl_hanh_trinh(goc):
     o = PL_HT_O
     li = lambda x, so='': f'<li><a href="{goc}{x[0]}">{f"<i>{so}</i>" if so else ""}<b>{x[1].split(" · ")[-1]}</b><span>{x[2]}</span></a></li>'
-    them = (f'<p class="bia-tranh__nhan">Biết mình đang ở đâu, đi về đâu</p><ol class="pl-ht">'
-            f'<li class="pl-ht__cap">Chân núi · Cấp 1 · Điểm khởi hành</li>{li(o[0], "1")}'
-            f'<li class="pl-ht__cap">Sườn núi · Cấp 2 · Chọn lộ trình phù hợp với mình</li>{"".join(li(x, str(i + 2)) for i, x in enumerate(o[1:6]))}'
-            f'<li class="pl-ht__cap">Đỉnh núi · Cấp 3</li>{li(o[6])}</ol>'
-            '<p class="pl-ghi giua">Các lộ trình đang được biên soạn; trong lúc chờ, mỗi chặng dẫn tới lối chăm sóc gần nhất.</p>'
+    ic = ['con-duong', 'cot-song', 'ngu', 'thien', 'van-dong', 'song-lanh', '_hoa']
+    ngan = ['Pháp đầu tiên', 'Cổ vai gáy', 'Giấc ngủ', 'Nội tâm', 'Thể lực', 'Chủ động', 'Thân – Tâm – Trí']
+    nut = [(goc + x[0], k, t) for x, k, t in zip(o, ic, ngan)]
+    them = (f'<p class="bia-tranh__nhan">Biết mình đang ở đâu, đi về đâu</p>'
+            + kim_tu_thap([('Đỉnh núi · Cấp 3', [nut[6]]), ('Sườn núi · Cấp 2', nut[1:6]), ('Chân núi · Cấp 1', [nut[0]])], 'ktt--nui')
+            + '<p class="pl-ghi giua">Các lộ trình đang được biên soạn; trong lúc chờ, mỗi chặng dẫn tới lối chăm sóc gần nhất.</p>'
             '<p class="pl-ht__ba">Thân khỏe · Tâm an · Trí sáng</p>')
     return bia_tranh('hanh-trinh', 'Tranh Hành Trình Tỉnh Thức: con đường sáng uốn từ chân núi lên đỉnh núi lúc bình minh; Cấp 1 Pháp đầu tiên, Cấp 2 năm lộ trình Chăm sóc cổ vai gáy, Nuôi dưỡng giấc ngủ, Thư giãn và cân bằng nội tâm, Nuôi dưỡng thể lực, Chăm sóc sức khỏe chủ động, Cấp 3 Hành trình Thân – Tâm – Trí; Thân khỏe, Tâm an, Trí sáng',
                      'Hành Trình Tỉnh Thức · Biết mình đang ở đâu, đi về đâu',
