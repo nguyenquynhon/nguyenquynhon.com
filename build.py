@@ -2594,8 +2594,11 @@ def pl_hanh_trinh(goc):
     ic = ['con-duong', 'cot-song', 'ngu', 'thien', 'van-dong', 'song-lanh', '_hoa']
     ngan = ['Pháp đầu tiên', 'Cổ vai gáy', 'Giấc ngủ', 'Nội tâm', 'Thể lực', 'Chủ động', 'Thân – Tâm – Trí']
     nut = [(goc + x[0], k, t) for x, k, t in zip(o, ic, ngan)]
-    them = (f'<p class="bia-tranh__nhan">Biết mình đang ở đâu, đi về đâu</p>'
-            + kim_tu_thap([('Đỉnh núi · Cấp 3', [nut[6]]), ('Sườn núi · Cấp 2', nut[1:6]), ('Chân núi · Cấp 1', [nut[0]])], 'ktt--nui')
+    # Thầy bỏ biểu đồ tháp (06/12/2026: "xấu quá"); điện thoại dùng danh sách chặng giản dị.
+    cap = ['Cấp 1'] + ['Cấp 2'] * 5 + ['Cấp 3']
+    them = (f'<p class="bia-tranh__nhan">Biết mình đang ở đâu, đi về đâu</p><ol class="yogi-ds pl-ht-ds">'
+            + ''.join(f'<li><a href="{goc}{x[0]}"><span><small>{c}</small><b>{x[1].split(" · ")[-1]}</b><em>{x[2]}</em></span></a></li>' for x, c in zip(o, cap))
+            + '</ol>'
             + '<p class="pl-ghi giua">Các lộ trình đang được biên soạn; trong lúc chờ, mỗi chặng dẫn tới lối chăm sóc gần nhất.</p>'
             '<p class="pl-ht__ba">Thân khỏe · Tâm an · Trí sáng</p>')
     return bia_tranh('hanh-trinh', 'Tranh Hành Trình Tỉnh Thức: con đường sáng uốn từ chân núi lên đỉnh núi lúc bình minh; Cấp 1 Pháp đầu tiên, Cấp 2 năm lộ trình Chăm sóc cổ vai gáy, Nuôi dưỡng giấc ngủ, Thư giãn và cân bằng nội tâm, Nuôi dưỡng thể lực, Chăm sóc sức khỏe chủ động, Cấp 3 Hành trình Thân – Tâm – Trí; Thân khỏe, Tâm an, Trí sáng',
