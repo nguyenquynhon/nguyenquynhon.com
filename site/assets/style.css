@@ -2071,3 +2071,5 @@ body .hat-nav a[aria-current],body .hat-nav a.dang{color:var(--vang)}
 .vong-tho .song,.vong-tho .bong{display:none}
 @media (max-width:420px){.vong-tho{width:200px;height:200px}}
 @media (prefers-reduced-motion:reduce){.vong-tho .hao-quang,.vong-tho .hoa-tho{transform:none}}
+/* Pháp Lành · tranh Hành trình là nút nhấn: máy cảm ứng thấy viền vàng mảnh quanh từng chặng (06/12/2026) */
+@media (hover:none){.pl-ht-bia .bia-tranh__o{box-shadow:0 0 0 1.5px rgba(225,182,91,.6);background:rgba(255,236,180,.05)}.pl-ht-bia .bia-tranh__o:active{background:rgba(255,236,180,.16)}}

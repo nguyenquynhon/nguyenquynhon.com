@@ -2585,7 +2585,9 @@ PL_HT_O = [('phap-lanh/tim.html', 'Cấp 1 · Pháp đầu tiên', 'Một pháp 
            ('phap-lanh/loi-cam-xuc.html', 'Thư giãn và cân bằng nội tâm', 'Giải tỏa căng thẳng, ổn định cảm xúc, an trú hiện tại.', 32.2, 45.6, 38.1, 7.8),
            ('phap-lanh/loi-the-luc.html', 'Nuôi dưỡng thể lực', 'Vận động phù hợp, tăng sức bền và năng lượng.', 45.9, 38.4, 35.2, 6.2),
            ('phap-lanh/loi-song-lanh.html', 'Chăm sóc sức khỏe chủ động', 'Làm chủ sức khỏe, sống bền vững.', 59.6, 29.9, 34.7, 7.5),
-           ('phap-lanh/lo-trinh.html', 'Cấp 3 · Hành trình Thân – Tâm – Trí', 'Đích đến dài hạn.', 2, 26.7, 39, 15)]
+           ('phap-lanh/lo-trinh.html', 'Cấp 3 · Hành trình Thân – Tâm – Trí', 'Đích đến dài hạn.', 2, 26.7, 39, 15),
+           ('phap-lanh/lo-trinh.html', 'Sườn núi · Cấp 2', 'Chọn lộ trình phù hợp với mình.', 74.5, 49.8, 24, 7.4),
+           ('phap-lanh/tim.html', 'Chân núi · Cấp 1', 'Điểm khởi hành.', 73.8, 73.6, 23.5, 5.4)]
 
 
 def pl_hanh_trinh(goc):
@@ -2594,11 +2596,8 @@ def pl_hanh_trinh(goc):
     ic = ['con-duong', 'cot-song', 'ngu', 'thien', 'van-dong', 'song-lanh', '_hoa']
     ngan = ['Pháp đầu tiên', 'Cổ vai gáy', 'Giấc ngủ', 'Nội tâm', 'Thể lực', 'Chủ động', 'Thân – Tâm – Trí']
     nut = [(goc + x[0], k, t) for x, k, t in zip(o, ic, ngan)]
-    # Thầy bỏ biểu đồ tháp (06/12/2026: "xấu quá"); điện thoại dùng danh sách chặng giản dị.
-    cap = ['Cấp 1'] + ['Cấp 2'] * 5 + ['Cấp 3']
-    them = (f'<p class="bia-tranh__nhan">Biết mình đang ở đâu, đi về đâu</p><ol class="yogi-ds pl-ht-ds">'
-            + ''.join(f'<li><a href="{goc}{x[0]}"><span><small>{c}</small><b>{x[1].split(" · ")[-1]}</b><em>{x[2]}</em></span></a></li>' for x, c in zip(o, cap))
-            + '</ol>'
+    # Thầy bỏ biểu đồ tháp (06/12/2026: "xấu quá") và muốn chính tranh là các nút nhấn: điện thoại xem cả tranh, chạm từng chặng.
+    them = ('<p class="bia-tranh__nhan">Mỗi chặng trên tranh là một nút, chạm để mở</p>'
             + '<p class="pl-ghi giua">Các lộ trình đang được biên soạn; trong lúc chờ, mỗi chặng dẫn tới lối chăm sóc gần nhất.</p>'
             '<p class="pl-ht__ba">Thân khỏe · Tâm an · Trí sáng</p>')
     return bia_tranh('hanh-trinh', 'Tranh Hành Trình Tỉnh Thức: con đường sáng uốn từ chân núi lên đỉnh núi lúc bình minh; Cấp 1 Pháp đầu tiên, Cấp 2 năm lộ trình Chăm sóc cổ vai gáy, Nuôi dưỡng giấc ngủ, Thư giãn và cân bằng nội tâm, Nuôi dưỡng thể lực, Chăm sóc sức khỏe chủ động, Cấp 3 Hành trình Thân – Tâm – Trí; Thân khỏe, Tâm an, Trí sáng',
