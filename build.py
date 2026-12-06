@@ -983,10 +983,46 @@ def canh_ve_nha_tc():
 
 
 # ================= TRANG CHỦ =================
+def bia_tranh(anh, alt, h1, vung=(), them='', goc='', w=1199, h=1312, the='h1', ma='h1-trang', lop=''):
+    """Bìa trang bằng tranh Thầy gửi (tranh có sẵn chữ). Khuôn chung cho các trang con.
+    anh: tên gốc trong assets/img/bia/ (cần anh.webp/.jpg, anh-900.webp, anh-dt.webp/.jpg).
+    Máy tính: cả tranh, các ô trên tranh là nút bấm (vung = (href, nhãn, trái%, trên%, rộng%, cao%)).
+    Điện thoại: phần đầu tranh (bản -dt) + khối them viết bằng HTML cho dễ đọc; trên máy tính khối them chỉ để máy đọc."""
+    p = f'{goc}assets/img/bia/{anh}'
+    nut = ''.join(f'<a class="bia-tranh__o" href="{h}" style="left:{x}%;top:{y}%;width:{w}%;height:{c}%"><span class="an-chu">{t}</span></a>' for h, t, x, y, w, c in vung)
+    return f'''<section class="bia-tranh{' ' + lop if lop else ''}" aria-labelledby="{ma}">
+  <{the} class="an-chu" id="{ma}">{h1}</{the}>
+  <div class="bia-tranh__khung">
+    <picture><source media="(max-width:760px)" type="image/webp" srcset="{p}-dt.webp"><source media="(max-width:760px)" srcset="{p}-dt.jpg"><source type="image/webp" srcset="{p}-900.webp 900w, {p}.webp {w}w" sizes="(max-width:1000px) 100vw, 960px"><img src="{p}.jpg" alt="{alt}" width="{w}" height="{h}"{' fetchpriority="high"' if the == 'h1' else ' loading="lazy" decoding="async"'}></picture>
+    {nut}
+  </div>
+  {f'<div class="bia-tranh__them">{them}</div>' if them else ''}
+</section>'''
+
+
+LM_O = [('tinh-thuc/den-minh-tam.html', 'Thắp đèn Minh tâm', 2.4, 57.8, 47.1, 11.8),
+        ('ve-nha.html#cong-4', 'Hơi thở tỉnh thức', 51, 57.8, 46.7, 11.8),
+        ('', 'Ý nghĩa logo Thức tỉnh (đang biên soạn)', 2.4, 70.8, 47.1, 12),
+        ('hanh-trinh.html#quy-y', 'Giải mã Đức Nghiêm Trí', 51, 70.8, 46.7, 12),
+        ('phap-lanh.html', '108 Pháp Lành tu tập', 2.4, 84.1, 95.2, 10.3)]
+
+LM_O4 = ''.join(f'<li><a href="{h}">{t}</a></li>' if h else f'<li><span>{t}</span></li>' for h, t, *_ in LM_O)
+
 home = f'''
 {THAP_DEN}
 
-<section class="muc hoa-van" id="loi-mo" aria-labelledby="loi-mo-tieu-de">
+<section class="muc hoa-van loi-mo-tranh" id="loi-mo" aria-labelledby="loi-mo-tieu-de">
+  {bia_tranh('loi-mo', 'Tranh Lời mở: góc thiền bên rặng tre với ấm trà, sách và ngọn đèn hoa sen, núi rừng lúc bình minh; năm thẻ chủ đề Thắp đèn Minh tâm, Hơi thở tỉnh thức, Ý nghĩa logo Thức tỉnh, Giải mã Đức Nghiêm Trí, 108 Pháp Lành tu tập', 'Lời mở · Hiểu mình · Biết chăm sóc · Sống tỉnh thức',
+    vung=[(h, t, x, y, w, c) for h, t, x, y, w, c in LM_O if h],
+    them='''<p class="mo loi-mo__dan">Tôi là <strong>Nguyễn Quý Nhơn</strong>, pháp danh <strong>Đức Nghiêm Trí</strong>. Qua hơn bảy năm học tập và thực hành <strong>Y học cổ truyền</strong>, <strong>Yoga trị liệu</strong> cùng các phương pháp <strong>chăm sóc sức khỏe tự nhiên</strong>, đồng hành cùng hơn 1.000 người, tôi nhận ra rằng: sức khỏe bền vững bắt đầu từ sự hiểu biết và ý thức chăm sóc chính mình.</p>
+      <ul class="ba-tru">
+        <li><b>Hiểu mình</b><span>Hiểu cơ thể, cảm xúc, thói quen và những nhu cầu thật sự của bản thân.</span></li>
+        <li><b>Biết chăm sóc</b><span>Có kiến thức và phương pháp phù hợp để chủ động chăm sóc sức khỏe.</span></li>
+        <li><b>Sống tỉnh thức</b><span>Biết sống chậm lại, lắng nghe, cân bằng và có trách nhiệm với sức khỏe, cuộc sống.</span></li>
+      </ul>
+      <p class="bia-tranh__nhan">Những chủ đề ý niệm trong website</p>
+      <ul class="bia-tranh__o4">''' + LM_O4 + '</ul>',
+    w=1024, h=1536, the='h2', ma='loi-mo-tieu-de', lop='bia-tranh--doc')}
   <div class="khung loi-mo">
     <figure class="khung-anh hien-dan"><picture>
       <source type="image/webp" srcset="assets/img/nguyen-quy-nhon-duc-nghiem-tri-560.webp 560w, assets/img/nguyen-quy-nhon-duc-nghiem-tri-1080.webp 1080w" sizes="(max-width: 900px) min(420px, 92vw), 44vw">
@@ -997,14 +1033,6 @@ home = f'''
       <figcaption class="khung-anh__ten"><b>Nguyễn Quý Nhơn</b><span><i>Y sĩ Y học cổ truyền</i><i>Giấy phép hành nghề số {GPHN}</i></span></figcaption>
     </figure>
     <article class="hien-dan loi-mo__chu">
-      <p class="so-muc"><b>01</b><i></i>Lời mở</p>
-      <h2 id="loi-mo-tieu-de">Hiểu mình.<br>Biết chăm sóc.<br><em>Sống tỉnh thức.</em></h2>
-      <p class="mo loi-mo__dan">Tôi là <strong>Nguyễn Quý Nhơn</strong>, pháp danh <strong>Đức Nghiêm Trí</strong>. Qua hơn bảy năm học tập và thực hành <strong>Y học cổ truyền</strong>, <strong>Yoga trị liệu</strong> cùng các phương pháp <strong>chăm sóc sức khỏe tự nhiên</strong>, đồng hành cùng hơn 1.000 người, tôi nhận ra rằng: sức khỏe bền vững bắt đầu từ sự hiểu biết và ý thức chăm sóc chính mình.</p>
-      <ul class="ba-tru">
-        <li><b>Hiểu mình</b><span>Hiểu cơ thể, cảm xúc, thói quen và những nhu cầu thật sự của bản thân.</span></li>
-        <li><b>Biết chăm sóc</b><span>Có kiến thức và phương pháp phù hợp để chủ động chăm sóc sức khỏe.</span></li>
-        <li><b>Sống tỉnh thức</b><span>Biết sống chậm lại, lắng nghe, cân bằng và có trách nhiệm với sức khỏe, cuộc sống.</span></li>
-      </ul>
       <p class="mo">Tôi xây dựng không gian này để kết nối, chia sẻ tri thức, trao quyền tự chăm sóc và đồng hành cùng mỗi người trên hành trình nuôi dưỡng thân khỏe, tâm an, sống hài hòa với tự nhiên.</p>
       <p class="mo">Tôi không mong bạn phải phụ thuộc vào người trị liệu, mà mong bạn ngày càng hiểu cơ thể, biết lắng nghe bản thân và chủ động sống khỏe hơn mỗi ngày.</p>
       <p class="loi-mo__ket"><strong>Đức Nghiêm Trí</strong> · một nơi để cùng học hỏi, thực hành và trở về với chính mình.</p>
@@ -1312,23 +1340,6 @@ def chuong_dau(so, nhan, ten, dan, phu, goc=''):
     <p class="chuong__phu">{phu}</p>
   </div>
   <span class="chuong__day" aria-hidden="true"></span>
-</section>'''
-
-
-def bia_tranh(anh, alt, h1, vung=(), them='', goc=''):
-    """Bìa trang bằng tranh Thầy gửi (tranh có sẵn chữ). Khuôn chung cho các trang con.
-    anh: tên gốc trong assets/img/bia/ (cần anh.webp/.jpg, anh-900.webp, anh-dt.webp/.jpg).
-    Máy tính: cả tranh, các ô trên tranh là nút bấm (vung = (href, nhãn, trái%, trên%, rộng%, cao%)).
-    Điện thoại: phần đầu tranh (bản -dt) + khối them viết bằng HTML cho dễ đọc; trên máy tính khối them chỉ để máy đọc."""
-    p = f'{goc}assets/img/bia/{anh}'
-    nut = ''.join(f'<a class="bia-tranh__o" href="{h}" style="left:{x}%;top:{y}%;width:{w}%;height:{c}%"><span class="an-chu">{t}</span></a>' for h, t, x, y, w, c in vung)
-    return f'''<section class="bia-tranh" aria-labelledby="h1-trang">
-  <h1 class="an-chu" id="h1-trang">{h1}</h1>
-  <div class="bia-tranh__khung">
-    <picture><source media="(max-width:760px)" type="image/webp" srcset="{p}-dt.webp"><source media="(max-width:760px)" srcset="{p}-dt.jpg"><source type="image/webp" srcset="{p}-900.webp 900w, {p}.webp 1199w" sizes="(max-width:1000px) 100vw, 960px"><img src="{p}.jpg" alt="{alt}" width="1199" height="1312" fetchpriority="high"></picture>
-    {nut}
-  </div>
-  {f'<div class="bia-tranh__them">{them}</div>' if them else ''}
 </section>'''
 
 
