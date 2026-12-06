@@ -1761,3 +1761,14 @@ body:not(.pl-trang):not(.hv-trang)::before{content:"";position:fixed;z-index:-1;
 .gm-hanh{text-align:center}
 .gm-hanh__bt{width:48px;height:48px;color:var(--vang);margin:0 auto 10px;display:block}
 @media(max-width:640px){.gm-ba{gap:8px}.gm-ba a{padding:16px 6px 14px}.gm-ba small{font-size:11.5px}}
+/* Thắp đèn Minh Tâm (trang Đèn Minh Tâm) */
+.dmt-bieu{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:4px 0 26px}
+.dmt-bieu>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 12px;border:1px solid var(--soi-vang);border-radius:16px}
+.dmt-bieu__bt{width:42px;height:42px;color:var(--vang)}
+.dmt-bieu b{font:600 22px/1.1 var(--serif);color:var(--vang-2)}
+.dmt-bieu span{font-size:14px;line-height:1.55;color:var(--mo)}
+.dmt-buoc{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:none}
+.dmt-buoc li{display:flex;gap:16px;align-items:flex-start;padding:14px 16px;border:1px solid var(--soi-vang);border-radius:14px;background:rgba(225,182,91,.04)}
+.dmt-buoc span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--vang);color:var(--vang);font:600 17px/1 var(--serif)!important}
+.dmt-buoc p{margin:4px 0 0;line-height:1.6}
+@media(max-width:640px){.dmt-bieu{grid-template-columns:1fr}}

@@ -1426,6 +1426,50 @@ NHOM_DMT = [('Minh tâm', ['Quan sát tâm', 'Nhận diện tham, sân, si trong
             ('Thiền trong đời sống', ['Ăn trong tỉnh thức', 'Đi trong tỉnh thức', 'Làm việc trong tỉnh thức', 'Lắng nghe trong tỉnh thức']),
             ('Suy ngẫm nhân sinh', ['Câu chuyện đời sống', 'Những bài học từ thực hành', 'Chiêm nghiệm về thân, tâm và cuộc sống'])]
 
+# Bài "Thắp đèn Minh Tâm" (Thầy gửi 06/12/2026, nguyên văn)
+TDMT_DAN = ['Trong cuộc sống, chúng ta thường tìm kiếm ánh sáng từ bên ngoài: một người dẫn đường, một lời khuyên, một phương pháp hay một niềm tin để nương tựa.',
+            'Nhưng đã bao giờ chúng ta dành thời gian thắp lên ngọn đèn hiểu biết ngay trong chính mình?',
+            'Minh Tâm là hình ảnh biểu trưng cho một tâm trí sáng rõ, biết quan sát, biết phân biệt và biết nhìn lại chính mình. Thắp đèn Minh Tâm không phải là cầu xin một nguồn năng lượng bên ngoài ban phát sự bình an, mà là một lời nhắc nhở mỗi người chủ động nuôi dưỡng sự sáng suốt qua hiểu biết, tự quan sát và hành động đúng đắn.']
+TDMT_BIEU = [('den', 'Ngọn đèn', 'tượng trưng cho trí tuệ.'), ('mat-troi', 'Ánh sáng', 'tượng trưng cho sự nhận biết.'),
+             ('nui', 'Bóng tối', 'tượng trưng cho những điều ta chưa hiểu, những thói quen vô thức, định kiến, nóng giận và sự thiếu quan sát.')]
+TDMT_Y = ['Khi chưa hiểu mình, con người dễ phản ứng theo cảm xúc, chạy theo hoàn cảnh và tìm kiếm sự an ổn từ những điều bên ngoài.',
+          'Khi biết dừng lại, quan sát và suy xét, ta có cơ hội nhận ra điều gì đang diễn ra trong thân, tâm và hành vi của mình.',
+          'Minh Tâm vì vậy không phải là một trạng thái hoàn hảo, không bao giờ buồn giận hay sai lầm. Đó là quá trình học cách nhận biết những gì đang xảy ra và chịu trách nhiệm với lựa chọn của bản thân.']
+TDMT_BA = [('yoga', 'Sáng nơi thân', 'Biết lắng nghe những tín hiệu của cơ thể, nhận ra giới hạn, nhu cầu nghỉ ngơi và chăm sóc sức khỏe.'),
+           ('sen', 'Sáng nơi tâm', 'Nhận diện cảm xúc, suy nghĩ và những phản ứng đang chi phối mình.'),
+           ('den', 'Sáng nơi trí', 'Biết học hỏi, suy xét, phân biệt điều phù hợp và lựa chọn hành động có trách nhiệm.')]
+TDMT_BUOC = ['Dừng lại trong một không gian yên tĩnh.', 'Ngồi thoải mái, nhận biết cơ thể và hơi thở tự nhiên.', 'Nhìn lại một việc đã xảy ra trong ngày.',
+             'Tự hỏi: Điều gì đã khiến mình phản ứng như vậy? Mình đã hiểu đúng sự việc chưa?', 'Nhận diện một điều cần điều chỉnh và chọn một hành động cụ thể cho ngày tiếp theo.']
+TDMT_HOI = ['Hôm nay tôi đã thực sự hiểu mình chưa?', 'Tôi đang sống bằng sự nhận biết hay chỉ phản ứng theo thói quen?',
+            'Có điều gì tôi cần nhìn lại thay vì tiếp tục đổ lỗi cho hoàn cảnh?']
+
+def thap_den_mt():
+    return f"""<section class="muc dai-phu" id="thap-den"><div class="khung tt-doc">
+  {tieu_muc('·', 'Thắp đèn Minh Tâm', 'Thắp đèn Minh Tâm', 'Thắp sáng sự hiểu biết – soi đường trở về chính mình', lop='chu-vua', sen=False)}
+  <div class="hien-dan"><p class="so-muc"><b>·</b><i></i>Lời dẫn</p>{''.join(f'<p>{p}</p>' for p in TDMT_DAN)}</div>
+</div></section>
+<section class="muc" id="y-nghia-den"><div class="khung tt-doc">
+  {tieu_muc('·', 'Ý nghĩa', 'Ý nghĩa của ngọn đèn Minh Tâm', lop='chu-vua', sen=False)}
+  <div class="dmt-bieu hien-dan">{''.join(f'<div>{bt(b, "bt dmt-bieu__bt")}<b>{t}</b><span>{m}</span></div>' for b, t, m in TDMT_BIEU)}</div>
+  <div class="hien-dan">{''.join(f'<p>{p}</p>' for p in TDMT_Y)}</div>
+</div></section>
+<section class="muc dai-phu" id="ba-anh-sang"><div class="khung">
+  {tieu_muc('·', 'Ba ánh sáng', 'Ba ánh sáng cần nuôi dưỡng', lop='chu-vua', sen=False)}
+  <div class="luoi luoi-3">{''.join(f'<div class="the gm-hanh hien-dan">{bt(b, "bt gm-hanh__bt")}<h3>{t}</h3><p>{m}</p></div>' for b, t, m in TDMT_BA)}</div>
+</div></section>
+<section class="muc" id="thuc-hanh-thap-den"><div class="khung tt-doc">
+  {tieu_muc('·', 'Thực hành', 'Thực hành thắp đèn Minh Tâm', 'Mỗi ngày, hãy dành một khoảng thời gian ngắn để thực hành:', lop='chu-vua', sen=False)}
+  <ol class="dmt-buoc hien-dan">{''.join(f'<li><span>{i}</span><p>{x}</p></li>' for i, x in enumerate(TDMT_BUOC, 1))}</ol>
+  <p class="gm-nhan hien-dan">Có thể thắp một ngọn đèn thật như một nghi thức nhắc nhở, nhưng giá trị cốt lõi không nằm ở ngọn đèn bên ngoài mà ở sự tỉnh táo được nuôi dưỡng trong đời sống.</p>
+</div></section>
+<section class="muc dai-phu" id="tu-van-minh-tam"><div class="khung tt-doc">
+  {tieu_muc('·', 'Câu hỏi tự vấn', 'Câu hỏi tự vấn', lop='chu-vua', sen=False)}
+  <ul class="tt-hoi-ds hien-dan">{''.join(f'<li>{x}</li>' for x in TDMT_HOI)}</ul>
+  <div class="cc-trich hien-dan"><p>Thắp một ngọn đèn không làm thế giới hết bóng tối. Nhưng nó giúp ta nhìn rõ hơn con đường mình đang đi.</p><cite>THÔNG ĐIỆP MINH TÂM</cite></div>
+  <div class="tt-an-toan hien-dan" id="dong-gop-minh-tam"><b>Đóng góp tùy tâm</b><p>Thực hành Thắp đèn Minh Tâm là bằng sự đóng góp tuỳ tâm để duy trì trang web - chương trình phụng sự cộng đồng ĐỨC NGHIÊM TRÍ.</p><p class="mo" style="margin:0">Thông tin nhận đóng góp đang được hoàn thiện. Bạn muốn góp tâm, xin nhắn Zalo <a href="{ZALO}" target="_blank" rel="noopener">0915.472.315</a>.</p></div>
+</div></section>
+"""
+
 den_minh_tam_trang = f'''
 {chuong_dau('02', 'Tỉnh Thức · Ngộ', 'Đèn Minh Tâm', 'Góc nhìn văn hóa · tâm linh', 'Một ngọn đèn không làm thay con đường của người đi, nhưng có thể giúp người ấy nhìn rõ bước chân mình.', '../')}
 {duong_tt('../', '02')}
@@ -1434,7 +1478,8 @@ den_minh_tam_trang = f'''
   <p style="margin-top:18px">Đèn Minh Tâm là góc chia sẻ những suy ngẫm về văn hóa, triết lý phương Đông, nhân sinh và đời sống tỉnh thức.</p>
   <p class="mo">Những bài viết ở đây là chiêm nghiệm cá nhân và góc nhìn văn hóa, không phải kết luận khoa học, cũng không thay thế lời khuyên y khoa.</p>
 </div></section>
-<section class="muc dai-phu" style="padding-top:clamp(50px,7vw,90px)"><div class="khung">
+{thap_den_mt()}
+<section class="muc" style="padding-top:clamp(50px,7vw,90px)"><div class="khung">
   {tieu_muc('·', 'Năm nhóm suy ngẫm', 'Soi lại bước chân mình', lop='chu-vua', sen=False)}
   <div class="tt-nhom">{''.join(f'<div class="the hien-dan">{bt(DMT_BT[i - 1], "bt bt-the")}<h3>{t}</h3><ul class="ds">{"".join(f"<li>{x}</li>" for x in ds)}</ul>{DANG_BS}</div>' for i, (t, ds) in enumerate(NHOM_DMT, 1))}</div>
 </div></section>
