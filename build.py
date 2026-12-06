@@ -124,6 +124,7 @@ DUONG = {
     'cham-soc.html': 'khong-gian/cham-soc-suc-khoe/',
     'hanh-trinh.html': 'khong-gian/hanh-trinh/',
     'chung-nhan.html': 'khong-gian/chung-nhan/',
+    'giai-ma.html': 'khong-gian/giai-ma-duc-nghiem-tri/',
     'phap-lanh.html': 'phap-lanh/',
     'y-dao.html': 'nhan-y-dao/',
     'thuc-hanh.html': 'hoc-vien/',
@@ -146,7 +147,7 @@ TEN_DUONG = {
     '': 'Trang chủ', 'khong-gian/': 'Không gian', 'khong-gian/ve-nha/': 'Về nhà', 'khong-gian/triet-ly/': 'Triết lý',
     'khong-gian/den-minh-tam/': 'Đèn Minh Tâm', 'khong-gian/thuc-hanh/': 'Thực hành mỗi ngày', 'khong-gian/thuc-hanh/tho-4-6/': 'Thở 4–6',
     'khong-gian/tri-thuc/': 'Tri thức sức khỏe', 'khong-gian/loi-cam-ket/': 'Lời cam kết', 'khong-gian/cham-soc-suc-khoe/': 'Chăm sóc sức khỏe',
-    'khong-gian/hanh-trinh/': 'Hành trình của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'phap-lanh/': 'Pháp Lành', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'cong-dong/': 'Cộng đồng',
+    'khong-gian/hanh-trinh/': 'Hành trình của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'khong-gian/giai-ma-duc-nghiem-tri/': 'Giải mã Đức Nghiêm Trí', 'phap-lanh/': 'Pháp Lành', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'cong-dong/': 'Cộng đồng',
     'cong-dong/bai': 'Hoạt động', 'dat-lich/': 'Đặt lịch', 'dang-ky/': 'Đăng ký thành viên', 'tim-kiem/': 'Tìm kiếm', 'quan-tri/': 'Quản trị',
     'nhan-y-dao/nhan-dao/': 'Nhân Đạo', 'nhan-y-dao/y-thuat/': 'Y Thuật', 'nhan-y-dao/y-hanh/': 'Y Hành', 'nhan-y-dao/tu-duong/': 'Tu Dưỡng',
     'nhan-y-dao/y-duc/': 'Y Đức', 'nhan-y-dao/nghien-cuu/': 'Nghiên cứu',
@@ -1003,7 +1004,7 @@ def bia_tranh(anh, alt, h1, vung=(), them='', goc='', w=1199, h=1312, the='h1', 
 LM_O = [('tinh-thuc/den-minh-tam.html', 'Thắp đèn Minh tâm', 2.4, 57.8, 47.1, 11.8),
         ('ve-nha.html#cong-4', 'Hơi thở tỉnh thức', 51, 57.8, 46.7, 11.8),
         ('', 'Ý nghĩa logo Thức tỉnh (đang biên soạn)', 2.4, 70.8, 47.1, 12),
-        ('hanh-trinh.html#quy-y', 'Giải mã Đức Nghiêm Trí', 51, 70.8, 46.7, 12),
+        ('giai-ma.html', 'Giải mã Đức Nghiêm Trí', 51, 70.8, 46.7, 12),
         ('phap-lanh.html', '108 Pháp Lành tu tập', 2.4, 84.1, 95.2, 10.3)]
 
 LM_O4 = ''.join(f'<li><a href="{h}">{t}</a></li>' if h else f'<li><span>{t}</span></li>' for h, t, *_ in LM_O)
@@ -2917,6 +2918,68 @@ cau_chuyen = f'''
 '''
 
 
+# ================= GIẢI MÃ ĐỨC NGHIÊM TRÍ (Thầy gửi 06/12/2026, nguyên văn) =================
+GM_TEN = 'giai-ma.html'  # địa chỉ thật /khong-gian/giai-ma-duc-nghiem-tri/
+GM_DAN = ['Đức Nghiêm Trí là pháp danh của Thầy Nhơn, đồng thời là tên gọi đại diện cho con đường phụng sự sức khỏe tỉnh thức Việt.',
+          'Ba chữ Đức – Nghiêm – Trí không được đặt ra để tôn vinh một cá nhân hay tạo nên một danh xưng cao quý. Đó là ba giá trị mà người mang tên ấy tự nhắc mình cần học hỏi, tu dưỡng và thực hành mỗi ngày.']
+GM_BA = [
+    ('duc', 'Đức', 'Gốc của con người', 'tim', [
+        'Đức là nền tảng của cách sống và cách đối đãi với người khác.',
+        'Đức thể hiện qua lòng nhân ái, sự chân thành, biết tôn trọng sự sống, biết lắng nghe và không lợi dụng sự khó khăn của người khác.',
+        'Trong chăm sóc sức khỏe, lòng nhân không chỉ nằm ở mong muốn giúp đỡ mà còn ở cách tôn trọng người được chăm sóc, tôn trọng giới hạn chuyên môn và không đưa ra những lời hứa vượt quá khả năng.']),
+    ('nghiem', 'Nghiêm', 'Kỷ luật và sự thanh tịnh', 'sen', [
+        'Nghiêm là biết giữ mình, giữ nguyên tắc và rèn luyện sự kỷ luật trong đời sống.',
+        'Nghiêm không đồng nghĩa với khắt khe, phán xét hay ép buộc người khác. Đó là khả năng tự quan sát, tự điều chỉnh và kiên trì với những điều đúng đắn.',
+        'Trong thực hành sức khỏe, Nghiêm thể hiện qua việc học tập nghiêm túc, làm đúng quy trình, giữ vệ sinh, tôn trọng an toàn và không tùy tiện vượt quá năng lực.']),
+    ('tri', 'Trí', 'Ánh sáng của sự hiểu biết', 'den', [
+        'Trí là khả năng học hỏi, quan sát, suy xét và phân biệt.',
+        'Trí không phải là biết thật nhiều hay nói những điều cao siêu. Trí thể hiện ở việc hiểu đúng bản chất, biết điều gì mình đã biết, điều gì chưa biết và khi nào cần tìm đến sự hỗ trợ của người có chuyên môn.',
+        'Trong chăm sóc sức khỏe, trí tuệ giúp ta biết kết hợp kiến thức truyền thống với hiểu biết khoa học, phân biệt kinh nghiệm với bằng chứng và lựa chọn phương pháp phù hợp.']),
+]
+GM_THIEU = ['Có Đức mà thiếu Trí, lòng tốt đôi khi có thể dẫn đến giúp đỡ sai cách.',
+            'Có Trí mà thiếu Đức, kiến thức có thể trở thành công cụ để phô trương hoặc áp đặt.',
+            'Có Đức và Trí mà thiếu Nghiêm, những điều tốt đẹp khó duy trì thành hành động bền vững.']
+GM_HANH = [('Với Đức', 'Làm một việc tử tế mà không mong cầu được ghi nhận.', 'tim'),
+           ('Với Nghiêm', 'Giữ một nguyên tắc tốt mà mình đã lựa chọn.', 'sen'),
+           ('Với Trí', 'Dành thời gian học hỏi, suy xét và nhìn lại một điều mình từng hiểu chưa đúng.', 'den')]
+GM_HOI = ['Tôi đã đối xử với người khác bằng lòng nhân và sự tôn trọng chưa?',
+          'Tôi có đủ kỷ luật để thực hành những điều mình cho là đúng không?',
+          'Tôi có dám thừa nhận điều mình chưa biết không?']
+
+giai_ma = f"""
+{chuong_dau('·', 'Không gian', 'Giải mã Đức Nghiêm Trí', 'Pháp danh · tên gọi · con đường', 'Đức là gốc con người – Nghiêm là kỷ luật thanh tịnh – Trí là trí tuệ')}
+<nav class="tt-nav" aria-label="Các phần của bài"><div class="khung">{''.join(f'<a href="#{m}"><span>0{i}</span>{t}</a>' for i, (m, t, *_) in enumerate(GM_BA, 1))}<a href="#thuc-hanh"><span>04</span>Thực hành</a><a href="#tu-van"><span>05</span>Tự vấn</a></div></nav>
+<section class="muc" id="loi-dan" style="padding-top:clamp(30px,4vw,60px)"><div class="khung tt-doc hien-dan">
+  <p class="so-muc"><b>·</b><i></i>Lời dẫn</p>
+  {''.join(f'<p class="mo">{p}</p>' for p in GM_DAN)}
+  <div class="gm-ba">{''.join(f'<a href="#{m}">{bt(b, "bt gm-ba__bt")}<b>{t}</b><small>{c}</small></a>' for m, t, c, b, _ in GM_BA)}</div>
+</div></section>
+""" + ''.join(f"""<section class="muc{' dai-phu' if i % 2 else ''} gm-chu" id="{m}"><div class="khung tt-doc">
+  <header class="gm-chu__dau hien-dan">{bt(b, 'bt gm-chu__bt')}<p class="so-muc"><b>0{i + 1}</b><i></i>{t}</p><h2 class="chu-vua">{t.upper()} <span>– {c}</span></h2></header>
+  <div class="hien-dan">{''.join(f'<p>{p}</p>' for p in ds)}</div>
+</div></section>
+""" for i, (m, t, c, b, ds) in enumerate(GM_BA)) + f"""<section class="muc" id="ba-gia-tri"><div class="khung tt-doc">
+  {tieu_muc('·', 'Ba giá trị', 'Ba giá trị – Một con đường thực hành', lop='chu-vua', sen=False)}
+  <ul class="gm-thieu hien-dan">{''.join(f'<li>{x}</li>' for x in GM_THIEU)}</ul>
+  <p class="gm-nhan hien-dan">Đức, Nghiêm và Trí cần được nuôi dưỡng song hành.</p>
+</div></section>
+<section class="muc dai-phu" id="thuc-hanh"><div class="khung">
+  {tieu_muc('04', 'Thực hành', 'Thực hành Đức Nghiêm Trí mỗi ngày', lop='chu-vua', sen=False)}
+  <div class="luoi luoi-3">{''.join(f'<div class="the gm-hanh hien-dan">{bt(b, "bt gm-hanh__bt")}<h3>{t}</h3><p>{m}</p></div>' for t, m, b in GM_HANH)}</div>
+</div></section>
+<section class="muc" id="tu-van"><div class="khung tt-doc">
+  {tieu_muc('05', 'Câu hỏi tự vấn', 'Câu hỏi tự vấn', lop='chu-vua', sen=False)}
+  <ul class="tt-hoi-ds hien-dan">{''.join(f'<li>{x}</li>' for x in GM_HOI)}</ul>
+  <div class="cc-trich hien-dan" id="thong-diep"><p>Lấy Đức làm gốc, lấy Nghiêm để tự rèn, lấy Trí để soi đường. Đó không phải là đích đến để tự hào, mà là con đường cần thực hành suốt đời.</p><cite>THÔNG ĐIỆP ĐỨC NGHIÊM TRÍ</cite></div>
+</div></section>
+<section class="muc" style="padding-top:0"><div class="khung">
+  <div class="luoi luoi-2">
+    <a class="buoc-tiep hien-dan" href="hanh-trinh.html#quy-y"><small>Hành trình của tôi</small><b>Nhân duyên quy y và pháp danh →</b><span>Câu chuyện phía sau tên gọi Đức Nghiêm Trí.</span></a>
+    <a class="buoc-tiep hien-dan" href="y-dao.html"><small>Nhân Y Đạo</small><b>Lấy nhân làm gốc →</b><span>Con đường kết hợp lòng nhân, tri thức y học và đạo sống tỉnh thức.</span></a>
+  </div>
+</div></section>
+"""
+
 # ===== Dải phân cách giữa các phần (học bố cục chùa Hưng Long, tự vẽ lại, Thầy giao 06/12/2026) =====
 def phan_cach(cau):
     return (f'<div class="phan-cach" role="presentation"><span class="phan-cach__hoa" aria-hidden="true"><i></i><b></b>'
@@ -2932,6 +2995,7 @@ CHEN_PC = {
     'y-dao.html': [('id="ba-nen-tang"', 'Lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành.'), ('id="loi-ket"', 'Dùng tri thức để khai mở.')],
     'hanh-trinh.html': [('id="kim-chi-nam"', 'Bác sĩ tốt nhất trước hết là chính mình.'), ('cc-tiep', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức.')],
     'dong-hanh.html': [('id="nhat-ky"', 'Dùng lòng biết ơn để kết nối nhân duyên.')],
+    'giai-ma.html': [('id="ba-gia-tri"', 'Lấy Đức làm gốc, lấy Nghiêm để tự rèn, lấy Trí để soi đường.')],
 }
 
 def chen_phan_cach(ten, than):
@@ -2946,6 +3010,7 @@ def chen_phan_cach(ten, than):
 
 PAGES = [
     (CC_TEN, CC_TIEU_DE, CC_MO_TA, cau_chuyen, ''),
+    (GM_TEN, 'Giải mã Đức Nghiêm Trí · Đức – Nghiêm – Trí · Sức khỏe tỉnh thức Việt', 'Ý nghĩa pháp danh Đức Nghiêm Trí: Đức là gốc con người, Nghiêm là kỷ luật thanh tịnh, Trí là trí tuệ. Ba giá trị cần thực hành mỗi ngày.', giai_ma, ''),
     ('index.html', 'Đức Nghiêm Trí · Sức khỏe tỉnh thức Việt', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí): hơn 7 năm thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', home, ''),
     ('ve-nha.html', 'Về nhà · Đức Nghiêm Trí', 'Tám cánh cổng quay về ngôi nhà thân xác này: Bát chi Yoga, một phút thở và năm câu tự soi.', ve_nha, ''),
     ('tinh-thuc.html', 'Sức khỏe tỉnh thức · Tự chăm sóc sức khỏe · Đức Nghiêm Trí', 'Sức khỏe tỉnh thức là gì và bắt đầu từ đâu: hiểu mình, chăm sóc sức khỏe chủ động bằng những việc nhỏ mỗi ngày, học có hệ thống cùng Quý Nhơn.', tinh_thuc, ''),
