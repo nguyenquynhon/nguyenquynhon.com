@@ -117,7 +117,8 @@ def so_do_vong(tam, nut, lop='', goc='', mui_ten=False, nhan=''):
     for i, (h, ic, t, m, *phu) in enumerate(nut):
         g = -90 + 360 * i / n
         x, y = 50 + r * _math.cos(_math.radians(g)), 50 + r * _math.sin(_math.radians(g))
-        hinh = bt(ic, 'bt') if ic in BT else f'<b class="so-do__chu">{ic}</b>'
+        hinh = (bt(ic, 'bt') if ic in BT else f'<img class="so-do__anh" src="{goc}{ic[4:]}" alt="" width="64" height="64" loading="lazy">' if ic.startswith('img:')
+                else f'<b class="so-do__chu">{ic}</b>')
         the, mo = (f'a href="{h}"', 'a') if h else ('button type="button"', 'button')
         nho = f'<small class="so-do__phu">{phu[0]}</small>' if phu else ''
         o.append(f'<li style="left:{x:.2f}%;top:{y:.2f}%;--r:{g - 45:.0f}deg"><{the} data-mo="{m}"><span class="so-do__hat">{hinh}</span><span class="so-do__ten">{t}</span>{nho}</{mo}></li>')
@@ -618,6 +619,14 @@ def yogi_ds(goc_link='#cong-'):
     return ('<p class="bia-tranh__nhan">Giác ngộ tự thân · Mỗi cánh cổng là con đường quay về ngôi nhà tỉnh thức</p><ol class="yogi-ds">'
             + ''.join(f'<li><a href="{goc_link}{i+1}"><img src="assets/img/cong/cong-{i+1}.webp" alt="" width="56" height="56" loading="lazy"><span><small>{i+1:02d}</small><b>{TOM_TAT[i][0]} <i>({CONG[i][0]})</i></b><em>{YOGI_MO[i]}</em></span></a></li>' for i in range(8))
             + '</ol><p class="yogi-ba"><span>Thân khỏe</span><span>Tâm an</span><span>Trí sáng</span></p>')
+
+def yogi_vong(goc_link='#cong-'):
+    """Sơ đồ vòng 8 nhánh Yoga đặt ngay dưới tranh: biểu tượng cắt từ chính tranh, chạm để xem ý nghĩa."""
+    return ('<p class="bia-tranh__nhan">Giác ngộ tự thân · Mỗi cánh cổng là con đường quay về ngôi nhà tỉnh thức</p>'
+            + so_do_vong('Giác ngộ tự thân', [(f'{goc_link}{i+1}', f'img:assets/img/cong/cong-{i+1}.webp', f'{i+1} · {TEN_NGAN[i]}', f'{TOM_TAT[i][0]} ({CONG[i][0]}): {YOGI_MO[i]}') for i in range(8)],
+                         'so-do--tam', nhan='Chạm một cánh cổng để xem')
+            + '<p class="yogi-ba"><span>Thân khỏe</span><span>Tâm an</span><span>Trí sáng</span></p>')
+
 
 YOGI_ALT = 'Tranh Con đường Tỉnh thức Yogi, 8 nhánh Yoga, Giác ngộ tự thân: người ngồi thiền quay lưng trước con đường đá uốn lên núi lúc bình minh, tám vòng sáng từ Đạo đức phổ quát (Yama) đến Hợp nhất, Giác ngộ (Samadhi); dưới cùng là Thân khỏe, Tâm an, Trí sáng'
 
@@ -1144,17 +1153,19 @@ def canh_ve_nha_tc():
 
 
 # ================= TRANG CHỦ =================
-def bia_tranh(anh, alt, h1, vung=(), them='', goc='', w=1199, h=1312, the='h1', ma='h1-trang', lop=''):
+def bia_tranh(anh, alt, h1, vung=(), them='', goc='', w=1199, h=1312, the='h1', ma='h1-trang', lop='', ca_tranh=False):
     """Bìa trang bằng tranh Thầy gửi (tranh có sẵn chữ). Khuôn chung cho các trang con.
     anh: tên gốc trong assets/img/bia/ (cần anh.webp/.jpg, anh-900.webp, anh-dt.webp/.jpg).
     Máy tính: cả tranh, các ô trên tranh là nút bấm (vung = (href, nhãn, trái%, trên%, rộng%, cao%)).
     Điện thoại: phần đầu tranh (bản -dt) + khối them viết bằng HTML cho dễ đọc; trên máy tính khối them chỉ để máy đọc."""
     p = f'{goc}assets/img/bia/{anh}'
+    if ca_tranh:  # Thầy 06/12/2026: điện thoại cũng xem CẢ tranh, sơ đồ đặt bổ trợ ngay dưới (hiện cả trên máy tính)
+        lop = (lop + ' bia-tranh--ca').strip()
     nut = ''.join(f'<a class="bia-tranh__o" href="{h}" style="left:{x}%;top:{y}%;width:{w}%;height:{c}%"><span class="an-chu">{t}</span></a>' for h, t, x, y, w, c in vung)
     return f'''<section class="bia-tranh{' ' + lop if lop else ''}" aria-labelledby="{ma}">
   <{the} class="an-chu" id="{ma}">{h1}</{the}>
   <div class="bia-tranh__khung">
-    <picture><source media="(max-width:760px)" type="image/webp" srcset="{p}-dt.webp"><source media="(max-width:760px)" srcset="{p}-dt.jpg"><source type="image/webp" srcset="{p}-900.webp 900w, {p}.webp {w}w" sizes="(max-width:1000px) 100vw, 960px"><img src="{p}.jpg" alt="{alt}" width="{w}" height="{h}"{' fetchpriority="high"' if the == 'h1' else ' loading="lazy" decoding="async"'}></picture>
+    <picture>{'' if ca_tranh else f'<source media="(max-width:760px)" type="image/webp" srcset="{p}-dt.webp"><source media="(max-width:760px)" srcset="{p}-dt.jpg">'}<source type="image/webp" srcset="{p}-900.webp 900w, {p}.webp {w}w" sizes="(max-width:1000px) 100vw, 960px"><img src="{p}.jpg" alt="{alt}" width="{w}" height="{h}"{' fetchpriority="high"' if the == 'h1' else ' loading="lazy" decoding="async"'}></picture>
     {nut}
   </div>
   {f'<div class="bia-tranh__them">{them}</div>' if them else ''}
@@ -1352,7 +1363,7 @@ def canh_ve_nha():
 
 
 ve_nha = f'''
-{bia_tranh('yogi', YOGI_ALT, 'Về nhà · Con đường Tỉnh thức Yogi · 8 nhánh Yoga', vung=yogi_vung(), them=yogi_ds())}
+{bia_tranh('yogi', YOGI_ALT, 'Về nhà · Con đường Tỉnh thức Yogi · 8 nhánh Yoga', vung=yogi_vung(), them=yogi_vong(), ca_tranh=True)}
 
 <section class="muc" style="padding-top:clamp(60px,8vw,100px)"><div class="khung">
   {tieu_muc('02', 'Tám con đường', 'Bát chi Yoga', 'Từ cách sống với người, với mình, đến thân, hơi thở và tâm. Đi qua từng cánh cổng để trở về.', lop='chu-vua')}
@@ -2557,7 +2568,7 @@ def pl_hanh_trinh(goc):
     return bia_tranh('hanh-trinh', 'Tranh Hành Trình Tỉnh Thức: con đường sáng uốn từ chân núi lên đỉnh núi lúc bình minh; Cấp 1 Pháp đầu tiên, Cấp 2 năm lộ trình Chăm sóc cổ vai gáy, Nuôi dưỡng giấc ngủ, Thư giãn và cân bằng nội tâm, Nuôi dưỡng thể lực, Chăm sóc sức khỏe chủ động, Cấp 3 Hành trình Thân – Tâm – Trí; Thân khỏe, Tâm an, Trí sáng',
                      'Hành Trình Tỉnh Thức · Biết mình đang ở đâu, đi về đâu',
                      vung=[(goc + h, t, x, y, w, c) for h, t, _, x, y, w, c in o], them=them, goc=goc,
-                     w=1024, h=1536, the='h2', ma='h2-hanh-trinh', lop='bia-tranh--doc pl-ht-bia')
+                     w=1024, h=1536, the='h2', ma='h2-hanh-trinh', lop='bia-tranh--doc pl-ht-bia', ca_tranh=True)
 
 
 def pl_o_tim(q_mau=True):
