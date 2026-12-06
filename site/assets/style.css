@@ -2059,17 +2059,15 @@ body .hat-nav a[aria-current],body .hat-nav a.dang{color:var(--vang)}
 .ho-ba .bt{width:30px;height:30px;color:var(--vang)}
 .ho-ba--4{grid-template-columns:repeat(2,1fr)}
 #form-dang-ky{scroll-margin-top:96px}
-/* ===== Vòng thở hoa hướng dương (06/12/2026, phương án 3+1+4) ===== */
-.vong-tho{width:230px;height:230px;--p:.35}
-.vong-tho .hao-quang{position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,rgba(255,214,110,.55),rgba(225,182,91,.18) 45%,transparent 70%);opacity:calc(.25 + .6 * var(--p));transform:scale(calc(.7 + .45 * var(--p)));pointer-events:none}
-.vong-tho .hoa-tho{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:scale(calc(.8 + .2 * var(--p))) rotate(calc(var(--p) * 8deg));filter:drop-shadow(0 0 calc(6px + 16px * var(--p)) rgba(255,205,90,.45))}
-.hoa-tho .canh{fill:url(#htCanh);transform-box:view-box;transform-origin:100px 100px;transform:rotate(calc(var(--a) + var(--p) * 3deg)) scale(calc(.62 + .38 * var(--p)),calc(.42 + .58 * var(--p)))}
-.hoa-tho .canh--trong{fill:url(#htCanh2);transform:rotate(calc(var(--a) - var(--p) * 3deg)) scale(calc(.58 + .3 * var(--p)),calc(.38 + .42 * var(--p)))}
+/* ===== Vòng thở hoa hướng dương (06/12/2026): hoa đứng yên, ÁNH SÁNG thở.
+   --p do main.js tính: 0.12 lúc nghỉ, lên 1 trong 4 giây hít, về 0.12 trong 6 giây thở. ===== */
+.vong-tho{width:230px;height:230px;--p:.12}
+.vong-tho .hao-quang{position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,rgba(255,220,120,.7),rgba(240,190,90,.28) 38%,rgba(225,182,91,.08) 58%,transparent 72%);opacity:calc(.04 + .96 * var(--p));transform:scale(calc(.8 + .4 * var(--p)));will-change:transform,opacity;pointer-events:none}
+.vong-tho .hoa-tho{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:calc(.4 + .6 * var(--p));transform:scale(calc(.97 + .03 * var(--p)));will-change:transform,opacity}
+.hoa-tho .canh{fill:url(#htCanh);transform-box:view-box;transform-origin:100px 100px;transform:rotate(var(--a)) scale(1)}
+.hoa-tho .canh--trong{fill:url(#htCanh2);transform:rotate(var(--a)) scale(.88,.8)}
 .hoa-tho__hat{fill:#D9A04A;opacity:.55}
-.vong-tho .song{position:absolute;inset:14%;border-radius:50%;border:1px solid rgba(243,211,134,.55);opacity:0;pointer-events:none}
-.vong-tho .song.lan{animation:song-lan 3.4s cubic-bezier(.2,.6,.3,1) forwards}
-.vong-tho .song--2.lan{animation-delay:.8s}
-@keyframes song-lan{0%{opacity:.55;transform:scale(.9)}100%{opacity:0;transform:scale(1.75)}}
-.vong-tho .bong{display:none}
-@media (prefers-reduced-motion:reduce){.vong-tho .song.lan{animation:none}}
+.vong-tho .anh-sang{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(255,246,210,.85),rgba(255,226,140,.35) 45%,transparent 72%);mix-blend-mode:screen;opacity:calc(.75 * var(--p) * var(--p));will-change:opacity;pointer-events:none}
+.vong-tho .song,.vong-tho .bong{display:none}
 @media (max-width:420px){.vong-tho{width:200px;height:200px}}
+@media (prefers-reduced-motion:reduce){.vong-tho .hao-quang,.vong-tho .hoa-tho{transform:none}}

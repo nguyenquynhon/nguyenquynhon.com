@@ -517,8 +517,8 @@ def _hoa_tho():
             f'<circle cx="100" cy="100" r="27" fill="url(#htNhuy)"/><g class="hoa-tho__hat">{hat}</g></svg>')
 
 
-VONG_THO_HOA = ('<div class="vong-tho" style="--p:.35"><span class="vien-ngoai"></span><span class="hao-quang"></span>'
-                '<span class="song"></span><span class="song song--2"></span>' + _hoa_tho() + '</div>')
+VONG_THO_HOA = ('<div class="vong-tho" style="--p:.12"><span class="vien-ngoai"></span><span class="hao-quang"></span>'
+                '<span class="song"></span><span class="song song--2"></span>' + _hoa_tho() + '<span class="anh-sang"></span>' + '</div>')
 
 
 def vong_tho():

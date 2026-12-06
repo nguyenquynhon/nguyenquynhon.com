@@ -40,31 +40,20 @@ function chayVongTho(khung) {
   const dem = khung.querySelector('.dem');
   const nut = khung.querySelector('[data-bat-dau]');
   let nhip = 0, hen = [], dangTho = false;
-  /* Hoa thở: --p từ 0 (khép) tới 1 (nở). Hít vào nở chậm dần rồi khẽ lơ lửng; thở ra khép mềm, sóng lan như mặt hồ. */
-  const giamDong = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const NGHI = 0.35;
-  let pha = null, t0 = 0, raf = 0;
-  const datP = (p) => vong.style.setProperty('--p', p.toFixed(4));
+  /* Hoa thở: hoa đứng yên, ánh sáng thở. --p từ 0.12 (tối dịu) tới 1 (sáng bừng). Đường sin liền mạch suốt cả pha hít 4 giây và thở 6 giây:
+     bắt đầu và kết thúc mỗi pha đều chậm lại, đổi chiều không giật. Thở ra lan sóng mờ như mặt hồ. */
+  const NGHI = 0.12;
+  let pha = null, t0 = 0, raf = 0, pNay = NGHI, pDau = NGHI;
+  const datP = (p) => { pNay = p; vong.style.setProperty('--p', p.toFixed(4)); };
+  const em = (k) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(Math.max(k, 0), 1));
   const ve = (bay) => {
     if (!pha) { raf = 0; return; }
     const t = (bay - t0) / 1000;
-    let p;
-    if (pha === 'hit') {
-      const k = Math.min(t / 3.3, 1);
-      p = NGHI + (1 - NGHI) * (0.5 - 0.5 * Math.cos(Math.PI * k));
-      if (t > 3.3) p = 1 - 0.018 * (0.5 - 0.5 * Math.cos((t - 3.3) * 9));
-    } else {
-      const k = Math.min(t / 6, 1);
-      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-      p = 1 - (1 - NGHI + 0.1) * e;
-    }
-    datP(p);
+    datP(pha === 'hit' ? pDau + (1 - pDau) * em(t / 4) : pDau + (NGHI - pDau) * em(t / 6));
     raf = requestAnimationFrame(ve);
   };
   const vaoPha = (ten) => {
-    if (giamDong) { datP(ten === 'hit' ? 1 : NGHI); return; }
-    pha = ten; t0 = performance.now();
-    if (ten === 'tha') vong.querySelectorAll('.song').forEach((s) => { s.classList.remove('lan'); void s.offsetWidth; s.classList.add('lan'); });
+    pha = ten; t0 = performance.now(); pDau = pNay;
     if (!raf) raf = requestAnimationFrame(ve);
   };
   const nghi = () => { pha = null; if (raf) cancelAnimationFrame(raf); raf = 0; datP(NGHI); };
