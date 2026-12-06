@@ -2393,6 +2393,32 @@ PL_BAN_DO = pl_ban_do([('Pháp đầu tiên', 'một pháp bất kỳ', 'dang', 
                       + [(t, 'đang biên soạn', 'cho', 'Sườn núi · Cấp 2 · chọn lộ trình hợp với mình' if i == 0 else '') for i, t in enumerate(PL_LO_TRINH)],
                       'Hành trình Thân – Tâm – Trí', 'Cấp 3 · đích đến dài hạn')
 
+# Tranh "Hành Trình Tỉnh Thức" Thầy gửi 06/12/2026 thay bản đồ vẽ tay (PL_BAN_DO để dành).
+# Ảnh gốc + mã xóa logo sen cũ, đặt logo Hơi thở tỉnh thức: anh-goc/bia/ (xoa_vung.py, sua_chu_hanh_trinh.py, xuat.py).
+# Lộ trình chưa có trang riêng: mỗi chặng tạm dẫn tới lối chăm sóc gần nhất.
+PL_HT_O = [('phap-lanh/tim.html', 'Cấp 1 · Pháp đầu tiên', 'Một pháp bất kỳ để khởi hành trên hành trình của riêng bạn.', 28.3, 72.3, 41, 9.1),
+           ('phap-lanh/loi-dau-moi.html', 'Chăm sóc cổ vai gáy', 'Giải tỏa căng cứng, phòng ngừa và cải thiện các vấn đề thường gặp.', 18.1, 62.8, 39.6, 7.8),
+           ('phap-lanh/loi-giac-ngu.html', 'Nuôi dưỡng giấc ngủ', 'Ngủ sâu, đủ và chất lượng để phục hồi thân – tâm.', 22.5, 54.4, 37.6, 6.8),
+           ('phap-lanh/loi-cam-xuc.html', 'Thư giãn và cân bằng nội tâm', 'Giải tỏa căng thẳng, ổn định cảm xúc, an trú hiện tại.', 32.2, 45.6, 38.1, 7.8),
+           ('phap-lanh/loi-the-luc.html', 'Nuôi dưỡng thể lực', 'Vận động phù hợp, tăng sức bền và năng lượng.', 45.9, 38.4, 35.2, 6.2),
+           ('phap-lanh/loi-song-lanh.html', 'Chăm sóc sức khỏe chủ động', 'Làm chủ sức khỏe, sống bền vững.', 59.6, 29.9, 34.7, 7.5),
+           ('phap-lanh/lo-trinh.html', 'Cấp 3 · Hành trình Thân – Tâm – Trí', 'Đích đến dài hạn.', 2, 26.7, 39, 15)]
+
+
+def pl_hanh_trinh(goc):
+    o = PL_HT_O
+    li = lambda x, so='': f'<li><a href="{goc}{x[0]}">{f"<i>{so}</i>" if so else ""}<b>{x[1].split(" · ")[-1]}</b><span>{x[2]}</span></a></li>'
+    them = (f'<p class="bia-tranh__nhan">Biết mình đang ở đâu, đi về đâu</p><ol class="pl-ht">'
+            f'<li class="pl-ht__cap">Chân núi · Cấp 1 · Điểm khởi hành</li>{li(o[0], "1")}'
+            f'<li class="pl-ht__cap">Sườn núi · Cấp 2 · Chọn lộ trình phù hợp với mình</li>{"".join(li(x, str(i + 2)) for i, x in enumerate(o[1:6]))}'
+            f'<li class="pl-ht__cap">Đỉnh núi · Cấp 3</li>{li(o[6])}</ol>'
+            '<p class="pl-ghi giua">Các lộ trình đang được biên soạn; trong lúc chờ, mỗi chặng dẫn tới lối chăm sóc gần nhất.</p>'
+            '<p class="pl-ht__ba">Thân khỏe · Tâm an · Trí sáng</p>')
+    return bia_tranh('hanh-trinh', 'Tranh Hành Trình Tỉnh Thức: con đường sáng uốn từ chân núi lên đỉnh núi lúc bình minh; Cấp 1 Pháp đầu tiên, Cấp 2 năm lộ trình Chăm sóc cổ vai gáy, Nuôi dưỡng giấc ngủ, Thư giãn và cân bằng nội tâm, Nuôi dưỡng thể lực, Chăm sóc sức khỏe chủ động, Cấp 3 Hành trình Thân – Tâm – Trí; Thân khỏe, Tâm an, Trí sáng',
+                     'Hành Trình Tỉnh Thức · Biết mình đang ở đâu, đi về đâu',
+                     vung=[(goc + h, t, x, y, w, c) for h, t, _, x, y, w, c in o], them=them, goc=goc,
+                     w=1024, h=1536, the='h2', ma='h2-hanh-trinh', lop='bia-tranh--doc pl-ht-bia')
+
 
 def pl_o_tim(q_mau=True):
     return ('<form class="pl-tim" role="search" action="phap-lanh/tim.html" data-pl-tim><label class="an" for="pl-q">Tìm Pháp Lành</label>'
@@ -2525,8 +2551,8 @@ phap_lanh = f'''
   <a class="pl-o pl-cho-tho" href="bai-viet/tho-4-6.html"><small>Trong lúc chờ, mời bạn thực hành</small><b>Thở 4–6: một phút trở về với chính mình →</b></a>
 </div></section>
 <section class="pl-band"><div class="khung">
-  <h2 class="pl-tieu"><i></i>Hành trình thực hành<i></i></h2><p class="pl-dan giua">Biết mình đang ở đâu, đi về đâu.</p>
-  {PL_BAN_DO}
+  <h2 class="pl-tieu"><i></i>Hành trình thực hành<i></i></h2>
+  {pl_hanh_trinh('')}
   <p class="giua" style="margin-top:18px"><a href="phap-lanh/lo-trinh.html">Xem bản đồ hành trình →</a></p>
   <div class="pl-ba" style="margin-top:44px">
     <div class="pl-the-cho"><span class="pl-nhan">Góc trắc nghiệm và trò chơi</span><h3>Học mà vui</h3><p>Trắc nghiệm nhanh, đúng hay sai, ghép đôi, tình huống, vòng quay khám phá.</p><span class="nhan-bs">Sắp mở</span></div>
@@ -2615,7 +2641,7 @@ pl_lo_trinh = f'''
   <h1 class="pl-h2">Bản đồ hành trình</h1>
   <p class="pl-dan">Từ một pháp đầu tiên, qua các lộ trình theo chủ đề, tới Hành trình Thân – Tâm – Trí. Đi theo nhịp của mình, không chạy theo thành tích.</p>
 </div></section>
-<section class="pl-band pl-rung"><div class="khung">{PL_BAN_DO}
+<section class="pl-band pl-rung"><div class="khung">{pl_hanh_trinh('../')}
   <div class="pl-ba" style="margin-top:40px">
     <div class="the pl-the-cho"><span class="pl-nhan">Cấp 1</span><h3>Một pháp độc lập</h3><p>Chọn một pháp hợp với mình và thực hành.</p></div>
     <div class="the pl-the-cho"><span class="pl-nhan">Cấp 2</span><h3>Lộ trình theo chủ đề</h3><p>Nhiều pháp liên hệ, xếp theo thứ tự, cho một nhu cầu chăm sóc.</p></div>

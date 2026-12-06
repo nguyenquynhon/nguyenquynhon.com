@@ -1821,3 +1821,18 @@ body:not(.pl-trang):not(.hv-trang)::before{content:"";position:fixed;z-index:-1;
 .mt-tk__chep{margin-left:8px;padding:4px 12px;border:1px solid var(--soi-vang);border-radius:999px;background:transparent;color:var(--vang);font-size:12.5px;cursor:pointer}
 .mt-tk__chep:hover{border-color:var(--vang)}
 @media(max-width:560px){.mt-tk{justify-content:center}.mt-tk__ds div{grid-template-columns:1fr;gap:2px}}
+
+/* Pháp Lành: tranh Hành Trình Tỉnh Thức (06/12/2026) */
+.pl-ht-bia{padding:0 0 8px}
+.pl-ht-bia .bia-tranh__khung{border-color:rgba(150,112,40,.35);box-shadow:0 24px 60px rgba(31,58,46,.18)}
+@media (max-width:760px){
+  .pl-ht-bia .bia-tranh__khung{margin:0}
+  .pl-ht{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .pl-ht__cap{margin:12px 0 2px;font:600 12.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8A6418}
+  body.pl-trang main .pl-ht a{display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:#FFFBF2;border:1px solid rgba(150,112,40,.3);color:#1F3A2E;text-decoration:none}
+  .pl-ht i{grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#1E5A45;color:#F3D386;font:600 16px var(--sans);font-style:normal}
+  .pl-ht b{font:600 19px/1.2 var(--serif)}
+  .pl-ht span{font-size:14px;color:rgba(31,58,46,.72)}
+  .pl-ht a:not(:has(i)) b,.pl-ht a:not(:has(i)) span{grid-column:1/-1}
+  .pl-ht__ba{margin:14px 0 0;text-align:center;font:italic 600 19px var(--serif);color:#1E5A45}
+}
