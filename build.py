@@ -1199,7 +1199,7 @@ TRUC = [
      'Nơi bạn khám phá, học hỏi và thực hành những giá trị Pháp Lành để chăm sóc sức khỏe toàn diện Thân – Tâm – Trí.', 'Vào Học viện'),
     ('dong-hanh.html', 'Cộng đồng', 'bia/cong-dong', 'bia/cong-dong-dt', 'Tranh Cộng Đồng: thầy trò ngồi thành vòng tròn quanh ngọn đèn hoa sen lúc hoàng hôn',
      'Thông báo, hoạt động sắp diễn ra và nhật ký học tập, tu tập, thiện nguyện của Quý Nhơn và học viên.', 'Vào Cộng đồng'),
-    ('dang-ky.html', 'Thành viên', '', '', '',
+    ('dang-ky.html', 'Thành viên', 'bia/thanh-vien', 'bia/thanh-vien-dt', 'Tranh Thành viên Học viện Sức khỏe Tỉnh thức: hoa hướng dương vàng nở trên mặt hồ giữa núi rừng lúc bình minh, bốn biểu tượng Yoga trị liệu, Dưỡng sinh phục hồi, Thiền chánh niệm, Hơi thở tỉnh thức',
      'Đăng ký thành viên Học viện Sức khỏe Tỉnh thức: cùng học Yoga trị liệu, dưỡng sinh, thiền và hơi thở, tự chăm sóc sức khỏe tại nhà.', 'Đăng ký thành viên'),
 ]
 TRUC_KHOA = ['index.html'] + [x[0] for x in TRUC]
@@ -2363,16 +2363,23 @@ BIET_QUA = ['Facebook', 'Zalo', 'Người quen giới thiệu', 'Chùa, đạo t
 def _chon(ten, ds, kieu='checkbox'):
     return ''.join(f'<label class="chip"><input type="{kieu}" name="{ten}" value="{x}"><span>{x}</span></label>' for x in ds)
 
+TV_O = [('thuc-hanh.html#dao-tao', 'yoga', 'Yoga trị liệu', 13.4), ('phap-lanh.html', 'la', 'Dưỡng sinh phục hồi', 32.4),
+        ('ve-nha.html', 'sen', 'Thiền chánh niệm', 51.6), ('hoi-tho.html', 'tho', 'Hơi thở tỉnh thức', 71.2)]
 dang_ky = f'''
-<section class="muc dk"><div class="khung dk__luoi">
+{bia_tranh('thanh-vien', 'Tranh Thành viên Học viện Sức khỏe Tỉnh thức: hoa hướng dương vàng nở trên mặt hồ giữa núi rừng lúc bình minh; bốn biểu tượng Yoga trị liệu, Dưỡng sinh phục hồi, Thiền chánh niệm, Hơi thở tỉnh thức và nút Đăng ký thành viên', 'Thành viên · Học viện Sức khỏe Tỉnh thức',
+    vung=[(h, t, x, 63.3, 14, 13.2) for h, b, t, x in TV_O] + [('#form-dang-ky', 'Đăng ký thành viên', 28.6, 79.4, 42, 6.8)],
+    them=f"""<p class="mo">Đăng ký thành viên Học viện Sức khỏe Tỉnh thức: cùng học Yoga trị liệu, dưỡng sinh, thiền và hơi thở, tự chăm sóc sức khỏe tại nhà.</p>
+      <ul class="ho-ba ho-ba--4">{''.join(f'<li><a href="{h}">{bt(b, "bt")}<span>{t}</span></a></li>' for h, b, t, x in TV_O)}</ul>
+      <div class="nhom-nut" style="justify-content:center"><a class="nut" href="#form-dang-ky">Đăng ký thành viên →</a></div>""")}
+<section class="muc dk" id="dang-ky-form"><div class="khung dk__luoi">
   <div class="dk__gioi-thieu hien-dan">
     <p class="so-muc"><b>·</b><i></i>Thành viên</p>
-    <h1>Đăng ký thành viên</h1>
+    <h2>Đăng ký thành viên</h2>
     <p class="mo">Học viện Sức khỏe Tỉnh thức là nơi cùng học, cùng thực hành và nhắc nhau chăm sóc chính mình mỗi ngày. Bạn điền vài dòng, tôi sẽ liên hệ qua Zalo để mời bạn vào cộng đồng và gợi ý lộ trình phù hợp.</p>
     <ul class="dk__loi">{''.join(f'<li><b>{t}</b><span>{m}</span></li>' for t, m in HOC_VIEN[:3])}</ul>
 
   </div>
-  <form class="form the dk__form hien-dan" data-dang-ky="Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức" data-gui="sheet" novalidate>
+  <form class="form the dk__form hien-dan" id="form-dang-ky" data-dang-ky="Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức" data-gui="sheet" novalidate>
     <label class="dk__bay" aria-hidden="true">Bỏ trống ô này<input name="website" tabindex="-1" autocomplete="off"></label>
     <label>Họ và tên <em>*</em><input name="Họ tên" required autocomplete="name"></label>
     <div class="hai">
