@@ -1709,3 +1709,15 @@ body:not(.pl-trang):not(.hv-trang)::before{content:"";position:fixed;z-index:-1;
   .bia-tranh__gt li{padding-left:22px;position:relative}
   .bia-tranh__gt li::before{content:"✓";position:absolute;left:0;color:var(--vang)}
 }
+/* Bìa tranh dọc (tranh Lời mở trang chủ) */
+.bia-tranh--doc{padding:0 20px clamp(28px,4vw,48px);background:none}
+.bia-tranh--doc .bia-tranh__khung{max-width:760px}
+.loi-mo-tranh .loi-mo{margin-top:clamp(24px,4vw,48px)}
+@media(max-width:760px){
+  .bia-tranh--doc{padding:0 0 8px}
+  .bia-tranh--doc .bia-tranh__khung{border-radius:20px;margin:0 14px}
+  .bia-tranh--doc .bia-tranh__them .ba-tru{margin:18px 0}
+  .bia-tranh__nhan{margin:22px 0 12px;text-align:center;font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--vang)}
+  .bia-tranh__o4 span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:10px 12px;border-radius:14px;border:1px dashed rgba(225,182,91,.35);color:var(--mo);font:600 16px/1.2 var(--serif)}
+  .bia-tranh--doc .bia-tranh__o4 li:last-child{grid-column:1/-1}
+}
