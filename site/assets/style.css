@@ -2038,3 +2038,17 @@ body .hat-nav a[aria-current],body .hat-nav a.dang{color:var(--vang)}
 .ktt__tang--1 .ktt__nut a{color:#1D1606;font-weight:700;width:96px}
 .ktt__tang--1 .ktt__nut img{background:rgba(255,255,255,.35);border-color:rgba(60,40,5,.4)}
 .ktt__nut a:hover .bt,.ktt__nut a:active .bt{background:var(--chon-nen);color:var(--chon-chu)}
+
+/* Tranh + sơ đồ (Thầy 06/12/2026): cả tranh hiện trên mọi màn hình, sơ đồ bổ trợ ngay dưới tranh */
+.bia-tranh--ca .bia-tranh__them{position:static!important;width:auto;height:auto;overflow:visible;clip:auto;max-width:760px;margin:0 auto;padding:clamp(20px,3vw,36px) 18px 6px}
+.bia-tranh--ca .bia-tranh__nhan{margin:8px 0 4px;text-align:center;font:600 13px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--vang)}
+.bia-tranh--ca .pl-ghi,.bia-tranh--ca .pl-ht__ba,.bia-tranh--ca .yogi-ba{text-align:center}
+.so-do__anh{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.so-do--tam .so-do__hat{padding:3px;overflow:hidden}
+.so-do--tam li a{width:clamp(74px,20vw,112px)}
+@media(max-width:760px){
+  .bia-tranh--ca .bia-tranh__khung{border-radius:18px;margin:0 12px;border:1px solid rgba(225,182,91,.32)}
+  .bia-tranh--ca .bia-tranh__o{display:block}
+  .bia-tranh--ca .bia-tranh__o:hover{box-shadow:none;background:none}
+  .so-do--tam .so-do__ten{font-size:11.5px}
+}
