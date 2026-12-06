@@ -1315,6 +1315,23 @@ def chuong_dau(so, nhan, ten, dan, phu, goc=''):
 </section>'''
 
 
+def bia_tranh(anh, alt, h1, vung=(), them='', goc=''):
+    """Bìa trang bằng tranh Thầy gửi (tranh có sẵn chữ). Khuôn chung cho các trang con.
+    anh: tên gốc trong assets/img/bia/ (cần anh.webp/.jpg, anh-900.webp, anh-dt.webp/.jpg).
+    Máy tính: cả tranh, các ô trên tranh là nút bấm (vung = (href, nhãn, trái%, trên%, rộng%, cao%)).
+    Điện thoại: phần đầu tranh (bản -dt) + khối them viết bằng HTML cho dễ đọc; trên máy tính khối them chỉ để máy đọc."""
+    p = f'{goc}assets/img/bia/{anh}'
+    nut = ''.join(f'<a class="bia-tranh__o" href="{h}" style="left:{x}%;top:{y}%;width:{w}%;height:{c}%"><span class="an-chu">{t}</span></a>' for h, t, x, y, w, c in vung)
+    return f'''<section class="bia-tranh" aria-labelledby="h1-trang">
+  <h1 class="an-chu" id="h1-trang">{h1}</h1>
+  <div class="bia-tranh__khung">
+    <picture><source media="(max-width:760px)" type="image/webp" srcset="{p}-dt.webp"><source media="(max-width:760px)" srcset="{p}-dt.jpg"><source type="image/webp" srcset="{p}-900.webp 900w, {p}.webp 1199w" sizes="(max-width:1000px) 100vw, 960px"><img src="{p}.jpg" alt="{alt}" width="1199" height="1312" fetchpriority="high"></picture>
+    {nut}
+  </div>
+  {f'<div class="bia-tranh__them">{them}</div>' if them else ''}
+</section>'''
+
+
 def duong_tt(goc='', hien=''):
     """Thanh nhỏ Tỉnh Thức: 5 chuyên mục, đánh dấu trang đang xem."""
     o = [f'<a href="{goc}tinh-thuc.html"{" aria-current=page" if hien == "tq" else ""}>Tổng quan</a>']
@@ -1875,7 +1892,10 @@ HOC_VIEN = [('Cộng đồng miễn phí', 'Bảng tin, hỏi đáp, chia sẻ k
 LOAI_HD = ['Học tập', 'Giao lưu', 'Tu tập', 'Ngoại khóa', 'Thiện nguyện', 'Hành pháp']
 
 dong_hanh = f'''
-{chuong_dau('·', 'Cộng Đồng', 'Cộng Đồng', 'Không ai phải đi một mình.', 'Thông báo, hoạt động sắp diễn ra và nhật ký những việc thầy trò đã cùng nhau làm.')}
+{bia_tranh('cong-dong', 'Tranh Cộng Đồng: thầy trò ngồi thành vòng tròn quanh ngọn đèn hoa sen trên sân gỗ giữa núi rừng lúc hoàng hôn', 'Cộng Đồng',
+    vung=[('#thong-bao', '01 · Thông báo', 6.5, 62, 28.5, 7), ('#sap-dien-ra', '02 · Sắp diễn ra', 38.3, 62, 28.5, 7), ('#nhat-ky', '03 · Nhật ký hoạt động', 70, 62, 25.5, 7)],
+    them='<p class="bia-tranh__dan">Không ai phải đi một mình. Thông báo, hoạt động sắp diễn ra và nhật ký những việc thầy trò đã cùng nhau làm.</p>'
+         + '<p class="bia-tranh__ghi"><b>Trang Cộng đồng đã mở.</b> Nơi tôi và các học viên ghi lại những buổi học, buổi tu tập, những chuyến thiện nguyện và hoạt động đã cùng nhau đi qua.</p>')}
 <nav class="tt-nav" aria-label="Các mục Cộng Đồng"><div class="khung"><a href="#thong-bao"><span>01</span>Thông báo</a><a href="#sap-dien-ra"><span>02</span>Sắp diễn ra</a><a href="#nhat-ky"><span>03</span>Nhật ký hoạt động</a></div></nav>
 <div data-cong-dong data-goc="/">
 <section class="muc cd-muc" id="thong-bao"><div class="khung">
@@ -1999,7 +2019,11 @@ KG_CUA_KHOI = f'''<section class="muc dai-phu kg-cua"><div class="khung">
 </div></section>'''
 
 tinh_thuc = f'''
-{chuong_dau('·', 'Không gian · Cửa đầu tiên', 'Tỉnh Thức', 'Sức khỏe bắt đầu từ sự hiểu mình.', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức')}
+{bia_tranh('tinh-thuc', 'Tranh Hành Trình Tỉnh Thức: bốn cánh cửa Hiểu, Ngộ, Hành, Thức trên tảng đá giữa núi rừng buổi sớm, bên hoa sen và chuông xoay', 'Tỉnh Thức · Hành trình tỉnh thức',
+    vung=[(h, f'{s:02d} · {t}', x, 43.4, 22.4, 31.8) for s, (t, m, h), x in zip(range(1, 5), CUA_TT, (4.2, 27.4, 50.5, 73.7))],
+    them='<p class="bia-tranh__dan">Bốn cánh cửa cho người đọc và học viên trên con đường chăm sóc chính mình.</p>'
+         + '<ol class="bia-tranh__cua">' + ''.join(f'<li><a href="{h}"><small>0{i}</small><b>{t}</b><span>{m}</span></a></li>' for i, (t, m, h) in enumerate(CUA_TT, 1)) + '</ol>'
+         + '<p class="bia-tranh__ghi"><b>Hiểu → Ngộ → Hành → Thức</b> là một vòng thực hành trong đời sống hằng ngày. Đây không phải cấp bậc giác ngộ hay một trạng thái tâm linh đặc biệt.</p>')}
 {duong_tt('', 'tq')}
 <section class="muc tt-phan" id="la-gi"><div class="khung">
   {tieu_muc('01', 'Sức khỏe tỉnh thức', 'Sức khỏe tỉnh thức là gì?', lop='chu-vua', sen=False)}
