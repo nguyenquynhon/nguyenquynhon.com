@@ -1279,8 +1279,8 @@ LM_HM_BIA = bia_tranh('hieu-minh', 'Tranh Lời mở: Nguyễn Quý Nhơn, pháp
 LN_BIA = bia_tranh('loi-nguyen', 'Tranh Lời Nguyện · Đức Nghiêm Trí: Con xin thành tâm dâng trọn vẹn những học tập, thực hành và mọi pháp lành này cúng dường lên Tam Bảo, nguyện cho trí tuệ được khai sáng, thân tâm được an lành, và tất cả chúng sinh cùng tìm thấy con đường sống khỏe, tỉnh thức và an vui. Hoa sen sáng trên mặt hồ, lư hương và đèn lồng đá dưới tán bồ đề.',
                    'Lời Nguyện', the='h3', ma='loi-nguyen', lop='bia-tranh--doc ln-bia', w=1086, h=1448, ca_tranh=True,
                    # Thầy 06/12/2026: nút thở đặt ngay trong tranh Lời Nguyện (bông sen sáng cũng mở hộp thở)
-                   phu='<a class="bia-tranh__o" href="#" data-mo-tho style="left:30%;top:70%;width:40%;height:16%"><span class="an-chu">Thở cùng tôi 1 phút</span></a>'
-                       '<a href="#" class="nut ln-tho" data-mo-tho>Thở cùng tôi 1 phút</a>')
+                   phu='<a class="bia-tranh__o" href="#" data-mo-tho style="left:30%;top:70%;width:40%;height:16%"><span class="an-chu">1 phút tĩnh tâm</span></a>'
+                       '<a href="#" class="nut ln-tho" data-mo-tho>1 phút tĩnh tâm</a>')
 
 # Icon cho 5 thẻ chủ đề bản điện thoại (Thầy, 06/12/2026: "thay các dòng chữ thành icon sinh động")
 LM_ICON = {'tinh-thuc/den-minh-tam.html': ('den', bt('den', 'bt')),
