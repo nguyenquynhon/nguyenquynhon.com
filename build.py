@@ -2835,6 +2835,33 @@ cau_chuyen = f'''
 '''
 
 
+# ===== Dải phân cách giữa các phần (học bố cục chùa Hưng Long, tự vẽ lại, Thầy giao 06/12/2026) =====
+def phan_cach(cau):
+    return (f'<div class="phan-cach" role="presentation"><span class="phan-cach__hoa" aria-hidden="true"><i></i><b></b>'
+            f'<img src="/assets/hoi-tho-tinh-thuc-96.png" alt="" width="44" height="44" loading="lazy"><b></b><i></i></span>'
+            f'<p class="phan-cach__cau">{cau}</p></div>')
+
+# Câu dưới mỗi dải: lời Thầy đã có trong hồ sơ và trên web. Khóa = tên trang trong PAGES; dấu = chữ nằm trong thẻ mở phần đứng sau dải.
+CHEN_PC = {
+    'index.html': [('id="hanh-trinh"', 'Dùng tri thức để khai mở.'), ('Pháp hành', 'Dùng thực hành để chuyển hóa.'),
+                   ('Đào tạo · Cộng đồng', 'Dùng đôi bàn tay để phụng sự.')],
+    'tinh-thuc.html': [('id="viec-nho"', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức.'), ('id="dong-hanh"', 'Dùng lòng biết ơn để kết nối nhân duyên.')],
+    'cham-soc.html': [('id="phuong-phap"', 'Dùng đôi bàn tay để phụng sự.'), ('id="chuyen-mon"', 'Dùng tri thức để khai mở.')],
+    'y-dao.html': [('id="ba-nen-tang"', 'Lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành.'), ('id="loi-ket"', 'Dùng tri thức để khai mở.')],
+    'hanh-trinh.html': [('id="kim-chi-nam"', 'Bác sĩ tốt nhất trước hết là chính mình.'), ('cc-tiep', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức.')],
+    'dong-hanh.html': [('id="nhat-ky"', 'Dùng lòng biết ơn để kết nối nhân duyên.')],
+}
+
+def chen_phan_cach(ten, than):
+    for dau, cau in CHEN_PC.get(ten, []):
+        for m in re.finditer(r'<section\b', than):
+            if dau in than[m.start():m.start() + 900]:
+                than = than[:m.start()] + phan_cach(cau) + '\n' + than[m.start():]
+                break
+        else:
+            raise SystemExit(f'Không tìm thấy chỗ chèn dải phân cách: {ten} · {dau}')
+    return than
+
 PAGES = [
     (CC_TEN, CC_TIEU_DE, CC_MO_TA, cau_chuyen, ''),
     ('index.html', 'Đức Nghiêm Trí · Sức khỏe tỉnh thức Việt', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí): hơn 7 năm thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', home, ''),
@@ -2897,7 +2924,7 @@ if __name__ == '__main__':
     for ten, td, mt, than, goc in PAGES:
         p = file_ra(DUONG[ten])
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(trang(ten, td, mt, than, goc), encoding='utf-8')
+        p.write_text(trang(ten, td, mt, chen_phan_cach(ten, than), goc), encoding='utf-8')
         print('đã tạo', p.relative_to(SITE))
     # Khung Pháp Lành cho worker (tên nhóm, chữ mã, màu, tên lối): một nguồn duy nhất là build.py
     (pathlib.Path(__file__).parent / 'worker' / 'pl-khung.json').write_text(json.dumps({
