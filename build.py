@@ -400,7 +400,45 @@ CHO_HOAN_THIEN = {'y-dao/nhan-dao.html'}  # 5 chuyên mục kia đã có lời g
 KHONG_CHI_MUC |= CHO_HOAN_THIEN
 
 
-def trang(ten, tieu_de, mo_ta, than, goc=''):
+# ===== GỠ ẢNH CÓ MẶT THẦY (Thầy dặn 06/12/2026 tối: xóa tất cả hình Thầy Nhơn trên web, chỉ giữ 1 hình trong tranh Lời mở) =====
+# Mọi chỗ còn trỏ tới ảnh chụp Thầy được đổi sang tranh/ảnh không mặt người khi xuất trang. File ảnh gốc vẫn giữ (không xóa dữ liệu).
+# Bản scan bằng cấp, chứng nhận (có ảnh thẻ) là giấy tờ, chưa gỡ: chờ Thầy quyết.
+ANH_THAY_DOI = {
+    'chap-tay': 'phap-lanh/loi-tinh-thuc', 'cham-soc-vai': 'bia/nhan-y-dao', 'thien-ao-nau': 'hoc-vien/hv-sen',
+    'bang-day': 'phap-lanh/loi-song-lanh', 'ban-tay': 'phap-lanh/loi-dinh-duong', 'nguyen-cau': 'phap-lanh/loi-cam-xuc',
+    'lop-thuc-hanh': 'hoc-vien/hv-the-4', 'cham-soc-truc-tiep': 'phap-lanh/loi-the-luc', 'tinh-lang': 'hoc-vien/hv-sen',
+    'nguyen-nguyen': 'hoc-vien/hv-sen', 'dang-tram': 'hoc-vien/hv-sen', 'chan-dung': 'bia-bo-de', 'nguyen-quy-nhon-duc-nghiem-tri': 'bia-bo-de'}
+ALT_THAY_DOI = {
+    'phap-lanh/loi-tinh-thuc': 'Chồng đá cuội cân bằng giữa đồng cỏ xanh dưới nắng sớm',
+    'bia/nhan-y-dao': 'Tranh Nhân Y Đạo: cối đá thuốc nam, dược liệu, sách Y học cổ truyền và hoa sen lúc bình minh',
+    'hoc-vien/hv-sen': 'Đóa sen trắng tỏa sáng dịu trên mặt hồ',
+    'phap-lanh/loi-song-lanh': 'Cây cổ thụ xanh tươi giữa đồi cỏ dưới nắng sớm',
+    'phap-lanh/loi-dinh-duong': 'Bát rau củ, hạt và trái cây tươi',
+    'phap-lanh/loi-cam-xuc': 'Chiếc lá hình trái tim xanh trong nắng',
+    'hoc-vien/hv-the-4': 'Cuốn sách mở bên đóa sen hồng',
+    'phap-lanh/loi-the-luc': 'Hai bàn tay nâng chén trà ấm',
+    'bia-bo-de': 'Cây bồ đề bên hồ sen, Đèn Minh Tâm trên đài sen, bàn đá có sách và ấm trà lúc bình minh'}
+_RE_ANH_THAY = re.compile(r'assets/img/(' + '|'.join(sorted(ANH_THAY_DOI, key=len, reverse=True)) + r')(?:-\d+)?\.(jpg|webp)')
+
+
+def an_anh_thay(html):
+    def the_img(m):
+        t = m.group(0)
+        moi = _RE_ANH_THAY.search(t)
+        if not moi:
+            return t
+        dich = ANH_THAY_DOI[moi.group(1)]
+        t = _RE_ANH_THAY.sub(lambda k: f'assets/img/{ANH_THAY_DOI[k.group(1)]}.{k.group(2)}', t)
+        return re.sub(r'alt="[^"]*"', f'alt="{ALT_THAY_DOI[dich]}"', t) if 'alt="' in t else t
+    html = re.sub(r'<img\b[^>]*>', the_img, html)
+    return _RE_ANH_THAY.sub(lambda k: f'assets/img/{ANH_THAY_DOI[k.group(1)]}.{k.group(2)}', html)
+
+
+def trang(*a, **k):
+    return an_anh_thay(_trang(*a, **k))
+
+
+def _trang(ten, tieu_de, mo_ta, than, goc=''):
     d = DUONG[ten]
     url = f"{WEB}/{d}"
     than = dien_alt(than)
@@ -3034,7 +3072,9 @@ CC_TEN = 'hanh-trinh.html'  # khóa cũ; địa chỉ thật /khong-gian/hanh-tr
 
 
 def cc_anh(ten, rong_webp, w, h, alt, chu_thich, lop=''):
-    """Ảnh minh họa trong bài: WebP + JPG dự phòng, tải lười, có chú thích."""
+    """Ảnh minh họa trong bài: WebP + JPG dự phòng, tải lười, có chú thích.
+    06/12/2026 Thầy dặn gỡ mọi ảnh có mặt Thầy: không còn hiện ảnh trong bài Hành trình."""
+    return ''
     return (f'<figure class="cc-anh {lop}"><picture><source type="image/webp" srcset="assets/img/{ten}-{rong_webp}.webp">'
             f'<img src="assets/img/{ten}.jpg" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt}"></picture>'
             f'<figcaption>{chu_thich}</figcaption></figure>')
@@ -3193,7 +3233,7 @@ CC_NGAY = '2026-12-04'
 def cc_schema():
     url = f'{WEB}/{DUONG[CC_TEN]}'
     nguoi = {'@type': 'Person', '@id': f'{WEB}/#nguyen-quy-nhon', 'name': 'Nguyễn Quý Nhơn', 'alternateName': 'Đức Nghiêm Trí',
-             'jobTitle': 'Y sĩ Y học cổ truyền', 'url': url, 'image': f'{WEB}/assets/img/chan-dung.jpg',
+             'jobTitle': 'Y sĩ Y học cổ truyền', 'url': url,
              'telephone': '+84915472315', 'email': 'ducnghiemtri@gmail.com',
              'address': {'@type': 'PostalAddress', 'streetAddress': '5/5/3 Lê Lợi, P. Cẩm Thành', 'addressLocality': 'Quảng Ngãi', 'addressCountry': 'VN'},
              'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Trường Đại học Sư phạm Kỹ thuật TP. Hồ Chí Minh'},
@@ -3209,12 +3249,7 @@ def cc_schema():
 
 cau_chuyen = f'''
 <section class="cc-dau" aria-labelledby="h1-trang">
-  <div class="khung cc-dau__luoi">
-    <figure class="khung-anh cc-dau__anh"><picture>
-      <source type="image/webp" srcset="assets/img/chan-dung-560.webp 560w, assets/img/chan-dung-1040.webp 1040w" sizes="(max-width: 900px) min(380px, 86vw), 40vw">
-      <img src="assets/img/chan-dung.jpg" width="1040" height="1300" fetchpriority="high" decoding="async"
-        alt="Chân dung Nguyễn Quý Nhơn (Đức Nghiêm Trí) mặc áo tràng nâu, hai tay bắt ấn trước ngực, nhìn thẳng">
-    </picture></figure>
+  <div class="khung cc-dau__luoi cc-dau__luoi--mot">
     <div class="cc-dau__chu">
       <p class="so-muc"><b>·</b><i></i>Hành trình của tôi</p>
       <h1 id="h1-trang">Con đường<br><em>tỉnh thức</em> của tôi</h1>

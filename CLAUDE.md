@@ -33,7 +33,7 @@ Tệp này để Claude Code đọc đầu tiên. Nó tóm tắt mọi điều �
 4. Chưa kiểm tra thì không nói một kết nối "đã chạy".
 5. **Nội dung sức khoẻ phải được Thầy duyệt trước khi đăng.** AI không chẩn đoán, không kê đơn, không đưa phác đồ cá nhân.
 6. Chân trang luôn có câu: "không thay thế chẩn đoán và điều trị y khoa".
-7. **Ảnh:** chỉ dùng ảnh thật của Thầy, và **ảnh nào cũng phải thấy mặt Thầy**.
+7. **Ảnh (THAY ĐỔI 06/12/2026):** Thầy dặn GỠ mọi hình có mặt Thầy trên web, CHỈ giữ một hình là ảnh Thầy trong tranh Lời mở trang chủ (bia/hieu-minh). Không thêm ảnh chụp Thầy ở chỗ khác. Dùng tranh/ảnh không mặt người.
 8. Ưu tiên chi phí thấp, miễn phí trước.
 9. Không sao chép mã hay tài nguyên của chuahunglong.com. Chỉ học cách bố cục và tự viết lại.
 10. Pháp mang tính tâm linh hoặc văn hoá (thần số học, tần số, màu sắc, phong thuỷ, năng lượng bàn tay…) phải gắn nhãn "Góc nhìn văn hóa · tâm linh". Không ghi là chữa bệnh. Ghi rõ "hỗ trợ thư giãn, không thay thế điều trị".
@@ -240,3 +240,4 @@ Dữ liệu còn thiếu cột cho các bộ lọc trên: `giup_gi`, `noi_lo[]`,
 - Trang bìa trang chủ MỚI (Thầy gửi 06/12/2026): THAP_DEN = THAP_DEN_BO_DE (cây bồ đề, Đèn Minh Tâm trên sen, bàn đá sách và trà), ảnh assets/img/bia-bo-de.webp/.jpg cắt từ ảnh chụp màn hình Thầy gửi (anh-goc/bia/hero-bo-de-goc-thay-gui.png, cắt 0,176,956,880 bỏ đầu trang và chữ ghép). Chữ HTML giữ nguyên. Điện thoại: ảnh trên, chữ dưới. Máy tính (.bia-g--bd): ảnh cột trái mờ dần sang phải, chữ cột phải. Ảnh nhỏ (956px) nên không phóng to cả khung. THAP_DEN_ANH_GON (ảnh Thầy soạn bài) để dành.
 - Lời mở · tranh "Lời Nguyện" (Thầy gửi 06/12/2026): LN_BIA (ca_tranh, h3 #loi-nguyen) THAY khối ảnh Thầy ngồi + tên/GPHN + đoạn "Tôi xây dựng không gian này…"; giữ 2 nút Thở cùng tôi 1 phút / Đọc hành trình (.ln-nut). 2 logo sen nhỏ trên tranh đổi sang hoa hướng dương (dan_logo_loi_nguyen.py).
 - Nguyện niệm lành (Thầy 06/12/2026): 5 thẻ "Cùng lan tỏa các ý niệm lành" (LM_O4) tách khỏi Lời mở, đặt cuối trang chủ ngay trên chân trang, mục #nguyen-niem-lanh ("Khám phá · Nguyện niệm lành", CSS .nnl). Tranh Lời mở cũ (loi-mo) không còn dùng.
+- GỠ ẢNH THẦY (Thầy 06/12/2026 tối): an_anh_thay() trong build.py chạy khi xuất mọi trang, đổi mọi đường dẫn ảnh chụp Thầy (ANH_THAY_DOI: chap-tay, cham-soc-vai, thien-ao-nau, bang-day, ban-tay, nguyen-cau, lop-thuc-hanh, cham-soc-truc-tiep, tinh-lang, nguyen-nguyen, dang-tram, chan-dung, nguyen-quy-nhon-duc-nghiem-tri) sang tranh không mặt người + alt mới (ALT_THAY_DOI); og:image mặc định = bia-bo-de.jpg. Hành trình của tôi: bỏ chân dung đầu trang (cc-dau__luoi--mot) và 4 ảnh trong bài (cc_anh trả ''). File ảnh gốc vẫn giữ. Bản scan chứng nhận có ảnh thẻ chưa gỡ (chờ Thầy).
