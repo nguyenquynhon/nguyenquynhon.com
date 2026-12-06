@@ -2053,3 +2053,7 @@ body .hat-nav a[aria-current],body .hat-nav a.dang{color:var(--vang)}
   .bia-tranh--ca .bia-tranh__o:hover{box-shadow:none;background:none}
   .so-do--tam .so-do__ten{font-size:11.5px}
 }
+/* ===== Bìa Học trực tuyến (06/12/2026) ===== */
+.ho-ba{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ho-ba a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;border:1px solid rgba(225,182,91,.45);border-radius:14px;text-decoration:none;color:var(--chu);font-size:13.5px;line-height:1.35;text-align:center}
+.ho-ba .bt{width:30px;height:30px;color:var(--vang)}
