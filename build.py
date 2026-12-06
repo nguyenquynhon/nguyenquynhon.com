@@ -1006,7 +1006,17 @@ THAP_DEN_ANH_GON = f"""<section class="bia-g" id="bia" aria-label="Trang bìa ·
     <a class="bia-g__vao" href="#loi-mo">Khám phá ↗</a>
   </div>
 </section>"""
-THAP_DEN = THAP_DEN_ANH_GON
+THAP_DEN = THAP_DEN_ANH_GON  # ảnh Thầy ngồi soạn bài, để dành
+
+# Trang bìa MỚI (Thầy gửi 06/12/2026): cây bồ đề, đèn Minh Tâm trên sen giữa hồ, bàn đá có sách và trà lúc bình minh.
+# Ảnh cắt từ ảnh chụp màn hình Thầy gửi (anh-goc/bia/hero-bo-de-goc-thay-gui.png, bỏ đầu trang và chữ ghép sẵn).
+# Điện thoại: ảnh trên, chữ HTML dưới (như cũ). Máy tính: ảnh bên trái mờ dần sang nền, chữ bên phải.
+THAP_DEN_BO_DE = THAP_DEN_ANH_GON.replace('class="bia-g"', 'class="bia-g bia-g--bd"').replace(
+    THAP_DEN_ANH_GON[THAP_DEN_ANH_GON.index('<picture>'):THAP_DEN_ANH_GON.index('</picture>') + 10],
+    '<picture><source type="image/webp" srcset="assets/img/bia-bo-de.webp"><img src="assets/img/bia-bo-de.jpg" width="956" height="704" fetchpriority="high" '
+    'alt="Cây bồ đề cổ thụ bên hồ sen, Đèn Minh Tâm đặt trên đài sen giữa hồ, bàn đá có sách và ấm trà, núi rừng lúc bình minh"></picture>').replace(
+    '<span class="bia-anh__den" aria-hidden="true"><i class="loi"></i></span>', '')
+THAP_DEN = THAP_DEN_BO_DE
 
 
 # ---------------- Năm chương hành trình (sách lật) ----------------
