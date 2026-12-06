@@ -1009,7 +1009,13 @@ LM_O = [('tinh-thuc/den-minh-tam.html', 'Thắp đèn Minh tâm', 2.4, 57.8, 47.
         ('giai-ma.html', 'Giải mã Đức Nghiêm Trí', 51, 70.8, 46.7, 12),
         ('phap-lanh.html', '108 Pháp Lành tu tập', 2.4, 84.1, 95.2, 10.3)]
 
-LM_O4 = ''.join(f'<li><a href="{h}">{t}</a></li>' if h else f'<li><span>{t}</span></li>' for h, t, *_ in LM_O)
+# Icon cho 5 thẻ chủ đề bản điện thoại (Thầy, 06/12/2026: "thay các dòng chữ thành icon sinh động")
+LM_ICON = {'tinh-thuc/den-minh-tam.html': ('den', bt('den', 'bt')),
+           'hoi-tho.html': ('tho', bt('tho', 'bt')),
+           'y-nghia-logo.html': ('hoa', '<img src="assets/hoi-tho-tinh-thuc-96.png" alt="" width="40" height="40">'),
+           'giai-ma.html': ('dnt', '<b lang="zh">德嚴智</b>'),
+           'phap-lanh.html': ('sen', bt('sen', 'bt') + '<i>108</i>')}
+LM_O4 = ''.join(f'<li><a href="{h}" class="o4-{LM_ICON[h][0]}"><span class="o4__bt" aria-hidden="true">{LM_ICON[h][1]}</span><span class="o4__ten">{t}</span></a></li>' for h, t, *_ in LM_O)
 
 home = f'''
 {THAP_DEN}
@@ -1023,7 +1029,7 @@ home = f'''
         <li><b>Biết chăm sóc</b><span>Có kiến thức và phương pháp phù hợp để chủ động chăm sóc sức khỏe.</span></li>
         <li><b>Sống tỉnh thức</b><span>Biết sống chậm lại, lắng nghe, cân bằng và có trách nhiệm với sức khỏe, cuộc sống.</span></li>
       </ul>
-      <p class="bia-tranh__nhan">Những chủ đề ý niệm trong website</p>
+      <p class="bia-tranh__nhan">Cùng lan tỏa các ý niệm lành</p>
       <ul class="bia-tranh__o4">''' + LM_O4 + '</ul>',
     w=1024, h=1536, the='h2', ma='loi-mo-tieu-de', lop='bia-tranh--doc')}
   <div class="khung loi-mo">
