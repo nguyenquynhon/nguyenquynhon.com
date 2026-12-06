@@ -31,6 +31,73 @@ TEN_SEO = {'tinh-thuc.html': 'Tỉnh Thức', 'tinh-thuc/triet-ly.html': 'Triế
             'tinh-thuc/mot-ngay.html': 'Một ngày tỉnh thức', 'tinh-thuc/thu-vien.html': 'Thư viện tỉnh thức', 'tinh-thuc/loi-cam-ket.html': 'Lời cam kết'}
 GPHN = '000802/QNG-GPHN'  # đúng số trên giấy phép (Thầy đồng ý 05/12/2026)
 
+# Bộ biểu tượng chung Đức Nghiêm Trí (06/12/2026): lưới 64, nét vàng mảnh, mảng nhạt _A.
+_BA = 'fill="rgba(225,182,91,.18)"'
+BT = {
+ # Thân · vận động · chăm sóc
+ 'xoa-bop': f'<path d="M22 6h20v16c0 6-4 10-10 10s-10-4-10-10z" {_BA}/><path d="M27 6v10M32 6v12M37 6v10"/><path d="M6 52c8-12 44-12 52 0" {_BA}/><circle cx="24" cy="44" r="1.8" fill="currentColor"/><circle cx="32" cy="42.5" r="1.8" fill="currentColor"/><circle cx="40" cy="44" r="1.8" fill="currentColor"/><path d="M18 34l-3 3M46 34l3 3" stroke-dasharray="2 3"/>',
+ 'cham-cuu': f'<path d="M20 12l20 32"/><path d="M14 8l8 4-2 4-8-4z" {_BA}/><path d="M6 50c10-8 42-8 52 0" {_BA}/><path d="M44 36l4-4M48 42h5M42 30l1-5" stroke-dasharray="2 3"/>',
+ 'cot-song': f'<rect x="25" y="6" width="14" height="7" rx="3" {_BA}/><rect x="24" y="16" width="16" height="7" rx="3" {_BA}/><rect x="23" y="26" width="18" height="7" rx="3" {_BA}/><rect x="23" y="36" width="18" height="7" rx="3" {_BA}/><path d="M22 46h20l-4 12H26z" {_BA}/><path d="M20 19h-4M44 19h4M19 29h-5M45 29h5"/>',
+ 'ban-tay': f'<path d="M20 58V30l-4-10a3 3 0 0 1 5-3l5 9V10a3 3 0 0 1 6 0v14V8a3 3 0 0 1 6 0v16V12a3 3 0 0 1 6 0v22c0 13-6 24-16 24z" {_BA}/>',
+ 'ban-tay-sang': f'<path d="M24 58V36l-3-8a3 3 0 0 1 5-2l4 7V22a3 3 0 0 1 6 0v10-12a3 3 0 0 1 6 0v12-8a3 3 0 0 1 6 0v18c0 10-5 18-14 18z" {_BA}/><path d="M12 14l5 4M8 26h6M32 4v6M20 6l3 5M44 6l-3 5" stroke-dasharray="2 3"/>',
+ 'yoga': f'<circle cx="32" cy="11" r="5" {_BA}/><path d="M32 17v20M32 23L19 9M32 23L45 9M32 37l-9 16M32 37l9 16"/><path d="M18 56h28"/>',
+ 'van-dong': f'<circle cx="36" cy="10" r="5" {_BA}/><path d="M34 16l-6 16 10 8v14M28 32l-8 22M30 22l10 6 8-4M30 22l-10 2-4 8"/>',
+ 'tho': '<path d="M8 24h26a7 7 0 1 0-7-7"/><path d="M8 34h38a7 7 0 1 1-7 7"/><path d="M8 44h18"/>',
+ 'thien': f'<circle cx="32" cy="14" r="5"/><path d="M32 20c-6 0-9 6-9 13M32 20c6 0 9 6 9 13M23 33c-4 3-5 7-1 9M41 33c4 3 5 7 1 9"/><path d="M12 47c8-5 32-5 40 0-8 6-32 6-40 0z" {_BA}/><path d="M16 12a18 18 0 0 1 32 0" stroke-dasharray="2 4"/>',
+ 'ngu': f'<path d="M40 10a22 22 0 1 0 14 32A17 17 0 0 1 40 10z" {_BA}/><path d="M18 12l1.6 3.4 3.4 1.6-3.4 1.6L18 22l-1.6-3.4L13 17l3.4-1.6z"/>',
+ 'an-uong': f'<path d="M10 34h44a22 22 0 0 1-44 0z" {_BA}/><path d="M24 27c-3-4 3-6 0-11M32 27c-3-4 3-6 0-11"/><path d="M40 30L54 10M45 31L58 13"/>',
+ 'tra': f'<path d="M12 28h32v8a16 16 0 0 1-32 0z" {_BA}/><path d="M44 30h4a6 6 0 0 1 0 12h-6M8 56h40"/><path d="M24 20c-3-3 3-5 0-9M32 20c-3-3 3-5 0-9"/>',
+ 'song-lanh': f'<circle cx="32" cy="22" r="14" {_BA}/><path d="M32 54V28M32 38l-8-7M32 33l7-6"/><path d="M32 54c-4 0-8 1-11 4M32 54c4 0 8 1 11 4M14 58h36"/>',
+ # Y học · thảo dược
+ 'am-duong': f'<circle cx="32" cy="32" r="24"/><path d="M32 8a12 12 0 0 1 0 24 12 12 0 0 0 0 24A24 24 0 0 1 32 8z" {_BA}/><circle cx="32" cy="20" r="3"/><circle cx="32" cy="44" r="3" fill="currentColor"/>',
+ 'la': f'<path d="M14 50C14 26 30 12 54 10c-2 24-16 40-40 40z" {_BA}/><path d="M14 50L42 22M26 38h10M32 32v-10"/>',
+ 'coi-chay': f'<path d="M10 32h44l-4 14a12 12 0 0 1-12 8H26a12 12 0 0 1-12-8z" {_BA}/><path d="M38 30L52 6l4 2-12 24"/><path d="M18 58h28"/><path d="M22 26c2-4 6-4 6-8" opacity=".7"/>',
+ 'y-te': f'<circle cx="32" cy="32" r="24"/><path d="M27 18h10v9h9v10h-9v9H27v-9h-9V27h9z" {_BA}/>',
+ 'nhiet-ke': f'<path d="M28 40V12a4 4 0 0 1 8 0v28a9 9 0 1 1-8 0z"/><circle cx="32" cy="47" r="5" {_BA}/><path d="M32 42V22M40 16h6M40 24h4M40 32h6"/>',
+ # Tâm · tu tập
+ 'sen': f'<path d="M32 50c-7-7-7-19 0-28 7 9 7 21 0 28z" {_BA}/><path d="M32 50c-11-2-17-11-17-21 8 2 15 9 17 21zM32 50c11-2 17-11 17-21-8 2-15 9-17 21z"/><path d="M10 54h44"/>',
+ 'den': f'<path d="M32 10c-5 6-5 12 0 16 5-4 5-10 0-16z" {_BA}/><path d="M14 32h36c0 10-8 16-18 16s-18-6-18-16z" {_BA}/><path d="M26 48l-4 8h20l-4-8M32 26v6"/><path d="M16 14l-4-3M48 14l4-3M10 26H6M58 26h-4" stroke-dasharray="2 3"/>',
+ 'hat': f'<circle cx="32" cy="30" r="20" stroke-dasharray="0 6.3" stroke-width="4.4"/><path d="M32 50v6"/><circle cx="32" cy="58" r="3" {_BA}/>',
+ 'tim': f'<path d="M32 52S12 40 12 25a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 15-20 27-20 27z" {_BA}/>',
+ 'mat': f'<path d="M6 32s10-16 26-16 26 16 26 16-10 16-26 16S6 32 6 32z"/><circle cx="32" cy="32" r="8" {_BA}/><circle cx="32" cy="32" r="2.5" fill="currentColor"/>',
+ 'con-duong': '<path d="M12 58c5-14 30-12 24-25s-14-13-7-22"/><path d="M30 58c4-12 22-11 17-23s-11-12-5-19"/><circle cx="34" cy="8" r="3" fill="rgba(225,182,91,.4)"/>',
+ 'nui': f'<circle cx="45" cy="17" r="6" {_BA}/><path d="M6 46l17-21 10 12 7-7 18 16z"/><path d="M6 53c4-2 8-2 12 0s8 2 12 0 8-2 12 0 8 2 12 0"/>',
+ 'mat-troi': f'<path d="M8 46h48"/><path d="M18 46a14 14 0 0 1 28 0z" {_BA}/><path d="M32 22v-8M20 27l-5-5M44 27l5-5M13 38H7M57 38h-6"/>',
+ # Học · tri thức · nghề
+ 'sach': f'<path d="M32 18c-6-4-14-5-22-4v34c8-1 16 0 22 4 6-4 14-5 22-4V14c-8-1-16 0-22 4z" {_BA}/><path d="M32 18v34"/>',
+ 'kinh-lup': f'<circle cx="27" cy="27" r="15" {_BA}/><path d="M38 38l16 16"/><path d="M20 24a8 8 0 0 1 7-5"/>',
+ 'bang': f'<rect x="10" y="10" width="44" height="32" rx="3" {_BA}/><path d="M18 20h28M18 27h20"/><circle cx="42" cy="44" r="7"/><path d="M38 50l-2 8 6-3 6 3-2-8"/>',
+ 'banh-rang': f'<circle cx="32" cy="32" r="9" {_BA}/><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M15 49l6-6M43 21l6-6"/><circle cx="32" cy="32" r="17"/>',
+ 'la-ban': f'<circle cx="32" cy="32" r="24"/><path d="M40 24l-5 11-11 5 5-11z" {_BA}/><path d="M32 6v5M32 53v5M6 32h5M53 32h5"/>',
+ 'can': f'<path d="M32 10v44M20 56h24M12 18h40"/><path d="M12 18L6 34h12zM52 18l-6 16h12z" {_BA}/><circle cx="32" cy="10" r="3"/>',
+ 'chim': f'<path d="M6 26c8-6 16-6 24 4 2-12 12-18 26-16-6 4-10 10-10 18 0 10-8 16-18 16-8 0-14-4-16-10l-6-12z" {_BA}/><path d="M30 30c-2 6-8 10-14 10"/><circle cx="44" cy="22" r="1.4" fill="currentColor"/><path d="M10 56h14M30 56h6" opacity=".6"/>',
+ 'nguoi': f'<circle cx="22" cy="20" r="5"/><circle cx="42" cy="20" r="5"/><circle cx="32" cy="16" r="5" {_BA}/><path d="M10 48c0-9 5-15 12-15M54 48c0-9-5-15-12-15M20 50c0-10 5-17 12-17s12 7 12 17"/>',
+ 'nhan': f'<circle cx="23" cy="20" r="5"/><circle cx="41" cy="20" r="5"/><path d="M12 50c0-10 5-17 11-17s11 7 11 17M30 50c0-10 5-17 11-17s11 7 11 17"/><path d="M32 13s-5-3-5-6a2.5 2.5 0 0 1 5-1 2.5 2.5 0 0 1 5 1c0 3-5 6-5 6z" {_BA}/>',
+ # An toàn · tiện ích
+ 'khien': f'<path d="M32 6l20 8v14c0 14-9 24-20 30-11-6-20-16-20-30V14z" {_BA}/><path d="M23 32l6 6 12-13"/>',
+ 'canh-bao': f'<path d="M32 8l26 46H6z" {_BA}/><path d="M32 24v14"/><circle cx="32" cy="45" r="2" fill="currentColor"/>',
+ 'goi': f'<path d="M18 8l8 12-5 5c3 7 9 13 16 16l5-5 12 8-4 8c-20 2-42-20-40-40z" {_BA}/><path d="M40 8a16 16 0 0 1 16 16M40 16a8 8 0 0 1 8 8"/>',
+ 'lich': f'<rect x="8" y="12" width="48" height="44" rx="4" {_BA}/><path d="M8 24h48M20 6v12M44 6v12"/><path d="M18 34h6M30 34h6M42 34h4M18 44h6M30 44h6"/>',
+ 'dong-ho': f'<circle cx="32" cy="32" r="24" {_BA}/><path d="M32 16v16l10 8"/>',
+ 'ghim': f'<path d="M32 58S14 38 14 26a18 18 0 0 1 36 0c0 12-18 32-18 32z" {_BA}/><circle cx="32" cy="26" r="6"/>',
+ 'zalo': f'<path d="M10 14h44v30H30l-12 10v-10h-8z" {_BA}/><path d="M20 26h24M20 33h14"/>',
+}
+
+def bt(k, lop='bt'):
+    return (f'<svg class="{lop}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{BT[k]}</svg>')
+
+# Gắn biểu tượng cho từng khối (Thầy 06/12/2026: web ưu tiên biểu tượng, ít chữ)
+DV_BT = ['xoa-bop', 'cham-cuu', 'cot-song', 'ban-tay', 'yoga', 'song-lanh']
+PP_BT = ['am-duong', 'yoga', 'la', 'van-dong', 'coi-chay', 'tho', 'ban-tay-sang']
+DMT_BT = ['den', 'sen', 'am-duong', 'thien', 'con-duong']
+GOC_BT = {'hieu-minh': 'mat', 'duong-sinh': 'song-lanh', 'yhct': 'am-duong', 'thien': 'thien', 'doc': 'sach', 'nghien-cuu': 'kinh-lup'}
+CK_BT = ['can', 'kinh-lup', 'chim', 'y-te', 'nhan']
+NYD_BT = {'01': 'nhan', '02': 'sach', '03': 'xoa-bop', '04': 'sen', '05': 'tim', '06': 'kinh-lup'}
+BA_LOI_BT = ['mat', 'tim', 'den']
+CC_NGAN = {'dau-benh': 'Đau bệnh', 'ky-su': 'Kỹ sư', 'gioi-han': 'Giới hạn', 'kim-chi-nam': 'Kim chỉ nam', 'quy-y': 'Quy y', 'gui-nguoi-hoc-nghe': 'Người học nghề', 'con-duong-phia-truoc': 'Phía trước'}
+CC_BT = {'dau-benh': 'nhiet-ke', 'ky-su': 'banh-rang', 'gioi-han': 'khien', 'kim-chi-nam': 'la-ban', 'quy-y': 'sen', 'gui-nguoi-hoc-nghe': 'sach', 'con-duong-phia-truoc': 'con-duong'}
+
 # Menu chính: 4 khu vực (Thầy duyệt phương án tổng thể 04/12/2026, 22:23).
 # Không Gian mở bằng cửa Tỉnh thức; Về nhà và các trang Tỉnh thức nằm trong Không Gian.
 # Khóa trong MENU/PAGES vẫn là tên file cũ; địa chỉ thật trên web lấy theo DUONG bên dưới.
@@ -831,7 +898,7 @@ CANH = [
     ('Tâm tỉnh thức', 'Trụ cột 1', 'thien-ao-nau.jpg', 'Quan sát bản thân, thực hành chánh niệm, nuôi dưỡng sự an ổn bên trong. Sống có nhận thức và trách nhiệm.', 'tinh-thuc/triet-ly.html#tam', 'Tìm hiểu →'),
     ('Vận động dưỡng sinh', 'Trụ cột 2', 'bang-day.jpg', 'Yoga trị liệu, khí công, điều hòa hơi thở. Vận động vừa sức để thân thể mềm mại và linh hoạt.', 'thuc-hanh.html', 'Xem lớp thực hành →'),
     ('Ăn uống cân bằng', 'Trụ cột 3', 'ban-tay.jpg', 'Ăn thuận tự nhiên, hiểu âm dương trong thực phẩm, xây thói quen ăn uống hợp với thể trạng mình.', 'tinh-thuc/triet-ly.html', 'Tìm hiểu thêm →'),
-    ('Trị liệu YHCT', 'Trụ cột 4', 'cham-soc-vai.jpg', 'Xoa bóp, bấm huyệt, châm cứu trong phạm vi chuyên môn, tác động cột sống, massage trị liệu.', 'thuc-hanh.html#dat-lich', 'Đặt lịch chăm sóc →'),
+    ('Trị liệu YHCT', 'Trụ cột 4', 'cham-soc-vai.jpg', 'Xoa bóp, bấm huyệt, châm cứu trong phạm vi chuyên môn, tác động cột sống, massage trị liệu.', 'dat-lich.html', 'Đặt lịch chăm sóc →'),
     ('108 Pháp Lành', 'Sắp ra mắt', 'nguyen-cau.jpg', 'Một trăm lẻ tám pháp nhỏ để tự chăm sóc thân và tâm mỗi ngày. Đang được biên soạn và duyệt từng pháp.', 'phap-lanh.html', 'Xem Thế giới Pháp Lành →'),
 ]
 VI_TRI = [(50, 19), (76.8, 34.5), (76.8, 65.5), (50, 81), (23.2, 65.5), (23.2, 34.5)]
@@ -1340,7 +1407,7 @@ den_minh_tam_trang = f'''
 </div></section>
 <section class="muc dai-phu" style="padding-top:clamp(50px,7vw,90px)"><div class="khung">
   {tieu_muc('·', 'Năm nhóm suy ngẫm', 'Soi lại bước chân mình', lop='chu-vua', sen=False)}
-  <div class="tt-nhom">{''.join(f'<div class="the hien-dan"><span class="so">{i:02d}</span><h3>{t}</h3><ul class="ds">{"".join(f"<li>{x}</li>" for x in ds)}</ul>{DANG_BS}</div>' for i, (t, ds) in enumerate(NHOM_DMT, 1))}</div>
+  <div class="tt-nhom">{''.join(f'<div class="the hien-dan">{bt(DMT_BT[i - 1], "bt bt-the")}<h3>{t}</h3><ul class="ds">{"".join(f"<li>{x}</li>" for x in ds)}</ul>{DANG_BS}</div>' for i, (t, ds) in enumerate(NHOM_DMT, 1))}</div>
 </div></section>
 {buoc_tiep('03')}
 '''
@@ -1394,7 +1461,7 @@ thu_vien = f'''
 </div></section>
 <section class="muc dai-phu" style="padding-top:clamp(50px,7vw,90px)"><div class="khung">
   {tieu_muc('·', 'Sáu góc', 'Các góc của thư viện', lop='chu-vua', sen=False)}
-  <div class="tt-nhom">{''.join(f'<div class="the hien-dan" id="{k}"><h3>{t}</h3><ul class="ds">{"".join(f"<li>{x}</li>" for x in ds)}</ul>' + (f'<span class="nhan-bs">{sum(1 for b in BAI_TV if b[1] == k)} bài</span>' if any(b[1] == k for b in BAI_TV) else DANG_BS) + '</div>' for k, t, ds in GOC_TV)}</div>
+  <div class="tt-nhom">{''.join(f'<div class="the hien-dan" id="{k}">{bt(GOC_BT.get(k, "sach"), "bt bt-the")}<h3>{t}</h3><ul class="ds">{"".join(f"<li>{x}</li>" for x in ds)}</ul>' + (f'<span class="nhan-bs">{sum(1 for b in BAI_TV if b[1] == k)} bài</span>' if any(b[1] == k for b in BAI_TV) else DANG_BS) + '</div>' for k, t, ds in GOC_TV)}</div>
 </div></section>
 <section class="muc" style="padding-top:0"><div class="khung tt-doc hien-dan">
   <p class="so-muc"><b>·</b><i></i>Công trình nghiên cứu</p>
@@ -1419,7 +1486,7 @@ loi_cam_ket = f'''
 <section class="muc"><div class="khung tt-doc hien-dan">
   <p>Tôi tin rằng mỗi người đều cần được tôn trọng, lắng nghe và trao cơ hội để hiểu rõ hơn về sức khỏe của chính mình.</p>
   <p>Vì vậy, tôi nguyện giữ những nguyên tắc:</p>
-  <ol class="tt-cam-ket">{''.join(f'<li><h2>{t}</h2><span>{m}</span></li>' for t, m in CAM_KET)}</ol>
+  <ol class="tt-cam-ket">{''.join(f'<li>{bt(ic, "bt bt-ck")}<h2>{t}</h2><span>{m}</span></li>' for (t, m), ic in zip(CAM_KET, CK_BT))}</ol>
 </div></section>
 <section class="muc" style="padding-top:0"><div class="khung" style="max-width:820px">{khung_le("""<div class="trich hien-dan">
   <blockquote>Tôi không mong trở thành người quyết định sức khỏe thay bạn. Tôi mong được đồng hành để bạn hiểu mình hơn, biết chăm sóc mình tốt hơn và sống tỉnh thức hơn mỗi ngày.</blockquote>
@@ -1450,7 +1517,7 @@ DICH_VU = [('Xoa bóp · bấm huyệt', 'Thư giãn cơ, giảm mỏi theo nguy
 # Dịch vụ chăm sóc (chuyển từ trang Y Đạo cũ sang Đào tạo & Dịch vụ, 04/12/2026, nội dung giữ nguyên)
 DICH_VU_KHOI = f'''<section class="muc" id="dich-vu"><div class="khung">
   {tieu_muc('DV', 'Dịch vụ', 'Chăm sóc trực tiếp', 'Tại phòng chăm sóc sức khỏe 5/5/3 Lê Lợi, Quảng Ngãi. Lắng nghe trước, rồi mới chọn cách chăm sóc phù hợp.', lop='chu-vua', sen=False)}
-  <div class="luoi luoi-3">{''.join(f'<div class="the hien-dan"><span class="so">{i:02d}</span><h3>{t}</h3><p>{m}</p></div>' for i, (t, m) in enumerate(DICH_VU, 1))}</div>
+  <div class="luoi luoi-3">{''.join(f'<div class="the hien-dan">{bt(DV_BT[i - 1], "bt bt-the")}<h3>{t}</h3><p>{m}</p></div>' for i, (t, m) in enumerate(DICH_VU, 1))}</div>
   <div class="tt-doc hien-dan"><div class="tt-an-toan"><b>Trước khi đến</b><p>Tôi không hứa chữa khỏi mọi bệnh. Với những bệnh cần can thiệp y khoa, tôi luôn khuyên bạn gặp bác sĩ chuyên khoa. Nếu bạn đang mang thai, có bệnh tim mạch, huyết áp hay vừa chấn thương, xin báo trước để tôi cân nhắc cách chăm sóc an toàn.</p></div></div>
 </div></section>
 <section class="muc dai-phu" id="dat-lich"><div class="khung hai-cot" style="align-items:start">
@@ -1463,7 +1530,7 @@ DICH_VU_KHOI = f'''<section class="muc" id="dich-vu"><div class="khung">
 </div></section>
 <section class="muc" id="phuong-phap"><div class="khung">
   {tieu_muc('DV', 'Phương pháp', 'Những phương tiện tôi sử dụng', lop='chu-vua', sen=False)}
-  <div class="luoi luoi-3">{''.join(f'<div class="the hien-dan">' + (f'<span class="nhan tam-linh" style="margin-bottom:14px">Góc nhìn văn hóa · tâm linh</span>' if k else '') + f'<h3>{t}</h3><p>{m}</p></div>' for t, m, k in PP)}</div>
+  <div class="luoi luoi-3">{''.join(f'<div class="the hien-dan">' + (f'<span class="nhan tam-linh" style="margin-bottom:14px">Góc nhìn văn hóa · tâm linh</span>' if k else '') + f'{bt(ic, "bt bt-the")}<h3>{t}</h3><p>{m}</p></div>' for (t, m, k), ic in zip(PP, PP_BT))}</div>
 </div></section>
 <section class="muc dai-phu" id="chuyen-mon"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan"><p class="so-muc"><b>DV</b><i></i>Học tập và giấy phép</p><h2>Nền tảng chuyên môn</h2><p class="mo">Hành nghề có giấy phép, học tập liên tục và thực hành mỗi ngày.</p></div>
@@ -1565,7 +1632,7 @@ y_dao = f'''
 </div></section>
 <section class="muc" id="chuyen-muc"><div class="khung">
   {tieu_muc('03', 'Sáu chuyên mục', 'Không gian Nhân Y Đạo', 'Các chuyên mục đang được biên soạn, bài viết sẽ được đăng dần sau khi Quý Nhơn duyệt.', lop='chu-vua', sen=False)}
-  <div class="luoi luoi-3">{''.join(f"""<a class="the nyd-cm hien-dan" href="{h}"><span class="so">{s}</span><h3>{t}</h3><p class="nyd-cm__phu">{p}</p><ul>{''.join(nyd_con(c) for c in con)}</ul><span class="nhan-bs">Đang biên soạn</span><span class="kham-pha">Vào chuyên mục →</span></a>""" for s, t, p, h, con in NYD_CM)}</div>
+  <div class="luoi luoi-3">{''.join(f"""<a class="the nyd-cm hien-dan" href="{h}">{bt(NYD_BT[s], "bt bt-the")}<h3>{t}</h3><p class="nyd-cm__phu">{p}</p><ul>{''.join(nyd_con(c) for c in con)}</ul><span class="nhan-bs">Đang biên soạn</span><span class="kham-pha">Vào chuyên mục →</span></a>""" for s, t, p, h, con in NYD_CM)}</div>
 </div></section>
 <section class="muc dai-phu" id="loi-cam-ket"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan"><p class="so-muc"><b>04</b><i></i>Lời cam kết</p><h2>Những điều Nhân Y Đạo giữ gìn</h2>
@@ -1940,7 +2007,7 @@ tinh_thuc = f'''
     <p>Sức khỏe không chỉ là điều chúng ta tìm kiếm khi đau ốm. Đó còn là cách chúng ta lắng nghe cơ thể, chăm sóc tâm trí, điều chỉnh lối sống và chủ động nuôi dưỡng sức khỏe mỗi ngày.</p>
     <p>Sức khỏe Tỉnh thức Việt hướng mỗi người trở về với những điều căn bản: hiểu mình, biết chăm sóc và sống hài hòa với tự nhiên.</p>
   </div>
-  <div class="tt-ba-loi">{''.join(f'<div class="hien-dan"><b>{t}</b><p>{m}</p><small>{h}</small></div>' for t, m, h in BA_LOI)}</div>
+  <div class="tt-ba-loi">{''.join(f'<div class="hien-dan">{bt(ic, "bt bt-the")}<b>{t}</b><p>{m}</p><small>{h}</small></div>' for (t, m, h), ic in zip(BA_LOI, BA_LOI_BT))}</div>
 </div></section>
 <section class="muc tt-phan dai-phu" id="vai-tro"><div class="khung tt-doc">
   {tieu_muc('02', 'Vai trò của bạn', 'Người chăm sóc bạn mỗi ngày là chính bạn', lop='chu-vua', sen=False)}
@@ -2480,7 +2547,7 @@ pl_an_toan = f"""
         ('Pháp khiến cảm xúc dâng mạnh:', ' dừng lại, trở về với hơi thở và bàn chân chạm đất. Nếu nỗi buồn, lo âu kéo dài, hãy tìm gặp bác sĩ hoặc chuyên gia tâm lý.')])}
 
   <h2 class="pl-h3" id="theo-nhom">Lưu ý theo nhóm pháp</h2>
-  <div class="pl-at__bang">{''.join(f'<div style="--m:{PL_MAU[k]}"><b>{dict((x[0], x[1]) for x in PL_NHOM)[k]}</b><p>{v}</p></div>' for k, v in PL_AN_TOAN_NHOM)}</div>
+  <div class="pl-at__bang">{''.join(f'<div style="--m:{PL_MAU[k]}">{pl_icon(PL_ICON_NHOM[k])}<b>{dict((x[0], x[1]) for x in PL_NHOM)[k]}</b><p>{v}</p></div>' for k, v in PL_AN_TOAN_NHOM)}</div>
 
   <h2 class="pl-h3">Pháp Lành là gì, không là gì</h2>
   <p>Pháp Lành là những cách tự chăm sóc hằng ngày mà tôi đã học, thực hành và duyệt trước khi đăng. Chúng giúp bạn hiểu cơ thể mình hơn và chủ động giữ gìn sức khỏe.</p>
@@ -2730,11 +2797,12 @@ cau_chuyen = f'''
   </div>
 </section>
 
+<nav class="bt-dai" aria-label="Bảy chặng của hành trình"><div class="khung"><ol>{''.join(f'<li><a href="#{i}">{bt(CC_BT[i], "bt")}<small>{s}</small><span>{CC_NGAN[i]}</span></a></li>' for i, s, t, _ in CC_PHAN)}</ol></div></nav>
 <article class="muc cc-bai" id="cau-chuyen">
   <div class="khung cc-luoi">
     <aside class="cc-muc-luc" aria-labelledby="cc-ml">
       <p class="nho" id="cc-ml">Mục lục</p>
-      <ol>{''.join(f'<li><a href="#{i}"><span>{s}</span>{t}</a></li>' for i, s, t, _ in CC_PHAN)}</ol>
+      <ol>{''.join(f'<li><a href="#{i}">{bt(CC_BT[i], "bt bt-ml")}<span>{s}</span>{t}</a></li>' for i, s, t, _ in CC_PHAN)}</ol>
     </aside>
     <div class="cc-doc">
       <div class="cc-mo">
