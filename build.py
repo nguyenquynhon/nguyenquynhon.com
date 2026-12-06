@@ -2400,6 +2400,47 @@ phap_lanh = f'''
   <div class="pl-chips"><span class="pl-goi-y">Gợi ý tìm kiếm:</span>{''.join(pl_chip(t, '') for t in ['Đau lưng', 'Mất ngủ', 'Thư giãn', 'Dinh dưỡng', 'Thiền định', 'Đau cổ vai gáy', 'Căng thẳng', 'Mệt mỏi'])}</div>
   <p class="pl-ghi">Gợi ý hướng chăm sóc, không phải công cụ chẩn đoán. <a href="phap-lanh/an-toan.html">An toàn khi thực hành →</a></p>
 </section>
+<section class="pl-band pl-gt" id="gioi-thieu"><div class="khung pl-hep" style="text-align:center">
+  <h2 class="pl-tieu"><i></i>108 Pháp Lành tu tập<i></i></h2>
+  <p class="pl-gt__phu">108 thực hành nhỏ – Nuôi dưỡng thân khỏe, tâm an và trí sáng</p>
+  <p class="pl-dan giua">Đây là 108 gợi ý thực hành để mỗi người chủ động chăm sóc thân, nuôi dưỡng tâm và phát triển trí tuệ trong đời sống.</p>
+  <div class="pl-gt__ba">
+    <div><span class="pl-gt__icon">{pl_icon('<path d="M14 26v12M22 20v24M30 14v36M38 20v24M46 26v12" />')}</span><b>Audio Postcard</b><small>Lời nhắn tỉnh thức</small></div>
+    <div><span class="pl-gt__icon">{pl_icon(PL_ICON_NHOM['tri-phap'])}</span><b>Ý nghĩa</b><small>Hiểu điều mình đang thực hành</small></div>
+    <div><span class="pl-gt__icon">{pl_icon(PL_ICON_NHOM['than-phap'])}</span><b>Bài thực hành</b><small>Biến hiểu biết thành hành động</small></div>
+  </div>
+  <p class="pl-gt__qua">{PL_LA}Mở miễn phí cho cộng đồng</p>
+  <details class="pl-gt__them"><summary>Đọc thêm</summary><div>
+    <h3>Lời dẫn</h3>
+    <p>Đôi khi, con người không thiếu những lời khuyên tốt đẹp. Điều còn thiếu là một phương pháp đơn giản để biến hiểu biết thành hành động trong đời sống hằng ngày.</p>
+    <p>108 Pháp lành được hình thành với mong muốn đó.</p>
+    <p>Đây là bộ sưu tập những thực hành thiết thực, được chọn lọc và đúc kết từ các lĩnh vực mà tôi nghiên cứu, học tập và thực hành như Yoga trị liệu, Y học cổ truyền, dưỡng sinh, Naturopathy, Ayurveda, Kinesiology và các phương pháp chăm sóc bổ trợ phù hợp.</p>
+    <p>108 Pháp lành không phải là 108 phương thuốc, không phải 108 nghi thức bắt buộc và cũng không phải một hệ thống cấp bậc tu tập.</p>
+    <p>Đây là 108 gợi ý thực hành để mỗi người chủ động chăm sóc thân, nuôi dưỡng tâm và phát triển trí tuệ trong đời sống.</p>
+    <h3>Vì sao là 108 Pháp lành?</h3>
+    <p>Con số 108 được lựa chọn như một biểu tượng gợi nhắc về sự thực hành và tu dưỡng trong nhiều truyền thống phương Đông.</p>
+    <p>Trong hệ thống Đức Nghiêm Trí, 108 là một cấu trúc để tổ chức các chủ đề thực hành thành một hành trình có hệ thống, dễ tìm hiểu và dễ ứng dụng.</p>
+    <p>Giá trị không nằm ở việc hoàn thành đủ 108 pháp, mà ở một hành động lành có thể được thực hiện đều đặn và phù hợp với đời sống của mỗi người.</p>
+    <h3>Chín nhóm thực hành</h3>
+    <p>108 Pháp lành được tổ chức thành 9 nhóm, mỗi nhóm gồm 12 pháp:</p>
+    <ol>{''.join(f'<li><b>{t}:</b> {m}</li>' for k, t, m in PL_NHOM)}</ol>
+    <h3>Mỗi Pháp lành có ba thành phần</h3>
+    <p><b>1. Audio Postcard – Lời nhắn tỉnh thức.</b> Một đoạn âm thanh ngắn của tôi, dự kiến khoảng 60–120 giây, mở ra một góc nhìn hoặc lời nhắc để người nghe kết nối với chính mình. Đây không đơn thuần là đọc lại nội dung bài viết, mà là một lời chia sẻ gần gũi, có chiều sâu và gợi mở hành động.</p>
+    <p><b>2. Ý nghĩa – Hiểu điều mình đang thực hành.</b> Giải thích vì sao thực hành này có giá trị, liên quan thế nào đến thân – tâm – trí và có thể ứng dụng trong hoàn cảnh nào. Nội dung cần phân biệt rõ kiến thức khoa học, lý luận truyền thống, kinh nghiệm thực hành và quan điểm cá nhân.</p>
+    <p><b>3. Bài thực hành ứng dụng – Biến hiểu biết thành hành động.</b> Hướng dẫn cụ thể từng bước để người đọc có thể tự thực hành. Mỗi bài nêu rõ:</p>
+    <ul><li>Mục đích thực hành.</li><li>Đối tượng phù hợp.</li><li>Thời lượng và tần suất gợi ý.</li><li>Các bước thực hiện.</li><li>Câu hỏi tự quan sát.</li><li>Lưu ý an toàn và trường hợp cần tránh.</li></ul>
+    <h3>Nguyên tắc thực hành 108 Pháp lành</h3>
+    <ul><li>Không cần thực hành tất cả cùng lúc.</li><li>Chọn pháp phù hợp với thể trạng, hoàn cảnh và nhu cầu.</li><li>Bắt đầu từ việc nhỏ, duy trì đều đặn.</li><li>Không ép buộc cơ thể hoặc tâm trí.</li><li>Không biến thực hành thành áp lực thành tích.</li><li>Không thay thế chẩn đoán, điều trị y khoa hoặc hướng dẫn của người có chuyên môn.</li></ul>
+    <h3>108 Pháp lành dành cho ai?</h3>
+    <p>Dành cho người muốn hiểu mình và chăm sóc sức khỏe chủ động; người đang tìm kiếm những thực hành đơn giản để nuôi dưỡng thân tâm; người học Yoga, dưỡng sinh, thiền và chăm sóc sức khỏe tự nhiên; người muốn xây dựng nếp sống lành mạnh cho bản thân và gia đình.</p>
+    <h3>Một món quà dành cho cộng đồng</h3>
+    <p>108 Pháp lành được mở miễn phí cho cộng đồng.</p>
+    <p>Không cần trở thành hội viên, không cần đóng góp Minh Tâm và không cần mua khóa học để tiếp cận bộ thực hành này.</p>
+    <p>Các chương trình đào tạo chuyên sâu, workshop hoặc dịch vụ chăm sóc cá nhân có thể có học phí riêng, nhưng không phải điều kiện để tiếp cận 108 Pháp lành.</p>
+    <p>Đừng đợi đến khi có thật nhiều thời gian mới bắt đầu chăm sóc bản thân. Hãy bắt đầu từ một việc nhỏ, phù hợp và có thể thực hiện ngay hôm nay.</p>
+  </div></details>
+  <p class="pl-gt__thong-diep">Một niệm tỉnh thức – Một hành động lành – Một đời sống an vui.</p>
+</div></section>
 <section class="pl-band" id="tam-loi"><div class="khung">
   <h2 class="pl-tieu"><i></i>Khám phá Tám lối chăm sóc<i></i></h2>
   <div class="pl-loi-anh">{''.join(f'<a class="pl-o pl-loi-a" href="phap-lanh/loi-{k}.html">{pl_anh("loi-" + k, "")}<span class="pl-loi-a__chu"><b>{t}</b><i aria-hidden="true">→</i></span></a>' for k, t, m, _, _ in PL_LOI)}</div>
