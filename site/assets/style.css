@@ -35,7 +35,7 @@ p{margin:0 0 1em}
 .cho{background:rgba(243,211,134,.08);border:1px dashed rgba(243,211,134,.4);border-radius:4px;padding:8px 12px;font-style:italic;color:var(--vang-2)}
 
 /* nền hoa văn mờ cho các dải */
-.hoa-van{background-image:url(hoa-van.svg);background-size:120px}
+.hoa-van{background-image:url(hoa-van-huong-duong-mo.png);background-size:220px 164px}
 
 /* ===== Nút ===== */
 .nut{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:12px 24px;border-radius:999px;border:1px solid transparent;
@@ -700,8 +700,8 @@ a.the:hover{border-color:var(--soi-vang);transform:translateY(-3px);color:var(--
 /* ===== Màn chuyển chương (mục 02 Không gian · Minh Tâm), 03/12/2026 ===== */
 .chuong{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(90px,10vw,130px) 20px clamp(120px,14vw,170px);overflow:hidden;
   background:radial-gradient(ellipse 60% 45% at 50% 52%,rgba(39,56,43,.55),transparent 70%),linear-gradient(180deg,#071011,#0E1C18 22%,#0E1C18 78%,#071011)}
-.chuong::before{content:"";position:absolute;inset:-60px 0;pointer-events:none;opacity:.16;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='164' viewBox='0 0 220 164'%3E%3Cg fill='none' stroke='%23E1B65B' stroke-width='1.2'%3E%3Ccircle cx='55' cy='41' r='22'/%3E%3Ccircle cx='55' cy='41' r='15'/%3E%3Cpath d='M55 52c-4-6-4-13 0-19 4 6 4 13 0 19zM55 52c-7-1-12-6-13-12 6 1 11 6 13 12zM55 52c7-1 12-6 13-12-6 1-11 6-13 12z'/%3E%3Ccircle cx='55' cy='27' r='2.4'/%3E%3Ccircle cx='165' cy='123' r='22'/%3E%3Ccircle cx='165' cy='123' r='15'/%3E%3Cpath d='M165 134c-4-6-4-13 0-19 4 6 4 13 0 19zM165 134c-7-1-12-6-13-12 6 1 11 6 13 12zM165 134c7-1 12-6 13-12-6 1-11 6-13 12z'/%3E%3Ccircle cx='165' cy='109' r='2.4'/%3E%3C/g%3E%3C/svg%3E");
+.chuong::before{content:"";position:absolute;inset:-60px 0;pointer-events:none;opacity:.06;
+  background-image:url(hoa-van-huong-duong.png);
   background-size:220px 164px;transform:translateY(calc(var(--troi,0) * 60px));-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
 .chuong::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 50%,transparent 40%,rgba(5,10,9,.85))}
 .chuong>*{position:relative;z-index:1}
@@ -1012,7 +1012,7 @@ a.the:hover{border-color:var(--soi-vang);transform:translateY(-3px);color:var(--
 /* ===== Chân trang gọn (03/12/2026) ===== */
 .chan2{position:relative;overflow:hidden;padding:clamp(56px,7vw,90px) 0 calc(36px + env(safe-area-inset-bottom));border-top:1px solid rgba(225,182,91,.16);background:linear-gradient(180deg,#0B1716,#102421 55%,#0E1F1C)}
 .chan2::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='164' viewBox='0 0 220 164'%3E%3Cg fill='none' stroke='%23E1B65B' stroke-width='1.2'%3E%3Ccircle cx='55' cy='41' r='22'/%3E%3Ccircle cx='55' cy='41' r='15'/%3E%3Cpath d='M55 52c-4-6-4-13 0-19 4 6 4 13 0 19zM55 52c-7-1-12-6-13-12 6 1 11 6 13 12zM55 52c7-1 12-6 13-12-6 1-11 6-13 12z'/%3E%3Ccircle cx='55' cy='27' r='2.4'/%3E%3Ccircle cx='165' cy='123' r='22'/%3E%3Ccircle cx='165' cy='123' r='15'/%3E%3Cpath d='M165 134c-4-6-4-13 0-19 4 6 4 13 0 19zM165 134c-7-1-12-6-13-12 6 1 11 6 13 12zM165 134c7-1 12-6 13-12-6 1-11 6-13 12z'/%3E%3Ccircle cx='165' cy='109' r='2.4'/%3E%3C/g%3E%3C/svg%3E");background-size:220px}
+  background-image:url(hoa-van-huong-duong.png);background-size:220px}
 .chan2 .khung{position:relative}
 .chan2__cau{margin:0 0 clamp(36px,5vw,56px);text-align:center;font:italic 400 clamp(20px,2.2vw,26px)/1.5 var(--serif);color:rgba(244,237,223,.72)}
 .chan2__luoi{display:grid;grid-template-columns:1.3fr 1.3fr 1fr;gap:clamp(36px,5vw,64px)}
@@ -1668,7 +1668,6 @@ body.pl-trang main .pl-ph__nhom a{color:var(--m);font-weight:600;text-decoration
 .bt-dai span{font-size:13px;line-height:1.3;color:var(--mo)}
 @media(max-width:760px){.bt-dai ol{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:4px;padding-bottom:4px}.bt-dai li{flex:0 0 84px;scroll-snap-align:start}
   .tt-cam-ket li{padding-left:64px}.tt-cam-ket li::before{display:none}.tt-cam-ket .bt-ck{left:0;width:44px;height:44px}}
-body::before{content:"";position:fixed;z-index:-1;pointer-events:none;width:min(78vw,760px);aspect-ratio:1;right:-14vw;top:18vh;background:url(hoi-tho-tinh-thuc-trang.png) center/contain no-repeat;opacity:.035;filter:grayscale(1)}
 /* ===== Dải phân cách giữa các phần (06/12/2026, học bố cục Hưng Long, tự vẽ lại) ===== */
 .phan-cach{position:relative;overflow:hidden;text-align:center;padding:clamp(44px,6.5vw,84px) 22px;background:#0a1112;border-block:1px solid rgba(225,182,91,.08)}
 .phan-cach::before,.phan-cach::after{content:"";position:absolute;width:clamp(150px,20vw,260px);aspect-ratio:1;background:url(hoi-van.svg) 0 0/64px;opacity:.14;pointer-events:none}
@@ -1923,3 +1922,11 @@ body.pl-trang .pl-o:hover .pl-huy,body.pl-trang .pl-o.chon .pl-huy{color:#1d1606
 .truc-di__cham li{width:8px;height:8px;border-radius:50%;background:rgba(225,182,91,.28)}
 .truc-di__cham li.dang{background:var(--vang);box-shadow:0 0 0 3px rgba(225,182,91,.25)}
 @media(max-width:640px){.truc-di .khung{grid-template-columns:1fr 1fr}.truc-di__cham{grid-column:1/-1;grid-row:1;justify-content:center}.truc-di__o{padding:14px}.truc-bia__anh{border-radius:16px}}
+
+/* ===== Hoa hướng dương bay trong không gian web (06/12/2026, Thầy): logo Hơi thở tỉnh thức tỏa sáng như ngọn đèn, nhiều cỡ, nằm sau chữ ===== */
+.hoa-bay{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.hoa-bay img{position:absolute;opacity:0;filter:drop-shadow(0 0 calc(var(--s) * .18) rgba(255,205,110,.75)) drop-shadow(0 0 calc(var(--s) * .5) rgba(225,182,91,.35));animation:hoa-bay linear infinite,hoa-sang 6s ease-in-out infinite alternate}
+@keyframes hoa-bay{0%{transform:translate(0,60px) rotate(0);opacity:0}12%{opacity:var(--o)}88%{opacity:var(--o)}100%{transform:translate(var(--dx),-140px) rotate(var(--r));opacity:0}}
+@keyframes hoa-sang{from{filter:drop-shadow(0 0 calc(var(--s) * .12) rgba(255,205,110,.55))}to{filter:drop-shadow(0 0 calc(var(--s) * .24) rgba(255,215,130,.9)) drop-shadow(0 0 calc(var(--s) * .6) rgba(225,182,91,.35))}}
+@media (prefers-reduced-motion:reduce){.hoa-bay img{animation:none;opacity:var(--o)}}
+.muc.dai-phu,.truc-bia.dai-phu,body.hv-trang .muc.dai-phu{background:rgba(16,36,32,.55)}
