@@ -1821,3 +1821,30 @@ body:not(.pl-trang):not(.hv-trang)::before{content:"";position:fixed;z-index:-1;
 .mt-tk__chep{margin-left:8px;padding:4px 12px;border:1px solid var(--soi-vang);border-radius:999px;background:transparent;color:var(--vang);font-size:12.5px;cursor:pointer}
 .mt-tk__chep:hover{border-color:var(--vang)}
 @media(max-width:560px){.mt-tk{justify-content:center}.mt-tk__ds div{grid-template-columns:1fr;gap:2px}}
+/* ===== Lời mở · 5 thẻ ý niệm lành có icon (06/12/2026) ===== */
+.bia-tranh__o4 a:has(.o4__bt){flex-direction:column;gap:8px;min-height:118px;padding:14px 10px 12px}
+.o4__bt{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;position:relative;border:1px solid rgba(225,182,91,.45)}
+.o4__bt .bt{width:32px;height:32px}
+.o4__bt img{width:44px;height:44px}
+.o4__bt b{font:600 14px/1 var(--serif);letter-spacing:.04em;color:#F6DFA6}
+.o4__bt i{position:absolute;right:-6px;bottom:-4px;font:italic 600 12px/1 var(--serif);padding:3px 6px;border-radius:999px;background:#1B2A22;border:1px solid rgba(225,182,91,.6);color:var(--vang-2)}
+.o4__ten{font:600 17px/1.2 var(--serif);color:var(--chu)}
+.o4-den .o4__bt{background:radial-gradient(circle at 50% 40%,rgba(255,196,92,.35),rgba(120,70,20,.25) 70%);color:#FFCF73}
+.o4-tho .o4__bt{background:radial-gradient(circle,rgba(120,200,190,.28),rgba(30,80,80,.25) 70%);color:#A8E2D8}
+.o4-hoa .o4__bt{background:radial-gradient(circle,rgba(255,214,80,.28),rgba(30,60,60,.3) 70%)}
+.o4-dnt .o4__bt{background:radial-gradient(circle,rgba(225,182,91,.25),rgba(80,50,20,.3) 70%)}
+.o4-sen .o4__bt{background:radial-gradient(circle,rgba(235,160,175,.3),rgba(90,40,55,.3) 70%);color:#F3C1CB}
+@media (prefers-reduced-motion:no-preference){
+  .o4-den .bt{animation:o4-lua 2.8s ease-in-out infinite}
+  .o4-tho .bt{animation:o4-tho 10s ease-in-out infinite}
+  .o4-hoa img{animation:o4-xoay 24s linear infinite}
+  .o4-sen .bt{animation:o4-noi 4s ease-in-out infinite}
+}
+@keyframes o4-lua{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes o4-tho{0%,100%{transform:scale(.9)}40%{transform:scale(1.12)}}
+@keyframes o4-xoay{to{transform:rotate(360deg)}}
+@keyframes o4-noi{0%,100%{transform:translateY(1px)}50%{transform:translateY(-2px)}}
+.bia-tranh__o4 .o4__bt{display:grid;min-height:0;padding:0;border:1px solid rgba(225,182,91,.45);border-radius:50%;width:62px;height:62px}
+.bia-tranh__o4 .o4__ten{display:block;min-height:0;padding:0;border:0;color:var(--chu);font:600 17px/1.2 var(--serif)}
+.bia-tranh__o4 .o4__bt .bt{width:36px;height:36px}
+.bia-tranh__o4 .o4__bt img{width:48px;height:48px}
