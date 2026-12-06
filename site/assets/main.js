@@ -687,6 +687,21 @@ document.querySelectorAll('[data-chon-ct]').forEach((a) => a.addEventListener('c
   if (o) o.value = a.dataset.chonCt;
 }));
 
+// Thành viên: chạm danh xưng trên tranh/trang chủ thì mở thẻ quyền lợi; "Tôi mong muốn trở thành…" chọn sẵn trong đơn
+{
+  const moDx = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const t = id && document.getElementById(id);
+    const d = t && t.classList.contains('dx-the') && t.querySelector('details');
+    if (d) d.open = true;
+  };
+  moDx(); window.addEventListener('hashchange', moDx);
+  document.querySelectorAll('[data-chon-dx]').forEach((a) => a.addEventListener('click', () => {
+    const o = document.querySelector(`#form-dang-ky input[name="Danh xưng mong muốn"][value="${a.dataset.chonDx}"]`);
+    if (o) o.checked = true;
+  }));
+}
+
 /* ===== Logo chìm màu trắng trôi trong nền mục 01 Lời mở ===== */
 {
   const muc = document.getElementById('loi-mo');
