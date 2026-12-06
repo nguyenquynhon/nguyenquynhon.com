@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><!-- Nút vô tận tự vẽ (hoa văn nền Bản đồ) -->
+<g transform="rotate(45 60 60)" fill="none" stroke-linejoin="round">
+<g stroke="#E1B65B" stroke-width="5"><path d="M36 36h48v48H36zM36 52h48M36 68h48M52 36v48M68 36v48"/><circle cx="36" cy="36" r="9"/><circle cx="84" cy="36" r="9"/><circle cx="84" cy="84" r="9"/><circle cx="36" cy="84" r="9"/></g>
+<g stroke="#071011" stroke-width="2"><path d="M36 36h48v48H36zM36 52h48M36 68h48M52 36v48M68 36v48"/><circle cx="36" cy="36" r="9"/><circle cx="84" cy="36" r="9"/><circle cx="84" cy="84" r="9"/><circle cx="36" cy="84" r="9"/></g>
+</g></svg>
