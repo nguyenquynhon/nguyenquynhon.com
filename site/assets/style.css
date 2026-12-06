@@ -2137,3 +2137,13 @@ details[open] .dx-mo{transform:rotate(45deg)}
 .lm-o4-bia .bia-tranh__o4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .lm-o4-bia .bia-tranh__o4 a{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;border-radius:14px;border:1px solid rgba(225,182,91,.5);background:rgba(225,182,91,.07);color:var(--chu);text-decoration:none}
 .lm-o4-bia .bia-tranh__o4 a:hover{border-color:var(--vang);background:rgba(225,182,91,.14)}
+/* Trang bìa mới: cây bồ đề + Đèn Minh Tâm (Thầy gửi 06/12/2026) */
+.bia-g--bd .bia-g__anh::after{height:120px}
+@media (min-width:761px){
+  .bia-g--bd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;min-height:min(100svh,940px);padding-top:70px}
+  .bia-g--bd .bia-g__anh{height:100%;max-height:calc(100svh - 70px);min-height:560px}
+  .bia-g--bd .bia-g__anh img{width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+  .bia-g--bd .bia-g__anh::before{display:none}
+  .bia-g--bd .bia-g__anh::after{inset:0 0 0 auto;width:20%;height:auto;background:linear-gradient(90deg,transparent,#071011)}
+  .bia-g--bd .bia-g__chu{position:relative;left:auto;top:auto;transform:none;padding:0 clamp(24px,4vw,64px)}
+}
