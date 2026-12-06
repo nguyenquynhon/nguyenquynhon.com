@@ -1650,6 +1650,37 @@ body.pl-trang main .pl-ph__nhom a{color:var(--m);font-weight:600;text-decoration
 .moc-ket{text-align:center;max-width:720px;margin:30px auto 0}
 @media (max-width:600px){.moc{grid-template-columns:1fr;gap:4px}.dau-so{grid-template-columns:repeat(2,1fr)}}
 
+/* ===== Bộ biểu tượng chung + logo âm bản in chìm (06/12/2026, Thầy: ưu tiên biểu tượng, giữ nền tối có chiều sâu) ===== */
+.bt{display:block;width:48px;height:48px;color:var(--vang);flex:none}
+.bt-the{width:52px;height:52px;margin:0 0 14px}
+.the .bt-the+h3{margin-top:0}
+.tt-ba-loi .bt-the{width:44px;height:44px;margin-bottom:10px}
+.tt-cam-ket li{padding-left:122px}
+.tt-cam-ket .bt-ck{position:absolute;left:52px;top:16px;width:46px;height:46px}
+.cc-muc-luc .bt-ml{display:inline-block;width:22px;height:22px;vertical-align:-5px;margin-right:6px}
+.pl-at__bang svg{width:40px;height:40px;color:var(--m,#C99A3F);margin-bottom:6px}
+.bt-dai{padding:clamp(18px,3vw,30px) 0;border-block:1px solid var(--soi-vang);background:linear-gradient(180deg,rgba(225,182,91,.05),transparent)}
+.bt-dai ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.bt-dai a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:12px;text-decoration:none;color:var(--chu);text-align:center;transition:background .2s}
+.bt-dai a:hover,.bt-dai a:focus-visible{background:rgba(225,182,91,.08)}
+.bt-dai .bt{width:44px;height:44px}
+.bt-dai small{font:italic 600 15px/1 var(--serif);color:var(--vang)}
+.bt-dai span{font-size:13px;line-height:1.3;color:var(--mo)}
+@media(max-width:760px){.bt-dai ol{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:4px;padding-bottom:4px}.bt-dai li{flex:0 0 84px;scroll-snap-align:start}
+  .tt-cam-ket li{padding-left:64px}.tt-cam-ket li::before{display:none}.tt-cam-ket .bt-ck{left:0;width:44px;height:44px}}
+body:not(.pl-trang):not(.hv-trang)::before{content:"";position:fixed;z-index:-1;pointer-events:none;width:min(78vw,760px);aspect-ratio:1;right:-14vw;top:18vh;background:url(hoi-tho-tinh-thuc-trang.png) center/contain no-repeat;opacity:.035;filter:grayscale(1)}
+/* ===== Dải phân cách giữa các phần (06/12/2026, học bố cục Hưng Long, tự vẽ lại) ===== */
+.phan-cach{position:relative;overflow:hidden;text-align:center;padding:clamp(44px,6.5vw,84px) 22px;background:#0a1112;border-block:1px solid rgba(225,182,91,.08)}
+.phan-cach::before,.phan-cach::after{content:"";position:absolute;width:clamp(150px,20vw,260px);aspect-ratio:1;background:url(hoi-van.svg) 0 0/64px;opacity:.14;pointer-events:none}
+.phan-cach::before{left:-30px;top:-40px;-webkit-mask:radial-gradient(circle at 30% 30%,#000 20%,transparent 70%);mask:radial-gradient(circle at 30% 30%,#000 20%,transparent 70%)}
+.phan-cach::after{right:-30px;bottom:-40px;-webkit-mask:radial-gradient(circle at 70% 70%,#000 20%,transparent 70%);mask:radial-gradient(circle at 70% 70%,#000 20%,transparent 70%)}
+.phan-cach__hoa{display:flex;align-items:center;justify-content:center;gap:12px}
+.phan-cach__hoa i{width:clamp(70px,16vw,200px);height:1px;background:linear-gradient(90deg,transparent,rgba(225,182,91,.85))}
+.phan-cach__hoa i:last-child{background:linear-gradient(90deg,rgba(225,182,91,.85),transparent)}
+.phan-cach__hoa b{width:9px;height:9px;background:#EBD39A;transform:rotate(45deg)}
+.phan-cach__hoa img{width:clamp(38px,3.6vw,50px);height:auto;filter:drop-shadow(0 0 12px rgba(243,211,134,.3))}
+.phan-cach__cau{margin:clamp(18px,2.4vw,28px) auto 0;max-width:860px;font:italic 400 clamp(24px,3.2vw,42px)/1.3 var(--serif);color:#D9D4C6;letter-spacing:.01em}
+@media(max-width:640px){.phan-cach__hoa i{width:56px}.phan-cach__hoa{gap:9px}}
 /* Bìa tranh (khuôn chung: tranh Thầy gửi có sẵn chữ) · bia_tranh() trong build.py */
 .bia-tranh{position:relative;padding:clamp(92px,9vw,112px) 20px clamp(28px,4vw,48px);background:radial-gradient(60% 50% at 50% 40%,rgba(225,182,91,.10),transparent 70%)}
 .bia-tranh__khung{position:relative;max-width:960px;margin:0 auto;border-radius:22px;overflow:hidden;border:1px solid rgba(225,182,91,.32);box-shadow:0 30px 80px rgba(0,0,0,.45)}
