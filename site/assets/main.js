@@ -29,17 +29,23 @@ const quanSat = new IntersectionObserver((ds) => {
 }, { threshold: 0.12 });
 document.querySelectorAll('.hien-dan').forEach((el) => quanSat.observe(el));
 
+/* Âm thanh riêng (Thầy dặn 06/12/2026): khi thở hay nghe Audio Postcard của pháp, nhạc nền trang tạm dừng
+   để chuyển sang nhạc riêng; xong thì nhạc nền phát lại nếu trước đó đang phát. Gọi: amRieng('tho') / amRieng(null). */
+const amRieng = (loai) => document.dispatchEvent(new CustomEvent('am-rieng', { detail: { loai } }));
+
 /* Vòng thở: hít vào 4 giây, thở ra 6 giây, 6 nhịp = 1 phút */
 function chayVongTho(khung) {
   const vong = khung.querySelector('.vong-tho');
   const loi = khung.querySelector('.loi-tho');
   const dem = khung.querySelector('.dem');
   const nut = khung.querySelector('[data-bat-dau]');
-  let nhip = 0, hen = [];
-  const dung = () => { hen.forEach(clearTimeout); hen = []; vong.classList.remove('hit', 'tha'); };
+  let nhip = 0, hen = [], dangTho = false;
+  const xoaHen = () => { hen.forEach(clearTimeout); hen = []; vong.classList.remove('hit', 'tha'); };
+  const dung = () => { xoaHen(); if (dangTho) { dangTho = false; amRieng(null); } };
   const motNhip = () => {
     if (nhip >= 6) {
       vong.classList.remove('hit', 'tha');
+      dangTho = false; amRieng(null);
       loi.textContent = 'Cảm ơn bạn đã dừng lại.';
       dem.textContent = 'Mang nhịp thở này theo bạn vào phần còn lại của ngày.';
       if (nut) { nut.textContent = 'Thở thêm một phút'; nut.hidden = false; }
@@ -51,7 +57,7 @@ function chayVongTho(khung) {
     hen.push(setTimeout(() => { vong.classList.remove('hit'); vong.classList.add('tha'); loi.textContent = 'Thở ra…'; }, 4000));
     hen.push(setTimeout(motNhip, 10000));
   };
-  if (nut) nut.addEventListener('click', () => { dung(); nhip = 0; nut.hidden = true; motNhip(); });
+  if (nut) nut.addEventListener('click', () => { xoaHen(); nhip = 0; nut.hidden = true; dangTho = true; amRieng('tho'); motNhip(); });
   return dung;
 }
 document.querySelectorAll('[data-vong-tho]').forEach((k) => chayVongTho(k));
@@ -266,6 +272,10 @@ document.querySelectorAll('[data-sach]').forEach((sach) => {
   const ghi = (kho, k, v) => { try { kho.setItem(k, v); } catch {} };
   const daTat = () => doc(localStorage, 'am-nen-tat') === '1';
   let am = null, dangCho = false;
+  // Nhạc riêng: Thầy gửi file thì chép vào assets/am-thanh/ và ghi đường dẫn ở đây, ví dụ tho: '/assets/am-thanh/tho.mp3'.
+  // Để trống: chỉ tạm dừng nhạc nền. 'nghe' (Audio Postcard, video) không chèn nhạc vì đã có giọng.
+  const NHAC_RIENG = { tho: '', phap: '', nghe: '' };
+  let rieng = null, dangRieng = false, truocDo = false;
   const hien = (bat) => nuts.forEach((n) => {
     n.setAttribute('aria-pressed', bat ? 'true' : 'false');
     n.setAttribute('aria-label', bat ? 'Tắt âm thanh nền' : 'Mở âm thanh nền');
@@ -280,7 +290,7 @@ document.querySelectorAll('[data-sach]').forEach((sach) => {
   };
   const tangDan = () => {
     const bd = performance.now();
-    const b = (now) => { if (!am || am.paused) return; am.volume = Math.min(AM_TOI_DA, AM_TOI_DA * (now - bd) / 3000); if (am.volume < AM_TOI_DA) requestAnimationFrame(b); };
+    const b = (now) => { if (!am || am.paused) return; am.volume = Math.max(0, Math.min(AM_TOI_DA, AM_TOI_DA * (now - bd) / 3000)); if (am.volume < AM_TOI_DA) requestAnimationFrame(b); };
     requestAnimationFrame(b);
   };
   const phat = async () => { tao(); await am.play(); hien(true); tangDan(); };
@@ -289,6 +299,7 @@ document.querySelectorAll('[data-sach]').forEach((sach) => {
   function cho(e) {
     if (e.target.closest && e.target.closest('.nut-am')) return; // bấm nút loa thì nút tự lo
     if (daTat()) return boCho();
+    if (dangRieng) return; // đang thở / nghe postcard: không bật nhạc nền
     phat().then(boCho).catch(() => {});
   }
   nuts.forEach((nut) => nut.addEventListener('click', async (e) => {
@@ -298,6 +309,24 @@ document.querySelectorAll('[data-sach]').forEach((sach) => {
     try { await phat(); } catch { hien(false); nhan('Chưa mở được âm thanh, bạn chạm lại nút loa nhé.'); }
   }));
   addEventListener('pagehide', () => { if (am && !am.paused) ghi(sessionStorage, 'am-nen-t', String(am.currentTime)); });
+  const dungRieng = () => { if (rieng) { rieng.pause(); rieng = null; } };
+  document.addEventListener('am-rieng', (e) => {
+    const loai = e.detail && e.detail.loai;
+    if (loai) {
+      if (!dangRieng) { truocDo = !!(am && !am.paused) || dangCho; dangRieng = true; }
+      if (am && !am.paused) am.pause();
+      dungRieng();
+      const f = NHAC_RIENG[loai];
+      if (f && !daTat()) { rieng = new Audio(f); rieng.loop = true; rieng.volume = AM_TOI_DA; rieng.play().catch(() => {}); }
+    } else if (dangRieng) {
+      dangRieng = false; dungRieng();
+      if (truocDo && !daTat()) phat().catch(() => {});
+    }
+  });
+  // Mọi audio/video khác trong trang (Audio Postcard của pháp…): phát thì nhạc nền dừng, dừng thì nhạc nền trở lại
+  const laMedia = (t) => t !== am && t !== rieng && (t instanceof HTMLAudioElement || t instanceof HTMLVideoElement);
+  document.addEventListener('play', (e) => { if (laMedia(e.target)) amRieng('nghe'); }, true);
+  ['pause', 'ended'].forEach((k) => document.addEventListener(k, (e) => { if (laMedia(e.target) && !e.target.seeking) amRieng(null); }, true));
   if (nuts.length) {
     hien(!daTat());
     // Chỉ tải nhạc (2 MB) khi cần: đang nghe dở từ trang trước thì phát tiếp ngay,
