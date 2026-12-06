@@ -2075,7 +2075,14 @@ thuc_hanh = f'''
   <p class="nho" style="margin-top:18px;letter-spacing:.08em;text-transform:none">{HV_PHAP_LY}</p>
 </div></section>
 {nhom_chuong_trinh()}
-<section class="muc" style="padding-top:20px"><div class="khung">{khung_le(f"""<div class="trich"><p class="nho">Học trực tuyến</p><h2 class="chu-vua" style="font-size:clamp(28px,3.6vw,44px)">Học mọi lúc, ở bất cứ đâu</h2><p class="mo" style="max-width:640px;margin:18px auto 0">Lớp học trực tuyến của Học viện Sức khỏe Tỉnh thức đang được chuẩn bị: bài học theo lộ trình, hỏi đáp, tài liệu. Bạn đăng ký thành viên để nhận tin khi lớp mở.</p><div class="nhom-nut" style="justify-content:center"><a class="nut" href="dang-ky.html">Đăng ký thành viên</a></div></div>""")}</div></section>
+<section class="muc" id="hoc-online" style="padding-top:20px"><div class="khung">
+  {bia_tranh('hoc-online', 'Tranh Học trực tuyến: Học mọi lúc, ở bất cứ đâu. Góc học bên hiên tre với laptop, sách, cốc trà và thảm tập, đèn lồng sen, núi rừng lúc bình minh; ba biểu tượng Bài học theo lộ trình, Hỏi đáp trực tiếp, Tài liệu đồng hành và nút Đăng ký thành viên', 'Học trực tuyến · Học mọi lúc, ở bất cứ đâu',
+    vung=[('#truc-tuyen', 'Bài học theo lộ trình', 26.5, 51.8, 14.5, 14.5), (ZALO, 'Hỏi đáp trực tiếp', 44.5, 51.8, 14.5, 14.5), ('#sach', 'Tài liệu đồng hành', 62.5, 51.8, 14.5, 14.5), ('dang-ky.html', 'Đăng ký thành viên', 30, 69.2, 42, 7.2)],
+    them=f"""<p class="mo">Lớp học trực tuyến của Học viện Sức khỏe Tỉnh thức đang được chuẩn bị: bài học theo lộ trình, hỏi đáp, tài liệu. Bạn đăng ký thành viên để nhận tin khi lớp mở.</p>
+      <ul class="ho-ba">{''.join(f'<li><a href="{h}"{x}>{bt(b, "bt")}<span>{t}</span></a></li>' for h, b, t, x in [('#truc-tuyen', 'sach', 'Bài học theo lộ trình', ''), (ZALO, 'zalo', 'Hỏi đáp trực tiếp', ' target="_blank" rel="noopener"'), ('#sach', 'sach', 'Tài liệu đồng hành', '')])}</ul>
+      <div class="nhom-nut" style="justify-content:center"><a class="nut" href="dang-ky.html">Đăng ký thành viên →</a></div>""",
+    the='h2', ma='hoc-online-tieu-de', lop='bia-tranh--trong')}
+</div></section>
 <section class="muc dai-phu" id="sach"><div class="khung hai-cot" style="align-items:center">
   <div class="hien-dan"><div class="the-sach">{bia_sach()}<div><p class="so-muc"><b>05</b><i></i>Sách</p><h2 style="font-size:clamp(26px,3vw,36px)">Âm dương Yoga trị liệu ứng dụng</h2><p class="mo">Tư duy âm dương của Y học cổ truyền gặp thực hành Yoga trị liệu.</p></div></div></div>
   <div class="hien-dan"><p>Cuốn sách đầu tay của Quý Nhơn, đã ra mắt, cũng là tài liệu nền cho các khóa Yoga trị liệu. Sách, tài liệu và ghi chép khác được sắp xếp dần trong <a href="tinh-thuc/thu-vien.html">Thư viện tỉnh thức</a>.</p><div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi mua sách qua Zalo</a></div></div>
