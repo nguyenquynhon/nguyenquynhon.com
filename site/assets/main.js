@@ -716,3 +716,15 @@ document.addEventListener('click', function (e) {
   function xong(ok) { n.textContent = ok ? 'Đã chép' : 'Chép tay giúp'; setTimeout(function () { n.textContent = cu; }, 1800); }
   try { navigator.clipboard.writeText(g).then(function () { xong(true); }, function () { xong(false); }); } catch (_) { xong(false); }
 });
+
+/* Về nhà (tranh Yogi): mở #cong-N thì sáng thẻ cổng và mở phần Tìm hiểu sâu hơn */
+(function () {
+  if (document.querySelector('[data-canh-cong]') || !document.querySelector('.ds-cong')) return;
+  function mo() {
+    var m = location.hash.match(/^#cong-(\d)$/); if (!m) return;
+    var t = document.getElementById('cong-' + m[1]); if (!t) return;
+    document.querySelectorAll('.the-cong.chon').forEach(function (x) { x.classList.remove('chon'); });
+    t.classList.add('chon'); var d = t.querySelector('details'); if (d) d.open = true;
+  }
+  window.addEventListener('hashchange', mo); mo();
+})();

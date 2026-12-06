@@ -463,6 +463,35 @@ ANH_VE_NHA = 'assets/img/ve-nha-tam-canh-cong.jpg'
 ANH_VE_NHA_NHO = 'assets/img/ve-nha-tam-canh-cong-900.jpg'
 VI_TRI_ANH = [(237, 577), (302, 480), (366, 395), (440, 327), (522, 262), (617, 210), (707, 157), (812, 95)]
 
+# Tranh "Con đường Tỉnh thức Yogi · 8 Nhánh Yoga" (Thầy gửi 06/12/2026, ảnh 1199×1312), thay ảnh Về nhà cũ ở trang Về nhà và trang chủ mục 02.
+# YOGI_MO: dòng mô tả ngắn in trên tranh. YOGI_TRON: tâm vòng tròn từng cổng trên con đường (x, y, bán kính, pixel).
+YOGI_MO = ['Nền tảng của đời sống hài hòa, thiện lành và tôn trọng sự sống.', 'Nuôi dưỡng những thói quen tốt, thanh lọc và phát triển bản thân.',
+           'Rèn luyện thân thể linh hoạt, khỏe mạnh và ổn định.', 'Làm chủ hơi thở, cân bằng thân – tâm – khí.',
+           'Biết hướng nội, giảm lệ thuộc vào tác động bên ngoài.', 'Giữ tâm vào một điểm, rèn luyện sự vững chãi.',
+           'Duy trì sự chú tâm sâu, nuôi dưỡng tâm an định.', 'Trải nghiệm sự hợp nhất, an lạc và tự do nội tâm.']
+YOGI_TRON = [(387, 945, 50), (493, 864, 44), (405, 777, 44), (302, 705, 42), (365, 637, 41), (420, 573, 39), (477, 517, 37), (535, 447, 52)]
+
+
+def yogi_vung(goc_link='#cong-'):
+    """Ô bấm trên tranh Yogi: 8 hàng chữ bên phải + 8 vòng tròn trên con đường."""
+    v = []
+    for i in range(8):
+        yc = 968 - i * 80.2
+        nhan = f'Cánh cổng {i+1}: {TOM_TAT[i][0]} ({CONG[i][0]})'
+        v.append((f'{goc_link}{i+1}', nhan, 54.2, round((yc - 36) / 1312 * 100, 2), 43.4, round(72 / 1312 * 100, 2)))
+        x, y, r = YOGI_TRON[i]
+        v.append((f'{goc_link}{i+1}', nhan, round((x - r) / 1199 * 100, 2), round((y - r) / 1312 * 100, 2), round(2 * r / 1199 * 100, 2), round(2 * r / 1312 * 100, 2)))
+    return v
+
+
+def yogi_ds(goc_link='#cong-'):
+    """Danh sách 8 cổng viết bằng HTML cho điện thoại (dưới phần đầu tranh)."""
+    return ('<p class="bia-tranh__nhan">Giác ngộ tự thân · Mỗi cánh cổng là con đường quay về ngôi nhà tỉnh thức</p><ol class="yogi-ds">'
+            + ''.join(f'<li><a href="{goc_link}{i+1}"><img src="assets/img/cong/cong-{i+1}.webp" alt="" width="56" height="56" loading="lazy"><span><small>{i+1:02d}</small><b>{TOM_TAT[i][0]} <i>({CONG[i][0]})</i></b><em>{YOGI_MO[i]}</em></span></a></li>' for i in range(8))
+            + '</ol><p class="yogi-ba"><span>Thân khỏe</span><span>Tâm an</span><span>Trí sáng</span></p>')
+
+YOGI_ALT = 'Tranh Con đường Tỉnh thức Yogi, 8 nhánh Yoga, Giác ngộ tự thân: người ngồi thiền quay lưng trước con đường đá uốn lên núi lúc bình minh, tám vòng sáng từ Đạo đức phổ quát (Yama) đến Hợp nhất, Giác ngộ (Samadhi); dưới cùng là Thân khỏe, Tâm an, Trí sáng'
+
 # Vị trí 8 cổng trên mặt đảo (x, z từ -1 đến 1; z dương là phía trước). Con đường đi vòng từ góc trước về gốc cây.
 VI_TRI_DAO = [(0.78, 0.80), (0.30, 0.84), (-0.18, 0.80), (-0.62, 0.66), (-0.82, 0.24), (-0.78, -0.22), (-0.50, -0.02), (-0.18, 0.12)]
 
@@ -1069,16 +1098,8 @@ home = f'''
 
 <section class="muc" style="padding-top:clamp(40px,6vw,80px)">
   <div class="khung">
-    <div class="hien-dan">{canh_ve_nha_tc()}</div>
-    <div class="dao__bien">
-      <a class="bien-vang dao__bien-vang" href="ve-nha.html">
-        <b>GIÁC NGỘ TỰ THÂN</b>
-        <small>Mỗi cánh cổng là con đường quay về ngôi nhà tỉnh thức</small>
-      </a>
-    </div>
-    <nav class="dao__menu hien-dan" aria-label="Tám cánh cổng về nhà">
-      {''.join(f'<a href="ve-nha.html#cong-{i+1}"><span class="so">{i+1:02d}</span><span>{TOM_TAT[i][0]} <small>({p})</small></span></a>' for i, (p, *_ ) in enumerate(CONG))}
-    </nav>
+    {bia_tranh('yogi', YOGI_ALT, 'Con đường Tỉnh thức Yogi · 8 nhánh Yoga', vung=yogi_vung('ve-nha.html#cong-'), them=yogi_ds('ve-nha.html#cong-'), the='h3', ma='yogi-tc', lop='bia-tranh--trong')}
+    <p class="dao__vao" style="text-align:center;margin-top:18px"><a href="ve-nha.html">Đường về nhà →</a></p>
   </div>
 </section>
 
@@ -1201,28 +1222,7 @@ def canh_ve_nha():
 
 
 ve_nha = f'''
-<section class="dau-trang" style="padding-top:clamp(110px,12vw,140px);padding-bottom:22px"><div class="khung">
-  <h1 class="an-chu">Về nhà</h1>
-  <p class="so-muc"><b>01</b><i></i>Về nhà</p>
-</div></section>
-
-<section class="dao" id="khong-gian-ve-nha" aria-label="Tám cánh cổng quay về nhà">
-  <div class="khung">
-    {canh_ve_nha()}
-    <div class="dao__bien">
-      <a class="bien-vang dao__bien-vang" href="#cong-1" data-vao-cong>
-        <b>GIÁC NGỘ TỰ THÂN</b>
-        <small>Mỗi cánh cổng là con đường quay về ngôi nhà tỉnh thức</small>
-      </a>
-    </div>
-    <div class="vn-tom" aria-live="polite" hidden data-bien-hop><b data-bien-ten></b><span data-bien-tom></span></div>
-    <p class="dao__vao"><a href="#cong-1" data-vao-cong>Đường về nhà</a></p>
-    <nav class="dao__menu" aria-label="Tám cánh cổng">
-      {''.join(f'<a href="#cong-{i+1}" data-cong="{i}"><span class="so">{i+1:02d}</span><span>{TOM_TAT[i][0]} <small>({p})</small></span></a>' for i, (p, *_ ) in enumerate(CONG))}
-    </nav>
-  </div>
-  <script type="application/json" id="du-lieu-cong">{du_lieu_cong()}</script>
-</section>
+{bia_tranh('yogi', YOGI_ALT, 'Về nhà · Con đường Tỉnh thức Yogi · 8 nhánh Yoga', vung=yogi_vung(), them=yogi_ds())}
 
 <section class="muc" style="padding-top:clamp(60px,8vw,100px)"><div class="khung">
   {tieu_muc('02', 'Tám con đường', 'Bát chi Yoga', 'Từ cách sống với người, với mình, đến thân, hơi thở và tâm. Đi qua từng cánh cổng để trở về.', lop='chu-vua')}
