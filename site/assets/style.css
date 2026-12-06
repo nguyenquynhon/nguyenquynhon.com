@@ -1772,3 +1772,17 @@ body:not(.pl-trang):not(.hv-trang)::before{content:"";position:fixed;z-index:-1;
 .dmt-buoc span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--vang);color:var(--vang);font:600 17px/1 var(--serif)!important}
 .dmt-buoc p{margin:4px 0 0;line-height:1.6}
 @media(max-width:640px){.dmt-bieu{grid-template-columns:1fr}}
+/* Hơi thở tỉnh thức (/khong-gian/hoi-tho-tinh-thuc/) */
+.ht-ba{list-style:none;padding:0;margin:0}
+.ht-ba li{position:relative}
+.ht-ba__so{position:absolute;top:14px;left:16px;font:italic 600 20px/1 var(--serif);color:var(--vang)}
+.ht-canh-bao{width:30px;height:30px;color:var(--vang);float:left;margin:2px 12px 0 0}
+.ht-doi{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ht-doi li{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--soi-vang);border-radius:14px}
+.ht-doi__bt{flex:none;width:34px;height:34px;color:var(--vang)}
+.ht-cung{text-align:center;padding:clamp(28px,4vw,44px) clamp(18px,3vw,36px);border:1px solid var(--vang);border-radius:24px;background:radial-gradient(70% 90% at 50% 0%,rgba(225,182,91,.14),transparent 70%)}
+.ht-cung__bt{width:56px;height:56px;color:var(--vang);display:block;margin:0 auto 12px}
+.ht-cung p{font-size:17px;line-height:1.75}
+.ht-cung__moi{font:italic 500 clamp(22px,2.6vw,28px)/1.3 var(--serif)!important;color:var(--vang-2)}
+.ht-cung__nut{margin:10px auto 14px;font-size:17px;padding:14px 28px}
+.ht-cung small{display:block;color:var(--mo);font-size:13.5px;line-height:1.6}

@@ -125,6 +125,7 @@ DUONG = {
     'hanh-trinh.html': 'khong-gian/hanh-trinh/',
     'chung-nhan.html': 'khong-gian/chung-nhan/',
     'giai-ma.html': 'khong-gian/giai-ma-duc-nghiem-tri/',
+    'hoi-tho.html': 'khong-gian/hoi-tho-tinh-thuc/',
     'phap-lanh.html': 'phap-lanh/',
     'y-dao.html': 'nhan-y-dao/',
     'thuc-hanh.html': 'hoc-vien/',
@@ -147,7 +148,7 @@ TEN_DUONG = {
     '': 'Trang chủ', 'khong-gian/': 'Không gian', 'khong-gian/ve-nha/': 'Về nhà', 'khong-gian/triet-ly/': 'Triết lý',
     'khong-gian/den-minh-tam/': 'Đèn Minh Tâm', 'khong-gian/thuc-hanh/': 'Thực hành mỗi ngày', 'khong-gian/thuc-hanh/tho-4-6/': 'Thở 4–6',
     'khong-gian/tri-thuc/': 'Tri thức sức khỏe', 'khong-gian/loi-cam-ket/': 'Lời cam kết', 'khong-gian/cham-soc-suc-khoe/': 'Chăm sóc sức khỏe',
-    'khong-gian/hanh-trinh/': 'Hành trình của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'khong-gian/giai-ma-duc-nghiem-tri/': 'Giải mã Đức Nghiêm Trí', 'phap-lanh/': 'Pháp Lành', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'cong-dong/': 'Cộng đồng',
+    'khong-gian/hanh-trinh/': 'Hành trình của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'khong-gian/giai-ma-duc-nghiem-tri/': 'Giải mã Đức Nghiêm Trí', 'khong-gian/hoi-tho-tinh-thuc/': 'Hơi thở tỉnh thức', 'phap-lanh/': 'Pháp Lành', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'cong-dong/': 'Cộng đồng',
     'cong-dong/bai': 'Hoạt động', 'dat-lich/': 'Đặt lịch', 'dang-ky/': 'Đăng ký thành viên', 'tim-kiem/': 'Tìm kiếm', 'quan-tri/': 'Quản trị',
     'nhan-y-dao/nhan-dao/': 'Nhân Đạo', 'nhan-y-dao/y-thuat/': 'Y Thuật', 'nhan-y-dao/y-hanh/': 'Y Hành', 'nhan-y-dao/tu-duong/': 'Tu Dưỡng',
     'nhan-y-dao/y-duc/': 'Y Đức', 'nhan-y-dao/nghien-cuu/': 'Nghiên cứu',
@@ -1002,7 +1003,7 @@ def bia_tranh(anh, alt, h1, vung=(), them='', goc='', w=1199, h=1312, the='h1', 
 
 
 LM_O = [('tinh-thuc/den-minh-tam.html', 'Thắp đèn Minh tâm', 2.4, 57.8, 47.1, 11.8),
-        ('ve-nha.html#cong-4', 'Hơi thở tỉnh thức', 51, 57.8, 46.7, 11.8),
+        ('hoi-tho.html', 'Hơi thở tỉnh thức', 51, 57.8, 46.7, 11.8),
         ('', 'Ý nghĩa logo Thức tỉnh (đang biên soạn)', 2.4, 70.8, 47.1, 12),
         ('giai-ma.html', 'Giải mã Đức Nghiêm Trí', 51, 70.8, 46.7, 12),
         ('phap-lanh.html', '108 Pháp Lành tu tập', 2.4, 84.1, 95.2, 10.3)]
@@ -3025,6 +3026,76 @@ giai_ma = f"""
 </div></section>
 """
 
+# ================= HƠI THỞ TỈNH THỨC (Thầy gửi 06/12/2026, nguyên văn) =================
+HT_TEN = 'hoi-tho.html'  # địa chỉ thật /khong-gian/hoi-tho-tinh-thuc/
+HT_DAN = ['Ta có thể quên nhiều điều trong cuộc sống, nhưng hơi thở vẫn âm thầm diễn ra từng khoảnh khắc.',
+          'Khi vui, khi buồn, khi căng thẳng hay khi bình yên, hơi thở đều phản ánh phần nào trạng thái của cơ thể và tâm trí.',
+          'Hơi thở tỉnh thức là thực hành đưa sự chú ý trở về với hơi thở đang diễn ra, nhận biết mà không vội vàng phán xét, không cố gắng kiểm soát mọi thứ.',
+          'Đây là một trong những cánh cửa giản dị để con người bắt đầu quan sát chính mình.']
+HT_Y = ['Hơi thở là một chức năng sinh lý thiết yếu, đồng thời cũng là điểm tựa thuận tiện cho việc thực hành chú tâm.',
+        'Khi lo lắng, một số người nhận thấy nhịp thở thay đổi. Khi thư giãn, hơi thở có thể trở nên nhẹ nhàng hơn. Việc quan sát hơi thở giúp ta nhận biết trạng thái hiện tại và có cơ hội lựa chọn phản ứng phù hợp hơn.']
+HT_Y_LUU = 'Tuy nhiên, không phải mọi cảm xúc đều được giải quyết chỉ bằng hơi thở. Hơi thở là một phương tiện thực hành, không phải phương thuốc chữa mọi vấn đề sức khỏe.'
+HT_BA = [('mat', 'Nhận biết', 'Biết mình đang hít vào và thở ra.'),
+         ('kinh-lup', 'Quan sát', 'Nhận ra hơi thở nhanh hay chậm, nhẹ hay rõ, tự nhiên hay đang bị ảnh hưởng bởi cảm xúc.'),
+         ('thien', 'Hiện diện', 'Trở về với việc đang làm, với cơ thể và hoàn cảnh hiện tại.')]
+HT_BAI = ['Chọn tư thế ngồi hoặc nằm thoải mái.', 'Thả lỏng vai, mặt và cơ thể.', 'Nhẹ nhàng nhận biết luồng không khí khi hít vào và thở ra.',
+          'Không cố hít thật sâu, không ép thở chậm và không nín thở.', 'Khi tâm trí đi nơi khác, nhẹ nhàng đưa sự chú ý trở lại hơi thở.',
+          'Kết thúc bằng việc nhận biết toàn thân và tiếp tục công việc.']
+HT_AN_TOAN = 'Nếu cảm thấy chóng mặt, khó thở hoặc khó chịu, hãy dừng thực hành và trở lại nhịp thở bình thường. Người có vấn đề hô hấp hoặc bệnh lý liên quan nên lựa chọn phương pháp phù hợp với hướng dẫn chuyên môn.'
+HT_DOI = [('tho', 'Trước khi nói, nhận biết một hơi thở.'), ('tim', 'Khi nóng giận, tạm dừng và quan sát phản ứng của mình.'),
+          ('con-duong', 'Khi đi bộ, cảm nhận nhịp bước chân và hơi thở.'), ('la', 'Khi ăn, dành sự chú ý cho món ăn và cảm giác của cơ thể.'),
+          ('nui', 'Trước khi ngủ, nhẹ nhàng nhận biết hơi thở tự nhiên.')]
+HT_HOI = ['Tôi có thường xuyên nhận biết hơi thở của mình không?', 'Khi căng thẳng, tôi có nhận ra sự thay đổi của cơ thể?',
+          'Tôi có thể dừng lại một chút trước khi phản ứng không?']
+
+hoi_tho_trang = f"""
+{chuong_dau('·', 'Không gian', 'Hơi thở tỉnh thức', 'Một hơi thở · một lần trở về', 'Trở về với hơi thở – trở về với sự sống đang hiện diện')}
+<nav class="tt-nav" aria-label="Các phần của bài"><div class="khung"><a href="#ba-buoc"><span>01</span>Ba bước</a><a href="#bai-thuc-hanh"><span>02</span>Thực hành</a><a href="#doi-song"><span>03</span>Đời sống</a><a href="#tu-van"><span>04</span>Tự vấn</a><a href="#cung-tho"><span>05</span>Cùng thở</a></div></nav>
+<section class="muc" id="loi-dan" style="padding-top:clamp(30px,4vw,60px)"><div class="khung tt-doc hien-dan">
+  <p class="so-muc"><b>·</b><i></i>Lời dẫn</p>
+  {''.join(f'<p class="mo">{p}</p>' for p in HT_DAN)}
+  <div class="nhom-nut" style="margin-top:22px"><a href="#" class="nut" data-mo-tho>Thở cùng tôi 1 phút</a></div>
+</div></section>
+<section class="muc dai-phu" id="y-nghia"><div class="khung tt-doc">
+  {tieu_muc('·', 'Ý nghĩa', 'Hơi thở có ý nghĩa gì trong hành trình tỉnh thức?', lop='chu-vua', sen=False)}
+  <div class="hien-dan gm-chu">{''.join(f'<p>{p}</p>' for p in HT_Y)}</div>
+  <p class="gm-nhan hien-dan">{HT_Y_LUU}</p>
+</div></section>
+<section class="muc" id="ba-buoc"><div class="khung">
+  {tieu_muc('01', 'Ba bước', 'Ba bước trở về với hơi thở', lop='chu-vua', sen=False)}
+  <ol class="luoi luoi-3 ht-ba">{''.join(f'<li class="the gm-hanh hien-dan"><span class="ht-ba__so">{i}</span>{bt(b, "bt gm-hanh__bt")}<h3>{t}</h3><p>{m}</p></li>' for i, (b, t, m) in enumerate(HT_BA, 1))}</ol>
+</div></section>
+<section class="muc dai-phu" id="bai-thuc-hanh"><div class="khung tt-doc">
+  {tieu_muc('02', 'Thực hành', 'Bài thực hành hơi thở tỉnh thức', 'Thời lượng gợi ý: 1–3 phút khi mới bắt đầu.', lop='chu-vua', sen=False)}
+  <ol class="dmt-buoc hien-dan">{''.join(f'<li><span>{i}</span><p>{x}</p></li>' for i, x in enumerate(HT_BAI, 1))}</ol>
+  <div class="tt-an-toan hien-dan" style="margin-top:22px">{bt('canh-bao', 'bt ht-canh-bao')}<b>Lưu ý an toàn</b><p>{HT_AN_TOAN}</p></div>
+</div></section>
+<section class="muc" id="doi-song"><div class="khung tt-doc">
+  {tieu_muc('03', 'Hơi thở trong đời sống', 'Hơi thở trong đời sống', 'Không nhất thiết phải ngồi thiền mới thực hành được.', lop='chu-vua', sen=False)}
+  <ul class="ht-doi hien-dan">{''.join(f'<li>{bt(b, "bt ht-doi__bt")}<span>{x}</span></li>' for b, x in HT_DOI)}</ul>
+</div></section>
+<section class="muc dai-phu" id="tu-van"><div class="khung tt-doc">
+  {tieu_muc('04', 'Câu hỏi tự vấn', 'Câu hỏi tự vấn', lop='chu-vua', sen=False)}
+  <ul class="tt-hoi-ds hien-dan">{''.join(f'<li>{x}</li>' for x in HT_HOI)}</ul>
+  <div class="cc-trich hien-dan"><p>Hơi thở không đưa ta đến một nơi xa. Hơi thở nhắc ta nhận biết nơi mình đang hiện diện.</p><cite>THÔNG ĐIỆP HƠI THỞ TỈNH THỨC</cite></div>
+</div></section>
+<section class="muc" id="cung-tho"><div class="khung tt-doc">
+  <div class="ht-cung hien-dan">
+    {bt('tho', 'bt ht-cung__bt')}
+    <p>Sự tỉnh thức bắt đầu đơn giản nhất từ hơi thở: nhận biết hơi thở này, không phải điều gì to lớn, sâu xa. Tôi tin ai cũng có thể làm được, thực hành được.</p>
+    <p class="ht-cung__moi">Hãy cùng nhau thở tỉnh thức.</p>
+    <a href="#" class="nut ht-cung__nut" data-mo-tho>Chạm để cùng thở 1 phút</a>
+    <small>Hít vào 4 giây, thở ra 6 giây. Sáu nhịp là một phút. Thấy khó chịu thì dừng, trở lại nhịp thở bình thường.</small>
+  </div>
+</div></section>
+<section class="muc" style="padding-top:0"><div class="khung">
+  <div class="luoi luoi-2">
+    <a class="buoc-tiep hien-dan" href="ve-nha.html#cong-4"><small>Về nhà · Cánh cổng 4</small><b>Điều hòa hơi thở (Pranayama) →</b><span>Hơi thở là chiếc cầu nối giữa thân thể và tâm trí.</span></a>
+    <a class="buoc-tiep hien-dan" href="tinh-thuc/den-minh-tam.html#thap-den"><small>Đèn Minh Tâm</small><b>Thắp đèn Minh Tâm →</b><span>Thắp sáng sự hiểu biết, soi đường trở về chính mình.</span></a>
+  </div>
+</div></section>
+"""
+
 # ===== Dải phân cách giữa các phần (học bố cục chùa Hưng Long, tự vẽ lại, Thầy giao 06/12/2026) =====
 def phan_cach(cau):
     return (f'<div class="phan-cach" role="presentation"><span class="phan-cach__hoa" aria-hidden="true"><i></i><b></b>'
@@ -3040,6 +3111,7 @@ CHEN_PC = {
     'y-dao.html': [('id="ba-nen-tang"', 'Lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành.'), ('id="loi-ket"', 'Dùng tri thức để khai mở.')],
     'hanh-trinh.html': [('id="kim-chi-nam"', 'Bác sĩ tốt nhất trước hết là chính mình.'), ('cc-tiep', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức.')],
     'dong-hanh.html': [('id="nhat-ky"', 'Dùng lòng biết ơn để kết nối nhân duyên.')],
+    'hoi-tho.html': [('id="doi-song"', 'Hơi thở nhắc ta nhận biết nơi mình đang hiện diện.')],
     'giai-ma.html': [('id="ba-gia-tri"', 'Lấy Đức làm gốc, lấy Nghiêm để tự rèn, lấy Trí để soi đường.')],
 }
 
@@ -3055,6 +3127,7 @@ def chen_phan_cach(ten, than):
 
 PAGES = [
     (CC_TEN, CC_TIEU_DE, CC_MO_TA, cau_chuyen, ''),
+    (HT_TEN, 'Hơi thở tỉnh thức · Thở chánh niệm 1 phút · Đức Nghiêm Trí', 'Hơi thở tỉnh thức: ba bước Nhận biết, Quan sát, Hiện diện, bài thực hành 1–3 phút, lưu ý an toàn và cùng thở 1 phút.', hoi_tho_trang, ''),
     (GM_TEN, 'Giải mã Đức Nghiêm Trí · Đức – Nghiêm – Trí · Sức khỏe tỉnh thức Việt', 'Ý nghĩa pháp danh Đức Nghiêm Trí: Đức là gốc con người, Nghiêm là kỷ luật thanh tịnh, Trí là trí tuệ. Ba giá trị cần thực hành mỗi ngày.', giai_ma, ''),
     ('index.html', 'Đức Nghiêm Trí · Sức khỏe tỉnh thức Việt', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí): hơn 7 năm thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', home, ''),
     ('ve-nha.html', 'Về nhà · Đức Nghiêm Trí', 'Tám cánh cổng quay về ngôi nhà thân xác này: Bát chi Yoga, một phút thở và năm câu tự soi.', ve_nha, ''),
