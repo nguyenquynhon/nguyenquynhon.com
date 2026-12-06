@@ -650,7 +650,7 @@ document.querySelectorAll('[data-chon-ct]').forEach((a) => a.addEventListener('c
     const lop = document.createElement('div'); lop.className = 'logo-troi'; lop.setAttribute('aria-hidden', 'true');
     const n = innerWidth < 700 ? 9 : 14;
     for (let i = 0; i < n; i++) {
-      const im = document.createElement('img'); im.src = goc + 'assets/logo-trang.svg'; im.alt = '';
+      const im = document.createElement('img'); im.src = goc + 'assets/logo-trang.png'; im.alt = '';
       const kt = 22 + Math.random() * 90;
       im.style.cssText = `width:${kt}px;left:${Math.random() * 96}%;top:${8 + Math.random() * 86}%;` +
         `--o:${(.04 + Math.random() * .07).toFixed(3)};--dx:${Math.round(Math.random() * 80 - 40)}px;--r:${Math.round(Math.random() * 60 - 30)}deg;` +
