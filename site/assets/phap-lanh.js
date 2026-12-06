@@ -71,6 +71,8 @@
     var P; try { P = JSON.parse(dl.textContent); } catch (e) { return; }
     var nut = tap.querySelector('[data-pl-bat-dau]'), khung = tap.querySelector('[data-pl-khung-tap]');
     var i = 0, dong = null, con = 0, batDau = 0;
+    // Thực hành pháp: nhạc nền trang tạm dừng, chuyển sang nhạc riêng (main.js, sự kiện 'am-rieng')
+    var amPhap = function (loai) { document.dispatchEvent(new CustomEvent('am-rieng', { detail: { loai: loai } })); };
     function ve() {
       clearInterval(dong);
       var b = P.buoc[i], cuoi = i === P.buoc.length - 1;
@@ -94,17 +96,17 @@
       nhip(); dong = setInterval(nhip, 500);
       toi.addEventListener('click', function () { if (cuoi) return xong(); i++; ve(); });
       var lui = khung.querySelector('[data-lui]'); if (lui) lui.addEventListener('click', function () { i--; ve(); });
-      khung.querySelector('[data-dung]').addEventListener('click', function () { clearInterval(dong); khung.hidden = true; nut.hidden = false; });
+      khung.querySelector('[data-dung]').addEventListener('click', function () { clearInterval(dong); khung.hidden = true; nut.hidden = false; amPhap(null); });
     }
     function xong() {
-      clearInterval(dong);
+      clearInterval(dong); amPhap(null);
       var phut = Math.max(1, Math.round((Date.now() - batDau) / 60000));
       khung.innerHTML = '<p class="pl-tap__so">Đã đi hết các bước</p><div class="pl-tap__chu">Cảm ơn bạn đã dành khoảng ' + phut +
         ' phút cho chính mình. Mời bạn ngồi yên thêm một chút, đọc câu hỏi quán chiếu bên dưới.</div>' +
         '<div class="pl-tap__nut"><a class="pl-nut pl-nut--vang" href="#quan-chieu">Câu hỏi quán chiếu ↓</a><button type="button" class="pl-nut pl-nut--vien" data-lai>Thực hành lại</button></div>';
       khung.querySelector('[data-lai]').addEventListener('click', bat);
     }
-    function bat() { i = 0; batDau = Date.now(); nut.hidden = true; khung.hidden = false; ve(); khung.scrollIntoView({ block: 'nearest' }); }
+    function bat() { amPhap('phap'); i = 0; batDau = Date.now(); nut.hidden = true; khung.hidden = false; ve(); khung.scrollIntoView({ block: 'nearest' }); }
     if (!P.buoc.length) { nut.disabled = true; return; }
     nut.addEventListener('click', bat);
   })();
