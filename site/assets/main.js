@@ -780,3 +780,27 @@ document.addEventListener('click', function (e) {
     document.body.prepend(lop);
   }
 }
+
+/* ===== Sơ đồ trực quan (06/12/2026): rê chuột / chạm vào nút thì dòng mô tả hiện ở tâm hoa ===== */
+document.querySelectorAll('[data-so-do]').forEach((sd) => {
+  const mo = sd.querySelector('.so-do__mo');
+  if (!mo) return;
+  const goc = mo.textContent;
+  sd.querySelectorAll('a[data-mo]').forEach((a) => {
+    const hien = () => { mo.textContent = a.dataset.mo; sd.querySelectorAll('a.dang').forEach((x) => x.classList.remove('dang')); a.classList.add('dang'); };
+    const tra = () => { mo.textContent = goc; a.classList.remove('dang'); };
+    a.addEventListener('mouseenter', hien); a.addEventListener('focus', hien);
+    a.addEventListener('mouseleave', tra); a.addEventListener('blur', tra);
+  });
+});
+
+/* Thanh chuỗi hạt chỉ tới mục trong trang: hạt của mục đang xem chuyển vàng */
+document.querySelectorAll('.hat-nav').forEach((nav) => {
+  const ds = [...nav.querySelectorAll('a[href^="#"]')].map((a) => [a, document.querySelector(a.getAttribute('href'))]).filter((x) => x[1]);
+  if (!ds.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    ds.forEach(([a, m]) => a.classList.toggle('dang', m === e.target));
+  }), { rootMargin: '-35% 0px -55% 0px' });
+  ds.forEach((x) => io.observe(x[1]));
+});

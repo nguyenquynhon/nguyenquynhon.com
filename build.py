@@ -93,6 +93,94 @@ PP_BT = ['am-duong', 'yoga', 'la', 'van-dong', 'coi-chay', 'tho', 'ban-tay-sang'
 DMT_BT = ['den', 'sen', 'am-duong', 'thien', 'con-duong']
 GOC_BT = {'hieu-minh': 'mat', 'duong-sinh': 'song-lanh', 'yhct': 'am-duong', 'thien': 'thien', 'doc': 'sach', 'nghien-cuu': 'kinh-lup'}
 CK_BT = ['can', 'kinh-lup', 'chim', 'y-te', 'nhan']
+
+
+# ===== SƠ ĐỒ TRỰC QUAN (Thầy, 06/12/2026: "biến các trang nhiều tab chọn thành sơ đồ trực quan, ít chữ, nhìn một màn là thấy") =====
+# Học cách trình bày từ các mẫu infographic Thầy gửi (vòng tròn quanh tâm, chu trình, tổ ong, chuỗi hạt), tự vẽ lại theo màu thương hiệu.
+import math as _math
+_SO_DO_DEM = 0
+CUA_BT = ['sach', 'den', 'yoga', 'mat-troi']  # Hiểu · Ngộ · Hành · Thức
+
+
+def _hoa_tam(goc=''):
+    return f'<img src="{goc}assets/hoi-tho-tinh-thuc-160.png" alt="" width="96" height="96" loading="lazy">'
+
+
+def so_do_vong(tam, nut, lop='', goc='', mui_ten=False, nhan=''):
+    """Sơ đồ vòng: hoa hướng dương ở tâm, các nút xếp quanh vòng.
+    nut = [(đường dẫn, khóa biểu tượng hoặc '' , tên ngắn, một dòng mô tả)].
+    mui_ten=True: vẽ mũi tên nối các nút thành một chu trình (Hiểu → Ngộ → Hành → Thức → Hiểu).
+    Rê chuột / chạm giữ vào nút: dòng mô tả hiện ở tâm (main.js, data-so-do)."""
+    n = len(nut)
+    r = 39  # bán kính, % khung
+    o = []
+    for i, (h, ic, t, m) in enumerate(nut):
+        g = -90 + 360 * i / n
+        x, y = 50 + r * _math.cos(_math.radians(g)), 50 + r * _math.sin(_math.radians(g))
+        hinh = bt(ic, 'bt') if ic in BT else f'<b class="so-do__chu">{ic}</b>'
+        o.append(f'<li style="left:{x:.2f}%;top:{y:.2f}%"><a href="{h}" data-mo="{m}"><span class="so-do__hat">{hinh}</span><span class="so-do__ten">{t}</span></a></li>')
+    global _SO_DO_DEM
+    _SO_DO_DEM += 1
+    mid = f'mt-{_SO_DO_DEM}'
+    vong = ''
+    if mui_ten:
+        cung = []
+        for i in range(n):
+            g1, g2 = -90 + 360 * i / n + 16, -90 + 360 * (i + 1) / n - 16
+            x1, y1 = 50 + r * _math.cos(_math.radians(g1)), 50 + r * _math.sin(_math.radians(g1))
+            x2, y2 = 50 + r * _math.cos(_math.radians(g2)), 50 + r * _math.sin(_math.radians(g2))
+            cung.append(f'<path d="M{x1:.2f} {y1:.2f}A{r} {r} 0 0 1 {x2:.2f} {y2:.2f}" marker-end="url(#{mid})"/>')
+        vong = (f'<svg class="so-do__vong" viewBox="0 0 100 100" aria-hidden="true"><defs><marker id="{mid}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
+                f'<path d="M1 1L9 5L1 9" fill="none" stroke="currentColor" stroke-width="1.6"/></marker></defs>{"".join(cung)}</svg>')
+    else:
+        vong = (f'<svg class="so-do__vong" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="{r}"/>'
+                f'<circle class="so-do__vong-trong" cx="50" cy="50" r="{r - 14}"/>'
+                + ''.join(f'<line x1="50" y1="50" x2="{50 + (r - 7) * _math.cos(_math.radians(-90 + 360 * i / n)):.2f}" y2="{50 + (r - 7) * _math.sin(_math.radians(-90 + 360 * i / n)):.2f}"/>' for i in range(n))
+                + '</svg>')
+    return (f'<div class="so-do so-do--vong {lop}" data-so-do>{vong}'
+            f'<div class="so-do__tam">{_hoa_tam(goc)}<b>{tam}</b><span class="so-do__mo" aria-live="polite">{nhan}</span></div>'
+            f'<ul>{"".join(o)}</ul></div>')
+
+
+# Thanh chuỗi hạt thay cho thanh tab dài (tt-nav, pl-nav): mỗi mục một hạt có biểu tượng + tên ngắn, hiện đủ trên một hàng, không phải kéo.
+HAT_NGAN = {  # chữ gốc trên thanh → (biểu tượng, tên ngắn)
+    'Tổng quan': ('_hoa', 'Tổng quan'),
+    'Triết lý Sức khỏe Tỉnh thức Việt': ('la-ban', 'Triết lý'), 'Đèn Minh Tâm': ('den', 'Minh Tâm'),
+    'Một ngày tỉnh thức': ('mat-troi', 'Mỗi ngày'), 'Thư viện tỉnh thức': ('sach', 'Thư viện'), 'Lời cam kết': ('nhan', 'Cam kết'),
+    'Nhân Đạo': ('nhan', 'Nhân Đạo'), 'Y Thuật': ('sach', 'Y Thuật'), 'Y Hành': ('xoa-bop', 'Y Hành'),
+    'Tu Dưỡng': ('sen', 'Tu Dưỡng'), 'Y Đức': ('tim', 'Y Đức'), 'Nghiên cứu': ('kinh-lup', 'Nghiên cứu'),
+    'Đào tạo': ('sach', 'Đào tạo'), 'Cộng đồng': ('nguoi', 'Cộng đồng'), 'Đạo tràng': ('sen', 'Đạo tràng'),
+    'Trực tuyến': ('mat', 'Trực tuyến'), 'Sách': ('sach', 'Sách'), 'Sản phẩm': ('la', 'Sản phẩm'), 'Đăng ký': ('ghim', 'Đăng ký'),
+    'Thông báo': ('chim', 'Thông báo'), 'Sắp diễn ra': ('lich', 'Sắp tới'), 'Nhật ký hoạt động': ('bang', 'Nhật ký'),
+    'Đức': ('_chu:德', 'Đức'), 'Nghiêm': ('_chu:嚴', 'Nghiêm'), 'Trí': ('_chu:智', 'Trí'),
+    'Thực hành': ('yoga', 'Thực hành'), 'Tự vấn': ('mat', 'Tự vấn'), 'Ba bước': ('con-duong', 'Ba bước'),
+    'Đời sống': ('mat-troi', 'Đời sống'), 'Cùng thở': ('tho', 'Cùng thở'),
+    'Vì sao': ('kinh-lup', 'Vì sao'), 'Ba tầng': ('nui', 'Ba tầng'), 'Hơi thở': ('tho', 'Hơi thở'),
+    'Lời nhắc': ('chim', 'Lời nhắc'), 'Thông điệp': ('sen', 'Thông điệp'),
+    'Trang chủ Pháp Lành': ('_hoa', 'Pháp Lành'), 'Tìm theo nhu cầu': ('kinh-lup', 'Tìm pháp'), 'Tám lối': ('con-duong', 'Tám lối'),
+    'Chín nhóm': ('banh-rang', 'Chín nhóm'), 'Bản đồ hành trình': ('la-ban', 'Hành trình'), 'An toàn': ('khien', 'An toàn'),
+}
+
+
+def _hat_hinh(k, goc):
+    if k == '_hoa':
+        return f'<img src="{goc}assets/hoi-tho-tinh-thuc-96.png" alt="" width="26" height="26">'
+    if k.startswith('_chu:'):
+        return f'<b lang="zh">{k[5:]}</b>'
+    return bt(k if k in BT else 'hat', 'bt')
+
+
+def hat_nav(than, goc=''):
+    """Đổi mọi <nav class="tt-nav|pl-nav"> trong trang thành thanh chuỗi hạt."""
+    def doi(m):
+        loai, nhan, ruot = m.group(1), m.group(2), m.group(3)
+        hat = []
+        for a in re.finditer(r'<a ([^>]*)>(.*?)</a>', ruot, re.S):
+            chu = re.sub(r'<span>\d+</span>', '', a.group(2)).strip()
+            k, ngan = HAT_NGAN.get(chu, ('hat', chu))
+            hat.append(f'<a {a.group(1)} title="{chu}"><span class="hat-nav__hat">{_hat_hinh(k, goc)}</span><span class="hat-nav__ten">{ngan}</span></a>')
+        return f'<nav class="hat-nav hat-nav--{len(hat)}" aria-label="{nhan}"><div class="khung">{"".join(hat)}</div></nav>'
+    return re.sub(r'<nav class="(tt-nav|pl-nav)" aria-label="([^"]*)"><div class="khung">(.*?)</div></nav>', doi, than, flags=re.S)
 NYD_BT = {'01': 'nhan', '02': 'sach', '03': 'xoa-bop', '04': 'sen', '05': 'tim', '06': 'kinh-lup'}
 BA_LOI_BT = ['mat', 'tim', 'den']
 CC_NGAN = {'dau-benh': 'Đau bệnh', 'ky-su': 'Kỹ sư', 'gioi-han': 'Giới hạn', 'kim-chi-nam': 'Kim chỉ nam', 'quy-y': 'Quy y', 'gui-nguoi-hoc-nghe': 'Người học nghề', 'con-duong-phia-truoc': 'Phía trước'}
@@ -1092,6 +1180,18 @@ def truc_bia(i, k, ten, anh, anh_dt, alt, dong, nut):
 </section>'''
 
 
+BAN_DO_NUT = [('tinh-thuc.html', 'mat-troi', 'Không gian', 'Bốn cánh cửa Hiểu · Ngộ · Hành · Thức'),
+              ('phap-lanh.html', 'sen', 'Pháp Lành', '108 pháp chăm sóc thân tâm mỗi ngày'),
+              ('y-dao.html', 'am-duong', 'Nhân Y Đạo', 'Nhân làm gốc · Y làm phương tiện · Đạo làm đường'),
+              ('thuc-hanh.html', 'sach', 'Học viện', 'Đào tạo · Workshop · Đạo tràng · Trực tuyến'),
+              ('dong-hanh.html', 'nguoi', 'Cộng đồng', 'Thông báo · Sắp tới · Nhật ký hoạt động'),
+              ('dang-ky.html', 'tim', 'Thành viên', 'Đăng ký cùng học, cùng thực hành')]
+BAN_DO = f'''<section class="muc ban-do-6" id="ban-do" aria-labelledby="ban-do-ten"><div class="khung">
+  <header class="ban-do-6__dau hien-dan"><p class="so-muc"><b>★</b><i></i>Bản đồ</p><h2 id="ban-do-ten">Sáu cánh cửa một ngôi nhà</h2></header>
+  {so_do_vong('Đức Nghiêm Trí', BAN_DO_NUT, 'so-do--sau', nhan='Chạm một cánh cửa để vào')}
+</div></section>'''
+
+
 TRUC_TRANG_CHU = '\n'.join(truc_bia(i, *x) for i, x in enumerate(TRUC))
 
 
@@ -1146,6 +1246,8 @@ home = f'''
   </div>
   <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Nguyễn Quý Nhơn","alternateName":"Đức Nghiêm Trí","description":"Người thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.","knowsAbout":["Y học cổ truyền","Yoga trị liệu","Chăm sóc sức khỏe tự nhiên","Dưỡng sinh","Thiền"],"telephone":"+84915472315","address":{{"@type":"PostalAddress","streetAddress":"5/5/3 Lê Lợi, P. Cẩm Thành","addressLocality":"Quảng Ngãi","addressCountry":"VN"}}}}</script>
 </section>
+
+{BAN_DO}
 
 {TRUC_TRANG_CHU}
 
@@ -1717,7 +1819,7 @@ y_dao = f'''
 </div></section>
 <section class="muc" id="chuyen-muc"><div class="khung">
   {tieu_muc('03', 'Sáu chuyên mục', 'Không gian Nhân Y Đạo', 'Các chuyên mục đang được biên soạn, bài viết sẽ được đăng dần sau khi Quý Nhơn duyệt.', lop='chu-vua', sen=False)}
-  <div class="luoi luoi-3">{''.join(f"""<a class="the nyd-cm hien-dan" href="{h}">{bt(NYD_BT[s], "bt bt-the")}<h3>{t}</h3><p class="nyd-cm__phu">{p}</p><ul>{''.join(nyd_con(c) for c in con)}</ul><span class="nhan-bs">Đang biên soạn</span><span class="kham-pha">Vào chuyên mục →</span></a>""" for s, t, p, h, con in NYD_CM)}</div>
+  {so_do_vong('Nhân Y Đạo', [(h, NYD_BT[s], t, p) for s, t, p, h, con in NYD_CM], 'so-do--luc', nhan='Sáu chuyên mục · đang biên soạn')}
 </div></section>
 <section class="muc dai-phu" id="loi-cam-ket"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan"><p class="so-muc"><b>04</b><i></i>Lời cam kết</p><h2>Những điều Nhân Y Đạo giữ gìn</h2>
@@ -2090,7 +2192,7 @@ tinh_thuc = f'''
 {bia_tranh('tinh-thuc', 'Tranh Hành Trình Tỉnh Thức: bốn cánh cửa Hiểu, Ngộ, Hành, Thức trên tảng đá giữa núi rừng buổi sớm, bên hoa sen và chuông xoay', 'Tỉnh Thức · Hành trình tỉnh thức',
     vung=[(h, f'{s:02d} · {t}', x, 43.4, 22.4, 31.8) for s, (t, m, h), x in zip(range(1, 5), CUA_TT, (4.2, 27.4, 50.5, 73.7))],
     them='<p class="bia-tranh__dan">Bốn cánh cửa cho người đọc và học viên trên con đường chăm sóc chính mình.</p>'
-         + '<ol class="bia-tranh__cua">' + ''.join(f'<li><a href="{h}"><small>0{i}</small><b>{t}</b><span>{m}</span></a></li>' for i, (t, m, h) in enumerate(CUA_TT, 1)) + '</ol>'
+         + so_do_vong('Tỉnh thức', [(h, ic, t, m) for (t, m, h), ic in zip(CUA_TT, CUA_BT)], 'so-do--bon', mui_ten=True, nhan='Một vòng thực hành mỗi ngày')
          + '<p class="bia-tranh__ghi"><b>Hiểu → Ngộ → Hành → Thức</b> là một vòng thực hành trong đời sống hằng ngày. Đây không phải cấp bậc giác ngộ hay một trạng thái tâm linh đặc biệt.</p>')}
 {duong_tt('', 'tq')}
 <section class="muc tt-phan" id="la-gi"><div class="khung">
@@ -2114,7 +2216,7 @@ tinh_thuc = f'''
 </div></section>
 <section class="muc tt-phan dai-phu" id="he-thong"><div class="khung">
   {tieu_muc('04', 'Học có hệ thống', 'Hiểu · Ngộ · Hành · Thức', 'Bốn bước nhỏ, đi lại nhiều lần trong đời sống hằng ngày. Không phải cấp bậc giác ngộ, cũng không phải trạng thái tâm linh đặc biệt.', lop='chu-vua', sen=False)}
-  <ol class="tt-buoc">{''.join(f'<li class="hien-dan"><a href="{h}"><b>{t}</b><span>{m}</span></a></li>' for t, m, h in TT_BUOC)}</ol>
+  {so_do_vong('Tỉnh thức', [(h, ic, t, m) for (t, m, h), ic in zip(TT_BUOC, CUA_BT)], 'so-do--bon', mui_ten=True, nhan='Rê chuột vào từng bước')}
   <div class="tt-the" style="margin-top:clamp(36px,5vw,60px)">{''.join(f'<a class="the anh-tren hien-dan" href="{h}"><img src="assets/img/{a}" alt="" loading="lazy" width="600" height="400"><div class="than"><span class="so">{s} · {b}</span><h3>{t}</h3><p>{m}</p><span class="kham-pha">Khám phá →</span></div></a>' for s, t, h, b, m, a in TT_TRANG)}</div>
 </div></section>
 <section class="muc tt-phan" id="giu-thoi-quen"><div class="khung tt-doc">
@@ -3303,7 +3405,7 @@ if __name__ == '__main__':
     for ten, td, mt, than, goc in PAGES:
         p = file_ra(DUONG[ten])
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(trang(ten, td, mt, chen_phan_cach(ten, than), goc), encoding='utf-8')
+        p.write_text(trang(ten, td, mt, hat_nav(chen_phan_cach(ten, than), goc), goc), encoding='utf-8')
         print('đã tạo', p.relative_to(SITE))
     # Khung Pháp Lành cho worker (tên nhóm, chữ mã, màu, tên lối): một nguồn duy nhất là build.py
     (pathlib.Path(__file__).parent / 'worker' / 'pl-khung.json').write_text(json.dumps({
