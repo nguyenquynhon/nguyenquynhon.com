@@ -786,11 +786,12 @@ document.querySelectorAll('[data-so-do]').forEach((sd) => {
   const mo = sd.querySelector('.so-do__mo');
   if (!mo) return;
   const goc = mo.textContent;
-  sd.querySelectorAll('a[data-mo]').forEach((a) => {
-    const hien = () => { mo.textContent = a.dataset.mo; sd.querySelectorAll('a.dang').forEach((x) => x.classList.remove('dang')); a.classList.add('dang'); };
+  sd.querySelectorAll('[data-mo]').forEach((a) => {
+    const hien = () => { mo.textContent = a.dataset.mo; sd.querySelectorAll('.dang').forEach((x) => x.classList.remove('dang')); a.classList.add('dang'); };
     const tra = () => { mo.textContent = goc; a.classList.remove('dang'); };
     a.addEventListener('mouseenter', hien); a.addEventListener('focus', hien);
     a.addEventListener('mouseleave', tra); a.addEventListener('blur', tra);
+    if (a.tagName === 'BUTTON') a.addEventListener('click', hien);
   });
 });
 
