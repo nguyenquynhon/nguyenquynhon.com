@@ -40,11 +40,39 @@ function chayVongTho(khung) {
   const dem = khung.querySelector('.dem');
   const nut = khung.querySelector('[data-bat-dau]');
   let nhip = 0, hen = [], dangTho = false;
-  const xoaHen = () => { hen.forEach(clearTimeout); hen = []; vong.classList.remove('hit', 'tha'); };
+  /* Hoa thở: --p từ 0 (khép) tới 1 (nở). Hít vào nở chậm dần rồi khẽ lơ lửng; thở ra khép mềm, sóng lan như mặt hồ. */
+  const giamDong = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NGHI = 0.35;
+  let pha = null, t0 = 0, raf = 0;
+  const datP = (p) => vong.style.setProperty('--p', p.toFixed(4));
+  const ve = (bay) => {
+    if (!pha) { raf = 0; return; }
+    const t = (bay - t0) / 1000;
+    let p;
+    if (pha === 'hit') {
+      const k = Math.min(t / 3.3, 1);
+      p = NGHI + (1 - NGHI) * (0.5 - 0.5 * Math.cos(Math.PI * k));
+      if (t > 3.3) p = 1 - 0.018 * (0.5 - 0.5 * Math.cos((t - 3.3) * 9));
+    } else {
+      const k = Math.min(t / 6, 1);
+      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      p = 1 - (1 - NGHI + 0.1) * e;
+    }
+    datP(p);
+    raf = requestAnimationFrame(ve);
+  };
+  const vaoPha = (ten) => {
+    if (giamDong) { datP(ten === 'hit' ? 1 : NGHI); return; }
+    pha = ten; t0 = performance.now();
+    if (ten === 'tha') vong.querySelectorAll('.song').forEach((s) => { s.classList.remove('lan'); void s.offsetWidth; s.classList.add('lan'); });
+    if (!raf) raf = requestAnimationFrame(ve);
+  };
+  const nghi = () => { pha = null; if (raf) cancelAnimationFrame(raf); raf = 0; datP(NGHI); };
+  const xoaHen = () => { hen.forEach(clearTimeout); hen = []; vong.classList.remove('hit', 'tha'); nghi(); };
   const dung = () => { xoaHen(); if (dangTho) { dangTho = false; amRieng(null); } };
   const motNhip = () => {
     if (nhip >= 6) {
-      vong.classList.remove('hit', 'tha');
+      vong.classList.remove('hit', 'tha'); nghi();
       dangTho = false; amRieng(null);
       loi.textContent = 'Cảm ơn bạn đã dừng lại.';
       dem.textContent = 'Mang nhịp thở này theo bạn vào phần còn lại của ngày.';
@@ -53,8 +81,8 @@ function chayVongTho(khung) {
     }
     nhip++;
     dem.textContent = `Nhịp ${nhip} / 6`;
-    vong.classList.remove('tha'); vong.classList.add('hit'); loi.textContent = 'Hít vào…';
-    hen.push(setTimeout(() => { vong.classList.remove('hit'); vong.classList.add('tha'); loi.textContent = 'Thở ra…'; }, 4000));
+    vong.classList.remove('tha'); vong.classList.add('hit'); loi.textContent = 'Hít vào…'; vaoPha('hit');
+    hen.push(setTimeout(() => { vong.classList.remove('hit'); vong.classList.add('tha'); loi.textContent = 'Thở ra…'; vaoPha('tha'); }, 4000));
     hen.push(setTimeout(motNhip, 10000));
   };
   if (nut) nut.addEventListener('click', () => { xoaHen(); nhip = 0; nut.hidden = true; dangTho = true; amRieng('tho'); motNhip(); });

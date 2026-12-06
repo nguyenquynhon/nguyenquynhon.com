@@ -487,7 +487,7 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
   <button class="dong">Đóng ✕</button>
   <div class="tho" data-vong-tho>
     <p class="nho">MỘT PHÚT TRỞ VỀ</p>
-    <div class="vong-tho"><span class="vien-ngoai"></span><span class="bong"></span></div>
+    {VONG_THO_HOA}
     <p class="loi-tho">Ngồi thẳng, thả lỏng vai.</p>
     <p class="dem">Hít vào 4 giây, thở ra 6 giây, 6 nhịp.</p>
     <button class="nut" data-bat-dau>Bắt đầu</button>
@@ -501,9 +501,29 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
 ''', ten)
 
 
+# Vòng thở "hoa hướng dương" (Thầy chọn phương án 3+1+4, 06/12/2026): hít vào cánh hoa xòe nở, thở ra khép lại;
+# nhịp có easing + khẽ lơ lửng cuối hơi hít; mỗi lần thở ra có vòng sóng lan như mặt hồ. JS đặt biến --p (0 khép … 1 nở) trên .vong-tho.
+def _hoa_tho():
+    import math
+    canh = 'M100 77 C86 64 85 42 100 21 C115 42 114 64 100 77 Z'
+    ngoai = ''.join(f'<path class="canh" d="{canh}" style="--a:{i * 22.5}deg"/>' for i in range(16))
+    trong = ''.join(f'<path class="canh canh--trong" d="{canh}" style="--a:{i * 22.5 + 11.25}deg"/>' for i in range(16))
+    hat = ''.join(f'<circle cx="{100 + 2.6 * math.sqrt(k) * math.cos(k * 2.39996):.1f}" cy="{100 + 2.6 * math.sqrt(k) * math.sin(k * 2.39996):.1f}" r="1.25"/>' for k in range(1, 100))
+    return ('<svg class="hoa-tho" viewBox="0 0 200 200" aria-hidden="true"><defs>'
+            '<linearGradient id="htCanh" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#D9921E"/><stop offset=".55" stop-color="#F6C443"/><stop offset="1" stop-color="#FFE9A6"/></linearGradient>'
+            '<linearGradient id="htCanh2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#B8740F"/><stop offset="1" stop-color="#F2B731"/></linearGradient>'
+            '<radialGradient id="htNhuy" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#8A5523"/><stop offset=".7" stop-color="#4E2C10"/><stop offset="1" stop-color="#2E190A"/></radialGradient></defs>'
+            f'<g class="hoa-tho__ngoai">{ngoai}</g><g class="hoa-tho__trong">{trong}</g>'
+            f'<circle cx="100" cy="100" r="27" fill="url(#htNhuy)"/><g class="hoa-tho__hat">{hat}</g></svg>')
+
+
+VONG_THO_HOA = ('<div class="vong-tho" style="--p:.35"><span class="vien-ngoai"></span><span class="hao-quang"></span>'
+                '<span class="song"></span><span class="song song--2"></span>' + _hoa_tho() + '</div>')
+
+
 def vong_tho():
     return '''<div class="tho" data-vong-tho>
-  <div class="vong-tho"><span class="vien-ngoai"></span><span class="bong"></span></div>
+  ''' + VONG_THO_HOA + '''
   <p class="loi-tho">Ngồi thẳng, thả lỏng vai.</p>
   <p class="dem">Hít vào 4 giây, thở ra 6 giây. Sáu nhịp là một phút.</p>
   <button class="nut" data-bat-dau>Bắt đầu thở</button>
