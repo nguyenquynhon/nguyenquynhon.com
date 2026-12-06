@@ -105,9 +105,9 @@ CC_BT = {'dau-benh': 'nhiet-ke', 'ky-su': 'banh-rang', 'gioi-han': 'khien', 'kim
 MENU = [('tinh-thuc.html', 'Không gian'), ('phap-lanh.html', 'Pháp Lành'), ('y-dao.html', 'Nhân Y Đạo'),
         ('thuc-hanh.html', 'Học viện'), ('dong-hanh.html', 'Cộng đồng')]
 # Chân trang: lối vào các trang chính
-KHAM_PHA = [('tinh-thuc.html', 'Không gian'), ('ve-nha.html', 'Về nhà'), ('tinh-thuc/mot-ngay.html', 'Thực hành mỗi ngày'),
-            ('tinh-thuc/thu-vien.html', 'Tri thức sức khỏe'), ('cham-soc.html', 'Chăm sóc sức khỏe'), ('hanh-trinh.html', 'Hành trình của tôi'),
-            ('phap-lanh.html', 'Pháp Lành'), ('y-dao.html', 'Nhân Y Đạo'), ('thuc-hanh.html', 'Học viện'), ('dong-hanh.html', 'Cộng đồng'), ('dat-lich.html', 'Đặt lịch')]
+KHAM_PHA = [('tinh-thuc/mot-ngay.html', 'Thực hành mỗi ngày'), ('ve-nha.html', 'Con đường tỉnh thức'),
+            ('thuc-hanh.html#san-pham', 'Sản phẩm dưỡng sinh'), ('dat-lich.html', 'Đặt lịch tư vấn / CSSK'),
+            ('dang-ky.html', 'Đăng ký thành viên'), ('tim-kiem.html', 'Tìm kiếm')]  # Thầy rút gọn 06/12/2026
 
 # Địa chỉ dạng thư mục (Thầy đồng ý 04/12/2026). Khóa = tên file cũ, giá trị = địa chỉ mới (không có "/" đầu).
 # Địa chỉ cũ tự chuyển sang địa chỉ mới nhờ site/_redirects (sinh ở cuối file này).
@@ -342,7 +342,7 @@ def trang(ten, tieu_de, mo_ta, than, goc=''):
       </div>
       <div>
         <h4>Khám phá</h4>
-        <ul>{kham_pha}<li><a href="{goc}dang-ky.html">Đăng ký thành viên <i>↗</i></a></li><li><a href="{goc}tim-kiem.html">Tìm kiếm <i>↗</i></a></li></ul>
+        <ul>{kham_pha}</ul>
       </div>
     </div>
     <p class="chan2__dem" data-luot-xem hidden><span>Lượt truy cập</span> <b></b></p>
