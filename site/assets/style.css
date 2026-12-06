@@ -1899,7 +1899,8 @@ body.pl-trang .pl-o:hover .pl-huy,body.pl-trang .pl-o.chon .pl-huy{color:#1d1606
 .truc-bia.dai-phu{background:var(--nen-2)}
 .truc-bia__dau{margin-bottom:clamp(22px,3vw,36px)}
 .truc-bia__dau .so-muc{justify-content:center;margin:14px 0 8px}
-.truc-bia__ten{font:500 clamp(38px,5.4vw,72px)/1.05 var(--serif);text-transform:uppercase;letter-spacing:.06em;color:var(--chu)}
+.truc-bia__ten.so-muc{font:600 clamp(15px,1.8vw,19px)/1.2 var(--sans);letter-spacing:.32em;color:var(--chu);margin:14px 0 4px}
+.truc-bia__ten.so-muc b{font-size:clamp(20px,2.2vw,26px)}
 .truc-bia__anh{display:block;max-width:820px;margin:0 auto;border-radius:22px;overflow:hidden;border:1px solid rgba(225,182,91,.4);box-shadow:0 26px 60px -30px rgba(0,0,0,.9);transition:transform .35s,box-shadow .35s,border-color .35s}
 .truc-bia__anh img{width:100%;height:auto}
 .truc-bia__anh:hover{transform:translateY(-4px);border-color:var(--vang);box-shadow:0 0 0 2px rgba(225,182,91,.5),0 30px 70px -30px rgba(0,0,0,.9)}
