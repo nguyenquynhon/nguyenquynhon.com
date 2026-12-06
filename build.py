@@ -1206,6 +1206,29 @@ LM_ICON = {'tinh-thuc/den-minh-tam.html': ('den', bt('den', 'bt')),
            'phap-lanh.html': ('sen', bt('sen', 'bt') + '<i>108</i>')}
 LM_O4 = ''.join(f'<li><a href="{h}" class="o4-{LM_ICON[h][0]}"><span class="o4__bt" aria-hidden="true">{LM_ICON[h][1]}</span><span class="o4__ten">{t}</span></a></li>' for h, t, *_ in LM_O)
 
+# Năm danh xưng thành viên (Đặc tả v2.0 Thầy gửi 04/12/2026, nguyên văn ý nghĩa, điều kiện, quyền lợi).
+# Thầy chốt 04/12: trình bày ngang hàng như năm chặng đường, không vẽ bậc thang, không dùng chữ "cấp"; Phụng sự là vai trò riêng.
+# 06/12/2026 Thầy bỏ 4 ô Yoga/Dưỡng sinh/Thiền/Hơi thở trên tranh Thành viên, thay bằng năm danh xưng.
+DANH_XUNG = [
+    ('so-duyen', 'hat', 'Sơ duyên', 'Người bắt đầu kết nối', 'Gieo duyên',
+     ['Đăng ký tài khoản hợp lệ', 'Đồng ý với nội quy cộng đồng', 'Có ngay khi đăng ký xong'],
+     ['Truy cập nội dung công khai và nội dung mở dành cho thành viên', 'Theo dõi hoạt động cộng đồng', 'Đăng ký tham gia các chương trình mở', 'Quản lý hồ sơ cá nhân']),
+    ('thien-huu', 'nguoi', 'Thiện hữu', 'Người bạn đồng hành', 'Kết nối',
+     ['Đã có hoạt động tham gia cộng đồng thực tế được ghi nhận', 'Tuân thủ nội quy và nguyên tắc ứng xử'],
+     ['Các quyền của Sơ duyên', 'Tham gia hoạt động giao lưu và sinh hoạt cộng đồng', 'Tham gia các chương trình dành cho thành viên đã kết nối', 'Được ghi nhận lịch sử tham gia']),
+    ('tinh-tan', 'sach', 'Tinh tấn', 'Người chủ động học tập và thực hành', 'Tinh tấn',
+     ['Có hoạt động học tập hoặc thực hành được người phụ trách xác nhận'],
+     ['Theo dõi hành trình học tập và thực hành', 'Truy cập tài liệu thuộc chương trình đã đăng ký', 'Tham gia hoạt động học tập chuyên đề', 'Xem lịch sử hoàn thành chương trình']),
+    ('ho-tri', 'ban-tay', 'Hộ trì', 'Người chung tay gìn giữ và phát triển cộng đồng', 'Hộ trì',
+     ['Có đóng góp thiết thực đã được xác nhận: tài chính, tri thức, thời gian, công sức hoặc nguồn lực', 'Không đặt mức đóng góp tối thiểu'],
+     ['Theo dõi lịch sử đóng góp cá nhân', 'Nhận thông tin về hoạt động, chương trình được hỗ trợ', 'Xem báo cáo Minh Tâm theo phạm vi được công khai', 'Tự chọn công khai hoặc ẩn danh']),
+    ('phung-su', 'tim', 'Phụng sự', 'Người trực tiếp đóng góp năng lực và trách nhiệm để phục vụ cộng đồng', 'Phụng sự',
+     ['Có đơn đăng ký hoặc được đề cử', 'Có nhiệm vụ cụ thể, phạm vi trách nhiệm và thời hạn', 'Được người phụ trách xét duyệt'],
+     ['Truy cập khu vực phụng sự, xem nhiệm vụ được giao', 'Nhận tài liệu hướng dẫn và lịch hoạt động', 'Phối hợp với nhóm phụ trách', 'Được ghi nhận nhiệm vụ và kết quả thực hiện']),
+]
+# Ô bấm trên tranh Thành viên (vẽ lại bằng anh-goc/bia/sua_tranh_thanh_vien.py): 5 danh xưng + nút đăng ký.
+TV_O = [(f'#{k}', t, x, 64.9, 15.4, 11.4) for (k, _, t, *_), x in zip(DANH_XUNG, [8.9, 25.6, 42.3, 59, 75.7])]
+
 # ===== TRỤC CHÍNH (Thầy, 06/12/2026): Trang chủ → Lời mở → Không gian → Pháp Lành → Nhân Y Đạo → Học viện → Cộng đồng → Thành viên → chân trang =====
 # Mỗi khu: (khóa trang, tên, ảnh bìa máy tính, ảnh bìa điện thoại, chữ thay ảnh, một dòng giới thiệu, chữ nút)
 TRUC = [
@@ -1219,11 +1242,18 @@ TRUC = [
      'Nơi bạn khám phá, học hỏi và thực hành những giá trị Pháp Lành để chăm sóc sức khỏe toàn diện Thân – Tâm – Trí.', 'Vào Học viện'),
     ('dong-hanh.html', 'Cộng đồng', 'bia/cong-dong', 'bia/cong-dong-dt', 'Tranh Cộng Đồng: thầy trò ngồi thành vòng tròn quanh ngọn đèn hoa sen lúc hoàng hôn',
      'Thông báo, hoạt động sắp diễn ra và nhật ký học tập, tu tập, thiện nguyện của Quý Nhơn và học viên.', 'Vào Cộng đồng'),
-    ('dang-ky.html', 'Thành viên', 'bia/thanh-vien', 'bia/thanh-vien-dt', 'Tranh Thành viên Học viện Sức khỏe Tỉnh thức: hoa hướng dương vàng nở trên mặt hồ giữa núi rừng lúc bình minh, bốn biểu tượng Yoga trị liệu, Dưỡng sinh phục hồi, Thiền chánh niệm, Hơi thở tỉnh thức',
-     'Đăng ký thành viên Học viện Sức khỏe Tỉnh thức: cùng học Yoga trị liệu, dưỡng sinh, thiền và hơi thở, tự chăm sóc sức khỏe tại nhà.', 'Đăng ký thành viên'),
+    ('dang-ky.html', 'Thành viên', 'bia/thanh-vien', 'bia/thanh-vien-dt', 'Tranh Thành viên Học viện Sức khỏe Tỉnh thức: hoa hướng dương vàng nở trên mặt hồ giữa núi rừng lúc bình minh, năm danh xưng Sơ duyên, Thiện hữu, Tinh tấn, Hộ trì, Phụng sự',
+     'Năm danh xưng thành viên, ngang hàng như năm chặng đường đồng hành. Chạm vào từng danh xưng để xem quyền lợi và chọn hướng bạn mong muốn.', 'Xem quyền lợi và đăng ký'),
 ]
 TRUC_KHOA = ['index.html'] + [x[0] for x in TRUC]
 TRUC_TEN = {'index.html': 'Trang chủ', **{x[0]: x[1] for x in TRUC}}
+
+
+def truc_dx():
+    # Khối 07 trang chủ: năm danh xưng bấm được, dẫn tới thẻ quyền lợi trên trang Thành viên (Thầy 06/12/2026).
+    return ('<ul class="truc-dx hien-dan">' + ''.join(
+        f'<li><a href="dang-ky.html#{k}">{bt(b, "bt")}<b>{t}</b><span>{y}</span></a></li>'
+        for k, b, t, y, *_ in DANH_XUNG) + '</ul>')
 
 
 def truc_bia(i, k, ten, anh, anh_dt, alt, dong, nut):
@@ -1244,7 +1274,7 @@ def truc_bia(i, k, ten, anh, anh_dt, alt, dong, nut):
       <h2 class="so-muc truc-bia__ten" id="truc-{so}-ten"><b>{so}</b><i></i>{ten}</h2>
     </header>
     {hinh}
-    <p class="truc-bia__dong hien-dan">{dong}</p>
+    <p class="truc-bia__dong hien-dan">{dong}</p>{truc_dx() if k == 'dang-ky.html' else ''}
     <p class="truc-bia__nut"><a class="nut" href="{k}">{nut} →</a></p>
   </div>
 </section>'''
@@ -2383,20 +2413,36 @@ BIET_QUA = ['Facebook', 'Zalo', 'Người quen giới thiệu', 'Chùa, đạo t
 def _chon(ten, ds, kieu='checkbox'):
     return ''.join(f'<label class="chip"><input type="{kieu}" name="{ten}" value="{x}"><span>{x}</span></label>' for x in ds)
 
-TV_O = [('thuc-hanh.html#dao-tao', 'yoga', 'Yoga trị liệu', 13.4), ('phap-lanh.html', 'la', 'Dưỡng sinh phục hồi', 32.4),
-        ('ve-nha.html', 'sen', 'Thiền chánh niệm', 51.6), ('hoi-tho.html', 'tho', 'Hơi thở tỉnh thức', 71.2)]
+
+
+def danh_xung_khoi():
+    the = ''.join(
+        f'<li class="dx-the{" dx-the--ps" if k == "phung-su" else ""}" id="{k}"><details><summary>{bt(b, "bt")}<b>{t}</b><span>{y}</span><i class="dx-mo" aria-hidden="true">+</i></summary>'
+        f'<div class="dx-chi"><h4>Quyền lợi</h4><ul>{"".join(f"<li>{q}</li>" for q in ql)}</ul>'
+        f'<h4>Được ghi nhận khi</h4><ul>{"".join(f"<li>{d}</li>" for d in dk)}</ul>'
+        f'<a class="kham-pha dx-chon" href="#form-dang-ky" data-chon-dx="{t}">Tôi mong muốn trở thành {t} →</a></div></details></li>'
+        for k, b, t, y, _, dk, ql in DANH_XUNG)
+    return f'''<section class="muc dx" id="danh-xung"><div class="khung">
+  <p class="so-muc"><b>·</b><i></i>Năm danh xưng thành viên</p>
+  <h2 class="dx__tieu">Gieo duyên · Kết nối · Tinh tấn · Hộ trì · Phụng sự</h2>
+  <p class="mo dx__dan">Một tài khoản cho mọi hoạt động. Đăng ký xong, bạn là <b>Sơ duyên</b> ngay. Chạm vào từng danh xưng để xem quyền lợi.</p>
+  <ul class="dx-luoi">{the}</ul>
+  <ul class="dx-ghi">
+    <li>Danh xưng ghi nhận mức độ gắn kết và cách bạn tham gia cộng đồng, không đánh giá đạo hạnh, trình độ tu tập hay giá trị con người.</li>
+    <li>Mỗi danh xưng được người phụ trách xét duyệt, không tự nâng theo thời gian, số tiền hay lượt tương tác. Bạn không cần tự xin.</li>
+    <li><b>Phụng sự</b> là vai trò riêng, có thể đi cùng bất kỳ danh xưng nào. Đóng góp Minh Tâm và học phí là hai việc tách riêng.</li>
+  </ul>
+</div></section>'''
+
+
 dang_ky = f'''
-{bia_tranh('thanh-vien', 'Tranh Thành viên Học viện Sức khỏe Tỉnh thức: hoa hướng dương vàng nở trên mặt hồ giữa núi rừng lúc bình minh; bốn biểu tượng Yoga trị liệu, Dưỡng sinh phục hồi, Thiền chánh niệm, Hơi thở tỉnh thức và nút Đăng ký thành viên', 'Thành viên · Học viện Sức khỏe Tỉnh thức',
-    vung=[(h, t, x, 63.3, 14, 13.2) for h, b, t, x in TV_O] + [('#form-dang-ky', 'Đăng ký thành viên', 28.6, 79.4, 42, 6.8)],
-    them=f"""<p class="mo">Đăng ký thành viên Học viện Sức khỏe Tỉnh thức: cùng học Yoga trị liệu, dưỡng sinh, thiền và hơi thở, tự chăm sóc sức khỏe tại nhà.</p>
-      <ul class="ho-ba ho-ba--4">{''.join(f'<li><a href="{h}">{bt(b, "bt")}<span>{t}</span></a></li>' for h, b, t, x in TV_O)}</ul>
-      <div class="nhom-nut" style="justify-content:center"><a class="nut" href="#form-dang-ky">Đăng ký thành viên →</a></div>""")}
+{bia_tranh('thanh-vien', 'Tranh Thành viên Học viện Sức khỏe Tỉnh thức: hoa hướng dương vàng nở trên mặt hồ giữa núi rừng lúc bình minh; năm danh xưng Sơ duyên, Thiện hữu, Tinh tấn, Hộ trì, Phụng sự và nút Đăng ký thành viên', 'Thành viên · Học viện Sức khỏe Tỉnh thức',
+    vung=[(h, t, x, y, w, c) for h, t, x, y, w, c in TV_O] + [('#form-dang-ky', 'Đăng ký thành viên', 28.6, 79.4, 42, 6.8)], ca_tranh=True)}
+{danh_xung_khoi()}
 <section class="muc dk" id="dang-ky-form"><div class="khung dk__luoi">
   <div class="dk__gioi-thieu hien-dan">
-    <p class="so-muc"><b>·</b><i></i>Thành viên</p>
-    <h2>Đăng ký thành viên</h2>
-    <p class="mo">Học viện Sức khỏe Tỉnh thức là nơi cùng học, cùng thực hành và nhắc nhau chăm sóc chính mình mỗi ngày. Bạn điền vài dòng, tôi sẽ liên hệ qua Zalo để mời bạn vào cộng đồng và gợi ý lộ trình phù hợp.</p>
-    <ul class="dk__loi">{''.join(f'<li><b>{t}</b><span>{m}</span></li>' for t, m in HOC_VIEN[:3])}</ul>
+    <p class="so-muc"><b>·</b><i></i>Điền đơn</p>
+    <p class="mo">Bạn điền vài dòng, tôi sẽ liên hệ qua Zalo để mời bạn vào cộng đồng và gợi ý lộ trình phù hợp.</p>
 
   </div>
   <form class="form the dk__form hien-dan" id="form-dang-ky" data-dang-ky="Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức" data-gui="sheet" novalidate>
@@ -2410,6 +2456,7 @@ dang_ky = f'''
       <label>Tỉnh, thành đang sống <em>*</em><select name="Tỉnh thành" required><option value="">Chọn tỉnh, thành</option>{''.join(f'<option>{t}</option>' for t in TINH_THANH)}<option>Ngoài Việt Nam</option></select></label>
       <label>Email <small>(không bắt buộc)</small><input name="Email" type="email" autocomplete="email"></label>
     </div>
+    <fieldset class="dk__dx"><legend>Danh xưng bạn mong muốn</legend><div class="chips">{_chon('Danh xưng mong muốn', [t for _, _, t, *_ in DANH_XUNG], 'radio').replace('value="Sơ duyên"', 'value="Sơ duyên" checked', 1)}</div><small class="dk__goi-y">Đăng ký xong bạn là Sơ duyên ngay. Các danh xưng khác được ghi nhận dần theo hoạt động thực tế. <a href="#danh-xung">Xem quyền lợi</a></small></fieldset>
     <fieldset data-it-nhat-mot><legend>Mối quan tâm <em>*</em> <small>(chọn một hoặc nhiều)</small></legend><div class="chips">{_chon('Mối quan tâm', QUAN_TAM)}</div></fieldset>
     <fieldset><legend>Bạn muốn tham gia theo cách nào?</legend><div class="chips">{_chon('Hình thức', ['Trực tuyến', 'Trực tiếp tại Quảng Ngãi', 'Cả hai'], 'radio')}</div></fieldset>
     <label>Bạn biết đến Quý Nhơn qua đâu?<select name="Biết đến qua"><option value="">Chọn một</option>{''.join(f'<option>{t}</option>' for t in BIET_QUA)}</select></label>

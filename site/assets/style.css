@@ -2080,3 +2080,38 @@ body .hat-nav a[aria-current],body .hat-nav a.dang{color:var(--vang)}
 .pl-bkg-ghi b{color:var(--vang-2);font-weight:600}
 .pl-bkg-ghi .nhan-bs{margin-left:6px}
 @media (hover:none){.pl-bkg-bia .bia-tranh__o,.pl-cong-tu-bia .bia-tranh__o{box-shadow:0 0 0 1.5px rgba(225,182,91,.55)}}
+
+/* ===== Năm danh xưng thành viên (Thầy 06/12/2026): ngang hàng, không bậc thang ===== */
+.dx__tieu{text-align:center;font:500 clamp(24px,3vw,38px)/1.3 var(--serif);color:var(--chu);margin:10px 0 8px}
+.dx .so-muc{justify-content:center}
+.dx__dan{text-align:center;max-width:640px;margin:0 auto 26px}
+.dx-luoi{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:start}
+.dx-the details{border:1px solid var(--soi-vang);border-radius:14px;background:rgba(18,48,41,.45);transition:border-color .2s,background .2s}
+.dx-the--ps details{border-style:dashed}
+.dx-the details[open],.dx-the:target details{border-color:var(--vang);background:rgba(18,48,41,.8)}
+.dx-the summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 12px 14px;position:relative}
+.dx-the summary::-webkit-details-marker{display:none}
+.dx-the summary .bt{width:40px;height:40px;color:var(--vang)}
+.dx-the summary b{font:600 22px/1.2 var(--serif);color:var(--vang-2)}
+.dx-the summary span{font-size:13.5px;line-height:1.45;color:var(--mo)}
+.dx-mo{font-style:normal;font-size:20px;line-height:1;color:var(--vang);transition:transform .25s}
+details[open] .dx-mo{transform:rotate(45deg)}
+.dx-chi{padding:0 16px 16px;font-size:14.5px;line-height:1.55}
+.dx-chi h4{margin:12px 0 4px;font:600 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--vang)}
+.dx-chi ul{margin:0;padding-left:18px}
+.dx-chi li{margin:3px 0}
+.dx-chon{display:inline-block;margin-top:12px;font-size:14px}
+.dx-ghi{list-style:none;max-width:760px;margin:26px auto 0;padding:0;font-size:14.5px;line-height:1.6;color:var(--mo)}
+.dx-ghi li{padding-left:18px;position:relative;margin:6px 0}
+.dx-ghi li::before{content:"·";position:absolute;left:4px;color:var(--vang)}
+@media(max-width:1000px){.dx-luoi{grid-template-columns:repeat(2,1fr)}.dx-the--ps{grid-column:1/-1}}
+.dk__dx .chips label:last-child span{border-style:dashed}
+@media (hover:none){.bia-tranh--ca .bia-tranh__o{box-shadow:0 0 0 1.5px rgba(225,182,91,.6);background:rgba(255,236,180,.05)}}
+/* Trang chủ khối 07: năm danh xưng */
+.truc-dx{list-style:none;padding:0;margin:0 auto 22px;max-width:980px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.truc-dx a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px 8px;border:1px solid var(--soi-vang);border-radius:12px;color:var(--chu);text-decoration:none;height:100%;transition:border-color .2s,background .2s}
+.truc-dx a:hover,.truc-dx a:focus-visible{border-color:var(--vang);background:rgba(225,182,91,.08)}
+.truc-dx .bt{width:30px;height:30px;color:var(--vang)}
+.truc-dx b{font:600 19px/1.2 var(--serif);color:var(--vang-2)}
+.truc-dx span{font-size:12.5px;line-height:1.4;color:var(--mo)}
+@media(max-width:760px){.truc-dx{grid-template-columns:repeat(2,1fr)}.truc-dx li:last-child{grid-column:1/-1}}
