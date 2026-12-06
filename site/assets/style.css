@@ -2147,3 +2147,16 @@ details[open] .dx-mo{transform:rotate(45deg)}
   .bia-g--bd .bia-g__anh::after{inset:0 0 0 auto;width:20%;height:auto;background:linear-gradient(90deg,transparent,#071011)}
   .bia-g--bd .bia-g__chu{position:relative;left:auto;top:auto;transform:none;padding:0 clamp(24px,4vw,64px)}
 }
+/* Lời mở: tranh Lời Nguyện thay ảnh Thầy + đoạn văn (06/12/2026) */
+.ln-bia{margin-top:clamp(20px,3vw,40px)}
+.ln-bia .bia-tranh__khung{max-width:640px}
+.ln-nut{justify-content:center;margin:clamp(18px,2.4vw,28px) auto 0;padding:0 18px}
+@media(max-width:760px){.ln-bia .bia-tranh__khung{margin:0 14px;border-radius:20px}}
+/* Nguyện niệm lành: 5 thẻ chủ đề cuối trang chủ (06/12/2026) */
+.nnl{text-align:center}
+.nnl__so{justify-content:center}
+.nnl__ten{margin:8px 0 22px;font:500 clamp(28px,3.4vw,44px)/1.2 var(--serif);color:var(--vang-2)}
+.nnl .nnl__o4{list-style:none;margin:0 auto;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.nnl .nnl__o4 a{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;border-radius:14px;border:1px solid rgba(225,182,91,.5);background:rgba(225,182,91,.07);color:var(--chu);text-decoration:none}
+.nnl .nnl__o4 a:hover{border-color:var(--vang);background:rgba(225,182,91,.14)}
+@media(max-width:760px){.nnl .nnl__o4{grid-template-columns:1fr 1fr}.nnl .nnl__o4 li:last-child{grid-column:1/-1}}

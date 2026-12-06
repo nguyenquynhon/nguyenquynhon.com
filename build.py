@@ -1217,6 +1217,11 @@ LM_HM_O = [('hanh-trinh.html', 'Nguyễn Quý Nhơn · Đọc hành trình của
 LM_HM_BIA = bia_tranh('hieu-minh', 'Tranh Lời mở: Nguyễn Quý Nhơn, pháp danh Đức Nghiêm Trí, áo blouse trắng giữa núi rừng lúc bình minh. Qua hơn bảy năm học tập và thực hành Y học cổ truyền, Yoga trị liệu cùng các phương pháp chăm sóc sức khỏe tự nhiên, đồng hành cùng hơn 1.000 người, tôi nhận ra rằng: sức khỏe bền vững bắt đầu từ sự hiểu biết và ý thức chăm sóc chính mình. Ba thẻ: Hiểu mình (hiểu cơ thể, cảm xúc, thói quen và những nhu cầu thật sự của bản thân), Biết chăm sóc (có kiến thức và phương pháp phù hợp để chủ động chăm sóc sức khỏe), Sống tỉnh thức (biết sống chậm lại, lắng nghe, cân bằng và có trách nhiệm với sức khỏe, cuộc sống)',
                       'Lời mở · Hiểu mình · Biết chăm sóc · Sống tỉnh thức', vung=LM_HM_O, the='h2', ma='loi-mo-tieu-de', lop='lm-hm-bia', ca_tranh=True)
 
+# Tranh "Lời Nguyện" (Thầy gửi 06/12/2026): thay khối ảnh Thầy ngồi + tên + đoạn "Tôi xây dựng không gian này…" ở Lời mở.
+# Hai logo sen nhỏ trên tranh đã đổi sang hoa hướng dương (anh-goc/bia/dan_logo_loi_nguyen.py).
+LN_BIA = bia_tranh('loi-nguyen', 'Tranh Lời Nguyện · Đức Nghiêm Trí: Con xin thành tâm dâng trọn vẹn những học tập, thực hành và mọi pháp lành này cúng dường lên Tam Bảo, nguyện cho trí tuệ được khai sáng, thân tâm được an lành, và tất cả chúng sinh cùng tìm thấy con đường sống khỏe, tỉnh thức và an vui. Hoa sen sáng trên mặt hồ, lư hương và đèn lồng đá dưới tán bồ đề.',
+                   'Lời Nguyện', the='h3', ma='loi-nguyen', lop='bia-tranh--doc ln-bia', w=1086, h=1448, ca_tranh=True)
+
 # Icon cho 5 thẻ chủ đề bản điện thoại (Thầy, 06/12/2026: "thay các dòng chữ thành icon sinh động")
 LM_ICON = {'tinh-thuc/den-minh-tam.html': ('den', bt('den', 'bt')),
            'hoi-tho.html': ('tho', bt('tho', 'bt')),
@@ -1334,28 +1339,10 @@ home = f'''
 
 <section class="muc hoa-van loi-mo-tranh" id="loi-mo" aria-labelledby="loi-mo-tieu-de">
   {LM_HM_BIA}
-  {bia_tranh('loi-mo', 'Tranh Lời mở: góc thiền bên rặng tre với ấm trà, sách và ngọn đèn hoa sen, núi rừng lúc bình minh; năm thẻ chủ đề Thắp đèn Minh tâm, Hơi thở tỉnh thức, Ý nghĩa logo Thức tỉnh, Giải mã Đức Nghiêm Trí, 108 Pháp Lành tu tập', 'Cùng lan tỏa các ý niệm lành',
-    vung=[(h, t, x, y, w, c) for h, t, x, y, w, c in LM_O if h],
-    them='<p class="bia-tranh__nhan">Cùng lan tỏa các ý niệm lành</p><ul class="bia-tranh__o4">' + LM_O4 + '</ul>',
-    w=1024, h=1536, the='h3', ma='loi-mo-y-niem', lop='bia-tranh--doc lm-o4-bia')}
-  <div class="khung loi-mo">
-    <figure class="khung-anh hien-dan"><picture>
-      <source type="image/webp" srcset="assets/img/nguyen-quy-nhon-duc-nghiem-tri-560.webp 560w, assets/img/nguyen-quy-nhon-duc-nghiem-tri-1080.webp 1080w" sizes="(max-width: 900px) min(420px, 92vw), 44vw">
-      <img src="assets/img/nguyen-quy-nhon-duc-nghiem-tri-1080.jpg" srcset="assets/img/nguyen-quy-nhon-duc-nghiem-tri-560.jpg 560w, assets/img/nguyen-quy-nhon-duc-nghiem-tri-1080.jpg 1080w" sizes="(max-width: 900px) min(420px, 92vw), 44vw"
-        width="1080" height="1350" loading="lazy" decoding="async"
-        alt="Nguyễn Quý Nhơn (Đức Nghiêm Trí) ngồi bên bàn gỗ với sổ ghi kinh lạc cơ thể, thảo dược gừng, sả, ngải cứu, chén trà và ngọn đèn dầu, cửa sổ nhìn ra hồ sen lúc hoàng hôn">
-    </picture>
-      <figcaption class="khung-anh__ten"><b>Nguyễn Quý Nhơn</b><span><i>Y sĩ Y học cổ truyền</i><i>Giấy phép hành nghề số {GPHN}</i></span></figcaption>
-    </figure>
-    <article class="hien-dan loi-mo__chu">
-      <p class="mo">Tôi xây dựng không gian này để kết nối, chia sẻ tri thức, trao quyền tự chăm sóc và đồng hành cùng mỗi người trên hành trình nuôi dưỡng thân khỏe, tâm an, sống hài hòa với tự nhiên.</p>
-      <p class="mo">Tôi không mong bạn phải phụ thuộc vào người trị liệu, mà mong bạn ngày càng hiểu cơ thể, biết lắng nghe bản thân và chủ động sống khỏe hơn mỗi ngày.</p>
-      <p class="loi-mo__ket"><strong>Đức Nghiêm Trí</strong> · một nơi để cùng học hỏi, thực hành và trở về với chính mình.</p>
-      <div class="nhom-nut">
-        <a href="#" class="nut" data-mo-tho>Thở cùng tôi 1 phút</a>
-        <a href="hanh-trinh.html" class="nut vien">Đọc hành trình của tôi</a>
-      </div>
-    </article>
+  {LN_BIA}
+  <div class="nhom-nut ln-nut">
+    <a href="#" class="nut" data-mo-tho>Thở cùng tôi 1 phút</a>
+    <a href="hanh-trinh.html" class="nut vien">Đọc hành trình của tôi</a>
   </div>
   <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Nguyễn Quý Nhơn","alternateName":"Đức Nghiêm Trí","description":"Người thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.","knowsAbout":["Y học cổ truyền","Yoga trị liệu","Chăm sóc sức khỏe tự nhiên","Dưỡng sinh","Thiền"],"telephone":"+84915472315","address":{{"@type":"PostalAddress","streetAddress":"5/5/3 Lê Lợi, P. Cẩm Thành","addressLocality":"Quảng Ngãi","addressCountry":"VN"}}}}</script>
 </section>
@@ -1366,6 +1353,13 @@ home = f'''
 
 <!-- Mục 08 Bài viết đã bỏ khỏi trang chủ (Thầy, 03/12/2026 22:16); bài viết chuyển về Cộng đồng. -->
 <p class="cau-noi">Hiểu để thương mình · Thực hành để chuyển hóa · Sống để trở về.</p>
+
+<!-- Nguyện niệm lành (Thầy 06/12/2026): 5 thẻ chủ đề tách khỏi Lời mở, đặt cuối trang chủ trên chân trang. -->
+<section class="muc nnl" id="nguyen-niem-lanh" aria-labelledby="nnl-ten"><div class="khung">
+  <p class="so-muc nnl__so"><b>·</b><i></i>Khám phá</p>
+  <h2 class="nnl__ten" id="nnl-ten">Nguyện niệm lành</h2>
+  <ul class="bia-tranh__o4 nnl__o4">{LM_O4}</ul>
+</div></section>
 '''
 
 # ================= VỀ NHÀ =================
