@@ -2073,3 +2073,10 @@ body .hat-nav a[aria-current],body .hat-nav a.dang{color:var(--vang)}
 @media (prefers-reduced-motion:reduce){.vong-tho .hao-quang,.vong-tho .hoa-tho{transform:none}}
 /* Pháp Lành · tranh Hành trình là nút nhấn: máy cảm ứng thấy viền vàng mảnh quanh từng chặng (06/12/2026) */
 @media (hover:none){.pl-ht-bia .bia-tranh__o{box-shadow:0 0 0 1.5px rgba(225,182,91,.6);background:rgba(255,236,180,.05)}.pl-ht-bia .bia-tranh__o:active{background:rgba(255,236,180,.16)}}
+/* Pháp Lành: tranh Ba không gian + Cộng tu (06/12/2026) */
+.pl-bkg-ghi{display:grid;gap:10px;max-width:720px;margin:0 auto;text-align:left}
+.pl-bkg-ghi p{margin:0;padding:12px 16px;border:1px solid rgba(225,182,91,.3);border-radius:14px;font-size:14.5px;line-height:1.6;color:var(--mo);scroll-margin-top:110px}
+.pl-bkg-ghi p:target{border-color:var(--vang);background:rgba(225,182,91,.08)}
+.pl-bkg-ghi b{color:var(--vang-2);font-weight:600}
+.pl-bkg-ghi .nhan-bs{margin-left:6px}
+@media (hover:none){.pl-bkg-bia .bia-tranh__o,.pl-cong-tu-bia .bia-tranh__o{box-shadow:0 0 0 1.5px rgba(225,182,91,.55)}}

@@ -2606,6 +2606,27 @@ def pl_hanh_trinh(goc):
                      w=1024, h=1536, the='h2', ma='h2-hanh-trinh', lop='bia-tranh--doc pl-ht-bia', ca_tranh=True)
 
 
+# Tranh "Ba Không Gian Thực Hành" (Thầy gửi 06/12/2026) thay 3 thẻ chờ cũ: cả thẻ trên tranh là nút (biểu tượng nhỏ và nút "Sắp mở" nằm trong thẻ),
+# dẫn tới lời ghi "Sắp mở" ngay dưới tranh vì ba không gian chưa có trang. Logo cũ trên tranh đã thay bằng hoa hướng dương (anh-goc/bia/).
+PL_BKG = [('hoc-ma-vui', 'Góc trắc nghiệm và trò chơi', 'Học mà vui', 'Trắc nghiệm nhanh, đúng hay sai, ghép đôi, tình huống, vòng quay khám phá.', 18.4, 20.5),
+          ('nhat-ky-tinh-thuc', 'Nhật ký tỉnh thức', 'Ghi lại điều bạn nhận ra', 'Cảm nhận sau thực hành, thói quen mới, thay đổi theo thời gian. Mặc định riêng tư.', 41.3, 21.3),
+          ('hanh-trinh-cua-toi', 'Hành trình Pháp Lành của tôi', 'Theo dõi việc thực hành', 'Số lượt hoàn thành, pháp đã thực hành, lộ trình đang đi. Cần tài khoản thành viên.', 65, 22.4)]
+PL_BA_KG = bia_tranh('ba-khong-gian', 'Tranh Ba Không Gian Thực Hành: Trải nghiệm, Ghi nhận, Theo dõi hành trình. Góc trắc nghiệm và trò chơi · Học mà vui; Nhật ký tỉnh thức · Ghi lại điều bạn nhận ra; Hành trình Pháp Lành của tôi · Theo dõi việc thực hành; Thân khỏe, Tâm an, Trí sáng',
+                     'Ba không gian thực hành', vung=[('#' + k, f'{n} · {t} · Sắp mở', 9, y, 84.8, c) for k, n, t, _, y, c in PL_BKG],
+                     them='<div class="pl-bkg-ghi">' + ''.join(f'<p id="{k}"><b>{n}</b> · {m} <span class="nhan-bs">Sắp mở</span></p>' for k, n, _, m, _, _ in PL_BKG) + '</div>',
+                     w=1024, h=1536, the='h2', ma='h2-ba-khong-gian', lop='bia-tranh--doc pl-bkg-bia', ca_tranh=True)
+
+# Tranh "Pháp Lành Cộng Tu" (Thầy gửi 06/12/2026) thay khung ảnh + chữ cũ; 3 biểu tượng và nút "Đăng ký nhận tin" là ô bấm.
+PL_CONG_TU_BIA = bia_tranh('cong-tu', 'Tranh Pháp Lành Cộng Tu: Cùng nhau thực hành, lan tỏa Pháp Lành. Nhóm người ngồi trên đồi cỏ giơ tay đón bình minh; Thực hành cùng nhau, Nuôi dưỡng thói quen lành, Lan tỏa giá trị tốt đẹp; Đăng ký nhận tin',
+                           'Pháp Lành cộng tu · Cùng nhau thực hành, lan tỏa Pháp Lành',
+                           vung=[('dong-hanh.html', 'Thực hành cùng nhau · Hoạt động cộng đồng', 68.5, 24, 26, 12),
+                                 ('phap-lanh/lo-trinh.html', 'Nuôi dưỡng thói quen lành · Bản đồ hành trình', 68.5, 37.8, 26, 12),
+                                 ('tinh-thuc/den-minh-tam.html', 'Lan tỏa giá trị tốt đẹp · Đèn Minh Tâm', 68.5, 51.6, 26, 12),
+                                 ('dang-ky.html', 'Đăng ký nhận tin', 66.8, 71.6, 28.6, 11)],
+                           them='<p class="pl-ghi giua">Một pháp, cùng một giờ, mỗi người một nơi, hoặc ngồi chung tại đạo tràng. Lịch cộng tu trực tuyến và tại đạo tràng đang chuẩn bị.</p>',
+                           w=1536, h=1024, the='h2', ma='h2-cong-tu', lop='pl-cong-tu-bia', ca_tranh=True)
+
+
 def pl_o_tim(q_mau=True):
     return ('<form class="pl-tim" role="search" action="phap-lanh/tim.html" data-pl-tim><label class="an" for="pl-q">Tìm Pháp Lành</label>'
             '<input id="pl-q" name="q" type="search" placeholder="Ví dụ: mỏi vai gáy, khó ngủ" autocomplete="off" enterkeyhint="search">'
@@ -2740,20 +2761,10 @@ phap_lanh = f'''
   <h2 class="pl-tieu"><i></i>Hành trình thực hành<i></i></h2>
   {pl_hanh_trinh('')}
   <p class="giua" style="margin-top:18px"><a href="phap-lanh/lo-trinh.html">Xem bản đồ hành trình →</a></p>
-  <div class="pl-ba" style="margin-top:44px">
-    <div class="pl-the-cho"><span class="pl-nhan">Góc trắc nghiệm và trò chơi</span><h3>Học mà vui</h3><p>Trắc nghiệm nhanh, đúng hay sai, ghép đôi, tình huống, vòng quay khám phá.</p><span class="nhan-bs">Sắp mở</span></div>
-    <div class="pl-the-cho"><span class="pl-nhan">Nhật ký tỉnh thức</span><h3>Ghi lại điều bạn nhận ra</h3><p>Cảm nhận sau thực hành, thói quen mới, thay đổi theo thời gian. Mặc định riêng tư.</p><span class="nhan-bs">Sắp mở</span></div>
-    <div class="pl-the-cho"><span class="pl-nhan">Hành trình Pháp Lành của tôi</span><h3>Theo dõi việc thực hành</h3><p>Số lượt hoàn thành, pháp đã thực hành, lộ trình đang đi. Cần tài khoản thành viên.</p><span class="nhan-bs">Sắp mở</span></div>
-  </div>
+  {PL_BA_KG}
 </div></section>
 <section class="pl-band pl-band--cuoi"><div class="khung">
-  <div class="pl-cong-tu2">
-    {pl_anh('pl-cong-tu', 'Nhóm người ngồi thiền giơ tay đón nắng trên đồi cỏ', 'pl-cong-tu2__anh', '700', '395')}
-    <div class="pl-cong-tu2__chu"><p class="pl-cong-tu2__nhan">Pháp Lành cộng tu</p>
-      <h2>{PL_LA}Cùng nhau thực hành, lan tỏa Pháp Lành</h2>
-      <p>Một pháp, cùng một giờ, mỗi người một nơi, hoặc ngồi chung tại đạo tràng. Lịch cộng tu trực tuyến và tại đạo tràng đang chuẩn bị.</p>
-      <a class="pl-nut pl-nut--trang" href="dang-ky.html">Đăng ký nhận tin <span aria-hidden="true">→</span></a></div>
-  </div>
+  {PL_CONG_TU_BIA}
 </div></section>
 <script src="assets/phap-lanh.js" defer></script>
 '''
