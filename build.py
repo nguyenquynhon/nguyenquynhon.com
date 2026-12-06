@@ -1854,7 +1854,7 @@ def nhom_chuong_trinh():
     for i, (nhom, anh, phu, _) in enumerate(NHOM):
         ds = ''.join(f'<div class="the hien-dan"><span class="nhan">{noi}</span><h3 style="margin-top:14px">{t}</h3><p>{m}</p><a class="kham-pha" href="#dang-ky" data-chon-ct="{t}">Đăng ký quan tâm →</a></div>'
                      for n, t, noi, m in CHUONG_TRINH if n == nhom)
-        out += f'''<section class="muc{' dai-phu' if i % 2 else ''}" id="{NHOM_ID[nhom]}" style="padding:clamp(60px,8vw,96px) 0"><div class="khung hai-cot" style="align-items:start">
+        out += f'''<section class="muc{' dai-phu' if i % 2 else ''}" id="{NHOM_ID[nhom]}"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan"><p class="so-muc"><b>0{i+1}</b><i></i>{phu}</p><h2>{TEN_NHOM.get(nhom, nhom)}</h2>
     <div class="anh-bo" style="aspect-ratio:3/2;margin-top:10px"><img src="assets/img/{anh}" alt="Nguyễn Quý Nhơn trong một buổi {nhom.lower()}" loading="lazy"></div></div>
   <div class="luoi" style="gap:16px">{ds}{LOI_DAO_TRANG if nhom == 'Đạo tràng' else ''}</div>
