@@ -1240,7 +1240,7 @@ def canh_ve_nha_tc():
 
 
 # ================= TRANG CHỦ =================
-def bia_tranh(anh, alt, h1, vung=(), them='', goc='', w=1199, h=1312, the='h1', ma='h1-trang', lop='', ca_tranh=False):
+def bia_tranh(anh, alt, h1, vung=(), them='', goc='', w=1199, h=1312, the='h1', ma='h1-trang', lop='', ca_tranh=False, phu=''):
     """Bìa trang bằng tranh Thầy gửi (tranh có sẵn chữ). Khuôn chung cho các trang con.
     anh: tên gốc trong assets/img/bia/ (cần anh.webp/.jpg, anh-900.webp, anh-dt.webp/.jpg).
     Máy tính: cả tranh, các ô trên tranh là nút bấm (vung = (href, nhãn, trái%, trên%, rộng%, cao%)).
@@ -1253,7 +1253,7 @@ def bia_tranh(anh, alt, h1, vung=(), them='', goc='', w=1199, h=1312, the='h1', 
   <{the} class="an-chu" id="{ma}">{h1}</{the}>
   <div class="bia-tranh__khung">
     <picture>{'' if ca_tranh else f'<source media="(max-width:760px)" type="image/webp" srcset="{p}-dt.webp"><source media="(max-width:760px)" srcset="{p}-dt.jpg">'}<source type="image/webp" srcset="{p}-900.webp 900w, {p}.webp {w}w" sizes="(max-width:1000px) 100vw, 960px"><img src="{p}.jpg" alt="{alt}" width="{w}" height="{h}"{' fetchpriority="high"' if the == 'h1' else ' loading="lazy" decoding="async"'}></picture>
-    {nut}
+    {nut}{phu}
   </div>
   {f'<div class="bia-tranh__them">{them}</div>' if them else ''}
 </section>'''
@@ -1277,7 +1277,10 @@ LM_HM_BIA = bia_tranh('hieu-minh', 'Tranh Lời mở: Nguyễn Quý Nhơn, pháp
 # Tranh "Lời Nguyện" (Thầy gửi 06/12/2026): thay khối ảnh Thầy ngồi + tên + đoạn "Tôi xây dựng không gian này…" ở Lời mở.
 # Hai logo sen nhỏ trên tranh đã đổi sang hoa hướng dương (anh-goc/bia/dan_logo_loi_nguyen.py).
 LN_BIA = bia_tranh('loi-nguyen', 'Tranh Lời Nguyện · Đức Nghiêm Trí: Con xin thành tâm dâng trọn vẹn những học tập, thực hành và mọi pháp lành này cúng dường lên Tam Bảo, nguyện cho trí tuệ được khai sáng, thân tâm được an lành, và tất cả chúng sinh cùng tìm thấy con đường sống khỏe, tỉnh thức và an vui. Hoa sen sáng trên mặt hồ, lư hương và đèn lồng đá dưới tán bồ đề.',
-                   'Lời Nguyện', the='h3', ma='loi-nguyen', lop='bia-tranh--doc ln-bia', w=1086, h=1448, ca_tranh=True)
+                   'Lời Nguyện', the='h3', ma='loi-nguyen', lop='bia-tranh--doc ln-bia', w=1086, h=1448, ca_tranh=True,
+                   # Thầy 06/12/2026: nút thở đặt ngay trong tranh Lời Nguyện (bông sen sáng cũng mở hộp thở)
+                   phu='<a class="bia-tranh__o" href="#" data-mo-tho style="left:30%;top:70%;width:40%;height:16%"><span class="an-chu">Thở cùng tôi 1 phút</span></a>'
+                       '<a href="#" class="nut ln-tho" data-mo-tho>Thở cùng tôi 1 phút</a>')
 
 # Icon cho 5 thẻ chủ đề bản điện thoại (Thầy, 06/12/2026: "thay các dòng chữ thành icon sinh động")
 LM_ICON = {'tinh-thuc/den-minh-tam.html': ('den', bt('den', 'bt')),
@@ -1390,7 +1393,7 @@ BAN_DO = f'''<section class="muc ban-do-6 to-ong-muc" id="ban-do" aria-labelledb
   <header class="ban-do-6__dau hien-dan"><p class="so-muc"><b>★</b><i></i>Bản đồ</p><h2 id="ban-do-ten">Sáu cánh cửa một ngôi nhà</h2></header>
   {to_ong()}
   <p class="to-ong__cau hien-dan">Mỗi cánh cửa là một lối<br>quay về ngôi nhà tỉnh thức</p>
-  <a class="to-ong__xuong" href="#truc-02" aria-label="Xuống phần tiếp theo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="to-ong__xuong" href="#nguyen-niem-lanh" aria-label="Xuống phần tiếp theo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div></section>'''
 
 
@@ -1418,16 +1421,12 @@ home = f'''
 <section class="muc hoa-van loi-mo-tranh" id="loi-mo" aria-labelledby="loi-mo-tieu-de">
   {LM_HM_BIA}
   {LN_BIA}
-  <div class="nhom-nut ln-nut">
-    <a href="#" class="nut" data-mo-tho>Thở cùng tôi 1 phút</a>
-    <a href="hanh-trinh.html" class="nut vien">Đọc hành trình của tôi</a>
-  </div>
   <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Nguyễn Quý Nhơn","alternateName":"Đức Nghiêm Trí","description":"Người thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.","knowsAbout":["Y học cổ truyền","Yoga trị liệu","Chăm sóc sức khỏe tự nhiên","Dưỡng sinh","Thiền"],"telephone":"+84915472315","address":{{"@type":"PostalAddress","streetAddress":"5/5/3 Lê Lợi, P. Cẩm Thành","addressLocality":"Quảng Ngãi","addressCountry":"VN"}}}}</script>
 </section>
 
 {BAN_DO}
 
-{TRUC_TRANG_CHU}
+<!-- Các khối lối tắt 02–07 (TRUC_TRANG_CHU) bỏ khỏi trang chủ (Thầy 06/12/2026: bản đồ tổ ong đã dẫn tới các khu). -->
 
 <!-- Mục 08 Bài viết đã bỏ khỏi trang chủ (Thầy, 03/12/2026 22:16); bài viết chuyển về Cộng đồng. -->
 <p class="cau-noi">Hiểu để thương mình · Thực hành để chuyển hóa · Sống để trở về.</p>
@@ -2405,6 +2404,11 @@ tinh_thuc = f'''
          + so_do_vong('Tỉnh thức', [(h, ic, t, m) for (t, m, h), ic in zip(CUA_TT, CUA_BT)], 'so-do--bon', mui_ten=True, nhan='Một vòng thực hành mỗi ngày')
          + '<p class="bia-tranh__ghi"><b>Hiểu → Ngộ → Hành → Thức</b> là một vòng thực hành trong đời sống hằng ngày. Đây không phải cấp bậc giác ngộ hay một trạng thái tâm linh đặc biệt.</p>')}
 {duong_tt('', 'tq')}
+<section class="muc kg-cc" id="cau-chuyen-cua-toi" aria-labelledby="kg-cc-ten"><div class="khung tt-doc">
+  {tieu_muc('★', 'Hành trình', 'Câu chuyện của tôi', 'Hành trình của Nguyễn Quý Nhơn.', lop='chu-vua', sen=False)}
+  <blockquote class="kg-cc__trich hien-dan">Bác sĩ tốt nhất trước hết là chính mình.</blockquote>
+  <div class="nhom-nut hien-dan" style="justify-content:center"><a class="nut" href="hanh-trinh.html">Đọc hành trình của tôi →</a></div>
+</div></section>
 <section class="muc tt-phan" id="la-gi"><div class="khung">
   {tieu_muc('01', 'Sức khỏe tỉnh thức', 'Sức khỏe tỉnh thức là gì?', lop='chu-vua', sen=False)}
   <div class="tt-doc hien-dan">
