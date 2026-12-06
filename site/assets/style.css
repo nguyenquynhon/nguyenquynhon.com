@@ -1863,3 +1863,16 @@ body:not(.pl-trang):not(.hv-trang)::before{content:"";position:fixed;z-index:-1;
 .bia-tranh__o4 .o4__ten{display:block;min-height:0;padding:0;border:0;color:var(--chu);font:600 17px/1.2 var(--serif)}
 .bia-tranh__o4 .o4__bt .bt{width:36px;height:36px}
 .bia-tranh__o4 .o4__bt img{width:48px;height:48px}
+/* ===== Tranh Con đường Tỉnh thức Yogi (06/12/2026) ===== */
+.bia-tranh--trong{padding-top:0}
+.yogi-ds{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px;text-align:left}
+.yogi-ds a{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;border:1px solid rgba(225,182,91,.45);border-radius:16px;background:rgba(225,182,91,.06);text-decoration:none;color:var(--chu)}
+.yogi-ds img{flex:none;width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(243,211,134,.55)}
+.yogi-ds span{display:grid;gap:2px}
+.yogi-ds small{font:italic 600 13px/1 var(--serif);color:var(--vang)}
+.yogi-ds b{font:600 18px/1.25 var(--serif);color:var(--vang-2)}
+.yogi-ds b i{font-weight:400;color:var(--mo)}
+.yogi-ds em{font-style:normal;font-size:14px;line-height:1.5;color:var(--mo)}
+.yogi-ba{display:flex;justify-content:center;gap:10px;margin:16px 0 0;flex-wrap:wrap}
+.yogi-ba span{padding:6px 14px;border:1px solid rgba(225,182,91,.45);border-radius:999px;font:600 16px/1.2 var(--serif);color:var(--vang-2)}
+.the-cong.chon{border-color:var(--vang)}
