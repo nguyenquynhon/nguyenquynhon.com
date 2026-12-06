@@ -125,6 +125,7 @@ DUONG = {
     'hanh-trinh.html': 'khong-gian/hanh-trinh/',
     'chung-nhan.html': 'khong-gian/chung-nhan/',
     'giai-ma.html': 'khong-gian/giai-ma-duc-nghiem-tri/',
+    'y-nghia-logo.html': 'khong-gian/y-nghia-logo-thuc-tinh/',
     'hoi-tho.html': 'khong-gian/hoi-tho-tinh-thuc/',
     'phap-lanh.html': 'phap-lanh/',
     'y-dao.html': 'nhan-y-dao/',
@@ -148,7 +149,7 @@ TEN_DUONG = {
     '': 'Trang chủ', 'khong-gian/': 'Không gian', 'khong-gian/ve-nha/': 'Về nhà', 'khong-gian/triet-ly/': 'Triết lý',
     'khong-gian/den-minh-tam/': 'Đèn Minh Tâm', 'khong-gian/thuc-hanh/': 'Thực hành mỗi ngày', 'khong-gian/thuc-hanh/tho-4-6/': 'Thở 4–6',
     'khong-gian/tri-thuc/': 'Tri thức sức khỏe', 'khong-gian/loi-cam-ket/': 'Lời cam kết', 'khong-gian/cham-soc-suc-khoe/': 'Chăm sóc sức khỏe',
-    'khong-gian/hanh-trinh/': 'Hành trình của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'khong-gian/giai-ma-duc-nghiem-tri/': 'Giải mã Đức Nghiêm Trí', 'khong-gian/hoi-tho-tinh-thuc/': 'Hơi thở tỉnh thức', 'phap-lanh/': 'Pháp Lành', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'cong-dong/': 'Cộng đồng',
+    'khong-gian/hanh-trinh/': 'Hành trình của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'khong-gian/giai-ma-duc-nghiem-tri/': 'Giải mã Đức Nghiêm Trí', 'khong-gian/y-nghia-logo-thuc-tinh/': 'Ý nghĩa logo Thức tỉnh', 'khong-gian/hoi-tho-tinh-thuc/': 'Hơi thở tỉnh thức', 'phap-lanh/': 'Pháp Lành', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'cong-dong/': 'Cộng đồng',
     'cong-dong/bai': 'Hoạt động', 'dat-lich/': 'Đặt lịch', 'dang-ky/': 'Đăng ký thành viên', 'tim-kiem/': 'Tìm kiếm', 'quan-tri/': 'Quản trị',
     'nhan-y-dao/nhan-dao/': 'Nhân Đạo', 'nhan-y-dao/y-thuat/': 'Y Thuật', 'nhan-y-dao/y-hanh/': 'Y Hành', 'nhan-y-dao/tu-duong/': 'Tu Dưỡng',
     'nhan-y-dao/y-duc/': 'Y Đức', 'nhan-y-dao/nghien-cuu/': 'Nghiên cứu',
@@ -1004,7 +1005,7 @@ def bia_tranh(anh, alt, h1, vung=(), them='', goc='', w=1199, h=1312, the='h1', 
 
 LM_O = [('tinh-thuc/den-minh-tam.html', 'Thắp đèn Minh tâm', 2.4, 57.8, 47.1, 11.8),
         ('hoi-tho.html', 'Hơi thở tỉnh thức', 51, 57.8, 46.7, 11.8),
-        ('', 'Ý nghĩa logo Thức tỉnh (đang biên soạn)', 2.4, 70.8, 47.1, 12),
+        ('y-nghia-logo.html', 'Ý nghĩa logo Thức tỉnh', 2.4, 70.8, 47.1, 12),
         ('giai-ma.html', 'Giải mã Đức Nghiêm Trí', 51, 70.8, 46.7, 12),
         ('phap-lanh.html', '108 Pháp Lành tu tập', 2.4, 84.1, 95.2, 10.3)]
 
@@ -3096,6 +3097,90 @@ hoi_tho_trang = f"""
 </div></section>
 """
 
+# ================= Ý NGHĨA LOGO THỨC TỈNH (Thầy gửi 06/12/2026, nguyên văn) =================
+YN_TEN = 'y-nghia-logo.html'  # địa chỉ thật /khong-gian/y-nghia-logo-thuc-tinh/
+YN_DAN = ['Trong hành trình xây dựng Đức Nghiêm Trí, Thầy Nhơn lựa chọn hình ảnh hoa hướng dương màu vàng đang vươn lên làm biểu tượng cho tinh thần Thức Tỉnh.',
+          'Đó không chỉ là lựa chọn về hình thức hay màu sắc. Đằng sau hình ảnh ấy là một cách nhìn về con người và cuộc sống: dù đang ở hoàn cảnh nào, mỗi người vẫn có thể học hỏi, thay đổi, nuôi dưỡng những điều tốt đẹp và hướng mình đến một đời sống sáng rõ hơn.',
+          'Hoa hướng dương không khép mình trong bóng tối. Hình ảnh bông hoa vươn lên, hướng về ánh sáng gợi nhắc con người đừng ngừng tìm kiếm sự hiểu biết, đừng đánh mất niềm tin và đừng từ bỏ khả năng phát triển của chính mình.',
+          'Đó cũng là tinh thần mà Thầy Nhơn muốn gửi gắm qua biểu tượng này.']
+YN_BON = [('mat-troi', 'Hướng về ánh sáng', 'Tinh thần tỉnh thức',
+           ['Hoa hướng dương gợi hình ảnh luôn hướng về ánh sáng. Trong ngôn ngữ biểu tượng của Đức Nghiêm Trí, ánh sáng đại diện cho sự hiểu biết, nhận thức và trí tuệ.',
+            'Con người cũng vậy, khi thiếu hiểu biết, ta dễ bị dẫn dắt bởi thói quen, cảm xúc và những nhận định chưa được soi xét. Khi biết học hỏi, quan sát và nhìn lại chính mình, ta có thêm khả năng lựa chọn con đường phù hợp.',
+            'Hướng về ánh sáng không có nghĩa là cuộc đời sẽ không còn khó khăn. Đó là thái độ không ngừng tìm hiểu, nhận diện và bước qua những điều mình chưa hiểu.']),
+          ('la', 'Sắc vàng', 'Ánh sáng, sự sống và niềm hy vọng',
+           ['Màu vàng của hoa hướng dương gợi liên tưởng đến ánh mặt trời, sự ấm áp, niềm vui và sức sống.',
+            'Đó là sắc màu Thầy Nhơn muốn gửi đến cộng đồng: một tinh thần tích cực nhưng không hời hợt, một niềm tin nhưng không mù quáng, một sự lạc quan được nuôi dưỡng bằng hiểu biết và hành động thực tế.',
+            'Sắc vàng còn nhắc chúng ta biết trân trọng sự sống, chăm sóc thân thể và nuôi dưỡng những giá trị tốt đẹp mỗi ngày.']),
+          ('nui', 'Vươn lên', 'Chủ động chuyển hóa bản thân',
+           ['Hình ảnh hoa hướng dương vươn lên mang ý nghĩa về sự phát triển và nỗ lực không ngừng.',
+            'Tỉnh thức không phải ngồi chờ một phép màu xảy đến. Hiểu biết cần được chuyển thành hành động; nhận ra điều chưa phù hợp cần đi cùng sự điều chỉnh; mong muốn sống khỏe cần được nuôi dưỡng bằng những thói quen lành mạnh.',
+            'Mỗi người có hoàn cảnh, thể trạng và nhịp phát triển riêng. Vươn lên không phải là so sánh mình với người khác, mà là từng bước trở nên hiểu biết và có trách nhiệm hơn so với chính mình hôm qua.']),
+          ('ban-tay-sang', 'Những cánh hoa hướng ra ngoài', 'Tinh thần mở lòng và phụng sự',
+           ['Những cánh hoa hướng dương xòe nở gợi hình ảnh của sự cởi mở, đón nhận và lan tỏa.',
+            'Đó cũng là tinh thần của Đức Nghiêm Trí: học hỏi không phải để tích lũy kiến thức cho riêng mình, mà để biết ứng dụng, chia sẻ và đồng hành cùng cộng đồng.',
+            'Khi mỗi người biết chăm sóc bản thân, biết quan tâm đến gia đình và sống có trách nhiệm với cộng đồng, những điều tốt đẹp có thể được lan tỏa từ một người đến nhiều người.'])]
+YN_BA = [('mat', 'Nhận biết', 'Hướng về ánh sáng', 'Dừng lại để quan sát thân, tâm và những điều đang diễn ra trong cuộc sống. Học cách nhận ra điều mình chưa hiểu, thay vì vội vàng phán xét.'),
+         ('sen', 'Chuyển hóa', 'Vươn lên từ chính mình', 'Biến hiểu biết thành hành động. Chăm sóc sức khỏe, điều chỉnh thói quen, nuôi dưỡng cảm xúc và rèn luyện trí tuệ bằng những việc nhỏ, phù hợp với khả năng.'),
+         ('tim', 'Lan tỏa', 'Sống có ích cho cộng đồng', 'Không chỉ hướng đến sự phát triển của bản thân, mà còn biết yêu thương, chia sẻ, tôn trọng sự sống và phụng sự bằng năng lực thực tế.')]
+YN_HOI = ['Tôi đang hướng tâm trí về điều gì?', 'Điều tôi đang nghĩ và làm có thực sự tốt cho mình không?', 'Hôm nay tôi có thể làm một việc gì lành mạnh hơn?']
+YN_NHAC = [('mat-troi', 'Buổi sáng', 'Nhìn hoa hướng dương và nhắc mình bắt đầu ngày mới bằng một tâm thế sáng rõ, tích cực.'),
+           ('la-ban', 'Trong ngày', 'Khi gặp khó khăn, nhớ rằng mình vẫn có thể học hỏi, điều chỉnh và tìm hướng giải quyết phù hợp.'),
+           ('den', 'Buổi tối', 'Nhìn lại một điều đã làm tốt, một điều cần thay đổi và một việc lành muốn thực hiện vào ngày mai.')]
+YN_THONG = ['Hoa hướng dương không tượng trưng cho một cuộc đời không có bóng tối. Nó nhắc ta đừng quên hướng về ánh sáng, ngay cả khi cuộc sống còn nhiều điều chưa thuận lợi.',
+            'Mỗi người đều có khả năng học hỏi, chăm sóc và chuyển hóa bản thân. Không cần trở thành một ai khác, cũng không cần chạy theo một trạng thái hoàn hảo.',
+            'Hãy bắt đầu từ sự hiểu biết, nuôi dưỡng bằng hành động và lan tỏa bằng lòng nhân ái.']
+
+def _yn_bon(i, b, t, p, ds):
+    return f"""<li class="yn-ly hien-dan">
+  <div class="yn-ly__dau"><span class="yn-ly__so">{i}</span>{bt(b, 'bt yn-ly__bt')}<h3>{t}<span>{p}</span></h3></div>
+  <p>{ds[0]}</p>
+  <details class="yn-them"><summary>Đọc tiếp</summary>{''.join(f'<p>{x}</p>' for x in ds[1:])}</details>
+</li>"""
+
+y_nghia_logo = f"""
+{chuong_dau('·', 'Không gian', 'Ý nghĩa logo Thức tỉnh', 'Một biểu tượng · một lời nhắc · một hành trình trở về', 'Hoa Hướng Dương Vàng – Hướng về ánh sáng, vươn lên từ sự sống')}
+<nav class="tt-nav" aria-label="Các phần của bài"><div class="khung"><a href="#bon-ly-do"><span>01</span>Vì sao</a><a href="#ba-tang"><span>02</span>Ba tầng</a><a href="#hoi-tho"><span>03</span>Hơi thở</a><a href="#loi-nhac"><span>04</span>Lời nhắc</a><a href="#thong-diep"><span>05</span>Thông điệp</a></div></nav>
+<section class="muc" id="loi-dan" style="padding-top:clamp(30px,4vw,60px)"><div class="khung yn-mo">
+  <figure class="yn-logo hien-dan"><img src="assets/hoi-tho-tinh-thuc-420.webp" alt="Logo Hơi thở tỉnh thức: hoa hướng dương vàng nhiều cánh, nhụy nâu" width="420" height="420"><figcaption>Hoa hướng dương vàng · Hơi thở tỉnh thức</figcaption></figure>
+  <div class="tt-doc hien-dan">
+    <p class="so-muc"><b>·</b><i></i>Lời dẫn</p>
+    {''.join(f'<p class="mo">{p}</p>' for p in YN_DAN)}
+  </div>
+</div></section>
+<section class="muc dai-phu" id="bon-ly-do"><div class="khung">
+  {tieu_muc('01', 'Vì sao', 'Vì sao chọn hoa hướng dương màu vàng?', lop='chu-vua', sen=False)}
+  <ol class="yn-bon">{''.join(_yn_bon(i, *x) for i, x in enumerate(YN_BON, 1))}</ol>
+</div></section>
+<section class="muc" id="ba-tang"><div class="khung">
+  {tieu_muc('02', 'Ba tầng ý nghĩa', 'Ba tầng ý nghĩa của biểu tượng Thức Tỉnh', lop='chu-vua', sen=False)}
+  <ol class="luoi luoi-3 ht-ba yn-ba">{''.join(f'<li class="the gm-hanh hien-dan"><span class="ht-ba__so">{i}</span>{bt(b, "bt gm-hanh__bt")}<h3>{t}</h3><small>{p}</small><p>{m}</p></li>' for i, (b, t, p, m) in enumerate(YN_BA, 1))}</ol>
+</div></section>
+<section class="muc dai-phu" id="hoi-tho"><div class="khung tt-doc">
+  {tieu_muc('03', 'Hơi thở', 'Hoa hướng dương và hơi thở tỉnh thức', lop='chu-vua', sen=False)}
+  <div class="hien-dan gm-chu"><p>Hoa hướng dương là biểu tượng nhắc ta hướng về ánh sáng. Hơi thở tỉnh thức là một phương tiện giúp ta quay về nhận biết chính mình.</p>
+  <p>Khi nhìn thấy biểu tượng, mỗi người có thể dừng lại trong giây lát, cảm nhận hơi thở tự nhiên, nhận biết trạng thái thân tâm và tự hỏi:</p></div>
+  <ul class="tt-hoi-ds hien-dan">{''.join(f'<li>{x}</li>' for x in YN_HOI)}</ul>
+  <p class="gm-nhan hien-dan">Không cần một nghi thức phức tạp. Một khoảnh khắc biết dừng lại và một hành động có ý thức cũng có thể trở thành sự thực hành tỉnh thức.</p>
+  <div class="nhom-nut hien-dan" style="justify-content:center;margin-top:22px"><a href="#" class="nut" data-mo-tho>Dừng lại, thở 1 phút</a><a href="hoi-tho.html" class="nut vien">Đọc Hơi thở tỉnh thức</a></div>
+</div></section>
+<section class="muc" id="loi-nhac"><div class="khung">
+  {tieu_muc('04', 'Mỗi ngày', 'Sử dụng biểu tượng như một lời nhắc mỗi ngày', lop='chu-vua', sen=False)}
+  <ul class="dmt-bieu yn-nhac">{''.join(f'<li class="hien-dan">{bt(b, "bt dmt-bieu__bt")}<b>{t}</b><span>{m}</span></li>' for b, t, m in YN_NHAC)}</ul>
+</div></section>
+<section class="muc dai-phu" id="thong-diep"><div class="khung tt-doc">
+  {tieu_muc('05', 'Thông điệp', 'Thông điệp của hoa hướng dương vàng', lop='chu-vua', sen=False)}
+  <div class="hien-dan gm-chu">{''.join(f'<p>{p}</p>' for p in YN_THONG)}</div>
+  <div class="cc-trich hien-dan"><p>Hướng về ánh sáng – Vươn lên từ sự sống – Lan tỏa điều lành.</p><cite>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</cite></div>
+  <p class="yn-khau hien-dan">Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</p>
+</div></section>
+<section class="muc" style="padding-top:0"><div class="khung">
+  <div class="luoi luoi-2">
+    <a class="buoc-tiep hien-dan" href="hoi-tho.html"><small>Không gian</small><b>Hơi thở tỉnh thức →</b><span>Trở về với hơi thở, trở về với sự sống đang hiện diện.</span></a>
+    <a class="buoc-tiep hien-dan" href="giai-ma.html"><small>Không gian</small><b>Giải mã Đức Nghiêm Trí →</b><span>Lấy Đức làm gốc, lấy Nghiêm để tự rèn, lấy Trí để soi đường.</span></a>
+  </div>
+</div></section>
+"""
+
 # ===== Dải phân cách giữa các phần (học bố cục chùa Hưng Long, tự vẽ lại, Thầy giao 06/12/2026) =====
 def phan_cach(cau):
     return (f'<div class="phan-cach" role="presentation"><span class="phan-cach__hoa" aria-hidden="true"><i></i><b></b>'
@@ -3112,6 +3197,7 @@ CHEN_PC = {
     'hanh-trinh.html': [('id="kim-chi-nam"', 'Bác sĩ tốt nhất trước hết là chính mình.'), ('cc-tiep', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức.')],
     'dong-hanh.html': [('id="nhat-ky"', 'Dùng lòng biết ơn để kết nối nhân duyên.')],
     'hoi-tho.html': [('id="doi-song"', 'Hơi thở nhắc ta nhận biết nơi mình đang hiện diện.')],
+    'y-nghia-logo.html': [('id="ba-tang"', 'Hướng về ánh sáng, vươn lên từ sự sống.'), ('id="loi-nhac"', 'Một khoảnh khắc biết dừng lại cũng là thực hành tỉnh thức.')],
     'giai-ma.html': [('id="ba-gia-tri"', 'Lấy Đức làm gốc, lấy Nghiêm để tự rèn, lấy Trí để soi đường.')],
 }
 
@@ -3128,6 +3214,7 @@ def chen_phan_cach(ten, than):
 PAGES = [
     (CC_TEN, CC_TIEU_DE, CC_MO_TA, cau_chuyen, ''),
     (HT_TEN, 'Hơi thở tỉnh thức · Thở chánh niệm 1 phút · Đức Nghiêm Trí', 'Hơi thở tỉnh thức: ba bước Nhận biết, Quan sát, Hiện diện, bài thực hành 1–3 phút, lưu ý an toàn và cùng thở 1 phút.', hoi_tho_trang, ''),
+    (YN_TEN, 'Ý nghĩa logo Thức tỉnh · Hoa hướng dương vàng · Đức Nghiêm Trí', 'Vì sao Đức Nghiêm Trí chọn hoa hướng dương vàng: hướng về ánh sáng, vươn lên từ sự sống, lan tỏa điều lành. Ba tầng ý nghĩa và lời nhắc mỗi ngày.', y_nghia_logo, ''),
     (GM_TEN, 'Giải mã Đức Nghiêm Trí · Đức – Nghiêm – Trí · Sức khỏe tỉnh thức Việt', 'Ý nghĩa pháp danh Đức Nghiêm Trí: Đức là gốc con người, Nghiêm là kỷ luật thanh tịnh, Trí là trí tuệ. Ba giá trị cần thực hành mỗi ngày.', giai_ma, ''),
     ('index.html', 'Đức Nghiêm Trí · Sức khỏe tỉnh thức Việt', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí): hơn 7 năm thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', home, ''),
     ('ve-nha.html', 'Về nhà · Đức Nghiêm Trí', 'Tám cánh cổng quay về ngôi nhà thân xác này: Bát chi Yoga, một phút thở và năm câu tự soi.', ve_nha, ''),
