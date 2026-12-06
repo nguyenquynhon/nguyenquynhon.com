@@ -2203,3 +2203,17 @@ details[open] .dx-mo{transform:rotate(45deg)}
 .to-ong__xuong:hover{background:rgba(225,182,91,.12)}
 @media (max-width:640px){.to-ong__vien2{inset:2px 1.6px}.to-ong__anh{inset:4px 3.4px}}
 @media (prefers-reduced-motion:reduce){.to-ong__o>a,.to-ong__anh img{transition:none}}
+
+/* Sản phẩm · Rượu xoa bóp thảo dược: thẻ video (06/12/2026) */
+.sp-the{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(36px,5vw,64px);padding-top:clamp(28px,4vw,48px);border-top:1px solid rgba(225,182,91,.22);scroll-margin-top:90px}
+.sp-the__video{border:1px solid rgba(225,182,91,.45);border-radius:14px;overflow:hidden;background:#000;aspect-ratio:2/3;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.sp-the__video video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.sp-the__chu h3{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.2vw,40px);color:#F4EDDF;margin:6px 0 4px}
+.sp-the__chu .nghieng{color:#E1B65B;font-style:italic;margin:0 0 16px}
+.sp-the__chu p{color:rgba(244,237,223,.85)}
+.sp-the__tt{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:18px 0 8px;align-items:center}
+.sp-the__tt dt{color:rgba(244,237,223,.7);font-size:14px}
+.sp-the__tt dd{margin:0}
+.sp-the__tt .nhan-bs{margin-top:0}
+#san-pham .ds a{color:inherit;text-decoration:none;border-bottom:1px dashed rgba(225,182,91,.5)}
+@media (max-width:760px){.sp-the{grid-template-columns:1fr}.sp-the__video{max-width:360px;width:100%;margin:0 auto}}

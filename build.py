@@ -1195,6 +1195,25 @@ NHOM = [  # thẻ khung vàng ở trang chủ
 
 SAN_PHAM = ['Rượu xoa bóp thảo dược', 'Siro Atiso đỏ dưỡng sinh', 'Đường mía thô thảo dược', 'Siro Bưởi dưỡng sinh', 'Cốt Gừng Táo đỏ dưỡng sinh']
 
+# Rượu xoa bóp thảo dược: video Thầy gửi 06/12/2026 (gốc .mov 1080×1920, cắt bỏ viền đen còn 2:3, nén 720×1080 H.264).
+# Thành phần, cách dùng, lưu ý: chờ Thầy gửi, hiện ghi "Đang biên soạn".
+SP_RUOU = f"""<div class="khung sp-the hien-dan" id="ruou-xoa-bop">
+  <div class="sp-the__video"><video controls playsinline preload="none" poster="assets/img/ruou-xoa-bop-poster.jpg" width="720" height="1080" aria-label="Video giới thiệu Rượu xoa bóp thảo dược">
+    <source src="assets/video/ruou-xoa-bop-thao-duoc.mp4" type="video/mp4"></video></div>
+  <div class="sp-the__chu">
+    <p class="so-muc"><b>06.1</b><i></i>Sản phẩm</p>
+    <h3>Rượu xoa bóp thảo dược</h3>
+    <p class="nghieng">Cốt lạc dưỡng sinh · Nguyễn Quý Nhơn bào chế</p>
+    <p>Chai xịt dùng để xoa bóp ngoài da trong chăm sóc hằng ngày. Đây không phải thuốc chữa bệnh và không thay thế chẩn đoán, điều trị y khoa.</p>
+    <dl class="sp-the__tt">
+      <dt>Thành phần</dt><dd><span class="nhan-bs">Đang biên soạn</span></dd>
+      <dt>Cách dùng</dt><dd><span class="nhan-bs">Đang biên soạn</span></dd>
+      <dt>Lưu ý</dt><dd><span class="nhan-bs">Đang biên soạn</span></dd>
+    </dl>
+    <div class="nhom-nut"><a class="nut" href="{ZALO}" target="_blank" rel="noopener">Hỏi mua qua Zalo</a></div>
+  </div>
+</div>"""
+
 
 def the_dien():
     return ''.join(
@@ -2217,8 +2236,10 @@ thuc_hanh = f'''
 </div></section>
 <section class="muc" id="san-pham"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan"><p class="so-muc"><b>06</b><i></i>Sản phẩm dưỡng sinh</p><h2>Từ thảo dược quen thuộc</h2><p class="mo">Sản phẩm dùng trong chăm sóc hằng ngày, không phải thuốc chữa bệnh. Xin hỏi trực tiếp về thành phần và cách dùng.</p></div>
-  <div class="hien-dan"><ul class="ds">{''.join(f'<li>{t}</li>' for t in SAN_PHAM)}</ul><div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div></div>
-</div></section>
+  <div class="hien-dan"><ul class="ds">{''.join(f'<li><a href="#ruou-xoa-bop">{t} · xem video ↓</a></li>' if t.startswith('Rượu') else f'<li>{t}</li>' for t in SAN_PHAM)}</ul><div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div></div>
+</div>
+{SP_RUOU}
+</section>
 <section class="muc dai-phu" id="dang-ky"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan">
     <p class="so-muc"><b>07</b><i></i>Đăng ký</p><h2>Giữ chỗ cho bạn</h2>
