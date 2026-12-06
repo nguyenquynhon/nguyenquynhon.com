@@ -1221,8 +1221,7 @@ def truc_bia(i, k, ten, anh, anh_dt, alt, dong, nut):
   <div class="khung">
     <header class="truc-bia__dau hien-dan">
       <span class="chuong__hoa" aria-hidden="true"><i></i><b></b><img src="assets/hoi-tho-tinh-thuc-96.png" alt="" width="34" height="34"><b></b><i></i></span>
-      <p class="so-muc"><b>{so}</b><i></i>Trang bìa</p>
-      <h2 class="truc-bia__ten" id="truc-{so}-ten">{ten}</h2>
+      <h2 class="so-muc truc-bia__ten" id="truc-{so}-ten"><b>{so}</b><i></i>{ten}</h2>
     </header>
     {hinh}
     <p class="truc-bia__dong hien-dan">{dong}</p>
