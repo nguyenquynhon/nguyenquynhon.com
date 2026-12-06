@@ -21,7 +21,7 @@
   const sapToi = (b, homNay) => b.ngay && b.ngay >= homNay;
 
   function hoaVan() { // khi bài chưa có ảnh
-    return h('span', { class: 'cd-anh cd-anh--trong', 'aria-hidden': 'true' }, h('img', { src: `${goc}assets/logo-160.png`, alt: '', width: 56, height: 56 }));
+    return h('span', { class: 'cd-anh cd-anh--trong', 'aria-hidden': 'true' }, h('img', { src: `${goc}assets/hoa-huong-duong-tinh-thuc-160.png`, alt: '', width: 56, height: 56 }));
   }
   function anhBia(b) {
     return b.anh.length ? h('span', { class: 'cd-anh' }, h('img', { src: anh(b.anh[0]), alt: b.tieu_de, loading: 'lazy' })) : hoaVan();
