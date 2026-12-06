@@ -2115,3 +2115,8 @@ details[open] .dx-mo{transform:rotate(45deg)}
 .truc-dx b{font:600 19px/1.2 var(--serif);color:var(--vang-2)}
 .truc-dx span{font-size:12.5px;line-height:1.4;color:var(--mo)}
 @media(max-width:760px){.truc-dx{grid-template-columns:repeat(2,1fr)}.truc-dx li:last-child{grid-column:1/-1}}
+/* Tranh Thắp Đèn Minh Tâm 5 bước (06/12/2026) */
+.dmt-buoc li{scroll-margin-top:120px;transition:background .4s}
+.dmt-buoc li:target{background:rgba(225,182,91,.1);border-radius:10px}
+#thap-den,#y-nghia-den,#ba-anh-sang,#thuc-hanh-thap-den,#tu-van-minh-tam{scroll-margin-top:70px}
+@media (hover:none){.mt5-bia .bia-tranh__o{box-shadow:0 0 0 1.5px rgba(225,182,91,.55)}}
