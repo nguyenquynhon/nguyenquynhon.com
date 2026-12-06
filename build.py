@@ -1348,9 +1348,30 @@ BAN_DO_NUT = [('tinh-thuc.html', 'mat-troi', 'Không gian', 'Bốn cánh cửa H
               ('thuc-hanh.html', 'sach', 'Học viện', 'Đào tạo · Workshop · Đạo tràng · Trực tuyến'),
               ('dong-hanh.html', 'nguoi', 'Cộng đồng', 'Thông báo · Sắp tới · Nhật ký hoạt động'),
               ('dang-ky.html', 'tim', 'Thành viên', 'Đăng ký cùng học, cùng thực hành')]
-BAN_DO = f'''<section class="muc ban-do-6" id="ban-do" aria-labelledby="ban-do-ten"><div class="khung">
+# Bản đồ kiểu tổ ong (Thầy 06/12/2026: học bố cục "Hệ thống Âm Nguyện", tự vẽ lại, ảnh lấy từ tranh bìa của từng khu,
+# cắt bằng anh-goc/to-ong/cat_o.py). Ô 1 nền vàng nổi bật; ô tâm là logo Hơi thở tỉnh thức. Vòng sơ đồ cũ (so_do_vong) để dành.
+TO_ONG = [('tinh-thuc.html', 'khong-gian', 'Không gian', 'Tỉnh thức', 'Người ngồi thiền bên đèn đá giữa núi rừng'),
+          ('phap-lanh.html', 'phap-lanh', 'Pháp Lành', '108 pháp', 'Người ngồi thiền trên đá bên hồ sương sớm'),
+          ('y-dao.html', 'nhan-y-dao', 'Nhân Y Đạo', 'Nhân · Y · Đạo', 'Sách Y học cổ truyền và hoa sen'),
+          ('thuc-hanh.html', 'hoc-vien', 'Học viện', 'Đào tạo', 'Người đọc sách bên hiên nhà gỗ'),
+          ('dong-hanh.html', 'cong-dong', 'Cộng đồng', 'Hoạt động', 'Nhóm người ngồi thiền đón bình minh'),
+          ('dang-ky.html', 'thanh-vien', 'Thành viên', 'Năm danh xưng', 'Hoa vàng tỏa sáng trên mặt nước')]
+
+
+def to_ong():
+    o = ''.join(f'''<li class="to-ong__o to-ong__o--{i}{' to-ong__o--vang' if i == 1 else ''}"><a href="{k}">
+      <span class="to-ong__vien"><span class="to-ong__vien2"><span class="to-ong__anh"><picture><source type="image/webp" srcset="assets/img/to-ong/{a}.webp"><img src="assets/img/to-ong/{a}.jpg" alt="{alt}" loading="lazy" decoding="async"></picture></span></span></span>
+      <span class="to-ong__chu"><b>{t}</b><small>{n}</small></span></a></li>''' for i, (k, a, t, n, alt) in enumerate(TO_ONG, 1))
+    tam = ('<li class="to-ong__o to-ong__tam" aria-hidden="true"><span class="to-ong__vien"><span class="to-ong__vien2"><span class="to-ong__anh">'
+           '<i class="to-ong__cham-vong"></i><img src="assets/hoi-tho-tinh-thuc-160.png" alt="" width="160" height="160" loading="lazy"></span></span></span></li>')
+    return f'<ul class="to-ong hien-dan" role="list">{o}{tam}</ul>'
+
+
+BAN_DO = f'''<section class="muc ban-do-6 to-ong-muc" id="ban-do" aria-labelledby="ban-do-ten"><div class="khung">
   <header class="ban-do-6__dau hien-dan"><p class="so-muc"><b>★</b><i></i>Bản đồ</p><h2 id="ban-do-ten">Sáu cánh cửa một ngôi nhà</h2></header>
-  {so_do_vong('Đức Nghiêm Trí', BAN_DO_NUT, 'so-do--sau', nhan='Chạm một cánh cửa để vào')}
+  {to_ong()}
+  <p class="to-ong__cau hien-dan">Mỗi cánh cửa là một lối<br>quay về ngôi nhà tỉnh thức</p>
+  <a class="to-ong__xuong" href="#truc-02" aria-label="Xuống phần tiếp theo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div></section>'''
 
 
