@@ -1641,6 +1641,18 @@ TDMT_BUOC = ['Dừng lại trong một không gian yên tĩnh.', 'Ngồi thoải
 TDMT_HOI = ['Hôm nay tôi đã thực sự hiểu mình chưa?', 'Tôi đang sống bằng sự nhận biết hay chỉ phản ứng theo thói quen?',
             'Có điều gì tôi cần nhìn lại thay vì tiếp tục đổ lỗi cho hoàn cảnh?']
 
+# Tranh "Thực hành Thắp Đèn Minh Tâm – 5 bước" (Thầy gửi 06/12/2026): mỗi bước, hình giữa và dải dưới là nút nhảy tới nội dung trong trang.
+# Đã đổi logo cũ + dòng thiếu dấu và hoa sen dưới người ngồi thiền sang hoa hướng dương (anh-goc/bia/sua_chu_minh_tam.py).
+TDMT_O = [('#buoc-1', 'Bước 1 · Dừng lại', 33.4, 25.5, 33.4, 14), ('#buoc-2', 'Bước 2 · Thư giãn – Nhận biết', 64, 40.3, 33.4, 18.6),
+          ('#buoc-3', 'Bước 3 · Nhìn lại', 57.5, 64.5, 33.5, 18.5), ('#buoc-4', 'Bước 4 · Tự hỏi', 9.4, 64.5, 31, 18),
+          ('#buoc-5', 'Bước 5 · Điều chỉnh và hành động', 2.6, 40.3, 34, 19), ('#thap-den', 'Thắp đèn Minh Tâm · Lời dẫn', 40, 42, 20, 24),
+          ('#thuc-hanh-thap-den', 'Thực hành mỗi ngày', 5.8, 86.1, 27.5, 9.1), ('#y-nghia-den', 'Hiểu mình hơn · Ý nghĩa ngọn đèn', 35.9, 86.1, 17.5, 9.1),
+          ('#ba-anh-sang', 'Bình an hơn · Ba ánh sáng', 55.9, 86.1, 18.3, 9.1), ('#tu-van-minh-tam', 'Sống ý thức hơn · Câu hỏi tự vấn', 75.9, 86.1, 20.9, 9.1)]
+TDMT_BIA = bia_tranh('minh-tam-5-buoc', 'Tranh Thực hành Thắp Đèn Minh Tâm, 5 bước thực hành đơn giản mỗi ngày quanh người ngồi thiền ngắm bình minh: 1 Dừng lại, 2 Thư giãn – Nhận biết, 3 Nhìn lại, 4 Tự hỏi, 5 Điều chỉnh và hành động; dải dưới: Thực hành mỗi ngày, Hiểu mình hơn, Bình an hơn, Sống ý thức hơn',
+                     'Thực hành Thắp Đèn Minh Tâm · 5 bước', vung=TDMT_O, them='<p class="bia-tranh__nhan">Mỗi bước trên tranh là một nút, chạm để đọc phần thực hành</p>',
+                     the='h2', ma='h2-minh-tam-5-buoc', lop='mt5-bia', goc='../', ca_tranh=True)
+
+
 def thap_den_mt():
     return f"""<section class="muc dai-phu" id="thap-den"><div class="khung tt-doc">
   {tieu_muc('·', 'Thắp đèn Minh Tâm', 'Thắp đèn Minh Tâm', 'Thắp sáng sự hiểu biết – soi đường trở về chính mình', lop='chu-vua', sen=False)}
@@ -1657,7 +1669,7 @@ def thap_den_mt():
 </div></section>
 <section class="muc" id="thuc-hanh-thap-den"><div class="khung tt-doc">
   {tieu_muc('·', 'Thực hành', 'Thực hành thắp đèn Minh Tâm', 'Mỗi ngày, hãy dành một khoảng thời gian ngắn để thực hành:', lop='chu-vua', sen=False)}
-  <ol class="dmt-buoc hien-dan">{''.join(f'<li><span>{i}</span><p>{x}</p></li>' for i, x in enumerate(TDMT_BUOC, 1))}</ol>
+  <ol class="dmt-buoc hien-dan">{''.join(f'<li id="buoc-{i}"><span>{i}</span><p>{x}</p></li>' for i, x in enumerate(TDMT_BUOC, 1))}</ol>
   <p class="gm-nhan hien-dan">Có thể thắp một ngọn đèn thật như một nghi thức nhắc nhở, nhưng giá trị cốt lõi không nằm ở ngọn đèn bên ngoài mà ở sự tỉnh táo được nuôi dưỡng trong đời sống.</p>
 </div></section>
 <section class="muc dai-phu" id="tu-van-minh-tam"><div class="khung tt-doc">
@@ -1685,6 +1697,7 @@ den_minh_tam_trang = f'''
   <p style="margin-top:18px">Đèn Minh Tâm là góc chia sẻ những suy ngẫm về văn hóa, triết lý phương Đông, nhân sinh và đời sống tỉnh thức.</p>
   <p class="mo">Những bài viết ở đây là chiêm nghiệm cá nhân và góc nhìn văn hóa, không phải kết luận khoa học, cũng không thay thế lời khuyên y khoa.</p>
 </div></section>
+{TDMT_BIA}
 {thap_den_mt()}
 <section class="muc" style="padding-top:clamp(50px,7vw,90px)"><div class="khung">
   {tieu_muc('·', 'Năm nhóm suy ngẫm', 'Soi lại bước chân mình', lop='chu-vua', sen=False)}
