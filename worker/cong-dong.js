@@ -52,6 +52,12 @@ const BAI_THEM = [
     anh: ['/assets/img/cong-dong/son-chau-2026-08-poster.webp'],
     tom_tat: 'Tháng 8/2026, tại chùa Sơn Châu, chương trình Hướng dẫn chăm sóc sức khỏe thuận tự nhiên dành cho Phật tử đã diễn ra trong không khí gần gũi, hoan hỷ và đầy ý nghĩa.',
     noi_dung: 'Tháng 8/2026, tại chùa Sơn Châu, chương trình Hướng dẫn chăm sóc sức khỏe thuận tự nhiên dành cho Phật tử đã diễn ra trong không khí gần gũi, hoan hỷ và đầy ý nghĩa.\n\nThông qua những kiến thức nền tảng của Y học cổ truyền, dưỡng sinh, vận động nhẹ nhàng, hơi thở và dinh dưỡng thuận tự nhiên, chương trình giúp quý Phật tử hiểu hơn về cơ thể, biết cách lắng nghe những thay đổi của thân tâm và chủ động chăm sóc sức khỏe mỗi ngày.\n\nĐây không chỉ là hoạt động chia sẻ kiến thức sức khỏe, mà còn là một hành trình gieo duyên lành, lan tỏa tinh thần sống tỉnh thức và biết chăm sóc chính mình.\n\nĐức Nghiêm Trí tin rằng:\n\nChăm sóc sức khỏe không chỉ là tìm cách chữa lành khi thân bệnh, mà còn là học cách hiểu mình, nuôi dưỡng thân tâm và phòng ngừa từ những điều giản dị trong đời sống.\n\nNguyện đem những kiến thức và kinh nghiệm đã học, đã hành trì chia sẻ đến cộng đồng, để mỗi người đều có thêm cơ hội sống khỏe mạnh, an vui và tỉnh thức.\n\nĐức Nghiêm Trí – Sức khỏe tỉnh thức Việt\nHiểu mình · Biết chăm sóc · Sống tỉnh thức.' },
+  // An cư Kiết hạ diễn ra trước tháng 8, nên xếp dưới bài Sơn Châu (truoc: đổi id với bài kia một lần).
+  { khoa: 'tinh-nghiem-2026', truoc: 'son-chau-2026-08', loai: 'Tu tập', dia_diem: 'Chùa Tịnh Nghiêm',
+    tieu_de: 'Nhật ký phụng sự – Chăm sóc sức khỏe tự nhiên cho chư Ni mùa An cư Kiết hạ tại chùa Tịnh Nghiêm (2026)',
+    anh: ['/assets/img/cong-dong/tinh-nghiem-2026-poster.webp'],
+    tom_tat: 'Trong mùa An cư Kiết hạ năm 2026, Đức Nghiêm Trí có duyên lành được đồng hành, chia sẻ kiến thức chăm sóc sức khỏe tự nhiên cùng quý Ni tại chùa Tịnh Nghiêm.',
+    noi_dung: "Trong mùa An cư Kiết hạ năm 2026, Đức Nghiêm Trí có duyên lành được đồng hành, chia sẻ kiến thức chăm sóc sức khỏe tự nhiên cùng quý Ni tại chùa Tịnh Nghiêm.\n\nChương trình là dịp để cùng nhau tìm hiểu về cơ thể, phương pháp chăm sóc sức khỏe theo Y học cổ truyền, dưỡng sinh, vận động phù hợp, hơi thở và dinh dưỡng thuận tự nhiên.\n\nĐối với người xuất gia, sức khỏe thân thể cũng là một điều kiện cần thiết để duy trì đời sống tu học, hành trì và phụng sự. Biết chăm sóc thân đúng cách chính là góp phần gìn giữ sức khỏe, nuôi dưỡng sự an ổn và tạo điều kiện thuận lợi cho con đường tu tập lâu dài.\n\nVới Đức Nghiêm Trí, mỗi buổi chia sẻ không đơn thuần là một hoạt động đào tạo kiến thức, mà còn là một cơ hội gieo duyên lành, học hỏi và phụng sự trong tinh thần khiêm cung.\n\nNguyện đem những kiến thức và kinh nghiệm đã học, đã hành chia sẻ đến cộng đồng; góp một phần nhỏ vào hành trình chăm sóc sức khỏe thân tâm cho những người đang ngày đêm gìn giữ và lan tỏa những giá trị tốt đẹp của đời sống tỉnh thức.\n\nMột chút duyên lành – Một chút hiểu biết – Một chút phụng sự.\n\nNguyện hồi hướng tất cả thiện lành đến Tam Bảo, quý Ni và đại chúng. Mong quý vị luôn thân tâm an lạc, đạo nghiệp tinh chuyên.\n\nĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT\n\nHiểu mình · Biết chăm sóc · Sống tỉnh thức." },
 ];
 // Sửa ảnh bài đã gieo (mỗi lần sửa một khóa, chạy một lần; chỉ đổi khi ảnh vẫn là ảnh cũ, Thầy đã sửa tay thì để yên).
 // Thầy cho Nhật ký dùng ảnh có mặt Thầy (07/12/2026), nên bài Sơn Châu đổi sang nguyên poster.
@@ -108,8 +114,17 @@ export class CongDong {
       const k = 'gieo:' + b.khoa;
       if (this.sql.exec('SELECT v FROM cai_dat WHERE k=?', k).toArray().length) continue;
       const luc = new Date().toISOString();
-      this.sql.exec(`INSERT INTO bai (loai, tieu_de, dia_diem, tom_tat, noi_dung, anh, ghim, tac_gia, tao_luc, sua_luc)
-        VALUES (?,?,?,?,?,?,?,?,?,?)`, b.loai, b.tieu_de, b.dia_diem || '', b.tom_tat, b.noi_dung, JSON.stringify(b.anh || []), 0, 'Quý Nhơn', luc, luc);
+      const moi = this.sql.exec(`INSERT INTO bai (loai, tieu_de, dia_diem, tom_tat, noi_dung, anh, ghim, tac_gia, tao_luc, sua_luc)
+        VALUES (?,?,?,?,?,?,?,?,?,?) RETURNING id`, b.loai, b.tieu_de, b.dia_diem || '', b.tom_tat, b.noi_dung, JSON.stringify(b.anh || []), 0, 'Quý Nhơn', luc, luc).toArray()[0].id;
+      // Bài xảy ra trước bài kia: đổi id để nhật ký (xếp id giảm dần) hiện đúng thứ tự thời gian
+      const sau = b.truoc && BAI_THEM.find(x => x.khoa === b.truoc);
+      const r = sau && this.sql.exec('SELECT id FROM bai WHERE tieu_de=?', sau.tieu_de).toArray()[0];
+      if (r && r.id < moi) {
+        for (const [tu, den] of [[r.id, -1], [moi, r.id], [-1, moi]]) {
+          this.sql.exec('UPDATE bai SET id=? WHERE id=?', den, tu);
+          this.sql.exec('UPDATE dk SET bai_id=? WHERE bai_id=?', den, tu);
+        }
+      }
       this.sql.exec('INSERT INTO cai_dat (k, v) VALUES (?, ?)', k, '1');
     }
     for (const d of DOI_ANH) {
