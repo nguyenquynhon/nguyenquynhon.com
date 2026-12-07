@@ -2310,7 +2310,7 @@ dong_hanh = f'''
     vung=[('#thong-bao', '01 · Thông báo', 6.5, 62, 28.5, 7), ('#sap-dien-ra', '02 · Sắp diễn ra', 38.3, 62, 28.5, 7), ('#nhat-ky', '03 · Nhật ký hoạt động', 70, 62, 25.5, 7)],
     them='<p class="bia-tranh__dan">Không ai phải đi một mình. Thông báo, hoạt động sắp diễn ra và nhật ký những việc thầy trò đã cùng nhau làm.</p>'
          + '<p class="bia-tranh__ghi"><b>Trang Cộng đồng đã mở.</b> Nơi tôi và các học viên ghi lại những buổi học, buổi tu tập, những chuyến thiện nguyện và hoạt động đã cùng nhau đi qua.</p>')}
-<nav class="tt-nav" aria-label="Các mục Cộng Đồng"><div class="khung"><a href="#thong-bao"><span>01</span>Thông báo</a><a href="#sap-dien-ra"><span>02</span>Sắp diễn ra</a><a href="#nhat-ky"><span>03</span>Nhật ký hoạt động</a></div></nav>
+<nav class="tt-nav" aria-label="Các mục Cộng Đồng"><div class="khung"><a href="#thong-bao"><span>01</span>Thông báo</a><a href="#sap-dien-ra"><span>02</span>Sắp diễn ra</a><a href="#nhat-ky"><span>03</span>Nhật ký hoạt động</a><a href="#phung-su-tam-bao"><span>04</span>Phụng sự Tam Bảo</a></div></nav>
 <div data-cong-dong data-goc="/">
 <section class="muc cd-muc" id="thong-bao"><div class="khung">
   <p class="so-muc hien-dan"><b>01</b><i></i>Thông báo</p>
@@ -2325,6 +2325,10 @@ dong_hanh = f'''
   <div class="cd-loc hien-dan" role="group" aria-label="Lọc theo loại hoạt động"><button type="button" class="chip-loc" aria-pressed="true" data-loai="">Tất cả</button>{''.join(f'<button type="button" class="chip-loc" aria-pressed="false" data-loai="{x}">{x}</button>' for x in LOAI_HD)}</div>
   <div class="cd-luoi" data-cd-nhat-ky><p class="cd-trong">Đang tải…</p></div>
   <div class="nhom-nut" style="justify-content:center;margin-top:28px"><button class="nut vien" type="button" data-cd-them hidden>Xem thêm</button></div>
+</div></section>
+<section class="muc cd-muc dai-phu" id="phung-su-tam-bao"><div class="khung">
+  {tieu_muc('04', 'Nhật ký phụng sự Tam Bảo', 'Nhật ký phụng sự Tam Bảo', 'Những buổi chia sẻ chăm sóc sức khỏe tại các chùa, đồng hành cùng quý Tăng Ni.', lop='chu-vua', sen=False)}
+  <div class="cd-luoi" data-cd-tam-bao><p class="cd-trong">Đang tải…</p></div>
 </div></section>
 </div>
 <section class="muc dai-phu"><div class="khung">
