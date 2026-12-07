@@ -49,9 +49,15 @@ const BAI_MO_DAU = [
 const BAI_THEM = [
   { khoa: 'son-chau-2026-08', loai: 'Học tập', dia_diem: 'Chùa Sơn Châu',
     tieu_de: 'Hành trình phụng sự – Hướng dẫn chăm sóc sức khỏe thuận tự nhiên cho Phật tử tại chùa Sơn Châu (08/2026)',
-    anh: ['/assets/img/cong-dong/son-chau-2026-08-tieu-de.webp'],
+    anh: ['/assets/img/cong-dong/son-chau-2026-08-poster.webp'],
     tom_tat: 'Tháng 8/2026, tại chùa Sơn Châu, chương trình Hướng dẫn chăm sóc sức khỏe thuận tự nhiên dành cho Phật tử đã diễn ra trong không khí gần gũi, hoan hỷ và đầy ý nghĩa.',
     noi_dung: 'Tháng 8/2026, tại chùa Sơn Châu, chương trình Hướng dẫn chăm sóc sức khỏe thuận tự nhiên dành cho Phật tử đã diễn ra trong không khí gần gũi, hoan hỷ và đầy ý nghĩa.\n\nThông qua những kiến thức nền tảng của Y học cổ truyền, dưỡng sinh, vận động nhẹ nhàng, hơi thở và dinh dưỡng thuận tự nhiên, chương trình giúp quý Phật tử hiểu hơn về cơ thể, biết cách lắng nghe những thay đổi của thân tâm và chủ động chăm sóc sức khỏe mỗi ngày.\n\nĐây không chỉ là hoạt động chia sẻ kiến thức sức khỏe, mà còn là một hành trình gieo duyên lành, lan tỏa tinh thần sống tỉnh thức và biết chăm sóc chính mình.\n\nĐức Nghiêm Trí tin rằng:\n\nChăm sóc sức khỏe không chỉ là tìm cách chữa lành khi thân bệnh, mà còn là học cách hiểu mình, nuôi dưỡng thân tâm và phòng ngừa từ những điều giản dị trong đời sống.\n\nNguyện đem những kiến thức và kinh nghiệm đã học, đã hành trì chia sẻ đến cộng đồng, để mỗi người đều có thêm cơ hội sống khỏe mạnh, an vui và tỉnh thức.\n\nĐức Nghiêm Trí – Sức khỏe tỉnh thức Việt\nHiểu mình · Biết chăm sóc · Sống tỉnh thức.' },
+];
+// Sửa ảnh bài đã gieo (mỗi lần sửa một khóa, chạy một lần; chỉ đổi khi ảnh vẫn là ảnh cũ, Thầy đã sửa tay thì để yên).
+// Thầy cho Nhật ký dùng ảnh có mặt Thầy (07/12/2026), nên bài Sơn Châu đổi sang nguyên poster.
+const DOI_ANH = [
+  { khoa: 'son-chau-2026-08-poster', cu: ['/assets/img/cong-dong/son-chau-2026-08-tieu-de.webp'],
+    moi: ['/assets/img/cong-dong/son-chau-2026-08-poster.webp'] },
 ];
 export const ANH_TINH = /^\/assets\/img\/cong-dong\/[a-z0-9-]+\.(webp|jpg|png)$/;
 
@@ -104,6 +110,12 @@ export class CongDong {
       const luc = new Date().toISOString();
       this.sql.exec(`INSERT INTO bai (loai, tieu_de, dia_diem, tom_tat, noi_dung, anh, ghim, tac_gia, tao_luc, sua_luc)
         VALUES (?,?,?,?,?,?,?,?,?,?)`, b.loai, b.tieu_de, b.dia_diem || '', b.tom_tat, b.noi_dung, JSON.stringify(b.anh || []), 0, 'Quý Nhơn', luc, luc);
+      this.sql.exec('INSERT INTO cai_dat (k, v) VALUES (?, ?)', k, '1');
+    }
+    for (const d of DOI_ANH) {
+      const k = 'doi-anh:' + d.khoa;
+      if (this.sql.exec('SELECT v FROM cai_dat WHERE k=?', k).toArray().length) continue;
+      this.sql.exec('UPDATE bai SET anh=? WHERE anh=?', JSON.stringify(d.moi), JSON.stringify(d.cu));
       this.sql.exec('INSERT INTO cai_dat (k, v) VALUES (?, ?)', k, '1');
     }
   }
