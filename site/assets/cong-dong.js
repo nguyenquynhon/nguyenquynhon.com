@@ -33,15 +33,17 @@
     const oSap = document.querySelector('[data-cd-sap]');
     const oNK = document.querySelector('[data-cd-nhat-ky]');
     const nutThem = document.querySelector('[data-cd-them]');
+    const oTB3 = document.querySelector('[data-cd-tam-bao]');
+    const TAM_BAO = 'Phụng sự Tam Bảo';
+    const theBai = b => h('a', { class: 'cd-the', href: linkBai(b) }, anhBia(b),
+      h('span', { class: 'cd-the__chu' },
+        h('span', { class: 'cd-the__meta' }, h('span', { class: 'nhan' }, b.loai), b.ngay ? ngayVN(b.ngay) : '', b.dia_diem ? ' · ' + b.dia_diem : ''),
+        h('b', {}, b.tieu_de), b.tom_tat ? h('span', { class: 'cd-the__tom' }, b.tom_tat) : '', h('span', { class: 'kham-pha' }, 'Xem →')));
     let tatCa = [], homNay = '', loc = '', soHien = 9;
 
     function veNhatKy() {
-      const ds = tatCa.filter(b => !b.ghim && !sapToi(b, homNay) && (!loc || b.loai === loc));
-      oNK.replaceChildren(...(ds.length ? ds.slice(0, soHien).map(b =>
-        h('a', { class: 'cd-the', href: linkBai(b) }, anhBia(b),
-          h('span', { class: 'cd-the__chu' },
-            h('span', { class: 'cd-the__meta' }, h('span', { class: 'nhan' }, b.loai), b.ngay ? ngayVN(b.ngay) : '', b.dia_diem ? ' · ' + b.dia_diem : ''),
-            h('b', {}, b.tieu_de), b.tom_tat ? h('span', { class: 'cd-the__tom' }, b.tom_tat) : '', h('span', { class: 'kham-pha' }, 'Xem →'))))
+      const ds = tatCa.filter(b => !b.ghim && !sapToi(b, homNay) && b.loai !== TAM_BAO && (!loc || b.loai === loc));
+      oNK.replaceChildren(...(ds.length ? ds.slice(0, soHien).map(theBai)
         : [h('p', { class: 'cd-trong' }, loc ? `Chưa có bài ${loc.toLowerCase()}.` : 'Chưa có bài.')]));
       nutThem.hidden = ds.length <= soHien;
     }
@@ -66,8 +68,12 @@
       }) : [h('p', { class: 'cd-trong' }, 'Chưa có lịch hoạt động mới. ',
         h('a', { href: `${goc}dang-ky/` }, 'Đăng ký thành viên'), ' để được báo khi có lịch.')]));
       veNhatKy();
+      if (oTB3) {
+        const tb3 = tatCa.filter(b => !b.ghim && !sapToi(b, homNay) && b.loai === TAM_BAO);
+        oTB3.replaceChildren(...(tb3.length ? tb3.map(theBai) : [h('p', { class: 'cd-trong' }, 'Chưa có bài.')]));
+      }
     }).catch(() => {
-      [oTB, oSap, oNK].forEach(o => o.replaceChildren(h('p', { class: 'cd-trong' }, 'Chưa tải được bài. Xin tải lại trang sau ít phút.')));
+      [oTB, oSap, oNK, oTB3].filter(Boolean).forEach(o => o.replaceChildren(h('p', { class: 'cd-trong' }, 'Chưa tải được bài. Xin tải lại trang sau ít phút.')));
     });
 
     document.querySelectorAll('.chip-loc').forEach(n => n.addEventListener('click', () => {
