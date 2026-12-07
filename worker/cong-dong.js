@@ -48,7 +48,7 @@ const BAI_MO_DAU = [
 // Bài thêm sau (mỗi bài có khóa riêng, gieo đúng một lần; Thầy sửa hay xóa trong trang quản trị thì không gieo lại).
 // Ảnh dạng '/assets/img/cong-dong/…' là ảnh tĩnh nằm trong site/, không qua bảng anh.
 const BAI_THEM = [
-  { khoa: 'son-chau-2026-08', loai: 'Học tập', dia_diem: 'Chùa Sơn Châu',
+  { khoa: 'son-chau-2026-08', loai: 'Phụng sự Tam Bảo', dia_diem: 'Chùa Sơn Châu',
     tieu_de: 'Hành trình phụng sự – Hướng dẫn chăm sóc sức khỏe thuận tự nhiên cho Phật tử tại chùa Sơn Châu (08/2026)',
     anh: ['/assets/img/cong-dong/son-chau-2026-08-poster.webp'],
     tom_tat: 'Tháng 8/2026, tại chùa Sơn Châu, chương trình Hướng dẫn chăm sóc sức khỏe thuận tự nhiên dành cho Phật tử đã diễn ra trong không khí gần gũi, hoan hỷ và đầy ý nghĩa.',
@@ -59,8 +59,8 @@ const BAI_THEM = [
     anh: ['/assets/img/cong-dong/tinh-nghiem-2026-poster.webp'],
     tom_tat: 'Trong mùa An cư Kiết hạ năm 2026, Đức Nghiêm Trí có duyên lành được đồng hành, chia sẻ kiến thức chăm sóc sức khỏe tự nhiên cùng quý Ni tại chùa Tịnh Nghiêm.',
     noi_dung: "Trong mùa An cư Kiết hạ năm 2026, Đức Nghiêm Trí có duyên lành được đồng hành, chia sẻ kiến thức chăm sóc sức khỏe tự nhiên cùng quý Ni tại chùa Tịnh Nghiêm.\n\nChương trình là dịp để cùng nhau tìm hiểu về cơ thể, phương pháp chăm sóc sức khỏe theo Y học cổ truyền, dưỡng sinh, vận động phù hợp, hơi thở và dinh dưỡng thuận tự nhiên.\n\nĐối với người xuất gia, sức khỏe thân thể cũng là một điều kiện cần thiết để duy trì đời sống tu học, hành trì và phụng sự. Biết chăm sóc thân đúng cách chính là góp phần gìn giữ sức khỏe, nuôi dưỡng sự an ổn và tạo điều kiện thuận lợi cho con đường tu tập lâu dài.\n\nVới Đức Nghiêm Trí, mỗi buổi chia sẻ không đơn thuần là một hoạt động đào tạo kiến thức, mà còn là một cơ hội gieo duyên lành, học hỏi và phụng sự trong tinh thần khiêm cung.\n\nNguyện đem những kiến thức và kinh nghiệm đã học, đã hành chia sẻ đến cộng đồng; góp một phần nhỏ vào hành trình chăm sóc sức khỏe thân tâm cho những người đang ngày đêm gìn giữ và lan tỏa những giá trị tốt đẹp của đời sống tỉnh thức.\n\nMột chút duyên lành – Một chút hiểu biết – Một chút phụng sự.\n\nNguyện hồi hướng tất cả thiện lành đến Tam Bảo, quý Ni và đại chúng. Mong quý vị luôn thân tâm an lạc, đạo nghiệp tinh chuyên.\n\nĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT\n\nHiểu mình · Biết chăm sóc · Sống tỉnh thức." },
-  // Chùa Viên Quang 10/2026, cho Phật tử: cùng nhóm nhật ký hoạt động với Sơn Châu, mới nhất nên đứng đầu.
-  { khoa: 'vien-quang-2026-10', loai: 'Học tập', dia_diem: 'Chùa Viên Quang',
+  // Chùa Viên Quang 10/2026 (Thầy 07/12: Sơn Châu và Viên Quang cũng vào nhóm Phụng sự Tam Bảo).
+  { khoa: 'vien-quang-2026-10', loai: 'Phụng sự Tam Bảo', dia_diem: 'Chùa Viên Quang',
     tieu_de: 'Nhật ký phụng sự – Hướng dẫn chăm sóc sức khỏe thuận tự nhiên cho Phật tử tại chùa Viên Quang (10/2026)',
     anh: ['/assets/img/cong-dong/vien-quang-2026-10-poster.webp'],
     tom_tat: 'Tháng 10/2026, Đức Nghiêm Trí có duyên lành được gặp gỡ, chia sẻ và hướng dẫn kiến thức chăm sóc sức khỏe thuận tự nhiên cho quý Phật tử tại chùa Viên Quang.',
@@ -74,6 +74,10 @@ const DOI_ANH = [
 ];
 // Đổi loại bài đã gieo (một lần mỗi khóa; Thầy đã sửa tay thì để yên).
 const DOI_LOAI = [
+  { khoa: 'son-chau-tam-bao', tu: 'Học tập', den: 'Phụng sự Tam Bảo',
+    tieu_de: 'Hành trình phụng sự – Hướng dẫn chăm sóc sức khỏe thuận tự nhiên cho Phật tử tại chùa Sơn Châu (08/2026)' },
+  { khoa: 'vien-quang-tam-bao', tu: 'Học tập', den: 'Phụng sự Tam Bảo',
+    tieu_de: 'Nhật ký phụng sự – Hướng dẫn chăm sóc sức khỏe thuận tự nhiên cho Phật tử tại chùa Viên Quang (10/2026)' },
   { khoa: 'tinh-nghiem-tam-bao', tu: 'Tu tập', den: 'Phụng sự Tam Bảo',
     tieu_de: 'Nhật ký phụng sự – Chăm sóc sức khỏe tự nhiên cho chư Ni mùa An cư Kiết hạ tại chùa Tịnh Nghiêm (2026)' },
 ];
