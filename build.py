@@ -529,6 +529,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
     <p class="loi-tho">Ngồi thẳng, thả lỏng vai.</p>
     <p class="dem">Hít vào 4 giây, thở ra 6 giây, 6 nhịp.</p>
     <button class="nut" data-bat-dau>Bắt đầu</button>
+    <a class="hop__tiep" href="{goc}tinh-thuc/den-minh-tam.html#tu-soi-tam" data-tiep-soi hidden>Tiếp tục: Tự soi tâm →</a>
   </div>
 </div>
 {BANG_TIN if ten == 'index.html' else ''}
@@ -1725,6 +1726,39 @@ TDMT_BUOC = ['Dừng lại trong một không gian yên tĩnh.', 'Ngồi thoải
 TDMT_HOI = ['Hôm nay tôi đã thực sự hiểu mình chưa?', 'Tôi đang sống bằng sự nhận biết hay chỉ phản ứng theo thói quen?',
             'Có điều gì tôi cần nhìn lại thay vì tiếp tục đổ lỗi cho hoàn cảnh?']
 
+# Tự soi tâm (Thầy gửi 07/12/2026, nguyên văn): 5 thẻ hiện lần lượt, người đọc tự trả lời trong lòng, không nhập liệu, không đăng nhập.
+# Mỗi câu tách (câu hỏi chính, phần gợi suy ngẫm). JS: [data-tu-soi] trong main.js. Không có JS thì 5 thẻ hiện thành danh sách.
+TSM_HOI = [('Thân tôi hôm nay thế nào?', 'Tôi có đang lắng nghe những tín hiệu của cơ thể, hay vẫn mải miết sống mà quên chăm sóc chính mình?'),
+           ('Tâm tôi đang an hay động?', 'Điều gì đang hiện diện trong tôi: bình an, lo lắng, giận hờn hay bất an? Tôi có đủ lặng để nhận biết mà không phán xét?'),
+           ('Tôi đang nuôi dưỡng tâm mình bằng điều gì?', 'Những suy nghĩ, lời nói và cảm xúc hôm nay đang giúp tôi khỏe mạnh hơn hay khiến thân tâm thêm mỏi mệt?'),
+           ('Tôi đã sống tỉnh thức trong cách ăn, cách thở và cách hành xử chưa?', 'Hay vẫn đang để những thói quen vô thức dẫn dắt đời sống?'),
+           ('Ngày mai, tôi có thể thay đổi một điều nhỏ nào để sống khỏe và an lành hơn?', 'Một hơi thở chánh niệm, một bữa ăn điều độ, một lời nói hiền hòa hay một chút vận động cho thân thể?')]
+TSM_NHAN = ['Chăm sóc sức khỏe không chỉ là chăm sóc thân thể, mà còn là học cách hiểu tâm mình, nuôi dưỡng trí sáng và điều chỉnh từng thói quen trong đời sống.',
+            'Mỗi ngày dành một phút nhìn lại chính mình.<br>Hiểu mình hơn một chút, chăm sóc mình tốt hơn một chút.']
+
+
+def tu_soi_tam(goc='../'):
+    n = len(TSM_HOI)
+    the = ''.join(f'<li class="tsm__the" id="soi-{i}" aria-label="Câu {i} trên {n}"><span class="tsm__so">{i:02d}<i>/ 0{n}</i></span>'
+                  f'<p class="tsm__hoi">{h}</p><p class="tsm__goi">{g}</p></li>' for i, (h, g) in enumerate(TSM_HOI, 1))
+    the += (f'<li class="tsm__the tsm__the--ket" id="soi-loi-nhan" aria-label="Lời nhắn cuối"><img class="tsm__hoa" src="{goc}assets/hoi-tho-tinh-thuc-96.png" alt="" width="56" height="56" loading="lazy">'
+            f'<span class="tsm__so tsm__so--chu">Lời nhắn</span>{"".join(f"<p>{x}</p>" for x in TSM_NHAN)}'
+            '<div class="tsm__cuoi"><button type="button" class="nut vien" data-tsm-lai hidden>Soi lại từ đầu</button>'
+            '<a href="#" class="nut" data-mo-tho>1 phút tĩnh tâm</a></div></li>')
+    cham = ''.join(f'<button type="button" class="tsm__cham" data-tsm-di="{i}" aria-label="{"Lời nhắn cuối" if i == n else f"Câu {i + 1}"}"></button>' for i in range(n + 1))
+    return f'''<div class="tsm hien-dan" id="tu-soi-tam" data-tu-soi>
+  <img class="tsm__logo" src="{goc}assets/hoi-tho-tinh-thuc-96.png" alt="" width="48" height="48" loading="lazy">
+  <h3 class="tsm__ten">Tự soi tâm</h3>
+  <p class="tsm__phu">Phút tĩnh thức – Trở về chăm sóc chính mình</p>
+  <p class="tsm__dan">Năm câu hỏi hiện lần lượt. Đọc chậm, dừng lại và tự trả lời trong lòng. Không cần ghi lại, không cần đăng nhập.</p>
+  <ol class="tsm__ds" aria-live="polite">{the}</ol>
+  <div class="tsm__dieu" hidden>
+    <button type="button" class="tsm__lui" data-tsm-lui aria-label="Câu trước">←</button>
+    <div class="tsm__chams">{cham}</div>
+    <button type="button" class="nut tsm__toi" data-tsm-toi>Câu tiếp</button>
+  </div>
+</div>'''
+
 # Tranh "Thực hành Thắp Đèn Minh Tâm – 5 bước" (Thầy gửi 06/12/2026): mỗi bước, hình giữa và dải dưới là nút nhảy tới nội dung trong trang.
 # Đã đổi logo cũ + dòng thiếu dấu và hoa sen dưới người ngồi thiền sang hoa hướng dương (anh-goc/bia/sua_chu_minh_tam.py).
 TDMT_O = [('#buoc-1', 'Bước 1 · Dừng lại', 33.4, 25.5, 33.4, 14), ('#buoc-2', 'Bước 2 · Thư giãn – Nhận biết', 64, 40.3, 33.4, 18.6),
@@ -1760,6 +1794,7 @@ def thap_den_mt():
   {tieu_muc('·', 'Câu hỏi tự vấn', 'Câu hỏi tự vấn', lop='chu-vua', sen=False)}
   <ul class="tt-hoi-ds hien-dan">{''.join(f'<li>{x}</li>' for x in TDMT_HOI)}</ul>
   <div class="cc-trich hien-dan"><p>Thắp một ngọn đèn không làm thế giới hết bóng tối. Nhưng nó giúp ta nhìn rõ hơn con đường mình đang đi.</p><cite>THÔNG ĐIỆP MINH TÂM</cite></div>
+  {tu_soi_tam()}
   <div class="tt-an-toan hien-dan" id="dong-gop-minh-tam"><b>Đóng góp tùy tâm</b><p>Thực hành Thắp đèn Minh Tâm là bằng sự đóng góp tuỳ tâm để duy trì trang web - chương trình phụng sự cộng đồng ĐỨC NGHIÊM TRÍ.</p><div class="mt-tk">
     <img class="mt-tk__qr" src="../assets/img/minh-tam-vietqr.svg" alt="Mã VietQR tài khoản MB Bank 34175117686688, Nguyen Quy Nhon, nội dung Thap den Minh Tam" width="264" height="264" loading="lazy">
     <dl class="mt-tk__ds">

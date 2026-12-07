@@ -66,6 +66,7 @@ function chayVongTho(khung) {
       loi.textContent = 'Cảm ơn bạn đã dừng lại.';
       dem.textContent = 'Mang nhịp thở này theo bạn vào phần còn lại của ngày.';
       if (nut) { nut.textContent = 'Thở thêm một phút'; nut.hidden = false; }
+      const tiep = khung.querySelector('[data-tiep-soi]'); if (tiep) tiep.hidden = false;
       return;
     }
     nhip++;
@@ -74,7 +75,7 @@ function chayVongTho(khung) {
     hen.push(setTimeout(() => { vong.classList.remove('hit'); vong.classList.add('tha'); loi.textContent = 'Thở ra…'; vaoPha('tha'); }, 4000));
     hen.push(setTimeout(motNhip, 10000));
   };
-  if (nut) nut.addEventListener('click', () => { xoaHen(); nhip = 0; nut.hidden = true; dangTho = true; amRieng('tho'); motNhip(); });
+  if (nut) nut.addEventListener('click', () => { const tiep = khung.querySelector('[data-tiep-soi]'); if (tiep) tiep.hidden = true; xoaHen(); nhip = 0; nut.hidden = true; dangTho = true; amRieng('tho'); motNhip(); });
   return dung;
 }
 document.querySelectorAll('[data-vong-tho]').forEach((k) => chayVongTho(k));
@@ -88,8 +89,52 @@ if (hop) {
   }));
   const dong = () => { dung(); hop.classList.remove('mo-ra'); const n = hop.querySelector('[data-bat-dau]'); n.hidden = false; n.textContent = 'Bắt đầu'; };
   hop.querySelector('.dong').addEventListener('click', dong);
+  /* "Tiếp tục: Tự soi tâm": đang ở trang Đèn Minh Tâm thì chỉ đóng hộp và cuộn tới thẻ */
+  const tiepSoi = hop.querySelector('[data-tiep-soi]');
+  if (tiepSoi) tiepSoi.addEventListener('click', (e) => {
+    if (document.getElementById('tu-soi-tam')) { e.preventDefault(); dong(); document.getElementById('tu-soi-tam').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') dong(); });
 }
+
+/* Tự soi tâm: 5 thẻ câu hỏi + lời nhắn cuối, hiện lần lượt. Không lưu gì, không nhập liệu. */
+document.querySelectorAll('[data-tu-soi]').forEach((k) => {
+  const the = [...k.querySelectorAll('.tsm__the')];
+  const dieu = k.querySelector('.tsm__dieu');
+  const lui = k.querySelector('[data-tsm-lui]');
+  const toi = k.querySelector('[data-tsm-toi]');
+  const cham = [...k.querySelectorAll('[data-tsm-di]')];
+  const lai = k.querySelector('[data-tsm-lai]');
+  const cuoi = the.length - 1;
+  let nay = 0;
+  k.classList.add('tsm--js'); dieu.hidden = false; if (lai) lai.hidden = false;
+  const den = (i, cuon) => {
+    nay = Math.max(0, Math.min(cuoi, i));
+    the.forEach((t, j) => { t.classList.toggle('dang', j === nay); t.setAttribute('aria-hidden', j === nay ? 'false' : 'true'); });
+    cham.forEach((c, j) => { c.classList.toggle('dang', j === nay); c.classList.toggle('qua', j < nay); c.setAttribute('aria-current', j === nay ? 'step' : 'false'); });
+    lui.disabled = nay === 0;
+    toi.classList.toggle('an', nay === cuoi); toi.tabIndex = nay === cuoi ? -1 : 0;
+    toi.textContent = nay === cuoi - 1 ? 'Lời nhắn cuối' : 'Câu tiếp';
+    if (cuon) k.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+  toi.addEventListener('click', () => den(nay + 1));
+  lui.addEventListener('click', () => den(nay - 1));
+  cham.forEach((c) => c.addEventListener('click', () => den(+c.dataset.tsmDi)));
+  if (lai) lai.addEventListener('click', () => { den(0, true); toi.focus(); });
+  k.addEventListener('keydown', (e) => {
+    if (e.target.closest('input,textarea')) return;
+    if (e.key === 'ArrowRight') { den(nay + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { den(nay - 1); e.preventDefault(); }
+  });
+  /* Vuốt ngang trên điện thoại */
+  let x0 = null;
+  k.querySelector('.tsm__ds').addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  k.querySelector('.tsm__ds').addEventListener('touchend', (e) => {
+    if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(d) > 50) den(nay + (d < 0 ? 1 : -1));
+  });
+  den(0);
+});
 
 /* Biểu mẫu đăng ký */
 document.querySelectorAll('form[data-dang-ky]').forEach((f) => {
@@ -185,7 +230,7 @@ function nhan(chu) {
 /* ===== Thắp đèn tâm: giữ 4 giây (một hơi thở vào) ===== */
 {
   const vung = document.getElementById('thap-den');
-  if (vung) {
+  if (vung && vung.querySelector('[data-thap-den]')) { /* trang Đèn Minh Tâm cũng có #thap-den (bài viết), không có nút thắp */
     const nut = vung.querySelector('[data-thap-den]');
     const vong = vung.querySelector('.tien-do');
     const mt = vung.querySelector('.mat-troi');
