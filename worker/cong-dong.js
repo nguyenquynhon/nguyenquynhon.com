@@ -44,6 +44,17 @@ const BAI_MO_DAU = [
     noi_dung: 'Workshop Sức khỏe Tự nhiên đã được tổ chức tại Pleiku và Đà Nẵng.\n\nĐây là những buổi gặp gỡ để cùng nhau tìm hiểu cách chăm sóc sức khỏe thuận tự nhiên: ăn uống, vận động, nghỉ ngơi và lắng nghe cơ thể mình.' },
 ];
 
+// Bài thêm sau (mỗi bài có khóa riêng, gieo đúng một lần; Thầy sửa hay xóa trong trang quản trị thì không gieo lại).
+// Ảnh dạng '/assets/img/cong-dong/…' là ảnh tĩnh nằm trong site/, không qua bảng anh.
+const BAI_THEM = [
+  { khoa: 'son-chau-2026-08', loai: 'Học tập', dia_diem: 'Chùa Sơn Châu',
+    tieu_de: 'Hành trình phụng sự – Hướng dẫn chăm sóc sức khỏe thuận tự nhiên cho Phật tử tại chùa Sơn Châu (08/2026)',
+    anh: ['/assets/img/cong-dong/son-chau-2026-08-tieu-de.webp'],
+    tom_tat: 'Tháng 8/2026, tại chùa Sơn Châu, chương trình Hướng dẫn chăm sóc sức khỏe thuận tự nhiên dành cho Phật tử đã diễn ra trong không khí gần gũi, hoan hỷ và đầy ý nghĩa.',
+    noi_dung: 'Tháng 8/2026, tại chùa Sơn Châu, chương trình Hướng dẫn chăm sóc sức khỏe thuận tự nhiên dành cho Phật tử đã diễn ra trong không khí gần gũi, hoan hỷ và đầy ý nghĩa.\n\nThông qua những kiến thức nền tảng của Y học cổ truyền, dưỡng sinh, vận động nhẹ nhàng, hơi thở và dinh dưỡng thuận tự nhiên, chương trình giúp quý Phật tử hiểu hơn về cơ thể, biết cách lắng nghe những thay đổi của thân tâm và chủ động chăm sóc sức khỏe mỗi ngày.\n\nĐây không chỉ là hoạt động chia sẻ kiến thức sức khỏe, mà còn là một hành trình gieo duyên lành, lan tỏa tinh thần sống tỉnh thức và biết chăm sóc chính mình.\n\nĐức Nghiêm Trí tin rằng:\n\nChăm sóc sức khỏe không chỉ là tìm cách chữa lành khi thân bệnh, mà còn là học cách hiểu mình, nuôi dưỡng thân tâm và phòng ngừa từ những điều giản dị trong đời sống.\n\nNguyện đem những kiến thức và kinh nghiệm đã học, đã hành trì chia sẻ đến cộng đồng, để mỗi người đều có thêm cơ hội sống khỏe mạnh, an vui và tỉnh thức.\n\nĐức Nghiêm Trí – Sức khỏe tỉnh thức Việt\nHiểu mình · Biết chăm sóc · Sống tỉnh thức.' },
+];
+export const ANH_TINH = /^\/assets\/img\/cong-dong\/[a-z0-9-]+\.(webp|jpg|png)$/;
+
 const json = (o, s = 200, them = {}) => new Response(JSON.stringify(o), {
   status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...them },
 });
@@ -86,6 +97,14 @@ export class CongDong {
           VALUES (?,?,?,?,?,?,?,?,?)`, b.loai, b.tieu_de, b.dia_diem || '', b.tom_tat, b.noi_dung, b.ghim || 0, 'Quý Nhơn', luc, luc);
       }
       this.sql.exec("INSERT INTO cai_dat (k, v) VALUES ('da_gieo', '1')");
+    }
+    for (const b of BAI_THEM) {
+      const k = 'gieo:' + b.khoa;
+      if (this.sql.exec('SELECT v FROM cai_dat WHERE k=?', k).toArray().length) continue;
+      const luc = new Date().toISOString();
+      this.sql.exec(`INSERT INTO bai (loai, tieu_de, dia_diem, tom_tat, noi_dung, anh, ghim, tac_gia, tao_luc, sua_luc)
+        VALUES (?,?,?,?,?,?,?,?,?,?)`, b.loai, b.tieu_de, b.dia_diem || '', b.tom_tat, b.noi_dung, JSON.stringify(b.anh || []), 0, 'Quý Nhơn', luc, luc);
+      this.sql.exec('INSERT INTO cai_dat (k, v) VALUES (?, ?)', k, '1');
     }
   }
 
@@ -195,7 +214,7 @@ export class CongDong {
           loai: LOAI.includes(d.loai) ? d.loai : '', tieu_de: chu(d.tieu_de, 160),
           ngay: /^\d{4}-\d{2}-\d{2}$/.test(d.ngay || '') ? d.ngay : '', gio: chu(d.gio, 60), dia_diem: chu(d.dia_diem, 120),
           tom_tat: chu(d.tom_tat, 400), noi_dung: chu(d.noi_dung, 20000),
-          anh: (Array.isArray(d.anh) ? d.anh : []).filter(x => /^[0-9a-f]{32}$/.test(x)).slice(0, ANH_MOI_BAI),
+          anh: (Array.isArray(d.anh) ? d.anh : []).filter(x => /^[0-9a-f]{32}$/.test(x) || ANH_TINH.test(x)).slice(0, ANH_MOI_BAI),
           ghim: d.ghim ? 1 : 0, dang_ky: d.dang_ky ? 1 : 0, trang_thai: d.trang_thai === 'an' ? 'an' : 'dang',
         };
         if (!b.loai || !b.tieu_de) return loi('Xin chọn loại hoạt động và ghi tiêu đề.');

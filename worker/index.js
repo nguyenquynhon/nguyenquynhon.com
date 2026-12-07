@@ -122,7 +122,7 @@ async function trangBai(req, env, url) {
     .on('meta[property="og:description"]', new DatThuocTinh(moTa))
     .on('meta[property="og:url"]', new DatThuocTinh(dauUrl))
     .on('link[rel="canonical"]', new DatHref(dauUrl));
-  if (bai.anh && bai.anh.length) rw = rw.on('meta[property="og:image"]', new DatThuocTinh(`${url.origin}/api/cong-dong/anh/${bai.anh[0]}`));
+  if (bai.anh && bai.anh.length) rw = rw.on('meta[property="og:image"]', new DatThuocTinh(bai.anh[0].startsWith('/') ? url.origin + bai.anh[0] : `${url.origin}/api/cong-dong/anh/${bai.anh[0]}`));
   return rw.transform(trang);
 }
 
