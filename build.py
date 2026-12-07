@@ -2327,7 +2327,7 @@ dong_hanh = f'''
   <div class="nhom-nut" style="justify-content:center;margin-top:28px"><button class="nut vien" type="button" data-cd-them hidden>Xem thêm</button></div>
 </div></section>
 <section class="muc cd-muc dai-phu" id="phung-su-tam-bao"><div class="khung">
-  {tieu_muc('04', 'Nhật ký phụng sự Tam Bảo', 'Nhật ký phụng sự Tam Bảo', 'Những buổi chia sẻ chăm sóc sức khỏe tại các chùa, đồng hành cùng quý Tăng Ni.', lop='chu-vua', sen=False)}
+  {tieu_muc('04', 'Nhật ký phụng sự Tam Bảo', 'Nhật ký phụng sự Tam Bảo', 'Những buổi chia sẻ chăm sóc sức khỏe tại các chùa, đồng hành cùng quý Tăng Ni và Phật tử.', lop='chu-vua', sen=False)}
   <div class="cd-luoi" data-cd-tam-bao><p class="cd-trong">Đang tải…</p></div>
 </div></section>
 </div>
