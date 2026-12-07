@@ -109,7 +109,7 @@
   }
   function veAnh() {
     oAnh.replaceChildren(...anh.map((id, i) => h('figure', {},
-      h('img', { src: `/api/cong-dong/anh/${id}`, alt: '' }),
+      h('img', { src: id.startsWith('/') ? id : `/api/cong-dong/anh/${id}`, alt: '' }),
       h('figcaption', {}, i === 0 ? h('span', { class: 'nhan' }, 'Ảnh bìa') : h('button', { type: 'button', onclick: () => { anh.unshift(anh.splice(i, 1)[0]); veAnh(); } }, 'Làm ảnh bìa'),
         h('button', { type: 'button', onclick: () => { anh.splice(i, 1); veAnh(); } }, 'Bỏ')))));
   }

@@ -16,7 +16,7 @@
   }
   function ngayVN(s) { if (!s) return ''; const [y, m, d] = s.split('-'); return `${d}/${m}/${y}`; }
   function thu(s) { const [y, m, d] = s.split('-').map(Number); return THU[new Date(y, m - 1, d).getDay()]; }
-  const anh = id => `${API}anh/${id}`;
+  const anh = id => id.startsWith('/') ? id : `${API}anh/${id}`;
   const linkBai = b => `${goc}cong-dong/bai?id=${b.id}`;
   const sapToi = (b, homNay) => b.ngay && b.ngay >= homNay;
 
