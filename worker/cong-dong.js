@@ -65,6 +65,13 @@ const BAI_THEM = [
     anh: ['/assets/img/cong-dong/vien-quang-2026-10-poster.webp'],
     tom_tat: 'Tháng 10/2026, Đức Nghiêm Trí có duyên lành được gặp gỡ, chia sẻ và hướng dẫn kiến thức chăm sóc sức khỏe thuận tự nhiên cho quý Phật tử tại chùa Viên Quang.',
     noi_dung: "Tháng 10/2026, Đức Nghiêm Trí có duyên lành được gặp gỡ, chia sẻ và hướng dẫn kiến thức chăm sóc sức khỏe thuận tự nhiên cho quý Phật tử tại chùa Viên Quang.\n\nTrong chương trình, Thầy Nhơn đã chia sẻ những kiến thức và phương pháp chăm sóc sức khỏe dựa trên nền tảng Y học cổ truyền, kết hợp vận động dưỡng sinh, hơi thở và những thực hành tự chăm sóc cơ thể trong đời sống hằng ngày.\n\nKhông chỉ dừng lại ở việc truyền đạt kiến thức, chương trình còn dành thời gian hướng dẫn thực hành, giúp quý Phật tử hiểu hơn về cơ thể, nhận biết những dấu hiệu cần quan tâm và chủ động chăm sóc sức khỏe phù hợp với điều kiện của bản thân.\n\nĐối với Đức Nghiêm Trí, chăm sóc sức khỏe không đơn thuần là tìm cách khắc phục bệnh tật khi đã xuất hiện, mà quan trọng hơn là xây dựng nhận thức đúng, nuôi dưỡng thói quen sống lành mạnh và biết trân trọng thân thể mình.\n\nMột cơ thể được chăm sóc đúng cách sẽ tạo thêm điều kiện thuận lợi để mỗi người học tập, tu dưỡng, hành trì và phụng sự cuộc đời.\n\nMỗi chuyến đi, mỗi buổi chia sẻ tại đạo tràng đều là một cơ hội gieo duyên lành. Người chia sẻ có dịp trao đi những điều mình đã học hỏi và thực hành; người tiếp nhận có thêm kiến thức để tự chăm sóc bản thân và gia đình.\n\nNguyện cho những hạt giống hiểu biết được tiếp tục nuôi dưỡng, để sức khỏe không còn là điều chỉ được quan tâm khi đau bệnh, mà trở thành một phần của đời sống tỉnh thức mỗi ngày.\n\nXin tri ân nhân duyên tại chùa Viên Quang và quý Phật tử đã cùng tham dự, lắng nghe và thực hành.\n\nNguyện đem chút kiến thức nhỏ bé này làm phương tiện phụng sự, góp phần lan tỏa tinh thần chăm sóc sức khỏe tự nhiên đến cộng đồng.\n\nĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT\n\nHiểu mình · Biết chăm sóc · Sống tỉnh thức." },
+  // Lễ bổ nhiệm Trụ trì chùa Phước Điền (poster ghi khoảng tháng 5/2026), sớm nhất nhóm Tam Bảo nên xếp dưới cùng.
+  { khoa: 'phuoc-dien-2026', truoc: ['tinh-nghiem-2026', 'son-chau-2026-08', 'vien-quang-2026-10'], loai: 'Phụng sự Tam Bảo',
+    dia_diem: 'Chùa Phước Điền · TP. Quảng Ngãi',
+    tieu_de: 'Một nhân duyên phụng sự tại Chùa Phước Điền – TP. Quảng Ngãi',
+    anh: ['/assets/img/cong-dong/phuoc-dien-2026-poster.webp'],
+    tom_tat: 'Nhân dịp Lễ công bố và trao quyết định bổ nhiệm Trụ trì chùa Phước Điền năm 2026, Đức Nghiêm Trí có duyên đồng hành cùng Ban Tổ chức trong công tác hỗ trợ nhân sự y tế.',
+    noi_dung: "Nhân dịp Lễ công bố và trao quyết định bổ nhiệm Trụ trì chùa Phước Điền năm 2026, Đức Nghiêm Trí có duyên đồng hành cùng Ban Tổ chức trong công tác hỗ trợ nhân sự y tế, góp phần bảo đảm an toàn sức khỏe cho đại chúng trong suốt thời gian diễn ra buổi lễ.\n\nMột việc làm nhỏ, một tấm lòng phụng sự. Nguyện góp chút sức mình trong tinh thần trách nhiệm, khiêm cung và thành kính hướng về Tam Bảo.\n\nPhụng sự bằng tâm chân thành – Trao đi bằng sự tận tâm." },
 ];
 // Sửa ảnh bài đã gieo (mỗi lần sửa một khóa, chạy một lần; chỉ đổi khi ảnh vẫn là ảnh cũ, Thầy đã sửa tay thì để yên).
 // Thầy cho Nhật ký dùng ảnh có mặt Thầy (07/12/2026), nên bài Sơn Châu đổi sang nguyên poster.
@@ -132,14 +139,16 @@ export class CongDong {
       const luc = new Date().toISOString();
       const moi = this.sql.exec(`INSERT INTO bai (loai, tieu_de, dia_diem, tom_tat, noi_dung, anh, ghim, tac_gia, tao_luc, sua_luc)
         VALUES (?,?,?,?,?,?,?,?,?,?) RETURNING id`, b.loai, b.tieu_de, b.dia_diem || '', b.tom_tat, b.noi_dung, JSON.stringify(b.anh || []), 0, 'Quý Nhơn', luc, luc).toArray()[0].id;
-      // Bài xảy ra trước bài kia: đổi id để nhật ký (xếp id giảm dần) hiện đúng thứ tự thời gian
-      const sau = b.truoc && BAI_THEM.find(x => x.khoa === b.truoc);
-      const r = sau && this.sql.exec('SELECT id FROM bai WHERE tieu_de=?', sau.tieu_de).toArray()[0];
-      if (r && r.id < moi) {
-        for (const [tu, den] of [[r.id, -1], [moi, r.id], [-1, moi]]) {
-          this.sql.exec('UPDATE bai SET id=? WHERE id=?', den, tu);
-          this.sql.exec('UPDATE dk SET bai_id=? WHERE bai_id=?', den, tu);
-        }
+      // Bài xảy ra trước các bài trong 'truoc': xoay id để nhật ký (xếp id giảm dần) hiện đúng thứ tự thời gian.
+      // Bài mới nhận id nhỏ nhất trong nhóm, các bài kia mỗi bài lên một nấc, giữ nguyên thứ tự giữa chúng.
+      const ds = [].concat(b.truoc || []).map(kh => BAI_THEM.find(x => x.khoa === kh)).filter(Boolean)
+        .map(x => this.sql.exec('SELECT id FROM bai WHERE tieu_de=?', x.tieu_de).toArray()[0]).filter(r => r && r.id < moi)
+        .map(r => r.id).sort((a, c) => a - c);
+      if (ds.length) {
+        const cu = [...ds, moi];
+        const moiDen = new Map(); cu.forEach((id, i) => moiDen.set(id, i === cu.length - 1 ? ds[0] : cu[i + 1]));
+        cu.forEach(id => { this.sql.exec('UPDATE bai SET id=? WHERE id=?', -id, id); this.sql.exec('UPDATE dk SET bai_id=? WHERE bai_id=?', -id, id); });
+        cu.forEach(id => { this.sql.exec('UPDATE bai SET id=? WHERE id=?', moiDen.get(id), -id); this.sql.exec('UPDATE dk SET bai_id=? WHERE bai_id=?', moiDen.get(id), -id); });
       }
       this.sql.exec('INSERT INTO cai_dat (k, v) VALUES (?, ?)', k, '1');
     }
