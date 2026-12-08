@@ -2727,7 +2727,7 @@ HOC_VIEN = [('Cộng đồng miễn phí', 'Bảng tin, hỏi đáp, chia sẻ k
 # Cộng đồng bản gọn (Thầy chốt 03/12/2026 22:24): chỉ thông báo, hoạt động sắp diễn ra và nhật ký hoạt động.
 # Bài lấy từ /api/cong-dong/bai (worker/cong-dong.js), vẽ bằng assets/cong-dong.js. Thầy và 2 trợ lý đăng ở quan-tri.html.
 # Đạo tràng, Sách, Sản phẩm chuyển sang trang Đào tạo (Thầy dặn).
-LOAI_HD = ['Học tập', 'Giao lưu', 'Tu tập', 'Ngoại khóa', 'Thiện nguyện', 'Hành pháp']
+LOAI_HD = ['Học tập', 'Workshop', 'Giao lưu', 'Tu tập', 'Ngoại khóa', 'Thiện nguyện', 'Hành pháp']
 
 dong_hanh = f'''
 {bia_tranh('cong-dong', 'Tranh Cộng Đồng: thầy trò ngồi thành vòng tròn quanh ngọn đèn hoa sen trên sân gỗ giữa núi rừng lúc hoàng hôn', 'Cộng Đồng',
@@ -2745,7 +2745,7 @@ dong_hanh = f'''
   <div class="cd-sap" data-cd-sap><p class="cd-trong">Đang tải…</p></div>
 </div></section>
 <section class="muc cd-muc" id="nhat-ky"><div class="khung">
-  {tieu_muc('03', 'Nhật ký hoạt động', 'Những việc đã cùng nhau làm', 'Học tập, giao lưu, tu tập, sinh hoạt ngoại khóa, thiện nguyện và hành pháp.', lop='chu-vua', sen=False)}
+  {tieu_muc('03', 'Nhật ký hoạt động', 'Những việc đã cùng nhau làm', 'Học tập, workshop, giao lưu, tu tập, sinh hoạt ngoại khóa, thiện nguyện và hành pháp.', lop='chu-vua', sen=False)}
   <div class="cd-loc hien-dan" role="group" aria-label="Lọc theo loại hoạt động"><button type="button" class="chip-loc" aria-pressed="true" data-loai="">Tất cả</button>{''.join(f'<button type="button" class="chip-loc" aria-pressed="false" data-loai="{x}">{x}</button>' for x in LOAI_HD)}</div>
   <div class="cd-luoi" data-cd-nhat-ky><p class="cd-trong">Đang tải…</p></div>
   <div class="nhom-nut" style="justify-content:center;margin-top:28px"><button class="nut vien" type="button" data-cd-them hidden>Xem thêm</button></div>
