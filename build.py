@@ -287,6 +287,133 @@ def duong_di(nut, lop=''):
             f'<ol>{o}</ol></div>')
 
 
+# ================= KHUÔN SƠ ĐỒ TRỰC QUAN · BẢN 2 (Thầy gửi 10 mẫu 08/12/2026, chỉ học bố cục) =================
+# Mỗi khuôn một ý nghĩa: hoa sen (nhiều mục song song quanh một ý chủ đạo) · Venn (3 yếu tố giao thoa)
+# · dãy núi (lộ trình cao dần) · cửa tròn (một chủ đề hai mặt) · bình phong (ma trận hành động 4 tấm)
+# · dải lụa (dòng thời gian theo chặng) · trang kết (một câu lớn khép trang). Màu theo web: nền tối, vàng đèn,
+# màu nước trầm (ngọc, đất son, rêu). Chữ lấy nguyên văn có sẵn trên web, không bịa thêm.
+_MAU_NUOC = ['#3E8A74', '#B0573F', '#7C9A4E', '#4F7FA6', '#C08A3E', '#8A5E8E']
+
+
+def hoa_sen_so_do(tam, canh, vong_chu='', nhan='Chạm từng cánh để đọc', goc=''):
+    """Hoa sen nhiều cánh quanh tâm tròn. canh = [(khóa biểu tượng, nhãn, câu mô tả)].
+    Cánh chỉ ghi nhãn; chạm/rê vào cánh thì câu mô tả hiện ở tâm (dùng chung JS data-so-do)."""
+    global _SO_DO_DEM
+    _SO_DO_DEM += 1
+    n, mid = len(canh), f'hs-{_SO_DO_DEM}'
+    w = min(46, 150 / n)
+    nen, nut = [], []
+    for i, (ic, t, m) in enumerate(canh):
+        g = 360 * i / n
+        mau = _MAU_NUOC[i % len(_MAU_NUOC)]
+        nen.append(f'<path transform="rotate({g + 180 / n:.1f} 100 100)" class="hs__canh-sau" d="M100 74C{100 + w * .7:.1f} 64 {100 + w * .6:.1f} 30 100 22C{100 - w * .6:.1f} 30 {100 - w * .7:.1f} 64 100 74Z"/>')
+        nen.append(f'<path transform="rotate({g:.1f} 100 100)" fill="url(#{mid}-{i})" class="hs__canh" d="M100 70C{100 + w:.1f} 60 {100 + w * .95:.1f} 22 100 12C{100 - w * .95:.1f} 22 {100 - w:.1f} 60 100 70Z"/>')
+        nen.append(f'<radialGradient id="{mid}-{i}" cx="50%" cy="75%" r="75%"><stop offset="0" stop-color="{mau}" stop-opacity=".95"/><stop offset="1" stop-color="{mau}" stop-opacity=".35"/></radialGradient>')
+        x, y = 50 + 31 * _math.sin(_math.radians(g)), 50 - 31 * _math.cos(_math.radians(g))
+        nut.append(f'<li style="left:{x:.2f}%;top:{y:.2f}%"><button type="button" data-mo="{m}">{bt(ic, "bt") if ic else ""}<span>{t}</span></button></li>')
+    chu = (f'<path id="{mid}-cung" d="M100 100m-93 0a93 93 0 1 1 186 0a93 93 0 1 1 -186 0" fill="none"/>'
+           f'<text class="hs__chu-vong"><textPath href="#{mid}-cung" startOffset="2%">{vong_chu}</textPath></text>') if vong_chu else ''
+    return (f'<div class="hs hien-dan" data-so-do><svg class="hs__nen" viewBox="0 0 200 200" aria-hidden="true">'
+            f'<circle cx="100" cy="100" r="97" class="hs__vong"/><circle cx="100" cy="100" r="88" class="hs__vong hs__vong--trong"/>{chu}{"".join(nen)}'
+            f'<circle cx="100" cy="100" r="31" class="hs__tam-nen"/></svg>'
+            f'<div class="hs__tam">{_hoa_tam(goc)}<b>{tam}</b></div>'
+            f'<ul>{"".join(nut)}</ul><p class="hs__mo so-do__mo" aria-live="polite">{nhan}</p></div>')
+
+
+def venn3(tam, vong, phu_tam=''):
+    """Ba vòng màu nước giao nhau, vùng giữa sáng vàng. vong = [(chữ lớn, dòng đậm, câu ngắn)] đúng 3 mục."""
+    global _SO_DO_DEM
+    _SO_DO_DEM += 1
+    mid = f'vn-{_SO_DO_DEM}'
+    tam_xy = [(37, 39), (63, 39), (50, 62)]
+    mau = ['#3E8A74', '#B0573F', '#7C9A4E']
+    grad = ''.join(f'<radialGradient id="{mid}-{i}"><stop offset="0" stop-color="{c}" stop-opacity=".2"/><stop offset=".7" stop-color="{c}" stop-opacity=".55"/><stop offset="1" stop-color="{c}" stop-opacity=".85"/></radialGradient>' for i, c in enumerate(mau))
+    vt = ''.join(f'<circle cx="{x}" cy="{y}" r="25" fill="url(#{mid}-{i})" filter="url(#{mid}-mn)"/>' for i, (x, y) in enumerate(tam_xy))
+    nhan_xy = [(22, 33), (78, 33), (50, 80)]
+    nhan = ''.join(f'<div class="vn__o vn__o--{i}" style="left:{x}%;top:{y}%"><b>{c}</b><strong>{d}</strong>{f"<span>{m}</span>" if m else ""}</div>'
+                   for i, ((c, d, m), (x, y)) in enumerate(zip(vong, nhan_xy)))
+    return (f'<figure class="vn hien-dan"><svg viewBox="0 0 100 100" aria-hidden="true"><defs>{grad}'
+            f'<radialGradient id="{mid}-s"><stop offset="0" stop-color="#F3D386" stop-opacity=".95"/><stop offset=".5" stop-color="#E1B65B" stop-opacity=".45"/><stop offset="1" stop-color="#E1B65B" stop-opacity="0"/></radialGradient>'
+            f'<filter id="{mid}-mn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="7"/>'
+            f'<feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs>{vt}'
+            f'<circle cx="50" cy="47" r="15" fill="url(#{mid}-s)" class="vn__sang"/></svg>'
+            f'{nhan}<div class="vn__tam" style="left:50%;top:47%"><b>{tam}</b>{f"<span>{phu_tam}</span>" if phu_tam else ""}</div></figure>')
+
+
+def day_nui(dinh):
+    """Dãy núi các đỉnh cao dần, mỗi đỉnh có chòi nhỏ + mốc + bài học; đỉnh cuối phát sáng.
+    dinh = [(nhãn nhỏ, tên, dòng bài học (HTML được), đường dẫn hoặc '')]."""
+    n = len(dinh)
+    xs = [100 * (i + .5) / n for i in range(n)]
+    hs = [34 + 32 * i / max(n - 1, 1) for i in range(n)]  # % chiều cao
+    sau = ''.join(f'<path class="dnui__nui dnui__nui--sau" d="M{x - 30:.1f} 100C{x - 12:.1f} 98 {x - 8:.1f} {100 - h - 6:.1f} {x + 2:.1f} {100 - h - 8:.1f}C{x + 10:.1f} {100 - h - 6:.1f} {x + 16:.1f} 99 {x + 34:.1f} 100Z"/>'
+                  for x, h in zip([(a + b) / 2 for a, b in zip(xs, xs[1:])], hs))
+    truoc = ''.join(f'<path class="dnui__nui{" dnui__nui--dinh" if i == n - 1 else ""}" d="M{x - 26:.1f} 100C{x - 12:.1f} 99 {x - 6:.1f} {100 - h:.1f} {x:.1f} {100 - h:.1f}C{x + 6:.1f} {100 - h:.1f} {x + 12:.1f} 99 {x + 26:.1f} 100Z"/>'
+                    for i, (x, h) in enumerate(zip(xs, hs)))
+    choi = ('<svg class="dnui__choi" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 8L12 2l10 6M5 8h14M7 8v9M17 8v9M4 18h16M10 18v-5h4v5"/></svg>')
+    o = ''.join(f'<li class="dnui__moc{" dnui__moc--dinh" if i == n - 1 else ""}" style="left:{x:.1f}%;--h:{h:.1f}%">'
+                f'{choi}<{"a href=" + chr(34) + l + chr(34) if l else "div"} class="dnui__chu"><small>{a}</small><b>{t}</b><span>{m}</span></{"a" if l else "div"}></li>'
+                for i, ((a, t, m, l), x, h) in enumerate(zip(dinh, xs, hs)))
+    return (f'<div class="dnui hien-dan"><svg class="dnui__nen" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
+            f'<defs><linearGradient id="dnui-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E8F7E"/><stop offset="1" stop-color="#0D221E" stop-opacity=".2"/></linearGradient></defs>'
+            f'{sau}{truoc}<path class="dnui__suong" d="M0 88C20 82 34 92 52 86S84 80 100 86"/></svg>'
+            f'<span class="dnui__mat-troi" style="left:{xs[-1]:.1f}%;bottom:{hs[-1]:.1f}%" aria-hidden="true"></span><ol>{o}</ol></div>')
+
+
+def cua_tron(chu, trai, phai, phu=''):
+    """Cửa tròn (nguyệt môn) ở giữa, chữ chủ đề trong cửa; hai bên hai cột: tiêu đề dọc + đoạn ngắn.
+    trai, phai = (tiêu đề, đoạn văn)."""
+    song = (''.join(f'<line x1="{x}" y1="0" x2="{x}" y2="200"/>' for x in (26, 38, 50, 150, 162, 174))
+            + ''.join(f'<line x1="0" y1="{y}" x2="50" y2="{y}"/><line x1="150" y1="{y}" x2="200" y2="{y}"/>' for y in range(30, 180, 16)))
+    cua = (f'<div class="ct__cua"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="ct-c"><circle cx="100" cy="100" r="82"/></clipPath>'
+           f'<linearGradient id="ct-tr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D4A40"/><stop offset="1" stop-color="#0B1817"/></linearGradient></defs>'
+           f'<circle cx="100" cy="100" r="82" fill="url(#ct-tr)"/><g clip-path="url(#ct-c)">'
+           f'<path class="ct__nui" d="M0 150C30 120 50 128 70 112S120 96 140 116 180 126 200 118V200H0Z"/>'
+           f'<path class="ct__nui ct__nui--gan" d="M0 170C40 150 70 162 100 150S160 146 200 160V200H0Z"/>'
+           f'<g class="ct__song">{song}</g><circle class="ct__trang" cx="138" cy="62" r="12"/></g>'
+           f'<circle cx="100" cy="100" r="88" class="ct__vien"/><circle cx="100" cy="100" r="82" class="ct__vien ct__vien--trong"/></svg>'
+           f'<div class="ct__chu"><b>{chu}</b>{f"<span>{phu}</span>" if phu else ""}</div></div>')
+    cot = lambda t, d, lop: f'<div class="ct__cot ct__cot--{lop}"><h3>{t}</h3><p>{d}</p></div>'
+    return f'<div class="ct hien-dan">{cot(*trai, "trai")}{cua}{cot(*phai, "phai")}</div>'
+
+
+def binh_phong(tam):
+    """Bình phong 4 tấm màu khác nhau (ma trận hành động). tam = [(id, khóa biểu tượng, tiêu đề, câu, [mục nhỏ], (chữ nút, link))]."""
+    o = []
+    for i, (id_, ic, t, m, ds, (nut, link)) in enumerate(tam):
+        muc = (f'<details class="bp__mo"><summary>{len(ds)} nội dung</summary><ul>{"".join(f"<li>{x}</li>" for x in ds)}</ul></details>' if ds else '')
+        o.append(f'<article class="bp__tam bp__tam--{i % 4}" id="{id_}">{bt(ic, "bt bp__bt")}<h3>{t}</h3><p>{m}</p>{muc}'
+                 f'<a class="bp__nut" href="{link}">{nut} →</a></article>')
+    return f'<div class="bp hien-dan"><div class="bp__khung">{"".join(o)}</div><span class="bp__chan" aria-hidden="true"></span></div>'
+
+
+def dai_lua(moc):
+    """Dải lụa màu uốn lượn nối các mốc thời gian. moc = [(nhãn mốc, HTML nội dung)].
+    Máy tính: dải dọc giữa, mốc so le trái phải. Điện thoại: dải bên trái, mốc bên phải."""
+    def song(lech, bien):
+        d = f'M{50 + lech} 0'
+        for k in range(8):
+            y = k * 125
+            d += f' C{50 + lech + bien} {y + 40} {50 + lech - bien} {y + 85} {50 + lech} {y + 125}'
+        return d
+    lua = ''.join(f'<path class="dl__soi dl__soi--{i}" d="{song(l, b)}"/>' for i, (l, b) in enumerate([(-3, 22), (0, 30), (4, 18)]))
+    o = ''.join(f'<li class="dl__moc hien-dan"><span class="dl__nut" aria-hidden="true"></span><div class="dl__chu"><b class="dl__nam">{n}</b>{nd}</div></li>' for n, nd in moc)
+    return (f'<div class="dl"><svg class="dl__lua" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">{lua}</svg>'
+            f'<span class="dl__hoa dl__hoa--dau" aria-hidden="true">{bt("la", "bt")}</span><ol>{o}</ol>'
+            f'<span class="dl__hoa dl__hoa--cuoi" aria-hidden="true">{bt("sen", "bt")}</span></div>')
+
+
+def trang_ket(cau, phu='', ky='', them=''):
+    """Trang kết: mặt trời, sóng núi mảnh, đàn chim, một câu lớn, dòng nhỏ, chữ ký."""
+    chim = ''.join(f'<path d="M{x} {y}q{s * 4} -{s * 4} {s * 8} 0q{s * 4} -{s * 4} {s * 8} 0"/>' for x, y, s in [(250, 34, 1.3), (282, 24, 1.1), (306, 40, 1), (328, 30, .9), (350, 44, .8), (368, 36, .7)])
+    return (f'<div class="tket hien-dan"><svg class="tket__canh" viewBox="0 0 400 120" aria-hidden="true">'
+            f'<defs><radialGradient id="tket-g"><stop offset="0" stop-color="#F3D386"/><stop offset=".6" stop-color="#E1B65B" stop-opacity=".8"/><stop offset="1" stop-color="#E1B65B" stop-opacity="0"/></radialGradient></defs>'
+            f'<circle class="tket__mat-troi" cx="96" cy="70" r="30"/>'
+            f'<path class="tket__song" d="M0 86C60 66 110 92 170 78S290 60 400 80"/><path class="tket__song" d="M0 98C70 84 130 104 200 92S320 80 400 96"/>'
+            f'<path class="tket__song tket__song--mo" d="M0 110C80 100 150 116 230 106S340 98 400 108"/><g class="tket__chim">{chim}</g></svg>'
+            f'<p class="tket__cau">{cau}</p>{f'<p class="tket__phu">{phu}</p>' if phu else ''}{f'<p class="tket__ky">{ky}</p>' if ky else ''}{them}</div>')
+
+
 def cha(d):
     """Trang cha theo địa chỉ mới: 'khong-gian/ve-nha/' → 'khong-gian/'; trang cấp một → '' (trang chủ)."""
     phan = [x for x in d.strip('/').split('/') if x]
@@ -1805,6 +1932,11 @@ BON_TRU = [
      [], ('Tìm hiểu Nhân Y Đạo', 'y-dao.html')),
 ]
 
+TRU_BT = {'tam': 'thien', 'van-dong': 'yoga', 'an-uong': 'an-uong', 'yhct': 'xoa-bop'}
+# Bốn trụ cột dạng bình phong 4 tấm (08/12/2026): mỗi tấm biểu tượng + tên + câu + nội dung (bấm mở) + nút
+TRU_BP = [(id_, TRU_BT[id_], t, m, nd + [f'<a href="../{h}">{x}</a>' for x, h in bai], (nut, f'../{link}'))
+          for id_, t, a, m, nd, bai, (nut, link) in BON_TRU]
+
 
 def tru_cot(goc='../'):
     o = []
@@ -1837,7 +1969,7 @@ triet_ly = f'''
 </div></section>
 <section class="muc"><div class="khung">
   {tieu_muc('·', 'Bốn trụ cột', 'Sức khỏe Tỉnh thức Việt', 'Đây là mô hình giáo dục và định hướng thực hành của Đức Nghiêm Trí, không phải bốn yếu tố duy nhất quyết định sức khỏe.', lop='chu-vua', sen=False)}
-  {tru_cot()}
+  {binh_phong(TRU_BP)}
 </div></section>
 {buoc_tiep('02')}
 '''
@@ -2042,9 +2174,7 @@ loi_cam_ket = f'''
   <p>Vì vậy, tôi nguyện giữ những nguyên tắc:</p>
   <ol class="tt-cam-ket">{''.join(f'<li>{bt(ic, "bt bt-ck")}<h2>{t}</h2><span>{m}</span></li>' for (t, m), ic in zip(CAM_KET, CK_BT))}</ol>
 </div></section>
-<section class="muc" style="padding-top:0"><div class="khung" style="max-width:820px">{khung_le("""<div class="trich hien-dan">
-  <blockquote>Tôi không mong trở thành người quyết định sức khỏe thay bạn. Tôi mong được đồng hành để bạn hiểu mình hơn, biết chăm sóc mình tốt hơn và sống tỉnh thức hơn mỗi ngày.</blockquote>
-  <cite>QUÝ NHƠN · ĐỨC NGHIÊM TRÍ</cite></div>""")}</div></section>
+<section class="muc" style="padding-top:0"><div class="khung" style="max-width:900px">{trang_ket('Tôi không mong trở thành người quyết định sức khỏe thay bạn.', 'Tôi mong được đồng hành để bạn hiểu mình hơn, biết chăm sóc mình tốt hơn và sống tỉnh thức hơn mỗi ngày.', 'QUÝ NHƠN · ĐỨC NGHIÊM TRÍ')}</div></section>
 <section class="muc" style="padding-top:0"><div class="khung" style="text-align:center">
   <a class="buoc-tiep hien-dan" href="../dang-ky.html"><small>Tiếp tục cùng nhau</small><b>Học viện Sức khỏe Tỉnh thức →</b><span>Đăng ký thành viên để cùng học và thực hành, tham gia miễn phí.</span></a>
   <p class="tt-cam-ket-nho"><a href="../tinh-thuc.html">← Về trang Tỉnh Thức</a></p>
@@ -2176,21 +2306,18 @@ y_dao = f'''
          + '<ul class="bia-tranh__o4">' + ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NYD_O) + '</ul>'
          + '<div class="bia-tranh__ghi"><b>Giá trị của Nhân Y Đạo</b><ul class="bia-tranh__gt"><li>Lấy con người làm trung tâm.</li><li>Kết hợp y học cổ truyền và phương pháp tự nhiên.</li><li>Nuôi dưỡng thân – tâm – trí hài hòa, sống khỏe và có ý nghĩa.</li></ul></div>')}
 {nyd_nav('', 'tq')}
-<section class="muc" id="gioi-thieu"><div class="khung hai-cot" style="align-items:start">
-  <div class="hien-dan">
+<section class="muc" id="gioi-thieu"><div class="khung">
+  <div class="hien-dan tt-doc" style="margin:0 auto">
     <p class="so-muc"><b>01</b><i></i>Giới thiệu</p>
     <h2>Nhân Y Đạo là gì</h2>
     <p>Nhân Y Đạo là triết lý định hướng riêng của thương hiệu Đức Nghiêm Trí, kết hợp hai phương diện:</p>
     <ul class="ds"><li>Xây dựng nhận thức và năng lực chăm sóc sức khỏe cho cộng đồng.</li><li>Bồi dưỡng tri thức, phẩm chất, y đức và trách nhiệm cho người hành nghề chăm sóc sức khỏe.</li></ul>
   </div>
-  <div class="hien-dan">
-    <div class="anh-bo" style="aspect-ratio:3/2"><img src="assets/img/cham-soc-vai.jpg" alt="Nguyễn Quý Nhơn hướng dẫn học viên thực hành xoa bóp trong lớp học" loading="lazy" width="900" height="600"></div>
-    <div class="luoi nyd-nhom">{''.join(f'<div class="the"><span class="nhan">Dành cho</span><h3>{t}</h3><p>{m}</p></div>' for t, m in NYD_NHOM)}</div>
-  </div>
+  {cua_tron('Nhân Y Đạo', *[(f'Dành cho {t[0].lower() + t[1:]}', m) for t, m in NYD_NHOM], phu='Hai phương diện')}
 </div></section>
 <section class="muc dai-phu" id="ba-nen-tang"><div class="khung">
   {tieu_muc('02', 'Ba nền tảng', 'Nhân · Y · Đạo', lop='chu-vua', sen=False)}
-  <div class="luoi luoi-3">{''.join(f'<div class="the nyd-ba hien-dan"><b class="nyd-ba__chu" aria-hidden="true">{c}</b><h3>{v}</h3><p class="nyd-ba__cau">{td}</p><p>{tt}</p></div>' for c, v, td, tt in NYD_BA)}</div>
+  {venn3('Nhân Y Đạo', [(c, v, td) for c, v, td, tt in NYD_BA], 'Ấn nhân · Hành y · Dưỡng đạo')}
 </div></section>
 <section class="muc" id="chuyen-muc"><div class="khung">
   {tieu_muc('03', 'Sáu chuyên mục', 'Không gian Nhân Y Đạo', 'Các chuyên mục đang được biên soạn, bài viết sẽ được đăng dần sau khi Quý Nhơn duyệt.', lop='chu-vua', sen=False)}
@@ -2202,7 +2329,7 @@ y_dao = f'''
   <ul class="ds hien-dan">{''.join(f'<li>{c}</li>' for c in NYD_CAM_KET)}</ul>
 </div></section>
 <section class="muc" id="loi-ket"><div class="khung" style="max-width:900px">
-  {khung_le(f"""<div class="trich hien-dan"><blockquote>{NYD_KET}</blockquote><cite>NHÂN Y ĐẠO · ĐỨC NGHIÊM TRÍ</cite></div>""")}
+  {trang_ket('<br>'.join(x + '.' for x in NYD_KET.rstrip('.').split('. ')), ky='NHÂN Y ĐẠO · ĐỨC NGHIÊM TRÍ')}
   <nav class="nhom-nut nyd-di" aria-label="Đi tiếp">
     <a class="nut" href="y-dao/nhan-dao.html">Bắt đầu từ Nhân Đạo</a>
     <a class="nut vien" href="thuc-hanh.html">Đào tạo &amp; Dịch vụ</a>
@@ -2632,11 +2759,12 @@ tinh_thuc = f'''
     <button type="button" class="nut" data-danh-dau>Hôm nay tôi đã làm một việc nhỏ</button>
     <p class="chuoi-7__loi" aria-live="polite"></p>
   </div>
-  <div class="tt-lo-trinh hien-dan">{''.join(f'<span>{x} {DANG_BS}</span>' for x in BO_TH)}</div>
+  <h3 class="dnui-tieu hien-dan">Lộ trình thực hành</h3>
+  {day_nui([(' '.join(x.split()[:2]), x.split(maxsplit=2)[2][0].upper() + x.split(maxsplit=2)[2][1:], DANG_BS, '') for x in BO_TH])}
 </div></section>
 <section class="muc tt-phan dai-phu" id="dong-hanh"><div class="khung tt-doc">
   {tieu_muc('06', 'Đồng hành', 'Đi cùng nhau, tôn trọng và chân thành', lop='chu-vua', sen=False)}
-  <p class="mo hien-dan">{' · '.join(t for t, _ in CAM_KET)}.</p>
+  {hoa_sen_so_do('Lời cam kết', [(ic, t, f'{t}: {m}') for (t, m), ic in zip(CAM_KET, CK_BT)], 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức', 'Chạm từng cánh sen để đọc')}
   <p class="hien-dan"><a href="tinh-thuc/loi-cam-ket.html">Đọc lời cam kết đầy đủ →</a></p>
   <div class="nhom-nut hien-dan" style="justify-content:center;margin-top:22px">
     <a class="nut" href="dang-ky.html">Đăng ký thành viên</a>
@@ -2668,15 +2796,16 @@ MOC_HT = [('2018', 'Thực hành Đồng ứng liệu pháp Việt Nam', '', Fal
 
 def dau_an_ht():
     so = ''.join(f'<div class="dau-so__o hien-dan"><small>{t}</small><strong>{n}</strong><p>{m}</p></div>' for t, n, m in DAU_SO)
-    moc = ''.join(f'<li class="moc hien-dan"><span class="moc__nam">{n}</span><div><p>{v}</p>'
-                  + ('<span class="nhan tam-linh">Góc nhìn văn hóa · tâm linh</span> ' if tl else '')
-                  + (f'<a class="moc__xem" href="#{neo}">Xem giấy tờ ↓</a>' if neo else '<span class="moc__bs">Giấy tờ đang bổ sung</span>')
-                  + '</div></li>' for n, v, neo, tl in MOC_HT)
+    nam = list(dict.fromkeys(n for n, *_ in MOC_HT))
+    moc = [(y, ''.join(f'<div class="moc"><p>{v}</p>'
+                       + ('<span class="nhan tam-linh">Góc nhìn văn hóa · tâm linh</span> ' if tl else '')
+                       + (f'<a class="moc__xem" href="#{neo}">Xem giấy tờ ↓</a>' if neo else '<span class="moc__bs">Giấy tờ đang bổ sung</span>')
+                       + '</div>' for n, v, neo, tl in MOC_HT if n == y)) for y in nam]
     return f'''<section class="muc dai-phu" id="dau-an"><div class="khung">
   {tieu_muc('·', 'Học hỏi · Thực hành · Đào tạo · Phụng sự', 'Dấu ấn hành trình', 'Những con số này tôi ghi lại để nhìn lại, không phải để so sánh.', lop='chu-vua', sen=False)}
   <div class="dau-so">{so}</div>
   <h3 class="moc-tieu hien-dan">Dòng thời gian học tập và hành nghề</h3>
-  <ol class="moc-ds">{moc}</ol>
+  {dai_lua(moc)}
   <p class="nghieng moc-ket hien-dan">Giá trị của hành trình không chỉ nằm ở những con số, mà ở khả năng giúp mỗi người hiểu cơ thể, biết chăm sóc bản thân và chủ động hơn trong hành trình sống khỏe.</p>
 </div></section>'''
 
@@ -3579,6 +3708,7 @@ giai_ma = f"""
 </div></section>
 """ for i, (m, t, c, b, ds) in enumerate(GM_BA)) + f"""<section class="muc" id="ba-gia-tri"><div class="khung tt-doc">
   {tieu_muc('·', 'Ba giá trị', 'Ba giá trị – Một con đường thực hành', lop='chu-vua', sen=False)}
+  {venn3('Song hành', [(t, c, '') for m, t, c, b, _ in GM_BA], 'Đức · Nghiêm · Trí')}
   <ul class="gm-thieu hien-dan">{''.join(f'<li>{x}</li>' for x in GM_THIEU)}</ul>
   <p class="gm-nhan hien-dan">Đức, Nghiêm và Trí cần được nuôi dưỡng song hành.</p>
 </div></section>
