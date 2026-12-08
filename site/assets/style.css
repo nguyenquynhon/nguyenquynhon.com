@@ -2572,3 +2572,42 @@ details[open] .dx-mo{transform:rotate(45deg)}
 @media(min-width:561px){.chip-luoi--4{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:560px){.chip-luoi--4{grid-template-columns:repeat(2,1fr)}}
 .sp-bai__than .doc-them{margin-left:0}.sp-bai__than .doc-them>summary{justify-content:flex-start}
+
+/* ===== Cộng đồng · sơ đồ trong bài + nút Đọc toàn văn (Thầy 08/12/2026: ít chữ, toàn văn để trong nút) ===== */
+.cd-bai h2.cd-sodo__tieu{text-align:center;margin:44px 0 6px}
+.cd-sodo{list-style:none;padding:0;margin:18px 0 8px;display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+.cd-sodo--4{grid-template-columns:repeat(2,1fr)}
+.cd-sodo__o{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;
+  padding:22px 16px 20px;border:1px solid var(--soi-vang);border-radius:14px;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(225,182,91,.10),transparent 60%),var(--ngoc-2)}
+.cd-sodo__o b{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--vang-2);line-height:1.2}
+.cd-sodo__o span{font-size:14.5px;line-height:1.55;color:var(--mo)}
+.cd-sodo__o a{color:var(--vang)}
+.cd-sodo .cd-sodo__bt{width:46px;height:46px;color:var(--vang);stroke-width:2.2}
+/* Bốn hướng: bình phong bốn tấm, mỗi tấm một sắc trầm */
+.cd-sodo--4 .cd-sodo__o{padding:26px 20px 24px}
+.cd-sodo--4 .cd-sodo__o:nth-child(1){background:linear-gradient(180deg,rgba(64,110,92,.38),transparent 75%),var(--ngoc-2)}
+.cd-sodo--4 .cd-sodo__o:nth-child(2){background:linear-gradient(180deg,rgba(176,124,52,.34),transparent 75%),var(--ngoc-2)}
+.cd-sodo--4 .cd-sodo__o:nth-child(3){background:linear-gradient(180deg,rgba(150,74,74,.32),transparent 75%),var(--ngoc-2)}
+.cd-sodo--4 .cd-sodo__o:nth-child(4){background:linear-gradient(180deg,rgba(70,96,128,.36),transparent 75%),var(--ngoc-2)}
+.cd-bai .cd-trich{font-family:var(--serif);font-style:italic;font-size:clamp(21px,2.4vw,26px);text-align:center;color:var(--vang-2);
+  margin:34px auto;max-width:34em;line-height:1.45}
+.cd-toan-van{margin:40px 0 0;border-top:1px solid var(--soi-vang);border-bottom:1px solid var(--soi-vang)}
+.cd-toan-van summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px 0}
+.cd-toan-van summary::-webkit-details-marker{display:none}
+.cd-toan-van summary span{display:inline-block;padding:10px 26px;border:1px solid var(--vang);border-radius:999px;color:var(--vang);
+  letter-spacing:.08em;text-transform:uppercase;font-size:13.5px}
+.cd-toan-van summary span::after{content:" ↓"}
+.cd-toan-van[open] summary span{background:var(--chon-nen,var(--vang));color:var(--chon-chu,#10201c)}
+.cd-toan-van[open] summary span::after{content:" ↑"}
+.cd-toan-van summary small{color:var(--mo);font-size:12.5px}
+.cd-toan-van summary:hover span{box-shadow:0 0 0 3px var(--soi)}
+.cd-toan-van > :not(summary){max-width:100%}
+.cd-toan-van > :last-child{margin-bottom:28px}
+@media (max-width:720px){
+  .cd-sodo{grid-template-columns:repeat(2,1fr);gap:10px}
+  .cd-sodo__o{padding:16px 10px 14px}
+  .cd-sodo__o b{font-size:18.5px}
+  .cd-sodo__o span{font-size:13.5px}
+  .cd-sodo .cd-sodo__bt{width:38px;height:38px}
+}
