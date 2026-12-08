@@ -2852,8 +2852,9 @@ xoa_bop = f"""
   <p class="yt-ky"><b>ĐỨC NGHIÊM TRÍ</b><span>Sức khỏe Tỉnh thức Việt.</span></p></div>
 </div></section>
 <section class="muc" style="padding-top:0"><div class="khung">
-  <div class="luoi luoi-2">
+  <div class="luoi luoi-3">
     <a class="buoc-tiep hien-dan" href="dong-hanh.html"><small>Cộng đồng · Thông báo</small><b>Thông báo chiêu sinh →</b><span>Đăng ký tham gia ngay trong bài thông báo.</span></a>
+    <a class="buoc-tiep hien-dan" href="dong-hanh.html#nhat-ky"><small>Cộng đồng · Nhật ký</small><b>Nhật ký đào tạo khóa K12 →</b><span>Hình ảnh và ghi chép khóa K12 tại Quảng Ngãi, khai giảng tháng 3/2026.</span></a>
     <a class="buoc-tiep hien-dan" href="thuc-hanh.html#dao-tao"><small>Học viện</small><b>Các chương trình đào tạo khác →</b><span>Yoga trị liệu 100H, workshop, đạo tràng, học trực tuyến.</span></a>
   </div>
 </div></section>
@@ -2905,10 +2906,13 @@ dong_hanh = f'''
 <script src="assets/cong-dong.js" defer></script>
 '''
 
+# Biểu tượng cho sơ đồ trong bài (danh sách "* Nhãn: lời" ở phần tóm lược), JS chọn theo từ khóa nhãn (BT_TU trong cong-dong.js).
+CD_SODO_BT = ['van-dong', 'cot-song', 'xoa-bop', 'cham-cuu', 'ban-tay', 'khien', 'sach', 'sen', 'tim', 'song-lanh', 'tho', 'thien', 'yoga', 'an-uong', 'la']
 cd_bai = f'''
 <article class="muc cd-bai" data-cong-dong data-goc="/"><div class="khung bai" data-cd-bai>
   <p class="cd-trong">Đang tải bài…</p>
 </div></article>
+<template data-cd-bt>{''.join(bt(k, 'bt cd-sodo__bt').replace('<svg ', f'<svg data-k="{k}" ', 1) for k in CD_SODO_BT)}</template>
 <script src="../assets/cong-dong.js" defer></script>
 '''
 
