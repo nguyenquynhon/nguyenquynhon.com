@@ -95,7 +95,7 @@
       document.title = `${b.tieu_de} · Cộng đồng · Đức Nghiêm Trí`;
       const sap = sapToi(b, d.hom_nay);
       const meta = [b.ngay ? `${thu(b.ngay)}, ${ngayVN(b.ngay)}` : '', b.gio, b.dia_diem].filter(Boolean).join(' · ');
-      const doan = (b.noi_dung || '').split(/\n\s*\n/).map(t => t.trim()).filter(Boolean).map(doanVan);
+      const doan = veNoiDung(b.noi_dung || '');
       const hinh = b.anh.length ? h('div', { class: 'cd-hinh' + (b.anh.length === 1 ? ' cd-hinh--mot' : '') },
         b.anh.map((a, i) => h('a', { href: anh(a), target: '_blank', rel: 'noopener' }, h('img', { src: anh(a), alt: `${b.tieu_de} · ảnh ${i + 1}`, loading: i ? 'lazy' : 'eager' })))) : '';
       const ds = [veCD, h('p', { class: 'cd-bai__loai' }, h('span', { class: 'nhan' }, b.loai), sap ? h('span', { class: 'nhan cd-nhan-sap' }, 'Sắp diễn ra') : ''),
@@ -108,19 +108,60 @@
     }).catch(() => oBai.replaceChildren(veCD, h('p', { class: 'cd-trong' }, 'Chưa tải được bài. Xin tải lại trang sau ít phút.')));
   }
 
+  // Bài có dòng "[Đọc toàn văn]": phần trên là tóm lược (danh sách "* Nhãn: lời" thành sơ đồ biểu tượng),
+  // phần dưới là toàn văn, gấp trong nút "Đọc toàn văn" (Thầy 08/12/2026: web ít chữ, toàn văn để trong nút).
+  function veNoiDung(t) {
+    const tach = t.split(/^\s*\[Đọc toàn văn\]\s*$/m);
+    const doan = s => s.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+    if (tach.length < 2) return doan(t).map(x => doanVan(x));
+    return [...doan(tach[0]).map(x => doanVan(x, true)),
+      h('details', { class: 'cd-toan-van' }, h('summary', {}, h('span', {}, 'Đọc toàn văn'), h('small', {}, 'Bài viết đầy đủ')),
+        ...doan(tach.slice(1).join('\n')).map(x => doanVan(x)))];
+  }
+  // Biểu tượng cho sơ đồ: lấy từ bộ biểu tượng nét vàng in sẵn trong trang (template[data-cd-bt]), chọn theo từ khóa của nhãn.
+  const BT_TU = [['xương khớp', 'van-dong'], ['cơ thể', 'cot-song'], ['xoa bóp', 'xoa-bop'], ['huyệt', 'cham-cuu'],
+    ['thực hành', 'ban-tay'], ['an toàn', 'khien'], ['chuyên môn', 'sach'], ['tam bảo', 'sen'], ['thiện', 'tim'],
+    ['đời sống', 'song-lanh'], ['hơi thở', 'tho'], ['thiền', 'thien'], ['yoga', 'yoga'], ['ăn', 'an-uong']];
+  function bieuTuong(nhan) {
+    const tp = document.querySelector('template[data-cd-bt]');
+    const n = nhan.toLowerCase(), k = (BT_TU.find(([t]) => n.includes(t)) || [, 'la'])[1];
+    const g = tp && (tp.content.querySelector(`[data-k="${k}"]`) || tp.content.querySelector('[data-k="la"]'));
+    return g ? g.cloneNode(true) : h('span', { class: 'cd-sodo__bt' });
+  }
+  function soDo(muc) {
+    return h('ul', { class: `cd-sodo cd-sodo--${muc.length}` }, ...muc.map(([nhan, loi], i) =>
+      h('li', { class: 'cd-sodo__o', style: `--i:${i}` }, bieuTuong(nhan), h('b', {}, nhan), h('span', {}, ...noiDong(loi)))));
+  }
+  // Liên kết trong bài: "[chữ](/duong-dan/)" (chỉ đường dẫn trong web).
+  function noiDong(t) {
+    const ra = []; let i = 0; const re = /\[([^\]]+)\]\((\/[^)\s]*)\)/g; let m;
+    while ((m = re.exec(t))) { ra.push(t.slice(i, m.index), h('a', { href: m[2] }, m[1])); i = re.lastIndex; }
+    ra.push(t.slice(i)); return ra.filter(x => x !== '');
+  }
+
   // Định dạng nhẹ cho nội dung bài (gõ thường trong ô Nội dung, không cần mã):
+  //   "## Tiêu đề"   (một dòng)            → tiêu đề mục
+  //   "> lời"        (một dòng)            → câu trích nổi bật
+  //   "[chữ](/duong/)"                     → liên kết trong web
   //   "1. Tiêu đề"   (một dòng)            → tiêu đề mục
   //   "* ý" / "- ý"  (mọi dòng trong đoạn) → danh sách chấm
   //   "Nhãn: lời"    (một dòng, nhãn ngắn) → nhãn in đậm
   //   "⸻" hoặc "---"                       → vạch ngăn
-  function doanVan(t) {
+  function doanVan(t, tomLuoc) {
     const dong = t.split('\n').map(x => x.trim()).filter(Boolean);
     if (/^(⸻|—{2,}|-{3,})$/.test(t)) return h('hr', { class: 'cd-vach' });
     if (dong.length === 1 && /^\d{1,2}\.\s+\S/.test(t) && t.length <= 120) return h('h2', {}, t);
-    if (dong.every(x => /^[*•-]\s+/.test(x))) return h('ul', {}, ...dong.map(x => h('li', {}, x.replace(/^[*•-]\s+/, ''))));
+    if (dong.length === 1 && /^##\s+\S/.test(t)) return h('h2', { class: 'cd-sodo__tieu' }, t.replace(/^##\s+/, ''));
+    if (dong.length === 1 && /^>\s+\S/.test(t)) return h('p', { class: 'cd-trich' }, ...noiDong(t.replace(/^>\s+/, '')));
+    if (dong.every(x => /^[*•-]\s+/.test(x))) {
+      const muc = dong.map(x => x.replace(/^[*•-]\s+/, ''));
+      const nhan = muc.map(x => x.match(/^([^:]{3,40}):\s+(.+)$/));
+      if (tomLuoc && nhan.every(Boolean)) return soDo(nhan.map(m => [m[1], m[2]]));
+      return h('ul', {}, ...muc.map(x => h('li', {}, ...noiDong(x))));
+    }
     const m = dong.length === 1 && t.match(/^([^:\n]{3,48}):\s+(.+)$/);
-    if (m) return h('p', {}, h('b', {}, m[1] + ':'), ' ' + m[2]);
-    return h('p', {}, t);
+    if (m) return h('p', {}, h('b', {}, m[1] + ':'), ' ', ...noiDong(m[2]));
+    return h('p', {}, ...noiDong(t));
   }
 
   function formDangKy(b) {
