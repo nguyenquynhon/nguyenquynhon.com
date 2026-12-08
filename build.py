@@ -1276,13 +1276,19 @@ SP_DUONG_MIA = f"""<article class="khung sp-bai hien-dan" id="duong-mia">
     <p class="so-muc"><b>06.2</b><i></i>Sản phẩm</p>
     <h3>Đường mía thảo dược dưỡng sinh</h3>
     <p class="nghieng">Vị ngọt tự nhiên – Gìn giữ nếp sống thuận tự nhiên</p>
+    <dl class="sp-the__tt sp-bai__cb">
+      <dt>Khối lượng</dt><dd>1 kg/túi</dd>
+      <dt>Hạn sử dụng</dt><dd>6 tháng</dd>
+      <dt>Bảo quản</dt><dd>Tốt nhất trong ngăn mát</dd>
+      <dt>Giá</dt><dd><b>185.000 đ/kg</b></dd>
+    </dl>
     <p>Đường mía thảo dược dưỡng sinh là sản phẩm kết hợp mật mía cùng một số nguyên liệu có nguồn gốc tự nhiên như Hà thủ ô, gừng, vỏ sò và muối biển thô. Sản phẩm được giới thiệu theo hướng thực dưỡng truyền thống, mang đến một lựa chọn tạo vị ngọt cho những người quan tâm đến nguyên liệu tự nhiên và lối sống dưỡng sinh.</p>
     <p>Trong văn hóa ẩm thực phương Đông, mía và gừng là những nguyên liệu quen thuộc. Khi kết hợp cùng các thành phần thảo dược, chúng tạo nên một sản phẩm có hương vị riêng, gợi nhớ cách chế biến thực phẩm truyền thống.</p>
     <p>Tại Đức Nghiêm Trí, chúng tôi quan tâm không chỉ đến thành phần của một sản phẩm mà còn đến nguồn gốc, cách chế biến, chất lượng và sự phù hợp với người sử dụng.</p>
     {''.join(f'<section class="sp-bai__phan{" sp-bai__phan--than-trong" if t.startswith("4.") else ""}"><h4>{t}</h4>{n}</section>' for t, n in DM_PHAN)}
     <p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</span></p>
     <div class="sp-bai__mua">
-      <p>Hỏi giá và đặt mua qua Zalo. Thanh toán bằng chuyển khoản trước hoặc nhận hàng trả tiền (COD).</p>
+      <p><b>185.000 đ/kg</b> (túi 1 kg). Đặt mua qua Zalo, thanh toán bằng chuyển khoản trước hoặc nhận hàng trả tiền (COD).</p>
       <div class="nhom-nut"><a class="nut" href="{ZALO}" target="_blank" rel="noopener">Hỏi mua qua Zalo</a></div>
     </div>
   </div>
