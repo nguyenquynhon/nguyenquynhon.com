@@ -100,7 +100,8 @@
         b.anh.map((a, i) => h('a', { href: anh(a), target: '_blank', rel: 'noopener' }, h('img', { src: anh(a), alt: `${b.tieu_de} · ảnh ${i + 1}`, loading: i ? 'lazy' : 'eager' })))) : '';
       const ds = [veCD, h('p', { class: 'cd-bai__loai' }, h('span', { class: 'nhan' }, b.loai), sap ? h('span', { class: 'nhan cd-nhan-sap' }, 'Sắp diễn ra') : ''),
         h('h1', { style: 'font-size:clamp(32px,4.6vw,50px)' }, b.tieu_de), meta ? h('p', { class: 'meta' }, meta) : '', hinh, ...doan];
-      if (b.dang_ky && sap) ds.push(formDangKy(b));
+      // Bài mở đăng ký không ghi ngày (ví dụ chiêu sinh lớp học, lịch linh hoạt) vẫn nhận đăng ký tham gia.
+      if (b.dang_ky && (sap || !b.ngay)) ds.push(formDangKy(b));
       else if (sap) ds.push(h('p', { class: 'mo' }, 'Muốn tham gia, bạn nhắn Zalo ', h('a', { href: 'https://zalo.me/0915472315', target: '_blank', rel: 'noopener' }, '0915.472.315'), '.'));
       ds.push(h('p', { class: 'cd-bai__cuoi' }, h('a', { class: 'nut vien', href: `${goc}cong-dong/#nhat-ky` }, '← Các hoạt động khác')));
       oBai.replaceChildren(...ds);
