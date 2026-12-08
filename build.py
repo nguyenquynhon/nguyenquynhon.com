@@ -3020,8 +3020,8 @@ tinh_thuc = f'''
 <section class="muc tt-phan" id="la-gi"><div class="khung">
   {tieu_muc('01', 'Sức khỏe tỉnh thức', 'Sức khỏe tỉnh thức là gì?', lop='chu-vua', sen=False)}
   <div class="tt-doc hien-dan">
-    <p>Sức khỏe không chỉ là điều chúng ta tìm kiếm khi đau ốm. Đó còn là cách chúng ta lắng nghe cơ thể, chăm sóc tâm trí, điều chỉnh lối sống và chủ động nuôi dưỡng sức khỏe mỗi ngày.</p>
-    <p>Sức khỏe Tỉnh thức Việt hướng mỗi người trở về với những điều căn bản: hiểu mình, biết chăm sóc và sống hài hòa với tự nhiên.</p>
+    <p class="tom-chot">Sức khỏe Tỉnh thức Việt hướng mỗi người trở về với những điều căn bản: hiểu mình, biết chăm sóc và sống hài hòa với tự nhiên.</p>
+    {doc_them('<p>Sức khỏe không chỉ là điều chúng ta tìm kiếm khi đau ốm. Đó còn là cách chúng ta lắng nghe cơ thể, chăm sóc tâm trí, điều chỉnh lối sống và chủ động nuôi dưỡng sức khỏe mỗi ngày.</p>', 'Đọc tiếp')}
   </div>
   <div class="tt-ba-loi">{''.join(f'<div class="hien-dan">{bt(ic, "bt bt-the")}<b>{t}</b><p>{m}</p><small>{h}</small></div>' for (t, m, h), ic in zip(BA_LOI, BA_LOI_BT))}</div>
 </div></section>
@@ -3993,12 +3993,12 @@ giai_ma = f"""
 <nav class="tt-nav" aria-label="Các phần của bài"><div class="khung">{''.join(f'<a href="#{m}"><span>0{i}</span>{t}</a>' for i, (m, t, *_) in enumerate(GM_BA, 1))}<a href="#thuc-hanh"><span>04</span>Thực hành</a><a href="#tu-van"><span>05</span>Tự vấn</a></div></nav>
 <section class="muc" id="loi-dan" style="padding-top:clamp(30px,4vw,60px)"><div class="khung tt-doc hien-dan">
   <p class="so-muc"><b>·</b><i></i>Lời dẫn</p>
-  {''.join(f'<p class="mo">{p}</p>' for p in GM_DAN)}
+  <p class="mo">{GM_DAN[0]}</p>{doc_them(f'<p>{GM_DAN[1]}</p>', 'Đọc tiếp')}
   <div class="gm-ba">{''.join(f'<a href="#{m}">{bt(b, "bt gm-ba__bt")}<b>{t}</b><small>{c}</small></a>' for m, t, c, b, _ in GM_BA)}</div>
 </div></section>
 """ + ''.join(f"""<section class="muc{' dai-phu' if i % 2 else ''} gm-chu" id="{m}"><div class="khung tt-doc">
   <header class="gm-chu__dau hien-dan">{bt(b, 'bt gm-chu__bt')}<p class="so-muc"><b>0{i + 1}</b><i></i>{t}</p><h2 class="chu-vua">{t.upper()} <span>– {c}</span></h2></header>
-  <div class="hien-dan">{''.join(f'<p>{p}</p>' for p in ds)}</div>
+  <div class="hien-dan"><p class="tom-chot" style="text-align:left;margin-left:0">{ds[0]}</p>{doc_them(''.join(f'<p>{p}</p>' for p in ds[1:]), 'Đọc tiếp')}</div>
 </div></section>
 """ for i, (m, t, c, b, ds) in enumerate(GM_BA)) + f"""<section class="muc" id="ba-gia-tri"><div class="khung tt-doc">
   {tieu_muc('·', 'Ba giá trị', 'Ba giá trị – Một con đường thực hành', lop='chu-vua', sen=False)}
@@ -4050,17 +4050,19 @@ hoi_tho_trang = f"""
 <nav class="tt-nav" aria-label="Các phần của bài"><div class="khung"><a href="#ba-buoc"><span>01</span>Ba bước</a><a href="#bai-thuc-hanh"><span>02</span>Thực hành</a><a href="#doi-song"><span>03</span>Đời sống</a><a href="#tu-van"><span>04</span>Tự vấn</a><a href="#cung-tho"><span>05</span>Cùng thở</a></div></nav>
 <section class="muc" id="loi-dan" style="padding-top:clamp(30px,4vw,60px)"><div class="khung tt-doc hien-dan">
   <p class="so-muc"><b>·</b><i></i>Lời dẫn</p>
-  {''.join(f'<p class="mo">{p}</p>' for p in HT_DAN)}
+  <p class="tom-chot" style="text-align:left;margin-left:0">{HT_DAN[0]}</p>
+  {doc_them(''.join(f'<p>{p}</p>' for p in HT_DAN[1:]), 'Đọc lời dẫn')}
   <div class="nhom-nut" style="margin-top:22px"><a href="#" class="nut" data-mo-tho>Thở cùng tôi 1 phút</a></div>
 </div></section>
 <section class="muc dai-phu" id="y-nghia"><div class="khung tt-doc">
   {tieu_muc('·', 'Ý nghĩa', 'Hơi thở có ý nghĩa gì trong hành trình tỉnh thức?', lop='chu-vua', sen=False)}
-  <div class="hien-dan gm-chu">{''.join(f'<p>{p}</p>' for p in HT_Y)}</div>
+  <p class="tom-chot hien-dan">{HT_Y[0]}</p>
+  {doc_them(f'<p>{HT_Y[1]}</p>')}
   <p class="gm-nhan hien-dan">{HT_Y_LUU}</p>
 </div></section>
 <section class="muc" id="ba-buoc"><div class="khung">
   {tieu_muc('01', 'Ba bước', 'Ba bước trở về với hơi thở', lop='chu-vua', sen=False)}
-  <ol class="luoi luoi-3 ht-ba">{''.join(f'<li class="the gm-hanh hien-dan"><span class="ht-ba__so">{i}</span>{bt(b, "bt gm-hanh__bt")}<h3>{t}</h3><p>{m}</p></li>' for i, (b, t, m) in enumerate(HT_BA, 1))}</ol>
+  {buoc_ngang([(t, m) for b, t, m in HT_BA], 'bn--3 hien-dan')}
 </div></section>
 <section class="muc dai-phu" id="bai-thuc-hanh"><div class="khung tt-doc">
   {tieu_muc('02', 'Thực hành', 'Bài thực hành hơi thở tỉnh thức', 'Thời lượng gợi ý: 1–3 phút khi mới bắt đầu.', lop='chu-vua', sen=False)}
@@ -4140,24 +4142,26 @@ y_nghia_logo = f"""
   <figure class="yn-logo hien-dan"><img src="assets/hoi-tho-tinh-thuc-420.webp" alt="Logo Hơi thở tỉnh thức: hoa hướng dương vàng nhiều cánh, nhụy nâu" width="420" height="420"><figcaption>Hoa hướng dương vàng · Hơi thở tỉnh thức</figcaption></figure>
   <div class="tt-doc hien-dan">
     <p class="so-muc"><b>·</b><i></i>Lời dẫn</p>
-    {''.join(f'<p class="mo">{p}</p>' for p in YN_DAN)}
+    <p class="tom-chot" style="text-align:left;margin-left:0">Hoa hướng dương không khép mình trong bóng tối.</p>
+    {doc_them(''.join(f'<p>{p}</p>' for p in YN_DAN), 'Đọc lời dẫn')}
   </div>
 </div></section>
 <section class="muc dai-phu" id="bon-ly-do"><div class="khung">
   {tieu_muc('01', 'Vì sao', 'Vì sao chọn hoa hướng dương màu vàng?', lop='chu-vua', sen=False)}
-  <ol class="yn-bon">{''.join(_yn_bon(i, *x) for i, x in enumerate(YN_BON, 1))}</ol>
+  {hoa_sen_so_do('Hướng dương', [(b, ngan, f'{t} · {p}: {ds[0]}') for (b, t, p, ds), ngan in zip(YN_BON, ['Hướng về ánh sáng', 'Sắc vàng', 'Vươn lên', 'Mở lòng'])], 'Ánh sáng · Sắc vàng · Vươn lên · Mở lòng', 'Chạm từng cánh để đọc')}
+  {doc_them('<ol class="yn-bon">' + ''.join(_yn_bon(i, *x) for i, x in enumerate(YN_BON, 1)) + '</ol>', 'Đọc chi tiết bốn lý do')}
 </div></section>
 <section class="muc" id="ba-tang"><div class="khung">
   {tieu_muc('02', 'Ba tầng ý nghĩa', 'Ba tầng ý nghĩa của biểu tượng Thức Tỉnh', lop='chu-vua', sen=False)}
-  <ol class="luoi luoi-3 ht-ba yn-ba">{''.join(f'<li class="the gm-hanh hien-dan"><span class="ht-ba__so">{i}</span>{bt(b, "bt gm-hanh__bt")}<h3>{t}</h3><small>{p}</small><p>{m}</p></li>' for i, (b, t, p, m) in enumerate(YN_BA, 1))}</ol>
+  {day_nui([(f'Tầng {i}', t, p, '') for i, (b, t, p, m) in enumerate(YN_BA, 1)])}
+  {doc_them('<ol class="luoi luoi-3 ht-ba yn-ba">' + ''.join(f'<li class="the gm-hanh"><span class="ht-ba__so">{i}</span>{bt(b, "bt gm-hanh__bt")}<h3>{t}</h3><small>{p}</small><p>{m}</p></li>' for i, (b, t, p, m) in enumerate(YN_BA, 1)) + '</ol>', 'Đọc ba tầng ý nghĩa')}
 </div></section>
 <section class="muc dai-phu" id="hoi-tho"><div class="khung tt-doc">
   {tieu_muc('03', 'Hơi thở', 'Hoa hướng dương và hơi thở tỉnh thức', lop='chu-vua', sen=False)}
-  <div class="hien-dan gm-chu"><p>Hoa hướng dương là biểu tượng nhắc ta hướng về ánh sáng. Hơi thở tỉnh thức là một phương tiện giúp ta quay về nhận biết chính mình.</p>
-  <p>Khi nhìn thấy biểu tượng, mỗi người có thể dừng lại trong giây lát, cảm nhận hơi thở tự nhiên, nhận biết trạng thái thân tâm và tự hỏi:</p></div>
+  <p class="tom-chot hien-dan">Nhìn thấy biểu tượng: dừng lại, cảm nhận hơi thở và tự hỏi:</p>
   <ul class="tt-hoi-ds hien-dan">{''.join(f'<li>{x}</li>' for x in YN_HOI)}</ul>
-  <p class="gm-nhan hien-dan">Không cần một nghi thức phức tạp. Một khoảnh khắc biết dừng lại và một hành động có ý thức cũng có thể trở thành sự thực hành tỉnh thức.</p>
   <div class="nhom-nut hien-dan" style="justify-content:center;margin-top:22px"><a href="#" class="nut" data-mo-tho>Dừng lại, thở 1 phút</a><a href="hoi-tho.html" class="nut vien">Đọc Hơi thở tỉnh thức</a></div>
+  {doc_them('<p>Hoa hướng dương là biểu tượng nhắc ta hướng về ánh sáng. Hơi thở tỉnh thức là một phương tiện giúp ta quay về nhận biết chính mình.</p><p>Khi nhìn thấy biểu tượng, mỗi người có thể dừng lại trong giây lát, cảm nhận hơi thở tự nhiên, nhận biết trạng thái thân tâm và tự hỏi những câu trên.</p><p>Không cần một nghi thức phức tạp. Một khoảnh khắc biết dừng lại và một hành động có ý thức cũng có thể trở thành sự thực hành tỉnh thức.</p>')}
 </div></section>
 <section class="muc" id="loi-nhac"><div class="khung">
   {tieu_muc('04', 'Mỗi ngày', 'Sử dụng biểu tượng như một lời nhắc mỗi ngày', lop='chu-vua', sen=False)}
@@ -4165,8 +4169,8 @@ y_nghia_logo = f"""
 </div></section>
 <section class="muc dai-phu" id="thong-diep"><div class="khung tt-doc">
   {tieu_muc('05', 'Thông điệp', 'Thông điệp của hoa hướng dương vàng', lop='chu-vua', sen=False)}
-  <div class="hien-dan gm-chu">{''.join(f'<p>{p}</p>' for p in YN_THONG)}</div>
   <div class="cc-trich hien-dan"><p>Hướng về ánh sáng – Vươn lên từ sự sống – Lan tỏa điều lành.</p><cite>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</cite></div>
+  {doc_them(''.join(f'<p>{p}</p>' for p in YN_THONG))}
   <p class="yn-khau hien-dan">Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</p>
 </div></section>
 <section class="muc" style="padding-top:0"><div class="khung">
