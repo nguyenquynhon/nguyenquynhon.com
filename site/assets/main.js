@@ -843,3 +843,14 @@ document.querySelectorAll('.hat-nav').forEach((nav) => {
   }), { rootMargin: '-35% 0px -55% 0px' });
   ds.forEach((x) => io.observe(x[1]));
 });
+
+/* ===== Đọc toàn văn (08/12/2026): đi tới một mục nằm trong phần văn cất kín thì tự mở ra ===== */
+{
+  const moTheoNeo = () => {
+    const id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    const t = document.getElementById(id); if (!t) return;
+    const d = t.closest('details') || t.querySelector(':scope > details.doc-them, :scope > .doc-them');
+    if (d && !d.open) { d.open = true; requestAnimationFrame(() => t.scrollIntoView()); }
+  };
+  addEventListener('hashchange', moTheoNeo); moTheoNeo();
+}
