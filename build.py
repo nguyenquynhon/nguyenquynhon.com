@@ -2099,16 +2099,17 @@ TDMT_BIA = bia_tranh('minh-tam-5-buoc', 'Tranh Thực hành Thắp Đèn Minh T�
 def thap_den_mt():
     return f"""<section class="muc dai-phu" id="thap-den"><div class="khung tt-doc">
   {tieu_muc('·', 'Thắp đèn Minh Tâm', 'Thắp đèn Minh Tâm', 'Thắp sáng sự hiểu biết – soi đường trở về chính mình', lop='chu-vua', sen=False)}
-  <div class="hien-dan"><p class="so-muc"><b>·</b><i></i>Lời dẫn</p>{''.join(f'<p>{p}</p>' for p in TDMT_DAN)}</div>
+  <div class="hien-dan"><p class="tom-chot">{TDMT_DAN[1]}</p>{doc_them(''.join(f'<p>{p}</p>' for p in TDMT_DAN), 'Đọc lời dẫn')}</div>
 </div></section>
 <section class="muc" id="y-nghia-den"><div class="khung tt-doc">
   {tieu_muc('·', 'Ý nghĩa', 'Ý nghĩa của ngọn đèn Minh Tâm', lop='chu-vua', sen=False)}
   <div class="dmt-bieu hien-dan">{''.join(f'<div>{bt(b, "bt dmt-bieu__bt")}<b>{t}</b><span>{m}</span></div>' for b, t, m in TDMT_BIEU)}</div>
-  <div class="hien-dan">{''.join(f'<p>{p}</p>' for p in TDMT_Y)}</div>
+  <div class="hien-dan"><p class="tom-chot">{TDMT_Y[2].split('. ')[0]}.</p>{doc_them(''.join(f'<p>{p}</p>' for p in TDMT_Y))}</div>
 </div></section>
 <section class="muc dai-phu" id="ba-anh-sang"><div class="khung">
   {tieu_muc('·', 'Ba ánh sáng', 'Ba ánh sáng cần nuôi dưỡng', lop='chu-vua', sen=False)}
-  <div class="luoi luoi-3">{''.join(f'<div class="the gm-hanh hien-dan">{bt(b, "bt gm-hanh__bt")}<h3>{t}</h3><p>{m}</p></div>' for b, t, m in TDMT_BA)}</div>
+  {venn3('Minh Tâm', [(t.split()[-1].capitalize(), t, '') for b, t, m in TDMT_BA], 'Thân · Tâm · Trí')}
+  {doc_them('<div class="luoi luoi-3">' + ''.join(f'<div class="the gm-hanh">{bt(b, "bt gm-hanh__bt")}<h3>{t}</h3><p>{m}</p></div>' for b, t, m in TDMT_BA) + '</div>', 'Đọc ba ánh sáng')}
 </div></section>
 <section class="muc" id="thuc-hanh-thap-den"><div class="khung tt-doc">
   {tieu_muc('·', 'Thực hành', 'Thực hành thắp đèn Minh Tâm', 'Mỗi ngày, hãy dành một khoảng thời gian ngắn để thực hành:', lop='chu-vua', sen=False)}
@@ -2145,7 +2146,8 @@ den_minh_tam_trang = f'''
 {thap_den_mt()}
 <section class="muc" style="padding-top:clamp(50px,7vw,90px)"><div class="khung">
   {tieu_muc('·', 'Năm nhóm suy ngẫm', 'Soi lại bước chân mình', lop='chu-vua', sen=False)}
-  <div class="tt-nhom">{''.join(f'<div class="the hien-dan">{bt(DMT_BT[i - 1], "bt bt-the")}<h3>{t}</h3><ul class="ds">{"".join(f"<li>{x}</li>" for x in ds)}</ul>{DANG_BS}</div>' for i, (t, ds) in enumerate(NHOM_DMT, 1))}</div>
+  {so_do_vong('Năm nhóm suy ngẫm', [('', DMT_BT[i], t, f'{t}: ' + ' · '.join(ds)) for i, (t, ds) in enumerate(NHOM_DMT)], goc='../', nhan='Chạm từng ô để xem các chủ đề')}
+  <p style="text-align:center;margin-top:14px">{DANG_BS}</p>
 </div></section>
 {buoc_tiep('03')}
 '''
@@ -2703,7 +2705,9 @@ yoga_tri_lieu = f"""
 </div></section>
 <nav class="tt-nav" aria-label="Các phần của chương trình"><div class="khung">{''.join(f'<a href="#{m}"><span>{i:02d}</span>{t}</a>' for i, (m, t) in enumerate(YT_MUC, 1))}</div></nav>
 <section class="muc" id="gioi-thieu" style="padding-top:clamp(30px,4vw,60px)"><div class="khung tt-doc hien-dan">
-  {''.join(f'<p>{p}</p>' for p in YT_DAN[1:])}
+  <p class="tom-chot">Không đơn thuần là học thêm tư thế, mà là một cách tiếp cận sâu hơn:</p>
+  {buoc_ngang([('Hiểu cơ thể', ''), ('Nhận diện giới hạn chức năng', ''), ('Xây dựng vận động phù hợp', ''), ('Đồng hành hỗ trợ sức khỏe', 'cho từng đối tượng')])}
+  {doc_them(''.join(f'<p>{p}</p>' for p in YT_DAN[1:]), 'Đọc lời giới thiệu')}
 </div></section>
 <section class="muc" id="giang-day" style="padding-top:0"><div class="khung yt-gd">
   {anh_thay('lop-thuc-hanh.jpg', 'Giảng dạy và hướng dẫn', 'Trực tiếp chỉnh tay, quan sát từng học viên trong giờ thực hành', 'anh-thay--lon hien-dan')}
@@ -2722,27 +2726,28 @@ yoga_tri_lieu = f"""
 </div></section>
 <section class="muc dai-phu" id="vi-sao"><div class="khung tt-doc">
   {tieu_muc('01', 'Vì sao', 'Vì sao HLV Yoga cần nâng cấp chuyên môn trị liệu?', lop='chu-vua', sen=False)}
-  <div class="hien-dan">{''.join(f'<p>{p}</p>' for p in YT_VI_SAO)}</div>
+  <div class="hien-dan">{cua_tron('Yoga trị liệu', ('Lớp Yoga thông thường', 'Hướng dẫn tốt các tư thế.'), ('Đồng hành sức khỏe', 'Thêm giải phẫu chức năng, đánh giá vận động và nguyên tắc điều chỉnh bài tập.'), 'Hai phạm vi chuyên môn khác nhau')}
+  {doc_them(''.join(f'<p>{p}</p>' for p in YT_VI_SAO))}</div>
 </div></section>
 <section class="muc" id="dinh-huong"><div class="khung">
   {tieu_muc('02', 'Định hướng', 'Định hướng đào tạo của chương trình', 'Chương trình được xây dựng theo hướng tích hợp nhiều nền tảng kiến thức:', lop='chu-vua', sen=False)}
-  <div class="yt-dh">{''.join(f'<div class="the hien-dan"><span class="nhan">0{i}</span><h3>{t}</h3>{_yt_ds(ds)}</div>' for i, (t, ds) in enumerate(YT_DINH_HUONG, 1))}</div>
+  {hoa_sen_so_do('Yoga trị liệu 100H', [(ic, ngan, f'{t}: {ds[0]} {ds[1]}') for (t, ds), ic, ngan in zip(YT_DINH_HUONG, ['yoga', 'am-duong', 'la', 'nguoi', 'la-ban'], ['Yoga trị liệu', 'Y học cổ truyền', 'Naturopathy', 'Giải phẫu', 'Huấn luyện'])], 'Năm nền tảng kiến thức tích hợp', 'Chạm từng cánh sen để đọc')}
+  {doc_them('<div class="yt-dh">' + ''.join(f'<div class="the"><span class="nhan">0{i}</span><h3>{t}</h3>{_yt_ds(ds)}</div>' for i, (t, ds) in enumerate(YT_DINH_HUONG, 1)) + '</div>', 'Đọc chi tiết năm nền tảng')}
 </div></section>
 <section class="muc dai-phu" id="khac-biet"><div class="khung tt-doc">
   {tieu_muc('03', 'Điểm khác biệt', 'Học để hiểu, thực hành và ứng dụng', lop='chu-vua', sen=False)}
-  <div class="hien-dan"><p>Một định hướng quan trọng của chương trình là không dừng lại ở việc ghi nhớ lý thuyết.</p>
-  <p>Người học cần từng bước hình thành khả năng kết nối kiến thức với thực hành:</p>{_yt_ds(YT_KHAC)}
-  <p>Đó là nền tảng để phát triển năng lực của một người hướng dẫn Yoga trị liệu có trách nhiệm.</p></div>
+  <div class="hien-dan">{buoc_ngang([(t, m) for t, m in zip(['Hiểu cơ thể', 'Hiểu giới hạn', 'Chọn cho phù hợp', 'Biết khi nào chuyển'], YT_KHAC)])}
+  {doc_them('<p>Một định hướng quan trọng của chương trình là không dừng lại ở việc ghi nhớ lý thuyết.</p><p>Người học cần từng bước hình thành khả năng kết nối kiến thức với thực hành.</p><p>Đó là nền tảng để phát triển năng lực của một người hướng dẫn Yoga trị liệu có trách nhiệm.</p>')}</div>
 </div></section>
 <section class="muc" id="doi-tuong"><div class="khung tt-doc">
   {tieu_muc('04', 'Đối tượng', 'Ai phù hợp với chương trình đào tạo này?', lop='chu-vua', sen=False)}
-  <div class="hien-dan"><p>Đối tượng hướng đến của chương trình là:</p>{_yt_ds(YT_DOI_TUONG)}
-  <p>Đây là chương trình nâng cao, vì vậy kiến thức và kỹ năng Yoga nền tảng là điều kiện cần thiết để người học tiếp cận tốt hơn.</p></div>
+  <div class="hien-dan">{chip_luoi(list(zip(['yoga', 'nguoi', 'van-dong', 'am-duong', 'con-duong'], [x.rstrip('.') for x in YT_DOI_TUONG])))}
+  <p class="tom-chot">Đây là chương trình nâng cao: cần nền tảng Yoga 200H.</p></div>
 </div></section>
 <section class="muc dai-phu" id="nang-luc"><div class="khung tt-doc">
   {tieu_muc('05', 'Năng lực', 'Sau chương trình, học viên hướng đến năng lực gì?', lop='chu-vua', sen=False)}
-  <div class="hien-dan"><p>Mục tiêu phát triển không chỉ là biết thêm nhiều kỹ thuật, mà là hình thành tư duy hướng dẫn có hệ thống.</p>
-  <p>Học viên được định hướng phát triển khả năng:</p>{_yt_ds(YT_NANG_LUC)}
+  <div class="hien-dan"><p class="tom-chot">Không chỉ biết thêm nhiều kỹ thuật, mà là hình thành tư duy hướng dẫn có hệ thống.</p>
+  {chip_luoi(list(zip(['nguoi', 'bang', 'yoga', 'am-duong', 'lich', 'khien'], [x.rstrip('.') for x in YT_NANG_LUC])))}
   <aside class="cc-luu-y" aria-label="Lưu ý"><p><b>Lưu ý:</b> {YT_LUU_Y}</p></aside></div>
 </div></section>
 <section class="muc" id="thong-tin"><div class="khung tt-doc">
@@ -2752,9 +2757,9 @@ yoga_tri_lieu = f"""
 </div></section>
 <section class="muc dai-phu" id="con-duong"><div class="khung tt-doc">
   {tieu_muc('07', 'Con đường', 'Một con đường phát triển chuyên môn có trách nhiệm', lop='chu-vua', sen=False)}
-  <div class="hien-dan">{''.join(f'<p>{p}</p>' for p in YT_CON_DUONG)}
+  <div class="hien-dan">
   <div class="cc-trich"><p>Từ người hướng dẫn Yoga đến người đồng hành chăm sóc sức khỏe – đó không chỉ là sự nâng cấp về kỹ năng, mà còn là sự trưởng thành về nhận thức và trách nhiệm nghề nghiệp.</p></div>
-  <p>Nguyện đem kiến thức đã học, kinh nghiệm đã thực hành và những giá trị tốt đẹp của sức khỏe tự nhiên để tiếp tục trao truyền, phụng sự cộng đồng.</p>
+  {doc_them(''.join(f'<p>{p}</p>' for p in YT_CON_DUONG) + '<p>Nguyện đem kiến thức đã học, kinh nghiệm đã thực hành và những giá trị tốt đẹp của sức khỏe tự nhiên để tiếp tục trao truyền, phụng sự cộng đồng.</p>')}
   <p class="yt-ky"><b>HỌC VIỆN SỨC KHỎE TỈNH THỨC</b><span>Thức tỉnh cơ thể · Tỉnh thức tâm trí · Sống an nhiên.</span></p></div>
 </div></section>
 <section class="muc" style="padding-top:0"><div class="khung">
