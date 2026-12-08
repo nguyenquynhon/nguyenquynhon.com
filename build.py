@@ -435,8 +435,13 @@ def an_anh_thay(html):
     return _RE_ANH_THAY.sub(lambda k: f'assets/img/{ANH_THAY_DOI[k.group(1)]}.{k.group(2)}', html)
 
 
+# Trang khóa học đào tạo (Học viện) GIỮ ảnh có mặt Thầy (Thầy chốt 08/12/2026: "các khoá học đào tạo phụng sự luôn giữ có khuôn mặt Thầy Nhơn").
+GIU_ANH_THAY = {'thuc-hanh.html', 'yoga-tri-lieu-100h.html'}
+
+
 def trang(*a, **k):
-    return an_anh_thay(_trang(*a, **k))
+    html = _trang(*a, **k)
+    return html if a[0] in GIU_ANH_THAY else an_anh_thay(html)
 
 
 def _trang(ten, tieu_de, mo_ta, than, goc=''):
@@ -2297,7 +2302,7 @@ thuc_hanh = f'''
 '''
 
 # ================= KHÓA HLV YOGA TRỊ LIỆU 100H (Thầy gửi 08/12/2026, nguyên văn bài "Nhật ký đào tạo") =================
-# Trang riêng /hoc-vien/yoga-tri-lieu-100h/. Ảnh đầu trang cắt từ poster, KHÔNG có mặt Thầy (ảnh mặt Thầy chỉ dùng ở Nhật ký Cộng đồng).
+# Trang riêng /hoc-vien/yoga-tri-lieu-100h/. Ảnh đầu trang là nguyên poster (đã thay huy hiệu BSN), có mặt Thầy (Thầy chốt 08/12/2026 cho trang khóa học).
 # Đổi duy nhất: "Giảng dạy và hướng dẫn: Thầy Nhơn" ghi theo tên trên web "Nguyễn Quý Nhơn (Đức Nghiêm Trí)".
 YT_TEN = 'yoga-tri-lieu-100h.html'  # địa chỉ thật /hoc-vien/yoga-tri-lieu-100h/
 YT_CT = 'Huấn luyện viên Yoga trị liệu 100H'
@@ -2355,7 +2360,7 @@ yoga_tri_lieu = f"""
     <ul class="yt-the">{''.join(f'<li><small>{a}</small><b>{b}</b></li>' for a, b in [('Khai giảng K1', '16/07/2026'), ('Địa điểm', 'Đà Nẵng'), ('Thời lượng', '100 giờ'), ('Dành cho', 'HLV Yoga 200H')])}</ul>
     <div class="nhom-nut"><a class="nut" href="thuc-hanh.html#dang-ky">Đăng ký quan tâm khóa tiếp theo</a><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div>
   </div>
-  <picture class="yt-dau__anh"><source type="image/webp" srcset="assets/img/hoc-vien/yoga-tri-lieu-100h.webp"><img src="assets/img/hoc-vien/yoga-tri-lieu-100h.jpg" alt="Chương trình đào tạo Huấn luyện viên Yoga trị liệu, tích hợp Y học cổ truyền và Y học tự nhiên, dành cho các bạn đã tốt nghiệp HLV Yoga 200H: người tập tư thế chiến binh bên hồ lúc bình minh" width="711" height="510" fetchpriority="high"></picture>
+  <picture class="yt-dau__anh"><source type="image/webp" srcset="assets/img/hoc-vien/yoga-tri-lieu-100h-poster.webp"><img src="assets/img/hoc-vien/yoga-tri-lieu-100h-poster.jpg" alt="Poster chương trình đào tạo Huấn luyện viên Yoga trị liệu quốc tế, tích hợp Y học cổ truyền và Y học tự nhiên: Thầy Nhơn giảng dạy và hướng dẫn, khai giảng 16/07/2026 tại Đà Nẵng, dành cho các bạn đã tốt nghiệp HLV Yoga 200H, kèm hình lớp học" width="1199" height="1312" fetchpriority="high"></picture>
 </div></section>
 <nav class="tt-nav" aria-label="Các phần của chương trình"><div class="khung">{''.join(f'<a href="#{m}"><span>{i:02d}</span>{t}</a>' for i, (m, t) in enumerate(YT_MUC, 1))}</div></nav>
 <section class="muc" id="gioi-thieu" style="padding-top:clamp(30px,4vw,60px)"><div class="khung tt-doc hien-dan">

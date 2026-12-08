@@ -36,5 +36,5 @@ im.alpha_composite(g, (cx - 29, 112))
 im.convert('RGB').save(ra)
 # Xuất (chạy tay sau khi có ra.png):
 #   poster nhật ký  -> site/assets/img/cong-dong/yoga-tri-lieu-k1-2026-poster.webp (nguyên khổ, WebP q82)
-#   ảnh trang khóa  -> site/assets/img/hoc-vien/yoga-tri-lieu-100h.webp/.jpg: cắt (0,160,711,670),
-#                      chỉ phần tiêu đề + người tập, KHÔNG lấy mặt Thầy (ảnh mặt Thầy chỉ dùng trong Nhật ký).
+#   ảnh trang khóa  -> site/assets/img/hoc-vien/yoga-tri-lieu-100h-poster.webp/.jpg: nguyên poster
+#                      (Thầy chốt 08/12/2026: trang khóa học đào tạo giữ ảnh có mặt Thầy).
