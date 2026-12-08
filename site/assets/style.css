@@ -2290,3 +2290,16 @@ details[open] .dx-mo{transform:rotate(45deg)}
 .yt-ky span{display:block;font-style:italic;color:var(--mo);margin-top:4px}
 @media(max-width:900px){.yt-dau__luoi{grid-template-columns:1fr}.yt-dau__anh{order:-1}.yt-the{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.yt-tt div{grid-template-columns:1fr;gap:4px}}
+/* Ảnh Thầy đứng lớp · đào tạo · phụng sự: khung vàng nổi bật, có chú thích (08/12/2026) */
+.anh-thay{margin:14px 0 0;position:relative}
+.anh-thay__khung{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--soi-vang);box-shadow:0 0 0 6px rgba(225,182,91,.07),0 0 0 7px rgba(225,182,91,.28),0 26px 50px -24px rgba(0,0,0,.85)}
+.anh-thay__khung img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 28%;transition:transform 1.2s ease}
+.anh-thay:hover .anh-thay__khung img{transform:scale(1.03)}
+.anh-thay__khung::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,16,17,.55));pointer-events:none}
+.anh-thay figcaption{position:relative;margin:-34px 18px 0;padding:14px 18px 14px 20px;border-left:2px solid var(--vang);border-radius:0 12px 12px 0;background:rgba(10,24,22,.94);backdrop-filter:blur(6px);display:grid;gap:2px;max-width:420px}
+.anh-thay figcaption small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--vang)}
+.anh-thay figcaption b{font:500 21px/1.2 var(--serif);color:var(--chu);letter-spacing:.02em}
+.anh-thay figcaption span{font-size:13.5px;line-height:1.5;color:var(--mo)}
+.anh-thay--lon .anh-thay__khung img{aspect-ratio:3/2}
+.yt-gd{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,64px);align-items:center}
+@media(max-width:900px){.yt-gd{grid-template-columns:1fr}.anh-thay figcaption{margin:-28px 10px 0}}

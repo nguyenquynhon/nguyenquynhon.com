@@ -2180,6 +2180,18 @@ NHOM_ID = {'Đào tạo': 'dao-tao', 'Cộng đồng': 'cong-dong', 'Đạo trà
 LOI_DAO_TRANG = f'<p class="mo hien-dan" style="margin:4px 0 0">Chùa và đạo tràng muốn mời chương trình, xin nhắn Zalo <a href="{ZALO}" target="_blank" rel="noopener">0915.472.315</a>. Hình ảnh các buổi đã tổ chức có trong <a href="dong-hanh.html#nhat-ky">Nhật ký hoạt động</a>.</p>'
 
 
+# Ảnh Thầy đứng lớp, đào tạo, phụng sự: khung vàng nổi bật + chú thích (Thầy dặn 08/12/2026 "làm hình ảnh Thầy nổi bật và có chiều sâu hơn").
+CHU_ANH_NHOM = {'Đào tạo': ('Đứng lớp', 'Hướng dẫn học viên thực hành xoa bóp ấn huyệt'),
+                'Cộng đồng': ('Đồng hành', 'Chia sẻ cách tự chăm sóc với cộng đồng'),
+                'Đạo tràng': ('Phụng sự', 'Thực hành tỉnh thức cùng đạo tràng'),
+                'Trực tuyến': ('Hướng dẫn', 'Hơi thở và thiền, học ở bất cứ đâu')}
+
+
+def anh_thay(anh, nhan, chu, lop=''):
+    return (f'<figure class="anh-thay {lop}"><div class="anh-thay__khung"><img src="assets/img/{anh}" alt="Nguyễn Quý Nhơn (Đức Nghiêm Trí): {chu.lower()}" loading="lazy"></div>'
+            f'<figcaption><small>{nhan}</small><b>Nguyễn Quý Nhơn</b><span>{chu}</span></figcaption></figure>')
+
+
 def nhom_chuong_trinh():
     out = ''
     for i, (nhom, anh, phu, _) in enumerate(NHOM):
@@ -2187,7 +2199,7 @@ def nhom_chuong_trinh():
                      for n, t, noi, m in CHUONG_TRINH if n == nhom)
         out += f'''<section class="muc{' dai-phu' if i % 2 else ''}" id="{NHOM_ID[nhom]}"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan"><p class="so-muc"><b>0{i+1}</b><i></i>{phu}</p><h2>{TEN_NHOM.get(nhom, nhom)}</h2>
-    <div class="anh-bo" style="aspect-ratio:3/2;margin-top:10px"><img src="assets/img/{anh}" alt="Nguyễn Quý Nhơn trong một buổi {nhom.lower()}" loading="lazy"></div></div>
+    {anh_thay(anh, *CHU_ANH_NHOM[nhom])}</div>
   <div class="luoi" style="gap:16px">{ds}{LOI_DAO_TRANG if nhom == 'Đạo tràng' else ''}</div>
 </div></section>'''
     return out
@@ -2285,7 +2297,7 @@ thuc_hanh = f'''
   <div class="hien-dan">
     <p class="so-muc"><b>07</b><i></i>Đăng ký</p><h2>Giữ chỗ cho bạn</h2>
     <p class="mo">Điền vài dòng, tôi sẽ liên hệ lại để trao đổi về chương trình phù hợp với thể trạng và thời gian của bạn.</p>
-    <div class="anh-bo" style="aspect-ratio:3/2;margin-top:24px"><img src="assets/img/cham-soc-vai.jpg" alt="Nguyễn Quý Nhơn hướng dẫn học viên thực hành" loading="lazy"></div>
+    {anh_thay('cham-soc-vai.jpg', 'Lớp thực hành', 'Mỗi học viên được chỉnh tay, sửa tư thế trực tiếp')}
   </div>
   <form class="form the hien-dan" data-dang-ky="Đăng ký chương trình · nguyenquynhon.com">
     <label>Họ và tên<input name="Họ tên" required autocomplete="name"></label>
@@ -2365,6 +2377,21 @@ yoga_tri_lieu = f"""
 <nav class="tt-nav" aria-label="Các phần của chương trình"><div class="khung">{''.join(f'<a href="#{m}"><span>{i:02d}</span>{t}</a>' for i, (m, t) in enumerate(YT_MUC, 1))}</div></nav>
 <section class="muc" id="gioi-thieu" style="padding-top:clamp(30px,4vw,60px)"><div class="khung tt-doc hien-dan">
   {''.join(f'<p>{p}</p>' for p in YT_DAN[1:])}
+</div></section>
+<section class="muc" id="giang-day" style="padding-top:0"><div class="khung yt-gd">
+  {anh_thay('lop-thuc-hanh.jpg', 'Giảng dạy và hướng dẫn', 'Trực tiếp chỉnh tay, quan sát từng học viên trong giờ thực hành', 'anh-thay--lon hien-dan')}
+  <div class="hien-dan">
+    <p class="so-muc"><b>·</b><i></i>Người giảng dạy</p>
+    <h2 class="chu-vua" style="margin:6px 0 4px">Nguyễn Quý Nhơn</h2>
+    <p class="yt-dau__phu" style="margin-top:0">Đức Nghiêm Trí</p>
+    <ul class="ds">
+      <li>Y sĩ Y học cổ truyền · Giấy phép hành nghề số 802/QNG-GPHN</li>
+      <li>Chứng chỉ Yoga Therapy 100 giờ thuộc hệ thống International Yoga Alliance (IYA)</li>
+      <li>Chứng nhận Naturopathy, Kinesiology, Ayurveda quốc tế</li>
+      <li>Hơn 7 năm thực hành chăm sóc sức khỏe tự nhiên và đứng lớp tại Đà Nẵng, Quảng Ngãi, Pleiku</li>
+    </ul>
+    <div class="nhom-nut"><a class="nut vien" href="chung-nhan.html">Xem bằng cấp và chứng nhận →</a><a class="nut vien" href="hanh-trinh.html">Hành trình của tôi →</a></div>
+  </div>
 </div></section>
 <section class="muc dai-phu" id="vi-sao"><div class="khung tt-doc">
   {tieu_muc('01', 'Vì sao', 'Vì sao HLV Yoga cần nâng cấp chuyên môn trị liệu?', lop='chu-vua', sen=False)}
