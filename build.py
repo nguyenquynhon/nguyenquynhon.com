@@ -25,7 +25,7 @@ ALT_ANH = {
 # Ảnh chia sẻ (Open Graph) riêng cho từng trang; trang không có trong đây dùng ảnh chân dung Lời mở.
 ANH_OG = {'y-dao.html': 'cham-soc-vai.jpg', 'tinh-thuc.html': 'chap-tay.jpg', 'tinh-thuc/triet-ly.html': 'chap-tay.jpg', 'tinh-thuc/den-minh-tam.html': 'thien-ao-nau.jpg',
           'tinh-thuc/mot-ngay.html': 'bang-day.jpg', 'tinh-thuc/thu-vien.html': 'ban-tay.jpg', 'tinh-thuc/loi-cam-ket.html': 'cham-soc-vai.jpg',
-          'hanh-trinh.html': 'chan-dung.jpg', 'y-dao/dong-ho-sinh-hoc.html': 'dong-ho-sinh-hoc-tang-phu-1080.jpg'}
+          'hanh-trinh.html': 'chan-dung.jpg', 'y-dao/dong-ho-sinh-hoc.html': 'dong-ho-sinh-hoc-tang-phu-1080.jpg', 'xoa-bop-bam-huyet.html': 'hoc-vien/ktv-xoa-bop-poster.jpg'}
 # Đường dẫn "breadcrumb" cho máy tìm kiếm
 TEN_SEO = {'tinh-thuc.html': 'Tỉnh Thức', 'tinh-thuc/triet-ly.html': 'Triết lý', 'tinh-thuc/den-minh-tam.html': 'Đèn Minh Tâm',
             'tinh-thuc/mot-ngay.html': 'Một ngày tỉnh thức', 'tinh-thuc/thu-vien.html': 'Thư viện tỉnh thức', 'tinh-thuc/loi-cam-ket.html': 'Lời cam kết'}
@@ -222,6 +222,7 @@ DUONG = {
     'y-dao.html': 'nhan-y-dao/',
     'thuc-hanh.html': 'hoc-vien/',
     'yoga-tri-lieu-100h.html': 'hoc-vien/yoga-tri-lieu-100h/',
+    'xoa-bop-bam-huyet.html': 'hoc-vien/xoa-bop-bam-huyet/',
     'dong-hanh.html': 'cong-dong/',
     'cong-dong/bai.html': 'cong-dong/bai',
     'dat-lich.html': 'dat-lich/',
@@ -242,7 +243,7 @@ TEN_DUONG = {
     '': 'Trang chủ', 'khong-gian/': 'Không gian', 'khong-gian/ve-nha/': 'Về nhà', 'khong-gian/triet-ly/': 'Triết lý',
     'khong-gian/den-minh-tam/': 'Đèn Minh Tâm', 'khong-gian/thuc-hanh/': 'Thực hành mỗi ngày', 'khong-gian/thuc-hanh/tho-4-6/': 'Thở 4–6',
     'khong-gian/tri-thuc/': 'Tri thức sức khỏe', 'khong-gian/loi-cam-ket/': 'Lời cam kết', 'khong-gian/cham-soc-suc-khoe/': 'Chăm sóc sức khỏe',
-    'khong-gian/hanh-trinh/': 'Hành trình của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'khong-gian/giai-ma-duc-nghiem-tri/': 'Giải mã Đức Nghiêm Trí', 'khong-gian/y-nghia-logo-thuc-tinh/': 'Ý nghĩa logo Thức tỉnh', 'khong-gian/hoi-tho-tinh-thuc/': 'Hơi thở tỉnh thức', 'phap-lanh/': 'Pháp Lành', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'hoc-vien/yoga-tri-lieu-100h/': 'HLV Yoga trị liệu 100H', 'cong-dong/': 'Cộng đồng',
+    'khong-gian/hanh-trinh/': 'Hành trình của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'khong-gian/giai-ma-duc-nghiem-tri/': 'Giải mã Đức Nghiêm Trí', 'khong-gian/y-nghia-logo-thuc-tinh/': 'Ý nghĩa logo Thức tỉnh', 'khong-gian/hoi-tho-tinh-thuc/': 'Hơi thở tỉnh thức', 'phap-lanh/': 'Pháp Lành', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'hoc-vien/yoga-tri-lieu-100h/': 'HLV Yoga trị liệu 100H', 'hoc-vien/xoa-bop-bam-huyet/': 'Xoa bóp bấm huyệt YHCT', 'cong-dong/': 'Cộng đồng',
     'cong-dong/bai': 'Hoạt động', 'dat-lich/': 'Đặt lịch', 'dang-ky/': 'Đăng ký thành viên', 'tim-kiem/': 'Tìm kiếm', 'quan-tri/': 'Quản trị',
     'nhan-y-dao/nhan-dao/': 'Nhân Đạo', 'nhan-y-dao/y-thuat/': 'Y Thuật', 'nhan-y-dao/y-hanh/': 'Y Hành', 'nhan-y-dao/tu-duong/': 'Tu Dưỡng',
     'nhan-y-dao/y-thuat/dong-ho-sinh-hoc-tang-phu/': 'Đồng hồ sinh học tạng phủ',
@@ -565,7 +566,7 @@ def an_anh_thay(html):
 
 
 # Trang khóa học đào tạo (Học viện) GIỮ ảnh có mặt Thầy (Thầy chốt 08/12/2026: "các khoá học đào tạo phụng sự luôn giữ có khuôn mặt Thầy Nhơn").
-GIU_ANH_THAY = {'thuc-hanh.html', 'yoga-tri-lieu-100h.html'}
+GIU_ANH_THAY = {'thuc-hanh.html', 'yoga-tri-lieu-100h.html', 'xoa-bop-bam-huyet.html'}
 
 
 def trang(*a, **k):
@@ -1308,7 +1309,7 @@ def banh_xe():
 CHUONG_TRINH = [
     ('Đào tạo', 'Huấn luyện viên Yoga trị liệu 100 giờ', 'Khóa K1 khai giảng 16/07/2026 tại Đà Nẵng',
      'Dành cho người đã tốt nghiệp HLV Yoga 200H nền tảng. Tích hợp Y học cổ truyền và Y học tự nhiên: Yoga trị liệu và phục hồi, giải phẫu chức năng, xây dựng lộ trình tập phù hợp từng người.'),
-    ('Đào tạo', 'Kỹ thuật viên xoa bóp ấn huyệt tinh hoa thực chiến', 'Đã tổ chức 2 khóa tại Quảng Ngãi',
+    ('Đào tạo', 'Kỹ thuật viên xoa bóp ấn huyệt tinh hoa thực chiến', 'Đang chiêu sinh tại Quảng Ngãi · Đã tổ chức 2 khóa',
      'Kỹ thuật xoa bóp, massage, ấn huyệt và chăm sóc cơ thể, chú trọng thực hành.'),
     ('Cộng đồng', 'Workshop Tự chăm sóc bệnh cơ xương khớp tại nhà', 'Đã tổ chức 4 khóa tại Quảng Ngãi',
      'Nhận biết các vấn đề cơ xương khớp thường gặp, vận động và tự chăm sóc mỗi ngày.'),
@@ -2452,7 +2453,7 @@ def nyd_trang_con(i):
 
 # ================= THỰC HÀNH =================
 TEN_NHOM = {'Đào tạo': 'Đào tạo chuyên môn', 'Cộng đồng': 'Workshop cộng đồng', 'Trực tuyến': 'Học trực tuyến'}
-CT_TRANG = {'Huấn luyện viên Yoga trị liệu 100 giờ': 'yoga-tri-lieu-100h.html'}  # chương trình có trang riêng
+CT_TRANG = {'Huấn luyện viên Yoga trị liệu 100 giờ': 'yoga-tri-lieu-100h.html', 'Kỹ thuật viên xoa bóp ấn huyệt tinh hoa thực chiến': 'xoa-bop-bam-huyet.html'}  # chương trình có trang riêng
 NHOM_ID = {'Đào tạo': 'dao-tao', 'Cộng đồng': 'cong-dong', 'Đạo tràng': 'dao-trang', 'Trực tuyến': 'truc-tuyen'}
 
 
@@ -2714,6 +2715,95 @@ yoga_tri_lieu = f"""
   <div class="luoi luoi-2">
     <a class="buoc-tiep hien-dan" href="dong-hanh.html#nhat-ky"><small>Cộng đồng · Nhật ký</small><b>Nhật ký đào tạo khóa K1 →</b><span>Hình ảnh và ghi chép của khóa K1 tại Đà Nẵng.</span></a>
     <a class="buoc-tiep hien-dan" href="thuc-hanh.html#dao-tao"><small>Học viện</small><b>Các chương trình đào tạo khác →</b><span>Kỹ thuật viên xoa bóp ấn huyệt, workshop, đạo tràng, học trực tuyến.</span></a>
+  </div>
+</div></section>
+"""
+
+
+# ================= CHIÊU SINH LỚP CHĂM SÓC SỨC KHỎE THEO YHCT · XOA BÓP BẤM HUYỆT (Thầy gửi 08/12/2026) =================
+# Trang riêng /hoc-vien/xoa-bop-bam-huyet/ (khóa YHCT-01 · KTV xoa bóp ấn huyệt). Chữ nguyên văn bài chiêu sinh của Thầy, bỏ biểu tượng cảm xúc và hashtag.
+# Đổi theo quy ước web: "Thầy Nhơn" → "tôi" / "Nguyễn Quý Nhơn". Poster đã đổi logo tre sang hoa hướng dương và hai ý
+# "Đả thông kinh lạc", "Truyền năng lượng hỗ trợ phục hồi" sang chữ mềm hơn (Thầy chọn 08/12/2026), mã: anh-goc/hoc-vien/sua_poster_ktv_xoa_bop.py.
+XB_TEN = 'xoa-bop-bam-huyet.html'  # địa chỉ thật /hoc-vien/xoa-bop-bam-huyet/
+XB_HOI = ['Bạn muốn biết cách chăm sóc sức khỏe cho cha mẹ, người thân khi đau nhức, mỏi cổ vai gáy, đau lưng, căng cơ?',
+          'Bạn muốn học xoa bóp bấm huyệt, massage theo Y học cổ truyền để tự chăm sóc bản thân và gia đình?',
+          'Hay bạn đang tìm một khóa học thực hành về chăm sóc sức khỏe tự nhiên tại Quảng Ngãi?']
+XB_NOI_DUNG = ['Nhận diện thể trạng, quan sát biểu hiện và dấu hiệu sức khỏe thường gặp.', 'Kỹ thuật xoa bóp, massage thư giãn.',
+               'Bấm huyệt và chăm sóc theo hệ thống kinh lạc YHCT.', 'Kỹ thuật thư giãn cơ, hỗ trợ cân bằng vận động.',
+               'Phương pháp dưỡng sinh và chăm sóc thân tâm.', 'Thực hành truyền năng lượng theo định hướng tâm pháp.',
+               'Hướng dẫn ăn uống, vận động, hít thở và chăm sóc sức khỏe chủ động.']
+XB_GIA_TRI = ['Học trực tiếp tại phòng chăm sóc của tôi.', 'Được cầm tay chỉ việc, hướng dẫn từng kỹ thuật.',
+              'Thực hành trực tiếp dưới sự giám sát.', 'Tặng trọn bộ tài liệu học tập.',
+              'Hướng dẫn ứng dụng chăm sóc bản thân và gia đình.',
+              'Rèn luyện kỹ năng để có thể tham gia công việc chăm sóc sức khỏe phù hợp với năng lực và điều kiện pháp lý.']
+XB_THONG_TIN = [('Địa điểm', '5/5/3 Lê Lợi, Quảng Ngãi.'), ('Thời gian đào tạo', '1–3 tháng tùy năng lực học viên.'),
+                ('Lịch học', 'Linh hoạt theo thời gian cá nhân.'), ('Số lượng', 'Giới hạn để đảm bảo chất lượng kèm cặp.'),
+                ('Giảng dạy trực tiếp', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí) – Y sĩ Y học cổ truyền.'),
+                ('Đăng ký', '<a href="tel:0915472315">0915 472 315</a> (điện thoại · Zalo).')]
+XB_LOI_NHAN = ['Một người biết chăm sóc sức khỏe cho chính mình sẽ có thêm khả năng chăm sóc những người thân yêu.',
+               'Một đôi bàn tay được rèn luyện đúng cách có thể trở thành phương tiện mang lại sự thư giãn, nâng đỡ và sẻ chia.',
+               'Học chăm sóc sức khỏe không chỉ là học vài động tác xoa bóp hay bấm huyệt, mà còn là học cách hiểu cơ thể, biết quan sát, biết lắng nghe và tôn trọng giới hạn của mỗi người.',
+               'Tôi mong muốn truyền lại những kiến thức và kỹ năng thực hành đã tích lũy, để ngày càng có thêm nhiều người biết chăm sóc sức khỏe chủ động, an toàn và có trách nhiệm.']
+XB_LUU_Y = ('Khóa học trang bị kỹ năng chăm sóc sức khỏe theo Y học cổ truyền, không thay thế chẩn đoán và điều trị y khoa. '
+            'Phần thực hành năng lượng thuộc góc nhìn văn hóa · tâm linh, hỗ trợ thư giãn, không thay thế điều trị.')
+XB_MUC = [('noi-dung', 'Nội dung'), ('gia-tri', 'Giá trị'), ('thong-tin', 'Thông tin'), ('loi-nhan', 'Lời nhắn')]
+
+xoa_bop = f"""
+<section class="yt-dau"><div class="khung yt-dau__luoi">
+  <div class="yt-dau__chu">
+    <p class="so-muc"><b>·</b><i></i>Chiêu sinh · Đào tạo thực hành</p>
+    <h1>Chăm sóc sức khỏe theo Y học cổ truyền</h1>
+    <p class="yt-dau__phu">Xoa bóp bấm huyệt · Massage trị liệu tại Quảng Ngãi</p>
+    <p class="mo">Học để biết chăm sóc – Học để biết phụng sự.</p>
+    <ul class="yt-the">{''.join(f'<li><small>{a}</small><b>{b}</b></li>' for a, b in [('Thời gian', '1–3 tháng'), ('Lịch học', 'Linh hoạt'), ('Địa điểm', '5/5/3 Lê Lợi, Quảng Ngãi'), ('Số lượng', 'Giới hạn')])}</ul>
+    <div class="nhom-nut"><a class="nut" href="tel:0915472315">Đăng ký: 0915 472 315</a><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div>
+  </div>
+  <picture class="yt-dau__anh"><source type="image/webp" srcset="assets/img/hoc-vien/ktv-xoa-bop-poster.webp"><img src="assets/img/hoc-vien/ktv-xoa-bop-poster.jpg" alt="Poster chiêu sinh lớp Chăm sóc sức khỏe theo Y học cổ truyền tại Quảng Ngãi: xoa bóp, bấm huyệt, massage trị liệu; học 1–3 tháng, lịch linh hoạt, số lượng giới hạn, học trực tiếp tại 5/5/3 Lê Lợi, đăng ký 0915 472 315" width="1199" height="1312" fetchpriority="high"></picture>
+</div></section>
+<nav class="tt-nav" aria-label="Các phần của thông báo"><div class="khung">{''.join(f'<a href="#{m}"><span>{i:02d}</span>{t}</a>' for i, (m, t) in enumerate(XB_MUC, 1))}</div></nav>
+<section class="muc" id="gioi-thieu" style="padding-top:clamp(30px,4vw,60px)"><div class="khung tt-doc hien-dan">
+  {''.join(f'<p>{p}</p>' for p in XB_HOI)}
+  <p><b>Tôi chiêu sinh lớp đào tạo thực hành Chăm sóc sức khỏe theo Y học cổ truyền.</b></p>
+</div></section>
+<section class="muc" id="giang-day" style="padding-top:0"><div class="khung yt-gd">
+  {anh_thay('cham-soc-vai.jpg', 'Kèm cặp trực tiếp', 'Cầm tay chỉ việc, hướng dẫn từng kỹ thuật xoa bóp ấn huyệt', 'anh-thay--lon hien-dan')}
+  <div class="hien-dan">
+    <p class="so-muc"><b>·</b><i></i>Người giảng dạy</p>
+    <h2 class="chu-vua" style="margin:6px 0 4px">Nguyễn Quý Nhơn</h2>
+    <p class="yt-dau__phu" style="margin-top:0">Đức Nghiêm Trí</p>
+    <ul class="ds">
+      <li>Y sĩ Y học cổ truyền · Giấy phép hành nghề số 802/QNG-GPHN</li>
+      <li>Đào tạo Tác động cột sống Việt Nam tại cơ sở Y dược Tuệ Tĩnh</li>
+      <li>Hơn 7 năm thực hành chăm sóc sức khỏe tự nhiên; đã tổ chức 2 khóa kỹ thuật viên xoa bóp ấn huyệt tại Quảng Ngãi</li>
+    </ul>
+    <div class="nhom-nut"><a class="nut vien" href="chung-nhan.html">Xem bằng cấp và chứng nhận →</a><a class="nut vien" href="hanh-trinh.html">Hành trình của tôi →</a></div>
+  </div>
+</div></section>
+<section class="muc dai-phu" id="noi-dung"><div class="khung tt-doc">
+  {tieu_muc('01', 'Nội dung', 'Nội dung đào tạo', lop='chu-vua', sen=False)}
+  <div class="hien-dan">{_yt_ds(XB_NOI_DUNG)}</div>
+</div></section>
+<section class="muc" id="gia-tri"><div class="khung tt-doc">
+  {tieu_muc('02', 'Giá trị', 'Giá trị bạn nhận được', lop='chu-vua', sen=False)}
+  <div class="hien-dan">{_yt_ds(XB_GIA_TRI)}</div>
+</div></section>
+<section class="muc dai-phu" id="thong-tin"><div class="khung tt-doc">
+  {tieu_muc('03', 'Thông tin', 'Thông tin khóa học', lop='chu-vua', sen=False)}
+  <dl class="yt-tt hien-dan">{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in XB_THONG_TIN)}</dl>
+  <aside class="cc-luu-y hien-dan" aria-label="Lưu ý" style="margin-top:22px"><p><b>Lưu ý:</b> {XB_LUU_Y}</p></aside>
+  <p class="nho hien-dan" style="margin-top:18px;letter-spacing:.04em;text-transform:none">{HV_PHAP_LY} Học phí xin hỏi qua Zalo; không thanh toán trực tuyến.</p>
+  <div class="nhom-nut hien-dan" style="margin-top:22px"><a class="nut" href="tel:0915472315">Gọi đăng ký 0915 472 315</a><a class="nut vien" href="thuc-hanh.html#dang-ky">Để lại thông tin, tôi gọi lại →</a></div>
+</div></section>
+<section class="muc" id="loi-nhan"><div class="khung tt-doc">
+  {tieu_muc('04', 'Lời nhắn', 'Lời nhắn gửi người học', lop='chu-vua', sen=False)}
+  <div class="hien-dan">{''.join(f'<p>{p}</p>' for p in XB_LOI_NHAN)}
+  <div class="cc-trich"><p>Học một kỹ năng – Trao một giá trị – Gieo một duyên lành.</p></div>
+  <p class="yt-ky"><b>ĐỨC NGHIÊM TRÍ</b><span>Sức khỏe Tỉnh thức Việt.</span></p></div>
+</div></section>
+<section class="muc" style="padding-top:0"><div class="khung">
+  <div class="luoi luoi-2">
+    <a class="buoc-tiep hien-dan" href="dong-hanh.html"><small>Cộng đồng · Thông báo</small><b>Thông báo chiêu sinh →</b><span>Đăng ký tham gia ngay trong bài thông báo.</span></a>
+    <a class="buoc-tiep hien-dan" href="thuc-hanh.html#dao-tao"><small>Học viện</small><b>Các chương trình đào tạo khác →</b><span>Yoga trị liệu 100H, workshop, đạo tràng, học trực tuyến.</span></a>
   </div>
 </div></section>
 """
@@ -4296,6 +4386,7 @@ PAGES = [
 ] + [(h, f'{t} · Nhân Y Đạo · Đức Nghiêm Trí', f'{t}: {p.lower()}. Chuyên mục Nhân Y Đạo của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', nyd_trang_con(i), '../')
      for i, (s, t, p, h, _) in enumerate(NYD_CM)] + [
     ('thuc-hanh.html', 'Học viện Sức khỏe Tỉnh thức · Đào tạo Yoga trị liệu, xoa bóp ấn huyệt · Đức Nghiêm Trí', 'Chương trình giáo dục sức khỏe của Đức Nghiêm Trí: đào tạo huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, workshop, đạo tràng và học trực tuyến cùng Quý Nhơn.', thuc_hanh, ''),
+    (XB_TEN, 'Chiêu sinh lớp Xoa bóp bấm huyệt, Massage trị liệu theo Y học cổ truyền tại Quảng Ngãi · Học viện Sức khỏe Tỉnh thức', 'Lớp đào tạo thực hành Chăm sóc sức khỏe theo Y học cổ truyền tại 5/5/3 Lê Lợi, Quảng Ngãi: xoa bóp, bấm huyệt, massage, dưỡng sinh. Học 1–3 tháng, lịch linh hoạt, kèm cặp trực tiếp bởi Y sĩ YHCT Nguyễn Quý Nhơn. Đăng ký 0915 472 315.', xoa_bop, ''),
     (YT_TEN, 'Huấn luyện viên Yoga trị liệu 100H · Tích hợp Y học cổ truyền và Y học tự nhiên · Học viện Sức khỏe Tỉnh thức', 'Chương trình đào tạo Huấn luyện viên Yoga trị liệu 100 giờ dành cho người đã tốt nghiệp HLV Yoga 200H: Yoga trị liệu, Y học cổ truyền ứng dụng, Naturopathy, giải phẫu chức năng. Khóa K1 khai giảng 16/07/2026 tại Đà Nẵng.', yoga_tri_lieu, ''),
     ('cham-soc.html', 'Chăm sóc sức khỏe · Xoa bóp bấm huyệt, Yoga trị liệu tại Quảng Ngãi · Đức Nghiêm Trí', 'Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi: xoa bóp bấm huyệt, châm cứu, tác động cột sống, massage trị liệu, Yoga trị liệu, hướng dẫn lối sống. Phương pháp và nền tảng chuyên môn của Nguyễn Quý Nhơn.', cham_soc, ''),
     ('chung-nhan.html', 'Bằng cấp và chứng nhận của Nguyễn Quý Nhơn · Y sỹ Y học cổ truyền · Đức Nghiêm Trí', 'Giấy phép hành nghề Y học cổ truyền số 000802/QNG-GPHN, chứng chỉ Tác động cột sống, chứng nhận Yoga, Naturopathy, Kinesiology, Ayurveda và bằng kỹ sư của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', chung_nhan, ''),
