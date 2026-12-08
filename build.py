@@ -1202,33 +1202,94 @@ NHOM = [  # thẻ khung vàng ở trang chủ
     ('Trực tuyến', 'chap-tay.jpg', 'Học ở bất cứ đâu', 'thuc-hanh.html#truc-tuyen'),
 ]
 
-SAN_PHAM = ['Rượu xoa bóp thảo dược', 'Siro Atiso đỏ dưỡng sinh', 'Đường mía thảo dược dưỡng sinh', 'Siro Bưởi dưỡng sinh', 'Cốt Gừng Táo đỏ dưỡng sinh']
+SAN_PHAM = ['Cốt Lạc Dưỡng Sinh – Rượu xoa bóp thảo dược', 'Siro Atiso đỏ dưỡng sinh', 'Đường mía thảo dược dưỡng sinh', 'Siro Bưởi dưỡng sinh', 'Cốt Gừng Táo đỏ dưỡng sinh']
 
-# Rượu xoa bóp thảo dược: video Thầy gửi 06/12/2026 (gốc .mov 1080×1920, cắt bỏ viền đen còn 2:3, nén 720×1080 H.264).
-# Thành phần, cách dùng, lưu ý: chờ Thầy gửi, hiện ghi "Đang biên soạn".
-SP_RUOU = f"""<div class="khung sp-the hien-dan" id="ruou-xoa-bop">
-  <div class="sp-the__video"><video controls playsinline preload="none" poster="assets/img/ruou-xoa-bop-poster.jpg" width="720" height="1080" aria-label="Video giới thiệu Rượu xoa bóp thảo dược">
-    <source src="assets/video/ruou-xoa-bop-thao-duoc.mp4" type="video/mp4"></video></div>
-  <div class="sp-the__chu">
+# Cốt Lạc Dưỡng Sinh · Rượu xoa bóp thảo dược: bài + poster Thầy gửi 08/12/2026 (nguyên văn, giữ "Thầy Nhơn" như bản gốc).
+# Video cũ đã gỡ theo lời Thầy (08/12). Poster đã sửa logo/dấu: anh-goc/san-pham/sua_poster_cot_lac.py.
+def _dm_ds(ds):
+    return '<ul class="ds">' + ''.join(f'<li>{x}</li>' for x in ds) + '</ul>'
+
+CL_PHAN = [
+    ('1. Thông tin sản phẩm Cốt Lạc Dưỡng Sinh', _dm_ds([
+        'Tên sản phẩm: Cốt Lạc Dưỡng Sinh.',
+        'Phân loại theo tên gọi thông dụng: Rượu xoa bóp thảo dược.',
+        'Người bào chế: Y sĩ YHCT Nguyễn Quý Nhơn – Thầy Nhơn.',
+        'Thương hiệu: Đức Nghiêm Trí – Sức khỏe Tỉnh thức Việt.',
+        'Dạng sản phẩm: Dung dịch dùng ngoài da, chai có đầu xịt.',
+        'Đường sử dụng: Chỉ dùng ngoài da, không uống.'])),
+    ('2. Định hướng chăm sóc cơ xương khớp theo Y học cổ truyền',
+     '<p>Trong Y học cổ truyền, cơ xương khớp có mối liên hệ mật thiết với khí huyết, kinh lạc và sự vận hành của cơ thể.</p>'
+     '<p>Khi cơ thể ít vận động, duy trì một tư thế quá lâu hoặc thường xuyên lao động nặng, các nhóm cơ có thể xuất hiện tình trạng căng cứng, mỏi và giảm sự linh hoạt.</p>'
+     '<p>Các phương pháp xoa bóp, day ấn và massage được ứng dụng trong chăm sóc sức khỏe nhằm hỗ trợ thư giãn cơ thể và cải thiện cảm giác dễ chịu.</p>'
+     '<p>Cốt Lạc Dưỡng Sinh được định hướng sử dụng kết hợp với thao tác xoa bóp ngoài da, đặc biệt trong quy trình chăm sóc cơ thể sau vận động và lao động.</p>'),
+    ('3. Đặc điểm và định hướng sử dụng',
+     '<p>Sản phẩm được giới thiệu với những mục đích chăm sóc:</p>' + _dm_ds([
+        'Hỗ trợ thư giãn các vùng cơ thể căng mỏi.',
+        'Kết hợp xoa bóp trong quá trình chăm sóc cơ xương khớp.',
+        'Hỗ trợ cảm giác dễ chịu sau lao động và vận động.',
+        'Đồng hành cùng các phương pháp dưỡng sinh, massage và chăm sóc cơ thể.'])
+     + '<p class="sp-bai__ghi">Hiệu quả thực tế có thể khác nhau tùy cơ địa, tình trạng da, nguyên nhân gây đau mỏi và phương pháp sử dụng.</p>'
+     '<p class="sp-bai__ghi">Sản phẩm không thay thế việc thăm khám, chẩn đoán hoặc điều trị các bệnh lý cơ xương khớp.</p>'),
+    ('4. Hướng dẫn sử dụng',
+     '<p>Theo hướng dẫn trên nhãn sản phẩm:</p><ol class="sp-bai__buoc">'
+     '<li><b>Bước 1: Chuẩn bị</b><p>Làm sạch vùng da cần xoa bóp và lau khô.</p></li>'
+     '<li><b>Bước 2: Lắc đều sản phẩm</b><p>Lắc đều chai trước khi sử dụng.</p></li>'
+     '<li><b>Bước 3: Xoa bóp</b><p>Xịt một lượng vừa đủ lên vùng da cần chăm sóc, sau đó dùng lòng bàn tay thực hiện các thao tác xoa nhẹ nhàng.</p><p>Có thể kết hợp day, vuốt và massage nhẹ tùy theo vùng cơ thể.</p></li>'
+     '<li><b>Bước 4: Hoàn tất</b><p>Để sản phẩm khô tự nhiên, rửa tay sau khi sử dụng và đậy kín nắp chai.</p></li></ol>'
+     '<p class="sp-bai__ghi">Theo hướng dẫn hiện có trên nhãn, tần suất sử dụng là 2–3 lần/ngày. Không tự ý tăng lượng hoặc tần suất sử dụng.</p>'),
+    ('5. Những lưu ý quan trọng khi sử dụng', _dm_ds([
+        'Chỉ sử dụng ngoài da, tuyệt đối không uống.',
+        'Không sử dụng trên vết thương hở, vùng da viêm hoặc kích ứng.',
+        'Tránh tiếp xúc với mắt, miệng và niêm mạc.',
+        'Nên thử trên một vùng da nhỏ trước khi sử dụng rộng hơn.',
+        'Ngừng sử dụng nếu xuất hiện nóng rát, nổi mẩn hoặc phản ứng bất thường.',
+        'Tránh xa nguồn nhiệt và lửa vì sản phẩm có nền rượu.',
+        'Bảo quản xa tầm tay trẻ em.'])
+     + '<p class="sp-bai__ghi">Nếu đau nhức kéo dài, sưng nóng đỏ, đau dữ dội, tê yếu hoặc hạn chế vận động, cần được thăm khám để xác định nguyên nhân.</p>'),
+    ('6. Kết hợp xoa bóp với dưỡng sinh để chăm sóc cơ thể',
+     '<p>Một sản phẩm xoa bóp chỉ là một phần trong quá trình chăm sóc sức khỏe. Muốn duy trì sự linh hoạt và khả năng vận động, chúng ta cần quan tâm đến cả những thói quen hằng ngày.</p>'
+     '<p>Thầy Nhơn khuyến khích kết hợp:</p>' + _dm_ds([
+        '<b>Xoa bóp và massage:</b> Giúp thư giãn các nhóm cơ thường xuyên căng mỏi.',
+        '<b>Yoga trị liệu:</b> Lựa chọn những tư thế phù hợp để duy trì biên độ vận động và sự linh hoạt của cơ thể.',
+        '<b>Vận động dưỡng sinh:</b> Đi bộ, khí công và các bài tập vận động nhẹ nhàng, đều đặn.',
+        '<b>Điều hòa hơi thở:</b> Thực hành thở chậm, thư giãn và hạn chế căng thẳng.',
+        '<b>Dinh dưỡng cân bằng:</b> Ăn uống đa dạng, duy trì cân nặng phù hợp và ngủ đủ giấc.'])
+     + '<p>Sự phối hợp giữa vận động, nghỉ ngơi, dinh dưỡng và chăm sóc cơ thể mới là nền tảng lâu dài của sức khỏe cơ xương khớp.</p>'),
+    ('7. Triết lý bào chế và chăm sóc sức khỏe của Thầy Nhơn',
+     '<p>Với kinh nghiệm thực hành Y học cổ truyền, massage trị liệu và Yoga trị liệu, Thầy Nhơn luôn quan tâm đến việc xây dựng những phương pháp chăm sóc sức khỏe có tính ứng dụng trong đời sống.</p>'
+     '<p>Cốt Lạc Dưỡng Sinh là một sản phẩm được phát triển trong định hướng ấy, hướng đến việc kết hợp chế phẩm xoa bóp với những thao tác chăm sóc cơ thể truyền thống.</p>'
+     '<p>Tại Đức Nghiêm Trí, chúng tôi không xem một sản phẩm là giải pháp duy nhất cho sức khỏe.</p>'
+     '<p>Điều quan trọng là hiểu đúng tình trạng cơ thể, lựa chọn phương pháp phù hợp và duy trì thói quen chăm sóc sức khỏe chủ động.</p>'),
+]
+
+SP_RUOU = f"""<article class="khung sp-bai hien-dan" id="ruou-xoa-bop">
+  <figure class="sp-bai__anh"><picture>
+    <source type="image/webp" srcset="assets/img/cot-lac-duong-sinh-800.webp 800w, assets/img/cot-lac-duong-sinh-1536.webp 1536w" sizes="(max-width:1200px) 100vw, 1160px">
+    <img src="assets/img/cot-lac-duong-sinh.jpg" width="1536" height="1024" loading="lazy" alt="Chai xịt Cốt Lạc Dưỡng Sinh, rượu xoa bóp thảo dược, bên gừng, quế và túi chườm thảo dược, nền tre trúc"></picture></figure>
+  <div class="sp-bai__than">
     <p class="so-muc"><b>06.1</b><i></i>Sản phẩm</p>
-    <h3>Rượu xoa bóp thảo dược</h3>
-    <p class="nghieng">Cốt lạc dưỡng sinh · Nguyễn Quý Nhơn bào chế</p>
-    <p>Chai xịt dùng để xoa bóp ngoài da trong chăm sóc hằng ngày. Đây không phải thuốc chữa bệnh và không thay thế chẩn đoán, điều trị y khoa.</p>
-    <dl class="sp-the__tt">
-      <dt>Thành phần</dt><dd><span class="nhan-bs">Đang biên soạn</span></dd>
-      <dt>Cách dùng</dt><dd><span class="nhan-bs">Đang biên soạn</span></dd>
-      <dt>Lưu ý</dt><dd><span class="nhan-bs">Đang biên soạn</span></dd>
+    <h3>Cốt Lạc Dưỡng Sinh – Rượu xoa bóp thảo dược</h3>
+    <p class="nghieng">Chăm sóc cơ xương khớp từ đôi bàn tay – Thuận tự nhiên, dưỡng thân mỗi ngày</p>
+    <dl class="sp-the__tt sp-bai__cb">
+      <dt>Dung tích</dt><dd>100 ml</dd>
+      <dt>Giá</dt><dd><b>108.000 đ</b></dd>
     </dl>
-    <div class="nhom-nut"><a class="nut" href="{ZALO}" target="_blank" rel="noopener">Hỏi mua qua Zalo</a></div>
+    <p>Cốt Lạc Dưỡng Sinh là sản phẩm rượu xoa bóp thảo dược do Thầy Nhơn nghiên cứu và bào chế, dựa trên định hướng chăm sóc sức khỏe theo Y học cổ truyền và kinh nghiệm thực hành xoa bóp, massage trị liệu.</p>
+    <p>Sản phẩm được thiết kế để sử dụng ngoài da, kết hợp với thao tác xoa bóp tại những vùng cơ thể thường xuyên xuất hiện cảm giác căng mỏi sau lao động, vận động hoặc sinh hoạt hằng ngày.</p>
+    <p>Với định hướng chăm sóc cơ thể thuận tự nhiên, Cốt Lạc Dưỡng Sinh hướng đến việc hỗ trợ thư giãn thông qua sự kết hợp giữa chế phẩm xoa bóp thảo dược và phương pháp tác động bằng đôi bàn tay.</p>
+    {''.join(f'<section class="sp-bai__phan{" sp-bai__phan--than-trong" if t.startswith("5.") else ""}"><h4>{t}</h4>{n}</section>' for t, n in CL_PHAN)}
+    <p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</span></p>
+    <p class="sp-bai__cham">Chăm sóc cơ thể bằng sự hiểu biết. Nuôi dưỡng sức khỏe bằng sự điều độ. Trân trọng từng chuyển động trong hành trình sống khỏe thuận tự nhiên.</p>
+    <div class="sp-bai__mua">
+      <p><b>108.000 đ</b> (chai 100 ml). Đặt mua qua Zalo, thanh toán bằng chuyển khoản trước hoặc nhận hàng trả tiền (COD).</p>
+      <div class="nhom-nut"><a class="nut" href="{ZALO}" target="_blank" rel="noopener">Hỏi mua qua Zalo</a></div>
+    </div>
   </div>
-</div>"""
+</article>"""
 
 
 # Đường mía thảo dược dưỡng sinh: bài + ảnh Thầy gửi 08/12/2026 (nguyên văn, chỉ sắp trình bày).
 # Ảnh gốc anh-goc/san-pham/duong-mia-goc-thay-gui.png (ảnh minh họa, tre trúc làm nền).
-def _dm_ds(ds):
-    return '<ul class="ds">' + ''.join(f'<li>{x}</li>' for x in ds) + '</ul>'
-
 DM_PHAN = [
     ('1. Thành phần sản phẩm',
      '<p>Theo thông tin từ nhà cung cấp, sản phẩm gồm các thành phần:</p>' + _dm_ds([
@@ -2380,7 +2441,7 @@ thuc_hanh = f'''
 </div></section>
 <section class="muc" id="san-pham"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan"><p class="so-muc"><b>06</b><i></i>Sản phẩm dưỡng sinh</p><h2>Từ thảo dược quen thuộc</h2><p class="mo">Sản phẩm dùng trong chăm sóc hằng ngày, không phải thuốc chữa bệnh. Xin hỏi trực tiếp về thành phần và cách dùng.</p></div>
-  <div class="hien-dan"><ul class="ds">{''.join(f'<li><a href="#ruou-xoa-bop">{t} · xem video ↓</a></li>' if t.startswith('Rượu') else f'<li><a href="#duong-mia">{t} · xem chi tiết ↓</a></li>' if t.startswith('Đường mía') else f'<li>{t}</li>' for t in SAN_PHAM)}</ul><div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div></div>
+  <div class="hien-dan"><ul class="ds">{''.join(f'<li><a href="#ruou-xoa-bop">{t} · xem chi tiết ↓</a></li>' if t.startswith('Cốt Lạc') else f'<li><a href="#duong-mia">{t} · xem chi tiết ↓</a></li>' if t.startswith('Đường mía') else f'<li>{t}</li>' for t in SAN_PHAM)}</ul><div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div></div>
 </div>
 {SP_RUOU}
 {SP_DUONG_MIA}
