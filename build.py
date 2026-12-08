@@ -1202,7 +1202,7 @@ NHOM = [  # thẻ khung vàng ở trang chủ
     ('Trực tuyến', 'chap-tay.jpg', 'Học ở bất cứ đâu', 'thuc-hanh.html#truc-tuyen'),
 ]
 
-SAN_PHAM = ['Rượu xoa bóp thảo dược', 'Siro Atiso đỏ dưỡng sinh', 'Đường mía thô thảo dược', 'Siro Bưởi dưỡng sinh', 'Cốt Gừng Táo đỏ dưỡng sinh']
+SAN_PHAM = ['Rượu xoa bóp thảo dược', 'Siro Atiso đỏ dưỡng sinh', 'Đường mía thảo dược dưỡng sinh', 'Siro Bưởi dưỡng sinh', 'Cốt Gừng Táo đỏ dưỡng sinh']
 
 # Rượu xoa bóp thảo dược: video Thầy gửi 06/12/2026 (gốc .mov 1080×1920, cắt bỏ viền đen còn 2:3, nén 720×1080 H.264).
 # Thành phần, cách dùng, lưu ý: chờ Thầy gửi, hiện ghi "Đang biên soạn".
@@ -1222,6 +1222,77 @@ SP_RUOU = f"""<div class="khung sp-the hien-dan" id="ruou-xoa-bop">
     <div class="nhom-nut"><a class="nut" href="{ZALO}" target="_blank" rel="noopener">Hỏi mua qua Zalo</a></div>
   </div>
 </div>"""
+
+
+# Đường mía thảo dược dưỡng sinh: bài + ảnh Thầy gửi 08/12/2026 (nguyên văn, chỉ sắp trình bày).
+# Ảnh gốc anh-goc/san-pham/duong-mia-goc-thay-gui.png (ảnh minh họa, tre trúc làm nền).
+def _dm_ds(ds):
+    return '<ul class="ds">' + ''.join(f'<li>{x}</li>' for x in ds) + '</ul>'
+
+DM_PHAN = [
+    ('1. Thành phần sản phẩm',
+     '<p>Theo thông tin từ nhà cung cấp, sản phẩm gồm các thành phần:</p>' + _dm_ds([
+        '<b>Mật mía:</b> Nguyên liệu tạo vị ngọt tự nhiên, có hương vị đặc trưng của mía.',
+        '<b>Hà thủ ô:</b> Dược liệu được sử dụng trong Y học cổ truyền, cần được xác định rõ dạng chế biến và tiêu chuẩn an toàn.',
+        '<b>Gừng:</b> Nguyên liệu quen thuộc trong ẩm thực và dưỡng sinh truyền thống.',
+        '<b>Vỏ sò:</b> Thành phần cần xác minh nguồn gốc, dạng chế biến và tiêu chuẩn dùng trong thực phẩm.',
+        '<b>Muối biển thô:</b> Thành phần tạo vị và bổ sung khoáng chất.'])
+     + '<p class="sp-bai__ghi"><b>Lưu ý:</b> Thành phần trên được ghi nhận theo thông tin giới thiệu sản phẩm. Hàm lượng từng nguyên liệu, tỷ lệ phối hợp và quy trình chế biến cần được nhà sản xuất xác nhận.</p>'),
+    ('2. Giá trị trong thực dưỡng truyền thống',
+     '<p>Sản phẩm được giới thiệu dựa trên sự kết hợp giữa nguyên liệu từ mía và thảo dược.</p>'
+     '<p>Trong quan niệm dưỡng sinh, việc lựa chọn thực phẩm cần chú trọng sự đa dạng, tính phù hợp với thể trạng và cách sử dụng điều độ.</p>'
+     '<p>Một số điểm đáng quan tâm:</p>' + _dm_ds([
+        'Mật mía tạo vị ngọt và cung cấp năng lượng.',
+        'Gừng là nguyên liệu thường dùng trong các món ăn, thức uống truyền thống.',
+        'Hà thủ ô là dược liệu có lịch sử sử dụng trong YHCT nhưng không đồng nghĩa với việc mọi chế phẩm chứa Hà thủ ô đều an toàn.',
+        'Vỏ sò và muối biển cần được kiểm soát chất lượng, độ tinh khiết và hàm lượng.'])
+     + '<p class="sp-bai__ghi">Sản phẩm không được xem là phương pháp điều trị bệnh lý hoặc sản phẩm thay thế chế độ dinh dưỡng cân bằng.</p>'),
+    ('3. Cách sử dụng',
+     '<p>Theo hướng dẫn được cung cấp từ nhà sản xuất:</p>' + _dm_ds([
+        'Lấy 2–3 viên sản phẩm cho vào cốc.',
+        'Thêm nước nóng và khuấy đều.',
+        'Sử dụng sau khi đã xác minh liều lượng, thành phần và hướng dẫn an toàn trên nhãn sản phẩm.'])
+     + '<p class="sp-bai__ghi">Không tự ý tăng lượng sử dụng hoặc dùng kéo dài chỉ vì quan niệm thảo dược tự nhiên luôn an toàn.</p>'),
+    ('4. Những ai cần thận trọng?',
+     '<p>Để sử dụng sản phẩm có trách nhiệm, cần lưu ý:</p>' + _dm_ds([
+        'Người mắc bệnh đái tháo đường hoặc đang kiểm soát đường huyết cần đặc biệt chú ý lượng đường từ mật mía.',
+        'Người mắc bệnh gan hoặc từng có tổn thương gan cần tránh tự ý sử dụng chế phẩm chứa Hà thủ ô.',
+        'Người đang dùng thuốc điều trị bệnh mạn tính nên hỏi ý kiến nhân viên y tế trước khi sử dụng.',
+        'Phụ nữ mang thai, cho con bú và người có cơ địa dị ứng cần được tư vấn trước khi dùng.',
+        'Không sử dụng sản phẩm thay thế thuốc điều trị hoặc chế độ ăn dành riêng cho người bệnh.'])),
+    ('5. Bảo quản sản phẩm',
+     '<p>Theo thông tin trên tài liệu giới thiệu:</p>' + _dm_ds([
+        'Bảo quản trong ngăn mát tủ lạnh.',
+        'Thời hạn sử dụng được ghi là 6 tháng kể từ ngày sản xuất.',
+        'Kiểm tra bao bì, hạn sử dụng và tình trạng sản phẩm trước khi dùng.'])
+     + '<p>Thực hiện theo nhãn chính thức của nhà sản xuất nếu có hướng dẫn khác.</p>'),
+    ('6. Quan điểm lựa chọn thực phẩm tại Đức Nghiêm Trí',
+     '<p>Chúng tôi tin rằng chăm sóc sức khỏe không bắt đầu từ việc tìm kiếm một sản phẩm có thật nhiều công dụng, mà bắt đầu từ sự hiểu biết về nhu cầu thực sự của cơ thể.</p>'
+     '<p>Một sản phẩm có nguồn gốc tự nhiên vẫn cần được đánh giá dựa trên thành phần, chất lượng, liều lượng và mức độ an toàn.</p>'
+     '<p>Không phải cứ thảo dược là phù hợp với tất cả mọi người. Không phải cứ thực phẩm truyền thống là có thể sử dụng tùy ý.</p>'
+     '<p>Đức Nghiêm Trí hướng đến việc chia sẻ kiến thức thực dưỡng có chọn lọc, khuyến khích mỗi người biết đọc thành phần, hiểu cơ địa và lựa chọn thực phẩm bằng sự tỉnh thức.</p>'
+     '<p class="sp-bai__cham">Ăn uống có hiểu biết – Chăm sóc có phương pháp – Sống thuận tự nhiên.</p>'),
+]
+
+SP_DUONG_MIA = f"""<article class="khung sp-bai hien-dan" id="duong-mia">
+  <figure class="sp-bai__anh"><picture>
+    <source type="image/webp" srcset="assets/img/duong-mia-thao-duoc-800.webp 800w, assets/img/duong-mia-thao-duoc-1400.webp 1400w" sizes="(max-width:1200px) 100vw, 1160px">
+    <img src="assets/img/duong-mia-thao-duoc.jpg" width="1672" height="941" loading="lazy" alt="Đĩa đường mía thảo dược cắt viên, bên cạnh mía, gừng, lát hà thủ ô, vỏ sò và muối biển trên bàn gỗ, nền tre trúc"></picture></figure>
+  <div class="sp-bai__than">
+    <p class="so-muc"><b>06.2</b><i></i>Sản phẩm</p>
+    <h3>Đường mía thảo dược dưỡng sinh</h3>
+    <p class="nghieng">Vị ngọt tự nhiên – Gìn giữ nếp sống thuận tự nhiên</p>
+    <p>Đường mía thảo dược dưỡng sinh là sản phẩm kết hợp mật mía cùng một số nguyên liệu có nguồn gốc tự nhiên như Hà thủ ô, gừng, vỏ sò và muối biển thô. Sản phẩm được giới thiệu theo hướng thực dưỡng truyền thống, mang đến một lựa chọn tạo vị ngọt cho những người quan tâm đến nguyên liệu tự nhiên và lối sống dưỡng sinh.</p>
+    <p>Trong văn hóa ẩm thực phương Đông, mía và gừng là những nguyên liệu quen thuộc. Khi kết hợp cùng các thành phần thảo dược, chúng tạo nên một sản phẩm có hương vị riêng, gợi nhớ cách chế biến thực phẩm truyền thống.</p>
+    <p>Tại Đức Nghiêm Trí, chúng tôi quan tâm không chỉ đến thành phần của một sản phẩm mà còn đến nguồn gốc, cách chế biến, chất lượng và sự phù hợp với người sử dụng.</p>
+    {''.join(f'<section class="sp-bai__phan{" sp-bai__phan--than-trong" if t.startswith("4.") else ""}"><h4>{t}</h4>{n}</section>' for t, n in DM_PHAN)}
+    <p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</span></p>
+    <div class="sp-bai__mua">
+      <p>Hỏi giá và đặt mua qua Zalo. Thanh toán bằng chuyển khoản trước hoặc nhận hàng trả tiền (COD).</p>
+      <div class="nhom-nut"><a class="nut" href="{ZALO}" target="_blank" rel="noopener">Hỏi mua qua Zalo</a></div>
+    </div>
+  </div>
+</article>"""
 
 
 def the_dien():
@@ -2303,9 +2374,10 @@ thuc_hanh = f'''
 </div></section>
 <section class="muc" id="san-pham"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan"><p class="so-muc"><b>06</b><i></i>Sản phẩm dưỡng sinh</p><h2>Từ thảo dược quen thuộc</h2><p class="mo">Sản phẩm dùng trong chăm sóc hằng ngày, không phải thuốc chữa bệnh. Xin hỏi trực tiếp về thành phần và cách dùng.</p></div>
-  <div class="hien-dan"><ul class="ds">{''.join(f'<li><a href="#ruou-xoa-bop">{t} · xem video ↓</a></li>' if t.startswith('Rượu') else f'<li>{t}</li>' for t in SAN_PHAM)}</ul><div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div></div>
+  <div class="hien-dan"><ul class="ds">{''.join(f'<li><a href="#ruou-xoa-bop">{t} · xem video ↓</a></li>' if t.startswith('Rượu') else f'<li><a href="#duong-mia">{t} · xem chi tiết ↓</a></li>' if t.startswith('Đường mía') else f'<li>{t}</li>' for t in SAN_PHAM)}</ul><div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div></div>
 </div>
 {SP_RUOU}
+{SP_DUONG_MIA}
 </section>
 <section class="muc dai-phu" id="dang-ky"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan">
