@@ -2331,3 +2331,5 @@ details[open] .dx-mo{transform:rotate(45deg)}
 .sp-bai__buoc li{padding:12px 16px;border-left:2px solid rgba(225,182,91,.55);background:rgba(244,237,223,.03)}
 .sp-bai__buoc b{color:#F3D386;font-weight:600}
 .sp-bai__buoc p{margin:4px 0 0}
+.cd-bai hr.cd-vach{border:0;height:1px;margin:36px auto;width:120px;background:linear-gradient(90deg,transparent,var(--vang),transparent)}
+.cd-hinh--mot a:first-child img{max-height:none;height:auto;aspect-ratio:auto;object-fit:contain}

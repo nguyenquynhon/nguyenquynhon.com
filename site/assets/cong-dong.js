@@ -95,7 +95,7 @@
       document.title = `${b.tieu_de} · Cộng đồng · Đức Nghiêm Trí`;
       const sap = sapToi(b, d.hom_nay);
       const meta = [b.ngay ? `${thu(b.ngay)}, ${ngayVN(b.ngay)}` : '', b.gio, b.dia_diem].filter(Boolean).join(' · ');
-      const doan = (b.noi_dung || '').split(/\n\s*\n/).map(t => t.trim()).filter(Boolean).map(t => h('p', {}, t));
+      const doan = (b.noi_dung || '').split(/\n\s*\n/).map(t => t.trim()).filter(Boolean).map(doanVan);
       const hinh = b.anh.length ? h('div', { class: 'cd-hinh' + (b.anh.length === 1 ? ' cd-hinh--mot' : '') },
         b.anh.map((a, i) => h('a', { href: anh(a), target: '_blank', rel: 'noopener' }, h('img', { src: anh(a), alt: `${b.tieu_de} · ảnh ${i + 1}`, loading: i ? 'lazy' : 'eager' })))) : '';
       const ds = [veCD, h('p', { class: 'cd-bai__loai' }, h('span', { class: 'nhan' }, b.loai), sap ? h('span', { class: 'nhan cd-nhan-sap' }, 'Sắp diễn ra') : ''),
@@ -105,6 +105,21 @@
       ds.push(h('p', { class: 'cd-bai__cuoi' }, h('a', { class: 'nut vien', href: `${goc}cong-dong/#nhat-ky` }, '← Các hoạt động khác')));
       oBai.replaceChildren(...ds);
     }).catch(() => oBai.replaceChildren(veCD, h('p', { class: 'cd-trong' }, 'Chưa tải được bài. Xin tải lại trang sau ít phút.')));
+  }
+
+  // Định dạng nhẹ cho nội dung bài (gõ thường trong ô Nội dung, không cần mã):
+  //   "1. Tiêu đề"   (một dòng)            → tiêu đề mục
+  //   "* ý" / "- ý"  (mọi dòng trong đoạn) → danh sách chấm
+  //   "Nhãn: lời"    (một dòng, nhãn ngắn) → nhãn in đậm
+  //   "⸻" hoặc "---"                       → vạch ngăn
+  function doanVan(t) {
+    const dong = t.split('\n').map(x => x.trim()).filter(Boolean);
+    if (/^(⸻|—{2,}|-{3,})$/.test(t)) return h('hr', { class: 'cd-vach' });
+    if (dong.length === 1 && /^\d{1,2}\.\s+\S/.test(t) && t.length <= 120) return h('h2', {}, t);
+    if (dong.every(x => /^[*•-]\s+/.test(x))) return h('ul', {}, ...dong.map(x => h('li', {}, x.replace(/^[*•-]\s+/, ''))));
+    const m = dong.length === 1 && t.match(/^([^:\n]{3,48}):\s+(.+)$/);
+    if (m) return h('p', {}, h('b', {}, m[1] + ':'), ' ' + m[2]);
+    return h('p', {}, t);
   }
 
   function formDangKy(b) {
