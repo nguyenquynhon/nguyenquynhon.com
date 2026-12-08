@@ -2736,7 +2736,7 @@ XB_GIA_TRI = ['Học trực tiếp tại phòng chăm sóc của tôi.', 'Đư�
               'Thực hành trực tiếp dưới sự giám sát.', 'Tặng trọn bộ tài liệu học tập.',
               'Hướng dẫn ứng dụng chăm sóc bản thân và gia đình.',
               'Rèn luyện kỹ năng để có thể tham gia công việc chăm sóc sức khỏe phù hợp với năng lực và điều kiện pháp lý.']
-XB_THONG_TIN = [('Địa điểm', '5/5/3 Lê Lợi, Quảng Ngãi.'), ('Thời gian đào tạo', '1–3 tháng tùy năng lực học viên.'),
+XB_THONG_TIN = [('Địa điểm', '5/5/3 Lê Lợi, P. Cẩm Thành, tỉnh Quảng Ngãi.'), ('Thời gian đào tạo', '1–3 tháng tùy năng lực học viên.'),
                 ('Lịch học', 'Linh hoạt theo thời gian cá nhân.'), ('Số lượng', 'Giới hạn để đảm bảo chất lượng kèm cặp.'),
                 ('Giảng dạy trực tiếp', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí) – Y sĩ Y học cổ truyền.'),
                 ('Đăng ký', '<a href="tel:0915472315">0915 472 315</a> (điện thoại · Zalo).')]
@@ -2755,10 +2755,10 @@ xoa_bop = f"""
     <h1>Chăm sóc sức khỏe theo Y học cổ truyền</h1>
     <p class="yt-dau__phu">Xoa bóp bấm huyệt · Massage trị liệu tại Quảng Ngãi</p>
     <p class="mo">Học để biết chăm sóc – Học để biết phụng sự.</p>
-    <ul class="yt-the">{''.join(f'<li><small>{a}</small><b>{b}</b></li>' for a, b in [('Thời gian', '1–3 tháng'), ('Lịch học', 'Linh hoạt'), ('Địa điểm', '5/5/3 Lê Lợi, Quảng Ngãi'), ('Số lượng', 'Giới hạn')])}</ul>
+    <ul class="yt-the">{''.join(f'<li><small>{a}</small><b>{b}</b></li>' for a, b in [('Thời gian', '1–3 tháng'), ('Lịch học', 'Linh hoạt'), ('Địa điểm', '5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi'), ('Số lượng', 'Giới hạn')])}</ul>
     <div class="nhom-nut"><a class="nut" href="tel:0915472315">Đăng ký: 0915 472 315</a><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div>
   </div>
-  <picture class="yt-dau__anh"><source type="image/webp" srcset="assets/img/hoc-vien/ktv-xoa-bop-poster.webp"><img src="assets/img/hoc-vien/ktv-xoa-bop-poster.jpg" alt="Poster chiêu sinh lớp Chăm sóc sức khỏe theo Y học cổ truyền tại Quảng Ngãi: xoa bóp, bấm huyệt, massage trị liệu; học 1–3 tháng, lịch linh hoạt, số lượng giới hạn, học trực tiếp tại 5/5/3 Lê Lợi, đăng ký 0915 472 315" width="1199" height="1312" fetchpriority="high"></picture>
+  <picture class="yt-dau__anh"><source type="image/webp" srcset="assets/img/hoc-vien/ktv-xoa-bop-poster.webp"><img src="assets/img/hoc-vien/ktv-xoa-bop-poster.jpg" alt="Poster chiêu sinh lớp Chăm sóc sức khỏe theo Y học cổ truyền tại Quảng Ngãi: xoa bóp, bấm huyệt, massage trị liệu; học 1–3 tháng, lịch linh hoạt, số lượng giới hạn, học trực tiếp tại 5/5/3 Lê Lợi, P. Cẩm Thành, tỉnh Quảng Ngãi, đăng ký 0915 472 315" width="1199" height="1312" fetchpriority="high"></picture>
 </div></section>
 <nav class="tt-nav" aria-label="Các phần của thông báo"><div class="khung">{''.join(f'<a href="#{m}"><span>{i:02d}</span>{t}</a>' for i, (m, t) in enumerate(XB_MUC, 1))}</div></nav>
 <section class="muc" id="gioi-thieu" style="padding-top:clamp(30px,4vw,60px)"><div class="khung tt-doc hien-dan">
@@ -4386,7 +4386,7 @@ PAGES = [
 ] + [(h, f'{t} · Nhân Y Đạo · Đức Nghiêm Trí', f'{t}: {p.lower()}. Chuyên mục Nhân Y Đạo của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', nyd_trang_con(i), '../')
      for i, (s, t, p, h, _) in enumerate(NYD_CM)] + [
     ('thuc-hanh.html', 'Học viện Sức khỏe Tỉnh thức · Đào tạo Yoga trị liệu, xoa bóp ấn huyệt · Đức Nghiêm Trí', 'Chương trình giáo dục sức khỏe của Đức Nghiêm Trí: đào tạo huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, workshop, đạo tràng và học trực tuyến cùng Quý Nhơn.', thuc_hanh, ''),
-    (XB_TEN, 'Chiêu sinh lớp Xoa bóp bấm huyệt, Massage trị liệu theo Y học cổ truyền tại Quảng Ngãi · Học viện Sức khỏe Tỉnh thức', 'Lớp đào tạo thực hành Chăm sóc sức khỏe theo Y học cổ truyền tại 5/5/3 Lê Lợi, Quảng Ngãi: xoa bóp, bấm huyệt, massage, dưỡng sinh. Học 1–3 tháng, lịch linh hoạt, kèm cặp trực tiếp bởi Y sĩ YHCT Nguyễn Quý Nhơn. Đăng ký 0915 472 315.', xoa_bop, ''),
+    (XB_TEN, 'Chiêu sinh lớp Xoa bóp bấm huyệt, Massage trị liệu theo Y học cổ truyền tại Quảng Ngãi · Học viện Sức khỏe Tỉnh thức', 'Lớp đào tạo thực hành Chăm sóc sức khỏe theo Y học cổ truyền tại 5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi: xoa bóp, bấm huyệt, massage, dưỡng sinh. Học 1–3 tháng, lịch linh hoạt, kèm cặp trực tiếp bởi Y sĩ YHCT Nguyễn Quý Nhơn. Đăng ký 0915 472 315.', xoa_bop, ''),
     (YT_TEN, 'Huấn luyện viên Yoga trị liệu 100H · Tích hợp Y học cổ truyền và Y học tự nhiên · Học viện Sức khỏe Tỉnh thức', 'Chương trình đào tạo Huấn luyện viên Yoga trị liệu 100 giờ dành cho người đã tốt nghiệp HLV Yoga 200H: Yoga trị liệu, Y học cổ truyền ứng dụng, Naturopathy, giải phẫu chức năng. Khóa K1 khai giảng 16/07/2026 tại Đà Nẵng.', yoga_tri_lieu, ''),
     ('cham-soc.html', 'Chăm sóc sức khỏe · Xoa bóp bấm huyệt, Yoga trị liệu tại Quảng Ngãi · Đức Nghiêm Trí', 'Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi: xoa bóp bấm huyệt, châm cứu, tác động cột sống, massage trị liệu, Yoga trị liệu, hướng dẫn lối sống. Phương pháp và nền tảng chuyên môn của Nguyễn Quý Nhơn.', cham_soc, ''),
     ('chung-nhan.html', 'Bằng cấp và chứng nhận của Nguyễn Quý Nhơn · Y sỹ Y học cổ truyền · Đức Nghiêm Trí', 'Giấy phép hành nghề Y học cổ truyền số 000802/QNG-GPHN, chứng chỉ Tác động cột sống, chứng nhận Yoga, Naturopathy, Kinesiology, Ayurveda và bằng kỹ sư của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', chung_nhan, ''),
