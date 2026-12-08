@@ -221,6 +221,7 @@ DUONG = {
     'phap-lanh.html': 'phap-lanh/',
     'y-dao.html': 'nhan-y-dao/',
     'thuc-hanh.html': 'hoc-vien/',
+    'yoga-tri-lieu-100h.html': 'hoc-vien/yoga-tri-lieu-100h/',
     'dong-hanh.html': 'cong-dong/',
     'cong-dong/bai.html': 'cong-dong/bai',
     'dat-lich.html': 'dat-lich/',
@@ -241,7 +242,7 @@ TEN_DUONG = {
     '': 'Trang chủ', 'khong-gian/': 'Không gian', 'khong-gian/ve-nha/': 'Về nhà', 'khong-gian/triet-ly/': 'Triết lý',
     'khong-gian/den-minh-tam/': 'Đèn Minh Tâm', 'khong-gian/thuc-hanh/': 'Thực hành mỗi ngày', 'khong-gian/thuc-hanh/tho-4-6/': 'Thở 4–6',
     'khong-gian/tri-thuc/': 'Tri thức sức khỏe', 'khong-gian/loi-cam-ket/': 'Lời cam kết', 'khong-gian/cham-soc-suc-khoe/': 'Chăm sóc sức khỏe',
-    'khong-gian/hanh-trinh/': 'Hành trình của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'khong-gian/giai-ma-duc-nghiem-tri/': 'Giải mã Đức Nghiêm Trí', 'khong-gian/y-nghia-logo-thuc-tinh/': 'Ý nghĩa logo Thức tỉnh', 'khong-gian/hoi-tho-tinh-thuc/': 'Hơi thở tỉnh thức', 'phap-lanh/': 'Pháp Lành', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'cong-dong/': 'Cộng đồng',
+    'khong-gian/hanh-trinh/': 'Hành trình của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'khong-gian/giai-ma-duc-nghiem-tri/': 'Giải mã Đức Nghiêm Trí', 'khong-gian/y-nghia-logo-thuc-tinh/': 'Ý nghĩa logo Thức tỉnh', 'khong-gian/hoi-tho-tinh-thuc/': 'Hơi thở tỉnh thức', 'phap-lanh/': 'Pháp Lành', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'hoc-vien/yoga-tri-lieu-100h/': 'HLV Yoga trị liệu 100H', 'cong-dong/': 'Cộng đồng',
     'cong-dong/bai': 'Hoạt động', 'dat-lich/': 'Đặt lịch', 'dang-ky/': 'Đăng ký thành viên', 'tim-kiem/': 'Tìm kiếm', 'quan-tri/': 'Quản trị',
     'nhan-y-dao/nhan-dao/': 'Nhân Đạo', 'nhan-y-dao/y-thuat/': 'Y Thuật', 'nhan-y-dao/y-hanh/': 'Y Hành', 'nhan-y-dao/tu-duong/': 'Tu Dưỡng',
     'nhan-y-dao/y-thuat/dong-ho-sinh-hoc-tang-phu/': 'Đồng hồ sinh học tạng phủ',
@@ -563,8 +564,13 @@ def an_anh_thay(html):
     return _RE_ANH_THAY.sub(lambda k: f'assets/img/{ANH_THAY_DOI[k.group(1)]}.{k.group(2)}', html)
 
 
+# Trang khóa học đào tạo (Học viện) GIỮ ảnh có mặt Thầy (Thầy chốt 08/12/2026: "các khoá học đào tạo phụng sự luôn giữ có khuôn mặt Thầy Nhơn").
+GIU_ANH_THAY = {'thuc-hanh.html', 'yoga-tri-lieu-100h.html'}
+
+
 def trang(*a, **k):
-    return an_anh_thay(_trang(*a, **k))
+    html = _trang(*a, **k)
+    return html if a[0] in GIU_ANH_THAY else an_anh_thay(html)
 
 
 def _trang(ten, tieu_de, mo_ta, than, goc=''):
@@ -1300,8 +1306,8 @@ def banh_xe():
 # ---------------- Chương trình đã và đang triển khai ----------------
 # (nhóm, tên, nơi/đã tổ chức, mô tả)
 CHUONG_TRINH = [
-    ('Đào tạo', 'Huấn luyện viên Yoga trị liệu 100 giờ', 'Đã đào tạo khóa K1 tại Đà Nẵng',
-     'Đào tạo người hướng dẫn Yoga trị liệu có nền tảng chuyên môn, theo hệ thống Alliance.'),
+    ('Đào tạo', 'Huấn luyện viên Yoga trị liệu 100 giờ', 'Khóa K1 khai giảng 16/07/2026 tại Đà Nẵng',
+     'Dành cho người đã tốt nghiệp HLV Yoga 200H nền tảng. Tích hợp Y học cổ truyền và Y học tự nhiên: Yoga trị liệu và phục hồi, giải phẫu chức năng, xây dựng lộ trình tập phù hợp từng người.'),
     ('Đào tạo', 'Kỹ thuật viên xoa bóp ấn huyệt tinh hoa thực chiến', 'Đã tổ chức 2 khóa tại Quảng Ngãi',
      'Kỹ thuật xoa bóp, massage, ấn huyệt và chăm sóc cơ thể, chú trọng thực hành.'),
     ('Cộng đồng', 'Workshop Tự chăm sóc bệnh cơ xương khớp tại nhà', 'Đã tổ chức 4 khóa tại Quảng Ngãi',
@@ -2446,20 +2452,33 @@ def nyd_trang_con(i):
 
 # ================= THỰC HÀNH =================
 TEN_NHOM = {'Đào tạo': 'Đào tạo chuyên môn', 'Cộng đồng': 'Workshop cộng đồng', 'Trực tuyến': 'Học trực tuyến'}
+CT_TRANG = {'Huấn luyện viên Yoga trị liệu 100 giờ': 'yoga-tri-lieu-100h.html'}  # chương trình có trang riêng
 NHOM_ID = {'Đào tạo': 'dao-tao', 'Cộng đồng': 'cong-dong', 'Đạo tràng': 'dao-trang', 'Trực tuyến': 'truc-tuyen'}
 
 
 LOI_DAO_TRANG = f'<p class="mo hien-dan" style="margin:4px 0 0">Chùa và đạo tràng muốn mời chương trình, xin nhắn Zalo <a href="{ZALO}" target="_blank" rel="noopener">0915.472.315</a>. Hình ảnh các buổi đã tổ chức có trong <a href="dong-hanh.html#nhat-ky">Nhật ký hoạt động</a>.</p>'
 
 
+# Ảnh Thầy đứng lớp, đào tạo, phụng sự: khung vàng nổi bật + chú thích (Thầy dặn 08/12/2026 "làm hình ảnh Thầy nổi bật và có chiều sâu hơn").
+CHU_ANH_NHOM = {'Đào tạo': ('Đứng lớp', 'Hướng dẫn học viên thực hành xoa bóp ấn huyệt'),
+                'Cộng đồng': ('Đồng hành', 'Chia sẻ cách tự chăm sóc với cộng đồng'),
+                'Đạo tràng': ('Phụng sự', 'Thực hành tỉnh thức cùng đạo tràng'),
+                'Trực tuyến': ('Hướng dẫn', 'Hơi thở và thiền, học ở bất cứ đâu')}
+
+
+def anh_thay(anh, nhan, chu, lop=''):
+    return (f'<figure class="anh-thay {lop}"><div class="anh-thay__khung"><img src="assets/img/{anh}" alt="Nguyễn Quý Nhơn (Đức Nghiêm Trí): {chu.lower()}" loading="lazy"></div>'
+            f'<figcaption><small>{nhan}</small><b>Nguyễn Quý Nhơn</b><span>{chu}</span></figcaption></figure>')
+
+
 def nhom_chuong_trinh():
     out = ''
     for i, (nhom, anh, phu, _) in enumerate(NHOM):
-        ds = ''.join(f'<div class="the hien-dan"><span class="nhan">{noi}</span><h3 style="margin-top:14px">{t}</h3><p>{m}</p><a class="kham-pha" href="#dang-ky" data-chon-ct="{t}">Đăng ký quan tâm →</a></div>'
+        ds = ''.join(f'<div class="the hien-dan"><span class="nhan">{noi}</span><h3 style="margin-top:14px">{t}</h3><p>{m}</p>{f'<a class="kham-pha" href="{CT_TRANG[t]}">Xem chương trình →</a><br>' if t in CT_TRANG else ''}<a class="kham-pha" href="#dang-ky" data-chon-ct="{t}">Đăng ký quan tâm →</a></div>'
                      for n, t, noi, m in CHUONG_TRINH if n == nhom)
         out += f'''<section class="muc{' dai-phu' if i % 2 else ''}" id="{NHOM_ID[nhom]}"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan"><p class="so-muc"><b>0{i+1}</b><i></i>{phu}</p><h2>{TEN_NHOM.get(nhom, nhom)}</h2>
-    <div class="anh-bo" style="aspect-ratio:3/2;margin-top:10px"><img src="assets/img/{anh}" alt="Nguyễn Quý Nhơn trong một buổi {nhom.lower()}" loading="lazy"></div></div>
+    {anh_thay(anh, *CHU_ANH_NHOM[nhom])}</div>
   <div class="luoi" style="gap:16px">{ds}{LOI_DAO_TRANG if nhom == 'Đạo tràng' else ''}</div>
 </div></section>'''
     return out
@@ -2558,7 +2577,7 @@ thuc_hanh = f'''
   <div class="hien-dan">
     <p class="so-muc"><b>07</b><i></i>Đăng ký</p><h2>Giữ chỗ cho bạn</h2>
     <p class="mo">Điền vài dòng, tôi sẽ liên hệ lại để trao đổi về chương trình phù hợp với thể trạng và thời gian của bạn.</p>
-    <div class="anh-bo" style="aspect-ratio:3/2;margin-top:24px"><img src="assets/img/cham-soc-vai.jpg" alt="Nguyễn Quý Nhơn hướng dẫn học viên thực hành" loading="lazy"></div>
+    {anh_thay('cham-soc-vai.jpg', 'Lớp thực hành', 'Mỗi học viên được chỉnh tay, sửa tư thế trực tiếp')}
   </div>
   <form class="form the hien-dan" data-dang-ky="Đăng ký chương trình · nguyenquynhon.com">
     <label>Họ và tên<input name="Họ tên" required autocomplete="name"></label>
@@ -2573,6 +2592,131 @@ thuc_hanh = f'''
   </form>
 </div></section>
 '''
+
+# ================= KHÓA HLV YOGA TRỊ LIỆU 100H (Thầy gửi 08/12/2026, nguyên văn bài "Nhật ký đào tạo") =================
+# Trang riêng /hoc-vien/yoga-tri-lieu-100h/. Ảnh đầu trang là nguyên poster (đã thay huy hiệu BSN), có mặt Thầy (Thầy chốt 08/12/2026 cho trang khóa học).
+# Đổi duy nhất: "Giảng dạy và hướng dẫn: Thầy Nhơn" ghi theo tên trên web "Nguyễn Quý Nhơn (Đức Nghiêm Trí)".
+YT_TEN = 'yoga-tri-lieu-100h.html'  # địa chỉ thật /hoc-vien/yoga-tri-lieu-100h/
+YT_CT = 'Huấn luyện viên Yoga trị liệu 100H'
+YT_DAN = ['Từ HLV Yoga nền tảng đến người đồng hành hỗ trợ chăm sóc và phục hồi sức khỏe.',
+          'Ngày 16/07/2026, tại Đà Nẵng, chương trình đào tạo Huấn luyện viên Yoga trị liệu 100 giờ – tích hợp Y học cổ truyền và Y học tự nhiên được triển khai với định hướng nâng cấp năng lực chuyên môn cho những người đã tốt nghiệp chương trình HLV Yoga 200H nền tảng.',
+          'Đây không đơn thuần là một khóa học bổ sung thêm các tư thế Yoga hay kỹ thuật hướng dẫn vận động. Chương trình hướng đến một cách tiếp cận sâu hơn: hiểu cơ thể, nhận diện những giới hạn chức năng, xây dựng phương pháp vận động phù hợp và biết cách đồng hành hỗ trợ sức khỏe cho từng đối tượng.']
+YT_VI_SAO = ['Yoga ngày càng được ứng dụng rộng rãi trong chăm sóc sức khỏe. Tuy nhiên, giữa việc hướng dẫn một lớp Yoga thông thường và việc đồng hành với người có vấn đề về sức khỏe là hai phạm vi chuyên môn khác nhau.',
+             'Một HLV Yoga có thể hướng dẫn tốt các tư thế, nhưng khi gặp học viên có đau cổ vai gáy, hạn chế vận động, đau lưng, mất cân bằng cơ thể hoặc thể trạng đặc biệt, người hướng dẫn cần có thêm kiến thức về giải phẫu chức năng, đánh giá vận động và nguyên tắc điều chỉnh bài tập.',
+             'Vì vậy, việc nâng cấp từ HLV Yoga 200H lên hướng chuyên sâu Yoga trị liệu là một bước phát triển chuyên môn đáng quan tâm đối với những người muốn đi xa hơn trong lĩnh vực chăm sóc sức khỏe.']
+YT_DINH_HUONG = [
+    ('Yoga trị liệu và phục hồi', ['Hiểu nguyên tắc vận động an toàn.', 'Ứng dụng Yoga trong hỗ trợ các vấn đề cơ xương khớp.',
+                                   'Điều chỉnh tư thế và bài tập theo khả năng của từng người.', 'Xây dựng lộ trình thực hành phù hợp với thể trạng.']),
+    ('Y học cổ truyền ứng dụng', ['Nhận thức về kinh lạc và khí huyết.', 'Nguyên lý âm dương trong chăm sóc sức khỏe.',
+                                  'Dưỡng sinh và vận động theo quan điểm Y học cổ truyền.', 'Kết hợp các nguyên tắc chăm sóc cơ thể thuận tự nhiên.']),
+    ('Y học tự nhiên – Naturopathy', ['Dinh dưỡng và lối sống lành mạnh.', 'Vai trò của nghỉ ngơi, vận động và phục hồi tự nhiên.',
+                                      'Hướng dẫn những thói quen chăm sóc sức khỏe chủ động.', 'Nhận thức về sự phối hợp giữa thân thể, tinh thần và môi trường sống.']),
+    ('Giải phẫu chức năng ứng dụng', ['Hiểu cấu trúc và chức năng vận động của cơ thể.', 'Nhận biết những hạn chế vận động cơ bản.',
+                                      'Hiểu mối liên hệ giữa cơ, khớp và tư thế.', 'Thiết kế bài tập phù hợp, có kiểm soát và có mục tiêu.']),
+    ('Phương pháp huấn luyện và xây dựng lộ trình', ['Quan sát và đánh giá khả năng vận động.', 'Lựa chọn bài tập phù hợp.',
+                                                    'Thiết kế chương trình Yoga cá nhân và nhóm.', 'Theo dõi tiến trình và điều chỉnh thực hành.']),
+]
+YT_KHAC = ['Hiểu cơ thể trước khi lựa chọn bài tập.', 'Hiểu nguyên nhân và giới hạn vận động trước khi điều chỉnh.',
+           'Biết lựa chọn phương pháp phù hợp thay vì áp dụng một bài tập cho tất cả mọi người.',
+           'Biết khi nào có thể hướng dẫn vận động và khi nào cần chuyển người tập đến cơ sở y tế hoặc chuyên gia phù hợp.']
+YT_DOI_TUONG = ['Người đã tốt nghiệp HLV Yoga 200H nền tảng.', 'HLV Yoga đang giảng dạy và muốn nâng cấp kiến thức chuyên môn.',
+                'Người có định hướng phát triển Yoga trị liệu và phục hồi chức năng vận động.',
+                'Người muốn tích hợp kiến thức Y học cổ truyền và chăm sóc sức khỏe tự nhiên vào hoạt động hướng dẫn Yoga.',
+                'Người mong muốn phát triển con đường nghề nghiệp theo hướng chăm sóc sức khỏe chuyên sâu.']
+YT_NANG_LUC = ['Hiểu và vận dụng kiến thức giải phẫu chức năng trong hướng dẫn Yoga.', 'Thiết kế bài tập phù hợp với thể trạng và khả năng vận động.',
+               'Ứng dụng nguyên tắc Yoga trị liệu trong chăm sóc sức khỏe.', 'Kết hợp kiến thức Y học cổ truyền và Y học tự nhiên trong tư vấn lối sống.',
+               'Xây dựng chương trình thực hành cá nhân hóa.', 'Nhận biết giới hạn chuyên môn và phối hợp với nhân viên y tế khi cần thiết.']
+YT_LUU_Y = 'Những năng lực này là định hướng đào tạo; phạm vi hành nghề thực tế phụ thuộc vào trình độ, chứng chỉ, quy định chuyên môn và điều kiện pháp lý tương ứng. Yoga trị liệu không thay thế chẩn đoán hoặc điều trị y khoa.'
+YT_THONG_TIN = [('Tên chương trình', 'Huấn luyện viên Yoga trị liệu 100H.'), ('Định hướng', 'Tích hợp Y học cổ truyền và Y học tự nhiên.'),
+                ('Đơn vị đào tạo', 'Học viện Sức khỏe Tỉnh Thức.'), ('Giảng dạy và hướng dẫn', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí).'),
+                ('Thời gian khai giảng', '16/07/2026.'), ('Địa điểm', 'Đà Nẵng.'), ('Đối tượng', 'Học viên đã tốt nghiệp HLV Yoga 200H nền tảng.'),
+                ('Định hướng chứng nhận', 'Chương trình gắn với hệ thống đào tạo Yoga Alliance 100H; phạm vi và loại chứng nhận cụ thể thực hiện theo hồ sơ đăng ký và quy định của đơn vị cấp chứng nhận.')]
+YT_CON_DUONG = ['Đào tạo Yoga trị liệu không nên được hiểu đơn giản là học thêm một số kỹ thuật để có thể gọi mình là chuyên gia trị liệu.',
+                'Giá trị thực sự nằm ở quá trình học tập nghiêm túc, hiểu biết cơ thể, khả năng quan sát, tư duy phản biện và trách nhiệm đối với sức khỏe của người được hướng dẫn.',
+                'Tại Học viện Sức khỏe Tỉnh Thức, chúng tôi hướng đến việc phát triển những người hướng dẫn không chỉ có khả năng truyền đạt kỹ thuật Yoga, mà còn biết lắng nghe, thấu hiểu thể trạng và đồng hành cùng cộng đồng trên hành trình chăm sóc sức khỏe chủ động.']
+YT_MUC = [('vi-sao', 'Vì sao'), ('dinh-huong', 'Định hướng'), ('khac-biet', 'Điểm khác biệt'), ('doi-tuong', 'Đối tượng'),
+          ('nang-luc', 'Năng lực'), ('thong-tin', 'Thông tin'), ('con-duong', 'Con đường')]
+
+
+def _yt_ds(ds):
+    return '<ul class="ds">' + ''.join(f'<li>{x}</li>' for x in ds) + '</ul>'
+
+
+yoga_tri_lieu = f"""
+<section class="yt-dau"><div class="khung yt-dau__luoi">
+  <div class="yt-dau__chu">
+    <p class="so-muc"><b>·</b><i></i>Đào tạo chuyên môn</p>
+    <h1>{YT_CT}</h1>
+    <p class="yt-dau__phu">Tích hợp Y học cổ truyền và Y học tự nhiên</p>
+    <p class="mo">{YT_DAN[0]}</p>
+    <ul class="yt-the">{''.join(f'<li><small>{a}</small><b>{b}</b></li>' for a, b in [('Khai giảng K1', '16/07/2026'), ('Địa điểm', 'Đà Nẵng'), ('Thời lượng', '100 giờ'), ('Dành cho', 'HLV Yoga 200H')])}</ul>
+    <div class="nhom-nut"><a class="nut" href="thuc-hanh.html#dang-ky">Đăng ký quan tâm khóa tiếp theo</a><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div>
+  </div>
+  <picture class="yt-dau__anh"><source type="image/webp" srcset="assets/img/hoc-vien/yoga-tri-lieu-100h-poster.webp"><img src="assets/img/hoc-vien/yoga-tri-lieu-100h-poster.jpg" alt="Poster chương trình đào tạo Huấn luyện viên Yoga trị liệu quốc tế, tích hợp Y học cổ truyền và Y học tự nhiên: Thầy Nhơn giảng dạy và hướng dẫn, khai giảng 16/07/2026 tại Đà Nẵng, dành cho các bạn đã tốt nghiệp HLV Yoga 200H, kèm hình lớp học" width="1199" height="1312" fetchpriority="high"></picture>
+</div></section>
+<nav class="tt-nav" aria-label="Các phần của chương trình"><div class="khung">{''.join(f'<a href="#{m}"><span>{i:02d}</span>{t}</a>' for i, (m, t) in enumerate(YT_MUC, 1))}</div></nav>
+<section class="muc" id="gioi-thieu" style="padding-top:clamp(30px,4vw,60px)"><div class="khung tt-doc hien-dan">
+  {''.join(f'<p>{p}</p>' for p in YT_DAN[1:])}
+</div></section>
+<section class="muc" id="giang-day" style="padding-top:0"><div class="khung yt-gd">
+  {anh_thay('lop-thuc-hanh.jpg', 'Giảng dạy và hướng dẫn', 'Trực tiếp chỉnh tay, quan sát từng học viên trong giờ thực hành', 'anh-thay--lon hien-dan')}
+  <div class="hien-dan">
+    <p class="so-muc"><b>·</b><i></i>Người giảng dạy</p>
+    <h2 class="chu-vua" style="margin:6px 0 4px">Nguyễn Quý Nhơn</h2>
+    <p class="yt-dau__phu" style="margin-top:0">Đức Nghiêm Trí</p>
+    <ul class="ds">
+      <li>Y sĩ Y học cổ truyền · Giấy phép hành nghề số 802/QNG-GPHN</li>
+      <li>Chứng chỉ Yoga Therapy 100 giờ thuộc hệ thống International Yoga Alliance (IYA)</li>
+      <li>Chứng nhận Naturopathy, Kinesiology, Ayurveda quốc tế</li>
+      <li>Hơn 7 năm thực hành chăm sóc sức khỏe tự nhiên và đứng lớp tại Đà Nẵng, Quảng Ngãi, Pleiku</li>
+    </ul>
+    <div class="nhom-nut"><a class="nut vien" href="chung-nhan.html">Xem bằng cấp và chứng nhận →</a><a class="nut vien" href="hanh-trinh.html">Hành trình của tôi →</a></div>
+  </div>
+</div></section>
+<section class="muc dai-phu" id="vi-sao"><div class="khung tt-doc">
+  {tieu_muc('01', 'Vì sao', 'Vì sao HLV Yoga cần nâng cấp chuyên môn trị liệu?', lop='chu-vua', sen=False)}
+  <div class="hien-dan">{''.join(f'<p>{p}</p>' for p in YT_VI_SAO)}</div>
+</div></section>
+<section class="muc" id="dinh-huong"><div class="khung">
+  {tieu_muc('02', 'Định hướng', 'Định hướng đào tạo của chương trình', 'Chương trình được xây dựng theo hướng tích hợp nhiều nền tảng kiến thức:', lop='chu-vua', sen=False)}
+  <div class="yt-dh">{''.join(f'<div class="the hien-dan"><span class="nhan">0{i}</span><h3>{t}</h3>{_yt_ds(ds)}</div>' for i, (t, ds) in enumerate(YT_DINH_HUONG, 1))}</div>
+</div></section>
+<section class="muc dai-phu" id="khac-biet"><div class="khung tt-doc">
+  {tieu_muc('03', 'Điểm khác biệt', 'Học để hiểu, thực hành và ứng dụng', lop='chu-vua', sen=False)}
+  <div class="hien-dan"><p>Một định hướng quan trọng của chương trình là không dừng lại ở việc ghi nhớ lý thuyết.</p>
+  <p>Người học cần từng bước hình thành khả năng kết nối kiến thức với thực hành:</p>{_yt_ds(YT_KHAC)}
+  <p>Đó là nền tảng để phát triển năng lực của một người hướng dẫn Yoga trị liệu có trách nhiệm.</p></div>
+</div></section>
+<section class="muc" id="doi-tuong"><div class="khung tt-doc">
+  {tieu_muc('04', 'Đối tượng', 'Ai phù hợp với chương trình đào tạo này?', lop='chu-vua', sen=False)}
+  <div class="hien-dan"><p>Đối tượng hướng đến của chương trình là:</p>{_yt_ds(YT_DOI_TUONG)}
+  <p>Đây là chương trình nâng cao, vì vậy kiến thức và kỹ năng Yoga nền tảng là điều kiện cần thiết để người học tiếp cận tốt hơn.</p></div>
+</div></section>
+<section class="muc dai-phu" id="nang-luc"><div class="khung tt-doc">
+  {tieu_muc('05', 'Năng lực', 'Sau chương trình, học viên hướng đến năng lực gì?', lop='chu-vua', sen=False)}
+  <div class="hien-dan"><p>Mục tiêu phát triển không chỉ là biết thêm nhiều kỹ thuật, mà là hình thành tư duy hướng dẫn có hệ thống.</p>
+  <p>Học viên được định hướng phát triển khả năng:</p>{_yt_ds(YT_NANG_LUC)}
+  <aside class="cc-luu-y" aria-label="Lưu ý"><p><b>Lưu ý:</b> {YT_LUU_Y}</p></aside></div>
+</div></section>
+<section class="muc" id="thong-tin"><div class="khung tt-doc">
+  {tieu_muc('06', 'Thông tin', 'Thông tin chương trình', lop='chu-vua', sen=False)}
+  <dl class="yt-tt hien-dan">{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in YT_THONG_TIN)}</dl>
+  <p class="nho hien-dan" style="margin-top:18px;letter-spacing:.04em;text-transform:none">{HV_PHAP_LY}</p>
+</div></section>
+<section class="muc dai-phu" id="con-duong"><div class="khung tt-doc">
+  {tieu_muc('07', 'Con đường', 'Một con đường phát triển chuyên môn có trách nhiệm', lop='chu-vua', sen=False)}
+  <div class="hien-dan">{''.join(f'<p>{p}</p>' for p in YT_CON_DUONG)}
+  <div class="cc-trich"><p>Từ người hướng dẫn Yoga đến người đồng hành chăm sóc sức khỏe – đó không chỉ là sự nâng cấp về kỹ năng, mà còn là sự trưởng thành về nhận thức và trách nhiệm nghề nghiệp.</p></div>
+  <p>Nguyện đem kiến thức đã học, kinh nghiệm đã thực hành và những giá trị tốt đẹp của sức khỏe tự nhiên để tiếp tục trao truyền, phụng sự cộng đồng.</p>
+  <p class="yt-ky"><b>HỌC VIỆN SỨC KHỎE TỈNH THỨC</b><span>Thức tỉnh cơ thể · Tỉnh thức tâm trí · Sống an nhiên.</span></p></div>
+</div></section>
+<section class="muc" style="padding-top:0"><div class="khung">
+  <div class="luoi luoi-2">
+    <a class="buoc-tiep hien-dan" href="dong-hanh.html#nhat-ky"><small>Cộng đồng · Nhật ký</small><b>Nhật ký đào tạo khóa K1 →</b><span>Hình ảnh và ghi chép của khóa K1 tại Đà Nẵng.</span></a>
+    <a class="buoc-tiep hien-dan" href="thuc-hanh.html#dao-tao"><small>Học viện</small><b>Các chương trình đào tạo khác →</b><span>Kỹ thuật viên xoa bóp ấn huyệt, workshop, đạo tràng, học trực tuyến.</span></a>
+  </div>
+</div></section>
+"""
 
 # ================= ĐỒNG HÀNH =================
 HOC_VIEN = [('Cộng đồng miễn phí', 'Bảng tin, hỏi đáp, chia sẻ kinh nghiệm thực hành cùng nhau.'),
@@ -4152,6 +4296,7 @@ PAGES = [
 ] + [(h, f'{t} · Nhân Y Đạo · Đức Nghiêm Trí', f'{t}: {p.lower()}. Chuyên mục Nhân Y Đạo của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', nyd_trang_con(i), '../')
      for i, (s, t, p, h, _) in enumerate(NYD_CM)] + [
     ('thuc-hanh.html', 'Học viện Sức khỏe Tỉnh thức · Đào tạo Yoga trị liệu, xoa bóp ấn huyệt · Đức Nghiêm Trí', 'Chương trình giáo dục sức khỏe của Đức Nghiêm Trí: đào tạo huấn luyện viên Yoga trị liệu, kỹ thuật viên xoa bóp ấn huyệt, workshop, đạo tràng và học trực tuyến cùng Quý Nhơn.', thuc_hanh, ''),
+    (YT_TEN, 'Huấn luyện viên Yoga trị liệu 100H · Tích hợp Y học cổ truyền và Y học tự nhiên · Học viện Sức khỏe Tỉnh thức', 'Chương trình đào tạo Huấn luyện viên Yoga trị liệu 100 giờ dành cho người đã tốt nghiệp HLV Yoga 200H: Yoga trị liệu, Y học cổ truyền ứng dụng, Naturopathy, giải phẫu chức năng. Khóa K1 khai giảng 16/07/2026 tại Đà Nẵng.', yoga_tri_lieu, ''),
     ('cham-soc.html', 'Chăm sóc sức khỏe · Xoa bóp bấm huyệt, Yoga trị liệu tại Quảng Ngãi · Đức Nghiêm Trí', 'Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi: xoa bóp bấm huyệt, châm cứu, tác động cột sống, massage trị liệu, Yoga trị liệu, hướng dẫn lối sống. Phương pháp và nền tảng chuyên môn của Nguyễn Quý Nhơn.', cham_soc, ''),
     ('chung-nhan.html', 'Bằng cấp và chứng nhận của Nguyễn Quý Nhơn · Y sỹ Y học cổ truyền · Đức Nghiêm Trí', 'Giấy phép hành nghề Y học cổ truyền số 000802/QNG-GPHN, chứng chỉ Tác động cột sống, chứng nhận Yoga, Naturopathy, Kinesiology, Ayurveda và bằng kỹ sư của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', chung_nhan, ''),
     ('dat-lich.html', 'Đặt lịch chăm sóc · Đức Nghiêm Trí', 'Đặt lịch chăm sóc sức khỏe tại 5/5/3 Lê Lợi, Quảng Ngãi qua Zalo hoặc điện thoại 0915.472.315.', dat_lich, ''),

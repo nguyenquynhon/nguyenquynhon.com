@@ -2268,6 +2268,41 @@ details[open] .dx-mo{transform:rotate(45deg)}
 .hop__tiep[hidden]{display:none}
 @media (max-width:560px){.tsm__chams{gap:8px}.tsm__toi{min-width:0;padding:12px 18px}}
 @media (prefers-reduced-motion:reduce){.tsm--js .tsm__the.dang,.tsm--js .tsm__the.dang .tsm__goi{animation:none}}
+/* ===== Khóa HLV Yoga trị liệu 100H (08/12/2026) ===== */
+.yt-dau{padding:clamp(110px,12vw,150px) 0 clamp(40px,6vw,70px);background:radial-gradient(55% 60% at 80% 45%,rgba(45,86,70,.4),transparent 70%),var(--nen)}
+.yt-dau__luoi{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:center}
+.yt-dau h1{font-size:clamp(36px,4.6vw,62px);line-height:1.08;margin:6px 0 0}
+.yt-dau__phu{font:italic 500 clamp(19px,2vw,24px)/1.4 var(--serif);color:var(--vang-2);margin:14px 0 0}
+.yt-dau__anh img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--soi-vang)}
+.yt-the{list-style:none;margin:22px 0 26px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.yt-the li{padding:12px 14px;border:1px solid var(--soi-vang);border-radius:12px;background:rgba(14,28,24,.55)}
+.yt-the small{display:block;font-size:12px;color:var(--mo);letter-spacing:.04em}
+.yt-the b{display:block;font:600 16px/1.35 var(--sans);color:var(--chu);margin-top:3px}
+.yt-dh{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:10px}
+.yt-dh .the h3{margin:12px 0 4px;font-size:clamp(20px,2vw,24px)}
+.yt-dh .ds li{padding:9px 0 9px 24px;font-size:15px}.yt-dh .ds li::before{top:18px}
+.yt-tt{margin:0;border-top:1px solid var(--soi)}
+.yt-tt div{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--soi)}
+.yt-tt dt{color:var(--vang);font-size:14px;letter-spacing:.03em}
+.yt-tt dd{margin:0;color:var(--chu)}
+.yt-ky{margin-top:34px;text-align:center}
+.yt-ky b{display:block;font:600 17px/1.4 var(--serif);letter-spacing:.14em;color:var(--vang)}
+.yt-ky span{display:block;font-style:italic;color:var(--mo);margin-top:4px}
+@media(max-width:900px){.yt-dau__luoi{grid-template-columns:1fr}.yt-dau__anh{order:-1}.yt-the{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.yt-tt div{grid-template-columns:1fr;gap:4px}}
+/* Ảnh Thầy đứng lớp · đào tạo · phụng sự: khung vàng nổi bật, có chú thích (08/12/2026) */
+.anh-thay{margin:14px 0 0;position:relative}
+.anh-thay__khung{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--soi-vang);box-shadow:0 0 0 6px rgba(225,182,91,.07),0 0 0 7px rgba(225,182,91,.28),0 26px 50px -24px rgba(0,0,0,.85)}
+.anh-thay__khung img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 28%;transition:transform 1.2s ease}
+.anh-thay:hover .anh-thay__khung img{transform:scale(1.03)}
+.anh-thay__khung::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,16,17,.55));pointer-events:none}
+.anh-thay figcaption{position:relative;margin:-34px 18px 0;padding:14px 18px 14px 20px;border-left:2px solid var(--vang);border-radius:0 12px 12px 0;background:rgba(10,24,22,.94);backdrop-filter:blur(6px);display:grid;gap:2px;max-width:420px}
+.anh-thay figcaption small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--vang)}
+.anh-thay figcaption b{font:500 21px/1.2 var(--serif);color:var(--chu);letter-spacing:.02em}
+.anh-thay figcaption span{font-size:13.5px;line-height:1.5;color:var(--mo)}
+.anh-thay--lon .anh-thay__khung img{aspect-ratio:3/2}
+.yt-gd{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,64px);align-items:center}
+@media(max-width:900px){.yt-gd{grid-template-columns:1fr}.anh-thay figcaption{margin:-28px 10px 0}}
 
 /* ===== Đồng hồ sinh học tạng phủ (bài Thầy gửi 08/12/2026) ===== */
 .dh-muc{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--soi)}
