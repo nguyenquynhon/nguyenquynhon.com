@@ -2520,3 +2520,15 @@ details[open] .dx-mo{transform:rotate(45deg)}
 .ct{max-width:1060px;margin-left:auto;margin-right:auto}
 .dnui .dnui__chu .nhan-bs{border:0;padding:0;margin-top:2px;font-size:11px;font-style:italic;letter-spacing:0;color:var(--mo)}
 @media (max-width:560px){.dnui__moc:last-child{transform:translateX(-56%)}.dnui .dnui__chu .nhan-bs{font-size:10px}}
+
+/* ===== LOGO VÀ BIỂU TƯỢNG ĐỨNG YÊN (Thầy 08/12/2026: logo chuyển động khi lướt gây nhức đầu) =====
+   Gỡ hoa bay, logo chìm trôi, logo xoay, biểu tượng nhấp nhô, hoa văn trôi theo cuộn, hào quang tự nhấp nháy.
+   Giữ: vòng "ánh sáng thở" (chỉ chạy khi người dùng bấm thở), sóng nút nhạc khi đang phát. */
+.hoa-bay,.logo-troi{display:none!important}
+.o4-den .bt,.o4-tho .bt,.o4-hoa img,.o4-sen .bt,
+.so-do__tam img,.vn__sang,.vn-nut::after,
+.thap-den.da-thap .thap-den__hao-quang,.thap-den.da-thap .hao-quang,
+.bia.da-thap .bia__hao,.bia.da-thap .bia__lua,.bia--gon.da-thap .bia__hao,
+.bia-anh__den::before,.bia-anh__den .loi,.bia-anh__den,.bia-anh__den *,
+.pl-tram--dang .pl-tram__cham{animation:none!important}
+.chuong::before{transform:none!important}

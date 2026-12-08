@@ -747,25 +747,7 @@ document.querySelectorAll('[data-chon-ct]').forEach((a) => a.addEventListener('c
   }));
 }
 
-/* ===== Logo chìm màu trắng trôi trong nền mục 01 Lời mở ===== */
-{
-  const muc = document.getElementById('loi-mo');
-  const src = document.querySelector('link[rel=stylesheet][href$="style.css"]');
-  if (muc && src) {
-    const goc = src.getAttribute('href').replace('assets/style.css', '');
-    const lop = document.createElement('div'); lop.className = 'logo-troi'; lop.setAttribute('aria-hidden', 'true');
-    const n = innerWidth < 700 ? 9 : 14;
-    for (let i = 0; i < n; i++) {
-      const im = document.createElement('img'); im.src = goc + 'assets/hoi-tho-tinh-thuc-96.png'; im.alt = '';
-      const kt = 22 + Math.random() * 90;
-      im.style.cssText = `width:${kt}px;left:${Math.random() * 96}%;top:${8 + Math.random() * 86}%;` +
-        `--o:${(.04 + Math.random() * .07).toFixed(3)};--dx:${Math.round(Math.random() * 80 - 40)}px;--r:${Math.round(Math.random() * 60 - 30)}deg;` +
-        `animation-duration:${18 + Math.random() * 22}s;animation-delay:-${Math.random() * 30}s`;
-      lop.appendChild(im);
-    }
-    muc.prepend(lop);
-  }
-}
+/* Logo chìm trôi ở Lời mở: đã gỡ (Thầy 08/12/2026, lướt thấy nhức đầu). Logo nay đứng yên. */
 
 /* ===== Tỉnh Thức · chuỗi 7 ngày (chỉ lưu trên máy khách) ===== */
 document.querySelectorAll('[data-chuoi-7]').forEach((k) => {
@@ -835,28 +817,7 @@ document.addEventListener('click', function (e) {
   window.addEventListener('hashchange', mo); mo();
 })();
 
-/* ===== Hoa hướng dương bay khắp web (Thầy, 06/12/2026): logo Hơi thở tỉnh thức tỏa sáng như ngọn đèn,
-   nhiều cỡ, trôi chậm phía sau chữ. Giảm chuyển động thì đứng yên. ===== */
-{
-  const src = document.querySelector('link[rel=stylesheet][href$="style.css"]');
-  if (src && !document.querySelector('.hoa-bay')) {
-    const goc = src.getAttribute('href').replace('assets/style.css', '');
-    const lop = document.createElement('div'); lop.className = 'hoa-bay'; lop.setAttribute('aria-hidden', 'true');
-    const nho = innerWidth < 700;
-    // cỡ: vài bông lớn rất mờ, vài bông vừa, nhiều bông nhỏ sáng hơn
-    const co = nho ? [150, 70, 44, 30, 22, 16] : [260, 150, 96, 64, 46, 34, 26, 20, 16];
-    co.forEach((kt, i) => {
-      const im = document.createElement('img');
-      im.src = goc + (kt > 96 ? 'assets/hoi-tho-tinh-thuc-160.png' : 'assets/hoi-tho-tinh-thuc-96.png'); im.alt = '';
-      const o = kt > 140 ? .07 : kt > 60 ? .12 : .2 + Math.random() * .1;
-      im.style.cssText = `width:${kt}px;--s:${kt}px;left:${(i * 37 + Math.random() * 20) % 96}%;top:${10 + Math.random() * 80}%;` +
-        `--o:${o.toFixed(3)};--dx:${Math.round(Math.random() * 90 - 45)}px;--r:${Math.round(Math.random() * 80 - 40)}deg;` +
-        `animation-duration:${26 + Math.random() * 30}s,${5 + Math.random() * 4}s;animation-delay:-${Math.random() * 40}s,-${Math.random() * 6}s`;
-      lop.appendChild(im);
-    });
-    document.body.prepend(lop);
-  }
-}
+/* Hoa hướng dương bay khắp web: đã gỡ (Thầy 08/12/2026, lướt thấy nhức đầu). */
 
 /* ===== Sơ đồ trực quan (06/12/2026): rê chuột / chạm vào nút thì dòng mô tả hiện ở tâm hoa ===== */
 document.querySelectorAll('[data-so-do]').forEach((sd) => {
