@@ -186,6 +186,14 @@ def hat_nav(than, goc=''):
     return re.sub(r'<nav class="(tt-nav|pl-nav)" aria-label="([^"]*)"><div class="khung">(.*?)</div></nav>', doi, than, flags=re.S)
 NYD_BT = {'01': 'nhan', '02': 'sach', '03': 'xoa-bop', '04': 'sen', '05': 'tim', '06': 'kinh-lup'}
 BA_LOI_BT = ['mat', 'tim', 'den']
+# Câu chốt của từng chặng (nguyên văn trong bài), hiện trên dải lụa "Bảy chặng" (tóm gọn 08/12/2026)
+CC_TOM = {'dau-benh': 'Có những lúc nằm trên giường, tôi chỉ biết lo lắng và tự hỏi không biết bao giờ mình mới thực sự khỏe mạnh.',
+          'ky-su': 'Năm 2019, tôi quyết định chuyển hướng nghề nghiệp.',
+          'gioi-han': 'Làm nghề chăm sóc không chỉ là học cách giúp người khác, mà còn là học cách hiểu giới hạn của chính mình.',
+          'kim-chi-nam': 'Bác sĩ tốt nhất, trước hết, là chính mình.',
+          'quy-y': 'Năm 2025, tôi có duyên quy y Tam Bảo tại chùa Hưng Long, dưới sự hướng dẫn của Thầy Thích Nhuận Hiếu.',
+          'gui-nguoi-hoc-nghe': 'Đừng để lòng tốt thay thế kiến thức. Cũng đừng để kiến thức làm mất đi lòng nhân.',
+          'con-duong-phia-truoc': 'Tôi vẫn đang học. Vẫn đang thực hành.'}
 CC_NGAN = {'dau-benh': 'Đau bệnh', 'ky-su': 'Kỹ sư', 'gioi-han': 'Giới hạn', 'kim-chi-nam': 'Kim chỉ nam', 'quy-y': 'Quy y', 'gui-nguoi-hoc-nghe': 'Người học nghề', 'con-duong-phia-truoc': 'Phía trước'}
 CC_BT = {'dau-benh': 'nhiet-ke', 'ky-su': 'banh-rang', 'gioi-han': 'khien', 'kim-chi-nam': 'la-ban', 'quy-y': 'sen', 'gui-nguoi-hoc-nghe': 'sach', 'con-duong-phia-truoc': 'con-duong'}
 
@@ -414,6 +422,25 @@ def trang_ket(cau, phu='', ky='', them=''):
             f'<path class="tket__song" d="M0 86C60 66 110 92 170 78S290 60 400 80"/><path class="tket__song" d="M0 98C70 84 130 104 200 92S320 80 400 96"/>'
             f'<path class="tket__song tket__song--mo" d="M0 110C80 100 150 116 230 106S340 98 400 108"/><g class="tket__chim">{chim}</g></svg>'
             f'<p class="tket__cau">{cau}</p>{f'<p class="tket__phu">{phu}</p>' if phu else ''}{f'<p class="tket__ky">{ky}</p>' if ky else ''}{them}</div>')
+
+
+
+# ===== TÓM GỌN CHỮ (Thầy 08/12/2026: "tôi không thích web mọi người đọc nhiều chữ") =====
+# Phần văn đầy đủ của Thầy KHÔNG xóa: cất vào nút "Đọc toàn văn" (doc_them). Bên ngoài chỉ còn sơ đồ, biểu tượng, câu chốt.
+def doc_them(noi_dung, nhan='Đọc toàn văn', lop=''):
+    return (f'<details class="doc-them{" " + lop if lop else ""}"><summary><span>{nhan}</span></summary>'
+            f'<div class="doc-them__than">{noi_dung}</div></details>')
+
+
+def chip_luoi(ds, lop=''):
+    """Lưới biểu tượng nhỏ: ds = [(khóa biểu tượng, chữ ngắn)]."""
+    return f'<ul class="chip-luoi{" " + lop if lop else ""}">' + ''.join(f'<li>{bt(ic, "bt")}<span>{t}</span></li>' for ic, t in ds) + '</ul>'
+
+
+def buoc_ngang(buoc, lop=''):
+    """Dải bước nối nhau: buoc = [(tên bước, câu ngắn)]. Máy tính nằm ngang, điện thoại xếp dọc."""
+    return f'<ol class="bn{" " + lop if lop else ""}">' + ''.join(
+        f'<li><span class="bn__so">{i}</span><b>{t}</b>{f"<span>{m}</span>" if m else ""}</li>' for i, (t, m) in enumerate(buoc, 1)) + '</ol>'
 
 
 def cha(d):
@@ -1390,6 +1417,19 @@ CL_PHAN = [
      '<p>Điều quan trọng là hiểu đúng tình trạng cơ thể, lựa chọn phương pháp phù hợp và duy trì thói quen chăm sóc sức khỏe chủ động.</p>'),
 ]
 
+# Tóm gọn trang sản phẩm (Thầy 08/12/2026: ít chữ): biểu tượng + các bước + lưu ý an toàn LUÔN HIỆN; văn đầy đủ trong "Đọc toàn văn".
+def _sp_luu_y(phan, so):
+    t, n = next(x for x in phan if x[0].startswith(so))
+    return f'<section class="sp-bai__phan sp-bai__phan--than-trong"><h4>{t}</h4>{n}</section>'
+
+
+SP_TOM_RUOU = (chip_luoi([('ban-tay', 'Chỉ dùng ngoài da, không uống'), ('xoa-bop', 'Kết hợp thao tác xoa bóp'),
+                          ('dong-ho', '2–3 lần/ngày theo nhãn'), ('la', 'Chai xịt 100 ml')], 'chip-luoi--4')
+               + '<h4 class="sp-tom__td">Cách dùng</h4>'
+               + buoc_ngang([('Chuẩn bị', 'Làm sạch vùng da, lau khô.'), ('Lắc đều', 'Lắc đều chai trước khi dùng.'),
+                             ('Xoa bóp', 'Xịt vừa đủ, xoa nhẹ bằng lòng bàn tay.'), ('Hoàn tất', 'Để khô tự nhiên, rửa tay, đậy kín nắp.')])
+               + _sp_luu_y(CL_PHAN, '5.'))
+
 SP_RUOU = f"""<article class="khung sp-bai hien-dan" id="ruou-xoa-bop">
   <figure class="sp-bai__anh"><picture>
     <source type="image/webp" srcset="assets/img/cot-lac-duong-sinh-800.webp 800w, assets/img/cot-lac-duong-sinh-1536.webp 1536w" sizes="(max-width:1200px) 100vw, 1160px">
@@ -1402,10 +1442,10 @@ SP_RUOU = f"""<article class="khung sp-bai hien-dan" id="ruou-xoa-bop">
       <dt>Dung tích</dt><dd>100 ml</dd>
       <dt>Giá</dt><dd><b>108.000 đ</b></dd>
     </dl>
-    <p>Cốt Lạc Dưỡng Sinh là sản phẩm rượu xoa bóp thảo dược do Thầy Nhơn nghiên cứu và bào chế, dựa trên định hướng chăm sóc sức khỏe theo Y học cổ truyền và kinh nghiệm thực hành xoa bóp, massage trị liệu.</p>
+    {SP_TOM_RUOU}
+    {doc_them('''<p>Cốt Lạc Dưỡng Sinh là sản phẩm rượu xoa bóp thảo dược do Thầy Nhơn nghiên cứu và bào chế, dựa trên định hướng chăm sóc sức khỏe theo Y học cổ truyền và kinh nghiệm thực hành xoa bóp, massage trị liệu.</p>
     <p>Sản phẩm được thiết kế để sử dụng ngoài da, kết hợp với thao tác xoa bóp tại những vùng cơ thể thường xuyên xuất hiện cảm giác căng mỏi sau lao động, vận động hoặc sinh hoạt hằng ngày.</p>
-    <p>Với định hướng chăm sóc cơ thể thuận tự nhiên, Cốt Lạc Dưỡng Sinh hướng đến việc hỗ trợ thư giãn thông qua sự kết hợp giữa chế phẩm xoa bóp thảo dược và phương pháp tác động bằng đôi bàn tay.</p>
-    {''.join(f'<section class="sp-bai__phan{" sp-bai__phan--than-trong" if t.startswith("5.") else ""}"><h4>{t}</h4>{n}</section>' for t, n in CL_PHAN)}
+    <p>Với định hướng chăm sóc cơ thể thuận tự nhiên, Cốt Lạc Dưỡng Sinh hướng đến việc hỗ trợ thư giãn thông qua sự kết hợp giữa chế phẩm xoa bóp thảo dược và phương pháp tác động bằng đôi bàn tay.</p>''' + ''.join(f'<section class="sp-bai__phan"><h4>{t}</h4>{n}</section>' for t, n in CL_PHAN if not t.startswith('5.')), 'Đọc toàn văn giới thiệu sản phẩm')}
     <p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</span></p>
     <p class="sp-bai__cham">Chăm sóc cơ thể bằng sự hiểu biết. Nuôi dưỡng sức khỏe bằng sự điều độ. Trân trọng từng chuyển động trong hành trình sống khỏe thuận tự nhiên.</p>
     <div class="sp-bai__mua">
@@ -1463,6 +1503,12 @@ DM_PHAN = [
      '<p class="sp-bai__cham">Ăn uống có hiểu biết – Chăm sóc có phương pháp – Sống thuận tự nhiên.</p>'),
 ]
 
+SP_TOM_DUONG_MIA = ('<h4 class="sp-tom__td">Thành phần</h4>'
+                    + chip_luoi([('tra', 'Mật mía'), ('la', 'Hà thủ ô'), ('coi-chay', 'Gừng'), ('hat', 'Vỏ sò'), ('song-lanh', 'Muối biển thô')])
+                    + '<h4 class="sp-tom__td">Cách dùng</h4>'
+                    + buoc_ngang([('2–3 viên', 'Cho vào cốc.'), ('Nước nóng', 'Thêm nước nóng, khuấy đều.'), ('Theo nhãn', 'Không tự ý tăng lượng.')])
+                    + _sp_luu_y(DM_PHAN, '4.'))
+
 SP_DUONG_MIA = f"""<article class="khung sp-bai hien-dan" id="duong-mia">
   <figure class="sp-bai__anh"><picture>
     <source type="image/webp" srcset="assets/img/duong-mia-thao-duoc-800.webp 800w, assets/img/duong-mia-thao-duoc-1400.webp 1400w" sizes="(max-width:1200px) 100vw, 1160px">
@@ -1477,10 +1523,10 @@ SP_DUONG_MIA = f"""<article class="khung sp-bai hien-dan" id="duong-mia">
       <dt>Bảo quản</dt><dd>Tốt nhất trong ngăn mát</dd>
       <dt>Giá</dt><dd><b>185.000 đ/kg</b></dd>
     </dl>
-    <p>Đường mía thảo dược dưỡng sinh là sản phẩm kết hợp mật mía cùng một số nguyên liệu có nguồn gốc tự nhiên như Hà thủ ô, gừng, vỏ sò và muối biển thô. Sản phẩm được giới thiệu theo hướng thực dưỡng truyền thống, mang đến một lựa chọn tạo vị ngọt cho những người quan tâm đến nguyên liệu tự nhiên và lối sống dưỡng sinh.</p>
+    {SP_TOM_DUONG_MIA}
+    {doc_them('''<p>Đường mía thảo dược dưỡng sinh là sản phẩm kết hợp mật mía cùng một số nguyên liệu có nguồn gốc tự nhiên như Hà thủ ô, gừng, vỏ sò và muối biển thô. Sản phẩm được giới thiệu theo hướng thực dưỡng truyền thống, mang đến một lựa chọn tạo vị ngọt cho những người quan tâm đến nguyên liệu tự nhiên và lối sống dưỡng sinh.</p>
     <p>Trong văn hóa ẩm thực phương Đông, mía và gừng là những nguyên liệu quen thuộc. Khi kết hợp cùng các thành phần thảo dược, chúng tạo nên một sản phẩm có hương vị riêng, gợi nhớ cách chế biến thực phẩm truyền thống.</p>
-    <p>Tại Đức Nghiêm Trí, chúng tôi quan tâm không chỉ đến thành phần của một sản phẩm mà còn đến nguồn gốc, cách chế biến, chất lượng và sự phù hợp với người sử dụng.</p>
-    {''.join(f'<section class="sp-bai__phan{" sp-bai__phan--than-trong" if t.startswith("4.") else ""}"><h4>{t}</h4>{n}</section>' for t, n in DM_PHAN)}
+    <p>Tại Đức Nghiêm Trí, chúng tôi quan tâm không chỉ đến thành phần của một sản phẩm mà còn đến nguồn gốc, cách chế biến, chất lượng và sự phù hợp với người sử dụng.</p>''' + ''.join(f'<section class="sp-bai__phan"><h4>{t}</h4>{n}</section>' for t, n in DM_PHAN if not t.startswith('4.')), 'Đọc toàn văn giới thiệu sản phẩm')}
     <p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</span></p>
     <div class="sp-bai__mua">
       <p><b>185.000 đ/kg</b> (túi 1 kg). Đặt mua qua Zalo, thanh toán bằng chuyển khoản trước hoặc nhận hàng trả tiền (COD).</p>
@@ -3863,6 +3909,11 @@ cau_chuyen = f'''
 </section>
 
 <nav class="bt-dai" aria-label="Bảy chặng của hành trình"><div class="khung"><ol>{''.join(f'<li><a href="#{i}">{bt(CC_BT[i], "bt")}<small>{s}</small><span>{CC_NGAN[i]}</span></a></li>' for i, s, t, _ in CC_PHAN)}</ol></div></nav>
+<section class="muc cc-bay-chang" aria-labelledby="cc-bc-td"><div class="khung">
+  <p class="so-muc" style="justify-content:center"><b>·</b><i></i>Bảy chặng</p>
+  <h2 id="cc-bc-td" class="chu-vua" style="text-align:center">Hành trình trong một cái nhìn</h2>
+  {dai_lua([(f'{s} · {CC_NGAN[i]}', f'<b class="dl__td">{t}</b><p class="dl__trich">{CC_TOM[i]}</p><a class="dl__doc" href="#{i}">Đọc chặng này ↓</a>') for i, s, t, _ in CC_PHAN])}
+</div></section>
 <article class="muc cc-bai" id="cau-chuyen">
   <div class="khung cc-luoi">
     <aside class="cc-muc-luc" aria-labelledby="cc-ml">
@@ -3872,13 +3923,13 @@ cau_chuyen = f'''
     <div class="cc-doc">
       <div class="cc-mo">
         <p class="cc-mo__dau">Có những hành trình không bắt đầu bằng một ước mơ lớn lao, mà bắt đầu từ chính những khó khăn trong cuộc sống.</p>
-        <p>Với tôi, hành trình đến với Y học cổ truyền, Yoga trị liệu, chăm sóc sức khỏe tự nhiên và con đường tỉnh thức cũng bắt đầu như thế.</p>
+        {doc_them('''<p>Với tôi, hành trình đến với Y học cổ truyền, Yoga trị liệu, chăm sóc sức khỏe tự nhiên và con đường tỉnh thức cũng bắt đầu như thế.</p>
         <p>Tôi từng là một người thường xuyên đau bệnh. Tôi từng đi tìm sức khỏe ở nhiều nơi, từng hy vọng vào những phương pháp điều trị khác nhau và từng có những lúc cảm thấy bất lực trước chính cơ thể mình.</p>
         <p>Nhưng cũng từ những tháng năm ấy, tôi bắt đầu đặt ra những câu hỏi sâu sắc hơn về sức khỏe, về cuộc sống và về trách nhiệm của mỗi người đối với chính bản thân mình.</p>
-        <p>Đến hôm nay, nhìn lại hành trình đã qua, tôi hiểu rằng điều quý giá nhất mình nhận được không chỉ là những kiến thức hay phương pháp chăm sóc sức khỏe, mà còn là sự thay đổi trong nhận thức, cách sống và cách nhìn về con người.</p>
+        <p>Đến hôm nay, nhìn lại hành trình đã qua, tôi hiểu rằng điều quý giá nhất mình nhận được không chỉ là những kiến thức hay phương pháp chăm sóc sức khỏe, mà còn là sự thay đổi trong nhận thức, cách sống và cách nhìn về con người.</p>''', 'Đọc lời mở')}
       </div>
       {''.join(f"""<section class="cc-phan" id="{i}" aria-labelledby="{i}-td">
-        <h2 id="{i}-td"><span class="cc-so">{s}</span>{t}</h2>{nd}
+        <h2 id="{i}-td"><span class="cc-so">{s}</span>{t}</h2>{doc_them(nd, 'Đọc toàn văn chặng ' + s)}
       </section>""" for i, s, t, nd in CC_PHAN)}
       <footer class="cc-ky">
         {cc_trich('Hiểu mình · Biết chăm sóc · Sống tỉnh thức.')}
@@ -4198,6 +4249,9 @@ DH_LOI_KET = 'Chăm sóc sức khỏe không chỉ là phương pháp, mà còn 
 DH_MUC = [('dong-ho-la-gi', 'Đồng hồ sinh học cơ thể là gì?'), ('muoi-hai-khung-gio', 'Bảng 12 khung giờ hoạt động tạng phủ theo Y học cổ truyền'),
           ('giac-ngu', 'Vì sao giấc ngủ ban đêm quan trọng đối với sức khỏe?'), ('sau-nguyen-tac', 'Sáu nguyên tắc dưỡng sinh giúp điều hòa đồng hồ sinh học'),
           ('lich-mot-ngay', 'Gợi ý lịch sinh hoạt dưỡng sinh trong một ngày'), ('ton-trong-co-the', 'Dưỡng sinh đúng nghĩa là hiểu và tôn trọng cơ thể')]
+DH_1_BT = ['ngu', 'la', 'nhiet-ke', 'an-uong', 'tim', 'khien']  # biểu tượng cho 6 chức năng (tóm gọn 08/12)
+DH_3_BT = ['la', 'can', 'mat', 'khien', 'an-uong']
+DH_4_NGAN = ['Ngủ đúng giờ', 'Ăn thuận nhịp', 'Vận động', 'Tiêu hóa', 'Tâm an định', 'Không cực đoan']  # tên ngắn trên cánh sen, rút từ tên nguyên tắc
 DH_ANH = 'dong-ho-sinh-hoc-tang-phu'  # assets/img/{DH_ANH}-1080.jpg/.webp: hình chia sẻ, chụp từ dong_ho_svg() bằng anh-goc/dong-ho/chup.py
 
 
@@ -4263,6 +4317,22 @@ def dong_ho_svg(logo='/assets/hoi-tho-tinh-thuc-160.png', lien_ket=True):
 </svg>'''
 
 
+def _dh_gio_the():
+    return '<div class="dh-gio-luoi">' + ''.join(
+        f'<div class="the dh-the" id="gio-{m}"><span class="so">Giờ {c} · {g}</span><h3>{k}{f" ({th})" if th else (" (Tỳ)" if k == "Kinh Tỳ" else "")}</h3><p>{p}</p></div>'
+        for m, c, g, k, th, _, p in DH_GIO) + '</div>'
+
+
+def _dh_nt_the():
+    return '<div class="luoi luoi-2 dh-nt">' + ''.join(
+        f'<div class="the" id="nguyen-tac-{s[-1]}">{bt(b, "bt bt-the")}<span class="so">{s}</span><h3>{t}</h3>{_dh_p(truoc)}{_dh_ds(ds)}{_dh_p(sau)}</div>'
+        for s, t, b, truoc, ds, sau in DH_4) + '</div>'
+
+
+def _dh_p(ds):
+    return ''.join(f'<p>{p}</p>' for p in ds)
+
+
 def _dh_ds(ds):
     return f'<ul class="ds dh-ds">{"".join(f"<li>{x}</li>" for x in ds)}</ul>' if ds else ''
 
@@ -4273,34 +4343,37 @@ dong_ho_trang = f"""
 <article class="dh-bai">
 <section class="muc" id="loi-dan" style="padding-top:clamp(30px,4vw,60px)"><div class="khung tt-doc hien-dan">
   <p class="so-muc"><b>·</b><i></i>Y Thuật · Dưỡng sinh</p>
-  {''.join(f'<p class="mo">{p}</p>' for p in DH_MO)}
+  <p class="mo">{DH_MO[1]}</p>
+  {doc_them(f'<p>{DH_MO[0]}</p>', 'Đọc lời dẫn')}
   <ol class="dh-muc">{''.join(f'<li><a href="#{m}"><span>{i}</span>{t}</a></li>' for i, (m, t) in enumerate(DH_MUC, 1))}</ol>
 </div></section>
 <section class="muc dai-phu" id="{DH_MUC[0][0]}"><div class="khung tt-doc">
   {tieu_muc('01', 'Khái niệm', DH_MUC[0][1], lop='chu-vua', sen=False)}
-  <div class="hien-dan"><p>{DH_1_DAN}</p><p>Trong sinh lý học hiện đại, nhịp sinh học chi phối nhiều chức năng quan trọng như:</p>{_dh_ds(DH_1_DS)}
-  {''.join(f'<p>{p}</p>' for p in DH_1_SAU)}
-  <div class="cc-trich"><p>{DH_1_KET[1]}</p><cite>{DH_1_KET[0].rstrip(':').upper()}</cite></div></div>
+  <div class="hien-dan"><p class="mo tom-dan">{DH_1_DAN}</p>
+  {chip_luoi(list(zip(DH_1_BT, [x.rstrip('.') for x in DH_1_DS])))}
+  <div class="cc-trich"><p>{DH_1_KET[1]}</p><cite>{DH_1_KET[0].rstrip(':').upper()}</cite></div>
+  {doc_them('<p>Trong sinh lý học hiện đại, nhịp sinh học chi phối nhiều chức năng quan trọng như:</p>' + _dh_ds(DH_1_DS) + ''.join(f'<p>{p}</p>' for p in DH_1_SAU))}</div>
 </div></section>
 <section class="muc" id="{DH_MUC[1][0]}"><div class="khung">
   {tieu_muc('02', 'Tý Ngọ lưu chú', DH_MUC[1][1], 'Chạm vào từng ô trên đồng hồ để đọc lời giải thích.', lop='chu-vua', sen=False)}
   <p class="tt-doc mo hien-dan" style="text-align:center">{DH_2_DAN}</p>
   <figure class="dh-hinh hien-dan">{dong_ho_svg()}
     <figcaption>Hình vẽ theo bảng trong bài · <a href="../assets/img/{DH_ANH}-1080.jpg" download>Tải hình để chia sẻ ↓</a></figcaption></figure>
-  <div class="dh-gio-luoi">{''.join(f'<div class="the dh-the hien-dan" id="gio-{m}"><span class="so">Giờ {c} · {g}</span><h3>{k}{f" ({th})" if th else (" (Tỳ)" if k == "Kinh Tỳ" else "")}</h3><p>{p}</p></div>' for m, c, g, k, th, _, p in DH_GIO)}</div>
+  {doc_them(_dh_gio_the(), 'Đọc lời giải 12 khung giờ')}
   <div class="tt-an-toan tt-doc hien-dan"><b>Lưu ý</b><p>{DH_2_LUU}</p></div>
 </div></section>
 <section class="muc dai-phu" id="{DH_MUC[2][0]}"><div class="khung tt-doc">
   {tieu_muc('03', 'Giấc ngủ', DH_MUC[2][1], lop='chu-vua', sen=False)}
-  <div class="hien-dan">{''.join(f'<p>{p}</p>' for p in DH_3_MO)}
-  <p>Dưới góc nhìn khoa học hiện đại:</p>
-  <ul class="ds dh-ds">{''.join(f'<li><b>{t}:</b> {m}</li>' for t, m in DH_3_DS)}</ul>
-  {''.join(f'<p>{p}</p>' for p in DH_3_SAU)}</div>
+  <div class="hien-dan"><p class="mo tom-dan">{DH_3_MO[0].split('. ')[1]}</p>
+  {so_do_vong('Giấc ngủ', [('', ic, t, f'{t}: {m}') for (t, m), ic in zip(DH_3_DS, DH_3_BT)], goc='../', nhan='Dưới góc nhìn khoa học hiện đại · chạm từng ô để đọc')}
+  <p class="tom-chot">{DH_3_SAU[1].split('. ')[0]}.</p>
+  {doc_them(''.join(f'<p>{p}</p>' for p in DH_3_MO) + '<p>Dưới góc nhìn khoa học hiện đại:</p><ul class="ds dh-ds">' + ''.join(f'<li><b>{t}:</b> {m}</li>' for t, m in DH_3_DS) + '</ul>' + ''.join(f'<p>{p}</p>' for p in DH_3_SAU))}</div>
 </div></section>
 <section class="muc" id="{DH_MUC[3][0]}"><div class="khung">
   {tieu_muc('04', 'Ứng dụng', DH_MUC[3][1], lop='chu-vua', sen=False)}
   <p class="tt-doc mo hien-dan" style="text-align:center">{DH_4_DAN}</p>
-  <div class="luoi luoi-2 dh-nt">{''.join(f'<div class="the hien-dan" id="nguyen-tac-{s[-1]}">{bt(b, "bt bt-the")}<span class="so">{s}</span><h3>{t}</h3>{"".join(f"<p>{p}</p>" for p in truoc)}{_dh_ds(ds)}{"".join(f"<p>{p}</p>" for p in sau)}</div>' for s, t, b, truoc, ds, sau in DH_4)}</div>
+  {hoa_sen_so_do('Sáu nguyên tắc', [(b, ngan, f'{t}: {(ds or truoc)[0]}') for (s_, t, b, truoc, ds, sau), ngan in zip(DH_4, DH_4_NGAN)], 'Ngủ · Ăn · Vận động · Tiêu hóa · Tâm an · Không cực đoan', 'Chạm từng cánh sen để đọc', goc='../')}
+  {doc_them(_dh_nt_the(), 'Đọc chi tiết sáu nguyên tắc')}
 </div></section>
 <section class="muc dai-phu" id="{DH_MUC[4][0]}"><div class="khung tt-doc">
   {tieu_muc('05', 'Một ngày', DH_MUC[4][1], lop='chu-vua', sen=False)}
@@ -4311,11 +4384,9 @@ dong_ho_trang = f"""
 </div></section>
 <section class="muc" id="{DH_MUC[5][0]}"><div class="khung tt-doc">
   {tieu_muc('06', 'Suy ngẫm', DH_MUC[5][1], lop='chu-vua', sen=False)}
-  <div class="hien-dan">{''.join(f'<p>{p}</p>' for p in DH_6)}
-  <div class="cc-trich dh-tho"><p>{'<br>'.join(DH_6_THO)}</p></div>
-  <p>{DH_6_KET}</p></div>
-  <div class="dh-ky hien-dan"><img src="../assets/hoi-tho-tinh-thuc-96.png" alt="" width="56" height="56" loading="lazy">
-    <b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</span><p>{DH_LOI_KET}</p></div>
+  <div class="hien-dan"><div class="cc-trich dh-tho"><p>{'<br>'.join(DH_6_THO)}</p></div>
+  {doc_them(''.join(f'<p>{p}</p>' for p in DH_6) + f'<p>{DH_6_KET}</p>')}</div>
+  {trang_ket(DH_LOI_KET, 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', 'ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT')}
 </div></section>
 </article>
 <section class="muc" style="padding-top:0"><div class="khung">
