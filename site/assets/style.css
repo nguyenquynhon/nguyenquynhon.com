@@ -2303,3 +2303,37 @@ details[open] .dx-mo{transform:rotate(45deg)}
 .anh-thay--lon .anh-thay__khung img{aspect-ratio:3/2}
 .yt-gd{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,64px);align-items:center}
 @media(max-width:900px){.yt-gd{grid-template-columns:1fr}.anh-thay figcaption{margin:-28px 10px 0}}
+
+/* ===== Đồng hồ sinh học tạng phủ (bài Thầy gửi 08/12/2026) ===== */
+.dh-muc{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--soi)}
+.dh-muc li{border-bottom:1px solid var(--soi)}
+.dh-muc a{display:flex;gap:16px;align-items:baseline;padding:12px 4px;color:var(--chu);text-decoration:none;font-size:16px}
+.dh-muc a span{font:italic 500 20px/1 var(--serif);color:var(--vang);min-width:22px}
+.dh-muc a:hover{color:var(--vang-2)}
+.dh-ds li{padding:9px 0 9px 26px}
+.dh-ds li::before{top:19px}
+.dh-hinh{max-width:880px;margin:26px auto 34px;text-align:center}
+.dh-svg{width:100%;height:auto;display:block}
+.dh-svg a{cursor:pointer}
+.dh-hinh figcaption{margin-top:10px;font-size:14px;color:var(--mo)}
+.dh-gio-luoi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dh-the{padding:22px 22px 20px;scroll-margin-top:110px}
+.dh-the h3{font-size:24px}
+.dh-the:target{border-color:var(--vang);box-shadow:0 0 0 1px var(--vang) inset;background:linear-gradient(180deg,rgba(225,182,91,.14),rgba(11,24,23,.7))}
+.dh-gio-luoi+.tt-an-toan{margin:30px auto 0}
+.dh-nt .the p{font-size:15.5px}
+.dh-nt .the .so{margin-bottom:8px}
+.dh-nt .ds{margin-top:6px}
+.dh-nt .ds li{font-size:15.5px}
+.dh-bang{width:100%;border-collapse:collapse;margin:18px 0 6px;font-size:16px}
+.dh-bang th,.dh-bang td{padding:12px 14px;border-bottom:1px solid var(--soi);text-align:left;vertical-align:top}
+.dh-bang thead th{font:500 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--vang);border-bottom:1px solid var(--soi-vang)}
+.dh-bang tbody th{font:600 19px/1.3 var(--serif);color:var(--vang-2);white-space:nowrap;width:1%}
+.dh-tho p{font-size:clamp(22px,2.6vw,30px)!important;line-height:1.6!important}
+.dh-ky{margin:44px auto 0;text-align:center;padding:30px 20px;border:1px solid var(--soi-vang);border-radius:16px;background:rgba(18,48,41,.35)}
+.dh-ky img{display:block;margin:0 auto 12px}
+.dh-ky b{display:block;font:600 clamp(17px,2vw,21px)/1.3 var(--serif);letter-spacing:.12em;color:var(--vang-2)}
+.dh-ky span{display:block;margin-top:6px;font:italic 500 18px/1.4 var(--serif);color:var(--vang)}
+.dh-ky p{margin:14px 0 0;font-size:16px!important;color:var(--mo)}
+@media (max-width:900px){.dh-gio-luoi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.dh-gio-luoi{grid-template-columns:1fr}.dh-hinh{margin-inline:-10px}.dh-bang th,.dh-bang td{padding:10px 8px}.dh-bang tbody th{font-size:16px}}

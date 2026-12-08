@@ -25,7 +25,7 @@ ALT_ANH = {
 # Ảnh chia sẻ (Open Graph) riêng cho từng trang; trang không có trong đây dùng ảnh chân dung Lời mở.
 ANH_OG = {'y-dao.html': 'cham-soc-vai.jpg', 'tinh-thuc.html': 'chap-tay.jpg', 'tinh-thuc/triet-ly.html': 'chap-tay.jpg', 'tinh-thuc/den-minh-tam.html': 'thien-ao-nau.jpg',
           'tinh-thuc/mot-ngay.html': 'bang-day.jpg', 'tinh-thuc/thu-vien.html': 'ban-tay.jpg', 'tinh-thuc/loi-cam-ket.html': 'cham-soc-vai.jpg',
-          'hanh-trinh.html': 'chan-dung.jpg'}
+          'hanh-trinh.html': 'chan-dung.jpg', 'y-dao/dong-ho-sinh-hoc.html': 'dong-ho-sinh-hoc-tang-phu-1080.jpg'}
 # Đường dẫn "breadcrumb" cho máy tìm kiếm
 TEN_SEO = {'tinh-thuc.html': 'Tỉnh Thức', 'tinh-thuc/triet-ly.html': 'Triết lý', 'tinh-thuc/den-minh-tam.html': 'Đèn Minh Tâm',
             'tinh-thuc/mot-ngay.html': 'Một ngày tỉnh thức', 'tinh-thuc/thu-vien.html': 'Thư viện tỉnh thức', 'tinh-thuc/loi-cam-ket.html': 'Lời cam kết'}
@@ -233,6 +233,7 @@ DUONG['phap-lanh/tim.html'] = 'phap-lanh/tim/'
 DUONG['phap-lanh/lo-trinh.html'] = 'phap-lanh/lo-trinh/'
 for _c in ('nhan-dao', 'y-thuat', 'y-hanh', 'tu-duong', 'y-duc', 'nghien-cuu'):
     DUONG[f'y-dao/{_c}.html'] = f'nhan-y-dao/{_c}/'
+DUONG['y-dao/dong-ho-sinh-hoc.html'] = 'nhan-y-dao/y-thuat/dong-ho-sinh-hoc-tang-phu/'  # bài Thầy gửi 08/12/2026
 # Trang đã bỏ: chuyển hướng thẳng
 CHUYEN_THEM = {'khong-gian/cau-chuyen/': 'khong-gian/hanh-trinh/', 'bai-viet.html': 'khong-gian/tri-thuc/', 'dang-nhap.html': 'dang-ky/', 'dang-nhap/': 'dang-ky/',
                'khong-gian/phap-lanh/': 'phap-lanh/', '108-phap-lanh/': 'phap-lanh/', '108-phap-lanh.html': 'phap-lanh/'}
@@ -244,6 +245,7 @@ TEN_DUONG = {
     'khong-gian/hanh-trinh/': 'Hành trình của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'khong-gian/giai-ma-duc-nghiem-tri/': 'Giải mã Đức Nghiêm Trí', 'khong-gian/y-nghia-logo-thuc-tinh/': 'Ý nghĩa logo Thức tỉnh', 'khong-gian/hoi-tho-tinh-thuc/': 'Hơi thở tỉnh thức', 'phap-lanh/': 'Pháp Lành', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'hoc-vien/yoga-tri-lieu-100h/': 'HLV Yoga trị liệu 100H', 'cong-dong/': 'Cộng đồng',
     'cong-dong/bai': 'Hoạt động', 'dat-lich/': 'Đặt lịch', 'dang-ky/': 'Đăng ký thành viên', 'tim-kiem/': 'Tìm kiếm', 'quan-tri/': 'Quản trị',
     'nhan-y-dao/nhan-dao/': 'Nhân Đạo', 'nhan-y-dao/y-thuat/': 'Y Thuật', 'nhan-y-dao/y-hanh/': 'Y Hành', 'nhan-y-dao/tu-duong/': 'Tu Dưỡng',
+    'nhan-y-dao/y-thuat/dong-ho-sinh-hoc-tang-phu/': 'Đồng hồ sinh học tạng phủ',
     'nhan-y-dao/y-duc/': 'Y Đức', 'nhan-y-dao/nghien-cuu/': 'Nghiên cứu',
 }
 
@@ -1862,7 +1864,8 @@ GOC_TV = [('hieu-minh', 'Góc hiểu mình', ['Cơ thể', 'Tâm trí', 'Cảm x
           ('doc', 'Góc đọc và suy ngẫm', ['Sách', 'Bài viết', 'Câu chuyện', 'Ghi chép', 'Tài liệu học tập']),
           ('nghien-cuu', 'Công trình nghiên cứu', ['Bản đồ năng lượng nhân sinh', 'Các công trình tổng hợp và nghiên cứu riêng của Quý Nhơn'])]
 # Bài trong thư viện: (tiêu đề, góc, loại, link, mô tả). Thêm bài mới: thêm một dòng vào đây.
-BAI_TV = [('Thở 4–6: một phút trở về với chính mình', 'thien-tap', 'Bài viết', 'bai-viet/tho-4-6.html', 'Một cách thở đơn giản ai cũng làm được, ở bất cứ đâu, để thân và tâm dịu lại.'),
+BAI_TV = [('Đồng hồ sinh học cơ thể: hiểu giờ hoạt động tạng phủ', 'yhct', 'Bài viết', 'y-dao/dong-ho-sinh-hoc.html', '12 khung giờ theo Tý Ngọ lưu chú và cách dưỡng sinh thuận nhịp ngày đêm.'),
+          ('Thở 4–6: một phút trở về với chính mình', 'thien-tap', 'Bài viết', 'bai-viet/tho-4-6.html', 'Một cách thở đơn giản ai cũng làm được, ở bất cứ đâu, để thân và tâm dịu lại.'),
           ('Âm dương Yoga trị liệu ứng dụng', 'doc', 'Sách', 'thuc-hanh.html#sach', 'Tư duy âm dương của Y học cổ truyền gặp thực hành Yoga trị liệu.')]
 TRANG_THAI = ['Đã chuẩn hóa', 'Đang nghiên cứu', 'Đang hoàn thiện', 'Chờ xác nhận']
 TEN_GOC = {k: t for k, t, _ in GOC_TV}
@@ -2137,6 +2140,11 @@ def nyd_muoi_nt():
 </div></section>'''
 
 
+# Bài đã đăng trong từng chuyên mục Nhân Y Đạo: (link kiểu cũ, nhãn, tên, mô tả). Thêm bài: thêm một dòng.
+NYD_BAI = {'y-thuat': [('y-dao/dong-ho-sinh-hoc.html', 'Dưỡng sinh · Tý Ngọ lưu chú', 'Đồng hồ sinh học cơ thể',
+                        'Hiểu giờ hoạt động tạng phủ để dưỡng sinh đúng cách: 12 khung giờ, giấc ngủ, sáu nguyên tắc và lịch một ngày.')]}
+
+
 def nyd_trang_con(i):
     s, t, p, h, con = NYD_CM[i]
     slug = h.split('/')[1][:-5]
@@ -2154,6 +2162,12 @@ def nyd_trang_con(i):
         mo = f'''<section class="muc"><div class="khung tt-doc hien-dan" style="text-align:center">
   <p>Chuyên mục <b>{t}</b> đang được biên soạn. Bài viết sẽ được đăng dần sau khi Quý Nhơn duyệt.</p>
   <span class="nhan-bs">Đang biên soạn</span>
+</div></section>'''
+    bai = NYD_BAI.get(slug)
+    if bai:
+        mo += f'''<section class="muc" id="bai-viet" style="padding-top:0"><div class="khung">
+  {tieu_muc(s, 'Bài viết', 'Bài đã đăng', lop='chu-vua', sen=False)}
+  <div class="luoi luoi-2">{''.join(f'<a class="buoc-tiep hien-dan" href="../{h}"><small>{n}</small><b>{t} →</b><span>{m}</span></a>' for h, n, t, m in bai)}</div>
 </div></section>'''
     the = ''.join(f'<div class="the hien-dan"><span class="so">{s}.{k}</span><h2 class="nyd-con">{c}</h2>'
                   + (f'<p>{gt[2][k - 1]}</p>' if gt else '') + ('<a class="kham-pha" href="#muoi-nguyen-tac">Đọc mười nguyên tắc ↓</a>' if c == 'Mười nguyên tắc Nhân Y Đạo' else DANG_BS) + '</div>' for k, c in enumerate(con, 1))
@@ -3744,6 +3758,221 @@ y_nghia_logo = f"""
 </div></section>
 """
 
+# ================= ĐỒNG HỒ SINH HỌC TẠNG PHỦ (Thầy gửi 08/12/2026, nguyên văn) =================
+# Bài nằm trong Nhân Y Đạo · Y Thuật. Hình đồng hồ 12 thời thần vẽ lại bằng SVG theo đúng bảng trong bài
+# (ảnh Thầy gửi kèm ghi sai giờ Gan/Mật và dùng chữ "thải độc", nên không dùng).
+DH_TEN = 'y-dao/dong-ho-sinh-hoc.html'  # địa chỉ thật /nhan-y-dao/y-thuat/dong-ho-sinh-hoc-tang-phu/
+DH_TIEU_DE = 'Đồng hồ sinh học cơ thể: Hiểu giờ hoạt động tạng phủ để dưỡng sinh đúng cách'
+DH_MO = ['Đồng hồ sinh học cơ thể là một trong những chủ đề quan trọng khi tìm hiểu về dưỡng sinh và chăm sóc sức khỏe chủ động. Theo Y học cổ truyền, mỗi thời điểm trong ngày có sự tương ứng với hoạt động của các kinh mạch và tạng phủ. Hiểu được quy luật này giúp chúng ta hình thành thói quen ăn uống, vận động, nghỉ ngơi phù hợp, nuôi dưỡng cơ thể và duy trì sự cân bằng thân tâm.',
+         'Vậy đồng hồ sinh học tạng phủ là gì? Các cơ quan trong cơ thể hoạt động như thế nào theo từng khung giờ? Làm thế nào để ứng dụng kiến thức này vào đời sống hằng ngày?']
+DH_1_DAN = 'Đồng hồ sinh học là hệ thống điều hòa nhịp hoạt động tự nhiên của cơ thể theo chu kỳ thời gian, đặc biệt là chu kỳ ngày và đêm.'
+DH_1_DS = ['Chu kỳ thức – ngủ.', 'Sự tiết hormone.', 'Nhiệt độ cơ thể.', 'Hoạt động tiêu hóa và chuyển hóa.', 'Huyết áp và nhịp tim.', 'Hoạt động của hệ miễn dịch.']
+DH_1_SAU = ['Trong khi đó, Y học cổ truyền có học thuyết Tý Ngọ lưu chú, mô tả sự luân phiên thịnh suy của khí huyết qua 12 kinh mạch trong 24 giờ.',
+            'Mỗi kinh mạch tương ứng với một thời thần kéo dài hai giờ. Đây là cơ sở hình thành quan niệm về giờ hoạt động của tạng phủ trong dưỡng sinh phương Đông.']
+DH_1_KET = ('Hai hệ thống kiến thức này có cách tiếp cận khác nhau, nhưng đều gợi mở một nguyên tắc đáng quan tâm:',
+            'Cơ thể có những nhịp vận hành tự nhiên và việc chăm sóc sức khỏe cần tôn trọng các nhịp sinh học ấy.')
+# (mã, chi, giờ, tên kinh, tên thường, chữ trên đồng hồ, lời trong bài). Thứ tự bắt đầu từ giờ Tý, đúng bảng của Thầy.
+DH_GIO = [
+    ('ty', 'Tý', '23h – 1h', 'Kinh Đởm', 'Mật', 'Nghỉ ngơi',
+     'Đây là thời điểm kinh Đởm được xem là vượng khí theo lý luận YHCT. Dưỡng sinh khuyến khích nghỉ ngơi, hạn chế thức khuya, tránh làm việc căng thẳng kéo dài.'),
+    ('suu', 'Sửu', '1h – 3h', 'Kinh Can', 'Gan', 'Ngủ ổn định',
+     'Kinh Can được xem là vượng trong khoảng thời gian này. Theo YHCT, Can chủ sơ tiết và tàng huyết. Duy trì giấc ngủ ổn định giúp cơ thể có điều kiện phục hồi và hỗ trợ các hoạt động chuyển hóa bình thường.'),
+    ('dan', 'Dần', '3h – 5h', 'Kinh Phế', 'Phổi', 'Phòng ngủ thoáng',
+     'Phế chủ khí, chủ hô hấp và có vai trò điều hòa khí trong cơ thể theo YHCT. Đây là thời điểm nên duy trì không gian ngủ thông thoáng, trong lành và hạn chế những yếu tố gây kích ứng đường hô hấp.'),
+    ('mao', 'Mão', '5h – 7h', 'Kinh Đại trường', 'Ruột già', 'Dậy, vận động nhẹ',
+     'Đây là khung giờ thường được khuyến khích hình thành thói quen thức dậy, vận động nhẹ và đi vệ sinh khi có nhu cầu. Việc uống nước phù hợp và bổ sung chất xơ giúp hỗ trợ hoạt động đường ruột.'),
+    ('thin', 'Thìn', '7h – 9h', 'Kinh Vị', 'Dạ dày', 'Ăn sáng',
+     'Theo quan niệm dưỡng sinh cổ truyền, đây là thời điểm thích hợp để ăn sáng. Một bữa sáng cân bằng giúp cung cấp năng lượng và dưỡng chất cho các hoạt động trong ngày.'),
+    ('ti', 'Tỵ', '9h – 11h', 'Kinh Tỳ', '', 'Ăn uống điều độ',
+     'Trong YHCT, Tỳ chủ vận hóa thủy cốc, có vai trò quan trọng trong việc chuyển hóa và phân bố dinh dưỡng. Dưỡng sinh chú trọng ăn uống điều độ, lựa chọn thực phẩm phù hợp và duy trì hoạt động thể chất vừa sức.'),
+    ('ngo', 'Ngọ', '11h – 13h', 'Kinh Tâm', 'Tim', 'Ăn trưa, nghỉ ngắn',
+     'Tâm chủ huyết mạch và tàng thần theo YHCT. Đây là khoảng thời gian nên ăn trưa hợp lý, tránh làm việc quá sức và dành thời gian nghỉ ngơi ngắn nếu có điều kiện.'),
+    ('mui', 'Mùi', '13h – 15h', 'Kinh Tiểu trường', 'Ruột non', 'Tiêu hóa, hấp thu',
+     'Tiểu trường có chức năng phân thanh biệt trọc trong lý luận YHCT. Trong sinh lý học hiện đại, ruột non là cơ quan quan trọng trong quá trình tiêu hóa và hấp thu chất dinh dưỡng.'),
+    ('than', 'Thân', '15h – 17h', 'Kinh Bàng quang', '', 'Uống nước đủ',
+     'Theo YHCT, Bàng quang có chức năng khí hóa và bài tiết nước tiểu. Nên duy trì thói quen uống nước phù hợp với nhu cầu cơ thể, tránh nhịn tiểu kéo dài.'),
+    ('dau', 'Dậu', '17h – 19h', 'Kinh Thận', '', 'Giảm cường độ',
+     'Thận chủ tàng tinh, chủ thủy và nạp khí theo YHCT. Đây là thời điểm thích hợp để giảm dần cường độ hoạt động, tránh làm việc quá sức và chú trọng phục hồi thể lực.'),
+    ('tuat', 'Tuất', '19h – 21h', 'Kinh Tâm bào', '', 'Thư giãn, thiền, thở',
+     'Tâm bào có quan hệ biểu lý với Tam tiêu. Dưỡng sinh khuyến khích thư giãn, giảm căng thẳng, thực hành thiền định hoặc các bài tập thở nhẹ nhàng.'),
+    ('hoi', 'Hợi', '21h – 23h', 'Kinh Tam tiêu', '', 'Chuẩn bị ngủ',
+     'Tam tiêu là một khái niệm đặc thù trong YHCT, liên quan đến sự thông điều khí hóa và thủy dịch. Đây là khoảng thời gian phù hợp để giảm kích thích, chuẩn bị cho giấc ngủ và đưa cơ thể vào trạng thái nghỉ ngơi.'),
+]
+DH_2_DAN = 'Theo học thuyết kinh lạc, 24 giờ được phân thành 12 thời thần, tương ứng với 12 kinh mạch.'
+DH_2_LUU = 'Bảng thời gian trên phản ánh lý luận Tý Ngọ lưu chú của YHCT, không phải lịch hoạt động độc quyền của từng cơ quan theo sinh lý học hiện đại.'
+DH_3_MO = ['Giấc ngủ không đơn thuần là trạng thái nghỉ ngơi. Đây là một quá trình sinh lý thiết yếu, giúp cơ thể duy trì và phục hồi nhiều chức năng.',
+           'Trong Y học cổ truyền, giấc ngủ có mối liên hệ với âm dương, khí huyết và thần chí. Ngủ đầy đủ giúp dưỡng âm, tàng thần và hỗ trợ sự cân bằng của cơ thể.']
+DH_3_DS = [('Gan', 'Tham gia chuyển hóa chất dinh dưỡng, xử lý thuốc và chuyển hóa nhiều chất cần được đào thải.'),
+           ('Thận', 'Lọc máu, điều hòa nước, điện giải và bài tiết các sản phẩm chuyển hóa.'),
+           ('Não bộ', 'Củng cố trí nhớ, điều hòa cảm xúc và hỗ trợ các quá trình phục hồi thần kinh.'),
+           ('Hệ miễn dịch', 'Điều hòa đáp ứng miễn dịch và hỗ trợ cơ thể chống lại các tác nhân gây bệnh.'),
+           ('Hệ tiêu hóa', 'Điều hòa nhu động, tiêu hóa và hấp thu dinh dưỡng theo nhịp sinh học.')]
+DH_3_SAU = ['Một người thường xuyên thức khuya, ngủ không đủ hoặc thay đổi giờ ngủ thất thường có thể gặp tình trạng mệt mỏi, giảm tập trung, rối loạn chuyển hóa và ảnh hưởng đến sức khỏe lâu dài.',
+            'Người trưởng thành thường cần khoảng 7–9 giờ ngủ mỗi đêm. Việc duy trì giờ ngủ và giờ thức tương đối ổn định là một trong những nguyên tắc chăm sóc sức khỏe đơn giản nhưng có giá trị lâu dài.']
+DH_4_DAN = 'Hiểu về đồng hồ sinh học chỉ thực sự có giá trị khi chúng ta biết ứng dụng vào cuộc sống.'
+# (số, tên, biểu tượng, đoạn trước danh sách, danh sách, đoạn sau)
+DH_4 = [
+    ('4.1', 'Ngủ đúng giờ và đủ giấc', 'ngu', [], ['Duy trì giờ đi ngủ và thức dậy ổn định.', 'Hạn chế thức khuya kéo dài.', 'Giảm ánh sáng mạnh và thiết bị điện tử trước khi ngủ.', 'Giữ phòng ngủ yên tĩnh, thông thoáng.'], []),
+    ('4.2', 'Ăn uống thuận theo nhịp sinh học', 'an-uong', [], ['Duy trì các bữa ăn tương đối đều đặn.', 'Ưu tiên thực phẩm tự nhiên, đa dạng.', 'Ăn sáng đầy đủ, ăn tối vừa phải.', 'Hạn chế ăn quá no hoặc sử dụng nhiều chất kích thích vào buổi tối.'], []),
+    ('4.3', 'Vận động phù hợp với thể trạng', 'van-dong', ['Đi bộ, Yoga trị liệu, khí công và dưỡng sinh là những hình thức vận động có thể được lựa chọn tùy theo tuổi tác và thể trạng.',
+                                                     'Không nhất thiết phải tập luyện cường độ cao. Điều quan trọng là duy trì vận động đều đặn, an toàn và phù hợp với khả năng của cơ thể.'], [], []),
+    ('4.4', 'Chăm sóc hệ tiêu hóa', 'la', ['Hệ tiêu hóa khỏe mạnh là nền tảng quan trọng của sức khỏe tổng thể.', 'Hãy tập thói quen:'],
+     ['Ăn chậm, nhai kỹ.', 'Bổ sung rau xanh và chất xơ.', 'Uống đủ nước.', 'Không nhịn đại tiện khi có nhu cầu.', 'Duy trì vận động nhẹ sau bữa ăn.'], []),
+    ('4.5', 'Điều hòa cảm xúc và giữ tâm an định', 'tho', ['Căng thẳng kéo dài có thể ảnh hưởng đến giấc ngủ, tiêu hóa và hệ thần kinh.', 'Mỗi ngày hãy dành thời gian cho:'],
+     ['Thiền định.', 'Thực hành hơi thở.', 'Đi bộ trong thiên nhiên.', 'Thư giãn thân thể.', 'Hạn chế những kích thích tinh thần không cần thiết.'], []),
+    ('4.6', 'Không chạy theo các phương pháp thải độc cực đoan', 'can', ['Gan, thận, phổi và hệ tiêu hóa vốn có những chức năng xử lý và đào thải tự nhiên.',
+     'Không có bằng chứng đáng tin cậy cho thấy các phương pháp nhịn ăn cực đoan, uống nước thải độc hoặc thanh lọc cấp tốc có thể làm sạch độc tố tích tụ trong cơ thể một cách thần kỳ.',
+     'Chăm sóc các cơ quan này bằng dinh dưỡng cân bằng, ngủ đủ, vận động và tránh các chất gây hại mới là hướng tiếp cận bền vững.'], [], []),
+]
+DH_5_DAN = 'Để dễ dàng ứng dụng, bạn có thể tham khảo lịch sinh hoạt sau:'
+DH_5 = [('5h30 – 6h30', 'Thức dậy, uống nước, vệ sinh cá nhân, vận động nhẹ'), ('6h30 – 7h30', 'Ăn sáng'), ('8h00 – 11h00', 'Làm việc, học tập'),
+        ('11h30 – 13h00', 'Ăn trưa, nghỉ ngơi'), ('13h00 – 17h00', 'Làm việc, vận động xen kẽ'), ('17h00 – 19h00', 'Đi bộ, Yoga hoặc dưỡng sinh'),
+        ('18h00 – 19h30', 'Ăn tối vừa phải'), ('19h30 – 21h00', 'Thư giãn, đọc sách, thiền định'), ('21h00 – 22h30', 'Chuẩn bị nghỉ ngơi, đi ngủ')]
+DH_5_LUU = 'Lịch trình này mang tính tham khảo, không phải quy định bắt buộc. Người làm việc theo ca, người cao tuổi hoặc người có bệnh lý nền cần điều chỉnh phù hợp với tình trạng sức khỏe.'
+DH_6 = ['Có một điều đáng suy ngẫm: Chúng ta thường dành rất nhiều thời gian để chăm lo công việc, gia đình và những mục tiêu bên ngoài, nhưng đôi khi lại quên lắng nghe chính cơ thể mình.',
+        'Chỉ khi mất ngủ kéo dài, đau nhức, tiêu hóa kém hoặc sức khỏe suy giảm, chúng ta mới bắt đầu quan tâm đến việc chăm sóc bản thân.',
+        'Dưỡng sinh không phải là chờ đến khi bệnh mới tìm cách phục hồi. Dưỡng sinh là quá trình chủ động nuôi dưỡng sức khỏe mỗi ngày.',
+        'Đồng hồ sinh học tạng phủ là một góc nhìn giúp chúng ta hiểu thêm về mối quan hệ giữa thời gian và sự vận hành của cơ thể. Nhưng điều quan trọng hơn cả không phải là cố gắng tuân thủ từng khung giờ một cách máy móc, mà là hình thành lối sống điều độ, phù hợp với thể trạng và hoàn cảnh của mình.']
+DH_6_THO = ['Ăn uống có chừng mực.', 'Vận động có điều độ.', 'Nghỉ ngơi có thời gian.', 'Hơi thở có tỉnh thức.', 'Tâm trí có an yên.']
+DH_6_KET = 'Đó chính là những nền tảng giản dị nhưng thiết thực của sức khỏe thuận tự nhiên.'
+DH_LOI_KET = 'Chăm sóc sức khỏe không chỉ là phương pháp, mà còn là một thái độ sống có hiểu biết, có trách nhiệm và có tỉnh thức với chính thân tâm mình.'
+DH_MUC = [('dong-ho-la-gi', 'Đồng hồ sinh học cơ thể là gì?'), ('muoi-hai-khung-gio', 'Bảng 12 khung giờ hoạt động tạng phủ theo Y học cổ truyền'),
+          ('giac-ngu', 'Vì sao giấc ngủ ban đêm quan trọng đối với sức khỏe?'), ('sau-nguyen-tac', 'Sáu nguyên tắc dưỡng sinh giúp điều hòa đồng hồ sinh học'),
+          ('lich-mot-ngay', 'Gợi ý lịch sinh hoạt dưỡng sinh trong một ngày'), ('ton-trong-co-the', 'Dưỡng sinh đúng nghĩa là hiểu và tôn trọng cơ thể')]
+DH_ANH = 'dong-ho-sinh-hoc-tang-phu'  # assets/img/{DH_ANH}-1080.jpg/.webp: hình chia sẻ, chụp từ dong_ho_svg() bằng anh-goc/dong-ho/chup.py
+
+
+def dong_ho_svg(logo='/assets/hoi-tho-tinh-thuc-160.png', lien_ket=True):
+    """Đồng hồ 12 thời thần: giờ Tý ở đỉnh, Ngọ ở đáy, đi theo chiều kim đồng hồ.
+    Màu ô đi từ tối (đêm, âm) sang sáng (ngày, dương), viền vàng thương hiệu."""
+    import math
+    R1, R2 = 178, 446
+    o = []
+    def diem(r, goc):
+        a = math.radians(goc)
+        return r * math.cos(a), r * math.sin(a)
+    def tron(v):
+        return f'{v:.1f}'
+    for i, (ma, chi, gio, kinh, thuong, goi_y, _) in enumerate(DH_GIO):
+        g0, g1, gm = -90 + i * 30 - 15, -90 + i * 30 + 15, -90 + i * 30
+        # sáng nhất ở giờ Ngọ (i=6), tối nhất ở giờ Tý (i=0)
+        t = (1 - math.cos(math.radians(i * 30))) / 2
+        mau = tuple(round(a + (b - a) * t) for a, b in zip((8, 20, 19), (34, 66, 55)))
+        x0, y0 = diem(R1, g0); x1, y1 = diem(R2, g0); x2, y2 = diem(R2, g1); x3, y3 = diem(R1, g1)
+        duong = (f'M{tron(x0)} {tron(y0)}L{tron(x1)} {tron(y1)}A{R2} {R2} 0 0 1 {tron(x2)} {tron(y2)}'
+                 f'L{tron(x3)} {tron(y3)}A{R1} {R1} 0 0 0 {tron(x0)} {tron(y0)}Z')
+        cx, cy = diem(318, gm)
+        dong = goi_y.split('|')
+        chu = (f'<text x="{tron(cx)}" y="{tron(cy - 50)}" class="dh-chi">GIỜ {chi.upper()}</text>'
+               f'<text x="{tron(cx)}" y="{tron(cy - 20)}" class="dh-gio">{gio.replace(" ", "")}</text>'
+               f'<text x="{tron(cx)}" y="{tron(cy + 14)}" class="dh-kinh">{kinh.replace("Kinh ", "")}</text>'
+               + (f'<text x="{tron(cx)}" y="{tron(cy + 36)}" class="dh-thuong">({thuong})</text>' if thuong else '')
+               + ''.join(f'<text x="{tron(cx)}" y="{tron(cy + (60 if thuong else 44) + k * 20)}" class="dh-goi">{d}</text>' for k, d in enumerate(dong)))
+        khoi = f'<path d="{duong}" fill="rgb{mau}" class="dh-o"/>{chu}'
+        o.append(f'<a href="#gio-{ma}" aria-label="Giờ {chi}, {gio}: {kinh}">{khoi}</a>' if lien_ket else f'<g>{khoi}</g>')
+    # vạch chia và số giờ ở ranh giới
+    vach = []
+    for i in range(12):
+        g = -90 + i * 30 - 15
+        x0, y0 = diem(R1, g); x1, y1 = diem(R2 + 14, g); xs, ys = diem(R2 + 30, g)
+        vach.append(f'<line x1="{tron(x0)}" y1="{tron(y0)}" x2="{tron(x1)}" y2="{tron(y1)}"/>')
+        vach.append(f'<text x="{tron(xs)}" y="{tron(ys + 7)}" class="dh-so">{(23 + 2 * i) % 24}h</text>')
+    return f'''<svg class="dh-svg" viewBox="-500 -500 1000 1000" role="img" aria-labelledby="dh-svg-ten" xmlns="http://www.w3.org/2000/svg">
+<title id="dh-svg-ten">Đồng hồ sinh học tạng phủ: 12 thời thần theo Tý Ngọ lưu chú, từ giờ Tý kinh Đởm đến giờ Hợi kinh Tam tiêu</title>
+<style>.dh-svg text{{text-anchor:middle;fill:#F4EDDF;font-family:"Be Vietnam Pro",system-ui,sans-serif}}
+.dh-chi{{font-size:13px;letter-spacing:.22em;fill:#E1B65B!important;font-weight:500}}
+.dh-gio{{font:600 27px "Cormorant Garamond",Georgia,serif;fill:#F3D386!important}}
+.dh-kinh{{font:600 30px "Cormorant Garamond",Georgia,serif!important}}
+.dh-thuong{{font-size:16px;fill:rgba(244,237,223,.75)!important}}
+.dh-goi{{font-size:14.5px;fill:rgba(244,237,223,.82)!important;font-style:italic}}
+.dh-so{{font:500 21px "Cormorant Garamond",Georgia,serif;fill:#E1B65B!important}}
+.dh-o{{stroke:rgba(225,182,91,.55);stroke-width:1.4;transition:filter .25s}}
+.dh-svg a:hover .dh-o,.dh-svg a:focus .dh-o{{filter:brightness(1.45)}}</style>
+<circle r="{R2 + 50}" fill="none" stroke="rgba(225,182,91,.35)" stroke-width="1"/>
+<circle r="{R2 + 6}" fill="none" stroke="#E1B65B" stroke-width="2"/>
+{''.join(o)}
+<g stroke="#E1B65B" stroke-width="2">{''.join(x for x in vach if x.startswith('<line'))}</g>
+{''.join(x for x in vach if x.startswith('<text'))}
+<circle r="{R1}" fill="#071011" stroke="#E1B65B" stroke-width="2"/>
+<circle r="{R1 - 12}" fill="none" stroke="rgba(225,182,91,.4)" stroke-width="1"/>
+<image href="{logo}" x="-46" y="-138" width="92" height="92"/>
+<text y="-14" style="font:600 23px 'Cormorant Garamond',Georgia,serif;letter-spacing:.14em;fill:#F3D386">ĐỒNG HỒ</text>
+<text y="16" style="font:600 23px 'Cormorant Garamond',Georgia,serif;letter-spacing:.14em;fill:#F3D386">SINH HỌC TẠNG PHỦ</text>
+<text y="48" style="font-size:13px;letter-spacing:.2em;fill:#E1B65B">TÝ NGỌ LƯU CHÚ</text>
+<text y="72" style="font-size:13px;fill:rgba(244,237,223,.7)">12 thời thần · 12 kinh mạch</text>
+<text y="112" style="font:italic 500 17px 'Cormorant Garamond',Georgia,serif;fill:rgba(244,237,223,.8)">Đêm ở trên · ngày ở dưới</text>
+</svg>'''
+
+
+def _dh_ds(ds):
+    return f'<ul class="ds dh-ds">{"".join(f"<li>{x}</li>" for x in ds)}</ul>' if ds else ''
+
+
+dong_ho_trang = f"""
+{chuong_dau('02', 'Nhân Y Đạo · Y Thuật', 'Đồng hồ sinh học cơ thể', 'Ăn uống có chừng mực · Nghỉ ngơi có thời gian', 'Hiểu giờ hoạt động tạng phủ để dưỡng sinh đúng cách', '../')}
+{nyd_nav('../', '02')}
+<article class="dh-bai">
+<section class="muc" id="loi-dan" style="padding-top:clamp(30px,4vw,60px)"><div class="khung tt-doc hien-dan">
+  <p class="so-muc"><b>·</b><i></i>Y Thuật · Dưỡng sinh</p>
+  {''.join(f'<p class="mo">{p}</p>' for p in DH_MO)}
+  <ol class="dh-muc">{''.join(f'<li><a href="#{m}"><span>{i}</span>{t}</a></li>' for i, (m, t) in enumerate(DH_MUC, 1))}</ol>
+</div></section>
+<section class="muc dai-phu" id="{DH_MUC[0][0]}"><div class="khung tt-doc">
+  {tieu_muc('01', 'Khái niệm', DH_MUC[0][1], lop='chu-vua', sen=False)}
+  <div class="hien-dan"><p>{DH_1_DAN}</p><p>Trong sinh lý học hiện đại, nhịp sinh học chi phối nhiều chức năng quan trọng như:</p>{_dh_ds(DH_1_DS)}
+  {''.join(f'<p>{p}</p>' for p in DH_1_SAU)}
+  <div class="cc-trich"><p>{DH_1_KET[1]}</p><cite>{DH_1_KET[0].rstrip(':').upper()}</cite></div></div>
+</div></section>
+<section class="muc" id="{DH_MUC[1][0]}"><div class="khung">
+  {tieu_muc('02', 'Tý Ngọ lưu chú', DH_MUC[1][1], 'Chạm vào từng ô trên đồng hồ để đọc lời giải thích.', lop='chu-vua', sen=False)}
+  <p class="tt-doc mo hien-dan" style="text-align:center">{DH_2_DAN}</p>
+  <figure class="dh-hinh hien-dan">{dong_ho_svg()}
+    <figcaption>Hình vẽ theo bảng trong bài · <a href="../assets/img/{DH_ANH}-1080.jpg" download>Tải hình để chia sẻ ↓</a></figcaption></figure>
+  <div class="dh-gio-luoi">{''.join(f'<div class="the dh-the hien-dan" id="gio-{m}"><span class="so">Giờ {c} · {g}</span><h3>{k}{f" ({th})" if th else (" (Tỳ)" if k == "Kinh Tỳ" else "")}</h3><p>{p}</p></div>' for m, c, g, k, th, _, p in DH_GIO)}</div>
+  <div class="tt-an-toan tt-doc hien-dan"><b>Lưu ý</b><p>{DH_2_LUU}</p></div>
+</div></section>
+<section class="muc dai-phu" id="{DH_MUC[2][0]}"><div class="khung tt-doc">
+  {tieu_muc('03', 'Giấc ngủ', DH_MUC[2][1], lop='chu-vua', sen=False)}
+  <div class="hien-dan">{''.join(f'<p>{p}</p>' for p in DH_3_MO)}
+  <p>Dưới góc nhìn khoa học hiện đại:</p>
+  <ul class="ds dh-ds">{''.join(f'<li><b>{t}:</b> {m}</li>' for t, m in DH_3_DS)}</ul>
+  {''.join(f'<p>{p}</p>' for p in DH_3_SAU)}</div>
+</div></section>
+<section class="muc" id="{DH_MUC[3][0]}"><div class="khung">
+  {tieu_muc('04', 'Ứng dụng', DH_MUC[3][1], lop='chu-vua', sen=False)}
+  <p class="tt-doc mo hien-dan" style="text-align:center">{DH_4_DAN}</p>
+  <div class="luoi luoi-2 dh-nt">{''.join(f'<div class="the hien-dan" id="nguyen-tac-{s[-1]}">{bt(b, "bt bt-the")}<span class="so">{s}</span><h3>{t}</h3>{"".join(f"<p>{p}</p>" for p in truoc)}{_dh_ds(ds)}{"".join(f"<p>{p}</p>" for p in sau)}</div>' for s, t, b, truoc, ds, sau in DH_4)}</div>
+</div></section>
+<section class="muc dai-phu" id="{DH_MUC[4][0]}"><div class="khung tt-doc">
+  {tieu_muc('05', 'Một ngày', DH_MUC[4][1], lop='chu-vua', sen=False)}
+  <div class="hien-dan"><p>{DH_5_DAN}</p>
+  <table class="dh-bang"><thead><tr><th scope="col">Thời gian</th><th scope="col">Hoạt động</th></tr></thead>
+  <tbody>{''.join(f'<tr><th scope="row">{g}</th><td>{v}</td></tr>' for g, v in DH_5)}</tbody></table>
+  <div class="tt-an-toan"><b>Tham khảo</b><p>{DH_5_LUU}</p></div></div>
+</div></section>
+<section class="muc" id="{DH_MUC[5][0]}"><div class="khung tt-doc">
+  {tieu_muc('06', 'Suy ngẫm', DH_MUC[5][1], lop='chu-vua', sen=False)}
+  <div class="hien-dan">{''.join(f'<p>{p}</p>' for p in DH_6)}
+  <div class="cc-trich dh-tho"><p>{'<br>'.join(DH_6_THO)}</p></div>
+  <p>{DH_6_KET}</p></div>
+  <div class="dh-ky hien-dan"><img src="../assets/hoi-tho-tinh-thuc-96.png" alt="" width="56" height="56" loading="lazy">
+    <b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</span><p>{DH_LOI_KET}</p></div>
+</div></section>
+</article>
+<section class="muc" style="padding-top:0"><div class="khung">
+  <div class="luoi luoi-2">
+    <a class="buoc-tiep hien-dan" href="../tinh-thuc/mot-ngay.html"><small>Không gian</small><b>Thực hành mỗi ngày →</b><span>Những việc nhỏ buổi sáng, trưa, tối để chủ động chăm sóc sức khỏe tại nhà.</span></a>
+    <a class="buoc-tiep hien-dan" href="../hoi-tho.html"><small>Không gian</small><b>Hơi thở tỉnh thức →</b><span>Trở về với hơi thở, trở về với sự sống đang hiện diện.</span></a>
+  </div>
+  <p class="tt-cam-ket-nho"><a href="y-thuat.html">← Về Y Thuật</a> · Nội dung mang tính chia sẻ, không thay thế chẩn đoán và điều trị y khoa.</p>
+</div></section>
+<script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@type': 'Article', 'headline': DH_TIEU_DE, 'inLanguage': 'vi',
+    'datePublished': '2026-12-08', 'image': f'{WEB}/assets/img/{DH_ANH}-1080.jpg',
+    'author': {'@type': 'Person', 'name': 'Nguyễn Quý Nhơn', 'alternateName': 'Đức Nghiêm Trí'},
+    'publisher': {'@type': 'Organization', 'name': 'Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt'},
+    'about': ['Đồng hồ sinh học', 'Tý Ngọ lưu chú', 'Y học cổ truyền', 'Dưỡng sinh']}, ensure_ascii=False)}</script>
+"""
+
 # ===== Dải phân cách giữa các phần (học bố cục chùa Hưng Long, tự vẽ lại, Thầy giao 06/12/2026) =====
 def phan_cach(cau):
     return (f'<div class="phan-cach" role="presentation"><span class="phan-cach__hoa" aria-hidden="true"><i></i><b></b>'
@@ -3776,6 +4005,7 @@ PAGES = [
     (CC_TEN, CC_TIEU_DE, CC_MO_TA, cau_chuyen, ''),
     (HT_TEN, 'Hơi thở tỉnh thức · Thở chánh niệm 1 phút · Đức Nghiêm Trí', 'Hơi thở tỉnh thức: ba bước Nhận biết, Quan sát, Hiện diện, bài thực hành 1–3 phút, lưu ý an toàn và cùng thở 1 phút.', hoi_tho_trang, ''),
     (YN_TEN, 'Ý nghĩa logo Thức tỉnh · Hoa hướng dương vàng · Đức Nghiêm Trí', 'Vì sao Đức Nghiêm Trí chọn hoa hướng dương vàng: hướng về ánh sáng, vươn lên từ sự sống, lan tỏa điều lành. Ba tầng ý nghĩa và lời nhắc mỗi ngày.', y_nghia_logo, ''),
+    (DH_TEN, DH_TIEU_DE + ' · Đức Nghiêm Trí', 'Đồng hồ sinh học tạng phủ theo Tý Ngọ lưu chú của Y học cổ truyền: 12 khung giờ, vì sao giấc ngủ ban đêm quan trọng, sáu nguyên tắc dưỡng sinh và lịch sinh hoạt một ngày.', dong_ho_trang, '../'),
     (GM_TEN, 'Giải mã Đức Nghiêm Trí · Đức – Nghiêm – Trí · Sức khỏe tỉnh thức Việt', 'Ý nghĩa pháp danh Đức Nghiêm Trí: Đức là gốc con người, Nghiêm là kỷ luật thanh tịnh, Trí là trí tuệ. Ba giá trị cần thực hành mỗi ngày.', giai_ma, ''),
     ('index.html', 'Đức Nghiêm Trí · Sức khỏe tỉnh thức Việt', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí): hơn 7 năm thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', home, ''),
     ('ve-nha.html', 'Về nhà · Đức Nghiêm Trí', 'Tám cánh cổng quay về ngôi nhà thân xác này: Bát chi Yoga, một phút thở và năm câu tự soi.', ve_nha, ''),
