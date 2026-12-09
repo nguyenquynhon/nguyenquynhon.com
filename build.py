@@ -201,8 +201,15 @@ CC_BT = {'dau-benh': 'nhiet-ke', 'ky-su': 'banh-rang', 'gioi-han': 'khien', 'kim
 # Không Gian mở bằng cửa Tỉnh thức; Về nhà và các trang Tỉnh thức nằm trong Không Gian.
 # Khóa trong MENU/PAGES vẫn là tên file cũ; địa chỉ thật trên web lấy theo DUONG bên dưới.
 # 05/12/2026: Thầy tách Pháp Lành khỏi Không gian thành mục đồng cấp → menu 5 mục.
-MENU = [('tinh-thuc.html', 'Không gian'), ('phap-lanh.html', 'Pháp Lành'), ('y-dao.html', 'Nhân Y Đạo'),
+# Nút nhạc nền: hình khóa Sol (Thầy duyệt 09/12/2026, thay ba cột trông như biểu đồ)
+KHOA_SOL = ('<svg class="khoa-sol" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M12.5 22.2c-.9.6-2.3.2-2.4-.9-.1-1 1.1-1.5 1.8-.9"/>'
+            '<path d="M12 21.5 11 3.5c-.1-1.6 1.4-2.6 2.3-1.4.9 1.3-.4 3.6-2.6 5.6-2.4 2.2-4 4-3.7 6.6.3 2.4 2.6 3.6 4.8 3.3 2.3-.3 3.6-2.2 3.2-4.1-.4-1.9-2.4-2.8-4-2.1-1.5.6-1.8 2.5-.7 3.4"/></svg>')
+# 09/12/2026: Thầy chọn phương án A (phản biện menu): tên menu theo nhu cầu khách, tên cũ thành dòng phụ (MENU_PHU).
+MENU = [('tinh-thuc.html', 'Về Quý Nhơn'), ('phap-lanh.html', 'Thực hành'), ('y-dao.html', 'Chăm sóc'),
         ('thuc-hanh.html', 'Học viện'), ('dong-hanh.html', 'Cộng đồng')]
+MENU_PHU = {'tinh-thuc.html': 'Không gian · triết lý, hành trình', 'phap-lanh.html': 'Pháp Lành · tự chăm sóc mỗi ngày',
+            'y-dao.html': 'Nhân Y Đạo · dịch vụ, kiến thức YHCT', 'thuc-hanh.html': 'Khóa học, đào tạo', 'dong-hanh.html': 'Hoạt động, nhật ký'}
 # Chân trang: lối vào các trang chính
 KHAM_PHA = [('tinh-thuc/mot-ngay.html', 'Thực hành mỗi ngày'), ('ve-nha.html', 'Con đường tỉnh thức'),
             ('thuc-hanh.html#san-pham', 'Sản phẩm dưỡng sinh'), ('dat-lich.html', 'Đặt lịch tư vấn / CSSK'),
@@ -213,19 +220,19 @@ KHAM_PHA = [('tinh-thuc/mot-ngay.html', 'Thực hành mỗi ngày'), ('ve-nha.ht
 DUONG = {
     'index.html': '',
     'tinh-thuc.html': 'khong-gian/',
-    've-nha.html': 'khong-gian/ve-nha/',
+    've-nha.html': 'phap-lanh/ve-nha/',
     'tinh-thuc/triet-ly.html': 'khong-gian/triet-ly/',
     'tinh-thuc/den-minh-tam.html': 'khong-gian/den-minh-tam/',
-    'tinh-thuc/mot-ngay.html': 'khong-gian/thuc-hanh/',
-    'bai-viet/tho-4-6.html': 'khong-gian/thuc-hanh/tho-4-6/',
-    'tinh-thuc/thu-vien.html': 'khong-gian/tri-thuc/',
+    'tinh-thuc/mot-ngay.html': 'phap-lanh/moi-ngay/',
+    'bai-viet/tho-4-6.html': 'phap-lanh/moi-ngay/tho-4-6/',
+    'tinh-thuc/thu-vien.html': 'nhan-y-dao/tri-thuc/',
     'tinh-thuc/loi-cam-ket.html': 'khong-gian/loi-cam-ket/',
-    'cham-soc.html': 'khong-gian/cham-soc-suc-khoe/',
+    'cham-soc.html': 'nhan-y-dao/cham-soc-suc-khoe/',
     'hanh-trinh.html': 'khong-gian/hanh-trinh/',
     'chung-nhan.html': 'khong-gian/chung-nhan/',
     'giai-ma.html': 'khong-gian/giai-ma-duc-nghiem-tri/',
     'y-nghia-logo.html': 'khong-gian/y-nghia-logo-thuc-tinh/',
-    'hoi-tho.html': 'khong-gian/hoi-tho-tinh-thuc/',
+    'hoi-tho.html': 'phap-lanh/hoi-tho-tinh-thuc/',
     'phap-lanh.html': 'phap-lanh/',
     'y-dao.html': 'nhan-y-dao/',
     'thuc-hanh.html': 'hoc-vien/',
@@ -244,14 +251,17 @@ for _c in ('nhan-dao', 'y-thuat', 'y-hanh', 'tu-duong', 'y-duc', 'nghien-cuu'):
     DUONG[f'y-dao/{_c}.html'] = f'nhan-y-dao/{_c}/'
 DUONG['y-dao/dong-ho-sinh-hoc.html'] = 'nhan-y-dao/y-thuat/dong-ho-sinh-hoc-tang-phu/'  # bài Thầy gửi 08/12/2026
 # Trang đã bỏ: chuyển hướng thẳng
-CHUYEN_THEM = {'khong-gian/cau-chuyen/': 'khong-gian/hanh-trinh/', 'bai-viet.html': 'khong-gian/tri-thuc/', 'dang-nhap.html': 'dang-ky/', 'dang-nhap/': 'dang-ky/',
+CHUYEN_THEM = {'khong-gian/cau-chuyen/': 'khong-gian/hanh-trinh/', 'bai-viet.html': 'nhan-y-dao/tri-thuc/',
+               # 09/12/2026 phương án A: trang chuyển sang cửa đúng nhu cầu, địa chỉ cũ tự chuyển
+               'khong-gian/ve-nha/': 'phap-lanh/ve-nha/', 'khong-gian/thuc-hanh/': 'phap-lanh/moi-ngay/', 'khong-gian/thuc-hanh/tho-4-6/': 'phap-lanh/moi-ngay/tho-4-6/',
+               'khong-gian/tri-thuc/': 'nhan-y-dao/tri-thuc/', 'khong-gian/cham-soc-suc-khoe/': 'nhan-y-dao/cham-soc-suc-khoe/', 'khong-gian/hoi-tho-tinh-thuc/': 'phap-lanh/hoi-tho-tinh-thuc/', 'dang-nhap.html': 'dang-ky/', 'dang-nhap/': 'dang-ky/',
                'khong-gian/phap-lanh/': 'phap-lanh/', '108-phap-lanh/': 'phap-lanh/', '108-phap-lanh.html': 'phap-lanh/'}
 # Tên ngắn cho breadcrumb (theo địa chỉ mới)
 TEN_DUONG = {
-    '': 'Trang chủ', 'khong-gian/': 'Không gian', 'khong-gian/ve-nha/': 'Về nhà', 'khong-gian/triet-ly/': 'Triết lý',
-    'khong-gian/den-minh-tam/': 'Đèn Minh Tâm', 'khong-gian/thuc-hanh/': 'Thực hành mỗi ngày', 'khong-gian/thuc-hanh/tho-4-6/': 'Thở 4–6',
-    'khong-gian/tri-thuc/': 'Tri thức sức khỏe', 'khong-gian/loi-cam-ket/': 'Lời cam kết', 'khong-gian/cham-soc-suc-khoe/': 'Chăm sóc sức khỏe',
-    'khong-gian/hanh-trinh/': 'Hành trình của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'khong-gian/giai-ma-duc-nghiem-tri/': 'Giải mã Đức Nghiêm Trí', 'khong-gian/y-nghia-logo-thuc-tinh/': 'Ý nghĩa logo Thức tỉnh', 'khong-gian/hoi-tho-tinh-thuc/': 'Hơi thở tỉnh thức', 'phap-lanh/': 'Pháp Lành', 'nhan-y-dao/': 'Nhân Y Đạo', 'hoc-vien/': 'Học viện', 'hoc-vien/yoga-tri-lieu-100h/': 'HLV Yoga trị liệu 100H', 'hoc-vien/xoa-bop-bam-huyet/': 'Xoa bóp bấm huyệt YHCT', 'cong-dong/': 'Cộng đồng',
+    '': 'Trang chủ', 'khong-gian/': 'Về Quý Nhơn', 'phap-lanh/ve-nha/': 'Về nhà', 'khong-gian/triet-ly/': 'Triết lý',
+    'khong-gian/den-minh-tam/': 'Đèn Minh Tâm', 'phap-lanh/moi-ngay/': 'Thực hành mỗi ngày', 'phap-lanh/moi-ngay/tho-4-6/': 'Thở 4–6',
+    'nhan-y-dao/tri-thuc/': 'Tri thức sức khỏe', 'khong-gian/loi-cam-ket/': 'Lời cam kết', 'nhan-y-dao/cham-soc-suc-khoe/': 'Dịch vụ chăm sóc',
+    'khong-gian/hanh-trinh/': 'Hành trình của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'khong-gian/giai-ma-duc-nghiem-tri/': 'Giải mã Đức Nghiêm Trí', 'khong-gian/y-nghia-logo-thuc-tinh/': 'Ý nghĩa logo Thức tỉnh', 'phap-lanh/hoi-tho-tinh-thuc/': 'Hơi thở tỉnh thức', 'phap-lanh/': 'Thực hành', 'nhan-y-dao/': 'Chăm sóc', 'hoc-vien/': 'Học viện', 'hoc-vien/yoga-tri-lieu-100h/': 'HLV Yoga trị liệu 100H', 'hoc-vien/xoa-bop-bam-huyet/': 'Xoa bóp bấm huyệt YHCT', 'cong-dong/': 'Cộng đồng',
     'cong-dong/bai': 'Hoạt động', 'dat-lich/': 'Đặt lịch', 'dang-ky/': 'Đăng ký thành viên', 'tim-kiem/': 'Tìm kiếm', 'quan-tri/': 'Quản trị',
     'nhan-y-dao/nhan-dao/': 'Nhân Đạo', 'nhan-y-dao/y-thuat/': 'Y Thuật', 'nhan-y-dao/y-hanh/': 'Y Hành', 'nhan-y-dao/tu-duong/': 'Tu Dưỡng',
     'nhan-y-dao/y-thuat/dong-ho-sinh-hoc-tang-phu/': 'Đồng hồ sinh học tạng phủ',
@@ -606,7 +616,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
     url = f"{WEB}/{d}"
     than = dien_alt(than)
     khu = khu_cua(ten)
-    menu = ''.join(f'<li><a href="{goc}{h}"{" aria-current=page" if h == khu else ""}>{t}</a></li>' for h, t in MENU)
+    menu = ''.join(f'<li><a href="{goc}{h}"{" aria-current=page" if h == khu else ""}>{t}<small>{MENU_PHU[h]}</small></a></li>' for h, t in MENU)
     kham_pha = ''.join(f'<li><a href="{goc}{h}">{t} <i>↗</i></a></li>' for h, t in KHAM_PHA)
     return doi_link(f'''<!doctype html>
 <html lang="vi">
@@ -644,7 +654,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
       <a class="nut-tron nut-tien" href="{goc}tim-kiem.html" aria-label="Tìm kiếm" title="Tìm kiếm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
       <a class="nut-tron nut-tien nut-tk" href="{goc}dang-ky.html" aria-label="Tài khoản · Đăng ký thành viên" title="Tài khoản · Đăng ký thành viên"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
       <a class="nut-cong-dong" href="{goc}dat-lich.html" title="Đặt lịch chăm sóc sức khỏe">Đặt lịch</a>
-      <button class="nut-tron nut-am" type="button" aria-pressed="false" aria-label="Bật âm thanh nền" data-am="{goc}assets/am-thanh/nen.mp3"><span></span><span></span><span></span><span></span></button>
+      <button class="nut-tron nut-am" type="button" aria-pressed="false" aria-label="Bật âm thanh nền" data-am="{goc}assets/am-thanh/nen.mp3">{KHOA_SOL}</button>
       <button class="nut-tron nut-menu" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </nav>
   </div>
@@ -1652,6 +1662,7 @@ TRUC = [
 ]
 TRUC_KHOA = ['index.html'] + [x[0] for x in TRUC]
 TRUC_TEN = {'index.html': 'Trang chủ', **{x[0]: x[1] for x in TRUC}}
+TRUC_TEN.update(dict(MENU))  # tên menu mới (09/12/2026)
 
 
 def truc_dx():
@@ -1693,9 +1704,9 @@ BAN_DO_NUT = [('tinh-thuc.html', 'mat-troi', 'Không gian', 'Bốn cánh cửa H
               ('dang-ky.html', 'tim', 'Thành viên', 'Đăng ký cùng học, cùng thực hành')]
 # Bản đồ kiểu tổ ong (Thầy 06/12/2026: học bố cục "Hệ thống Âm Nguyện", tự vẽ lại, ảnh lấy từ tranh bìa của từng khu,
 # cắt bằng anh-goc/to-ong/cat_o.py). Ô 1 nền vàng nổi bật; ô tâm là logo Hơi thở tỉnh thức. Vòng sơ đồ cũ (so_do_vong) để dành.
-TO_ONG = [('tinh-thuc.html', 'khong-gian', 'Không gian', 'Tỉnh thức', 'Người ngồi thiền bên đèn đá giữa núi rừng'),
-          ('phap-lanh.html', 'phap-lanh', 'Pháp Lành', '108 pháp', 'Người ngồi thiền trên đá bên hồ sương sớm'),
-          ('y-dao.html', 'nhan-y-dao', 'Nhân Y Đạo', 'Nhân · Y · Đạo', 'Sách Y học cổ truyền và hoa sen'),
+TO_ONG = [('tinh-thuc.html', 'khong-gian', 'Về Quý Nhơn', 'Không gian', 'Người ngồi thiền bên đèn đá giữa núi rừng'),
+          ('phap-lanh.html', 'phap-lanh', 'Thực hành', 'Pháp Lành', 'Người ngồi thiền trên đá bên hồ sương sớm'),
+          ('y-dao.html', 'nhan-y-dao', 'Chăm sóc', 'Nhân Y Đạo', 'Sách Y học cổ truyền và hoa sen'),
           ('thuc-hanh.html', 'hoc-vien', 'Học viện', 'Đào tạo', 'Người đọc sách bên hiên nhà gỗ'),
           ('dong-hanh.html', 'cong-dong', 'Cộng đồng', 'Hoạt động', 'Nhóm người ngồi thiền đón bình minh'),
           ('dang-ky.html', 'thanh-vien', 'Thành viên', 'Năm danh xưng', 'Hoa vàng tỏa sáng trên mặt nước')]
@@ -2352,6 +2363,28 @@ def nyd_con(c):
     return f'<li>{c}' + (' <span class="nhan">Chờ duyệt</span>' if c in NYD_CHO_DUYET else '') + '</li>'
 
 
+def loi_nhanh(so, nhan, tieu_de, phu, ds, id_=''):
+    """Khối lối vào nhanh dạng thẻ (dùng chung kiểu .kg-cua): ds = [(href, tên, một dòng, thuộc tính thêm)]."""
+    the = ''.join(f'<a class="kg-cua__the hien-dan" href="{h}"{f" {x}" if x else ""}><b>{t}</b><span>{m}</span></a>' for h, t, m, x in ds)
+    return (f'<section class="muc dai-phu kg-cua"{f" id={chr(34)}{id_}{chr(34)}" if id_ else ""}><div class="khung">'
+            f'{tieu_muc(so, nhan, tieu_de, phu, lop="chu-vua", sen=False)}<div class="kg-cua__luoi">{the}</div></div></section>')
+
+
+# Lối vào nhanh ở đầu cửa Thực hành và cửa Chăm sóc (09/12/2026)
+PL_BAT_DAU = loi_nhanh('', 'Thực hành', 'Bắt đầu từ việc nhỏ', 'Chọn một việc vừa sức hôm nay.', [
+    ('#', 'Thở cùng tôi 1 phút', 'Hít vào 4 giây, thở ra 6 giây, sáu nhịp.', 'data-mo-tho'),
+    ('ve-nha.html', 'Về nhà · 8 cánh cổng', 'Con đường tỉnh thức theo tám nhánh Yoga.', ''),
+    ('tinh-thuc/mot-ngay.html', 'Thực hành mỗi ngày', 'Việc nhỏ buổi sáng, trưa, tối và 7 ngày.', ''),
+    ('hoi-tho.html', 'Hơi thở tỉnh thức', 'Hiểu và thực hành hơi thở.', ''),
+    ('phap-lanh/108-loi-nguyen.html', '108 Lời nguyện', 'Mỗi ngày một lời nguyện lành.', ''),
+    ('phap-lanh/an-toan.html', 'An toàn khi thực hành', 'Khi nào nên dừng, khi nào cần gặp thầy thuốc.', '')], id_='bat-dau')
+NYD_CHAM_SOC = loi_nhanh('', 'Chăm sóc', 'Chăm sóc sức khỏe', 'Dịch vụ trực tiếp tại Quảng Ngãi và kiến thức Y học cổ truyền.', [
+    ('cham-soc.html', 'Dịch vụ chăm sóc', 'Xoa bóp, bấm huyệt, Yoga trị liệu, tư vấn.', ''),
+    ('dat-lich.html', 'Đặt lịch', 'Chọn dịch vụ, gửi qua Zalo, Quý Nhơn gọi lại.', ''),
+    ('thuc-hanh.html#san-pham', 'Sản phẩm dưỡng sinh', 'Thảo dược quen thuộc, làm thủ công.', ''),
+    ('tinh-thuc/thu-vien.html', 'Tri thức sức khỏe', 'Bài viết, tài liệu, học dần.', ''),
+    ('y-dao/dong-ho-sinh-hoc.html', 'Đồng hồ sinh học', 'Mười hai canh giờ của tạng phủ.', '')], id_='cham-soc-nhanh')
+
 NYD_O = [('#ba-nen-tang', 'Triết lý Nhân Y Đạo'), ('y-dao/y-thuat.html', 'Kiến thức & Chia sẻ'), ('y-dao/y-hanh.html', 'Thực hành & Ứng dụng'), ('dong-hanh.html', 'Hoạt động & Lan tỏa')]
 
 y_dao = f'''
@@ -2360,6 +2393,7 @@ y_dao = f'''
     them='<p class="bia-tranh__dan">Ấn nhân · Hành y · Dưỡng đạo. Con đường kết hợp giữa lòng nhân, tri thức y học và đạo sống tỉnh thức, hướng đến chăm sóc sức khỏe toàn diện, tự nhiên và bền vững.</p>'
          + '<ul class="bia-tranh__o4">' + ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NYD_O) + '</ul>'
          + '<div class="bia-tranh__ghi"><b>Giá trị của Nhân Y Đạo</b><ul class="bia-tranh__gt"><li>Lấy con người làm trung tâm.</li><li>Kết hợp y học cổ truyền và phương pháp tự nhiên.</li><li>Nuôi dưỡng thân – tâm – trí hài hòa, sống khỏe và có ý nghĩa.</li></ul></div>')}
+{NYD_CHAM_SOC}
 {nyd_nav('', 'tq')}
 <section class="muc" id="gioi-thieu"><div class="khung">
   <div class="hien-dan tt-doc" style="margin:0 auto">
@@ -2995,15 +3029,17 @@ HOI_VAI_TRO = ['Hôm nay cơ thể tôi đang nói điều gì?', 'Thói quen n�
 _VIEC_NHO = khung_le('''<div class="trich hien-dan"><blockquote>Dừng lại một phút. Hít vào 4 nhịp, thở ra 6 nhịp, sáu lần.</blockquote>
   <div class="nhom-nut" style="justify-content:center;margin-top:20px"><a href="#" class="nut" data-mo-tho>Thở cùng tôi 1 phút</a></div></div>''')
 # Các cửa của Không Gian (Thầy duyệt 04/12/2026: Tỉnh thức là cửa đầu tiên)
-KG_CUA = [('ve-nha.html', 'Về nhà', 'Tám cánh cổng, một phút thở, năm câu tự soi.'),
-          ('tinh-thuc/mot-ngay.html', 'Thực hành mỗi ngày', 'Việc nhỏ buổi sáng, trưa, tối.'),
-          ('tinh-thuc/thu-vien.html', 'Tri thức sức khỏe', 'Bài viết, tài liệu, học dần.'),
-          ('cham-soc.html', 'Chăm sóc sức khỏe', 'Dịch vụ, phương pháp, đặt lịch.'),
-          ('hanh-trinh.html', 'Hành trình của tôi', 'Hành trình của Nguyễn Quý Nhơn.')]
-KG_CUA_KHOI = f'''<section class="muc dai-phu kg-cua"><div class="khung">
-  {tieu_muc('KG', 'Không gian', 'Các cửa khác', 'Mỗi cửa một việc nhỏ để hiểu mình, chăm sóc mình.', lop='chu-vua', sen=False)}
-  <div class="kg-cua__luoi">{''.join((f'<a class="kg-cua__the hien-dan" href="{h}">' if h else '<div class="kg-cua__the kg-cua__the--cho hien-dan">') + f'<b>{t}</b><span>{m}</span>' + ('</a>' if h else '</div>') for h, t, m in KG_CUA)}</div>
-</div></section>'''
+# 09/12/2026 phương án A: cửa này chỉ còn câu chuyện, triết lý, biểu tượng của Quý Nhơn; thực hành sang Thực hành, dịch vụ sang Chăm sóc.
+KG_CUA = [('hanh-trinh.html', 'Hành trình của tôi', 'Hành trình của Nguyễn Quý Nhơn.'),
+          ('tinh-thuc/triet-ly.html', 'Triết lý', 'Sức khỏe Tỉnh thức Việt: ba lời, bốn trụ cột.'),
+          ('tinh-thuc/loi-cam-ket.html', 'Lời cam kết', 'Năm nguyên tắc khi chia sẻ và chăm sóc.'),
+          ('chung-nhan.html', 'Bằng cấp và chứng nhận', 'Giấy phép hành nghề, chứng nhận đào tạo.'),
+          ('tinh-thuc/den-minh-tam.html', 'Đèn Minh Tâm', 'Ý nghĩa ngọn đèn và cách thắp.'),
+          ('giai-ma.html', 'Giải mã Đức Nghiêm Trí', 'Ý nghĩa pháp danh và thương hiệu.')]
+
+
+KG_CUA_KHOI = loi_nhanh('KG', 'Về Quý Nhơn', 'Tìm hiểu thêm', 'Câu chuyện, triết lý và những điều Quý Nhơn giữ gìn.', [(h, t, m, '') for h, t, m in KG_CUA])
+
 
 tinh_thuc = f'''
 {bia_tranh('tinh-thuc', 'Tranh Hành Trình Tỉnh Thức: bốn cánh cửa Hiểu, Ngộ, Hành, Thức trên tảng đá giữa núi rừng buổi sớm, bên hoa sen và chuông xoay', 'Tỉnh Thức · Hành trình tỉnh thức',
@@ -3909,6 +3945,7 @@ phap_lanh = f'''
   <div class="pl-chips"><span class="pl-goi-y">Gợi ý tìm kiếm:</span>{''.join(pl_chip(t, '') for t in ['Đau lưng', 'Mất ngủ', 'Thư giãn', 'Dinh dưỡng', 'Thiền định', 'Đau cổ vai gáy', 'Căng thẳng', 'Mệt mỏi'])}</div>
   <p class="pl-ghi">Gợi ý hướng chăm sóc, không phải công cụ chẩn đoán. <a href="phap-lanh/an-toan.html">An toàn khi thực hành →</a></p>
 </section>
+{PL_BAT_DAU}
 <section class="pl-band pl-gt" id="gioi-thieu"><div class="khung pl-hep" style="text-align:center">
   <h2 class="pl-tieu"><i></i>108 Pháp Lành tu tập<i></i></h2>
   <p class="pl-gt__phu">108 thực hành nhỏ – Nuôi dưỡng thân khỏe, tâm an và trí sáng</p>
@@ -5384,6 +5421,7 @@ if __name__ == '__main__':
         if cu in ('index.html', 'cong-dong/bai.html') or cu.endswith('/'):
             if cu.endswith('/'):
                 dong.append(f'/{cu} /{moi} 301')
+                dong.append(f'/{cu[:-1]} /{moi} 301')
             continue
         dong.append(f'/{cu} /{moi} 301')
         dong.append(f'/{cu[:-5]} /{moi} 301')
