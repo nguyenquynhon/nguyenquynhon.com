@@ -6,25 +6,27 @@ from PIL import Image, ImageDraw
 GOC = pathlib.Path(__file__).parent
 RA = GOC.parent.parent / 'site' / 'assets' / 'img' / 'huyet'
 O = {'chinh-dien': (11, 11, 722, 711), 'nghieng': (739, 11, 1439, 711), 'dinh': (1455, 11, 2161, 711)}
+# Xen kẽ nữ / nam (Thầy 09/12). Đỉnh đầu dùng ảnh nữ vì thấy rõ đường ngôi giữa.
 DIEM = {
-    'bach-hoi': ('dinh', [(1809, 238)]),
-    'tu-than-thong': ('dinh', [(1809, 193), (1809, 282), (1764, 238), (1853, 238)]),
-    'toan-truc': ('chinh-dien', [(333, 276), (417, 274)]),
-    'ngu-yeu': ('chinh-dien', [(287, 262), (457, 261)]),
-    'tinh-minh': ('chinh-dien', [(335, 325), (414, 325)]),
-    'nghinh-huong': ('chinh-dien', [(336, 399), (411, 399)]),
-    'nhan-trung': ('chinh-dien', [(374, 414)]),
-    'thua-tuong': ('chinh-dien', [(374, 465)]),
-    'dau-duy': ('chinh-dien', [(242, 200), (522, 193)]),
-    'thai-duong': ('nghieng', [(1159, 307)]),
-    'thinh-cung': ('nghieng', [(1093, 375)]),
-    'e-phong': ('nghieng', [(996, 421)]),
+    'bach-hoi': ('nu', 'dinh', [(1858, 241)]),
+    'tu-than-thong': ('nu', 'dinh', [(1858, 212), (1858, 271), (1829, 241), (1887, 241)]),
+    'toan-truc': ('nam', 'chinh-dien', [(333, 276), (417, 274)]),
+    'ngu-yeu': ('nu', 'chinh-dien', [(291, 277), (441, 277)]),
+    'tinh-minh': ('nam', 'chinh-dien', [(335, 325), (414, 325)]),
+    'nghinh-huong': ('nu', 'chinh-dien', [(333, 423), (399, 423)]),
+    'nhan-trung': ('nam', 'chinh-dien', [(374, 414)]),
+    'thua-tuong': ('nu', 'chinh-dien', [(366, 484)]),
+    'dau-duy': ('nam', 'chinh-dien', [(242, 200), (522, 193)]),
+    'thai-duong': ('nu', 'nghieng', [(1182, 311)]),
+    'thinh-cung': ('nam', 'nghieng', [(1093, 375)]),
+    'e-phong': ('nu', 'nghieng', [(1027, 434)]),
 }
 RONG = 720
 
 
 def ve(slug, nguon):
-    khung, ds = DIEM[slug]
+    ai, khung, ds = DIEM[slug]
+    nguon = nguon[ai]
     x0, y0, x1, y1 = O[khung]
     k = RONG / (x1 - x0)
     im = nguon.crop(O[khung]).resize((RONG, round((y1 - y0) * k)), Image.LANCZOS).convert('RGBA')
@@ -41,7 +43,7 @@ def ve(slug, nguon):
 
 
 if __name__ == '__main__':
-    nguon = Image.open(GOC / 'nhan-vat-nam-goc.png').convert('RGB')
+    nguon = {ai: Image.open(GOC / f'nhan-vat-{ai}-goc.png').convert('RGB') for ai in ('nam', 'nu')}
     for s in DIEM:
         ve(s, nguon)
         print('đã chấm', s)
