@@ -1,0 +1,176 @@
+{
+  "id": "MD09",
+  "number": 9,
+  "dao": "minh-dau",
+  "slug": "thua-tuong",
+  "name_vi": "Thừa Tương",
+  "name_han": "承漿",
+  "name_han_gian_the": "承浆",
+  "pinyin": "chéngjiāng",
+  "code": "CV24",
+  "code_who": "CV24",
+  "meridian": "Nhâm mạch (CV)",
+  "theme": "Lời nói lành.",
+  "memory_line": "Lời chưa nói là của mình; lời đã nói là của người nghe.",
+  "name_meaning": {
+    "characters": [
+      {
+        "han": "承",
+        "am": "thừa",
+        "nghia": "đón, đỡ lấy"
+      },
+      {
+        "han": "漿",
+        "am": "tương",
+        "nghia": "chất lỏng sánh, nước dãi"
+      }
+    ],
+    "origin": "huyệt ở chỗ lõm dưới môi dưới, nơi nước dãi chảy xuống được \"đón\" lại.",
+    "symbolic": "chỗ ngay dưới miệng, nơi lời nói vừa ra; nhắc ta đỡ lấy lời mình trước khi trao đi.",
+    "interpretation_note": "Phần 'symbolic' là diễn giải sáng tạo [BT], không phải nghĩa từ nguyên."
+  },
+  "location": {
+    "description": "ở mặt, chỗ lõm ở giữa rãnh môi cằm.",
+    "how_to_find": "sờ dưới môi dưới, giữa cằm, thấy rãnh lõm ngang.",
+    "view": "chinh-dien",
+    "confusable": [
+      {
+        "code": "ST4",
+        "name_vi": "Địa Thương",
+        "note": "góc miệng"
+      },
+      {
+        "code": "CV23",
+        "name_vi": "Liêm Tuyền",
+        "note": "ở cổ"
+      }
+    ]
+  },
+  "indication": {
+    "tcm_properties": "",
+    "traditional_uses": [
+      "méo miệng",
+      "đau răng",
+      "chảy nước dãi",
+      "sưng nướu"
+    ]
+  },
+  "evidence_level": "truyen-thong",
+  "evidence": {
+    "summary": "chưa thấy nghiên cứu đáng tin về riêng huyệt này. Mức: rất thấp.",
+    "limits": "méo miệng đột ngột cần đi cấp cứu ngay để loại trừ đột quỵ; đau răng kéo dài cần nha sĩ."
+  },
+  "sensation": {
+    "region": "môi dưới, cơ cằm, hàm dưới.",
+    "observations": [
+      "cằm đang co lại hay thả lỏng, môi mím hay hé."
+    ],
+    "guide": "Chỉ ghi nhận, không phán xét, không cần cảm thấy điều gì đặc biệt."
+  },
+  "practice": {
+    "self_touch": true,
+    "method": "đặt đầu ngón trỏ vào rãnh, ấn nhẹ và xoa vòng nhỏ 30–60 giây.",
+    "steps": [
+      "đặt đầu ngón trỏ vào rãnh, ấn nhẹ và xoa vòng nhỏ 30–60 giây."
+    ],
+    "duration": "30–60 giây"
+  },
+  "safety": {
+    "level": "thuong",
+    "contraindications": [
+      "vết loét miệng, mụn rộp, mụn viêm ở môi cằm."
+    ],
+    "warnings": [
+      "méo miệng, nói khó, yếu một bên tay chân xuất hiện đột ngột (gọi 115)."
+    ],
+    "do_not_self": []
+  },
+  "contemplation": {
+    "topic": "Ba cửa của lời",
+    "posture": "ngồi, môi khép nhẹ, răng không cắn, lưỡi chạm nhẹ sau răng trên.",
+    "breath": "thở bằng mũi, tự nhiên.",
+    "attention": "chỗ lõm dưới môi dưới.",
+    "script": [
+      "Tôi để cằm mềm.",
+      "Tôi nhớ lại một câu mình đã nói hôm nay.",
+      "Tôi đặt câu ấy qua ba cửa.",
+      "Cửa thứ nhất: có thật không?",
+      "Cửa thứ hai: có giúp ích không?",
+      "Cửa thứ ba: có đúng lúc không?",
+      "Tôi không trách mình nếu câu ấy chưa qua được.",
+      "Tôi chỉ thấy.",
+      "Rồi tôi nghĩ đến một câu mình sắp nói với ai đó, và để nó đi qua ba cửa trước."
+    ],
+    "minutes": 4,
+    "closing": "thở ra chậm qua môi hé, thả lỏng hàm."
+  },
+  "reflection": {
+    "lesson": "lời nói tạo nghiệp nhanh nhất mà cũng dễ chăm sóc nhất.",
+    "message": "Đỡ lời trước khi trao."
+  },
+  "reflection_question": "Lời ta sắp nói có chân thật, có ích và đúng lúc không?",
+  "daily_action": {
+    "action": "nói một lời cảm ơn cụ thể với một người.",
+    "habit": "nói khi đang vội hay đang giận; mím môi, cắn chặt hàm khi căng thẳng.",
+    "self_observation": "câu nào hôm nay mình ước đã không nói?",
+    "evening_reminder": "Lời nào hôm nay tôi nói ra làm người khác nhẹ lòng?",
+    "kind_act": "Nói một lời cảm ơn có tên người, có việc cụ thể."
+  },
+  "flashcard": {
+    "front_question": "Thừa Tương CV24 ở đâu, tên nghĩa là gì?",
+    "back_answer": "Chỗ lõm giữa rãnh môi cằm. \"Đón lấy nước dãi\". Quán: lời nói lành qua ba cửa.",
+    "back_meaning": "Lời nói lành.",
+    "back_practice": "Nói một lời cảm ơn có tên người, có việc cụ thể."
+  },
+  "references": [
+    {
+      "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
+      "author": "WHO Regional Office for the Western Pacific",
+      "year": "2008",
+      "publisher": "WHO",
+      "url": "",
+      "used_for": "Vị trí, mã huyệt"
+    },
+    {
+      "title": "Grasping the Wind",
+      "author": "Ellis A., Wiseman N., Boss K.",
+      "year": "1989",
+      "publisher": "Paradigm Publications",
+      "url": "",
+      "used_for": "Nghĩa tên huyệt"
+    },
+    {
+      "title": "A Manual of Acupuncture",
+      "author": "Deadman P., Al-Khafaji M., Baker K.",
+      "year": "",
+      "publisher": "Journal of Chinese Medicine Publications",
+      "url": "",
+      "used_for": "Ứng dụng truyền thống, huyệt dễ nhầm"
+    },
+    {
+      "title": "Châm cứu (giáo trình)",
+      "author": "Khoa YHCT, Trường Đại học Y Hà Nội",
+      "year": "",
+      "publisher": "NXB Y học",
+      "url": "",
+      "used_for": "Tên Việt, định vị theo giáo trình VN (Thầy ghi ấn bản)"
+    }
+  ],
+  "image": {
+    "file": "",
+    "alt": "",
+    "credit": ""
+  },
+  "audio": {
+    "file": "",
+    "minutes": 0
+  },
+  "illustration_status": "chua-co",
+  "review_status": "draft",
+  "review": {
+    "reviewer": "",
+    "date": "",
+    "notes": "Bản nháp Claude soạn 09/12/2026; cần Thầy thẩm định trước khi Approved."
+  },
+  "updated": "2026-12-09"
+}

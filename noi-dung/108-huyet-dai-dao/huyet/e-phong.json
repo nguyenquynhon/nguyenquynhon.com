@@ -1,0 +1,186 @@
+{
+  "id": "MD11",
+  "number": 11,
+  "dao": "minh-dau",
+  "slug": "e-phong",
+  "name_vi": "Ế Phong",
+  "name_han": "翳風",
+  "name_han_gian_the": "翳风",
+  "pinyin": "yìfēng",
+  "code": "SJ17",
+  "code_who": "TE17",
+  "meridian": "Tam tiêu (TE/SJ)",
+  "theme": "Che gió mà không đóng cửa.",
+  "memory_line": "Biết chắn gió, không cần xây tường.",
+  "name_meaning": {
+    "characters": [
+      {
+        "han": "翳",
+        "am": "ế",
+        "nghia": "che, lọng che bằng lông chim"
+      },
+      {
+        "han": "風",
+        "am": "phong",
+        "nghia": "gió, cũng là \"phong tà\" trong YHCT"
+      }
+    ],
+    "origin": "huyệt nằm sau dái tai, được dái tai che; dùng cho các chứng do \"phong\" như méo miệng, ù tai.",
+    "symbolic": "một tấm che vừa đủ trước gió đời, mà không khép kín.",
+    "interpretation_note": "Phần 'symbolic' là diễn giải sáng tạo [BT], không phải nghĩa từ nguyên."
+  },
+  "location": {
+    "description": "ở vùng cổ trước, sau dái tai, chỗ lõm phía trước đầu dưới mỏm chũm. gần chỗ dây thần kinh mặt đi ra khỏi sọ và tuyến mang tai.",
+    "how_to_find": "ấn dái tai ra sau, đầu dái tai chạm vào chỗ lõm giữa mỏm chũm và góc hàm.",
+    "view": "nghieng",
+    "confusable": [
+      {
+        "code": "GB12",
+        "name_vi": "Hoàn Cốt",
+        "note": "sau dưới mỏm chũm"
+      },
+      {
+        "code": "TE16",
+        "name_vi": "Thiên Dũ",
+        "note": "thấp hơn"
+      }
+    ]
+  },
+  "indication": {
+    "tcm_properties": "",
+    "traditional_uses": [
+      "ù tai",
+      "nghe kém",
+      "méo miệng",
+      "sưng má",
+      "nấc"
+    ]
+  },
+  "evidence_level": "so-bo",
+  "evidence": {
+    "summary": "châm cứu cho liệt mặt ngoại biên có nhiều nghiên cứu nhưng chất lượng chưa cao; không đánh giá riêng day ấn huyệt này. Mức: thấp, cần thẩm định.",
+    "limits": "liệt mặt cần được bác sĩ khám sớm; tự day ấn không thay điều trị."
+  },
+  "sensation": {
+    "region": "sau dái tai, góc hàm, cổ bên.",
+    "observations": [
+      "hàm và cổ căng hay mềm khi xoay đầu; nhịp nuốt."
+    ],
+    "guide": "Chỉ ghi nhận, không phán xét, không cần cảm thấy điều gì đặc biệt."
+  },
+  "practice": {
+    "self_touch": true,
+    "method": "đầu ngón giữa đặt vào chỗ lõm, ấn rất nhẹ hướng về phía trước, giữ 3 hơi thở, thả; 3 lần mỗi bên. Không day mạnh, không cạo gió mạnh.",
+    "steps": [
+      "đầu ngón giữa đặt vào chỗ lõm, ấn rất nhẹ hướng về phía trước, giữ 3 hơi thở, thả;",
+      "3 lần mỗi bên.",
+      "Không day mạnh, không cạo gió mạnh."
+    ],
+    "duration": "3 lần mỗi bên, mỗi lần 3 hơi thở"
+  },
+  "safety": {
+    "level": "than-trong",
+    "contraindications": [
+      "có khối sưng, hạch sưng đau, sưng mang tai; tai đang viêm chảy dịch; vừa phẫu thuật vùng tai, hàm, cổ."
+    ],
+    "warnings": [
+      "méo miệng, nhắm mắt không kín xuất hiện đột ngột (gọi 115 để loại trừ đột quỵ, rồi khám liệt mặt sớm).",
+      "Không ấn mạnh vùng cổ trước, không ấn hai bên cổ cùng lúc."
+    ],
+    "do_not_self": []
+  },
+  "contemplation": {
+    "topic": "Tấm che trước gió",
+    "posture": "ngồi gần cửa sổ hoặc ngoài hiên có gió nhẹ; nếu không có, ngồi bình thường.",
+    "breath": "tự nhiên.",
+    "attention": "vùng sau dái tai, nơi cảm nhận làn gió hoặc không khí.",
+    "script": [
+      "Tôi cảm nhận không khí chạm sau tai.",
+      "Gió đến rồi đi, tôi không giữ được.",
+      "Tôi nghĩ đến những 'cơn gió' hôm nay: một lời chê, một tin nhắn làm phiền.",
+      "Tôi hỏi: gió nào tôi cần che?",
+      "Gió nào tôi có thể để thổi qua?",
+      "Tôi không cần đóng hết cửa.",
+      "Tôi chỉ cần một tấm che vừa đủ, như dái tai che chỗ lõm này."
+    ],
+    "minutes": 3,
+    "closing": "xoay đầu chậm sang hai bên mỗi bên một lần, rồi ngồi yên."
+  },
+  "reflection": {
+    "lesson": "giữ ranh giới lành giúp ta mở lòng mà không kiệt sức.",
+    "message": "Che vừa đủ, mở vừa đủ."
+  },
+  "reflection_question": "Ta đang để những cơn gió nào thổi lung lay mình, và ta cần che gió nào?",
+  "daily_action": {
+    "action": "tắt thông báo không cần trong hai giờ.",
+    "habit": "để gió lạnh, quạt thổi thẳng vào cổ, gáy khi ngủ.",
+    "self_observation": "tin nào hôm nay làm mình lung lay lâu nhất?",
+    "evening_reminder": "Hôm nay tôi đã nói \"không\" một cách nhẹ nhàng chưa?",
+    "kind_act": "Từ chối một việc không cần, bằng lời tử tế."
+  },
+  "flashcard": {
+    "front_question": "Ế Phong ở đâu, mã WHO là gì?",
+    "back_answer": "Sau dái tai, chỗ lõm trước đầu dưới mỏm chũm. Mã WHO TE17 (quen gọi SJ17). Chỉ ấn rất nhẹ. Quán: che gió mà không đóng cửa.",
+    "back_meaning": "Che gió mà không đóng cửa.",
+    "back_practice": "Từ chối một việc không cần, bằng lời tử tế."
+  },
+  "references": [
+    {
+      "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
+      "author": "WHO Regional Office for the Western Pacific",
+      "year": "2008",
+      "publisher": "WHO",
+      "url": "",
+      "used_for": "Vị trí, mã huyệt"
+    },
+    {
+      "title": "Grasping the Wind",
+      "author": "Ellis A., Wiseman N., Boss K.",
+      "year": "1989",
+      "publisher": "Paradigm Publications",
+      "url": "",
+      "used_for": "Nghĩa tên huyệt"
+    },
+    {
+      "title": "A Manual of Acupuncture",
+      "author": "Deadman P., Al-Khafaji M., Baker K.",
+      "year": "",
+      "publisher": "Journal of Chinese Medicine Publications",
+      "url": "",
+      "used_for": "Ứng dụng truyền thống, huyệt dễ nhầm"
+    },
+    {
+      "title": "Châm cứu (giáo trình)",
+      "author": "Khoa YHCT, Trường Đại học Y Hà Nội",
+      "year": "",
+      "publisher": "NXB Y học",
+      "url": "",
+      "used_for": "Tên Việt, định vị theo giáo trình VN (Thầy ghi ấn bản)"
+    },
+    {
+      "title": "Acupuncture for Bell's palsy",
+      "author": "Chen N. và cộng sự",
+      "year": "2010",
+      "publisher": "Cochrane Database of Systematic Reviews",
+      "url": "",
+      "used_for": "Bối cảnh bằng chứng (châm cứu nói chung)"
+    }
+  ],
+  "image": {
+    "file": "",
+    "alt": "",
+    "credit": ""
+  },
+  "audio": {
+    "file": "",
+    "minutes": 0
+  },
+  "illustration_status": "chua-co",
+  "review_status": "draft",
+  "review": {
+    "reviewer": "",
+    "date": "",
+    "notes": "Bản nháp Claude soạn 09/12/2026; cần Thầy thẩm định trước khi Approved."
+  },
+  "updated": "2026-12-09"
+}

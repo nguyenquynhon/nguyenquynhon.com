@@ -1,0 +1,167 @@
+{
+  "id": "MD06",
+  "number": 6,
+  "dao": "minh-dau",
+  "slug": "tinh-minh",
+  "name_vi": "Tình Minh",
+  "name_han": "睛明",
+  "name_han_gian_the": "睛明",
+  "pinyin": "jīngmíng",
+  "code": "BL1",
+  "code_who": "BL1",
+  "meridian": "Bàng quang (BL)",
+  "theme": "Nhìn rõ như nó vốn là.",
+  "memory_line": "Thấy rõ trước, đánh giá sau.",
+  "name_meaning": {
+    "characters": [
+      {
+        "han": "睛",
+        "am": "tình",
+        "nghia": "tròng mắt, con ngươi"
+      },
+      {
+        "han": "明",
+        "am": "minh",
+        "nghia": "sáng"
+      }
+    ],
+    "origin": "huyệt ở khóe mắt trong, được dùng cho các chứng về mắt, nên gọi \"làm sáng mắt\".",
+    "symbolic": "mắt sáng là thấy sự việc rõ ràng, không bị che.",
+    "interpretation_note": "Phần 'symbolic' là diễn giải sáng tạo [BT], không phải nghĩa từ nguyên."
+  },
+  "location": {
+    "description": "ở mặt, chỗ lõm giữa phía trên trong của khóe mắt trong và thành trong ổ mắt. sát nhãn cầu, túi lệ, mạch máu quanh ổ mắt. Châm Tình Minh là kỹ thuật dành cho thầy thuốc có đào tạo.",
+    "how_to_find": "Chỉ xem vị trí trên hình; không dùng ngón tay dò ấn.",
+    "view": "chinh-dien",
+    "confusable": [
+      {
+        "code": "BL2",
+        "name_vi": "Toản Trúc",
+        "note": "đầu trong chân mày, cao hơn"
+      }
+    ]
+  },
+  "indication": {
+    "tcm_properties": "",
+    "traditional_uses": [
+      "các chứng về mắt như đau mắt",
+      "chảy nước mắt",
+      "mỏi mắt"
+    ]
+  },
+  "evidence_level": "chua-ro",
+  "evidence": {
+    "summary": "chưa đủ để khuyên tự tác động. Mức: chưa rõ.",
+    "limits": "mọi bệnh mắt cần bác sĩ nhãn khoa."
+  },
+  "sensation": {
+    "region": "khóe mắt trong, sống mũi trên.",
+    "observations": [
+      "mắt khô hay ướt, nặng hay nhẹ, muốn chớp hay đứng yên. Quan sát bằng chú ý, không bằng ngón tay."
+    ],
+    "guide": "Chỉ ghi nhận, không phán xét, không cần cảm thấy điều gì đặc biệt."
+  },
+  "practice": {
+    "self_touch": false,
+    "method": "nhắm mắt, nghỉ mắt; nếu muốn, xoa hai lòng bàn tay cho ấm rồi úp nhẹ trước mắt, không đè.",
+    "steps": [],
+    "duration": ""
+  },
+  "safety": {
+    "level": "chi-quan-sat",
+    "contraindications": [
+      "Không tự day ấn trong mọi trường hợp; chỉ thầy thuốc có đào tạo mới tác động."
+    ],
+    "warnings": [
+      "đau mắt đỏ, nhìn mờ đột ngột, nhìn đôi, thấy chớp sáng hay \"màn đen\" che mắt."
+    ],
+    "do_not_self": [
+      "Không tự day ấn huyệt này. Không ấn lên nhãn cầu."
+    ]
+  },
+  "contemplation": {
+    "topic": "Nhìn mà không gắn nhãn",
+    "posture": "ngồi, mắt mở, nhìn xuống một vật đơn giản như chiếc lá hay cái chén.",
+    "breath": "tự nhiên.",
+    "attention": "việc thấy, tại khóe mắt trong.",
+    "script": [
+      "Tôi nhìn chiếc lá.",
+      "Tôi chỉ thấy màu, hình, những đường gân.",
+      "Khi trong đầu khởi lên chữ 'đẹp' hay 'xấu', tôi biết đó là nhãn mình dán vào.",
+      "Tôi để nhãn rơi đi, nhìn lại.",
+      "Rồi tôi nhắm mắt, nhớ đến một người tôi đang khó chịu.",
+      "Tôi thử thấy người ấy như tôi vừa thấy chiếc lá: chỉ là những điều đang có mặt, chưa vội gọi tên."
+    ],
+    "minutes": 3,
+    "closing": "mở mắt, nhìn xa ra cửa sổ vài hơi thở cho mắt nghỉ."
+  },
+  "reflection": {
+    "lesson": "phần lớn khổ đau đến từ cách ta nhìn, không chỉ từ điều ta thấy.",
+    "message": "Thấy rõ thì bớt khổ."
+  },
+  "reflection_question": "Ta đang nhìn sự việc như nó vốn là, hay qua thành kiến của mình?",
+  "daily_action": {
+    "action": "trước khi kết luận về ai, kể lại sự việc chỉ bằng điều đã thấy, chưa thêm nhận xét.",
+    "habit": "nhìn màn hình gần liên tục; cứ 20 phút nhìn xa khoảng 20 giây.",
+    "self_observation": "hôm nay mình đã dán nhãn cho ai?",
+    "evening_reminder": "Điều nào hôm nay tôi thấy khác đi khi nhìn lại?",
+    "kind_act": "Nói về một người bằng sự kiện, không bằng nhãn."
+  },
+  "flashcard": {
+    "front_question": "Có nên tự day ấn Tình Minh không?",
+    "back_answer": "Không. Huyệt sát nhãn cầu, chỉ thầy thuốc tác động. Người học chỉ quan sát và nghỉ mắt. Quán: nhìn rõ như nó vốn là.",
+    "back_meaning": "Nhìn rõ như nó vốn là.",
+    "back_practice": "Nói về một người bằng sự kiện, không bằng nhãn."
+  },
+  "references": [
+    {
+      "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
+      "author": "WHO Regional Office for the Western Pacific",
+      "year": "2008",
+      "publisher": "WHO",
+      "url": "",
+      "used_for": "Vị trí, mã huyệt"
+    },
+    {
+      "title": "Grasping the Wind",
+      "author": "Ellis A., Wiseman N., Boss K.",
+      "year": "1989",
+      "publisher": "Paradigm Publications",
+      "url": "",
+      "used_for": "Nghĩa tên huyệt"
+    },
+    {
+      "title": "A Manual of Acupuncture",
+      "author": "Deadman P., Al-Khafaji M., Baker K.",
+      "year": "",
+      "publisher": "Journal of Chinese Medicine Publications",
+      "url": "",
+      "used_for": "Ứng dụng truyền thống, huyệt dễ nhầm"
+    },
+    {
+      "title": "Châm cứu (giáo trình)",
+      "author": "Khoa YHCT, Trường Đại học Y Hà Nội",
+      "year": "",
+      "publisher": "NXB Y học",
+      "url": "",
+      "used_for": "Tên Việt, định vị theo giáo trình VN (Thầy ghi ấn bản)"
+    }
+  ],
+  "image": {
+    "file": "",
+    "alt": "",
+    "credit": ""
+  },
+  "audio": {
+    "file": "",
+    "minutes": 0
+  },
+  "illustration_status": "chua-co",
+  "review_status": "draft",
+  "review": {
+    "reviewer": "",
+    "date": "",
+    "notes": "Bản nháp Claude soạn 09/12/2026; cần Thầy thẩm định trước khi Approved."
+  },
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,169 @@
+{
+  "id": "MD04",
+  "number": 4,
+  "dao": "minh-dau",
+  "slug": "ngu-yeu",
+  "name_vi": "Ngư Yêu",
+  "name_han": "魚腰",
+  "name_han_gian_the": "鱼腰",
+  "pinyin": "yúyāo",
+  "code": "EX-HN4",
+  "code_who": "EX-HN4",
+  "meridian": "Huyệt ngoài kinh",
+  "theme": "Mềm như cá trong nước.",
+  "memory_line": "Mềm mà không mất hướng.",
+  "name_meaning": {
+    "characters": [
+      {
+        "han": "魚",
+        "am": "ngư",
+        "nghia": "cá"
+      },
+      {
+        "han": "腰",
+        "am": "yêu",
+        "nghia": "lưng, eo"
+      }
+    ],
+    "origin": "chân mày được ví như con cá, huyệt ở giữa thân cá, tức giữa chân mày.",
+    "symbolic": "cá bơi theo dòng, uốn mình mà vẫn tới nơi.",
+    "interpretation_note": "Phần 'symbolic' là diễn giải sáng tạo [BT], không phải nghĩa từ nguyên."
+  },
+  "location": {
+    "description": "giữa chân mày, thẳng trên đồng tử khi nhìn thẳng. (Không có trong WHO 2008; theo giáo trình châm cứu, cần thẩm định.)",
+    "how_to_find": "nhìn thẳng, kẻ đường thẳng từ đồng tử lên chân mày.",
+    "view": "chinh-dien",
+    "confusable": [
+      {
+        "code": "GB14",
+        "name_vi": "Dương Bạch",
+        "note": "cao hơn chân mày 1 thốn"
+      }
+    ]
+  },
+  "indication": {
+    "tcm_properties": "",
+    "traditional_uses": [
+      "đau vùng trên ổ mắt",
+      "mí mắt giật",
+      "mỏi mắt"
+    ]
+  },
+  "evidence_level": "truyen-thong",
+  "evidence": {
+    "summary": "chưa thấy nghiên cứu đáng tin về riêng huyệt này. Mức: rất thấp.",
+    "limits": "sụp mí, nhìn đôi, đau nhức quanh mắt kéo dài cần khám."
+  },
+  "sensation": {
+    "region": "chân mày, cơ vòng mắt phía trên, bờ trên ổ mắt.",
+    "observations": [
+      "chân mày đang nhướng, đang hạ, hay đứng yên."
+    ],
+    "guide": "Chỉ ghi nhận, không phán xét, không cần cảm thấy điều gì đặc biệt."
+  },
+  "practice": {
+    "self_touch": true,
+    "method": "ngón trỏ và giữa vuốt nhẹ chân mày từ trong ra ngoài, 10 lần; dừng ở giữa chân mày ấn nhẹ lên xương 3 hơi thở.",
+    "steps": [
+      "ngón trỏ và giữa vuốt nhẹ chân mày từ trong ra ngoài, 10 lần;",
+      "dừng ở giữa chân mày ấn nhẹ lên xương 3 hơi thở."
+    ],
+    "duration": "khoảng 1 phút"
+  },
+  "safety": {
+    "level": "than-trong",
+    "contraindications": [
+      "như Toản Trúc (mắt viêm, mới mổ mắt, kính áp tròng chưa tháo)."
+    ],
+    "warnings": [
+      "Chỉ ấn vào xương phía trên, không ấn xuống mí mắt."
+    ],
+    "do_not_self": []
+  },
+  "contemplation": {
+    "topic": "Cá theo dòng",
+    "posture": "đứng, hai chân rộng bằng vai, gối hơi chùng.",
+    "breath": "tự nhiên.",
+    "attention": "chân mày, rồi cả thân đang đứng.",
+    "script": [
+      "Tôi để chân mày thả lỏng.",
+      "Tôi đung đưa thân rất nhẹ sang trái, sang phải, như cá thả mình trong nước.",
+      "Bàn chân vẫn bám đất.",
+      "Tôi nhớ một việc gần đây không theo ý mình.",
+      "Tôi thử nghĩ: nếu tôi mềm hơn một chút, việc ấy sẽ khác thế nào?",
+      "Mềm không phải là bỏ cuộc.",
+      "Cá vẫn bơi, chỉ không chống lại nước."
+    ],
+    "minutes": 3,
+    "closing": "dừng đung đưa, đứng yên, cảm nhận bàn chân."
+  },
+  "reflection": {
+    "lesson": "cứng nhắc làm ta mệt; mềm mỏng giúp ta đi xa.",
+    "message": "Mềm để đi tiếp."
+  },
+  "reflection_question": "Ta đang bơi theo dòng, hay cố bơi ngược khi không cần?",
+  "daily_action": {
+    "action": "chọn một việc nhỏ chịu đổi kế hoạch mà không than.",
+    "habit": "ngồi một tư thế quá lâu; đứng dậy vươn mình mỗi giờ.",
+    "self_observation": "lúc nào trong ngày mình thấy cứng người nhất?",
+    "evening_reminder": "Hôm nay tôi đã mềm với ai, và cứng với ai?",
+    "kind_act": "Nhường một bước trong một chuyện nhỏ."
+  },
+  "flashcard": {
+    "front_question": "Ngư Yêu nằm ở đâu, khác Dương Bạch thế nào?",
+    "back_answer": "Giữa chân mày, thẳng trên đồng tử. Dương Bạch cao hơn chân mày 1 thốn. Quán: mềm như cá.",
+    "back_meaning": "Mềm như cá trong nước.",
+    "back_practice": "Nhường một bước trong một chuyện nhỏ."
+  },
+  "references": [
+    {
+      "title": "A Proposed Standard International Acupuncture Nomenclature",
+      "author": "WHO",
+      "year": "1991",
+      "publisher": "WHO, Geneva",
+      "url": "",
+      "used_for": "Mã huyệt ngoài kinh"
+    },
+    {
+      "title": "Grasping the Wind",
+      "author": "Ellis A., Wiseman N., Boss K.",
+      "year": "1989",
+      "publisher": "Paradigm Publications",
+      "url": "",
+      "used_for": "Nghĩa tên huyệt"
+    },
+    {
+      "title": "A Manual of Acupuncture",
+      "author": "Deadman P., Al-Khafaji M., Baker K.",
+      "year": "",
+      "publisher": "Journal of Chinese Medicine Publications",
+      "url": "",
+      "used_for": "Ứng dụng truyền thống, huyệt dễ nhầm"
+    },
+    {
+      "title": "Châm cứu (giáo trình)",
+      "author": "Khoa YHCT, Trường Đại học Y Hà Nội",
+      "year": "",
+      "publisher": "NXB Y học",
+      "url": "",
+      "used_for": "Tên Việt, định vị theo giáo trình VN (Thầy ghi ấn bản)"
+    }
+  ],
+  "image": {
+    "file": "",
+    "alt": "",
+    "credit": ""
+  },
+  "audio": {
+    "file": "",
+    "minutes": 0
+  },
+  "illustration_status": "chua-co",
+  "review_status": "draft",
+  "review": {
+    "reviewer": "",
+    "date": "",
+    "notes": "Bản nháp Claude soạn 09/12/2026; cần Thầy thẩm định trước khi Approved."
+  },
+  "updated": "2026-12-09"
+}
