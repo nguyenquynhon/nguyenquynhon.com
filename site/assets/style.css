@@ -35,7 +35,8 @@ p{margin:0 0 1em}
 .cho{background:rgba(243,211,134,.08);border:1px dashed rgba(243,211,134,.4);border-radius:4px;padding:8px 12px;font-style:italic;color:var(--vang-2)}
 
 /* nền hoa văn mờ cho các dải */
-.hoa-van{background-image:url(hoa-van-huong-duong-mo.png);background-size:220px 164px}
+/* Hoa chìm nền: đã gỡ (Thầy 09/12/2026). Giữ lớp .hoa-van rỗng. */
+.hoa-van{background-image:none}
 
 /* ===== Nút ===== */
 .nut{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:12px 24px;border-radius:999px;border:1px solid transparent;
@@ -700,9 +701,7 @@ a.the:hover{border-color:var(--soi-vang);transform:translateY(-3px);color:var(--
 /* ===== Màn chuyển chương (mục 02 Không gian · Minh Tâm), 03/12/2026 ===== */
 .chuong{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(90px,10vw,130px) 20px clamp(120px,14vw,170px);overflow:hidden;
   background:radial-gradient(ellipse 60% 45% at 50% 52%,rgba(39,56,43,.55),transparent 70%),linear-gradient(180deg,#071011,#0E1C18 22%,#0E1C18 78%,#071011)}
-.chuong::before{content:"";position:absolute;inset:-60px 0;pointer-events:none;opacity:.06;
-  background-image:url(hoa-van-huong-duong.png);
-  background-size:220px 164px;transform:translateY(calc(var(--troi,0) * 60px));-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+/* hoa chìm màn chương: đã gỡ (Thầy 09/12/2026) */
 .chuong::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 50%,transparent 40%,rgba(5,10,9,.85))}
 .chuong>*{position:relative;z-index:1}
 .chuong__dan{position:absolute;top:clamp(26px,4vw,48px);left:0;right:0;margin:0;font:italic 400 clamp(20px,2.4vw,30px)/1.3 var(--serif);color:var(--chu);opacity:.92;padding:0 20px}
@@ -1011,8 +1010,7 @@ a.the:hover{border-color:var(--soi-vang);transform:translateY(-3px);color:var(--
 
 /* ===== Chân trang gọn (03/12/2026) ===== */
 .chan2{position:relative;overflow:hidden;padding:clamp(56px,7vw,90px) 0 calc(36px + env(safe-area-inset-bottom));border-top:1px solid rgba(225,182,91,.16);background:linear-gradient(180deg,#0B1716,#102421 55%,#0E1F1C)}
-.chan2::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;
-  background-image:url(hoa-van-huong-duong.png);background-size:220px}
+/* hoa chìm chân trang: đã gỡ (Thầy 09/12/2026) */
 .chan2 .khung{position:relative}
 .chan2__cau{margin:0 0 clamp(36px,5vw,56px);text-align:center;font:italic 400 clamp(20px,2.2vw,26px)/1.5 var(--serif);color:rgba(244,237,223,.72)}
 .chan2__luoi{display:grid;grid-template-columns:1.3fr 1.3fr 1fr;gap:clamp(36px,5vw,64px)}
