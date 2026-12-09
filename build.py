@@ -615,7 +615,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{tieu_de}</title>
 <meta name="description" content="{mo_ta}">
-{'<meta name="robots" content="noindex, nofollow">' if ten in ('quan-tri.html', 'tim-kiem.html') or ten in CHO_HOAN_THIEN else ''}
+{'<meta name="robots" content="noindex, nofollow">' if ten in ('quan-tri.html', 'tim-kiem.html') or ten in CHO_HOAN_THIEN or ten in NOINDEX_THEM else ''}
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{'website' if ten == 'index.html' else 'article'}">
 <meta property="og:site_name" content="Đức Nghiêm Trí">
@@ -630,7 +630,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
 <link rel="icon" href="{goc}assets/favicon.png">
 <link rel="apple-touch-icon" href="{goc}assets/apple-touch-icon.png">
 {FONTS}
-<link rel="stylesheet" href="{goc}assets/style.css">
+<link rel="stylesheet" href="{goc}assets/style.css">{LN_CSS if ten in LN_TEN else ''}
 </head>
 <body{' class="pl-trang"' if ten.startswith('phap-lanh') else ' class="pl-trang hv-trang"' if ten == 'thuc-hanh.html' else ''}>
 <header class="dau{'' if ten == 'index.html' else ' luon-nen'}">
@@ -3410,7 +3410,7 @@ def pl_luoi_nhom(goc):
 
 
 def pl_nav(goc, dang=''):
-    ds = [('phap-lanh.html', 'Trang chủ Pháp Lành'), ('phap-lanh/tim.html', 'Tìm theo nhu cầu'), ('phap-lanh.html#tam-loi', 'Tám lối'), ('phap-lanh.html#chin-nhom', 'Chín nhóm'), ('phap-lanh/lo-trinh.html', 'Bản đồ hành trình'), ('phap-lanh/108-huyet.html', '108 Huyệt'), ('phap-lanh/an-toan.html', 'An toàn')]
+    ds = [('phap-lanh.html', 'Trang chủ Pháp Lành'), ('phap-lanh/tim.html', 'Tìm theo nhu cầu'), ('phap-lanh.html#tam-loi', 'Tám lối'), ('phap-lanh.html#chin-nhom', 'Chín nhóm'), ('phap-lanh/lo-trinh.html', 'Bản đồ hành trình'), ('phap-lanh/108-loi-nguyen.html', '108 Lời nguyện'), ('phap-lanh/108-huyet.html', '108 Huyệt'), ('phap-lanh/an-toan.html', 'An toàn')]
     return '<nav class="pl-nav" aria-label="Thế giới Pháp Lành"><div class="khung">' + ''.join(
         f'<a href="{goc}{h}"{" aria-current=page" if h == dang else ""}>{t}</a>' for h, t in ds) + '</div></nav>'
 
@@ -4903,6 +4903,404 @@ def chen_phan_cach(ten, than):
             raise SystemExit(f'Không tìm thấy chỗ chèn dải phân cách: {ten} · {dau}')
     return than
 
+
+# ===== 108 LỜI NGUYỆN TỈNH THỨC (Thầy giao 09/12/2026): phân hệ trong Pháp Lành =====
+# Nội dung nằm ở noi-dung/108-loi-nguyen/ (khung.json + loi-nguyen.json), chữ nguyên văn Thầy gửi.
+# Sửa chữ trong JSON rồi chạy python3 build.py. Dữ liệu cá nhân (đọc, nghe, thực hành, yêu thích, nhật ký)
+# chỉ lưu trên máy người dùng bằng IndexedDB (site/assets/loi-nguyen.js), không gửi lên máy chủ.
+import os as _os_ln
+import html as _html_ln
+import unicodedata as _ud_ln
+
+LN_DIR = pathlib.Path(__file__).parent / 'noi-dung' / '108-loi-nguyen'
+LN_XEM_THU = _os_ln.environ.get('NQN_XEM_THU') == '1'
+LN_GOC = 'phap-lanh/108-loi-nguyen/'
+LN_KHUNG = json.loads((LN_DIR / 'khung.json').read_text(encoding='utf-8'))
+LN_DS = json.loads((LN_DIR / 'loi-nguyen.json').read_text(encoding='utf-8'))['loi_nguyen']
+LN_CHUONG = {c['id']: c for c in LN_KHUNG['chuong']}
+LN_NHOM = {g['id']: dict(g, chuong=c['id']) for c in LN_KHUNG['chuong'] for g in c['nhom']}
+LN_HC = {h['id']: h['name'] for h in LN_KHUNG['hoan_canh']}
+# Nhãn hoàn cảnh là đề xuất: chỉ hiện trên web khi Thầy duyệt (khung.json "hoan_canh_da_duyet": true) hoặc khi xem thử trên máy.
+LN_HC_HIEN = bool(LN_KHUNG.get('hoan_canh_da_duyet')) or LN_XEM_THU
+LN_THIEU_MAU = re.compile(r'Đang biên soạn|\[|\]|TODO|lorem|xxx|\?\?|…{2,}', re.I)
+
+
+def ln_kiem_tra():
+    """Cổng kiểm tra dữ liệu: sai là dừng build, không sinh trang hỏng."""
+    loi = []
+    if len(LN_DS) != 108:
+        loi.append(f'cần 108 bản ghi, đang có {len(LN_DS)}')
+    if len(LN_KHUNG['chuong']) != 3 or len(LN_NHOM) != 9:
+        loi.append('khung phải có 3 chương, 9 nhóm')
+    id_, slug_, loi_nguyen_ = set(), set(), {}
+    for i, r in enumerate(LN_DS, 1):
+        n = r.get('number')
+        if n != i:
+            loi.append(f'bản ghi thứ {i} có number={n} (sai thứ tự)')
+        if r.get('id') != f'LN{i:03d}':
+            loi.append(f'số {i}: id phải là LN{i:03d}, đang là {r.get("id")}')
+        if r.get('id') in id_:
+            loi.append(f'trùng id {r.get("id")}')
+        id_.add(r.get('id'))
+        s = r.get('slug') or ''
+        if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', s):
+            loi.append(f'số {i}: slug "{s}" chỉ được có chữ thường không dấu, số và gạch nối')
+        if s in slug_:
+            loi.append(f'trùng slug {s}')
+        slug_.add(s)
+        c_dung = ('than', 'tam', 'tri')[(i - 1) // 36]
+        g_dung = f'{c_dung}-{(i - 1) % 36 // 12 + 1}'
+        if r.get('chapter') != c_dung or r.get('group') != g_dung:
+            loi.append(f'số {i}: phải thuộc {c_dung}/{g_dung}, đang ghi {r.get("chapter")}/{r.get("group")}')
+        for h in r.get('situations', []):
+            if h not in LN_HC:
+                loi.append(f'số {i}: hoàn cảnh lạ "{h}"')
+        for k in ('voice', 'nature'):
+            f = (r.get('audio') or {}).get(k, '')
+            if f and not re.fullmatch(r'am-thanh/loi-nguyen/[a-z0-9-]+\.(mp3|m4a|ogg)', f):
+                loi.append(f'số {i}: đường dẫn audio.{k} "{f}" phải dạng am-thanh/loi-nguyen/ten-file.mp3')
+        if r.get('published'):
+            for k in ('title', 'prayer', 'practice'):
+                if not (r.get(k) or '').strip():
+                    loi.append(f'số {i} đã bật published nhưng thiếu {k}')
+            for k in ('title', 'label', 'prayer', 'reflection', 'practice'):
+                if LN_THIEU_MAU.search(r.get(k) or ''):
+                    loi.append(f'số {i}: trường {k} còn chữ mẫu / chỗ trống, chưa được đăng')
+            p = (r.get('prayer') or '').strip()
+            if p and p in loi_nguyen_:
+                loi.append(f'số {i}: nội dung lời nguyện trùng số {loi_nguyen_[p]}')
+            loi_nguyen_[p] = i
+    if loi:
+        raise SystemExit('108 Lời nguyện, dữ liệu chưa đúng:\n  - ' + '\n  - '.join(loi))
+
+
+ln_kiem_tra()
+LN_HIEN = [r for r in LN_DS if r.get('published')]  # chỉ bản ghi đã đăng mới có trang riêng
+
+
+def ln_audio(r):
+    """Chỉ nhận file audio có thật trong site/assets/; chưa có file thì coi như chưa có audio."""
+    ra = {}
+    for k in ('voice', 'nature'):
+        f = (r.get('audio') or {}).get(k, '')
+        if f and (SITE / 'assets' / f).is_file():
+            ra[k] = '/assets/' + f
+    return ra
+
+
+def ln_e(x):
+    return _html_ln.escape(x or '', quote=True)
+
+
+def ln_bo_dau(x):
+    x = (x or '').replace('đ', 'd').replace('Đ', 'D')
+    return ''.join(c for c in _ud_ln.normalize('NFD', x) if _ud_ln.category(c) != 'Mn').lower()
+
+
+def ln_url(r):
+    return f"/{LN_GOC}{r['slug']}/"
+
+
+def ln_hc_cua(r):
+    return [h for h in r.get('situations', []) if h in LN_HC] if LN_HC_HIEN else []
+
+
+DUONG['phap-lanh/108-loi-nguyen.html'] = LN_GOC
+TEN_DUONG[LN_GOC] = '108 Lời nguyện'
+for _k, _t in (('thu-vien', 'Thư viện 108'), ('nhat-ky', 'Nhật ký và hành trình')):
+    DUONG[f'phap-lanh/108-loi-nguyen/{_k}.html'] = f'{LN_GOC}{_k}/'
+    TEN_DUONG[f'{LN_GOC}{_k}/'] = _t
+for _r in LN_HIEN:
+    DUONG[f"phap-lanh/108-loi-nguyen/{_r['slug']}.html"] = f"{LN_GOC}{_r['slug']}/"
+    TEN_DUONG[f"{LN_GOC}{_r['slug']}/"] = f"Lời nguyện {_r['number']:03d}"
+# Nhật ký là trang riêng tư trên máy: không lập chỉ mục. Khi chưa có bản ghi nào đăng thì cả phân hệ chưa lập chỉ mục.
+KHONG_CHI_MUC.add('phap-lanh/108-loi-nguyen/nhat-ky.html')
+NOINDEX_THEM = {'phap-lanh/108-loi-nguyen/nhat-ky.html'}
+if not LN_HIEN:
+    CHO_HOAN_THIEN |= {'phap-lanh/108-loi-nguyen.html', 'phap-lanh/108-loi-nguyen/thu-vien.html'}
+    KHONG_CHI_MUC |= CHO_HOAN_THIEN
+ANH_OG['phap-lanh/108-loi-nguyen.html'] = 'phap-lanh/loi-tinh-thuc.jpg'
+ANH_OG['phap-lanh/108-loi-nguyen/thu-vien.html'] = 'phap-lanh/loi-tinh-thuc.jpg'
+for _r in LN_HIEN:
+    ANH_OG[f"phap-lanh/108-loi-nguyen/{_r['slug']}.html"] = 'phap-lanh/loi-tinh-thuc.jpg'
+HAT_NGAN['108 Lời nguyện'] = ('hat', 'Lời nguyện')
+
+
+def ln_du_lieu():
+    """Dữ liệu gọn cho trình duyệt (chỉ bản đã đăng): trang chủ phân hệ và trang nhật ký tải khi cần."""
+    return {'nhom': {k: v['name'] for k, v in LN_NHOM.items()}, 'hc': LN_HC if LN_HC_HIEN else {},
+            'ds': [{'id': r['id'], 'n': r['number'], 'u': ln_url(r), 't': r['title'], 'l': r.get('label', ''), 'c': r['chapter'],
+                    'g': r['group'], 'p': r['prayer'], 'h': r['practice'], 'hc': ln_hc_cua(r)} for r in LN_HIEN]}
+
+
+LN_CSS = '<link rel="stylesheet" href="/assets/loi-nguyen.css">'
+LN_JS = '<script src="/assets/loi-nguyen.js" defer></script>'
+
+
+def ln_nav():
+    ds = [('/phap-lanh/108-loi-nguyen/', 'Tổng quan'), ('/phap-lanh/108-loi-nguyen/#hom-nay', 'Hôm nay'),
+          ('/phap-lanh/108-loi-nguyen/thu-vien/', 'Thư viện 108'), ('/phap-lanh/108-loi-nguyen/nhat-ky/', 'Nhật ký')]
+    return '<nav class="ln-nav" aria-label="108 Lời nguyện"><div class="khung">' + ''.join(f'<a href="{h}">{t}</a>' for h, t in ds) + '</div></nav>'
+
+
+def ln_the(r, nho=False):
+    """Thẻ lời nguyện trong thư viện (máy chủ sinh sẵn, JS chỉ lọc)."""
+    g = LN_NHOM[r['group']]
+    tim = ln_bo_dau(' '.join([str(r['number']), r['title'], r.get('label', ''), r['prayer'], r['practice'], ' '.join(r.get('tags', [])),
+                              g['name'], LN_CHUONG[r['chapter']]['name'], ' '.join(LN_HC[h] for h in ln_hc_cua(r))]))
+    return (f'<li class="ln-the" data-id="{r["id"]}" data-c="{r["chapter"]}" data-g="{r["group"]}" data-hc="{" ".join(ln_hc_cua(r))}" data-tim="{ln_e(tim)}">'
+            f'<a href="{ln_url(r)}"><span class="ln-the__so">{r["number"]:02d}</span>'
+            f'<span class="ln-the__than"><small>{ln_e(r.get("label") or g["name"])}</small><b>{ln_e(r["title"])}</b>'
+            + ('' if nho else f'<span class="ln-the__trich">{ln_e(r["prayer"])}</span>')
+            + '</span><i class="ln-dau" aria-hidden="true"></i></a></li>')
+
+
+def ln_loi_ket():
+    k = LN_KHUNG['loi_ket']
+    return (f'<section class="pl-band ln-ket" id="nguyen-tro-ve" aria-labelledby="ln-ket-tieu"><div class="khung pl-hep">'
+            f'<p class="nho" style="text-align:center">Lời nguyện khép lại</p><h2 class="ln-ket__tieu" id="ln-ket-tieu">{ln_e(k["title"])}</h2>'
+            + ''.join(f'<p>{ln_e(x)}</p>' for x in k['doan'])
+            + '<p class="ln-ket__bon">' + '<br>'.join(ln_e(x) for x in k['ket']) + '</p>'
+            + f'<p class="ln-ket__ky">{ln_e(k["ky"])}</p></div></section>')
+
+
+def ln_hc_khoi(lien_ket=True):
+    if not LN_HC_HIEN:
+        return '<p class="pl-ghi giua">Nhãn hoàn cảnh cho 108 lời nguyện đang chờ duyệt. Trong lúc chờ, bạn tìm bằng ô tìm kiếm trong Thư viện 108.</p>'
+    dem = {h: sum(1 for r in LN_HIEN if h in ln_hc_cua(r)) for h in LN_HC}
+    return '<div class="ln-hc">' + ''.join(
+        f'<a class="pl-chip" href="/phap-lanh/108-loi-nguyen/thu-vien/?hc={h}">{ln_e(t)} <small>{dem[h]}</small></a>' for h, t in LN_HC.items() if dem[h]) + '</div>'
+
+
+def ln_tong_quan():
+    chuong = ''
+    for c in LN_KHUNG['chuong']:
+        nhom = ''.join(f'<li><a href="/phap-lanh/108-loi-nguyen/thu-vien/?nhom={g["id"]}"><span>Nhóm {g["number"]}</span>{ln_e(g["name"])}'
+                       f'<small>{g["from"]:02d}–{g["to"]:02d}</small></a></li>' for g in c['nhom'])
+        chuong += (f'<article class="ln-chuong" data-chuong="{c["id"]}">{bt(c["icon"], "bt ln-chuong__bt")}'
+                   f'<p class="ln-chuong__so"><b>36</b> {ln_e(c["dong_tu"])} · Chương {c["so_la_ma"]}</p>'
+                   f'<h3><a href="/phap-lanh/108-loi-nguyen/thu-vien/?chuong={c["id"]}">{ln_e(c["name"])}</a></h3>'
+                   f'<p class="ln-chuong__phu">{ln_e(c["noi_dung"])}</p><ol class="ln-chuong__nhom">{nhom}</ol></article>')
+    hat = ''.join(f'<a href="{ln_url(r)}" data-id="{r["id"]}" title="{r["number"]:02d} · {ln_e(r["title"])}">{r["number"]}</a>' for r in LN_HIEN)
+    return f'''
+<div class="pl-dem"></div>
+{pl_nav('../', 'phap-lanh/108-loi-nguyen.html')}
+<div data-ln-trang="tong-quan">
+<section class="pl-band ln-mo"><div class="khung pl-hep" style="text-align:center">
+  <p class="so-muc" style="justify-content:center"><b>108</b><i></i>Pháp Lành</p>
+  <h1 class="pl-h2 ln-h1">{ln_e(LN_KHUNG['tieu_de'])}</h1>
+  <p class="ln-khau-hieu">{ln_e(LN_KHUNG['mo_dau']['tieu_de'])}</p>
+  <p class="pl-dan" style="margin-inline:auto">{ln_e(LN_KHUNG['mo_dau']['cau'])}</p>
+  <div class="nhom-nut" style="justify-content:center">
+    <a class="nut" href="#hom-nay">Lời nguyện hôm nay</a>
+    <a class="nut vien" href="/phap-lanh/108-loi-nguyen/thu-vien/">Thư viện 108</a>
+  </div>
+  <ol class="ln-buoc" aria-label="Hành trình trở về">{''.join(f'<li><b>{ln_e(b["ten"])}</b><span>{ln_e(b["mo_ta"])}</span></li>' for b in LN_KHUNG['hanh_trinh_tro_ve'])}</ol>
+  <p class="pl-ghi">{ln_e(LN_KHUNG['hanh_trinh_ghi'])}</p>
+</div></section>
+{ln_nav()}
+<section class="pl-band ln-hom-nay" id="hom-nay" aria-labelledby="ln-hn-tieu"><div class="khung pl-hep">
+  <h2 class="pl-tieu" id="ln-hn-tieu"><i></i>Lời nguyện hôm nay<i></i></h2>
+  <div class="ln-hn" data-ln-hom-nay aria-live="polite">
+    <p class="ln-hn__ngay" data-ln-ngay>&nbsp;</p>
+    <p class="ln-hn__so">&nbsp;</p><h3 class="ln-hn__ten">&nbsp;</h3><p class="ln-hn__loi">Đang mở lời nguyện của ngày hôm nay…</p>
+    <noscript><p class="pl-ghi">Trình duyệt đang tắt JavaScript. Bạn vào <a href="/phap-lanh/108-loi-nguyen/thu-vien/">Thư viện 108</a> để đọc.</p></noscript>
+  </div>
+  <p class="pl-ghi giua">Mỗi ngày một lời nguyện, giống nhau cho mọi người trong cùng một ngày.</p>
+</div></section>
+<section class="pl-band pl-rung" id="ba-chuong" aria-labelledby="ln-bc-tieu"><div class="khung">
+  <h2 class="pl-tieu" id="ln-bc-tieu"><i></i>Ba hành trình Thân · Tâm · Trí<i></i></h2>
+  <div class="ln-ba-chuong">{chuong}</div>
+</div></section>
+<section class="pl-band" id="hoan-canh" aria-labelledby="ln-hc-tieu"><div class="khung pl-hep">
+  <h2 class="pl-tieu" id="ln-hc-tieu"><i></i>Tìm theo hoàn cảnh<i></i></h2>
+  <p class="pl-dan giua" style="margin-inline:auto">Bạn không cần đi từ số 01 đến số 108. Hãy tìm lời nguyện mình đang cần.</p>
+  {ln_hc_khoi()}
+</div></section>
+<section class="pl-band pl-rung" id="thu-vien" aria-labelledby="ln-tv-tieu"><div class="khung">
+  <h2 class="pl-tieu" id="ln-tv-tieu"><i></i>Thư viện 108<i></i></h2>
+  <p class="pl-ghi giua">Chạm một số để đọc. Hạt sáng là lời nguyện bạn đã đọc trên máy này.</p>
+  <nav class="ln-hat" aria-label="108 lời nguyện theo số">{hat}</nav>
+  <p class="giua" style="margin-top:22px"><a class="nut vien" href="/phap-lanh/108-loi-nguyen/thu-vien/">Mở thư viện, lọc và tìm kiếm</a></p>
+</div></section>
+<section class="pl-band" id="cua-toi" aria-labelledby="ln-ct-tieu"><div class="khung">
+  <h2 class="pl-tieu" id="ln-ct-tieu"><i></i>Của riêng bạn<i></i></h2>
+  <div class="ln-cua-toi">
+    <div class="ln-o"><h3>Tiếp tục thực hành</h3><div data-ln-tiep><p class="pl-ghi">Bạn chưa mở lời nguyện nào trên máy này.</p></div></div>
+    <div class="ln-o"><h3>Nhật ký gần đây</h3><div data-ln-nk-gan><p class="pl-ghi">Chưa có trang nhật ký nào.</p></div></div>
+    <div class="ln-o"><h3>Lời nguyện yêu thích</h3><div data-ln-yt><p class="pl-ghi">Chưa có lời nguyện yêu thích.</p></div></div>
+  </div>
+  <p class="pl-ghi giua">Những điều này chỉ lưu trên thiết bị của bạn, không gửi lên máy chủ. <a href="/phap-lanh/108-loi-nguyen/nhat-ky/">Mở nhật ký và hành trình →</a></p>
+</div></section>
+{ln_loi_ket()}
+</div>
+<script type="application/json" id="ln-du-lieu">{json.dumps(ln_du_lieu(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')}</script>
+{LN_JS}
+'''
+
+
+def ln_thu_vien():
+    chuong = ''.join(f'<button type="button" class="pl-chip" data-loc-c="{c["id"]}" aria-pressed="false">{ln_e(c["name"].replace("Tỉnh thức với ", ""))}</button>' for c in LN_KHUNG['chuong'])
+    nhom = ''.join(f'<option value="{g["id"]}">Nhóm {g["number"]} · {ln_e(g["name"])}</option>' for g in LN_NHOM.values())
+    hc = ''.join(f'<option value="{h}">{ln_e(t)}</option>' for h, t in LN_HC.items()) if LN_HC_HIEN else ''
+    return f'''
+<div class="pl-dem"></div>
+{pl_nav('../../', 'phap-lanh/108-loi-nguyen.html')}
+{ln_nav()}
+<section class="pl-band" data-ln-trang="thu-vien"><div class="khung">
+  <h1 class="pl-h2 giua">Thư viện 108 lời nguyện</h1>
+  <form class="ln-loc" role="search" onsubmit="return false">
+    <label class="ln-loc__tim"><span class="an">Tìm lời nguyện</span><input type="search" id="ln-tim" placeholder="Tìm: ngủ, giận, biết ơn, cha mẹ…" autocomplete="off"></label>
+    <div class="pl-chips ln-loc__chuong" role="group" aria-label="Lọc theo chương"><button type="button" class="pl-chip" data-loc-c="" aria-pressed="true">Tất cả</button>{chuong}</div>
+    <div class="ln-loc__hang">
+      <label><span>Nhóm</span><select id="ln-nhom"><option value="">Cả 9 nhóm</option>{nhom}</select></label>
+      {f'<label><span>Hoàn cảnh</span><select id="ln-hc"><option value="">Mọi hoàn cảnh</option>{hc}</select></label>' if hc else ''}
+      <label class="ln-loc__yt"><input type="checkbox" id="ln-chi-yt"> Chỉ lời nguyện yêu thích</label>
+    </div>
+  </form>
+  <p class="ln-dem" data-ln-dem aria-live="polite">{len(LN_HIEN)} lời nguyện</p>
+  <ol class="ln-luoi" data-ln-luoi>{''.join(ln_the(r) for r in LN_HIEN)}</ol>
+  <p class="ln-rong" data-ln-rong hidden>Chưa tìm thấy lời nguyện phù hợp. Bạn thử bỏ bớt bộ lọc hoặc gõ từ khác.</p>
+  <p class="giua"><button type="button" class="nut vien" data-ln-them hidden>Xem thêm</button></p>
+</div></section>
+{LN_JS}
+'''
+
+
+def ln_chi_tiet(r):
+    i = LN_HIEN.index(r)
+    truoc, sau = (LN_HIEN[i - 1] if i else None), (LN_HIEN[i + 1] if i + 1 < len(LN_HIEN) else None)
+    g, c = LN_NHOM[r['group']], LN_CHUONG[r['chapter']]
+    au = ln_audio(r)
+    if au:
+        chon = ''.join(f'<label><input type="radio" name="ln-ban" value="{k}" data-src="{v}"{" checked" if j == 0 else ""}> {t}</label>'
+                       for j, (k, v, t) in enumerate((k, au[k], t) for k, t in (('voice', 'Giọng đọc'), ('nature', 'Giọng đọc · âm thanh thiên nhiên')) if k in au))
+        audio = (f'<div class="ln-audio" data-ln-audio><div class="ln-audio__chon" role="radiogroup" aria-label="Chọn bản nghe">{chon}</div>'
+                 f'<audio controls preload="none" src="{next(iter(au.values()))}"></audio><p class="ln-audio__loi" data-ln-audio-loi hidden>Chưa mở được bản ghi âm. Bạn thử lại sau nhé.</p></div>')
+    else:
+        audio = '<div class="ln-audio ln-audio--chua"><button type="button" class="ln-nut" disabled aria-disabled="true">▶ Nghe</button><span class="pl-ghi">Bản đọc giọng Quý Nhơn đang được thu âm.</span></div>'
+    hc = ''.join(f'<a class="pl-chip" href="/phap-lanh/108-loi-nguyen/thu-vien/?hc={h}">{ln_e(LN_HC[h])}</a>' for h in ln_hc_cua(r))
+    ld = {'@context': 'https://schema.org', '@type': 'CreativeWork', 'name': f"{r['number']:02d} · {r['title']}", 'inLanguage': 'vi',
+          'text': r['prayer'], 'position': r['number'], 'url': f"{WEB}{ln_url(r)}",
+          'isPartOf': {'@type': 'CreativeWorkSeries', 'name': LN_KHUNG['tieu_de'], 'url': f'{WEB}/{LN_GOC}'},
+          'author': {'@type': 'Person', 'name': 'Nguyễn Quý Nhơn', 'alternateName': 'Đức Nghiêm Trí'}}
+    return f'''
+<div class="pl-dem"></div>
+{pl_nav('../../', 'phap-lanh/108-loi-nguyen.html')}
+{ln_nav()}
+<article class="pl-band ln-ct" data-ln-trang="chi-tiet" data-id="{r['id']}" data-so="{r['number']}" data-ten="{ln_e(r['title'])}" data-u="{ln_url(r)}"><div class="khung pl-hep">
+  <div class="ln-thiep">
+    <p class="ln-thiep__dau">Đức Nghiêm Trí · Lời nguyện {r['number']:03d}{f' · {ln_e(r.get("label"))}' if r.get('label') else ''}</p>
+    <h1 class="ln-ct__ten">{ln_e(r['title'])}</h1>
+    <p class="ln-ct__nhom"><a href="/phap-lanh/108-loi-nguyen/thu-vien/?chuong={c['id']}">{ln_e(c['name'])}</a> · <a href="/phap-lanh/108-loi-nguyen/thu-vien/?nhom={g['id']}">Nhóm {g['number']}. {ln_e(g['name'])}</a></p>
+    <section class="ln-thiep__khoi" aria-labelledby="ln-loi-tieu"><h2 id="ln-loi-tieu">Lời nguyện</h2><blockquote class="ln-ct__loi"><p>{ln_e(r['prayer'])}</p></blockquote></section>
+    <section class="ln-thiep__khoi" aria-labelledby="ln-nghe-tieu"><h2 id="ln-nghe-tieu">Lắng nghe lời nguyện</h2>{audio}</section>
+    {f'<section class="ln-thiep__khoi ln-ct__lang" aria-labelledby="ln-lang-tieu"><h2 id="ln-lang-tieu">Lặng một chút…</h2><p>{ln_e(r["reflection"])}</p></section>' if r.get('reflection') else ''}
+    <section class="ln-thiep__khoi ln-ct__hanh" aria-labelledby="ln-hanh-tieu"><h2 id="ln-hanh-tieu">Một việc nhỏ hôm nay</h2><p>{ln_e(r['practice'])}</p></section>
+  </div>
+  {f'<div class="pl-chips ln-ct__hc" aria-label="Hoàn cảnh">{hc}</div>' if hc else ''}
+  <div class="ln-hd" role="group" aria-label="Đánh dấu của bạn">
+    <button type="button" class="ln-nut" data-ln-tt="doc" aria-pressed="false"><span aria-hidden="true">◎</span> Đã đọc</button>
+    <button type="button" class="ln-nut" data-ln-tt="nghe" aria-pressed="false"><span aria-hidden="true">♪</span> Đã lắng nghe</button>
+    <button type="button" class="ln-nut" data-ln-tt="hanh" aria-pressed="false"><span aria-hidden="true">✓</span> Đã thực hành</button>
+  </div>
+  <div class="ln-hd ln-hd--phu">
+    <button type="button" class="ln-nut" data-ln-yeu aria-pressed="false"><span aria-hidden="true">♡</span> <span data-chu>Yêu thích</span></button>
+    <a class="ln-nut" href="/phap-lanh/108-loi-nguyen/nhat-ky/?ln={r['id']}#viet"><span aria-hidden="true">✎</span> Ghi nhật ký</a>
+    <button type="button" class="ln-nut" data-ln-chia-se><span aria-hidden="true">↗</span> Chia sẻ</button>
+  </div>
+  <p class="pl-ghi giua">Bạn tự đánh dấu khi thấy phù hợp. Mọi đánh dấu chỉ lưu trên thiết bị này.</p>
+  <nav class="ln-ct__di" aria-label="Lời nguyện trước và sau">
+    {f'<a href="{ln_url(truoc)}" rel="prev">← {truoc["number"]:02d} · {ln_e(truoc["title"])}</a>' if truoc else '<span></span>'}
+    {f'<a href="{ln_url(sau)}" rel="next">{sau["number"]:02d} · {ln_e(sau["title"])} →</a>' if sau else f'<a href="/phap-lanh/108-loi-nguyen/#nguyen-tro-ve">Lời nguyện khép lại →</a>'}
+  </nav>
+</div></article>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+{LN_JS}
+'''
+
+
+def ln_nhat_ky():
+    return f'''
+<div class="pl-dem"></div>
+{pl_nav('../../', 'phap-lanh/108-loi-nguyen.html')}
+{ln_nav()}
+<div data-ln-trang="nhat-ky">
+<section class="pl-band"><div class="khung pl-hep">
+  <h1 class="pl-h2 giua">Nhật ký và hành trình</h1>
+  <p class="ln-rieng" data-ln-rieng><b>Riêng tư trên máy này.</b> Nhật ký, đánh dấu và yêu thích chỉ lưu trong trình duyệt của bạn, không gửi lên máy chủ và không tự đồng bộ sang điện thoại hay máy tính khác. Muốn chuyển máy, bạn dùng nút Xuất bản sao lưu ở cuối trang.</p>
+  <p class="ln-canh" data-ln-khong-luu hidden>Trình duyệt này đang không cho lưu dữ liệu (có thể do chế độ ẩn danh). Bạn vẫn ghi được, nhưng mọi thứ sẽ mất khi đóng trang. Hãy xuất bản sao lưu trước khi rời đi.</p>
+</div></section>
+<section class="pl-band pl-rung" id="hanh-trinh" aria-labelledby="ln-ht-tieu"><div class="khung pl-hep">
+  <h2 class="pl-tieu" id="ln-ht-tieu"><i></i>Hành trình của bạn<i></i></h2>
+  <div class="ln-so" data-ln-so>
+    <div><b data-so="doc">0</b><span>lời nguyện đã đọc</span></div>
+    <div><b data-so="nghe">0</b><span>lời nguyện đã lắng nghe</span></div>
+    <div><b data-so="hanh">0</b><span>lời nguyện đã thực hành</span></div>
+  </div>
+  <h3 class="ln-h3">Những ngày thực hành gần đây</h3>
+  <ol class="ln-lich" data-ln-lich><li class="pl-ghi">Chưa có ngày nào. Khi bạn đánh dấu ở trang lời nguyện, ngày đó sẽ hiện ở đây.</li></ol>
+  <p class="pl-ghi">Không có điểm số, không xếp hạng. Đây chỉ là sổ ghi nhớ cho riêng bạn.</p>
+</div></section>
+<section class="pl-band" id="viet" aria-labelledby="ln-viet-tieu"><div class="khung pl-hep">
+  <h2 class="pl-tieu" id="ln-viet-tieu"><i></i><span data-ln-form-tieu>Viết nhật ký</span><i></i></h2>
+  <form class="ln-form" data-ln-form autocomplete="off">
+    <input type="hidden" name="ma">
+    <label><span>Lời nguyện liên quan</span><select name="ln" data-ln-chon-ln><option value="">Không gắn lời nguyện</option></select></label>
+    <label><span>Cảm nhận hiện tại</span><input name="cam_nhan" maxlength="200" placeholder="Một vài chữ: bình an, mệt, biết ơn…"></label>
+    <label><span>Nội dung quán chiếu</span><textarea name="quan_chieu" rows="4" maxlength="4000"></textarea></label>
+    <label><span>Điều muốn thay đổi</span><textarea name="thay_doi" rows="2" maxlength="2000"></textarea></label>
+    <label><span>Ghi chú cá nhân</span><textarea name="ghi_chu" rows="2" maxlength="2000"></textarea></label>
+    <div class="nhom-nut"><button class="nut" type="submit" data-ln-luu>Lưu nhật ký</button><button class="nut vien" type="button" data-ln-huy hidden>Hủy sửa</button></div>
+  </form>
+</div></section>
+<section class="pl-band pl-rung" id="so-nhat-ky" aria-labelledby="ln-snk-tieu"><div class="khung pl-hep">
+  <h2 class="pl-tieu" id="ln-snk-tieu"><i></i>Sổ nhật ký<i></i></h2>
+  <label class="ln-loc-nk"><span>Lọc theo lời nguyện</span><select data-ln-loc-nk><option value="">Tất cả trang nhật ký</option></select></label>
+  <div data-ln-ds-nk><p class="pl-ghi">Chưa có trang nhật ký nào.</p></div>
+</div></section>
+<section class="pl-band" id="yeu-thich" aria-labelledby="ln-yt-tieu"><div class="khung pl-hep">
+  <h2 class="pl-tieu" id="ln-yt-tieu"><i></i>Lời nguyện yêu thích<i></i></h2>
+  <div data-ln-ds-yt><p class="pl-ghi">Chưa có lời nguyện yêu thích.</p></div>
+</div></section>
+<section class="pl-band pl-rung" id="du-lieu" aria-labelledby="ln-dl-tieu"><div class="khung pl-hep">
+  <h2 class="pl-tieu" id="ln-dl-tieu"><i></i>Dữ liệu của bạn<i></i></h2>
+  <p class="pl-dan">Xuất bản sao lưu thành một tệp JSON để cất giữ hoặc chuyển sang máy khác. Nhập lại tệp đó để khôi phục; dữ liệu đang có trên máy được giữ, chỉ thêm phần còn thiếu.</p>
+  <div class="nhom-nut">
+    <button class="nut vien" type="button" data-ln-xuat>Xuất bản sao lưu</button>
+    <label class="nut vien ln-nhap">Nhập bản sao lưu<input type="file" accept="application/json,.json" data-ln-nhap hidden></label>
+    <button class="nut vien ln-nut-xoa" type="button" data-ln-xoa-het>Xóa toàn bộ dữ liệu</button>
+  </div>
+</div></section>
+</div>
+<dialog class="ln-hoi" data-ln-hoi aria-labelledby="ln-hoi-tieu">
+  <form method="dialog">
+    <h2 id="ln-hoi-tieu" data-ln-hoi-tieu>Xác nhận</h2>
+    <p data-ln-hoi-chu></p>
+    <div class="nhom-nut"><button class="nut vien" value="khong">Không</button><button class="nut ln-nut-xoa" value="co" data-ln-hoi-co>Đồng ý xóa</button></div>
+  </form>
+</dialog>
+<script type="application/json" id="ln-du-lieu">{json.dumps(ln_du_lieu(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')}</script>
+{LN_JS}
+'''
+
+
+def ln_mo_ta(r):
+    p = r['prayer']
+    return (p if len(p) <= 155 else p[:p.rfind(' ', 0, 150)] + '…').replace('"', '&quot;')
+
+
+LN_PAGES = [
+    ('phap-lanh/108-loi-nguyen.html', '108 Lời nguyện Tỉnh thức · Pháp Lành · Đức Nghiêm Trí',
+     'Mỗi ngày một lời nguyện để trở về hiện tại, chăm sóc thân, hiểu lòng mình và sống bằng trí tuệ: 108 lời nguyện trong ba chương Thân, Tâm, Trí.', ln_tong_quan(), '../'),
+    ('phap-lanh/108-loi-nguyen/thu-vien.html', 'Thư viện 108 lời nguyện · Thân, Tâm, Trí · Đức Nghiêm Trí',
+     'Đọc 108 lời nguyện tỉnh thức theo chương, nhóm và hoàn cảnh. Tìm lời nguyện bạn đang cần cho buổi sáng, công việc, gia đình, trước khi ngủ.', ln_thu_vien(), '../../'),
+    ('phap-lanh/108-loi-nguyen/nhat-ky.html', 'Nhật ký và hành trình · 108 Lời nguyện · Đức Nghiêm Trí',
+     'Nhật ký cá nhân và hành trình thực hành 108 lời nguyện, lưu riêng trên thiết bị của bạn.', ln_nhat_ky(), '../../'),
+] + [(f"phap-lanh/108-loi-nguyen/{r['slug']}.html", f"{r['number']:02d} · {r['title']} · 108 Lời nguyện · Đức Nghiêm Trí", ln_mo_ta(r), ln_chi_tiet(r), '../../')
+     for r in LN_HIEN]
+LN_TEN = {t for t, *_ in LN_PAGES}
+
 PAGES = [
     (CC_TEN, CC_TIEU_DE, CC_MO_TA, cau_chuyen, ''),
     (HT_TEN, 'Hơi thở tỉnh thức · Thở chánh niệm 1 phút · Đức Nghiêm Trí', 'Hơi thở tỉnh thức: ba bước Nhận biết, Quan sát, Hiện diện, bài thực hành 1–3 phút, lưu ý an toàn và cùng thở 1 phút.', hoi_tho_trang, ''),
@@ -4940,7 +5338,7 @@ PAGES = [
     ('quan-tri.html', 'Quản trị · Đức Nghiêm Trí', 'Trang quản trị chung của web: Cộng đồng, Pháp Lành.', quan_tri, ''),
     ('dang-ky.html', 'Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Đăng ký thành viên Học viện Sức khỏe Tỉnh thức của Nguyễn Quý Nhơn (Đức Nghiêm Trí): cùng học Yoga trị liệu, dưỡng sinh, thiền và hơi thở, tự chăm sóc sức khỏe tại nhà.', dang_ky, ''),
     ('bai-viet/tho-4-6.html', 'Thở 4–6: một phút trở về · Đức Nghiêm Trí', 'Cách thở 4–6 đơn giản giúp thân và tâm dịu lại trong một phút.', bai_mau, '../'),
-]
+] + LN_PAGES
 
 def file_ra(d):
     """Địa chỉ mới → file trong site/: '' → index.html, 'x/' → x/index.html, 'cong-dong/bai' → cong-dong/bai.html."""
@@ -4981,6 +5379,8 @@ if __name__ == '__main__':
     # Chuyển hướng địa chỉ cũ (.html) sang địa chỉ mới, giữ link đã chia sẻ không bị hỏng
     dong = ['# Sinh tự động bởi build.py. Địa chỉ cũ → địa chỉ mới (301).']
     for cu, moi in list(DUONG.items()) + list(CHUYEN_THEM.items()):
+        if cu in LN_TEN:  # 108 Lời nguyện chưa từng có địa chỉ .html cũ, không cần chuyển hướng
+            continue
         if cu in ('index.html', 'cong-dong/bai.html') or cu.endswith('/'):
             if cu.endswith('/'):
                 dong.append(f'/{cu} /{moi} 301')
