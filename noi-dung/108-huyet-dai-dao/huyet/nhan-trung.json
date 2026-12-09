@@ -35,8 +35,8 @@
     "interpretation_note": "Phần 'symbolic' là diễn giải sáng tạo [BT], không phải nghĩa từ nguyên."
   },
   "location": {
-    "description": "ở mặt, điểm giữa đường giữa rãnh nhân trung. Nhiều giáo trình Việt Nam ghi điểm nối 1/3 trên và 2/3 dưới của rãnh; WHO 2008 ghi đây là vị trí khác. Cần Thầy chọn.",
-    "how_to_find": "Sờ rãnh dọc giữa môi trên và mũi, lấy điểm giữa rãnh (WHO 2008) hoặc điểm 1/3 trên (giáo trình VN), chờ Thầy chọn.",
+    "description": "ở mặt, điểm nối 1/3 trên và 2/3 dưới của rãnh nhân trung. WHO 2008 lấy điểm giữa rãnh và ghi điểm 1/3 trên là vị trí khác.",
+    "how_to_find": "Sờ rãnh dọc giữa mũi và môi trên, chia rãnh làm 3 phần, lấy điểm nối 1/3 trên và 2/3 dưới (giáo trình Việt Nam, Thầy chốt 09/12/2026).",
     "view": "chinh-dien",
     "confusable": [
       {
@@ -173,7 +173,7 @@
   "review": {
     "reviewer": "",
     "date": "",
-    "notes": "Bản nháp Claude soạn 09/12/2026; cần Thầy thẩm định trước khi Approved."
+    "notes": "Thầy chốt 09/12/2026: vị trí theo giáo trình VN (1/3 trên). Bản nháp Claude soạn 09/12/2026; cần Thầy thẩm định trước khi Approved."
   },
   "updated": "2026-12-09"
 }
