@@ -2609,3 +2609,29 @@ details[open] .dx-mo{transform:rotate(45deg)}
   .cd-sodo__o span{font-size:13.5px}
   .cd-sodo .cd-sodo__bt{width:38px;height:38px}
 }
+
+/* ===== MENU THEO NHU CẦU (Thầy chọn phương án A, 09/12/2026) ===== */
+/* Tên menu mới; tên cũ (Không gian, Pháp Lành, Nhân Y Đạo) là dòng phụ, chỉ hiện trong menu điện thoại */
+.menu a small{display:none}
+@media (max-width:1080px){
+  .menu a small{display:block;margin-top:6px;font:italic 400 14px/1.3 var(--serif);letter-spacing:.02em;color:rgba(244,237,223,.6)}
+  .menu a[aria-current] small{color:rgba(243,211,134,.75)}
+}
+/* Điện thoại: đầu trang = logo · Đặt lịch · nhạc · menu; tìm kiếm nằm trong menu */
+@media (max-width:560px){
+  .nut-cong-dong{display:inline-flex;align-items:center;min-height:34px;padding:6px 13px;font-size:12.5px;border-color:var(--vang);color:var(--vang-2)}
+  .dau .nut-tien:not(.nut-tk){display:none}
+}
+@media (max-width:560px){
+  .thuonghieu b{font-size:13px;letter-spacing:.12em;white-space:nowrap}
+  .thuonghieu img{width:32px;height:32px}
+  /* Lối vào nhanh: hai cột, thẻ gọn để bớt phải lướt */
+  .kg-cua__luoi{grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+  .kg-cua__the{padding:14px 14px;border-radius:14px}
+  .kg-cua__the b{font-size:17px;margin-bottom:4px}
+  .kg-cua__the span{font-size:13px;line-height:1.45;display:block}
+}
+/* Nút nhạc = khóa Sol (09/12/2026). Tắt: xám + gạch chéo; mở: vàng. Không chuyển động. */
+.nut-am{padding:0;align-items:center}
+.nut-am .khoa-sol{color:#9AA09C;opacity:.75;transition:color .3s,opacity .3s}
+.nut-am[aria-pressed=true] .khoa-sol{color:var(--vang-2);opacity:1}
