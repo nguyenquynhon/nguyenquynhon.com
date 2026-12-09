@@ -1,0 +1,230 @@
+{
+ "_ghi_chu": "Khung 108 Lời nguyện Tỉnh thức: tên chương, nhóm, lời dẫn nguyên văn Thầy gửi 09/12/2026. Không đổi id. hoan_canh_da_duyet=false: nhãn hoàn cảnh là ĐỀ XUẤT, web ẩn cho tới khi Thầy duyệt. mo_dau, hanh_trinh_tro_ve, dong_tu: nguyên văn bản định hướng \"Thế giới 108 Lời nguyện\" Thầy gửi 09/12/2026.",
+ "chuong": [
+  {
+   "id": "than",
+   "so_la_ma": "I",
+   "name": "Tỉnh thức với Thân",
+   "noi_dung": "Chăm sóc và nuôi dưỡng sự sống",
+   "phu_de": "Biết chăm sóc sự sống",
+   "loi_dan": "Thân này là nơi ta nương tựa để sống, học hỏi, yêu thương và phụng sự. Đừng đợi đến khi mất đi sức khỏe mới biết trân trọng.",
+   "icon": "yoga",
+   "from": 1,
+   "to": 36,
+   "nhom": [
+    {
+     "id": "than-1",
+     "number": 1,
+     "name": "Trân trọng và chăm sóc thân thể",
+     "from": 1,
+     "to": 12,
+     "loi_dan": "Thân là nơi ta đang sống. Biết chăm sóc thân cũng là học cách trân trọng sự sống."
+    },
+    {
+     "id": "than-2",
+     "number": 2,
+     "name": "Ăn uống và nuôi dưỡng sự sống",
+     "from": 13,
+     "to": 24
+    },
+    {
+     "id": "than-3",
+     "number": 3,
+     "name": "Vận động, nghỉ ngơi và hòa hợp với tự nhiên",
+     "from": 25,
+     "to": 36
+    }
+   ],
+   "dong_tu": "Chăm sóc"
+  },
+  {
+   "id": "tam",
+   "so_la_ma": "II",
+   "name": "Tỉnh thức với Tâm",
+   "noi_dung": "Nhận diện và chuyển hóa nội tâm",
+   "phu_de": "Nhận diện cảm xúc, chuyển hóa khổ đau và nuôi dưỡng yêu thương.",
+   "loi_dan": "Không phải lúc nào cuộc đời cũng như ý muốn. Nhưng ta có thể học cách hiểu lòng mình, không để những cảm xúc nhất thời làm tổn thương chính mình và người khác.",
+   "icon": "tim",
+   "from": 37,
+   "to": 72,
+   "nhom": [
+    {
+     "id": "tam-1",
+     "number": 4,
+     "name": "Nhận diện và chuyển hóa cảm xúc",
+     "from": 37,
+     "to": 48
+    },
+    {
+     "id": "tam-2",
+     "number": 5,
+     "name": "Tình thương và các mối quan hệ",
+     "from": 49,
+     "to": 60
+    },
+    {
+     "id": "tam-3",
+     "number": 6,
+     "name": "Buông bỏ, biết đủ và sống an nhiên",
+     "from": 61,
+     "to": 72
+    }
+   ],
+   "dong_tu": "Chuyển hóa"
+  },
+  {
+   "id": "tri",
+   "so_la_ma": "III",
+   "name": "Tỉnh thức với Trí",
+   "noi_dung": "Hiểu biết và sống bằng trí tuệ",
+   "phu_de": "Mở rộng nhận thức, soi sáng chính mình và sống bằng trí tuệ.",
+   "loi_dan": "Trí tuệ không chỉ nằm trong những điều ta biết. Trí tuệ còn nằm trong cách ta nhìn nhận, lựa chọn, ứng xử và chịu trách nhiệm với cuộc đời mình.",
+   "icon": "den",
+   "from": 73,
+   "to": 108,
+   "nhom": [
+    {
+     "id": "tri-1",
+     "number": 7,
+     "name": "Nhận thức và nhìn thấy sự thật",
+     "from": 73,
+     "to": 84
+    },
+    {
+     "id": "tri-2",
+     "number": 8,
+     "name": "Chánh niệm và trí tuệ nội tâm",
+     "from": 85,
+     "to": 96
+    },
+    {
+     "id": "tri-3",
+     "number": 9,
+     "name": "Sống thiện lành và phụng sự cuộc đời",
+     "from": 97,
+     "to": 108
+    }
+   ],
+   "dong_tu": "Khai mở"
+  }
+ ],
+ "hoan_canh": [
+  {
+   "id": "buoi-sang",
+   "name": "Buổi sáng",
+   "nguon": "Thầy"
+  },
+  {
+   "id": "cong-viec",
+   "name": "Trong công việc",
+   "nguon": "Thầy"
+  },
+  {
+   "id": "cang-thang",
+   "name": "Khi căng thẳng",
+   "nguon": "Thầy"
+  },
+  {
+   "id": "dau-buon",
+   "name": "Khi đau buồn",
+   "nguon": "Thầy"
+  },
+  {
+   "id": "gia-dinh",
+   "name": "Trong gia đình",
+   "nguon": "Thầy"
+  },
+  {
+   "id": "an-uong",
+   "name": "Khi ăn uống",
+   "nguon": "Thầy"
+  },
+  {
+   "id": "truoc-khi-ngu",
+   "name": "Trước khi ngủ",
+   "nguon": "Thầy"
+  },
+  {
+   "id": "quay-ve",
+   "name": "Khi cần quay về với chính mình",
+   "nguon": "Thầy"
+  },
+  {
+   "id": "nong-gian",
+   "name": "Khi nóng giận",
+   "nguon": "Prompt 02"
+  },
+  {
+   "id": "met-moi",
+   "name": "Khi mệt mỏi",
+   "nguon": "Prompt 02"
+  },
+  {
+   "id": "mat-phuong-huong",
+   "name": "Khi mất phương hướng",
+   "nguon": "Prompt 02"
+  },
+  {
+   "id": "nghi-ngoi",
+   "name": "Khi cần nghỉ ngơi",
+   "nguon": "Prompt 02"
+  },
+  {
+   "id": "cham-soc-suc-khoe",
+   "name": "Khi muốn chăm sóc sức khỏe",
+   "nguon": "Prompt 02"
+  },
+  {
+   "id": "biet-on",
+   "name": "Khi muốn nuôi dưỡng lòng biết ơn",
+   "nguon": "Prompt 02"
+  }
+ ],
+ "tieu_de": "108 Lời nguyện Tỉnh thức",
+ "khau_hieu": "Trở về hiện tại · Tu thân dưỡng tâm · Sống bằng yêu thương.",
+ "nguyen_tac": "Mỗi lời nguyện phải đi được cùng con người vào cuộc sống hiện đại, chứ không chỉ phù hợp khi ngồi thiền hay ở trong không gian thanh tịnh.",
+ "hoan_canh_da_duyet": false,
+ "loi_ket": {
+  "title": "Nguyện trở về",
+  "doan": [
+   "Tôi nguyện trở về với chính mình.",
+   "Biết chăm sóc thân khi còn khỏe mạnh.",
+   "Biết thương yêu tâm mình khi còn nhiều tổn thương.",
+   "Biết soi sáng trí mình khi còn những điều chưa hiểu.",
+   "Không cầu cuộc đời luôn thuận ý, chỉ mong mình đủ tỉnh thức để không tạo thêm khổ đau.",
+   "Không mong trở thành người hơn ai, chỉ mong mỗi ngày bớt đi một điều chưa thiện, thêm một điều tử tế.",
+   "Nguyện sống bằng lòng chân thành, hiểu biết và yêu thương."
+  ],
+  "ket": [
+   "Thân an lành.",
+   "Tâm thanh tịnh.",
+   "Trí sáng trong.",
+   "Đời sống thiện lành."
+  ],
+  "ky": "Đức Nghiêm Trí · 108 Lời nguyện Tỉnh thức"
+ },
+ "mo_dau": {
+  "tieu_de": "Trở về với chính mình",
+  "cau": "Một lời nguyện nhỏ. Một phút lắng lòng. Một ngày sống thiện lành.",
+  "muc_tieu": "Không cần đọc hết 108 lời nguyện. Chỉ cần tìm được đúng một lời nguyện phù hợp với mình ngay lúc này."
+ },
+ "hanh_trinh_tro_ve": [
+  {
+   "ten": "Dừng lại",
+   "mo_ta": "Bước vào không gian tĩnh lặng, không bị quảng cáo hay thông tin gây phân tâm."
+  },
+  {
+   "ten": "Lắng nghe",
+   "mo_ta": "Chọn một lời nguyện theo nhu cầu hiện tại hoặc nhận lời nguyện mỗi ngày."
+  },
+  {
+   "ten": "Quán chiếu",
+   "mo_ta": "Đọc hoặc nghe chậm rãi, dành một chút thời gian nhìn lại chính mình."
+  },
+  {
+   "ten": "Thực hành",
+   "mo_ta": "Mang điều vừa nhận ra vào một hành động cụ thể trong đời sống."
+  }
+ ],
+ "hanh_trinh_ghi": "Không cần hoàn thành thử thách. Không cần đạt thành tích. Chỉ cần thực hành chân thật."
+}
