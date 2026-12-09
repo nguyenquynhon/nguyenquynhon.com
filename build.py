@@ -201,6 +201,10 @@ CC_BT = {'dau-benh': 'nhiet-ke', 'ky-su': 'banh-rang', 'gioi-han': 'khien', 'kim
 # Không Gian mở bằng cửa Tỉnh thức; Về nhà và các trang Tỉnh thức nằm trong Không Gian.
 # Khóa trong MENU/PAGES vẫn là tên file cũ; địa chỉ thật trên web lấy theo DUONG bên dưới.
 # 05/12/2026: Thầy tách Pháp Lành khỏi Không gian thành mục đồng cấp → menu 5 mục.
+# Nút nhạc nền: hình khóa Sol (Thầy duyệt 09/12/2026, thay ba cột trông như biểu đồ)
+KHOA_SOL = ('<svg class="khoa-sol" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M12.5 22.2c-.9.6-2.3.2-2.4-.9-.1-1 1.1-1.5 1.8-.9"/>'
+            '<path d="M12 21.5 11 3.5c-.1-1.6 1.4-2.6 2.3-1.4.9 1.3-.4 3.6-2.6 5.6-2.4 2.2-4 4-3.7 6.6.3 2.4 2.6 3.6 4.8 3.3 2.3-.3 3.6-2.2 3.2-4.1-.4-1.9-2.4-2.8-4-2.1-1.5.6-1.8 2.5-.7 3.4"/></svg>')
 # 09/12/2026: Thầy chọn phương án A (phản biện menu): tên menu theo nhu cầu khách, tên cũ thành dòng phụ (MENU_PHU).
 MENU = [('tinh-thuc.html', 'Về Quý Nhơn'), ('phap-lanh.html', 'Thực hành'), ('y-dao.html', 'Chăm sóc'),
         ('thuc-hanh.html', 'Học viện'), ('dong-hanh.html', 'Cộng đồng')]
@@ -650,7 +654,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
       <a class="nut-tron nut-tien" href="{goc}tim-kiem.html" aria-label="Tìm kiếm" title="Tìm kiếm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
       <a class="nut-tron nut-tien nut-tk" href="{goc}dang-ky.html" aria-label="Tài khoản · Đăng ký thành viên" title="Tài khoản · Đăng ký thành viên"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
       <a class="nut-cong-dong" href="{goc}dat-lich.html" title="Đặt lịch chăm sóc sức khỏe">Đặt lịch</a>
-      <button class="nut-tron nut-am" type="button" aria-pressed="false" aria-label="Bật âm thanh nền" data-am="{goc}assets/am-thanh/nen.mp3"><span></span><span></span><span></span><span></span></button>
+      <button class="nut-tron nut-am" type="button" aria-pressed="false" aria-label="Bật âm thanh nền" data-am="{goc}assets/am-thanh/nen.mp3">{KHOA_SOL}</button>
       <button class="nut-tron nut-menu" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </nav>
   </div>

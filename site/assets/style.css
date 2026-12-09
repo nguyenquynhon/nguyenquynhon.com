@@ -2631,3 +2631,7 @@ details[open] .dx-mo{transform:rotate(45deg)}
   .kg-cua__the b{font-size:17px;margin-bottom:4px}
   .kg-cua__the span{font-size:13px;line-height:1.45;display:block}
 }
+/* Nút nhạc = khóa Sol (09/12/2026). Tắt: xám + gạch chéo; mở: vàng. Không chuyển động. */
+.nut-am{padding:0;align-items:center}
+.nut-am .khoa-sol{color:#9AA09C;opacity:.75;transition:color .3s,opacity .3s}
+.nut-am[aria-pressed=true] .khoa-sol{color:var(--vang-2);opacity:1}
