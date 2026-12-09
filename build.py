@@ -4962,7 +4962,8 @@ if __name__ == '__main__':
         if cu in ('index.html', 'cong-dong/bai.html') or cu.endswith('/'):
             if cu.endswith('/'):
                 dong.append(f'/{cu} /{moi} 301')
-                dong.append(f'/{cu[:-1]} /{moi} 301')
+                if f'/{cu[:-1]}' not in {x.split()[0] for x in dong[1:]} and f'{cu[:-1]}.html' not in DUONG and f'{cu[:-1]}.html' not in CHUYEN_THEM:
+                    dong.append(f'/{cu[:-1]} /{moi} 301')
             continue
         dong.append(f'/{cu} /{moi} 301')
         dong.append(f'/{cu[:-5]} /{moi} 301')
