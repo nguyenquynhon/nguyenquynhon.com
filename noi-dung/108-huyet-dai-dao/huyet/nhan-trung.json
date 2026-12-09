@@ -1,179 +1,179 @@
 {
-  "id": "MD08",
-  "number": 8,
-  "dao": "minh-dau",
-  "slug": "nhan-trung",
-  "name_vi": "Nhân Trung",
-  "name_han": "人中 (WHO: 水溝)",
-  "name_han_gian_the": "人中 (水沟)",
-  "pinyin": "rénzhōng (shuǐgōu)",
-  "code": "GV26",
-  "code_who": "GV26",
-  "meridian": "Đốc mạch (GV)",
-  "theme": "Trở về ở giữa.",
-  "memory_line": "Chao đảo thì về giữa.",
-  "name_meaning": {
-    "characters": [
-      {
-        "han": "人",
-        "am": "nhân",
-        "nghia": "người"
-      },
-      {
-        "han": "中",
-        "am": "trung",
-        "nghia": "giữa. 水 thủy = nước"
-      },
-      {
-        "han": "溝",
-        "am": "câu",
-        "nghia": "rãnh"
-      }
-    ],
-    "origin": "một cách giải thích truyền thống: mũi thông khí trời, miệng nhận khí đất, rãnh ở giữa là chỗ của \"người\". Đây là cách giảng trong sách huyệt, không phải sự thật giải phẫu, cần thẩm định xuất xứ.",
-    "symbolic": "con người đứng giữa trời và đất, giữ chỗ giữa khi chao đảo.",
-    "interpretation_note": "Phần 'symbolic' là diễn giải sáng tạo [BT], không phải nghĩa từ nguyên."
-  },
-  "location": {
-    "description": "ở mặt, điểm nối 1/3 trên và 2/3 dưới của rãnh nhân trung. WHO 2008 lấy điểm giữa rãnh và ghi điểm 1/3 trên là vị trí khác.",
-    "how_to_find": "Sờ rãnh dọc giữa mũi và môi trên, chia rãnh làm 3 phần, lấy điểm nối 1/3 trên và 2/3 dưới (giáo trình Việt Nam, Thầy chốt 09/12/2026).",
-    "view": "chinh-dien",
-    "confusable": [
-      {
-        "code": "GV27",
-        "name_vi": "Đoài Đoan",
-        "note": "bờ môi trên"
-      },
-      {
-        "code": "GV28",
-        "name_vi": "Ngân Giao",
-        "note": "bên trong môi"
-      }
-    ]
-  },
-  "indication": {
-    "tcm_properties": "",
-    "traditional_uses": [
-      "dùng trong cấp cứu ngất",
-      "choáng",
-      "đau cứng lưng cấp"
-    ]
-  },
-  "evidence_level": "so-bo",
-  "evidence": {
-    "summary": "chưa có bằng chứng tốt cho thấy bấm Nhân Trung giúp người ngất tỉnh hơn so với sơ cứu chuẩn. Mức: thấp.",
-    "limits": "người ngất, bất tỉnh phải được gọi 115, đặt nằm, kiểm tra thở; nếu không thở thì ép tim theo hướng dẫn sơ cứu. Bấm huyệt không thay thế cấp cứu."
-  },
-  "sensation": {
-    "region": "môi trên, rãnh dưới mũi.",
-    "observations": [
-      "hơi thở ra chạm môi trên, độ ấm của hơi thở."
-    ],
-    "guide": "Chỉ ghi nhận, không phán xét, không cần cảm thấy điều gì đặc biệt."
-  },
-  "practice": {
-    "self_touch": true,
-    "method": "đặt đầu ngón trỏ lên rãnh, ấn nhẹ 3–5 hơi thở, 1–2 lần. Không bấm móng tay mạnh.",
-    "steps": [
-      "đặt đầu ngón trỏ lên rãnh, ấn nhẹ 3–5 hơi thở, 1–2 lần.",
-      "Không bấm móng tay mạnh."
-    ],
-    "duration": "3–5 hơi thở, 1–2 lần"
-  },
-  "safety": {
-    "level": "than-trong",
-    "contraindications": [
-      "mụn, nhọt, vết loét vùng môi trên; vừa chấn thương mặt."
-    ],
-    "warnings": [
-      "gọi 115 và sơ cứu trước, không tốn thời gian bấm huyệt."
-    ],
-    "do_not_self": []
-  },
-  "contemplation": {
-    "topic": "Đứng giữa trời đất",
-    "posture": "đứng, hai bàn chân song song, đầu gối mềm.",
-    "breath": "tự nhiên, cảm nhận hơi thở ra chạm môi trên.",
-    "attention": "rãnh môi trên, rồi trục giữa thân từ đỉnh đầu xuống bàn chân.",
-    "script": [
-      "Tôi để thân nghiêng nhẹ ra trước, rồi ra sau, rồi tự tìm về chỗ đứng thẳng.",
-      "Tôi nghiêng sang trái, sang phải, rồi về giữa.",
-      "Thân tôi biết tìm về giữa mà không cần ai chỉ.",
-      "Tôi nhớ một lúc mình chao đảo: một tin xấu, một lời nặng.",
-      "Tôi hỏi: cái gì giúp tôi đứng lại được?",
-      "Hơi thở chạm môi trên, đều đặn.",
-      "Đó là chỗ tôi trở về."
-    ],
-    "minutes": 3,
-    "closing": "đứng yên, cảm nhận trục giữa, thả tay."
-  },
-  "reflection": {
-    "lesson": "chao đảo là chuyện của đời; điều quý là biết đường về giữa.",
-    "message": "Về giữa, rồi mới đi."
-  },
-  "reflection_question": "Khi chao đảo, điều gì giúp ta trở về giữa?",
-  "daily_action": {
-    "action": "học thuộc số 115 và các bước sơ cứu người ngất; đó là việc lành thật sự.",
-    "habit": "phản ứng ngay khi đang giận; tập đợi ba hơi thở.",
-    "self_observation": "hôm nay điều gì làm mình chao đảo nhất?",
-    "evening_reminder": "Tôi đã về giữa được bằng cách nào?",
-    "kind_act": "Tìm hiểu một lớp sơ cứu cơ bản gần nơi mình sống."
-  },
-  "flashcard": {
-    "front_question": "Gặp người ngất, việc đầu tiên là bấm Nhân Trung?",
-    "back_answer": "Không. Gọi 115, đặt nằm, kiểm tra thở, sơ cứu. Nhân Trung (Thủy Câu GV26) ở rãnh môi trên. Quán: trở về ở giữa.",
-    "back_meaning": "Trở về ở giữa.",
-    "back_practice": "Tìm hiểu một lớp sơ cứu cơ bản gần nơi mình sống."
-  },
-  "references": [
-    {
-      "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
-      "author": "WHO Regional Office for the Western Pacific",
-      "year": "2008",
-      "publisher": "WHO",
-      "url": "",
-      "used_for": "Vị trí, mã huyệt"
-    },
-    {
-      "title": "Grasping the Wind",
-      "author": "Ellis A., Wiseman N., Boss K.",
-      "year": "1989",
-      "publisher": "Paradigm Publications",
-      "url": "",
-      "used_for": "Nghĩa tên huyệt"
-    },
-    {
-      "title": "A Manual of Acupuncture",
-      "author": "Deadman P., Al-Khafaji M., Baker K.",
-      "year": "",
-      "publisher": "Journal of Chinese Medicine Publications",
-      "url": "",
-      "used_for": "Ứng dụng truyền thống, huyệt dễ nhầm"
-    },
-    {
-      "title": "Châm cứu (giáo trình)",
-      "author": "Khoa YHCT, Trường Đại học Y Hà Nội",
-      "year": "",
-      "publisher": "NXB Y học",
-      "url": "",
-      "used_for": "Tên Việt, định vị theo giáo trình VN (Thầy ghi ấn bản)"
-    }
+ "id": "MD08",
+ "number": 8,
+ "dao": "minh-dau",
+ "slug": "nhan-trung",
+ "name_vi": "Nhân Trung",
+ "name_han": "人中 (WHO: 水溝)",
+ "name_han_gian_the": "人中 (水沟)",
+ "pinyin": "rénzhōng (shuǐgōu)",
+ "code": "GV26",
+ "code_who": "GV26",
+ "meridian": "Đốc mạch (GV)",
+ "theme": "Trở về ở giữa.",
+ "memory_line": "Chao đảo thì về giữa.",
+ "name_meaning": {
+  "characters": [
+   {
+    "han": "人",
+    "am": "nhân",
+    "nghia": "người"
+   },
+   {
+    "han": "中",
+    "am": "trung",
+    "nghia": "giữa. 水 thủy = nước"
+   },
+   {
+    "han": "溝",
+    "am": "câu",
+    "nghia": "rãnh"
+   }
   ],
-  "image": {
-    "file": "",
-    "alt": "",
-    "credit": ""
+  "origin": "một cách giải thích truyền thống: mũi thông khí trời, miệng nhận khí đất, rãnh ở giữa là chỗ của \"người\". Đây là cách giảng trong sách huyệt, không phải sự thật giải phẫu, cần thẩm định xuất xứ.",
+  "symbolic": "con người đứng giữa trời và đất, giữ chỗ giữa khi chao đảo.",
+  "interpretation_note": "Phần 'symbolic' là diễn giải sáng tạo [BT], không phải nghĩa từ nguyên."
+ },
+ "location": {
+  "description": "ở mặt, điểm nối 1/3 trên và 2/3 dưới của rãnh nhân trung. WHO 2008 lấy điểm giữa rãnh và ghi điểm 1/3 trên là vị trí khác.",
+  "how_to_find": "Sờ rãnh dọc giữa mũi và môi trên, chia rãnh làm 3 phần, lấy điểm nối 1/3 trên và 2/3 dưới (giáo trình Việt Nam, Thầy chốt 09/12/2026).",
+  "view": "chinh-dien",
+  "confusable": [
+   {
+    "code": "GV27",
+    "name_vi": "Đoài Đoan",
+    "note": "bờ môi trên"
+   },
+   {
+    "code": "GV28",
+    "name_vi": "Ngân Giao",
+    "note": "bên trong môi"
+   }
+  ]
+ },
+ "indication": {
+  "tcm_properties": "",
+  "traditional_uses": [
+   "dùng trong cấp cứu ngất",
+   "choáng",
+   "đau cứng lưng cấp"
+  ]
+ },
+ "evidence_level": "so-bo",
+ "evidence": {
+  "summary": "chưa có bằng chứng tốt cho thấy bấm Nhân Trung giúp người ngất tỉnh hơn so với sơ cứu chuẩn. Mức: thấp.",
+  "limits": "người ngất, bất tỉnh phải được gọi 115, đặt nằm, kiểm tra thở; nếu không thở thì ép tim theo hướng dẫn sơ cứu. Bấm huyệt không thay thế cấp cứu."
+ },
+ "sensation": {
+  "region": "môi trên, rãnh dưới mũi.",
+  "observations": [
+   "hơi thở ra chạm môi trên, độ ấm của hơi thở."
+  ],
+  "guide": "Chỉ ghi nhận, không phán xét, không cần cảm thấy điều gì đặc biệt."
+ },
+ "practice": {
+  "self_touch": true,
+  "method": "đặt đầu ngón trỏ lên rãnh, ấn nhẹ 3–5 hơi thở, 1–2 lần. Không bấm móng tay mạnh.",
+  "steps": [
+   "đặt đầu ngón trỏ lên rãnh, ấn nhẹ 3–5 hơi thở, 1–2 lần.",
+   "Không bấm móng tay mạnh."
+  ],
+  "duration": "3–5 hơi thở, 1–2 lần"
+ },
+ "safety": {
+  "level": "than-trong",
+  "contraindications": [
+   "mụn, nhọt, vết loét vùng môi trên; vừa chấn thương mặt."
+  ],
+  "warnings": [
+   "gọi 115 và sơ cứu trước, không tốn thời gian bấm huyệt."
+  ],
+  "do_not_self": []
+ },
+ "contemplation": {
+  "topic": "Đứng giữa trời đất",
+  "posture": "đứng, hai bàn chân song song, đầu gối mềm.",
+  "breath": "tự nhiên, cảm nhận hơi thở ra chạm môi trên.",
+  "attention": "rãnh môi trên, rồi trục giữa thân từ đỉnh đầu xuống bàn chân.",
+  "script": [
+   "Tôi để thân nghiêng nhẹ ra trước, rồi ra sau, rồi tự tìm về chỗ đứng thẳng.",
+   "Tôi nghiêng sang trái, sang phải, rồi về giữa.",
+   "Thân tôi biết tìm về giữa mà không cần ai chỉ.",
+   "Tôi nhớ một lúc mình chao đảo: một tin xấu, một lời nặng.",
+   "Tôi hỏi: cái gì giúp tôi đứng lại được?",
+   "Hơi thở chạm môi trên, đều đặn.",
+   "Đó là chỗ tôi trở về."
+  ],
+  "minutes": 3,
+  "closing": "đứng yên, cảm nhận trục giữa, thả tay."
+ },
+ "reflection": {
+  "lesson": "chao đảo là chuyện của đời; điều quý là biết đường về giữa.",
+  "message": "Về giữa, rồi mới đi."
+ },
+ "reflection_question": "Khi chao đảo, điều gì giúp ta trở về giữa?",
+ "daily_action": {
+  "action": "học thuộc số 115 và các bước sơ cứu người ngất; đó là việc lành thật sự.",
+  "habit": "phản ứng ngay khi đang giận; tập đợi ba hơi thở.",
+  "self_observation": "hôm nay điều gì làm mình chao đảo nhất?",
+  "evening_reminder": "Tôi đã về giữa được bằng cách nào?",
+  "kind_act": "Tìm hiểu một lớp sơ cứu cơ bản gần nơi mình sống."
+ },
+ "flashcard": {
+  "front_question": "Gặp người ngất, việc đầu tiên là bấm Nhân Trung?",
+  "back_answer": "Không. Gọi 115, đặt nằm, kiểm tra thở, sơ cứu. Nhân Trung (Thủy Câu GV26) ở rãnh môi trên. Quán: trở về ở giữa.",
+  "back_meaning": "Trở về ở giữa.",
+  "back_practice": "Tìm hiểu một lớp sơ cứu cơ bản gần nơi mình sống."
+ },
+ "references": [
+  {
+   "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
+   "author": "WHO Regional Office for the Western Pacific",
+   "year": "2008",
+   "publisher": "WHO",
+   "url": "",
+   "used_for": "Vị trí, mã huyệt"
   },
-  "audio": {
-    "file": "",
-    "minutes": 0
+  {
+   "title": "Grasping the Wind",
+   "author": "Ellis A., Wiseman N., Boss K.",
+   "year": "1989",
+   "publisher": "Paradigm Publications",
+   "url": "",
+   "used_for": "Nghĩa tên huyệt"
   },
-  "illustration_status": "chua-co",
-  "review_status": "draft",
-  "review": {
-    "reviewer": "",
-    "date": "",
-    "notes": "Thầy chốt 09/12/2026: vị trí theo giáo trình VN (1/3 trên). Bản nháp Claude soạn 09/12/2026; cần Thầy thẩm định trước khi Approved."
+  {
+   "title": "A Manual of Acupuncture",
+   "author": "Deadman P., Al-Khafaji M., Baker K.",
+   "year": "",
+   "publisher": "Journal of Chinese Medicine Publications",
+   "url": "",
+   "used_for": "Ứng dụng truyền thống, huyệt dễ nhầm"
   },
-  "updated": "2026-12-09"
+  {
+   "title": "Châm cứu (giáo trình)",
+   "author": "Khoa YHCT, Trường Đại học Y Hà Nội",
+   "year": "",
+   "publisher": "NXB Y học",
+   "url": "",
+   "used_for": "Tên Việt, định vị theo giáo trình VN (Thầy ghi ấn bản)"
+  }
+ ],
+ "image": {
+  "file": "nhan-trung.svg",
+  "alt": "Sơ đồ vị trí huyệt Nhân Trung (GV26)",
+  "credit": "Sơ đồ tự vẽ · Đức Nghiêm Trí · chờ thẩm định vị trí"
+ },
+ "audio": {
+  "file": "",
+  "minutes": 0
+ },
+ "illustration_status": "cho-tham-dinh",
+ "review_status": "draft",
+ "review": {
+  "reviewer": "",
+  "date": "",
+  "notes": "Thầy chốt 09/12/2026: vị trí theo giáo trình VN (1/3 trên). Bản nháp Claude soạn 09/12/2026; cần Thầy thẩm định trước khi Approved."
+ },
+ "updated": "2026-12-09"
 }

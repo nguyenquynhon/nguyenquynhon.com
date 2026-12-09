@@ -3596,7 +3596,7 @@ def hdd_du_lieu():
             f = h.get('flashcard') or {}
             im = (h.get('image') or {}).get('file', '')
             o.update(u=hdd_url(h), h=h.get('name_han', ''), k=h.get('meridian', ''), q=f.get('front_question', ''), a=f.get('back_answer', ''),
-                     y=f.get('back_meaning', ''), t=f.get('back_practice', ''), i=f'/assets/img/huyet/{im}' if im else '',
+                     y=f.get('back_meaning', ''), t=f.get('back_practice', ''), i=(f'/assets/img/huyet/{im[:-4]}-the.svg' if im.endswith('.svg') and (SITE / 'assets' / 'img' / 'huyet' / f'{im[:-4]}-the.svg').exists() else f'/assets/img/huyet/{im}') if im else '',
                      at=HDD_AN_TOAN.get((h.get('safety') or {}).get('level', 'thuong'), ('', ''))[1])
         ds.append(o)
     return json.dumps({'dao': [[d['id'], d['name_vi'], d['number']] for d in HDD_DAO], 'huyet': ds}, ensure_ascii=False, separators=(',', ':'))

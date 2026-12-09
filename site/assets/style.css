@@ -2717,7 +2717,7 @@ body.pl-trang main .hdd-giay a{color:var(--gd-truc)}
 .hdd-the__mat{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:26px 22px;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
   background:var(--gd-nen) radial-gradient(rgba(107,74,43,.05) 1px,transparent 1.4px) 0 0/7px 7px;color:var(--gd-chu);border:1px solid rgba(225,182,91,.5);box-shadow:0 18px 40px -20px rgba(0,0,0,.7)}
 .hdd-the__sau{transform:rotateY(180deg);justify-content:flex-start;text-align:left;overflow:auto}
-.hdd-the__mat img{max-height:170px;width:auto;border-radius:10px}
+.hdd-the__mat img{max-height:220px;width:auto;border-radius:10px}
 .hdd-the__hinh{font:400 72px/1 "Noto Serif TC",serif;color:rgba(107,74,43,.4)}
 .hdd-the__mat b{font:500 30px/1.2 var(--serif);color:var(--gd-nau)}
 .hdd-the__mat small{font:600 15px/1.4 var(--sans);color:var(--gd-truc);letter-spacing:.05em}

@@ -1,175 +1,175 @@
 {
-  "id": "MD10",
-  "number": 10,
-  "dao": "minh-dau",
-  "slug": "thinh-cung",
-  "name_vi": "Thính Cung",
-  "name_han": "聽宮",
-  "name_han_gian_the": "听宫",
-  "pinyin": "tīnggōng",
-  "code": "SI19",
-  "code_who": "SI19",
-  "meridian": "Tiểu trường (SI)",
-  "theme": "Lắng nghe thật.",
-  "memory_line": "Nghe để hiểu, không phải để đáp.",
-  "name_meaning": {
-    "characters": [
-      {
-        "han": "聽",
-        "am": "thính",
-        "nghia": "nghe"
-      },
-      {
-        "han": "宮",
-        "am": "cung",
-        "nghia": "cung điện, nơi chốn chính"
-      }
-    ],
-    "origin": "huyệt ngay trước tai, dùng cho các chứng về tai, như \"cung của sự nghe\".",
-    "symbolic": "một căn phòng yên để nghe trọn.",
-    "interpretation_note": "Phần 'symbolic' là diễn giải sáng tạo [BT], không phải nghĩa từ nguyên."
-  },
-  "location": {
-    "description": "ở mặt, chỗ lõm giữa bờ trước bình tai và bờ sau lồi cầu xương hàm dưới.",
-    "how_to_find": "há miệng nhẹ, chỗ lõm hiện rõ ngay trước bình tai.",
-    "view": "nghieng",
-    "confusable": [
-      {
-        "code": "TE21",
-        "name_vi": "Nhĩ Môn",
-        "note": "phía trên"
-      },
-      {
-        "code": "GB2",
-        "name_vi": "Thính Hội",
-        "note": "phía dưới"
-      }
-    ]
-  },
-  "indication": {
-    "tcm_properties": "",
-    "traditional_uses": [
-      "ù tai",
-      "nghe kém",
-      "đau tai",
-      "đau khớp hàm"
-    ]
-  },
-  "evidence_level": "so-bo",
-  "evidence": {
-    "summary": "các tổng quan về châm cứu cho ù tai cho kết quả chưa thống nhất, chất lượng thấp. Mức: thấp, cần thẩm định.",
-    "limits": "không hứa cải thiện thính lực."
-  },
-  "sensation": {
-    "region": "trước tai, khớp thái dương hàm.",
-    "observations": [
-      "khớp hàm chuyển động khi há miệng; tiếng động quanh mình, gần và xa."
-    ],
-    "guide": "Chỉ ghi nhận, không phán xét, không cần cảm thấy điều gì đặc biệt."
-  },
-  "practice": {
-    "self_touch": true,
-    "method": "há miệng nhẹ, đặt đầu ngón trỏ vào chỗ lõm, ấn nhẹ 3–5 hơi thở rồi khép miệng, xoa vòng nhỏ. Tổng 30–60 giây.",
-    "steps": [
-      "há miệng nhẹ, đặt đầu ngón trỏ vào chỗ lõm, ấn nhẹ 3–5 hơi thở rồi khép miệng, xoa vòng nhỏ.",
-      "Tổng 30–60 giây."
-    ],
-    "duration": "30–60 giây"
-  },
-  "safety": {
-    "level": "than-trong",
-    "contraindications": [],
-    "warnings": [
-      "nghe kém hay điếc đột ngột (nên khám trong vòng vài ngày đầu), chóng mặt dữ dội, tai chảy mủ, sốt.",
-      "Không đưa vật gì vào ống tai. Không ấn mạnh khi khớp hàm đang đau, kêu lụp cụp nhiều."
-    ],
-    "do_not_self": []
-  },
-  "contemplation": {
-    "topic": "Nghe như căn phòng rộng",
-    "posture": "ngồi, mắt nhắm, hàm hơi hé.",
-    "breath": "tự nhiên.",
-    "attention": "âm thanh, từ xa đến gần.",
-    "script": [
-      "Tôi nghe âm thanh xa nhất có thể: tiếng xe, tiếng chim.",
-      "Rồi gần hơn: tiếng quạt, tiếng người.",
-      "Rồi gần nhất: hơi thở của chính tôi.",
-      "Tôi không chọn âm thanh nào.",
-      "Tôi để tất cả vào, như một căn phòng rộng mở cửa.",
-      "Khi tôi muốn đặt tên, 'tiếng ồn', 'phiền', tôi biết đó là ý nghĩ, và quay về chỉ nghe.",
-      "Tôi nhớ một người hôm nay đã nói với tôi.",
-      "Tôi đã nghe họ trọn vẹn được bao nhiêu?"
-    ],
-    "minutes": 4,
-    "closing": "mở mắt, nghe thêm ba hơi thở rồi mới nói."
-  },
-  "reflection": {
-    "lesson": "nhiều khi ta chỉ nghe để chờ đến lượt mình nói.",
-    "message": "Nghe trọn là thương."
-  },
-  "reflection_question": "Ta đã thực sự lắng nghe người khác, hay chỉ chờ đến lượt mình nói?",
-  "daily_action": {
-    "action": "trong một cuộc trò chuyện, nhắc lại ý người kia trước khi nói ý mình.",
-    "habit": "đeo tai nghe âm lượng lớn nhiều giờ; giữ âm lượng vừa, nghỉ tai.",
-    "self_observation": "mình ngắt lời người khác mấy lần hôm nay?",
-    "evening_reminder": "Hôm nay tôi đã nghe trọn ai?",
-    "kind_act": "Gọi cho một người thân và chỉ hỏi, chỉ nghe."
-  },
-  "flashcard": {
-    "front_question": "Tìm Thính Cung SI19 thế nào?",
-    "back_answer": "Há miệng nhẹ, chỗ lõm giữa bình tai và lồi cầu hàm dưới. Điếc đột ngột: đi khám ngay. Quán: lắng nghe thật.",
-    "back_meaning": "Lắng nghe thật.",
-    "back_practice": "Gọi cho một người thân và chỉ hỏi, chỉ nghe."
-  },
-  "references": [
-    {
-      "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
-      "author": "WHO Regional Office for the Western Pacific",
-      "year": "2008",
-      "publisher": "WHO",
-      "url": "",
-      "used_for": "Vị trí, mã huyệt"
-    },
-    {
-      "title": "Grasping the Wind",
-      "author": "Ellis A., Wiseman N., Boss K.",
-      "year": "1989",
-      "publisher": "Paradigm Publications",
-      "url": "",
-      "used_for": "Nghĩa tên huyệt"
-    },
-    {
-      "title": "A Manual of Acupuncture",
-      "author": "Deadman P., Al-Khafaji M., Baker K.",
-      "year": "",
-      "publisher": "Journal of Chinese Medicine Publications",
-      "url": "",
-      "used_for": "Ứng dụng truyền thống, huyệt dễ nhầm"
-    },
-    {
-      "title": "Châm cứu (giáo trình)",
-      "author": "Khoa YHCT, Trường Đại học Y Hà Nội",
-      "year": "",
-      "publisher": "NXB Y học",
-      "url": "",
-      "used_for": "Tên Việt, định vị theo giáo trình VN (Thầy ghi ấn bản)"
-    }
+ "id": "MD10",
+ "number": 10,
+ "dao": "minh-dau",
+ "slug": "thinh-cung",
+ "name_vi": "Thính Cung",
+ "name_han": "聽宮",
+ "name_han_gian_the": "听宫",
+ "pinyin": "tīnggōng",
+ "code": "SI19",
+ "code_who": "SI19",
+ "meridian": "Tiểu trường (SI)",
+ "theme": "Lắng nghe thật.",
+ "memory_line": "Nghe để hiểu, không phải để đáp.",
+ "name_meaning": {
+  "characters": [
+   {
+    "han": "聽",
+    "am": "thính",
+    "nghia": "nghe"
+   },
+   {
+    "han": "宮",
+    "am": "cung",
+    "nghia": "cung điện, nơi chốn chính"
+   }
   ],
-  "image": {
-    "file": "",
-    "alt": "",
-    "credit": ""
+  "origin": "huyệt ngay trước tai, dùng cho các chứng về tai, như \"cung của sự nghe\".",
+  "symbolic": "một căn phòng yên để nghe trọn.",
+  "interpretation_note": "Phần 'symbolic' là diễn giải sáng tạo [BT], không phải nghĩa từ nguyên."
+ },
+ "location": {
+  "description": "ở mặt, chỗ lõm giữa bờ trước bình tai và bờ sau lồi cầu xương hàm dưới.",
+  "how_to_find": "há miệng nhẹ, chỗ lõm hiện rõ ngay trước bình tai.",
+  "view": "nghieng",
+  "confusable": [
+   {
+    "code": "TE21",
+    "name_vi": "Nhĩ Môn",
+    "note": "phía trên"
+   },
+   {
+    "code": "GB2",
+    "name_vi": "Thính Hội",
+    "note": "phía dưới"
+   }
+  ]
+ },
+ "indication": {
+  "tcm_properties": "",
+  "traditional_uses": [
+   "ù tai",
+   "nghe kém",
+   "đau tai",
+   "đau khớp hàm"
+  ]
+ },
+ "evidence_level": "so-bo",
+ "evidence": {
+  "summary": "các tổng quan về châm cứu cho ù tai cho kết quả chưa thống nhất, chất lượng thấp. Mức: thấp, cần thẩm định.",
+  "limits": "không hứa cải thiện thính lực."
+ },
+ "sensation": {
+  "region": "trước tai, khớp thái dương hàm.",
+  "observations": [
+   "khớp hàm chuyển động khi há miệng; tiếng động quanh mình, gần và xa."
+  ],
+  "guide": "Chỉ ghi nhận, không phán xét, không cần cảm thấy điều gì đặc biệt."
+ },
+ "practice": {
+  "self_touch": true,
+  "method": "há miệng nhẹ, đặt đầu ngón trỏ vào chỗ lõm, ấn nhẹ 3–5 hơi thở rồi khép miệng, xoa vòng nhỏ. Tổng 30–60 giây.",
+  "steps": [
+   "há miệng nhẹ, đặt đầu ngón trỏ vào chỗ lõm, ấn nhẹ 3–5 hơi thở rồi khép miệng, xoa vòng nhỏ.",
+   "Tổng 30–60 giây."
+  ],
+  "duration": "30–60 giây"
+ },
+ "safety": {
+  "level": "than-trong",
+  "contraindications": [],
+  "warnings": [
+   "nghe kém hay điếc đột ngột (nên khám trong vòng vài ngày đầu), chóng mặt dữ dội, tai chảy mủ, sốt.",
+   "Không đưa vật gì vào ống tai. Không ấn mạnh khi khớp hàm đang đau, kêu lụp cụp nhiều."
+  ],
+  "do_not_self": []
+ },
+ "contemplation": {
+  "topic": "Nghe như căn phòng rộng",
+  "posture": "ngồi, mắt nhắm, hàm hơi hé.",
+  "breath": "tự nhiên.",
+  "attention": "âm thanh, từ xa đến gần.",
+  "script": [
+   "Tôi nghe âm thanh xa nhất có thể: tiếng xe, tiếng chim.",
+   "Rồi gần hơn: tiếng quạt, tiếng người.",
+   "Rồi gần nhất: hơi thở của chính tôi.",
+   "Tôi không chọn âm thanh nào.",
+   "Tôi để tất cả vào, như một căn phòng rộng mở cửa.",
+   "Khi tôi muốn đặt tên, 'tiếng ồn', 'phiền', tôi biết đó là ý nghĩ, và quay về chỉ nghe.",
+   "Tôi nhớ một người hôm nay đã nói với tôi.",
+   "Tôi đã nghe họ trọn vẹn được bao nhiêu?"
+  ],
+  "minutes": 4,
+  "closing": "mở mắt, nghe thêm ba hơi thở rồi mới nói."
+ },
+ "reflection": {
+  "lesson": "nhiều khi ta chỉ nghe để chờ đến lượt mình nói.",
+  "message": "Nghe trọn là thương."
+ },
+ "reflection_question": "Ta đã thực sự lắng nghe người khác, hay chỉ chờ đến lượt mình nói?",
+ "daily_action": {
+  "action": "trong một cuộc trò chuyện, nhắc lại ý người kia trước khi nói ý mình.",
+  "habit": "đeo tai nghe âm lượng lớn nhiều giờ; giữ âm lượng vừa, nghỉ tai.",
+  "self_observation": "mình ngắt lời người khác mấy lần hôm nay?",
+  "evening_reminder": "Hôm nay tôi đã nghe trọn ai?",
+  "kind_act": "Gọi cho một người thân và chỉ hỏi, chỉ nghe."
+ },
+ "flashcard": {
+  "front_question": "Tìm Thính Cung SI19 thế nào?",
+  "back_answer": "Há miệng nhẹ, chỗ lõm giữa bình tai và lồi cầu hàm dưới. Điếc đột ngột: đi khám ngay. Quán: lắng nghe thật.",
+  "back_meaning": "Lắng nghe thật.",
+  "back_practice": "Gọi cho một người thân và chỉ hỏi, chỉ nghe."
+ },
+ "references": [
+  {
+   "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
+   "author": "WHO Regional Office for the Western Pacific",
+   "year": "2008",
+   "publisher": "WHO",
+   "url": "",
+   "used_for": "Vị trí, mã huyệt"
   },
-  "audio": {
-    "file": "",
-    "minutes": 0
+  {
+   "title": "Grasping the Wind",
+   "author": "Ellis A., Wiseman N., Boss K.",
+   "year": "1989",
+   "publisher": "Paradigm Publications",
+   "url": "",
+   "used_for": "Nghĩa tên huyệt"
   },
-  "illustration_status": "chua-co",
-  "review_status": "draft",
-  "review": {
-    "reviewer": "",
-    "date": "",
-    "notes": "Bản nháp Claude soạn 09/12/2026; cần Thầy thẩm định trước khi Approved."
+  {
+   "title": "A Manual of Acupuncture",
+   "author": "Deadman P., Al-Khafaji M., Baker K.",
+   "year": "",
+   "publisher": "Journal of Chinese Medicine Publications",
+   "url": "",
+   "used_for": "Ứng dụng truyền thống, huyệt dễ nhầm"
   },
-  "updated": "2026-12-09"
+  {
+   "title": "Châm cứu (giáo trình)",
+   "author": "Khoa YHCT, Trường Đại học Y Hà Nội",
+   "year": "",
+   "publisher": "NXB Y học",
+   "url": "",
+   "used_for": "Tên Việt, định vị theo giáo trình VN (Thầy ghi ấn bản)"
+  }
+ ],
+ "image": {
+  "file": "thinh-cung.svg",
+  "alt": "Sơ đồ vị trí huyệt Thính Cung (SI19)",
+  "credit": "Sơ đồ tự vẽ · Đức Nghiêm Trí · chờ thẩm định vị trí"
+ },
+ "audio": {
+  "file": "",
+  "minutes": 0
+ },
+ "illustration_status": "cho-tham-dinh",
+ "review_status": "draft",
+ "review": {
+  "reviewer": "",
+  "date": "",
+  "notes": "Bản nháp Claude soạn 09/12/2026; cần Thầy thẩm định trước khi Approved."
+ },
+ "updated": "2026-12-09"
 }

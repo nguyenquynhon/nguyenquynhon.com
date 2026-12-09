@@ -1,185 +1,185 @@
 {
-  "id": "MD05",
-  "number": 5,
-  "dao": "minh-dau",
-  "slug": "thai-duong",
-  "name_vi": "Thái Dương",
-  "name_han": "太陽",
-  "name_han_gian_the": "太阳",
-  "pinyin": "tàiyáng",
-  "code": "EX-HN5",
-  "code_who": "EX-HN5",
-  "meridian": "Huyệt ngoài kinh",
-  "theme": "Sáng mà không cháy.",
-  "memory_line": "Mặt trời cũng biết lặn.",
-  "name_meaning": {
-    "characters": [
-      {
-        "han": "太",
-        "am": "thái",
-        "nghia": "rất, lớn"
-      },
-      {
-        "han": "陽",
-        "am": "dương",
-        "nghia": "phần dương, ánh sáng"
-      }
-    ],
-    "origin": "trong tiếng Hán, vùng hai bên thái dương vốn gọi là 太陽穴; huyệt mang tên của vùng. Không liên quan trực tiếp tới kinh Thái dương (Bàng quang, Tiểu trường).",
-    "symbolic": "mặt trời sáng rực rồi cũng lặn; năng lực cần có lúc nghỉ.",
-    "interpretation_note": "Phần 'symbolic' là diễn giải sáng tạo [BT], không phải nghĩa từ nguyên."
-  },
-  "location": {
-    "description": "chỗ lõm khoảng một khoát ngón tay phía sau điểm giữa đuôi chân mày và đuôi mắt. (Không có trong WHO 2008; theo giáo trình châm cứu, cần thẩm định.) vùng thái dương có xương sọ mỏng và động mạch thái dương nông chạy dưới da.",
-    "how_to_find": "đặt ngón giữa giữa đuôi mày và đuôi mắt, trượt ra sau đến chỗ mềm lõm.",
-    "view": "nghieng",
-    "confusable": [
-      {
-        "code": "TE23",
-        "name_vi": "Ty Trúc Không",
-        "note": "đuôi chân mày"
-      },
-      {
-        "code": "GB1",
-        "name_vi": "Đồng Tử Liêu",
-        "note": "sát đuôi mắt"
-      }
-    ]
-  },
-  "indication": {
-    "tcm_properties": "",
-    "traditional_uses": [
-      "đau đầu một bên hay hai bên",
-      "mỏi mắt",
-      "đau mắt"
-    ]
-  },
-  "evidence_level": "so-bo",
-  "evidence": {
-    "summary": "tổng quan Cochrane (Linde và cộng sự, 2016) thấy châm cứu nói chung có ích cho phòng đau đầu căng cơ; không đánh giá riêng huyệt này, cũng không đánh giá day ấn. Mức: thấp với day ấn tại huyệt.",
-    "limits": "không dùng thay cho khám khi đau đầu có dấu hiệu nguy hiểm."
-  },
-  "sensation": {
-    "region": "cơ thái dương, da mỏng hai bên trán.",
-    "observations": [
-      "nhịp mạch đập nhẹ dưới ngón tay, cơ căng khi nghiến răng, giãn khi hàm thả lỏng."
-    ],
-    "guide": "Chỉ ghi nhận, không phán xét, không cần cảm thấy điều gì đặc biệt."
-  },
-  "practice": {
-    "self_touch": true,
-    "method": "đặt bụng ngón giữa hai tay lên hai bên, xoa vòng chậm về phía sau, lực nhẹ, 30–60 giây. Không ấn mạnh, không gõ, không cạo gió mạnh vùng này.",
-    "steps": [
-      "đặt bụng ngón giữa hai tay lên hai bên, xoa vòng chậm về phía sau, lực nhẹ, 30–60 giây.",
-      "Không ấn mạnh, không gõ, không cạo gió mạnh vùng này."
-    ],
-    "duration": "30–60 giây"
-  },
-  "safety": {
-    "level": "than-trong",
-    "contraindications": [
-      "vừa va đập vùng đầu; có vết thương, mụn viêm."
-    ],
-    "warnings": [
-      "đau đầu dữ dội đột ngột \"như sét đánh\"; đau đầu ở người trên 50 tuổi kèm đau khi chạm vùng thái dương, đau hàm khi nhai hoặc nhìn mờ; đau đầu kèm sốt, cứng cổ, yếu liệt, nói khó."
-    ],
-    "do_not_self": []
-  },
-  "contemplation": {
-    "topic": "Mặt trời lặn",
-    "posture": "nằm ngửa, gối kê nhẹ dưới đầu gối.",
-    "breath": "tự nhiên.",
-    "attention": "hai bên thái dương và hàm.",
-    "script": [
-      "Tôi nằm xuống sau một ngày làm việc.",
-      "Tôi để ý hai bên thái dương.",
-      "Ở đó có căng không?",
-      "Tôi để hàm hơi hé, lưỡi nằm mềm.",
-      "Tôi hình dung buổi chiều, mặt trời xuống dần sau núi.",
-      "Mặt trời không tiếc ánh sáng đã cho.",
-      "Nó nghỉ để sáng mai lên lại.",
-      "Tôi cũng vậy.",
-      "Những việc dang dở có thể chờ.",
-      "Bây giờ là lúc nghỉ."
-    ],
-    "minutes": 4,
-    "closing": "cảm nhận lưng nằm trên sàn, để thân nặng xuống, nằm thêm một chút rồi mới ngồi dậy."
-  },
-  "reflection": {
-    "lesson": "làm việc quá sức không làm ta sáng hơn; nghỉ đúng lúc là một phần của làm việc tốt.",
-    "message": "Biết nghỉ để sáng lâu."
-  },
-  "reflection_question": "Ta có đang đốt mình để chiếu sáng cho mọi việc, mà quên nghỉ?",
-  "daily_action": {
-    "action": "đặt một giờ \"tắt việc\" và giữ đúng.",
-    "habit": "nghiến răng, cắn chặt hàm khi tập trung.",
-    "self_observation": "lúc nào trong ngày hàm mình cắn chặt?",
-    "evening_reminder": "Hôm nay tôi đã cho mình nghỉ chưa?",
-    "kind_act": "Tắt máy đúng giờ đã hẹn với mình."
-  },
-  "flashcard": {
-    "front_question": "Day Thái Dương cần lưu ý gì?",
-    "back_answer": "Vùng xương mỏng, có động mạch nông. Chỉ xoa nhẹ, không ấn mạnh. Đau đầu đột ngột dữ dội: đi khám ngay. Quán: sáng mà không cháy.",
-    "back_meaning": "Sáng mà không cháy.",
-    "back_practice": "Tắt máy đúng giờ đã hẹn với mình."
-  },
-  "references": [
-    {
-      "title": "A Proposed Standard International Acupuncture Nomenclature",
-      "author": "WHO",
-      "year": "1991",
-      "publisher": "WHO, Geneva",
-      "url": "",
-      "used_for": "Mã huyệt ngoài kinh"
-    },
-    {
-      "title": "Grasping the Wind",
-      "author": "Ellis A., Wiseman N., Boss K.",
-      "year": "1989",
-      "publisher": "Paradigm Publications",
-      "url": "",
-      "used_for": "Nghĩa tên huyệt"
-    },
-    {
-      "title": "A Manual of Acupuncture",
-      "author": "Deadman P., Al-Khafaji M., Baker K.",
-      "year": "",
-      "publisher": "Journal of Chinese Medicine Publications",
-      "url": "",
-      "used_for": "Ứng dụng truyền thống, huyệt dễ nhầm"
-    },
-    {
-      "title": "Châm cứu (giáo trình)",
-      "author": "Khoa YHCT, Trường Đại học Y Hà Nội",
-      "year": "",
-      "publisher": "NXB Y học",
-      "url": "",
-      "used_for": "Tên Việt, định vị theo giáo trình VN (Thầy ghi ấn bản)"
-    },
-    {
-      "title": "Acupuncture for the prevention of tension-type headache",
-      "author": "Linde K. và cộng sự",
-      "year": "2016",
-      "publisher": "Cochrane Database of Systematic Reviews",
-      "url": "",
-      "used_for": "Bối cảnh bằng chứng (châm cứu nói chung)"
-    }
+ "id": "MD05",
+ "number": 5,
+ "dao": "minh-dau",
+ "slug": "thai-duong",
+ "name_vi": "Thái Dương",
+ "name_han": "太陽",
+ "name_han_gian_the": "太阳",
+ "pinyin": "tàiyáng",
+ "code": "EX-HN5",
+ "code_who": "EX-HN5",
+ "meridian": "Huyệt ngoài kinh",
+ "theme": "Sáng mà không cháy.",
+ "memory_line": "Mặt trời cũng biết lặn.",
+ "name_meaning": {
+  "characters": [
+   {
+    "han": "太",
+    "am": "thái",
+    "nghia": "rất, lớn"
+   },
+   {
+    "han": "陽",
+    "am": "dương",
+    "nghia": "phần dương, ánh sáng"
+   }
   ],
-  "image": {
-    "file": "",
-    "alt": "",
-    "credit": ""
+  "origin": "trong tiếng Hán, vùng hai bên thái dương vốn gọi là 太陽穴; huyệt mang tên của vùng. Không liên quan trực tiếp tới kinh Thái dương (Bàng quang, Tiểu trường).",
+  "symbolic": "mặt trời sáng rực rồi cũng lặn; năng lực cần có lúc nghỉ.",
+  "interpretation_note": "Phần 'symbolic' là diễn giải sáng tạo [BT], không phải nghĩa từ nguyên."
+ },
+ "location": {
+  "description": "chỗ lõm khoảng một khoát ngón tay phía sau điểm giữa đuôi chân mày và đuôi mắt. (Không có trong WHO 2008; theo giáo trình châm cứu, cần thẩm định.) vùng thái dương có xương sọ mỏng và động mạch thái dương nông chạy dưới da.",
+  "how_to_find": "đặt ngón giữa giữa đuôi mày và đuôi mắt, trượt ra sau đến chỗ mềm lõm.",
+  "view": "nghieng",
+  "confusable": [
+   {
+    "code": "TE23",
+    "name_vi": "Ty Trúc Không",
+    "note": "đuôi chân mày"
+   },
+   {
+    "code": "GB1",
+    "name_vi": "Đồng Tử Liêu",
+    "note": "sát đuôi mắt"
+   }
+  ]
+ },
+ "indication": {
+  "tcm_properties": "",
+  "traditional_uses": [
+   "đau đầu một bên hay hai bên",
+   "mỏi mắt",
+   "đau mắt"
+  ]
+ },
+ "evidence_level": "so-bo",
+ "evidence": {
+  "summary": "tổng quan Cochrane (Linde và cộng sự, 2016) thấy châm cứu nói chung có ích cho phòng đau đầu căng cơ; không đánh giá riêng huyệt này, cũng không đánh giá day ấn. Mức: thấp với day ấn tại huyệt.",
+  "limits": "không dùng thay cho khám khi đau đầu có dấu hiệu nguy hiểm."
+ },
+ "sensation": {
+  "region": "cơ thái dương, da mỏng hai bên trán.",
+  "observations": [
+   "nhịp mạch đập nhẹ dưới ngón tay, cơ căng khi nghiến răng, giãn khi hàm thả lỏng."
+  ],
+  "guide": "Chỉ ghi nhận, không phán xét, không cần cảm thấy điều gì đặc biệt."
+ },
+ "practice": {
+  "self_touch": true,
+  "method": "đặt bụng ngón giữa hai tay lên hai bên, xoa vòng chậm về phía sau, lực nhẹ, 30–60 giây. Không ấn mạnh, không gõ, không cạo gió mạnh vùng này.",
+  "steps": [
+   "đặt bụng ngón giữa hai tay lên hai bên, xoa vòng chậm về phía sau, lực nhẹ, 30–60 giây.",
+   "Không ấn mạnh, không gõ, không cạo gió mạnh vùng này."
+  ],
+  "duration": "30–60 giây"
+ },
+ "safety": {
+  "level": "than-trong",
+  "contraindications": [
+   "vừa va đập vùng đầu; có vết thương, mụn viêm."
+  ],
+  "warnings": [
+   "đau đầu dữ dội đột ngột \"như sét đánh\"; đau đầu ở người trên 50 tuổi kèm đau khi chạm vùng thái dương, đau hàm khi nhai hoặc nhìn mờ; đau đầu kèm sốt, cứng cổ, yếu liệt, nói khó."
+  ],
+  "do_not_self": []
+ },
+ "contemplation": {
+  "topic": "Mặt trời lặn",
+  "posture": "nằm ngửa, gối kê nhẹ dưới đầu gối.",
+  "breath": "tự nhiên.",
+  "attention": "hai bên thái dương và hàm.",
+  "script": [
+   "Tôi nằm xuống sau một ngày làm việc.",
+   "Tôi để ý hai bên thái dương.",
+   "Ở đó có căng không?",
+   "Tôi để hàm hơi hé, lưỡi nằm mềm.",
+   "Tôi hình dung buổi chiều, mặt trời xuống dần sau núi.",
+   "Mặt trời không tiếc ánh sáng đã cho.",
+   "Nó nghỉ để sáng mai lên lại.",
+   "Tôi cũng vậy.",
+   "Những việc dang dở có thể chờ.",
+   "Bây giờ là lúc nghỉ."
+  ],
+  "minutes": 4,
+  "closing": "cảm nhận lưng nằm trên sàn, để thân nặng xuống, nằm thêm một chút rồi mới ngồi dậy."
+ },
+ "reflection": {
+  "lesson": "làm việc quá sức không làm ta sáng hơn; nghỉ đúng lúc là một phần của làm việc tốt.",
+  "message": "Biết nghỉ để sáng lâu."
+ },
+ "reflection_question": "Ta có đang đốt mình để chiếu sáng cho mọi việc, mà quên nghỉ?",
+ "daily_action": {
+  "action": "đặt một giờ \"tắt việc\" và giữ đúng.",
+  "habit": "nghiến răng, cắn chặt hàm khi tập trung.",
+  "self_observation": "lúc nào trong ngày hàm mình cắn chặt?",
+  "evening_reminder": "Hôm nay tôi đã cho mình nghỉ chưa?",
+  "kind_act": "Tắt máy đúng giờ đã hẹn với mình."
+ },
+ "flashcard": {
+  "front_question": "Day Thái Dương cần lưu ý gì?",
+  "back_answer": "Vùng xương mỏng, có động mạch nông. Chỉ xoa nhẹ, không ấn mạnh. Đau đầu đột ngột dữ dội: đi khám ngay. Quán: sáng mà không cháy.",
+  "back_meaning": "Sáng mà không cháy.",
+  "back_practice": "Tắt máy đúng giờ đã hẹn với mình."
+ },
+ "references": [
+  {
+   "title": "A Proposed Standard International Acupuncture Nomenclature",
+   "author": "WHO",
+   "year": "1991",
+   "publisher": "WHO, Geneva",
+   "url": "",
+   "used_for": "Mã huyệt ngoài kinh"
   },
-  "audio": {
-    "file": "",
-    "minutes": 0
+  {
+   "title": "Grasping the Wind",
+   "author": "Ellis A., Wiseman N., Boss K.",
+   "year": "1989",
+   "publisher": "Paradigm Publications",
+   "url": "",
+   "used_for": "Nghĩa tên huyệt"
   },
-  "illustration_status": "chua-co",
-  "review_status": "draft",
-  "review": {
-    "reviewer": "",
-    "date": "",
-    "notes": "Bản nháp Claude soạn 09/12/2026; cần Thầy thẩm định trước khi Approved."
+  {
+   "title": "A Manual of Acupuncture",
+   "author": "Deadman P., Al-Khafaji M., Baker K.",
+   "year": "",
+   "publisher": "Journal of Chinese Medicine Publications",
+   "url": "",
+   "used_for": "Ứng dụng truyền thống, huyệt dễ nhầm"
   },
-  "updated": "2026-12-09"
+  {
+   "title": "Châm cứu (giáo trình)",
+   "author": "Khoa YHCT, Trường Đại học Y Hà Nội",
+   "year": "",
+   "publisher": "NXB Y học",
+   "url": "",
+   "used_for": "Tên Việt, định vị theo giáo trình VN (Thầy ghi ấn bản)"
+  },
+  {
+   "title": "Acupuncture for the prevention of tension-type headache",
+   "author": "Linde K. và cộng sự",
+   "year": "2016",
+   "publisher": "Cochrane Database of Systematic Reviews",
+   "url": "",
+   "used_for": "Bối cảnh bằng chứng (châm cứu nói chung)"
+  }
+ ],
+ "image": {
+  "file": "thai-duong.svg",
+  "alt": "Sơ đồ vị trí huyệt Thái Dương (EX-HN5)",
+  "credit": "Sơ đồ tự vẽ · Đức Nghiêm Trí · chờ thẩm định vị trí"
+ },
+ "audio": {
+  "file": "",
+  "minutes": 0
+ },
+ "illustration_status": "cho-tham-dinh",
+ "review_status": "draft",
+ "review": {
+  "reviewer": "",
+  "date": "",
+  "notes": "Bản nháp Claude soạn 09/12/2026; cần Thầy thẩm định trước khi Approved."
+ },
+ "updated": "2026-12-09"
 }
