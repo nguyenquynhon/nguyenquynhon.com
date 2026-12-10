@@ -1,0 +1,190 @@
+{
+ "id": "MD02",
+ "number": 2,
+ "dao": "minh-dau",
+ "slug": "tu-than-thong",
+ "name_vi": "Tứ Thần Thông",
+ "name_han": "四神聰",
+ "name_han_gian_the": "四神聪",
+ "pinyin": "sìshéncōng",
+ "code": "EX-HN1",
+ "code_who": "EX-HN1",
+ "meridian": "Huyệt ngoài kinh",
+ "theme": "Nhìn đủ bốn phía.",
+ "memory_line": "Sáng suốt là thấy đủ, không chỉ thấy điều mình muốn thấy.",
+ "name_meaning": {
+  "characters": [
+   {
+    "han": "四",
+    "am": "tứ",
+    "nghia": "bốn"
+   },
+   {
+    "han": "神",
+    "am": "thần",
+    "nghia": "tinh thần"
+   },
+   {
+    "han": "聰",
+    "am": "thông",
+    "nghia": "sáng suốt, tai nghe rõ"
+   }
+  ],
+  "origin": "bốn điểm, được dùng cho các chứng thuộc \"thần\" như mất ngủ, hay quên.",
+  "symbolic": "bốn hướng nhìn quanh một tâm điểm.",
+  "interpretation_note": "Lưu ý: chữ Thông 聰 là \"thông minh\", không phải 通 trong \"thần thông\" 神通. Tên huyệt không mang nghĩa phép lạ. Phần 'symbolic' là diễn giải sáng tạo [BT], không phải nghĩa từ nguyên."
+ },
+ "location": {
+  "description": "bốn điểm quanh Bách Hội, cách Bách Hội 1 thốn về trước, sau, trái, phải. (Không có trong WHO 2008; theo giáo trình châm cứu, cần thẩm định.)",
+  "how_to_find": "tìm Bách Hội, đo một đốt ngón cái về bốn phía.",
+  "view": "dinh",
+  "confusable": [
+   {
+    "code": "GV20",
+    "name_vi": "Bách Hội",
+    "note": "tâm của 4 điểm"
+   },
+   {
+    "code": "GV21",
+    "name_vi": "Tiền Đỉnh",
+    "note": ""
+   },
+   {
+    "code": "GV19",
+    "name_vi": "Hậu Đỉnh",
+    "note": ""
+   }
+  ]
+ },
+ "indication": {
+  "tcm_properties": "",
+  "traditional_uses": [
+   "đau đầu",
+   "chóng mặt",
+   "mất ngủ",
+   "hay quên"
+  ]
+ },
+ "evidence_level": "so-bo",
+ "evidence": {
+  "summary": "có thử nghiệm châm cứu phối huyệt cho mất ngủ có dùng Tứ Thần Thông; cỡ mẫu nhỏ, chất lượng thấp. Mức: thấp, cần thẩm định.",
+  "limits": "không hứa cải thiện trí nhớ hay giấc ngủ."
+ },
+ "sensation": {
+  "region": "da đầu quanh đỉnh.",
+  "observations": [
+   "bốn điểm có thể khác nhau, điểm này mỏi hơn điểm kia. Chỉ ghi nhận, không cần giải thích."
+  ],
+  "guide": "Chỉ ghi nhận, không phán xét, không cần cảm thấy điều gì đặc biệt."
+ },
+ "practice": {
+  "self_touch": true,
+  "method": "dùng bốn đầu ngón hai tay đặt lên bốn điểm, ấn giữ nhẹ 5 hơi thở rồi xoa vòng nhỏ, tổng 1–2 phút.",
+  "steps": [
+   "dùng bốn đầu ngón hai tay đặt lên bốn điểm, ấn giữ nhẹ 5 hơi thở rồi xoa vòng nhỏ, tổng 1–2 phút."
+  ],
+  "duration": "1–2 phút"
+ },
+ "safety": {
+  "level": "thuong",
+  "contraindications": [
+   "như Bách Hội (vết thương, viêm da đầu, sau chấn thương đầu, trẻ còn thóp)."
+  ],
+  "warnings": [],
+  "do_not_self": []
+ },
+ "contemplation": {
+  "topic": "Bốn phía của một việc",
+  "posture": "ngồi, hai bàn tay úp nhẹ lên đỉnh đầu lúc đầu, rồi hạ xuống đùi.",
+  "breath": "tự nhiên.",
+  "attention": "lần lượt bốn điểm trước, sau, trái, phải, mỗi điểm vài hơi thở.",
+  "script": [
+   "Tôi nhớ đến một việc đang làm tôi băn khoăn.",
+   "Tôi chú ý điểm phía trước đỉnh đầu, và hỏi: phía trước, việc này sẽ đi về đâu?",
+   "Tôi chuyển ra phía sau: điều gì đã dẫn đến nó?",
+   "Sang bên trái: người khác thấy việc này thế nào?",
+   "Sang bên phải: tôi thật sự cần gì?",
+   "Tôi không cần trả lời ngay.",
+   "Tôi chỉ để bốn phía cùng có mặt."
+  ],
+  "minutes": 4,
+  "closing": "trở về giữa đỉnh đầu, thở ba hơi, buông câu hỏi."
+ },
+ "reflection": {
+  "lesson": "phán đoán vội thường chỉ nhìn một phía.",
+  "message": "Thấy đủ rồi hãy nói."
+ },
+ "reflection_question": "Ta đã nhìn đủ các phía của vấn đề chưa, hay chỉ phía làm ta yên lòng?",
+ "daily_action": {
+  "action": "trước một quyết định, viết ra một lý do ngược với ý mình.",
+  "habit": "kết luận khi mới nghe một bên.",
+  "self_observation": "hôm nay mình đã đổi ý nhờ nghe thêm ai không?",
+  "evening_reminder": "Việc nào hôm nay tôi mới chỉ thấy một phía?",
+  "kind_act": "Hỏi ý một người mình hay bất đồng, và chỉ nghe."
+ },
+ "flashcard": {
+  "front_question": "Tứ Thần Thông có nghĩa là \"thần thông\" không?",
+  "back_answer": "Không. 聰 là sáng suốt. Bốn điểm quanh Bách Hội, mỗi điểm 1 thốn. Quán: nhìn đủ bốn phía.",
+  "back_meaning": "Nhìn đủ bốn phía.",
+  "back_practice": "Hỏi ý một người mình hay bất đồng, và chỉ nghe."
+ },
+ "references": [
+  {
+   "title": "A Proposed Standard International Acupuncture Nomenclature",
+   "author": "WHO",
+   "year": "1991",
+   "publisher": "WHO, Geneva",
+   "url": "",
+   "used_for": "Mã huyệt ngoài kinh"
+  },
+  {
+   "title": "Grasping the Wind",
+   "author": "Ellis A., Wiseman N., Boss K.",
+   "year": "1989",
+   "publisher": "Paradigm Publications",
+   "url": "",
+   "used_for": "Nghĩa tên huyệt"
+  },
+  {
+   "title": "A Manual of Acupuncture",
+   "author": "Deadman P., Al-Khafaji M., Baker K.",
+   "year": "",
+   "publisher": "Journal of Chinese Medicine Publications",
+   "url": "",
+   "used_for": "Ứng dụng truyền thống, huyệt dễ nhầm"
+  },
+  {
+   "title": "Châm cứu (giáo trình)",
+   "author": "Khoa YHCT, Trường Đại học Y Hà Nội",
+   "year": "",
+   "publisher": "NXB Y học",
+   "url": "",
+   "used_for": "Tên Việt, định vị theo giáo trình VN (Thầy ghi ấn bản)"
+  },
+  {
+   "title": "Acupuncture for insomnia",
+   "author": "Cheuk D.K.L. và cộng sự",
+   "year": "2012",
+   "publisher": "Cochrane Database of Systematic Reviews",
+   "url": "",
+   "used_for": "Bối cảnh bằng chứng (châm cứu nói chung)"
+  }
+ ],
+ "image": {
+  "file": "tu-than-thong.webp",
+  "alt": "Sơ đồ vị trí huyệt Tứ Thần Thông (EX-HN1)",
+  "credit": "Tranh nhân vật minh họa · điểm huyệt Đức Nghiêm Trí chấm · Thầy Nhơn duyệt vị trí 09/12/2026"
+ },
+ "audio": {
+  "file": "",
+  "minutes": 0
+ },
+ "illustration_status": "da-duyet",
+ "review_status": "draft",
+ "review": {
+  "reviewer": "",
+  "date": "",
+  "notes": "Bản nháp Claude soạn 09/12/2026; cần Thầy thẩm định trước khi Approved."
+ },
+ "updated": "2026-12-09"
+}

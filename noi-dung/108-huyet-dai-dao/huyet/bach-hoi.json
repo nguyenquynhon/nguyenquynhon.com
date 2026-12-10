@@ -1,0 +1,190 @@
+{
+ "id": "MD01",
+ "number": 1,
+ "dao": "minh-dau",
+ "slug": "bach-hoi",
+ "name_vi": "Bách Hội",
+ "name_han": "百會",
+ "name_han_gian_the": "百会",
+ "pinyin": "bǎihuì",
+ "code": "GV20",
+ "code_who": "GV20",
+ "meridian": "Đốc mạch (GV)",
+ "theme": "Quy tâm, trở về sự tĩnh lặng.",
+ "memory_line": "Trăm dòng về một mối, trăm niệm về một hơi thở.",
+ "name_meaning": {
+  "characters": [
+   {
+    "han": "百",
+    "am": "bách",
+    "nghia": "trăm, nhiều"
+   },
+   {
+    "han": "會",
+    "am": "hội",
+    "nghia": "gặp, tụ lại"
+   }
+  ],
+  "origin": "nơi nhiều đường kinh dương gặp Đốc mạch ở đỉnh đầu; tên khác là Tam Dương Ngũ Hội 三陽五會.",
+  "symbolic": "muôn dòng quy về một điểm, như tâm tán loạn trở về một chỗ.",
+  "interpretation_note": "Phần 'symbolic' là diễn giải sáng tạo [BT], không phải nghĩa từ nguyên."
+ },
+ "location": {
+  "description": "trên đầu, cách chân tóc trán 5 thốn, trên đường giữa.",
+  "how_to_find": "kéo hai đường từ đỉnh hai vành tai lên đỉnh đầu, gặp đường giữa; sờ thấy chỗ lõm nhẹ.",
+  "view": "dinh",
+  "confusable": [
+   {
+    "code": "GV21",
+    "name_vi": "Tiền Đỉnh",
+    "note": ""
+   },
+   {
+    "code": "GV19",
+    "name_vi": "Hậu Đỉnh",
+    "note": ""
+   },
+   {
+    "code": "EX-HN1",
+    "name_vi": "Tứ Thần Thông",
+    "note": ""
+   }
+  ]
+ },
+ "indication": {
+  "tcm_properties": "",
+  "traditional_uses": [
+   "thường dùng khi đau đầu",
+   "chóng mặt",
+   "mất ngủ",
+   "hay quên",
+   "và các chứng \"sa\" (sa trực tràng",
+   "sa tử cung) trong phối huyệt của thầy thuốc"
+  ]
+ },
+ "evidence_level": "so-bo",
+ "evidence": {
+  "summary": "nghiên cứu chủ yếu là châm cứu phối nhiều huyệt cho mất ngủ, đau đầu; chưa tách được tác dụng riêng của Bách Hội. Mức: thấp.",
+  "limits": "tự day ấn ở nhà chỉ là chăm sóc thư giãn, không thay khám và điều trị."
+ },
+ "sensation": {
+  "region": "da đầu đỉnh, cơ trên sọ, tóc.",
+  "observations": [
+   "da đầu căng hay mềm, ấm hay mát, chỗ ấn hơi tức, hoặc không có gì đặc biệt. Tất cả đều được."
+  ],
+  "guide": "Chỉ ghi nhận, không phán xét, không cần cảm thấy điều gì đặc biệt."
+ },
+ "practice": {
+  "self_touch": true,
+  "method": "đặt đầu ba ngón giữa lên đỉnh đầu, xoa vòng chậm, lực nhẹ đến vừa, 1–2 phút.",
+  "steps": [
+   "đặt đầu ba ngón giữa lên đỉnh đầu, xoa vòng chậm, lực nhẹ đến vừa, 1–2 phút."
+  ],
+  "duration": "1–2 phút"
+ },
+ "safety": {
+  "level": "thuong",
+  "contraindications": [
+   "vết thương, nhọt, viêm da đầu; sau chấn thương đầu; trẻ nhỏ còn thóp."
+  ],
+  "warnings": [
+   "đau đầu dữ dội đột ngột, đau đầu kèm sốt cứng cổ, yếu tay chân, nói khó, nhìn mờ."
+  ],
+  "do_not_self": []
+ },
+ "contemplation": {
+  "topic": "Trăm dòng về một",
+  "posture": "ngồi thẳng lưng, cằm hơi thu, hai tay đặt trên đùi.",
+  "breath": "thở tự nhiên, không điều khiển.",
+  "attention": "đỉnh đầu, như một điểm cao nhất của thân.",
+  "script": [
+   "Tôi ngồi xuống, để thân được nâng nhẹ từ đỉnh đầu.",
+   "Tôi đặt chú ý ở đỉnh đầu, chỉ biết vùng da ở đó.",
+   "Ý nghĩ khởi lên, tôi gọi tên nhẹ: 'nghĩ'.",
+   "Rồi tôi trở về đỉnh đầu.",
+   "Trăm ý nghĩ đến, trăm lần tôi trở về, không trách mình.",
+   "Mỗi lần trở về là một lần tâm gom lại.",
+   "Tôi thở vào, biết đang thở vào.",
+   "Thở ra, biết đang thở ra."
+  ],
+  "minutes": 3,
+  "closing": "buông điểm chú ý, cảm nhận cả thân đang ngồi, rồi mở mắt."
+ },
+ "reflection": {
+  "lesson": "tâm tán loạn là chuyện bình thường; tu tập là biết trở về, nhiều lần, nhẹ nhàng.",
+  "message": "Trở về là đủ."
+ },
+ "reflection_question": "Khi muôn niệm khởi lên, ta có thể trở về quan sát chính mình không?",
+ "daily_action": {
+  "action": "trước khi bắt đầu mỗi việc lớn, dừng 3 hơi thở.",
+  "habit": "làm nhiều việc một lúc.",
+  "self_observation": "đếm xem trong ngày có bao nhiêu lần mình \"trở về\" được.",
+  "evening_reminder": "Hôm nay tâm tôi chạy đi đâu nhiều nhất?",
+  "kind_act": "Làm một việc trọn vẹn, không xem điện thoại xen ngang."
+ },
+ "flashcard": {
+  "front_question": "Bách Hội GV20 nằm ở đâu và tên có nghĩa gì?",
+  "back_answer": "Đỉnh đầu, đường giữa, trên chân tóc trán 5 thốn. \"Trăm dòng hội tụ\". Quán: quy tâm.",
+  "back_meaning": "Quy tâm, trở về sự tĩnh lặng.",
+  "back_practice": "Làm một việc trọn vẹn, không xem điện thoại xen ngang."
+ },
+ "references": [
+  {
+   "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
+   "author": "WHO Regional Office for the Western Pacific",
+   "year": "2008",
+   "publisher": "WHO",
+   "url": "",
+   "used_for": "Vị trí, mã huyệt"
+  },
+  {
+   "title": "Grasping the Wind",
+   "author": "Ellis A., Wiseman N., Boss K.",
+   "year": "1989",
+   "publisher": "Paradigm Publications",
+   "url": "",
+   "used_for": "Nghĩa tên huyệt"
+  },
+  {
+   "title": "A Manual of Acupuncture",
+   "author": "Deadman P., Al-Khafaji M., Baker K.",
+   "year": "",
+   "publisher": "Journal of Chinese Medicine Publications",
+   "url": "",
+   "used_for": "Ứng dụng truyền thống, huyệt dễ nhầm"
+  },
+  {
+   "title": "Châm cứu (giáo trình)",
+   "author": "Khoa YHCT, Trường Đại học Y Hà Nội",
+   "year": "",
+   "publisher": "NXB Y học",
+   "url": "",
+   "used_for": "Tên Việt, định vị theo giáo trình VN (Thầy ghi ấn bản)"
+  },
+  {
+   "title": "Acupuncture for insomnia",
+   "author": "Cheuk D.K.L. và cộng sự",
+   "year": "2012",
+   "publisher": "Cochrane Database of Systematic Reviews",
+   "url": "",
+   "used_for": "Bối cảnh bằng chứng (châm cứu nói chung)"
+  }
+ ],
+ "image": {
+  "file": "bach-hoi.webp",
+  "alt": "Sơ đồ vị trí huyệt Bách Hội (GV20)",
+  "credit": "Tranh nhân vật minh họa · điểm huyệt Đức Nghiêm Trí chấm · Thầy Nhơn duyệt vị trí 09/12/2026"
+ },
+ "audio": {
+  "file": "",
+  "minutes": 0
+ },
+ "illustration_status": "da-duyet",
+ "review_status": "draft",
+ "review": {
+  "reviewer": "",
+  "date": "",
+  "notes": "Bản nháp Claude soạn 09/12/2026; cần Thầy thẩm định trước khi Approved."
+ },
+ "updated": "2026-12-09"
+}

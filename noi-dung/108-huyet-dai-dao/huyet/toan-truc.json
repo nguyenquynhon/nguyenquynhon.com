@@ -1,0 +1,175 @@
+{
+ "id": "MD03",
+ "number": 3,
+ "dao": "minh-dau",
+ "slug": "toan-truc",
+ "name_vi": "Toản Trúc",
+ "name_han": "攢竹",
+ "name_han_gian_the": "攒竹",
+ "pinyin": "cuánzhú",
+ "code": "BL2",
+ "code_who": "BL2",
+ "meridian": "Bàng quang (BL)",
+ "theme": "Buông nếp cau mày.",
+ "memory_line": "Trán giãn, lòng giãn.",
+ "name_meaning": {
+  "characters": [
+   {
+    "han": "攢",
+    "am": "toản",
+    "nghia": "gom, tụ lại"
+   },
+   {
+    "han": "竹",
+    "am": "trúc",
+    "nghia": "tre"
+   }
+  ],
+  "origin": "lông mày được ví như lá tre túm lại; huyệt ở đầu trong chân mày. Cách giải thích này phổ biến trong sách huyệt, chưa rõ xuất xứ sớm nhất, cần thẩm định.",
+  "symbolic": "chỗ lông mày gom lại cũng là chỗ ta nhíu mày khi lo.",
+  "interpretation_note": "Phần 'symbolic' là diễn giải sáng tạo [BT], không phải nghĩa từ nguyên."
+ },
+ "location": {
+  "description": "ở đầu, chỗ lõm ở đầu trong chân mày.",
+  "how_to_find": "sờ đầu trong chân mày, thấy khuyết nhỏ trên bờ xương ổ mắt.",
+  "view": "chinh-dien",
+  "confusable": [
+   {
+    "code": "BL1",
+    "name_vi": "Tình Minh",
+    "note": "thấp hơn, sát khóe mắt trong"
+   },
+   {
+    "code": "EX-HN3",
+    "name_vi": "Ấn Đường",
+    "note": "giữa hai đầu mày"
+   }
+  ]
+ },
+ "indication": {
+  "tcm_properties": "",
+  "traditional_uses": [
+   "đau đầu vùng trán",
+   "mỏi mắt",
+   "mí mắt giật",
+   "chảy nước mắt"
+  ]
+ },
+ "evidence_level": "so-bo",
+ "evidence": {
+  "summary": "có nghiên cứu nhỏ về xoa bấm vùng quanh mắt cho mỏi mắt; chưa đủ để kết luận về riêng huyệt này. Mức: thấp, cần thẩm định.",
+  "limits": "mờ mắt, đau mắt đỏ, nhìn đôi cần khám mắt."
+ },
+ "sensation": {
+  "region": "cơ cau mày, cơ quanh mắt, bờ trên ổ mắt.",
+  "observations": [
+   "trán có đang nhíu không, mắt có căng không. Chỉ nhận ra, không cần sửa ngay."
+  ],
+  "guide": "Chỉ ghi nhận, không phán xét, không cần cảm thấy điều gì đặc biệt."
+ },
+ "practice": {
+  "self_touch": true,
+  "method": "đầu ngón cái đặt lên bờ xương, ấn hướng lên trên vào xương, không ấn về phía nhãn cầu; giữ 5 hơi thở, thả, 3 lần.",
+  "steps": [
+   "đầu ngón cái đặt lên bờ xương, ấn hướng lên trên vào xương, không ấn về phía nhãn cầu;",
+   "giữ 5 hơi thở, thả, 3 lần."
+  ],
+  "duration": "3 lần, mỗi lần 5 hơi thở"
+ },
+ "safety": {
+  "level": "than-trong",
+  "contraindications": [
+   "mắt đang viêm, đỏ, mới mổ mắt hoặc tiêm quanh mắt, có tăng nhãn áp chưa hỏi bác sĩ."
+  ],
+  "warnings": [
+   "Tháo kính áp tròng trước khi chạm. Rửa tay sạch."
+  ],
+  "do_not_self": []
+ },
+ "contemplation": {
+  "topic": "Giãn vầng trán",
+  "posture": "nằm ngửa hoặc ngồi tựa, mắt nhắm.",
+  "breath": "tự nhiên, để hơi thở ra dài hơn một chút nếu thấy dễ chịu.",
+  "attention": "khoảng giữa hai đầu mày.",
+  "script": [
+   "Tôi để ý giữa hai đầu mày.",
+   "Có một nếp nhíu nhỏ không?",
+   "Tôi không ép nó giãn.",
+   "Tôi chỉ nhìn nó bằng sự tử tế.",
+   "Mỗi hơi thở ra, tôi để chân mày rời nhau một chút, như hai bờ tre được gió tách ra.",
+   "Tôi nhớ một điều đang làm mình lo, và thấy nó hiện lên ở trán.",
+   "Tôi để nó ở đó, không đuổi, không giữ."
+  ],
+  "minutes": 3,
+  "closing": "cảm nhận cả gương mặt, mở mắt chậm."
+ },
+ "reflection": {
+  "lesson": "lo âu hay đọng thành nếp trên thân trước khi ta kịp nhận ra.",
+  "message": "Nhận ra thì buông được."
+ },
+ "reflection_question": "Điều gì khiến ta cau mày hôm nay, và nó có cần ta giữ mãi không?",
+ "daily_action": {
+  "action": "mỗi lần mở máy tính hay điện thoại, kiểm tra trán một lần.",
+  "habit": "nhìn màn hình liền mạch nhiều giờ; nghỉ mắt mỗi 20–30 phút.",
+  "self_observation": "việc gì làm mình nhíu mày nhiều nhất?",
+  "evening_reminder": "Tôi đã giãn trán được mấy lần hôm nay?",
+  "kind_act": "Khi nghe tin không vui, giãn trán trước rồi mới trả lời."
+ },
+ "flashcard": {
+  "front_question": "Toản Trúc BL2 nằm ở đâu, ấn theo hướng nào?",
+  "back_answer": "Chỗ lõm đầu trong chân mày. Ấn nhẹ lên vào bờ xương, không về phía nhãn cầu. Quán: buông nếp cau mày.",
+  "back_meaning": "Buông nếp cau mày.",
+  "back_practice": "Khi nghe tin không vui, giãn trán trước rồi mới trả lời."
+ },
+ "references": [
+  {
+   "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
+   "author": "WHO Regional Office for the Western Pacific",
+   "year": "2008",
+   "publisher": "WHO",
+   "url": "",
+   "used_for": "Vị trí, mã huyệt"
+  },
+  {
+   "title": "Grasping the Wind",
+   "author": "Ellis A., Wiseman N., Boss K.",
+   "year": "1989",
+   "publisher": "Paradigm Publications",
+   "url": "",
+   "used_for": "Nghĩa tên huyệt"
+  },
+  {
+   "title": "A Manual of Acupuncture",
+   "author": "Deadman P., Al-Khafaji M., Baker K.",
+   "year": "",
+   "publisher": "Journal of Chinese Medicine Publications",
+   "url": "",
+   "used_for": "Ứng dụng truyền thống, huyệt dễ nhầm"
+  },
+  {
+   "title": "Châm cứu (giáo trình)",
+   "author": "Khoa YHCT, Trường Đại học Y Hà Nội",
+   "year": "",
+   "publisher": "NXB Y học",
+   "url": "",
+   "used_for": "Tên Việt, định vị theo giáo trình VN (Thầy ghi ấn bản)"
+  }
+ ],
+ "image": {
+  "file": "toan-truc.webp",
+  "alt": "Sơ đồ vị trí huyệt Toản Trúc (BL2)",
+  "credit": "Tranh nhân vật minh họa · điểm huyệt Đức Nghiêm Trí chấm · Thầy Nhơn duyệt vị trí 09/12/2026"
+ },
+ "audio": {
+  "file": "",
+  "minutes": 0
+ },
+ "illustration_status": "da-duyet",
+ "review_status": "draft",
+ "review": {
+  "reviewer": "",
+  "date": "",
+  "notes": "Bản nháp Claude soạn 09/12/2026; cần Thầy thẩm định trước khi Approved."
+ },
+ "updated": "2026-12-09"
+}

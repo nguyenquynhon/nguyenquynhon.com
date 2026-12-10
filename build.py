@@ -6,7 +6,7 @@ import pathlib
 import urllib.parse
 import re
 
-SITE = pathlib.Path(__file__).parent / 'site'
+SITE = pathlib.Path(__import__('os').environ.get('NQN_SITE') or pathlib.Path(__file__).parent / 'site')  # NQN_SITE: chỉ dùng khi xem thử bản nháp ngoài thư mục site/
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap">')
 CONNECTY = 'https://connecty.vn/com/459/discussion'
@@ -29,7 +29,7 @@ ANH_OG = {'y-dao.html': 'cham-soc-vai.jpg', 'tinh-thuc.html': 'chap-tay.jpg', 't
 # Đường dẫn "breadcrumb" cho máy tìm kiếm
 TEN_SEO = {'tinh-thuc.html': 'Tỉnh Thức', 'tinh-thuc/triet-ly.html': 'Triết lý', 'tinh-thuc/den-minh-tam.html': 'Đèn Minh Tâm',
             'tinh-thuc/mot-ngay.html': 'Một ngày tỉnh thức', 'tinh-thuc/thu-vien.html': 'Thư viện tỉnh thức', 'tinh-thuc/loi-cam-ket.html': 'Lời cam kết'}
-GPHN = '000802/QNG-GPHN'  # đúng số trên giấy phép (Thầy đồng ý 05/12/2026)
+GPHN = '802/QNG-GPHN'  # Thầy chốt 10/12/2026 ghi 802/QNG-GPHN trên toàn web (ảnh giấy phép gốc giữ nguyên)
 
 # Bộ biểu tượng chung Đức Nghiêm Trí (06/12/2026): lưới 64, nét vàng mảnh, mảng nhạt _A.
 _BA = 'fill="rgba(225,182,91,.18)"'
@@ -1875,7 +1875,7 @@ BANG = [f'Giấy phép hành nghề khám bệnh, chữa bệnh số {GPHN}, S�
 CHUNG_NHAN = [
     ('01', 'Giấy phép hành nghề', 'Được phép hành nghề trong phạm vi Y học cổ truyền.', [
         ('gphn', 'Giấy phép hành nghề', 'Giấy phép hành nghề khám bệnh, chữa bệnh', 'Sở Y tế tỉnh Quảng Ngãi · 27/01/2026',
-         'Số 000802/QNG-GPHN. Chức danh chuyên môn: Y sỹ. Phạm vi hành nghề: Y học cổ truyền. Có thời hạn đến 27/01/2031.')]),
+         'Số 802/QNG-GPHN. Chức danh chuyên môn: Y sỹ. Phạm vi hành nghề: Y học cổ truyền. Có thời hạn đến 27/01/2031.')]),
     ('02', 'Y học cổ truyền và chăm sóc sức khỏe', 'Học để chăm sóc bằng đôi bàn tay, trong khuôn khổ được phép.', [
         ('tac-dong-cot-song', 'Chứng chỉ đào tạo', 'Chăm sóc sức khỏe cộng đồng bằng Tác động cột sống', 'Trường Trung cấp Y Dược Tuệ Tĩnh Hà Nội · 30/11/2022',
          'Khóa học 6 tháng, từ 01/06/2022 đến 30/11/2022, xếp loại Giỏi. Tên đầy đủ ghi trên chứng chỉ: “Chăm sóc sức khỏe cộng đồng (Chữa bệnh không dùng thuốc) bằng Tác động cột sống”.'),
@@ -3465,10 +3465,21 @@ def pl_luoi_nhom(goc):
         + '</div><p class="pl-ghi" style="text-align:center">Mỗi chấm quanh biểu tượng là một pháp; chấm sáng là pháp đã đăng.</p>')
 
 
+# Ba tab chính của Pháp Lành (Thầy dặn 10/12/2026): 108 Pháp lành · 108 Nguyện lành · 108 Huyệt lành.
+PL_TAB = [('phap-lanh.html', '108 Pháp lành', 'Chăm sóc thân tâm'),
+          ('phap-lanh/108-loi-nguyen.html', '108 Nguyện lành', 'Mỗi ngày một lời nguyện'),
+          ('phap-lanh/108-huyet.html', '108 Huyệt lành', 'Hiểu thân qua huyệt đạo')]
+
+
 def pl_nav(goc, dang=''):
-    ds = [('phap-lanh.html', 'Trang chủ Pháp Lành'), ('phap-lanh/tim.html', 'Tìm theo nhu cầu'), ('phap-lanh.html#tam-loi', 'Tám lối'), ('phap-lanh.html#chin-nhom', 'Chín nhóm'), ('phap-lanh/lo-trinh.html', 'Bản đồ hành trình'), ('phap-lanh/108-loi-nguyen.html', '108 Lời nguyện'), ('phap-lanh/an-toan.html', 'An toàn')]
-    return '<nav class="pl-nav" aria-label="Thế giới Pháp Lành"><div class="khung">' + ''.join(
-        f'<a href="{goc}{h}"{" aria-current=page" if h == dang else ""}>{t}</a>' for h, t in ds) + '</div></nav>'
+    tab = ('phap-lanh/108-loi-nguyen.html' if dang.startswith('phap-lanh/108-loi-nguyen') else
+           'phap-lanh/108-huyet.html' if dang.startswith('phap-lanh/108-huyet') else 'phap-lanh.html')
+    tabs = ''.join(f'<a class="pl-tab" href="{goc}{h}"{" aria-current=page" if h == tab else ""}><b>{t}</b><small>{m}</small></a>' for h, t, m in PL_TAB)
+    phu = ''
+    if tab == 'phap-lanh.html':  # hai tab kia có thanh riêng của phân hệ
+        ds = [('phap-lanh/tim.html', 'Tìm theo nhu cầu'), ('phap-lanh.html#tam-loi', 'Tám lối'), ('phap-lanh.html#chin-nhom', 'Chín nhóm'), ('phap-lanh/lo-trinh.html', 'Bản đồ hành trình'), ('phap-lanh/an-toan.html', 'An toàn')]
+        phu = '<div class="khung pl-nav__phu">' + ''.join(f'<a href="{goc}{h}"{" aria-current=page" if h == dang else ""}>{t}</a>' for h, t in ds) + '</div>'
+    return f'<nav class="pl-nav" aria-label="Thế giới Pháp Lành"><div class="khung pl-tabs">{tabs}</div>{phu}</nav>'
 
 
 PL_MAU = {'than-phap': '#D9824A', 'khi-phap': '#5B8FC9', 'duong-phap': '#D2A03A', 'nghi-phap': '#7A7FC4', 'tam-phap': '#4E9A6B',
@@ -3489,6 +3500,464 @@ def pl_vong9():
     return f'<div class="pl-v9">{h}<div class="pl-v9__tam">{PL_SEN}<b>108</b><small>Pháp Lành</small></div></div>'
 
 
+# ===== 108 HUYỆT ĐẠI ĐẠO (Thầy giao 09/12/2026): phân hệ trong menu Pháp Lành =====
+# Nội dung nằm NGOÀI mã: noi-dung/108-huyet-dai-dao/dao.json (9 đạo) + huyet/<slug>.json (mỗi huyệt một file, mẫu MAU-HUYET.json).
+# Chỉ huyệt có review_status = "published" VÀ đủ điều kiện hdd_thieu() mới được sinh trang công khai. Nháp không ra web.
+# Xem thử bản nháp trên máy (KHÔNG đưa lên web): cp -r site /tmp/xt && NQN_SITE=/tmp/xt NQN_XEM_THU=1 python3 build.py
+# Tiến độ học lưu trên thiết bị (localStorage 'hdd-v1'), không cần đăng nhập. JS: site/assets/huyet-dai-dao.js. CSS: .hdd-* cuối style.css.
+import os as _os
+HDD_DIR = pathlib.Path(__file__).parent / 'noi-dung' / '108-huyet-dai-dao'
+HDD_XEM_THU = _os.environ.get('NQN_XEM_THU') == '1'
+HDD_GOC = 'phap-lanh/108-huyet-dai-dao/'
+HDD_TRANG_CO_DINH = {'danh-sach', 'the-nho', 'tien-do'}
+HDD_DAO = json.loads((HDD_DIR / 'dao.json').read_text(encoding='utf-8'))['dao']
+HDD_DAO_ID = {d['id']: d for d in HDD_DAO}
+HDD_HUYET = sorted((json.loads(p.read_text(encoding='utf-8')) for p in (HDD_DIR / 'huyet').glob('*.json')),
+                   key=lambda h: (HDD_DAO_ID[h['dao']]['number'] if h.get('dao') in HDD_DAO_ID else 99, h.get('number', 999)))
+HDD_TRANG_THAI = {'draft': 'Bản nháp', 'reviewing': 'Đang thẩm định', 'approved': 'Đã duyệt', 'published': 'Đã xuất bản'}
+HDD_BANG_CHUNG = {'truyen-thong': 'Chủ yếu theo kinh nghiệm truyền thống YHCT', 'so-bo': 'Có nghiên cứu sơ bộ, số lượng ít',
+                  'tong-quan': 'Có tổng quan nghiên cứu, kết quả còn hạn chế', 'chua-ro': 'Chưa đủ dữ liệu để đánh giá'}
+HDD_AN_TOAN = {'thuong': ('', ''), 'than-trong': ('than-trong', 'Cần thận trọng'), 'chi-quan-sat': ('chi-quan-sat', 'Chỉ quan sát, không tự day ấn')}
+HDD_GOC_NHIN = {'dinh': 'Nhìn từ đỉnh đầu', 'truoc': 'Nhìn chính diện', 'chinh-dien': 'Nhìn chính diện', 'nghieng': 'Nhìn nghiêng', 'sau': 'Nhìn từ sau'}
+# Tám cửa tri thức (tên + câu ngắn theo bản Thầy giao) và lớp kiến thức của từng cửa (không trộn 4 lớp)
+HDD_CUA = [('danh', 'Danh', 'Hiểu tên', 'sach'), ('hinh', 'Hình', 'Hiểu vị trí', 'ghim'), ('y', 'Y', 'Hiểu công năng', 'am-duong'),
+           ('cam', 'Cảm', 'Nhận biết cơ thể', 'mat'), ('cham', 'Chạm', 'Pháp chăm sóc', 'ban-tay'), ('quan', 'Quán', 'Thiền quán', 'thien'),
+           ('ngo', 'Ngộ', 'Bài học nhận thức', 'den'), ('hanh', 'Hành', 'Ứng dụng đời sống', 'mat-troi')]
+HDD_LOP = {'giai-phau': 'Giải phẫu · Y học hiện đại', 'yhct': 'Lý luận và ứng dụng YHCT', 'bieu-tuong': 'Diễn giải biểu tượng',
+           'dnt': 'Thực hành do Đức Nghiêm Trí biên soạn'}
+
+
+def _hdd_r(v):
+    """Giá trị rỗng (chuỗi, danh sách, từ điển toàn ô trống) → True."""
+    if isinstance(v, dict):
+        return all(_hdd_r(x) for x in v.values())
+    if isinstance(v, list):
+        return all(_hdd_r(x) for x in v)
+    return v in (None, '', 0)
+
+
+def hdd_thieu(h):
+    """Những phần còn thiếu để được xuất bản (an toàn trước tiên). Danh sách rỗng = đủ điều kiện."""
+    def g(*k):
+        v = h
+        for x in k:
+            v = v.get(x) if isinstance(v, dict) else None
+        return v
+    thieu = []
+    for k, ten in [(('name_vi',), 'tên Việt'), (('name_han',), 'chữ Hán'), (('code',), 'mã quốc tế'), (('meridian',), 'kinh lạc'),
+                   (('location', 'description'), 'vị trí giải phẫu'), (('location', 'how_to_find'), 'cách xác định'),
+                   (('evidence_level',), 'mức bằng chứng'), (('evidence', 'limits'), 'giới hạn bằng chứng'),
+                   (('safety', 'level'), 'mức an toàn'), (('contemplation', 'script'), 'lời dẫn thiền'),
+                   (('reflection_question',), 'câu hỏi tự vấn'), (('daily_action', 'action'), 'hành động trong ngày'),
+                   (('flashcard', 'front_question'), 'thẻ nhớ mặt trước'), (('flashcard', 'back_answer'), 'thẻ nhớ mặt sau'),
+                   (('review', 'reviewer'), 'người thẩm định'), (('review', 'date'), 'ngày thẩm định')]:
+        if _hdd_r(g(*k)):
+            thieu.append(ten)
+    s = h.get('safety') or {}
+    if _hdd_r(s.get('contraindications')) and _hdd_r(s.get('warnings')):
+        thieu.append('chống chỉ định / cảnh báo')
+    p = h.get('practice') or {}
+    if p.get('self_touch') and s.get('level') != 'chi-quan-sat' and (_hdd_r(p.get('steps')) or _hdd_r(p.get('duration'))):
+        thieu.append('các bước và thời lượng chăm sóc')
+    if not [r for r in h.get('references') or [] if (r.get('title') or '').strip()]:
+        thieu.append('nguồn tham khảo')
+    anh = (h.get('image') or {}).get('file', '')
+    if h.get('illustration_status') != 'da-duyet' or not anh or not (SITE / 'assets' / 'img' / 'huyet' / anh).exists():
+        thieu.append('hình minh họa đã duyệt')
+    return thieu
+
+
+def hdd_cong_khai(h):
+    return h.get('review_status') == 'published' and not hdd_thieu(h)
+
+
+# Kiểm tra dữ liệu khi build: trùng địa chỉ, đạo lạ, huyệt "published" mà thiếu điều kiện (giữ ẩn và báo)
+_hdd_slug = set()
+for _h in HDD_HUYET:
+    assert _h.get('dao') in HDD_DAO_ID, f"108 Huyệt: {_h.get('slug')} có đạo lạ '{_h.get('dao')}'"
+    assert re.fullmatch(r'[a-z0-9-]+', _h.get('slug', '')), f"108 Huyệt: slug sai '{_h.get('slug')}'"
+    assert _h['slug'] not in _hdd_slug and _h['slug'] not in HDD_DAO_ID and _h['slug'] not in HDD_TRANG_CO_DINH, f"108 Huyệt: trùng địa chỉ '{_h['slug']}'"
+    assert _h.get('review_status') in HDD_TRANG_THAI, f"108 Huyệt: {_h['slug']} trạng thái lạ '{_h.get('review_status')}'"
+    _hdd_slug.add(_h['slug'])
+    if _h.get('review_status') == 'published' and hdd_thieu(_h):
+        print(f"[108 Huyệt] {_h['slug']} ghi published nhưng còn thiếu: {', '.join(hdd_thieu(_h))} → CHƯA đăng")
+HDD_HIEN = [h for h in HDD_HUYET if hdd_cong_khai(h) or HDD_XEM_THU]  # huyệt có trang riêng
+HDD_HIEN_SLUG = {h['slug'] for h in HDD_HIEN}
+
+DUONG['phap-lanh/108-huyet.html'] = HDD_GOC
+TEN_DUONG[HDD_GOC] = '108 Huyệt Đại Đạo'
+for _k, _t in (('danh-sach', 'Danh sách huyệt'), ('the-nho', 'Thẻ nhớ'), ('tien-do', 'Tiến độ của tôi')):
+    DUONG[f'phap-lanh/108-huyet/{_k}.html'] = f'{HDD_GOC}{_k}/'
+    TEN_DUONG[f'{HDD_GOC}{_k}/'] = _t
+for _d in HDD_DAO:
+    DUONG[f"phap-lanh/108-huyet/{_d['id']}.html"] = f"{HDD_GOC}{_d['id']}/"
+    TEN_DUONG[f"{HDD_GOC}{_d['id']}/"] = f"Đạo {_d['name_vi']}"
+for _h in HDD_HIEN:
+    DUONG[f"phap-lanh/108-huyet/{_h['slug']}.html"] = f"{HDD_GOC}{_h['slug']}/"
+    TEN_DUONG[f"{HDD_GOC}{_h['slug']}/"] = _h['name_vi']
+KHONG_CHI_MUC |= {'phap-lanh/108-huyet/the-nho.html', 'phap-lanh/108-huyet/tien-do.html'}
+# Đạo chưa có huyệt công khai: noindex, không vào sitemap (như các trang chờ khác)
+for _d in HDD_DAO:
+    if not any(h['dao'] == _d['id'] for h in HDD_HIEN) or HDD_XEM_THU:
+        CHO_HOAN_THIEN.add(f"phap-lanh/108-huyet/{_d['id']}.html")
+if not HDD_HIEN or HDD_XEM_THU:
+    CHO_HOAN_THIEN.add('phap-lanh/108-huyet/danh-sach.html')
+KHONG_CHI_MUC |= CHO_HOAN_THIEN
+HAT_NGAN.update({'108 Huyệt': ('_chu:穴', '108 Huyệt'), 'Chín đạo': ('con-duong', 'Chín đạo'), 'Danh sách huyệt': ('kinh-lup', 'Tra cứu'),
+                 'Thẻ nhớ': ('sach', 'Thẻ nhớ'), 'Tiến độ': ('la-ban', 'Tiến độ'), 'An toàn huyệt': ('khien', 'An toàn')})
+
+
+def hdd_nav(goc, dang=''):
+    ds = [('phap-lanh/108-huyet.html', '108 Huyệt'), ('phap-lanh/108-huyet.html#chin-dao', 'Chín đạo'), ('phap-lanh/108-huyet/danh-sach.html', 'Danh sách huyệt'),
+          ('phap-lanh/108-huyet/the-nho.html', 'Thẻ nhớ'), ('phap-lanh/108-huyet/tien-do.html', 'Tiến độ'), ('phap-lanh/an-toan.html', 'An toàn huyệt')]
+    return '<nav class="pl-nav" aria-label="108 Huyệt Đại Đạo"><div class="khung">' + ''.join(
+        f'<a href="{goc}{h}"{" aria-current=page" if h == dang else ""}>{t}</a>' for h, t in ds) + '</div></nav>'
+
+
+def hdd_bs(v, the='p'):
+    """Ô chữ: có nội dung thì in, chưa có thì nhãn 'Đang biên soạn'."""
+    if _hdd_r(v):
+        return '<span class="nhan-bs">Đang biên soạn</span>'
+    ten = the.split(' ')[0]
+    if isinstance(v, list):
+        ten = ten if ten in ('ul', 'ol') else 'ul'
+        return f'<{ten} class="hdd-ds">' + ''.join(f'<li>{x}</li>' for x in v if x) + f'</{ten}>'
+    return f'<{the}>{v}</{ten}>'
+
+
+def hdd_hinh_nguoi(vung=(), lop=''):
+    """Hình người giản lược (tự vẽ) tô sáng vùng của một đạo. Chỉ là sơ đồ vùng, KHÔNG dùng để định vị huyệt."""
+    s = lambda k: ' hdd-vung--sang' if k in vung else ''
+    return (f'<svg class="hdd-nguoi {lop}" viewBox="0 0 120 250" aria-hidden="true">'
+            f'<g class="hdd-vung{s("tay")}"><path d="M34 66 L18 120 L14 150 M86 66 L102 120 L106 150"/><circle cx="13" cy="157" r="5"/><circle cx="107" cy="157" r="5"/></g>'
+            f'<g class="hdd-vung{s("chan")}"><path d="M48 148 L44 200 L42 232 M72 148 L76 200 L78 232"/></g>'
+            f'<g class="hdd-vung{s("ban-chan")}"><path d="M42 234 l-10 6 M78 234 l10 6"/></g>'
+            f'<g class="hdd-vung{s("nguc")}"><path d="M38 66 Q60 60 82 66 L80 98 Q60 104 40 98 Z"/></g>'
+            f'<g class="hdd-vung{s("bung")}"><path d="M40 100 Q60 106 80 100 L78 146 Q60 152 42 146 Z"/></g>'
+            f'<g class="hdd-vung{s("lung")}"><path d="M60 64 V146" stroke-dasharray="3 4"/></g>'
+            f'<g class="hdd-vung{s("co")}"><path d="M54 50 V60 Q44 62 34 66 M66 50 V60 Q76 62 86 66"/></g>'
+            f'<g class="hdd-vung{s("dau")}"><ellipse cx="60" cy="30" rx="16" ry="20"/></g>'
+            f'<g class="hdd-vung hdd-khop{s("khop")}"><circle cx="34" cy="66" r="3"/><circle cx="86" cy="66" r="3"/><circle cx="22" cy="110" r="3"/><circle cx="98" cy="110" r="3"/><circle cx="45" cy="196" r="3"/><circle cx="75" cy="196" r="3"/></g>'
+            '</svg>')
+
+
+def hdd_url(h):
+    return f"/{HDD_GOC}{h['slug']}/"
+
+
+def hdd_anh(h, lop='hdd-anh'):
+    im = h.get('image') or {}
+    if im.get('file') and (SITE / 'assets' / 'img' / 'huyet' / im['file']).exists():
+        return (f'<figure class="{lop}"><img src="/assets/img/huyet/{im["file"]}" alt="{im.get("alt") or "Vị trí huyệt " + h["name_vi"]}" loading="lazy" decoding="async">'
+                + (f'<figcaption>{im["credit"]}</figcaption>' if im.get('credit') else '') + '</figure>')
+    return (f'<figure class="{lop} {lop}--cho">{hdd_hinh_nguoi(HDD_DAO_ID[h["dao"]]["vung"], "hdd-nguoi--mo")}'
+            f'<figcaption>Hình minh họa vị trí đang được vẽ và thẩm định</figcaption></figure>')
+
+
+def hdd_du_lieu():
+    """Dữ liệu cho JS (tra cứu, thẻ nhớ, tiến độ). Huyệt chưa công khai chỉ có tên, mã, đạo: không lộ nội dung nháp."""
+    ds = []
+    for h in HDD_HUYET:
+        o = {'s': h['slug'], 'n': h['name_vi'], 'm': h['code'], 'w': h.get('code_who', ''), 'd': h['dao'], 'so': h.get('number', 0)}
+        if h['slug'] in HDD_HIEN_SLUG:
+            f = h.get('flashcard') or {}
+            im = (h.get('image') or {}).get('file', '')
+            o.update(u=hdd_url(h), h=h.get('name_han', ''), k=h.get('meridian', ''), q=f.get('front_question', ''), a=f.get('back_answer', ''),
+                     y=f.get('back_meaning', ''), t=f.get('back_practice', ''), i=(f'/assets/img/huyet/{im[:-4]}-the.svg' if im.endswith('.svg') and (SITE / 'assets' / 'img' / 'huyet' / f'{im[:-4]}-the.svg').exists() else f'/assets/img/huyet/{im}') if im else '',
+                     at=HDD_AN_TOAN.get((h.get('safety') or {}).get('level', 'thuong'), ('', ''))[1])
+        ds.append(o)
+    return json.dumps({'dao': [[d['id'], d['name_vi'], d['number']] for d in HDD_DAO], 'huyet': ds}, ensure_ascii=False, separators=(',', ':'))
+
+
+def hdd_script(goc):
+    return f'<script>window.HDD={hdd_du_lieu()};</script><script src="{goc}assets/huyet-dai-dao.js" defer></script>'
+
+
+def hdd_nhap_bao():
+    return '<p class="hdd-xem-thu">BẢN XEM THỬ TRÊN MÁY · có cả nội dung nháp · không đưa lên web</p>' if HDD_XEM_THU else ''
+
+
+def hdd_the_dao(d, goc):
+    n_cong = sum(1 for h in HDD_HIEN if h['dao'] == d['id'])
+    return (f'<a class="hdd-dao" href="{goc}phap-lanh/108-huyet/{d["id"]}.html" data-hdd-dao="{d["id"]}">'
+            f'<span class="hdd-dao__so">{d["number"]}</span>{hdd_hinh_nguoi(d["vung"])}'
+            f'<b>{d["name_vi"]}</b><small>{d["vung_mo_ta"] or "Đang biên soạn"}</small>'
+            f'<span class="hdd-dao__dem"><span data-hdd-dem="{d["id"]}">0</span>/12<i> đã học · {n_cong} bài đã mở</i></span></a>')
+
+
+# --- Trang tổng quan ---
+_HDD_HTT = [('Hiểu thân', 'Hiểu cơ thể qua hệ thống huyệt vị YHCT. Biết quan sát cảm giác và trạng thái thân thể.', 'mat'),
+            ('An tâm', 'Biết thực hành tự chăm sóc an toàn. Biết thư giãn, quan sát cảm xúc và hơi thở.', 'tho'),
+            ('Sáng trí', 'Chiêm nghiệm ý nghĩa tên huyệt để phát triển nhận thức. Hình thành thói quen sống khỏe mạnh, bình an và tỉnh thức.', 'den')]
+_HDD_DEM_CU = _SO_DO_DEM  # giữ số đếm id sơ đồ của các trang khác không đổi
+hdd_tong_quan = f'''
+<div class="pl-dem"></div>
+{hdd_nav('../', 'phap-lanh/108-huyet.html')}
+{hdd_nhap_bao()}
+<section class="pl-band hdd-mo"><div class="khung pl-hep" style="text-align:center">
+  <p class="so-muc" style="justify-content:center"><b>穴</b><i></i>Pháp Lành</p>
+  <h1 class="pl-h2">108 Huyệt Đại Đạo</h1>
+  <p class="hdd-phu">Hành trình hiểu thân, an tâm, sáng trí</p>
+  <p class="hdd-tuyen-ngon">108 huyệt – 108 bài học – Một hành trình tỉnh thức.</p>
+  <div class="hdd-tien-do-nho" data-hdd-tong hidden><span class="hdd-vach"><i data-hdd-vach></i></span><small><b data-hdd-so-hoc>0</b>/108 huyệt đã học · <b data-hdd-so-on>0</b> cần ôn</small></div>
+  <div class="nhom-nut" style="justify-content:center">
+    <a class="nut" href="108-huyet/minh-dau.html" data-hdd-tiep>Bắt đầu hành trình</a>
+    <a class="nut vien" href="108-huyet/the-nho.html">Ôn bằng thẻ nhớ</a>
+  </div>
+  <p class="pl-ghi">Đây không phải nơi dạy bấm huyệt chữa bệnh. Đây là chương trình giáo dục sức khỏe tỉnh thức. Học cơ bản không cần đăng nhập.</p>
+</div></section>
+<section class="pl-band pl-rung"><div class="khung">
+  <h2 class="pl-tieu"><i></i>Thân · Tâm · Trí<i></i></h2>
+  <div class="hdd-ba">{''.join(f'<div class="hdd-ba__o">{bt(k)}<b>{t}</b><p>{m}</p></div>' for t, m, k in _HDD_HTT)}</div>
+</div></section>
+<section class="pl-band" id="chin-dao"><div class="khung">
+  <h2 class="pl-tieu"><i></i>Chín đạo · mỗi đạo 12 huyệt<i></i></h2>
+  <div class="hdd-luoi-dao">{''.join(hdd_the_dao(d, '../') for d in HDD_DAO)}</div>
+</div></section>
+<section class="pl-band pl-rung"><div class="khung">
+  <h2 class="pl-tieu"><i></i>Tám cửa của một huyệt<i></i></h2>
+  {so_do_vong('8 cửa', [('', k, t, m) for _, t, m, k in HDD_CUA], lop='hdd-vong', goc='../', mui_ten=True, nhan='Chạm một cửa')}
+  <h2 class="pl-tieu" style="margin-top:44px"><i></i>Cách học<i></i></h2>
+  {buoc_ngang([('Chọn một đạo', 'Bắt đầu từ Minh Đầu'), ('Đọc tám cửa', 'Mỗi ngày một huyệt'), ('Thực hành', 'Quán và Hành trong ngày'), ('Ôn thẻ nhớ', 'Đánh dấu nhớ / chưa nhớ')])}
+  <p class="pl-ghi giua">Tiến độ lưu ngay trên điện thoại hoặc máy tính của bạn. Đổi máy hay xóa dữ liệu trình duyệt thì tiến độ bắt đầu lại.</p>
+</div></section>
+<section class="pl-band pl-band--cuoi"><div class="khung pl-hep">
+  <div class="pl-canh-bao"><b>Thực hành an toàn.</b> Day ấn nhẹ, dừng khi đau. Vùng mắt, mặt, tai, cổ cần đặc biệt nhẹ tay. Mỗi huyệt có mục chống chỉ định riêng. Nội dung không thay thế chẩn đoán và điều trị y khoa. <a href="an-toan.html">Đọc trang An toàn →</a></div>
+</div></section>
+{hdd_script('../')}
+'''
+_SO_DO_DEM = _HDD_DEM_CU
+
+
+def hdd_trang_dao(d):
+    ds = [h for h in HDD_HUYET if h['dao'] == d['id']]
+    o = []
+    for i in range(12):
+        h = ds[i] if i < len(ds) else None
+        if h and h['slug'] in HDD_HIEN_SLUG:
+            o.append(f'<li><a class="hdd-huyet" href="{h["slug"]}.html" data-hdd-h="{h["slug"]}"><span class="hdd-huyet__so">{i + 1:02d}</span>'
+                     f'<b>{h["name_vi"]}</b><small>{h["code"]}</small><i class="hdd-dau" aria-hidden="true"></i></a></li>')
+        elif h:
+            o.append(f'<li><div class="hdd-huyet hdd-huyet--cho"><span class="hdd-huyet__so">{i + 1:02d}</span><b>{h["name_vi"]}</b><small>{h["code"]}</small><em>Đang biên soạn</em></div></li>')
+        else:
+            o.append(f'<li><div class="hdd-huyet hdd-huyet--cho"><span class="hdd-huyet__so">{i + 1:02d}</span><b>·</b><em>Đang biên soạn</em></div></li>')
+    khac = ''.join(f'<a class="pl-chip" href="{x["id"]}.html">{x["number"]}. {x["name_vi"]}</a>' for x in HDD_DAO if x['id'] != d['id'])
+    return f'''
+<div class="pl-dem"></div>
+{hdd_nav('../../')}
+{hdd_nhap_bao()}
+<section class="pl-band"><div class="khung hdd-dao-dau">
+  {hdd_hinh_nguoi(d['vung'], 'hdd-nguoi--lon')}
+  <div>
+    <p class="so-muc"><b>{d['number']}</b><i></i>Đạo</p>
+    <h1 class="pl-h2">{d['name_vi']}</h1>
+    <p class="hdd-phu">{d['vung_mo_ta'] or ''}</p>
+    {hdd_bs(d.get('intro'), 'p class="pl-dan"')}
+    <p class="pl-ghi"><b data-hdd-dem="{d['id']}">0</b>/12 huyệt bạn đã học</p>
+    <div class="nhom-nut"><a class="nut nho-lai" href="the-nho.html?dao={d['id']}">Thẻ nhớ đạo này</a></div>
+  </div>
+</div></section>
+<section class="pl-band pl-rung"><div class="khung">
+  <h2 class="pl-tieu"><i></i>12 huyệt<i></i></h2>
+  <ol class="hdd-ds-huyet">{''.join(o)}</ol>
+  <h2 class="pl-h3" style="margin-top:40px;text-align:center">Các đạo khác</h2><div class="pl-chips" style="justify-content:center">{khac}</div>
+</div></section>
+{hdd_script('../../')}
+'''
+
+
+def _hdd_nguon(r):
+    t = (r.get('author') + '. ' if r.get('author') else '') + f'<i>{r["title"]}</i>'
+    t += (', ' + r['publisher'] if r.get('publisher') else '') + (', ' + str(r['year']) if r.get('year') else '')
+    if r.get('url'):
+        t += f' · <a href="{r["url"]}" rel="noopener" target="_blank">Xem nguồn</a>'
+    return f'<li>{t}</li>'
+
+
+def _hdd_lop(k):
+    return f'<span class="hdd-lop hdd-lop--{k}">{HDD_LOP[k]}</span>'
+
+
+def _hdd_muc(nhan, v, the='p'):
+    return f'<div class="hdd-muc"><h3>{nhan}</h3>{hdd_bs(v, the)}</div>'
+
+
+def hdd_trang_huyet(h):
+    d = HDD_DAO_ID[h['dao']]
+    g = lambda a, b='': ((h.get(a) or {}).get(b) if b else h.get(a)) or ('' if b != 'script' else [])
+    nm = h.get('name_meaning') or {}
+    chu = ''.join(f'<span><b lang="zh">{c.get("han", "")}</b><i>{c.get("am", "")}</i><small>{c.get("nghia", "")}</small></span>'
+                  for c in nm.get('characters') or [] if c.get('han') or c.get('am'))
+    loc = h.get('location') or {}
+    nham = ''.join(f'<li><b>{x.get("name_vi", "")} {x.get("code", "")}</b> {x.get("note", "")}</li>' for x in loc.get('confusable') or [] if x.get('name_vi') or x.get('code'))
+    s = h.get('safety') or {}
+    lv_lop, lv_ten = HDD_AN_TOAN.get(s.get('level', 'thuong'), ('', ''))
+    p = h.get('practice') or {}
+    ct = h.get('contemplation') or {}
+    rf = h.get('reflection') or {}
+    da = h.get('daily_action') or {}
+    ev = h.get('evidence') or {}
+    nguon = ''.join(_hdd_nguon(r) for r in h.get('references') or [] if (r.get('title') or '').strip())
+    cung = [x for x in HDD_HIEN if x['dao'] == h['dao']]
+    i = cung.index(h)
+    truoc = f'<a class="nut vien nho-lai" href="{cung[i - 1]["slug"]}.html">← {cung[i - 1]["name_vi"]}</a>' if i > 0 else ''
+    sau = f'<a class="nut vien nho-lai" href="{cung[i + 1]["slug"]}.html">{cung[i + 1]["name_vi"]} →</a>' if i < len(cung) - 1 else ''
+    au = h.get('audio') or {}
+    audio = (f'<div class="hdd-audio"><p class="nho">Nghe lời dẫn</p><audio controls preload="none" src="/assets/am-thanh/huyet/{au["file"]}" data-am-rieng="nghe"></audio></div>'
+             if au.get('file') and (SITE / 'assets' / 'am-thanh' / 'huyet' / au['file']).exists() else '')
+    an_toan_ds = (s.get('contraindications') or []) + (s.get('warnings') or [])
+    cua = {
+        'danh': _hdd_lop('yhct') + f'<div class="hdd-chu-han">{chu or hdd_bs("")}</div>'
+                + _hdd_muc('Nguồn gốc tên gọi', nm.get('origin')) + _hdd_lop('bieu-tuong') + _hdd_muc('Ý nghĩa biểu tượng', nm.get('symbolic'))
+                + (f'<p class="hdd-ghi">{nm["interpretation_note"]}</p>' if nm.get('interpretation_note') else ''),
+        'hinh': _hdd_lop('giai-phau') + hdd_anh(h) + _hdd_muc('Vị trí', loc.get('description')) + _hdd_muc('Cách xác định', loc.get('how_to_find'))
+                + (f'<div class="hdd-muc"><h3>Huyệt lân cận dễ nhầm</h3><ul class="hdd-ds">{nham}</ul></div>' if nham else ''),
+        'y': _hdd_lop('yhct') + _hdd_muc('Đặc tính theo YHCT', g('indication', 'tcm_properties')) + _hdd_muc('Ứng dụng truyền thống', g('indication', 'traditional_uses'), 'ul')
+             + _hdd_lop('giai-phau') + f'<div class="hdd-muc"><h3>Bằng chứng nghiên cứu</h3><p class="hdd-bang-chung">{HDD_BANG_CHUNG.get(h.get("evidence_level"), "")}</p>{hdd_bs(ev.get("summary"))}</div>'
+             + _hdd_muc('Giới hạn của bằng chứng', ev.get('limits')),
+        'cam': _hdd_lop('dnt') + _hdd_muc('Vùng cơ thể', g('sensation', 'region')) + _hdd_muc('Có thể quan sát', g('sensation', 'observations'), 'ul')
+               + _hdd_muc('Nhận biết không phán xét', g('sensation', 'guide')),
+        'cham': _hdd_lop('dnt') + (f'<div class="hdd-an-toan hdd-an-toan--{lv_lop}"><b>{lv_ten}</b></div>' if lv_lop else '')
+                + (_hdd_muc('Cách chăm sóc', p.get('method')) + _hdd_muc('Các bước', p.get('steps'), 'ol') + _hdd_muc('Thời lượng', p.get('duration'))
+                   if p.get('self_touch', True) and s.get('level') != 'chi-quan-sat' else '<p class="hdd-ghi">Huyệt này không hướng dẫn tự day ấn. Bạn chỉ cần biết vị trí và quan sát.</p>')
+                + f'<div class="hdd-muc hdd-muc--canh-bao"><h3>Chống chỉ định và cảnh báo</h3>{hdd_bs(an_toan_ds, "ul")}</div>'
+                + _hdd_muc('Không nên tự tác động khi', s.get('do_not_self'), 'ul'),
+        'quan': _hdd_lop('dnt') + f'<p class="hdd-chu-de">{ct.get("topic") or ""}</p>'
+                + f'<dl class="hdd-dl"><dt>Tư thế</dt><dd>{ct.get("posture") or "Đang biên soạn"}</dd><dt>Hơi thở</dt><dd>{ct.get("breath") or "Đang biên soạn"}</dd><dt>Chú tâm</dt><dd>{ct.get("attention") or "Đang biên soạn"}</dd></dl>'
+                + f'<div class="hdd-loi-dan"><p class="nho">Lời dẫn · khoảng {ct.get("minutes") or 3} phút</p>{"".join(f"<p>{x}</p>" for x in ct.get("script") or [] if x) or hdd_bs("")}</div>'
+                + _hdd_muc('Kết thúc', ct.get('closing'))
+                + '<p class="hdd-ghi">Thiền quán là thực hành chú tâm và thư giãn, không phải cách khai thông năng lượng hay chữa bệnh.</p>',
+        'ngo': _hdd_lop('dnt') + _hdd_muc('Bài học', rf.get('lesson')) + f'<blockquote class="hdd-hoi">{h.get("reflection_question") or "Đang biên soạn"}</blockquote>'
+               + _hdd_muc('Thông điệp', rf.get('message')),
+        'hanh': _hdd_lop('dnt') + _hdd_muc('Hôm nay, một việc nhỏ', da.get('action')) + _hdd_muc('Thói quen cần điều chỉnh', da.get('habit'))
+                + _hdd_muc('Tự quan sát', da.get('self_observation')) + _hdd_muc('Lời nhắc cuối ngày', da.get('evening_reminder')) + (_hdd_muc('Một hành động lành', da.get('kind_act')) if da.get('kind_act') else ''),
+    }
+    cua_html = ''.join(f'<section class="hdd-cua" id="{k}" data-hdd-cua><h2><span>{j:02d}</span> {t} <small>· {m}</small></h2>{cua[k]}</section>'
+                       for j, (k, t, m, _) in enumerate(HDD_CUA, 1))
+    chips = ''.join(f'<a href="#{k}" data-hdd-chip="{k}">{bt(ic)}<span>{t}</span></a>' for k, t, _, ic in HDD_CUA)
+    canh_bao_dau = (f'<div class="hdd-an-toan hdd-an-toan--{lv_lop}"><b>{lv_ten}.</b> Đọc kỹ cửa Chạm trước khi thực hành.</div>' if lv_lop else '')
+    ld = {'@context': 'https://schema.org', '@type': 'LearningResource', 'name': f"{h['name_vi']} ({h['code']})", 'inLanguage': 'vi',
+          'learningResourceType': 'Bài học', 'educationalLevel': 'Người mới bắt đầu',
+          'isPartOf': {'@type': 'Course', 'name': '108 Huyệt Đại Đạo', 'url': f'{WEB}/{HDD_GOC}',
+                       'provider': {'@type': 'Organization', 'name': 'Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt', 'url': WEB + '/'}},
+          'about': {'@type': 'Thing', 'name': f"Huyệt {h['name_vi']}", 'alternateName': [x for x in (h.get('name_han'), h['code']) if x]},
+          'url': f'{WEB}{hdd_url(h)}'}
+    return f'''
+<div class="pl-dem"></div>
+{hdd_nav('../../')}
+{hdd_nhap_bao()}
+{'<p class="hdd-xem-thu">Trạng thái: ' + HDD_TRANG_THAI[h['review_status']] + ('' if hdd_cong_khai(h) else ' · còn thiếu: ' + ', '.join(hdd_thieu(h))) + '</p>' if HDD_XEM_THU else ''}
+<article class="hdd-trang" data-hdd-trang="{h['slug']}">
+<div class="pl-band hdd-tieu-de"><div class="khung pl-hep">
+  <p class="so-muc"><b>{h.get('number', '')}</b><i></i><a href="{d['id']}.html">Đạo {d['name_vi']}</a></p>
+  <h1 class="pl-h2">{h['name_vi']} <span class="hdd-han" lang="zh">{h.get('name_han') or ''}</span></h1>
+  <p class="hdd-ma"><span>{h['code']}</span>{f'<span title="Mã theo WHO 2008">WHO {h["code_who"]}</span>' if h.get('code_who') and h['code_who'] != h['code'] else ''}{h.get('meridian') or ''}{' · ' + h['pinyin'] if h.get('pinyin') else ''}</p>
+  {f'<p class="hdd-phu">{h["theme"]}</p>' if h.get('theme') else ''}
+  {canh_bao_dau}
+</div></div>
+<nav class="hdd-chips" aria-label="Tám cửa"><div class="khung">{chips}</div></nav>
+<div class="hdd-giay"><div class="khung pl-hep">
+  {audio}
+  {cua_html}
+  <div class="hdd-cua-di" data-hdd-cua-di hidden><button class="nut vien nho-lai" type="button" data-hdd-lui>← Cửa trước</button><button class="nut nho-lai" type="button" data-hdd-toi>Cửa tiếp →</button></div>
+  {f'<p class="hdd-ghi-nho">{h["memory_line"]}</p>' if h.get('memory_line') else ''}
+  <div class="hdd-xong"><button class="nut" type="button" data-hdd-xong>Tôi đã học xong huyệt này</button><p class="hdd-ghi" data-hdd-da-xong hidden>Đã ghi trên thiết bị của bạn.</p></div>
+  <details class="hdd-nguon"><summary>Nguồn tham khảo và thẩm định</summary><ol>{nguon or '<li>Đang biên soạn</li>'}</ol>
+  <p class="hdd-ghi">Thẩm định: {(h.get('review') or {}).get('reviewer') or '…'} · {(h.get('review') or {}).get('date') or '…'}</p></details>
+  <div class="hdd-di">{truoc}<a class="nut vien nho-lai" href="{d['id']}.html">Đạo {d['name_vi']}</a>{sau}</div>
+</div></div>
+</article>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+{hdd_script('../../')}
+'''
+
+
+hdd_danh_sach = f'''
+<div class="pl-dem"></div>
+{hdd_nav('../../', 'phap-lanh/108-huyet/danh-sach.html')}
+{hdd_nhap_bao()}
+<section class="pl-band"><div class="khung pl-hep">
+  <h1 class="pl-h2" style="text-align:center">Danh sách huyệt</h1>
+  <form class="pl-tim" role="search" data-hdd-tim onsubmit="return false"><label class="an" for="hdd-q">Tìm theo tên hoặc mã huyệt</label>
+    <input id="hdd-q" type="search" placeholder="Tên hoặc mã huyệt, ví dụ: bach hoi, GV20" autocomplete="off" data-hdd-q></form>
+  <div class="pl-chips hdd-loc" role="group" aria-label="Lọc theo đạo"><button class="pl-chip" type="button" data-hdd-loc="" aria-pressed="true">Tất cả</button>{''.join(f'<button class="pl-chip" type="button" data-hdd-loc="{d["id"]}" aria-pressed="false">{d["name_vi"]}</button>' for d in HDD_DAO)}</div>
+  <p class="pl-ghi" data-hdd-dem-kq aria-live="polite"></p>
+  <ol class="hdd-ds-huyet hdd-ds-huyet--mot" data-hdd-kq><noscript><li>Trang tra cứu cần bật JavaScript.</li></noscript></ol>
+</div></section>
+{hdd_script('../../')}
+'''
+
+hdd_the_nho = f'''
+<div class="pl-dem"></div>
+{hdd_nav('../../', 'phap-lanh/108-huyet/the-nho.html')}
+{hdd_nhap_bao()}
+<section class="pl-band"><div class="khung pl-hep hdd-tn" data-hdd-tn>
+  <h1 class="pl-h2" style="text-align:center">Thẻ nhớ</h1>
+  <div class="hdd-tn__chon">
+    <label>Đạo <select data-hdd-tn-dao><option value="">Tất cả các đạo</option>{''.join(f'<option value="{d["id"]}">{d["number"]}. {d["name_vi"]}</option>' for d in HDD_DAO)}</select></label>
+    <div class="pl-chips" role="group" aria-label="Cách học">
+      <button class="pl-chip" type="button" data-hdd-che="tuan-tu" aria-pressed="true">Tuần tự</button>
+      <button class="pl-chip" type="button" data-hdd-che="ngau-nhien" aria-pressed="false">Ngẫu nhiên</button>
+      <button class="pl-chip" type="button" data-hdd-che="kiem-tra" aria-pressed="false">Kiểm tra</button>
+      <button class="pl-chip" type="button" data-hdd-che="on-lai" aria-pressed="false">Ôn huyệt chưa nhớ</button>
+    </div>
+  </div>
+  <p class="pl-ghi giua" data-hdd-tn-vi aria-live="polite"></p>
+  <div class="hdd-the" data-hdd-the hidden>
+    <button class="hdd-the__lat" type="button" data-hdd-lat aria-label="Lật thẻ">
+      <span class="hdd-the__mat hdd-the__truoc" data-hdd-truoc></span>
+      <span class="hdd-the__mat hdd-the__sau" data-hdd-sau></span>
+    </button>
+  </div>
+  <div class="hdd-tn__nut" data-hdd-tn-nut hidden>
+    <button class="nut vien nho-lai" type="button" data-hdd-truoc-the>← Thẻ trước</button>
+    <button class="nut vien nho-lai" type="button" data-hdd-chua>Chưa nhớ</button>
+    <button class="nut nho-lai" type="button" data-hdd-nho>Đã nhớ</button>
+    <button class="nut vien nho-lai" type="button" data-hdd-sau-the>Thẻ tiếp →</button>
+  </div>
+  <p class="pl-ghi giua">Chạm vào thẻ để lật. Trên máy tính: phím cách để lật, mũi tên trái/phải để chuyển thẻ.</p>
+  <div class="hdd-trong" data-hdd-tn-trong hidden><p>Chưa có thẻ nào ở đây. Các huyệt đang được biên soạn và thẩm định trước khi đăng.</p><span class="nhan-bs">Đang biên soạn</span></div>
+</div></section>
+{hdd_script('../../')}
+'''
+
+hdd_tien_do = f'''
+<div class="pl-dem"></div>
+{hdd_nav('../../', 'phap-lanh/108-huyet/tien-do.html')}
+<section class="pl-band"><div class="khung pl-hep" data-hdd-td>
+  <h1 class="pl-h2" style="text-align:center">Tiến độ của tôi</h1>
+  <div class="hdd-so"><div><b data-hdd-so-hoc>0</b><span>huyệt đã học</span></div><div><b data-hdd-so-nho>0</b><span>đã nhớ</span></div><div><b data-hdd-so-on>0</b><span>cần ôn</span></div></div>
+  <h2 class="pl-h3">Từng đạo</h2>
+  <ul class="hdd-td-dao">{''.join(f'<li><a href="{d["id"]}.html">{d["number"]}. {d["name_vi"]}</a><span class="hdd-vach"><i data-hdd-vach-dao="{d["id"]}"></i></span><small><b data-hdd-dem="{d["id"]}">0</b>/12</small></li>' for d in HDD_DAO)}</ul>
+  <h2 class="pl-h3">Lịch sử học trên thiết bị này</h2>
+  <ol class="hdd-ls" data-hdd-ls><li class="pl-ghi">Chưa có.</li></ol>
+  <div class="nhom-nut"><a class="nut nho-lai" href="the-nho.html?che=on-lai">Ôn huyệt chưa nhớ</a><button class="nut vien nho-lai" type="button" data-hdd-xoa>Xóa tiến độ trên máy này</button></div>
+  <p class="pl-ghi">Tiến độ chỉ lưu trên trình duyệt của thiết bị này, không gửi đi đâu. Khi có tài khoản thành viên, tôi sẽ mở thêm đồng bộ giữa các thiết bị.</p>
+</div></section>
+{hdd_script('../../')}
+'''
+
+HDD_PAGES = [
+    ('phap-lanh/108-huyet.html', '108 Huyệt Đại Đạo · Hiểu thân, an tâm, sáng trí · Pháp Lành · Đức Nghiêm Trí',
+     '108 huyệt, 108 bài học, một hành trình tỉnh thức: chín đạo, mỗi đạo 12 huyệt, mỗi huyệt tám cửa Danh, Hình, Y, Cảm, Chạm, Quán, Ngộ, Hành. Giáo dục sức khỏe, không phải dạy bấm huyệt chữa bệnh.', hdd_tong_quan, '../'),
+    ('phap-lanh/108-huyet/danh-sach.html', 'Danh sách huyệt · 108 Huyệt Đại Đạo · Đức Nghiêm Trí', 'Tra cứu 108 Huyệt Đại Đạo theo tên, mã huyệt quốc tế và chín đạo.', hdd_danh_sach, '../../'),
+    ('phap-lanh/108-huyet/the-nho.html', 'Thẻ nhớ · 108 Huyệt Đại Đạo · Đức Nghiêm Trí', 'Học và ôn huyệt bằng thẻ nhớ: tuần tự, ngẫu nhiên, kiểm tra, ôn huyệt chưa nhớ.', hdd_the_nho, '../../'),
+    ('phap-lanh/108-huyet/tien-do.html', 'Tiến độ của tôi · 108 Huyệt Đại Đạo · Đức Nghiêm Trí', 'Số huyệt đã học, cần ôn và tiến độ từng đạo, lưu trên thiết bị của bạn.', hdd_tien_do, '../../'),
+] + [(f"phap-lanh/108-huyet/{d['id']}.html", f"Đạo {d['name_vi']} · 108 Huyệt Đại Đạo · Đức Nghiêm Trí",
+      f"Đạo {d['number']} {d['name_vi']} trong 108 Huyệt Đại Đạo: 12 huyệt{', vùng ' + d['vung_mo_ta'].lower() if d['vung_mo_ta'] else ''}, học theo tám cửa.", hdd_trang_dao(d), '../../') for d in HDD_DAO
+] + [(f"phap-lanh/108-huyet/{h['slug']}.html", f"Huyệt {h['name_vi']} ({h['code']}) · Đạo {HDD_DAO_ID[h['dao']]['name_vi']} · 108 Huyệt Đại Đạo",
+      ((h.get('theme') or '') + ' ' if h.get('theme') else '') + f"Huyệt {h['name_vi']} {h['code']}: tên gọi, vị trí, công năng theo YHCT, thực hành tự chăm sóc an toàn, thiền quán và bài học đời sống.",
+      hdd_trang_huyet(h), '../../') for h in HDD_HIEN]
+
+HDD_BAND = '''
+<section class="pl-band pl-rung"><div class="khung pl-hep" style="text-align:center">
+  <h2 class="pl-tieu"><i></i>108 Huyệt Đại Đạo<i></i></h2>
+  <p class="hdd-tuyen-ngon">108 huyệt – 108 bài học – Một hành trình tỉnh thức.</p>
+  <p class="pl-dan giua">Chín đạo, mỗi đạo 12 huyệt. Hiểu thân, an tâm, sáng trí qua tám cửa của mỗi huyệt.</p>
+  <a class="nut" href="phap-lanh/108-huyet.html">Vào hành trình 108 huyệt</a>
+</div></section>'''
+
+
 phap_lanh = f'''
 <section class="pl-bia">
   <picture class="pl-bia__anh"><source media="(max-width:760px)" type="image/webp" srcset="assets/img/phap-lanh/pl-bia-dt.webp"><source media="(max-width:760px)" srcset="assets/img/phap-lanh/pl-bia-dt.jpg"><source type="image/webp" srcset="assets/img/phap-lanh/pl-bia.webp"><img src="assets/img/phap-lanh/pl-bia.jpg" alt="Người ngồi thiền trên tảng đá bên hồ, núi rừng mờ sương buổi sớm" width="1600" height="722" fetchpriority="high"></picture>
@@ -3501,6 +3970,7 @@ phap_lanh = f'''
     <div class="pl-bia__nut"><a class="pl-nut pl-nut--vang" href="#tam-loi">Khám phá Pháp Lành <span aria-hidden="true">→</span></a><a class="pl-nut pl-nut--vien" href="#tim-pl">Tìm pháp theo nhu cầu</a></div>
   </div>
 </section>
+{pl_nav('', 'phap-lanh.html')}
 <section class="pl-tim-the khung" id="tim-pl">
   <h2 class="pl-tim-the__hoi">{PL_LA}Hôm nay, bạn muốn dành sự quan tâm cho điều gì nơi chính mình?</h2>
   {pl_o_tim().replace('>Tìm</button>', '>Tìm ngay</button>')}
@@ -3575,6 +4045,7 @@ phap_lanh = f'''
   <span class="nhan-bs">Đang biên soạn</span></div>
   <a class="pl-o pl-cho-tho" href="bai-viet/tho-4-6.html"><small>Trong lúc chờ, mời bạn thực hành</small><b>Thở 4–6: một phút trở về với chính mình →</b></a>
 </div></section>
+{HDD_BAND}
 <section class="pl-band"><div class="khung">
   <h2 class="pl-tieu"><i></i>Hành trình thực hành<i></i></h2>
   {pl_hanh_trinh('')}
@@ -4919,7 +5390,7 @@ PAGES = [
     ('phap-lanh/an-toan.html', 'An toàn khi thực hành · Pháp Lành · Đức Nghiêm Trí', 'Khi nào gọi 115, khi nào nên hỏi bác sĩ trước, và những điều cần nhớ trong khi thực hành Pháp Lành. Pháp Lành không thay thế chẩn đoán và điều trị y khoa.', pl_an_toan, '../'),
     ('phap-lanh/phap.html', 'Pháp Lành · Đức Nghiêm Trí', 'Một pháp trong 108 Pháp Lành.', pl_phap_khuon, '../'),
     ('phap-lanh/lo-trinh.html', 'Bản đồ hành trình · Pháp Lành · Đức Nghiêm Trí', 'Bản đồ hành trình thực hành Pháp Lành: từ một pháp đầu tiên, qua lộ trình theo chủ đề, tới Hành trình Thân – Tâm – Trí.', pl_lo_trinh, '../'),
-] + [(f'phap-lanh/loi-{x[0]}.html', f'{x[1]} · Pháp Lành · Đức Nghiêm Trí', f'Lối chăm sóc {x[1].lower()}: {x[2]}', pl_trang_loi(i), '../') for i, x in enumerate(PL_LOI)
+] + HDD_PAGES + [(f'phap-lanh/loi-{x[0]}.html', f'{x[1]} · Pháp Lành · Đức Nghiêm Trí', f'Lối chăm sóc {x[1].lower()}: {x[2]}', pl_trang_loi(i), '../') for i, x in enumerate(PL_LOI)
 ] + [(f'phap-lanh/nhom-{x[0]}.html', f'{x[1]} · 108 Pháp Lành · Đức Nghiêm Trí', f'{x[1]} trong 108 Pháp Lành: {x[2]}', pl_trang_nhom(i), '../') for i, x in enumerate(PL_NHOM)
 ] + [
     ('y-dao.html', 'Nhân Y Đạo · Y thuật, y đức và tu dưỡng · Đức Nghiêm Trí', 'Nhân Y Đạo: lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành. Tri thức Y học cổ truyền, thực hành chăm sóc an toàn, y đức và tu dưỡng.', y_dao, ''),
@@ -4929,7 +5400,7 @@ PAGES = [
     (XB_TEN, 'Chiêu sinh lớp Xoa bóp bấm huyệt, Massage trị liệu theo Y học cổ truyền tại Quảng Ngãi · Học viện Sức khỏe Tỉnh thức', 'Lớp đào tạo thực hành Chăm sóc sức khỏe theo Y học cổ truyền tại 5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi: xoa bóp, bấm huyệt, massage, dưỡng sinh. Học 1–3 tháng, lịch linh hoạt, kèm cặp trực tiếp bởi Y sĩ YHCT Nguyễn Quý Nhơn. Đăng ký 0915 472 315.', xoa_bop, ''),
     (YT_TEN, 'Huấn luyện viên Yoga trị liệu 100H · Tích hợp Y học cổ truyền và Y học tự nhiên · Học viện Sức khỏe Tỉnh thức', 'Chương trình đào tạo Huấn luyện viên Yoga trị liệu 100 giờ dành cho người đã tốt nghiệp HLV Yoga 200H: Yoga trị liệu, Y học cổ truyền ứng dụng, Naturopathy, giải phẫu chức năng. Khóa K1 khai giảng 16/07/2026 tại Đà Nẵng.', yoga_tri_lieu, ''),
     ('cham-soc.html', 'Chăm sóc sức khỏe · Xoa bóp bấm huyệt, Yoga trị liệu tại Quảng Ngãi · Đức Nghiêm Trí', 'Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi: xoa bóp bấm huyệt, châm cứu, tác động cột sống, massage trị liệu, Yoga trị liệu, hướng dẫn lối sống. Phương pháp và nền tảng chuyên môn của Nguyễn Quý Nhơn.', cham_soc, ''),
-    ('chung-nhan.html', 'Bằng cấp và chứng nhận của Nguyễn Quý Nhơn · Y sỹ Y học cổ truyền · Đức Nghiêm Trí', 'Giấy phép hành nghề Y học cổ truyền số 000802/QNG-GPHN, chứng chỉ Tác động cột sống, chứng nhận Yoga, Naturopathy, Kinesiology, Ayurveda và bằng kỹ sư của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', chung_nhan, ''),
+    ('chung-nhan.html', 'Bằng cấp và chứng nhận của Nguyễn Quý Nhơn · Y sỹ Y học cổ truyền · Đức Nghiêm Trí', 'Giấy phép hành nghề Y học cổ truyền số 802/QNG-GPHN, chứng chỉ Tác động cột sống, chứng nhận Yoga, Naturopathy, Kinesiology, Ayurveda và bằng kỹ sư của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', chung_nhan, ''),
     ('dat-lich.html', 'Đặt lịch chăm sóc · Đức Nghiêm Trí', 'Đặt lịch chăm sóc sức khỏe tại 5/5/3 Lê Lợi, Quảng Ngãi qua Zalo hoặc điện thoại 0915.472.315.', dat_lich, ''),
     ('tim-kiem.html', 'Tìm kiếm · Đức Nghiêm Trí', 'Tìm bài viết, thực hành, chương trình và hoạt động trên web Đức Nghiêm Trí.', tim_kiem, ''),
     ('dong-hanh.html', 'Cộng đồng · Hoạt động của Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Thông báo, hoạt động sắp diễn ra và nhật ký học tập, giao lưu, tu tập, ngoại khóa, thiện nguyện, hành pháp của Quý Nhơn và học viên.', dong_hanh, ''),
