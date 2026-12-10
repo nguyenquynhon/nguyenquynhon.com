@@ -28,12 +28,13 @@
   }
 
   // ---------- Trang Cộng đồng ----------
+  // 10/12/2026: Thông báo và Sắp diễn ra nằm ở Thư mục tạm, Nhật ký ở trang Cộng đồng: mỗi khối có thể vắng mặt.
   const oTB = document.querySelector('[data-cd-thong-bao]');
-  if (oTB) {
-    const oSap = document.querySelector('[data-cd-sap]');
-    const oNK = document.querySelector('[data-cd-nhat-ky]');
+  const oSap = document.querySelector('[data-cd-sap]');
+  const oNK = document.querySelector('[data-cd-nhat-ky]');
+  const oTB3 = document.querySelector('[data-cd-tam-bao]');
+  if (oTB || oSap || oNK || oTB3) {
     const nutThem = document.querySelector('[data-cd-them]');
-    const oTB3 = document.querySelector('[data-cd-tam-bao]');
     const TAM_BAO = 'Phụng sự Tam Bảo';
     const theBai = b => h('a', { class: 'cd-the', href: linkBai(b) }, anhBia(b),
       h('span', { class: 'cd-the__chu' },
@@ -42,22 +43,23 @@
     let tatCa = [], homNay = '', loc = '', soHien = 9;
 
     function veNhatKy() {
+      if (!oNK) return;
       const ds = tatCa.filter(b => !b.ghim && !sapToi(b, homNay) && b.loai !== TAM_BAO && (!loc || b.loai === loc));
       oNK.replaceChildren(...(ds.length ? ds.slice(0, soHien).map(theBai)
         : [h('p', { class: 'cd-trong' }, loc ? `Chưa có bài ${loc.toLowerCase()}.` : 'Chưa có bài.')]));
-      nutThem.hidden = ds.length <= soHien;
+      if (nutThem) nutThem.hidden = ds.length <= soHien;
     }
 
     fetch(API + 'bai').then(r => r.json()).then(d => {
       tatCa = d.bai || []; homNay = d.hom_nay;
       const tb = tatCa.filter(b => b.ghim);
-      oTB.replaceChildren(...(tb.length ? tb.map(b =>
+      if (oTB) oTB.replaceChildren(...(tb.length ? tb.map(b =>
         h('a', { class: 'cd-tb', href: linkBai(b) },
           h('span', { class: 'cd-tb__ghim', 'aria-hidden': 'true' }, '✦'),
           h('span', {}, h('b', {}, b.tieu_de), b.tom_tat ? h('span', {}, b.tom_tat) : ''), h('span', { class: 'kham-pha' }, 'Đọc →')))
         : [h('p', { class: 'cd-trong' }, 'Hiện chưa có thông báo.')]));
       const sap = tatCa.filter(b => !b.ghim && sapToi(b, homNay)).sort((a, b) => a.ngay.localeCompare(b.ngay));
-      oSap.replaceChildren(...(sap.length ? sap.map(b => {
+      if (oSap) oSap.replaceChildren(...(sap.length ? sap.map(b => {
         const [y, m, dd] = b.ngay.split('-');
         return h('a', { class: 'cd-sap__dong', href: linkBai(b) },
           h('span', { class: 'cd-lich' }, h('b', {}, dd), h('small', {}, `Tháng ${+m}`), h('small', {}, y)),
@@ -80,7 +82,7 @@
       document.querySelectorAll('.chip-loc').forEach(x => x.setAttribute('aria-pressed', x === n ? 'true' : 'false'));
       loc = n.dataset.loai; soHien = 9; veNhatKy();
     }));
-    nutThem.addEventListener('click', () => { soHien += 9; veNhatKy(); });
+    if (nutThem) nutThem.addEventListener('click', () => { soHien += 9; veNhatKy(); });
   }
 
   // ---------- Trang một bài ----------
