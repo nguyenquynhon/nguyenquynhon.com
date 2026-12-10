@@ -2635,3 +2635,41 @@ details[open] .dx-mo{transform:rotate(45deg)}
 .nut-am{padding:0;align-items:center}
 .nut-am .khoa-sol{color:#9AA09C;opacity:.75;transition:color .3s,opacity .3s}
 .nut-am[aria-pressed=true] .khoa-sol{color:var(--vang-2);opacity:1}
+
+/* ===== Tranh hòa vào trang (Thầy 10/12/2026: "hòa rộng vào trang, không tạo cảm giác ảnh riêng lẻ; màu hài hòa, có độ sâu").
+   Áp cho MỌI tranh dùng khuôn bia_tranh(): bỏ viền, bo góc, bóng; mép ảnh mờ dần vào nền (mask chỉ trên ảnh, nút trên tranh không bị mờ);
+   nền phía sau tranh là xanh rừng sâu có quầng vàng nhẹ. Chỉnh độ mờ từng tranh bằng biến --mx (hai bên), --mt (trên), --md (dưới). ===== */
+.bia-tranh{isolation:isolate;
+  background:
+    radial-gradient(50% 26% at 72% 10%,rgba(240,190,96,.13),transparent 72%),
+    radial-gradient(85% 45% at 50% 42%,rgba(30,74,44,.42),transparent 75%),
+    linear-gradient(180deg,transparent 0,rgba(14,42,28,.55) 22%,rgba(12,35,24,.6) 60%,transparent 100%)}
+.bia-tranh .bia-tranh__khung{border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible}
+.bia-tranh .bia-tranh__khung picture{display:block}
+.bia-tranh .bia-tranh__khung img{
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--mx,6%),#000 calc(100% - var(--mx,6%)),transparent),linear-gradient(180deg,transparent,#000 var(--mt,7%),#000 calc(100% - var(--md,10%)),transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 var(--mx,6%),#000 calc(100% - var(--mx,6%)),transparent),linear-gradient(180deg,transparent,#000 var(--mt,7%),#000 calc(100% - var(--md,10%)),transparent);
+  mask-composite:intersect}
+@media (max-width:760px){
+  .bia-tranh .bia-tranh__khung{margin-left:0!important;margin-right:0!important;border-radius:0!important;border:0!important}
+  .bia-tranh .bia-tranh__khung{--mx:3%;--mt:3%;--md:9%}
+}
+/* Trang chủ · mục Lời mở: nền xanh rừng đậm hơn, quầng vàng theo mặt trời trong tranh */
+.loi-mo-tranh{position:relative;isolation:isolate;padding-top:clamp(8px,2vw,28px)!important;
+  background:
+    radial-gradient(55% 22% at 72% 6%,rgba(240,190,96,.20),transparent 72%),
+    radial-gradient(60% 18% at 24% 58%,rgba(225,182,91,.08),transparent 75%),
+    radial-gradient(90% 30% at 50% 30%,rgba(30,74,44,.55),transparent 75%),
+    linear-gradient(180deg,var(--nen) 0,#0a1d15 9%,#0e2a1c 30%,#0c2318 52%,#0a1b12 74%,#08140f 90%,var(--nen) 100%)}
+.loi-mo-tranh .bia-tranh{padding-left:0;padding-right:0;background:none}
+.loi-mo-tranh .lm-hm-bia .bia-tranh__khung{max-width:1080px;--mx:6%;--mt:4%;--md:12%}
+.loi-mo-tranh .ln-bia{margin-top:clamp(-40px,-3vw,-12px)}
+.loi-mo-tranh .ln-bia .bia-tranh__khung{max-width:780px;--mx:12%;--mt:10%;--md:8%}
+.loi-mo-tranh .lm-hm-bia .bia-tranh__o{box-shadow:none;background:none}
+.loi-mo-tranh .lm-hm-bia .bia-tranh__o:active{background:rgba(255,236,180,.12)}
+@media (max-width:760px){
+  .loi-mo-tranh .lm-hm-bia .bia-tranh__khung{--mx:3%;--mt:3%;--md:9%}
+  .loi-mo-tranh .ln-bia .bia-tranh__khung{--mx:4%;--mt:8%;--md:6%}
+  .loi-mo-tranh .ln-bia{margin-top:-14px}
+}
