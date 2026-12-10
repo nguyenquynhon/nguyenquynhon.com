@@ -235,7 +235,7 @@ DUONG = {
     'hoi-tho.html': 'khong-gian/hoi-tho-tinh-thuc/',  # 10/12/2026 về lại Không gian
     'thong-diep.html': 'khong-gian/thong-diep-nhan-sinh/',  # 10/12/2026 nhóm Thông điệp nhân sinh (trước là Thông điệp đẹp)
     'hanh-trinh-tt.html': 'khong-gian/hanh-trinh-tinh-thuc/',  # 10/12/2026 Hành trình tỉnh thức
-    'hv-tam.html': 'hoc-vien/thu-muc-tam/', 'pl-tam.html': 'phap-lanh/thu-muc-tam/', 'cd-tam.html': 'cong-dong/thu-muc-tam/',  # Thư mục tạm (10/12/2026)
+    'hv-tam.html': 'hoc-vien/thu-muc-tam/', 'pl-tam.html': 'phap-lanh/thu-muc-tam/', 'cd-tam.html': 'cong-dong/thu-muc-tam/', 'kg-tam.html': 'khong-gian/thu-muc-tam/',  # Thư mục tạm (10/12/2026)
     'phap-lanh.html': 'phap-lanh/',
     'y-dao.html': 'nhan-y-dao/',
     'thuc-hanh.html': 'hoc-vien/',
@@ -2173,6 +2173,18 @@ def the_bt(ds):
         f'<a class="kg-cua__the hien-dan" href="{h}"><span class="kg-bt__ic" aria-hidden="true">{ic}</span><b>{t}</b><span>{m}</span></a>' for h, ic, t, m in ds) + '</div>'
 
 
+def cong_vao(ds, nhan='Cổng'):
+    """Cánh cổng hình vòm (Thầy 10/12/2026: trang menu chỉ hiện các cánh cổng, duyệt theo sơ đồ thư mục).
+    ds = [(href, ảnh hoặc '', biểu tượng, tên, một dòng)]. Ảnh: đường dẫn trong assets/img/ không đuôi (có .webp + .jpg)."""
+    o = ''
+    for i, (h, anh, ic, t, m) in enumerate(ds, 1):
+        hinh = (f'<picture><source srcset="assets/img/{anh}.webp" type="image/webp"><img src="assets/img/{anh}.jpg" alt="" loading="lazy"></picture>'
+                if anh else f'<span class="cong-vao__ic" aria-hidden="true">{ic}</span>')
+        o += (f'<a class="cong-vao__o hien-dan" href="{h}"><span class="cong-vao__vom">{hinh}</span>'
+              f'<span class="cong-vao__chu"><small>{nhan} {i:02d}</small><b>{t}</b><span>{m}</span><i>Bước vào →</i></span></a>')
+    return f'<div class="cong-vao cong-vao--{len(ds)}">{o}</div>'
+
+
 # Trang Thắp đèn Minh Tâm (Thầy 10/12/2026 tối): ba mục Ý nghĩa · Phút tĩnh tâm (bài thở 4–6) · Biết ơn nhân duyên (thực hành thắp đèn + gieo duyên tùy tâm, TK MB Bank).
 MT_BA = [('#y-nghia', bt('den', 'bt'), 'Ý nghĩa', 'Ý nghĩa ngọn đèn Minh Tâm và ba ánh sáng cần nuôi dưỡng.'),
          ('#phut-tinh-tam', bt('tho', 'bt'), 'Phút tĩnh tâm', 'Hít vào 4 giây, thở ra 6 giây: một phút trở về.'),
@@ -3130,7 +3142,7 @@ KG_CHINH_KHOI = f'''<section class="muc kg-cua kg-chinh kg-ba" id="khong-gian-ch
 thong_diep = f'''
 {chuong_dau('·', 'Không gian', 'Thông điệp nhân sinh', 'Những điều tôi muốn gửi gắm', 'qua một biểu tượng và một pháp danh.')}
 <section class="muc kg-cua" style="padding-top:clamp(24px,3vw,40px)"><div class="khung">
-  <div class="kg-td kg-hai">{the_bt(TD_DEP)}</div>
+  {cong_vao([(h, a, ic, t, m) for (h, ic, t, m), a in zip(TD_DEP, ('', ''))])}
   <p class="giua nho" style="text-transform:none;margin-top:28px"><a href="hanh-trinh.html">Hành trình của tôi →</a></p>
 </div></section>
 '''
@@ -3139,7 +3151,7 @@ thong_diep = f'''
 hanh_trinh_tt = f'''
 {chuong_dau('·', 'Không gian', 'Hành trình tỉnh thức', 'Ba con đường quay về', 'hiểu triết lý, đi qua tám nhánh Yoga, sống với Nhân Y Đạo.')}
 <section class="muc kg-cua" style="padding-top:clamp(24px,3vw,40px)"><div class="khung">
-  <div class="kg-td">{the_bt(HT_TT)}</div>
+  {cong_vao([(h, '', ic, t, m) for h, ic, t, m in HT_TT])}
 </div></section>
 '''
 
@@ -3147,13 +3159,13 @@ hanh_trinh_tt = f'''
 KG_CUA_KHOI = loi_nhanh('KG', 'Về Quý Nhơn', 'Tìm hiểu thêm', 'Câu chuyện, triết lý và những điều Quý Nhơn giữ gìn.', [(h, t, m, '') for h, t, m in KG_CUA])
 
 
-tinh_thuc = f'''
+kg_tam = f'''
+{dau_tam('Không gian')}
 {bia_tranh('tinh-thuc', 'Tranh Hành Trình Tỉnh Thức: bốn cánh cửa Hiểu, Ngộ, Hành, Thức trên tảng đá giữa núi rừng buổi sớm, bên hoa sen và chuông xoay', 'Tỉnh Thức · Hành trình tỉnh thức',
     vung=[(h, f'{s:02d} · {t}', x, 43.4, 22.4, 31.8) for s, (t, m, h), x in zip(range(1, 5), CUA_TT, (4.2, 27.4, 50.5, 73.7))],
     them='<p class="bia-tranh__dan">Bốn cánh cửa cho người đọc và học viên trên con đường chăm sóc chính mình.</p>'
          + so_do_vong('Tỉnh thức', [(h, ic, t, m) for (t, m, h), ic in zip(CUA_TT, CUA_BT)], 'so-do--bon', mui_ten=True, nhan='Một vòng thực hành mỗi ngày')
          + '<p class="bia-tranh__ghi"><b>Hiểu → Ngộ → Hành → Thức</b> là một vòng thực hành trong đời sống hằng ngày. Đây không phải cấp bậc giác ngộ hay một trạng thái tâm linh đặc biệt.</p>')}
-{KG_CHINH_KHOI}
 <section class="muc tt-phan" id="la-gi"><div class="khung">
   {tieu_muc('01', 'Sức khỏe tỉnh thức', 'Sức khỏe tỉnh thức là gì?', lop='chu-vua', sen=False)}
   <div class="tt-doc hien-dan">
@@ -3198,6 +3210,21 @@ tinh_thuc = f'''
   </div>
 </div></section>
 {KG_CUA_KHOI}
+'''
+
+# Không gian dạng trang cổng (Thầy 10/12/2026 22:35): vào menu chỉ thấy ba cánh cổng, bấm cổng mở trang con.
+# Nội dung tổng quan cũ (bìa bốn cửa, sáu phần Sức khỏe tỉnh thức, Tìm hiểu thêm) chuyển nguyên vào Thư mục tạm (kg-tam.html).
+KG_CONG = [('hanh-trinh-tt.html', 'cong-kg/hanh-trinh', '', 'Hành trình tỉnh thức', 'Triết lý · Hành trình Yogi · Hành trình Y Đạo'),
+           ('tinh-thuc/den-minh-tam.html', 'cong-kg/minh-tam', '', 'Thắp đèn Minh Tâm', 'Ý nghĩa · Phút tĩnh tâm · Biết ơn nhân duyên'),
+           ('thong-diep.html', '', '<img src="assets/hoi-tho-tinh-thuc-420.webp" alt="" width="200" height="200">', 'Thông điệp nhân sinh', 'Hoa hướng dương · Đức Nghiêm Trí')]
+tinh_thuc = f'''
+<section class="muc cong-trang"><div class="khung">
+  <p class="cong-trang__nhan hien-dan">Về Quý Nhơn · Không gian</p>
+  <h1 class="cong-trang__ten hien-dan">Ba cánh cổng trở về</h1>
+  <p class="cong-trang__dan hien-dan">Chọn một cánh cổng để bước vào.</p>
+  {cong_vao(KG_CONG)}
+  <p class="giua nho cong-trang__tam"><a href="kg-tam.html">Thư mục tạm →</a></p>
+</div></section>
 '''
 
 # Dấu ấn hành trình (Thầy gửi infographic 05/12/2026). Con số và mốc theo lời Thầy.
@@ -5042,7 +5069,7 @@ def phan_cach(cau):
 
 # Câu dưới mỗi dải: lời Thầy đã có trong hồ sơ và trên web. Khóa = tên trang trong PAGES; dấu = chữ nằm trong thẻ mở phần đứng sau dải.
 CHEN_PC = {
-    'tinh-thuc.html': [('id="viec-nho"', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức.'), ('id="dong-hanh"', 'Dùng lòng biết ơn để kết nối nhân duyên.')],
+    'kg-tam.html': [('id="viec-nho"', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức.'), ('id="dong-hanh"', 'Dùng lòng biết ơn để kết nối nhân duyên.')],
     'cham-soc.html': [('id="phuong-phap"', 'Dùng đôi bàn tay để phụng sự.'), ('id="chuyen-mon"', 'Dùng tri thức để khai mở.')],
     'y-dao.html': [('id="ba-nen-tang"', 'Lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành.'), ('id="loi-ket"', 'Dùng tri thức để khai mở.')],
     'hanh-trinh.html': [('id="kim-chi-nam"', 'Bác sĩ tốt nhất trước hết là chính mình.'), ('cc-tiep', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức.')],
@@ -5174,8 +5201,8 @@ for _r in LN_HIEN:
     TEN_DUONG[f"{LN_GOC}{_r['slug']}/"] = f"Lời nguyện {_r['number']:03d}"
 # Nhật ký là trang riêng tư trên máy: không lập chỉ mục. Khi chưa có bản ghi nào đăng thì cả phân hệ chưa lập chỉ mục.
 KHONG_CHI_MUC.add('phap-lanh/108-loi-nguyen/nhat-ky.html')
-NOINDEX_THEM = {'phap-lanh/108-loi-nguyen/nhat-ky.html', 'hv-tam.html', 'pl-tam.html', 'cd-tam.html'}
-KHONG_CHI_MUC |= {'hv-tam.html', 'pl-tam.html', 'cd-tam.html'}
+NOINDEX_THEM = {'phap-lanh/108-loi-nguyen/nhat-ky.html', 'hv-tam.html', 'pl-tam.html', 'cd-tam.html', 'kg-tam.html'}
+KHONG_CHI_MUC |= {'hv-tam.html', 'pl-tam.html', 'cd-tam.html', 'kg-tam.html'}
 if not LN_HIEN:
     CHO_HOAN_THIEN |= {'phap-lanh/108-loi-nguyen.html', 'phap-lanh/108-loi-nguyen/thu-vien.html'}
     KHONG_CHI_MUC |= CHO_HOAN_THIEN
@@ -5474,7 +5501,8 @@ PAGES = [
     ('hanh-trinh-tt.html', 'Hành trình tỉnh thức · Triết lý, Yogi, Y Đạo · Đức Nghiêm Trí', 'Hành trình tỉnh thức: triết lý Sức khỏe Tỉnh thức Việt, hành trình Yogi qua tám nhánh Yoga và hành trình Y Đạo cùng Nhân Y Đạo.', hanh_trinh_tt, ''),
     ('thong-diep.html', 'Thông điệp nhân sinh · Đức Nghiêm Trí', 'Thông điệp nhân sinh: ý nghĩa hoa hướng dương, biểu tượng Hơi thở tỉnh thức, và ý nghĩa pháp danh Đức Nghiêm Trí.', thong_diep, ''),
     ('ve-nha.html', 'Về nhà · Đức Nghiêm Trí', 'Tám cánh cổng quay về ngôi nhà thân xác này: Bát chi Yoga, một phút thở và năm câu tự soi.', ve_nha, ''),
-    ('tinh-thuc.html', 'Sức khỏe tỉnh thức · Tự chăm sóc sức khỏe · Đức Nghiêm Trí', 'Sức khỏe tỉnh thức là gì và bắt đầu từ đâu: hiểu mình, chăm sóc sức khỏe chủ động bằng những việc nhỏ mỗi ngày, học có hệ thống cùng Quý Nhơn.', tinh_thuc, ''),
+    ('tinh-thuc.html', 'Không gian · Về Quý Nhơn · Đức Nghiêm Trí', 'Ba cánh cổng của Không gian: Hành trình tỉnh thức, Thắp đèn Minh Tâm và Thông điệp nhân sinh.', tinh_thuc, ''),
+    ('kg-tam.html', 'Thư mục tạm · Không gian · Đức Nghiêm Trí', 'Các mục khác của Không gian đang chờ xem xét.', kg_tam, ''),
     ('tinh-thuc/triet-ly.html', 'Triết lý Sức khỏe Tỉnh thức Việt · Đức Nghiêm Trí', 'Ba lời nhắc Hiểu mình, Biết chăm sóc, Sống tỉnh thức và bốn trụ cột: tâm tỉnh thức, vận động dưỡng sinh, ăn uống cân bằng, chăm sóc Y học cổ truyền.', triet_ly, '../'),
     ('tinh-thuc/den-minh-tam.html', 'Đèn Minh Tâm · Thiền và đời sống · Đức Nghiêm Trí', 'Góc suy ngẫm về văn hóa phương Đông, thiền và hơi thở trong đời sống, nhân sinh. Góc nhìn văn hóa · tâm linh, không phải kết luận khoa học.', den_minh_tam_trang, '../'),
     ('tinh-thuc/mot-ngay.html', 'Một ngày tỉnh thức · Tự chăm sóc tại nhà · Đức Nghiêm Trí', 'Những việc nhỏ buổi sáng, trưa, tối để chủ động chăm sóc sức khỏe tại nhà: hơi thở, vận động nhẹ, ăn chậm, nghỉ ngơi.', mot_ngay, '../'),
