@@ -3112,13 +3112,13 @@ _HOA = '<img src="assets/hoi-tho-tinh-thuc-96.png" alt="" width="44" height="44"
 # 10/12/2026 tối Thầy: Không gian còn 3 mục con. Hành trình tỉnh thức = Triết lý · Hành trình Yogi (8 nhánh Yoga) · Hành trình Y Đạo (Nhân Y Đạo).
 KG_CHINH = [('hanh-trinh-tt.html', bt('con-duong', 'bt'), 'Hành trình tỉnh thức', 'Triết lý, hành trình Yogi và hành trình Y Đạo.'),
             ('tinh-thuc/den-minh-tam.html', bt('den', 'bt'), 'Thắp đèn Minh Tâm', 'Ý nghĩa ngọn đèn và năm bước thắp đèn.'),
-            ('thong-diep.html', _HOA, 'Thông điệp nhân sinh', 'Giải mã Đức Nghiêm Trí, ý nghĩa logo, hành trình của tôi.')]
+            ('thong-diep.html', _HOA, 'Thông điệp nhân sinh', 'Hoa hướng dương và Đức Nghiêm Trí.')]
 HT_TT = [('tinh-thuc/triet-ly.html', bt('la-ban', 'bt'), 'Triết lý', 'Sức khỏe Tỉnh thức Việt: ba lời nhắc, bốn trụ cột.'),
          ('ve-nha.html', bt('yoga', 'bt'), 'Hành trình Yogi', 'Tám nhánh Yoga, tám cánh cổng quay về ngôi nhà tỉnh thức.'),
          ('y-dao.html', bt('sen', 'bt'), 'Hành trình Y Đạo', 'Nhân Y Đạo: lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành.')]
-TD_DEP = [('giai-ma.html', '<span class="kg-bt__chu" lang="zh">德嚴智</span>', 'Giải mã Đức Nghiêm Trí', 'Đức làm gốc, Nghiêm để tự rèn, Trí để soi đường.'),
-          ('y-nghia-logo.html', _HOA, 'Ý nghĩa logo hoa hướng dương', 'Hướng về ánh sáng, vươn lên từ sự sống, lan tỏa điều lành.'),
-          ('hanh-trinh.html', bt('con-duong', 'bt'), 'Hành trình của tôi', 'Câu chuyện của Nguyễn Quý Nhơn trên con đường chăm sóc sức khỏe.')]
+# 10/12/2026 tối Thầy: Thông điệp nhân sinh có 2 mục con; Hành trình của tôi để lối nhỏ cuối trang.
+TD_DEP = [('y-nghia-logo.html', _HOA, 'Hoa hướng dương', 'Ý nghĩa logo: hướng về ánh sáng, vươn lên từ sự sống, lan tỏa điều lành.'),
+          ('giai-ma.html', '<span class="kg-bt__chu" lang="zh">德嚴智</span>', 'Đức Nghiêm Trí', 'Đức làm gốc, Nghiêm để tự rèn, Trí để soi đường.')]
 
 
 KG_CHINH_KHOI = f'''<section class="muc kg-cua kg-chinh kg-ba" id="khong-gian-chinh"><div class="khung">
@@ -3128,9 +3128,10 @@ KG_CHINH_KHOI = f'''<section class="muc kg-cua kg-chinh kg-ba" id="khong-gian-ch
 
 # Thông điệp nhân sinh (Thầy 10/12/2026, trước gọi Thông điệp đẹp): nhóm ba bài Giải mã Đức Nghiêm Trí, Ý nghĩa logo hoa hướng dương, Hành trình của tôi.
 thong_diep = f'''
-{chuong_dau('·', 'Không gian', 'Thông điệp nhân sinh', 'Những điều tôi muốn gửi gắm', 'qua một pháp danh, một biểu tượng và một hành trình.')}
+{chuong_dau('·', 'Không gian', 'Thông điệp nhân sinh', 'Những điều tôi muốn gửi gắm', 'qua một biểu tượng và một pháp danh.')}
 <section class="muc kg-cua" style="padding-top:clamp(24px,3vw,40px)"><div class="khung">
-  <div class="kg-td">{the_bt(TD_DEP)}</div>
+  <div class="kg-td kg-hai">{the_bt(TD_DEP)}</div>
+  <p class="giua nho" style="text-transform:none;margin-top:28px"><a href="hanh-trinh.html">Hành trình của tôi →</a></p>
 </div></section>
 '''
 
@@ -5473,7 +5474,7 @@ PAGES = [
     ('pl-tam.html', 'Thư mục tạm · Thực hành · Đức Nghiêm Trí', 'Các mục khác của Thực hành đang chờ xem xét.', pl_tam, ''),
     ('cd-tam.html', 'Thư mục tạm · Cộng đồng · Đức Nghiêm Trí', 'Thông báo và hoạt động sắp diễn ra của Cộng đồng.', cd_tam, ''),
     ('hanh-trinh-tt.html', 'Hành trình tỉnh thức · Triết lý, Yogi, Y Đạo · Đức Nghiêm Trí', 'Hành trình tỉnh thức: triết lý Sức khỏe Tỉnh thức Việt, hành trình Yogi qua tám nhánh Yoga và hành trình Y Đạo cùng Nhân Y Đạo.', hanh_trinh_tt, ''),
-    ('thong-diep.html', 'Thông điệp nhân sinh · Đức Nghiêm Trí', 'Giải mã pháp danh Đức Nghiêm Trí, ý nghĩa logo hoa hướng dương và hành trình của Nguyễn Quý Nhơn.', thong_diep, ''),
+    ('thong-diep.html', 'Thông điệp nhân sinh · Đức Nghiêm Trí', 'Thông điệp nhân sinh: ý nghĩa hoa hướng dương, biểu tượng Hơi thở tỉnh thức, và ý nghĩa pháp danh Đức Nghiêm Trí.', thong_diep, ''),
     ('ve-nha.html', 'Về nhà · Đức Nghiêm Trí', 'Tám cánh cổng quay về ngôi nhà thân xác này: Bát chi Yoga, một phút thở và năm câu tự soi.', ve_nha, ''),
     ('tinh-thuc.html', 'Sức khỏe tỉnh thức · Tự chăm sóc sức khỏe · Đức Nghiêm Trí', 'Sức khỏe tỉnh thức là gì và bắt đầu từ đâu: hiểu mình, chăm sóc sức khỏe chủ động bằng những việc nhỏ mỗi ngày, học có hệ thống cùng Quý Nhơn.', tinh_thuc, ''),
     ('tinh-thuc/triet-ly.html', 'Triết lý Sức khỏe Tỉnh thức Việt · Đức Nghiêm Trí', 'Ba lời nhắc Hiểu mình, Biết chăm sóc, Sống tỉnh thức và bốn trụ cột: tâm tỉnh thức, vận động dưỡng sinh, ăn uống cân bằng, chăm sóc Y học cổ truyền.', triet_ly, '../'),
