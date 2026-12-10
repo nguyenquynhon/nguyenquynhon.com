@@ -27,8 +27,10 @@
 /y-nghia-logo /khong-gian/y-nghia-logo-thuc-tinh/ 301
 /hoi-tho.html /khong-gian/hoi-tho-tinh-thuc/ 301
 /hoi-tho /khong-gian/hoi-tho-tinh-thuc/ 301
-/thong-diep.html /khong-gian/thong-diep-dep/ 301
-/thong-diep /khong-gian/thong-diep-dep/ 301
+/thong-diep.html /khong-gian/thong-diep-nhan-sinh/ 301
+/thong-diep /khong-gian/thong-diep-nhan-sinh/ 301
+/hanh-trinh-tt.html /khong-gian/hanh-trinh-tinh-thuc/ 301
+/hanh-trinh-tt /khong-gian/hanh-trinh-tinh-thuc/ 301
 /hv-tam.html /hoc-vien/thu-muc-tam/ 301
 /hv-tam /hoc-vien/thu-muc-tam/ 301
 /pl-tam.html /phap-lanh/thu-muc-tam/ 301
@@ -139,6 +141,8 @@
 /phap-lanh/nhom-dao-phap /phap-lanh/nhom/dao-phap/ 301
 /khong-gian/cau-chuyen/ /khong-gian/hanh-trinh/ 301
 /khong-gian/cau-chuyen /khong-gian/hanh-trinh/ 301
+/khong-gian/thong-diep-dep/ /khong-gian/thong-diep-nhan-sinh/ 301
+/khong-gian/thong-diep-dep /khong-gian/thong-diep-nhan-sinh/ 301
 /bai-viet.html /nhan-y-dao/tri-thuc/ 301
 /bai-viet /nhan-y-dao/tri-thuc/ 301
 /phap-lanh/ve-nha/ /khong-gian/ve-nha/ 301
