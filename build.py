@@ -29,7 +29,7 @@ ANH_OG = {'y-dao.html': 'cham-soc-vai.jpg', 'tinh-thuc.html': 'chap-tay.jpg', 't
 # Đường dẫn "breadcrumb" cho máy tìm kiếm
 TEN_SEO = {'tinh-thuc.html': 'Tỉnh Thức', 'tinh-thuc/triet-ly.html': 'Triết lý', 'tinh-thuc/den-minh-tam.html': 'Đèn Minh Tâm',
             'tinh-thuc/mot-ngay.html': 'Một ngày tỉnh thức', 'tinh-thuc/thu-vien.html': 'Thư viện tỉnh thức', 'tinh-thuc/loi-cam-ket.html': 'Lời cam kết'}
-GPHN = '000802/QNG-GPHN'  # đúng số trên giấy phép (Thầy đồng ý 05/12/2026)
+GPHN = '802/QNG-GPHN'  # Thầy chốt 10/12/2026 ghi 802/QNG-GPHN trên toàn web (ảnh giấy phép gốc giữ nguyên)
 
 # Bộ biểu tượng chung Đức Nghiêm Trí (06/12/2026): lưới 64, nét vàng mảnh, mảng nhạt _A.
 _BA = 'fill="rgba(225,182,91,.18)"'
@@ -1874,7 +1874,7 @@ BANG = [f'Giấy phép hành nghề khám bệnh, chữa bệnh số {GPHN}, S�
 CHUNG_NHAN = [
     ('01', 'Giấy phép hành nghề', 'Được phép hành nghề trong phạm vi Y học cổ truyền.', [
         ('gphn', 'Giấy phép hành nghề', 'Giấy phép hành nghề khám bệnh, chữa bệnh', 'Sở Y tế tỉnh Quảng Ngãi · 27/01/2026',
-         'Số 000802/QNG-GPHN. Chức danh chuyên môn: Y sỹ. Phạm vi hành nghề: Y học cổ truyền. Có thời hạn đến 27/01/2031.')]),
+         'Số 802/QNG-GPHN. Chức danh chuyên môn: Y sỹ. Phạm vi hành nghề: Y học cổ truyền. Có thời hạn đến 27/01/2031.')]),
     ('02', 'Y học cổ truyền và chăm sóc sức khỏe', 'Học để chăm sóc bằng đôi bàn tay, trong khuôn khổ được phép.', [
         ('tac-dong-cot-song', 'Chứng chỉ đào tạo', 'Chăm sóc sức khỏe cộng đồng bằng Tác động cột sống', 'Trường Trung cấp Y Dược Tuệ Tĩnh Hà Nội · 30/11/2022',
          'Khóa học 6 tháng, từ 01/06/2022 đến 30/11/2022, xếp loại Giỏi. Tên đầy đủ ghi trên chứng chỉ: “Chăm sóc sức khỏe cộng đồng (Chữa bệnh không dùng thuốc) bằng Tác động cột sống”.'),
@@ -4908,7 +4908,7 @@ PAGES = [
     (XB_TEN, 'Chiêu sinh lớp Xoa bóp bấm huyệt, Massage trị liệu theo Y học cổ truyền tại Quảng Ngãi · Học viện Sức khỏe Tỉnh thức', 'Lớp đào tạo thực hành Chăm sóc sức khỏe theo Y học cổ truyền tại 5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi: xoa bóp, bấm huyệt, massage, dưỡng sinh. Học 1–3 tháng, lịch linh hoạt, kèm cặp trực tiếp bởi Y sĩ YHCT Nguyễn Quý Nhơn. Đăng ký 0915 472 315.', xoa_bop, ''),
     (YT_TEN, 'Huấn luyện viên Yoga trị liệu 100H · Tích hợp Y học cổ truyền và Y học tự nhiên · Học viện Sức khỏe Tỉnh thức', 'Chương trình đào tạo Huấn luyện viên Yoga trị liệu 100 giờ dành cho người đã tốt nghiệp HLV Yoga 200H: Yoga trị liệu, Y học cổ truyền ứng dụng, Naturopathy, giải phẫu chức năng. Khóa K1 khai giảng 16/07/2026 tại Đà Nẵng.', yoga_tri_lieu, ''),
     ('cham-soc.html', 'Chăm sóc sức khỏe · Xoa bóp bấm huyệt, Yoga trị liệu tại Quảng Ngãi · Đức Nghiêm Trí', 'Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi: xoa bóp bấm huyệt, châm cứu, tác động cột sống, massage trị liệu, Yoga trị liệu, hướng dẫn lối sống. Phương pháp và nền tảng chuyên môn của Nguyễn Quý Nhơn.', cham_soc, ''),
-    ('chung-nhan.html', 'Bằng cấp và chứng nhận của Nguyễn Quý Nhơn · Y sỹ Y học cổ truyền · Đức Nghiêm Trí', 'Giấy phép hành nghề Y học cổ truyền số 000802/QNG-GPHN, chứng chỉ Tác động cột sống, chứng nhận Yoga, Naturopathy, Kinesiology, Ayurveda và bằng kỹ sư của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', chung_nhan, ''),
+    ('chung-nhan.html', 'Bằng cấp và chứng nhận của Nguyễn Quý Nhơn · Y sỹ Y học cổ truyền · Đức Nghiêm Trí', 'Giấy phép hành nghề Y học cổ truyền số 802/QNG-GPHN, chứng chỉ Tác động cột sống, chứng nhận Yoga, Naturopathy, Kinesiology, Ayurveda và bằng kỹ sư của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', chung_nhan, ''),
     ('dat-lich.html', 'Đặt lịch chăm sóc · Đức Nghiêm Trí', 'Đặt lịch chăm sóc sức khỏe tại 5/5/3 Lê Lợi, Quảng Ngãi qua Zalo hoặc điện thoại 0915.472.315.', dat_lich, ''),
     ('tim-kiem.html', 'Tìm kiếm · Đức Nghiêm Trí', 'Tìm bài viết, thực hành, chương trình và hoạt động trên web Đức Nghiêm Trí.', tim_kiem, ''),
     ('dong-hanh.html', 'Cộng đồng · Hoạt động của Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Thông báo, hoạt động sắp diễn ra và nhật ký học tập, giao lưu, tu tập, ngoại khóa, thiện nguyện, hành pháp của Quý Nhơn và học viên.', dong_hanh, ''),
