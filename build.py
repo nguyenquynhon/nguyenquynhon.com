@@ -3546,10 +3546,10 @@ def pl_luoi_nhom(goc):
         + '</div><p class="pl-ghi" style="text-align:center">Mỗi chấm quanh biểu tượng là một pháp; chấm sáng là pháp đã đăng.</p>')
 
 
-# Ba mục con của Thực hành (Thầy dặn 10/12/2026 tối, không ghi "108"): Pháp lành · Nguyện lành · An lành (108 huyệt đạo).
+# Ba mục con của Thực hành (Thầy dặn 10/12/2026 tối, không ghi "108"): Pháp lành · Nguyện lành · Huyệt lành (108 huyệt đạo; Thầy chốt tên "Huyệt lành" 10/12 tối).
 PL_TAB = [('phap-lanh.html', 'Pháp lành', 'Chín nhóm, mỗi pháp một trang'),
           ('phap-lanh/108-loi-nguyen.html', 'Nguyện lành', 'Mỗi ngày một lời nguyện'),
-          ('phap-lanh/108-huyet.html', 'An lành', 'Huyệt đạo, mỗi huyệt một trang')]
+          ('phap-lanh/108-huyet.html', 'Huyệt lành', 'Huyệt đạo, mỗi huyệt một trang')]
 
 
 def pl_nav(goc, dang=''):
@@ -3666,7 +3666,7 @@ HDD_HIEN = [h for h in HDD_HUYET if hdd_cong_khai(h) or HDD_XEM_THU]  # huyệt 
 HDD_HIEN_SLUG = {h['slug'] for h in HDD_HIEN}
 
 DUONG['phap-lanh/108-huyet.html'] = HDD_GOC
-TEN_DUONG[HDD_GOC] = 'An lành'
+TEN_DUONG[HDD_GOC] = 'Huyệt lành'
 for _k, _t in (('danh-sach', 'Danh sách huyệt'), ('the-nho', 'Thẻ nhớ'), ('tien-do', 'Tiến độ của tôi')):
     DUONG[f'phap-lanh/108-huyet/{_k}.html'] = f'{HDD_GOC}{_k}/'
     TEN_DUONG[f'{HDD_GOC}{_k}/'] = _t
