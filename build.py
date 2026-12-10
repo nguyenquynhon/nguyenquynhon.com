@@ -2376,7 +2376,7 @@ PL_BAT_DAU = loi_nhanh('', 'Thực hành', 'Bắt đầu từ việc nhỏ', 'Ch
     ('ve-nha.html', 'Về nhà · 8 cánh cổng', 'Con đường tỉnh thức theo tám nhánh Yoga.', ''),
     ('tinh-thuc/mot-ngay.html', 'Thực hành mỗi ngày', 'Việc nhỏ buổi sáng, trưa, tối và 7 ngày.', ''),
     ('hoi-tho.html', 'Hơi thở tỉnh thức', 'Hiểu và thực hành hơi thở.', ''),
-    ('phap-lanh/108-loi-nguyen.html', '108 Lời nguyện', 'Mỗi ngày một lời nguyện lành.', ''),
+    ('phap-lanh/108-loi-nguyen.html', '108 Nguyện lành', 'Mỗi ngày một lời nguyện lành.', ''),
     ('phap-lanh/an-toan.html', 'An toàn khi thực hành', 'Khi nào nên dừng, khi nào cần gặp thầy thuốc.', '')], id_='bat-dau')
 NYD_CHAM_SOC = loi_nhanh('', 'Chăm sóc', 'Chăm sóc sức khỏe', 'Dịch vụ trực tiếp tại Quảng Ngãi và kiến thức Y học cổ truyền.', [
     ('cham-soc.html', 'Dịch vụ chăm sóc', 'Xoa bóp, bấm huyệt, Yoga trị liệu, tư vấn.', ''),
@@ -4596,7 +4596,7 @@ def ln_hc_cua(r):
 
 
 DUONG['phap-lanh/108-loi-nguyen.html'] = LN_GOC
-TEN_DUONG[LN_GOC] = '108 Lời nguyện'
+TEN_DUONG[LN_GOC] = '108 Nguyện lành'
 for _k, _t in (('thu-vien', 'Thư viện 108'), ('nhat-ky', 'Nhật ký và hành trình')):
     DUONG[f'phap-lanh/108-loi-nguyen/{_k}.html'] = f'{LN_GOC}{_k}/'
     TEN_DUONG[f'{LN_GOC}{_k}/'] = _t
@@ -4613,7 +4613,7 @@ ANH_OG['phap-lanh/108-loi-nguyen.html'] = 'phap-lanh/loi-tinh-thuc.jpg'
 ANH_OG['phap-lanh/108-loi-nguyen/thu-vien.html'] = 'phap-lanh/loi-tinh-thuc.jpg'
 for _r in LN_HIEN:
     ANH_OG[f"phap-lanh/108-loi-nguyen/{_r['slug']}.html"] = 'phap-lanh/loi-tinh-thuc.jpg'
-HAT_NGAN['108 Lời nguyện'] = ('hat', 'Lời nguyện')
+HAT_NGAN['108 Nguyện lành'] = ('hat', 'Nguyện lành')
 
 
 def ln_du_lieu():
@@ -4630,7 +4630,7 @@ LN_JS = '<script src="/assets/loi-nguyen.js" defer></script>'
 def ln_nav():
     ds = [('/phap-lanh/108-loi-nguyen/', 'Tổng quan'), ('/phap-lanh/108-loi-nguyen/#hom-nay', 'Hôm nay'),
           ('/phap-lanh/108-loi-nguyen/thu-vien/', 'Thư viện 108'), ('/phap-lanh/108-loi-nguyen/nhat-ky/', 'Nhật ký')]
-    return '<nav class="ln-nav" aria-label="108 Lời nguyện"><div class="khung">' + ''.join(f'<a href="{h}">{t}</a>' for h, t in ds) + '</div></nav>'
+    return '<nav class="ln-nav" aria-label="108 Nguyện lành"><div class="khung">' + ''.join(f'<a href="{h}">{t}</a>' for h, t in ds) + '</div></nav>'
 
 
 def ln_the(r, nho=False):
@@ -4881,13 +4881,13 @@ def ln_mo_ta(r):
 
 
 LN_PAGES = [
-    ('phap-lanh/108-loi-nguyen.html', '108 Lời nguyện Tỉnh thức · Pháp Lành · Đức Nghiêm Trí',
+    ('phap-lanh/108-loi-nguyen.html', '108 Nguyện lành · Pháp Lành · Đức Nghiêm Trí',
      'Mỗi ngày một lời nguyện để trở về hiện tại, chăm sóc thân, hiểu lòng mình và sống bằng trí tuệ: 108 lời nguyện trong ba chương Thân, Tâm, Trí.', ln_tong_quan(), '../'),
     ('phap-lanh/108-loi-nguyen/thu-vien.html', 'Thư viện 108 lời nguyện · Thân, Tâm, Trí · Đức Nghiêm Trí',
      'Đọc 108 lời nguyện tỉnh thức theo chương, nhóm và hoàn cảnh. Tìm lời nguyện bạn đang cần cho buổi sáng, công việc, gia đình, trước khi ngủ.', ln_thu_vien(), '../../'),
-    ('phap-lanh/108-loi-nguyen/nhat-ky.html', 'Nhật ký và hành trình · 108 Lời nguyện · Đức Nghiêm Trí',
+    ('phap-lanh/108-loi-nguyen/nhat-ky.html', 'Nhật ký và hành trình · 108 Nguyện lành · Đức Nghiêm Trí',
      'Nhật ký cá nhân và hành trình thực hành 108 lời nguyện, lưu riêng trên thiết bị của bạn.', ln_nhat_ky(), '../../'),
-] + [(f"phap-lanh/108-loi-nguyen/{r['slug']}.html", f"{r['number']:02d} · {r['title']} · 108 Lời nguyện · Đức Nghiêm Trí", ln_mo_ta(r), ln_chi_tiet(r), '../../')
+] + [(f"phap-lanh/108-loi-nguyen/{r['slug']}.html", f"{r['number']:02d} · {r['title']} · 108 Nguyện lành · Đức Nghiêm Trí", ln_mo_ta(r), ln_chi_tiet(r), '../../')
      for r in LN_HIEN]
 LN_TEN = {t for t, *_ in LN_PAGES}
 
