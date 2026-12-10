@@ -3445,10 +3445,21 @@ def pl_luoi_nhom(goc):
         + '</div><p class="pl-ghi" style="text-align:center">Mỗi chấm quanh biểu tượng là một pháp; chấm sáng là pháp đã đăng.</p>')
 
 
+# Ba tab chính của Pháp Lành (Thầy dặn 10/12/2026): 108 Pháp lành · 108 Nguyện lành · 108 Huyệt lành.
+PL_TAB = [('phap-lanh.html', '108 Pháp lành', 'Chăm sóc thân tâm'),
+          ('phap-lanh/108-loi-nguyen.html', '108 Nguyện lành', 'Mỗi ngày một lời nguyện'),
+          ('phap-lanh/108-huyet.html', '108 Huyệt lành', 'Hiểu thân qua huyệt đạo')]
+
+
 def pl_nav(goc, dang=''):
-    ds = [('phap-lanh.html', 'Trang chủ Pháp Lành'), ('phap-lanh/tim.html', 'Tìm theo nhu cầu'), ('phap-lanh.html#tam-loi', 'Tám lối'), ('phap-lanh.html#chin-nhom', 'Chín nhóm'), ('phap-lanh/lo-trinh.html', 'Bản đồ hành trình'), ('phap-lanh/108-loi-nguyen.html', '108 Lời nguyện'), ('phap-lanh/an-toan.html', 'An toàn')]
-    return '<nav class="pl-nav" aria-label="Thế giới Pháp Lành"><div class="khung">' + ''.join(
-        f'<a href="{goc}{h}"{" aria-current=page" if h == dang else ""}>{t}</a>' for h, t in ds) + '</div></nav>'
+    tab = ('phap-lanh/108-loi-nguyen.html' if dang.startswith('phap-lanh/108-loi-nguyen') else
+           'phap-lanh/108-huyet.html' if dang.startswith('phap-lanh/108-huyet') else 'phap-lanh.html')
+    tabs = ''.join(f'<a class="pl-tab" href="{goc}{h}"{" aria-current=page" if h == tab else ""}><b>{t}</b><small>{m}</small></a>' for h, t, m in PL_TAB)
+    phu = ''
+    if tab == 'phap-lanh.html':  # hai tab kia có thanh riêng của phân hệ
+        ds = [('phap-lanh/tim.html', 'Tìm theo nhu cầu'), ('phap-lanh.html#tam-loi', 'Tám lối'), ('phap-lanh.html#chin-nhom', 'Chín nhóm'), ('phap-lanh/lo-trinh.html', 'Bản đồ hành trình'), ('phap-lanh/an-toan.html', 'An toàn')]
+        phu = '<div class="khung pl-nav__phu">' + ''.join(f'<a href="{goc}{h}"{" aria-current=page" if h == dang else ""}>{t}</a>' for h, t in ds) + '</div>'
+    return f'<nav class="pl-nav" aria-label="Thế giới Pháp Lành"><div class="khung pl-tabs">{tabs}</div>{phu}</nav>'
 
 
 PL_MAU = {'than-phap': '#D9824A', 'khi-phap': '#5B8FC9', 'duong-phap': '#D2A03A', 'nghi-phap': '#7A7FC4', 'tam-phap': '#4E9A6B',
@@ -3481,6 +3492,7 @@ phap_lanh = f'''
     <div class="pl-bia__nut"><a class="pl-nut pl-nut--vang" href="#tam-loi">Khám phá Pháp Lành <span aria-hidden="true">→</span></a><a class="pl-nut pl-nut--vien" href="#tim-pl">Tìm pháp theo nhu cầu</a></div>
   </div>
 </section>
+{pl_nav('', 'phap-lanh.html')}
 <section class="pl-tim-the khung" id="tim-pl">
   <h2 class="pl-tim-the__hoi">{PL_LA}Hôm nay, bạn muốn dành sự quan tâm cho điều gì nơi chính mình?</h2>
   {pl_o_tim().replace('>Tìm</button>', '>Tìm ngay</button>')}
@@ -4879,6 +4891,27 @@ LN_PAGES = [
      for r in LN_HIEN]
 LN_TEN = {t for t, *_ in LN_PAGES}
 
+# Tab "108 Huyệt lành" (10/12/2026): phân hệ 108 Huyệt Đại Đạo còn chờ Thầy duyệt, nên tạm một trang "Đang biên soạn".
+# Khi phân hệ được gộp, trang thật cùng khóa 'phap-lanh/108-huyet.html' thay trang này.
+HL_DAO = ['Minh Đầu', 'Thông Cảnh', 'An Cột', 'Linh Thủ', 'Hòa Trung', 'Kiện Bộ', 'Hành Bộ', 'Hoạt Khớp', 'An Tâm']
+DUONG['phap-lanh/108-huyet.html'] = 'phap-lanh/108-huyet-dai-dao/'
+TEN_DUONG['phap-lanh/108-huyet-dai-dao/'] = '108 Huyệt lành'
+CHO_HOAN_THIEN.add('phap-lanh/108-huyet.html')
+KHONG_CHI_MUC.add('phap-lanh/108-huyet.html')
+huyet_cho = f'''
+<div class="pl-dem"></div>
+{pl_nav('../', 'phap-lanh/108-huyet.html')}
+<section class="pl-band"><div class="khung pl-hep" style="text-align:center">
+  <p class="so-muc" style="justify-content:center"><b>·</b><i></i>Pháp Lành</p>
+  <h1 class="pl-h2">108 Huyệt lành</h1>
+  <p class="pl-dan"><i>108 huyệt – 108 bài học – Một hành trình tỉnh thức.</i></p>
+  <div class="pl-chips hl-dao" style="justify-content:center">{''.join(f'<span class="pl-chip">{i}. Đạo {t}</span>' for i, t in enumerate(HL_DAO, 1))}</div>
+  <p class="pl-ghi" style="margin-top:22px">Chín đạo, mỗi đạo mười hai huyệt. Nội dung đang được Quý Nhơn biên soạn và thẩm định, chỉ đăng từng huyệt sau khi duyệt.</p>
+  <span class="nhan-bs">Đang biên soạn</span>
+  <p class="pl-ghi" style="margin-top:22px">Trong lúc chờ, bạn có thể đọc <a href="an-toan.html">An toàn khi thực hành →</a></p>
+</div></section>
+'''
+
 PAGES = [
     (CC_TEN, CC_TIEU_DE, CC_MO_TA, cau_chuyen, ''),
     (HT_TEN, 'Hơi thở tỉnh thức · Thở chánh niệm 1 phút · Đức Nghiêm Trí', 'Hơi thở tỉnh thức: ba bước Nhận biết, Quan sát, Hiện diện, bài thực hành 1–3 phút, lưu ý an toàn và cùng thở 1 phút.', hoi_tho_trang, ''),
@@ -4916,7 +4949,7 @@ PAGES = [
     ('quan-tri.html', 'Quản trị · Đức Nghiêm Trí', 'Trang quản trị chung của web: Cộng đồng, Pháp Lành.', quan_tri, ''),
     ('dang-ky.html', 'Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Đăng ký thành viên Học viện Sức khỏe Tỉnh thức của Nguyễn Quý Nhơn (Đức Nghiêm Trí): cùng học Yoga trị liệu, dưỡng sinh, thiền và hơi thở, tự chăm sóc sức khỏe tại nhà.', dang_ky, ''),
     ('bai-viet/tho-4-6.html', 'Thở 4–6: một phút trở về · Đức Nghiêm Trí', 'Cách thở 4–6 đơn giản giúp thân và tâm dịu lại trong một phút.', bai_mau, '../'),
-] + LN_PAGES
+] + LN_PAGES + [('phap-lanh/108-huyet.html', '108 Huyệt lành · Pháp Lành · Đức Nghiêm Trí', '108 Huyệt lành: chín đạo, mỗi đạo mười hai huyệt. Đang biên soạn.', huyet_cho, '../')]
 
 def file_ra(d):
     """Địa chỉ mới → file trong site/: '' → index.html, 'x/' → x/index.html, 'cong-dong/bai' → cong-dong/bai.html."""

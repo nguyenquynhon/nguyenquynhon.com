@@ -2635,3 +2635,22 @@ details[open] .dx-mo{transform:rotate(45deg)}
 .nut-am{padding:0;align-items:center}
 .nut-am .khoa-sol{color:#9AA09C;opacity:.75;transition:color .3s,opacity .3s}
 .nut-am[aria-pressed=true] .khoa-sol{color:var(--vang-2);opacity:1}
+
+/* Pháp Lành · ba tab chính (10/12/2026): 108 Pháp lành · 108 Nguyện lành · 108 Huyệt lành */
+.pl-nav{padding-block:10px 0}
+.pl-nav .khung.pl-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;overflow:visible;padding-block:0 10px}
+.pl-nav a.pl-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:10px 8px;border-radius:14px;border:1px solid var(--soi-vang);line-height:1.25}
+.pl-nav a.pl-tab b{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(16px,2.1vw,21px);color:var(--vang-2);letter-spacing:.02em}
+.pl-nav a.pl-tab small{font-size:12px;color:var(--mo)}
+.pl-nav a.pl-tab[aria-current=page]{background:var(--vang);border-color:var(--vang)}
+.pl-nav a.pl-tab[aria-current=page] b,.pl-nav a.pl-tab[aria-current=page] small{color:#1d1606}
+body.pl-trang .pl-nav a.pl-tab{border-color:rgba(225,182,91,.45)}
+body.pl-trang .pl-nav a.pl-tab[aria-current=page]{background:var(--vang);border-color:var(--vang)}
+.pl-nav .pl-nav__phu{display:flex;gap:6px;overflow-x:auto;padding-block:8px 10px;border-top:1px solid var(--soi);scrollbar-width:none}
+.pl-nav .pl-nav__phu a{font-size:13.5px;padding:6px 13px}
+@media(max-width:640px){
+  .pl-nav .khung.pl-tabs{gap:6px}
+  .pl-nav a.pl-tab{padding:9px 2px;border-radius:12px}
+  .pl-nav a.pl-tab small{display:none}
+  .pl-nav a.pl-tab b{font-size:14.5px;white-space:nowrap;letter-spacing:0}
+}
