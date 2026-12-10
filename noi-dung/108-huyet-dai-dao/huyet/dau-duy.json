@@ -1,0 +1,173 @@
+{
+ "id": "MD12",
+ "number": 12,
+ "dao": "minh-dau",
+ "slug": "dau-duy",
+ "name_vi": "Đầu Duy",
+ "name_han": "頭維",
+ "name_han_gian_the": "头维",
+ "pinyin": "tóuwéi",
+ "code": "ST8",
+ "code_who": "ST8",
+ "meridian": "Vị (ST)",
+ "theme": "Giữ gìn nếp lành.",
+ "memory_line": "Giữ một nếp nhỏ, đều đặn, lâu dài.",
+ "name_meaning": {
+  "characters": [
+   {
+    "han": "頭",
+    "am": "đầu",
+    "nghia": "đầu"
+   },
+   {
+    "han": "維",
+    "am": "duy",
+    "nghia": "góc, giềng mối, cũng có nghĩa giữ, buộc lại"
+   }
+  ],
+  "origin": "huyệt ở góc trán trên chân tóc, như \"góc\" của đầu. Việc chọn nghĩa \"góc\" hay \"giữ\" tùy sách, cần thẩm định.",
+  "symbolic": "giềng mối giữ cho mọi thứ đứng vững; như nếp sống nhỏ giữ cả ngày.",
+  "interpretation_note": "Phần 'symbolic' là diễn giải sáng tạo [BT], không phải nghĩa từ nguyên."
+ },
+ "location": {
+  "description": "ở đầu, cách chân tóc góc trán thẳng lên 0,5 thốn, cách đường giữa trán 4,5 thốn.",
+  "how_to_find": "tìm góc chân tóc trán, đo lên nửa đốt ngón cái; nhai nhẹ có thể thấy cơ dưới ngón tay chuyển động.",
+  "view": "nghieng",
+  "confusable": [
+   {
+    "code": "GB13",
+    "name_vi": "Bản Thần",
+    "note": "gần đường giữa hơn"
+   },
+   {
+    "code": "GB4",
+    "name_vi": "Hàm Yến",
+    "note": "thấp hơn, trong tóc mai"
+   }
+  ]
+ },
+ "indication": {
+  "tcm_properties": "",
+  "traditional_uses": [
+   "đau đầu vùng trán bên",
+   "chóng mặt",
+   "đau mắt",
+   "chảy nước mắt khi gặp gió"
+  ]
+ },
+ "evidence_level": "truyen-thong",
+ "evidence": {
+  "summary": "chưa thấy nghiên cứu đáng tin về riêng huyệt này. Mức: rất thấp.",
+  "limits": "chóng mặt kèm nói khó, yếu tay chân, nhìn đôi cần cấp cứu."
+ },
+ "sensation": {
+  "region": "góc trán, chân tóc, phần trên cơ thái dương.",
+  "observations": [
+   "da đầu góc trán căng khi tập trung, giãn khi mỉm cười."
+  ],
+  "guide": "Chỉ ghi nhận, không phán xét, không cần cảm thấy điều gì đặc biệt."
+ },
+ "practice": {
+  "self_touch": true,
+  "method": "dùng bụng ngón giữa hai tay xoa vòng hai góc trán, từ trước ra sau, 1 phút. Có thể kết hợp chải tóc chậm bằng các đầu ngón tay từ trán ra sau gáy.",
+  "steps": [
+   "dùng bụng ngón giữa hai tay xoa vòng hai góc trán, từ trước ra sau, 1 phút.",
+   "Có thể kết hợp chải tóc chậm bằng các đầu ngón tay từ trán ra sau gáy."
+  ],
+  "duration": "1 phút"
+ },
+ "safety": {
+  "level": "thuong",
+  "contraindications": [
+   "vết thương, viêm da đầu, sau chấn thương đầu."
+  ],
+  "warnings": [],
+  "do_not_self": []
+ },
+ "contemplation": {
+  "topic": "Giềng mối của một ngày",
+  "posture": "ngồi bên bàn, trước mặt một tờ giấy.",
+  "breath": "tự nhiên.",
+  "attention": "hai góc trán, rồi tờ giấy trước mặt.",
+  "script": [
+   "Tôi đặt hai ngón tay lên hai góc trán, cảm nhận chỗ giữ của đầu.",
+   "Tôi nghĩ: điều gì đang giữ cho ngày của tôi vững?",
+   "Có thể là giờ thức dậy, một chén nước ấm, mười phút đi bộ.",
+   "Tôi chọn một nếp nhỏ, nhỏ đến mức chắc chắn làm được.",
+   "Tôi viết nó ra giấy.",
+   "Tôi không hứa điều lớn.",
+   "Tôi chỉ giữ một điều nhỏ."
+  ],
+  "minutes": 3,
+  "closing": "hạ tay, đọc thầm nếp vừa viết, thở ba hơi."
+ },
+ "reflection": {
+  "lesson": "sức khỏe được giữ bằng những việc nhỏ lặp lại, không bằng một lần cố gắng lớn.",
+  "message": "Nhỏ mà đều thì bền."
+ },
+ "reflection_question": "Thói quen nhỏ nào ta muốn giữ đến cùng?",
+ "daily_action": {
+  "action": "làm nếp nhỏ đã viết, đánh dấu vào lịch.",
+  "habit": "đổi giờ ngủ thất thường; giữ giờ ngủ, giờ thức gần nhau mỗi ngày.",
+  "self_observation": "điều gì làm mình bỏ nếp lành nhanh nhất?",
+  "evening_reminder": "Hôm nay tôi đã giữ nếp nhỏ của mình chưa?",
+  "kind_act": "Giữ đúng giờ ngủ tối nay."
+ },
+ "flashcard": {
+  "front_question": "Đầu Duy ST8 ở đâu?",
+  "back_answer": "Góc trán, trên chân tóc 0,5 thốn, cách đường giữa 4,5 thốn. Quán: giữ gìn nếp lành.",
+  "back_meaning": "Giữ gìn nếp lành.",
+  "back_practice": "Giữ đúng giờ ngủ tối nay."
+ },
+ "references": [
+  {
+   "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
+   "author": "WHO Regional Office for the Western Pacific",
+   "year": "2008",
+   "publisher": "WHO",
+   "url": "",
+   "used_for": "Vị trí, mã huyệt"
+  },
+  {
+   "title": "Grasping the Wind",
+   "author": "Ellis A., Wiseman N., Boss K.",
+   "year": "1989",
+   "publisher": "Paradigm Publications",
+   "url": "",
+   "used_for": "Nghĩa tên huyệt"
+  },
+  {
+   "title": "A Manual of Acupuncture",
+   "author": "Deadman P., Al-Khafaji M., Baker K.",
+   "year": "",
+   "publisher": "Journal of Chinese Medicine Publications",
+   "url": "",
+   "used_for": "Ứng dụng truyền thống, huyệt dễ nhầm"
+  },
+  {
+   "title": "Châm cứu (giáo trình)",
+   "author": "Khoa YHCT, Trường Đại học Y Hà Nội",
+   "year": "",
+   "publisher": "NXB Y học",
+   "url": "",
+   "used_for": "Tên Việt, định vị theo giáo trình VN (Thầy ghi ấn bản)"
+  }
+ ],
+ "image": {
+  "file": "dau-duy.webp",
+  "alt": "Sơ đồ vị trí huyệt Đầu Duy (ST8)",
+  "credit": "Tranh nhân vật minh họa · điểm huyệt Đức Nghiêm Trí chấm · Thầy Nhơn duyệt vị trí 09/12/2026"
+ },
+ "audio": {
+  "file": "",
+  "minutes": 0
+ },
+ "illustration_status": "da-duyet",
+ "review_status": "draft",
+ "review": {
+  "reviewer": "",
+  "date": "",
+  "notes": "Bản nháp Claude soạn 09/12/2026; cần Thầy thẩm định trước khi Approved."
+ },
+ "updated": "2026-12-09"
+}

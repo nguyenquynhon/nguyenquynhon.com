@@ -1,0 +1,97 @@
+{
+ "_ghi_chu": "9 đạo × 12 huyệt. vung = các vùng tô sáng trên hình người (dau, co, nguc, bung, lung, tay, chan, ban-chan, khop). Ô trống hiện 'Đang biên soạn'. Vùng của 8 đạo sau chờ Thầy xác nhận.",
+ "dao": [
+  {
+   "id": "minh-dau",
+   "number": 1,
+   "name_vi": "Minh Đầu",
+   "name_han": "",
+   "vung": [
+    "dau"
+   ],
+   "vung_mo_ta": "Đầu, mặt, tai",
+   "intro": "",
+   "theme": ""
+  },
+  {
+   "id": "thong-canh",
+   "number": 2,
+   "name_vi": "Thông Cảnh",
+   "name_han": "",
+   "vung": [],
+   "vung_mo_ta": "",
+   "intro": "",
+   "theme": ""
+  },
+  {
+   "id": "an-cot",
+   "number": 3,
+   "name_vi": "An Cột",
+   "name_han": "",
+   "vung": [],
+   "vung_mo_ta": "",
+   "intro": "",
+   "theme": ""
+  },
+  {
+   "id": "linh-thu",
+   "number": 4,
+   "name_vi": "Linh Thủ",
+   "name_han": "",
+   "vung": [],
+   "vung_mo_ta": "",
+   "intro": "",
+   "theme": ""
+  },
+  {
+   "id": "hoa-trung",
+   "number": 5,
+   "name_vi": "Hòa Trung",
+   "name_han": "",
+   "vung": [],
+   "vung_mo_ta": "",
+   "intro": "",
+   "theme": ""
+  },
+  {
+   "id": "kien-bo",
+   "number": 6,
+   "name_vi": "Kiện Bộ",
+   "name_han": "",
+   "vung": [],
+   "vung_mo_ta": "",
+   "intro": "",
+   "theme": ""
+  },
+  {
+   "id": "hanh-bo",
+   "number": 7,
+   "name_vi": "Hành Bộ",
+   "name_han": "",
+   "vung": [],
+   "vung_mo_ta": "",
+   "intro": "",
+   "theme": ""
+  },
+  {
+   "id": "hoat-khop",
+   "number": 8,
+   "name_vi": "Hoạt Khớp",
+   "name_han": "",
+   "vung": [],
+   "vung_mo_ta": "",
+   "intro": "",
+   "theme": ""
+  },
+  {
+   "id": "an-tam",
+   "number": 9,
+   "name_vi": "An Tâm",
+   "name_han": "",
+   "vung": [],
+   "vung_mo_ta": "",
+   "intro": "",
+   "theme": ""
+  }
+ ]
+}
