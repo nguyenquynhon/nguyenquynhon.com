@@ -1,0 +1,171 @@
+{
+ "id": "MD07",
+ "number": 7,
+ "dao": "minh-dau",
+ "slug": "nghinh-huong",
+ "name_vi": "Nghinh Hương",
+ "name_han": "迎香",
+ "name_han_gian_the": "迎香",
+ "pinyin": "yíngxiāng",
+ "code": "LI20",
+ "code_who": "LI20",
+ "meridian": "Đại trường (LI)",
+ "theme": "Đón nhận điều lành.",
+ "memory_line": "Mỗi hơi thở là một món quà đến.",
+ "name_meaning": {
+  "characters": [
+   {
+    "han": "迎",
+    "am": "nghinh",
+    "nghia": "đón"
+   },
+   {
+    "han": "香",
+    "am": "hương",
+    "nghia": "mùi thơm"
+   }
+  ],
+  "origin": "huyệt cạnh cánh mũi, dùng khi mũi nghẹt, không ngửi được mùi; \"đón lại mùi thơm\".",
+  "symbolic": "mở lòng đón những điều tốt nhỏ bé trong ngày.",
+  "interpretation_note": "Phần 'symbolic' là diễn giải sáng tạo [BT], không phải nghĩa từ nguyên."
+ },
+ "location": {
+  "description": "ở mặt, trong rãnh mũi má, ngang điểm giữa bờ ngoài cánh mũi.",
+  "how_to_find": "đặt ngón trỏ cạnh cánh mũi, trượt ra vào rãnh mũi má.",
+  "view": "chinh-dien",
+  "confusable": [
+   {
+    "code": "EX-HN8",
+    "name_vi": "Tỵ Thông (Thượng Nghinh Hương)",
+    "note": "cao hơn"
+   },
+   {
+    "code": "ST3",
+    "name_vi": "Cự Liêu",
+    "note": "thẳng dưới đồng tử"
+   }
+  ]
+ },
+ "indication": {
+  "tcm_properties": "",
+  "traditional_uses": [
+   "nghẹt mũi",
+   "chảy mũi",
+   "giảm khứu giác"
+  ]
+ },
+ "evidence_level": "so-bo",
+ "evidence": {
+  "summary": "có thử nghiệm nhỏ về châm cứu, bấm huyệt phối huyệt cho viêm mũi dị ứng; chất lượng không đồng đều, chưa tách riêng huyệt này. Mức: thấp, cần thẩm định.",
+  "limits": "mất mùi đột ngột, chảy máu mũi tái diễn, nghẹt một bên kéo dài cần khám tai mũi họng."
+ },
+ "sensation": {
+  "region": "cánh mũi, rãnh mũi má, môi trên.",
+  "observations": [
+   "không khí mát khi hít vào, ấm hơn khi thở ra; bên mũi nào thông hơn."
+  ],
+  "guide": "Chỉ ghi nhận, không phán xét, không cần cảm thấy điều gì đặc biệt."
+ },
+ "practice": {
+  "self_touch": true,
+  "method": "hai ngón trỏ đặt hai bên cánh mũi, xoa vòng nhỏ nhẹ hoặc vuốt dọc hai bên sống mũi từ trên xuống, 30–60 giây.",
+  "steps": [
+   "hai ngón trỏ đặt hai bên cánh mũi, xoa vòng nhỏ nhẹ hoặc vuốt dọc hai bên sống mũi từ trên xuống, 30–60 giây."
+  ],
+  "duration": "30–60 giây"
+ },
+ "safety": {
+  "level": "than-trong",
+  "contraindications": [],
+  "warnings": [
+   "Rửa tay sạch. Không làm khi có mụn, nhọt, vết loét quanh mũi và môi trên: vùng này nhiễm trùng dễ lan, không nặn, không day.",
+   "Không day khi đang chảy máu mũi."
+  ],
+  "do_not_self": []
+ },
+ "contemplation": {
+  "topic": "Đón một mùi hương",
+  "posture": "ngồi, cầm một chén trà, một nhánh lá thơm, hoặc chỉ ngồi gần cửa sổ.",
+  "breath": "hít vào bằng mũi, tự nhiên, không hít mạnh.",
+  "attention": "cánh mũi, nơi không khí vào.",
+  "script": [
+   "Tôi đưa chén trà lại gần.",
+   "Tôi hít vào nhẹ, đón lấy mùi hương mà không cần đặt tên.",
+   "Tôi thở ra, cảm ơn.",
+   "Lần hít vào sau, mùi đã hơi khác.",
+   "Tôi nhận ra có bao nhiêu điều đến với tôi mỗi ngày mà tôi không để ý: không khí, ánh sáng, một lời hỏi han.",
+   "Tôi ngồi đón chúng, một hơi thở một lần."
+  ],
+  "minutes": 3,
+  "closing": "đặt chén xuống, thở ba hơi bình thường."
+ },
+ "reflection": {
+  "lesson": "điều lành thường đến nhỏ và lặng; ta cần chậm mới nhận ra.",
+  "message": "Chậm lại để đón."
+ },
+ "reflection_question": "Hôm nay ta đã đón nhận điều tốt đẹp nào mà chưa nhận ra?",
+ "daily_action": {
+  "action": "ăn một bữa có ngửi món ăn trước khi ăn.",
+  "habit": "thở bằng miệng khi ngồi làm việc; tập để ý và thở lại bằng mũi.",
+  "self_observation": "trong ngày mình thở bằng miệng lúc nào?",
+  "evening_reminder": "Ba điều tốt nào hôm nay đã đến với tôi?",
+  "kind_act": "Viết ba điều biết ơn trước khi ngủ."
+ },
+ "flashcard": {
+  "front_question": "Nghinh Hương LI20 nằm ở đâu, vì sao cần cẩn thận?",
+  "back_answer": "Rãnh mũi má, ngang giữa cánh mũi. Vùng quanh mũi và môi trên nhiễm trùng dễ lan, không day khi có mụn nhọt. Quán: đón nhận điều lành.",
+  "back_meaning": "Đón nhận điều lành.",
+  "back_practice": "Viết ba điều biết ơn trước khi ngủ."
+ },
+ "references": [
+  {
+   "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
+   "author": "WHO Regional Office for the Western Pacific",
+   "year": "2008",
+   "publisher": "WHO",
+   "url": "",
+   "used_for": "Vị trí, mã huyệt"
+  },
+  {
+   "title": "Grasping the Wind",
+   "author": "Ellis A., Wiseman N., Boss K.",
+   "year": "1989",
+   "publisher": "Paradigm Publications",
+   "url": "",
+   "used_for": "Nghĩa tên huyệt"
+  },
+  {
+   "title": "A Manual of Acupuncture",
+   "author": "Deadman P., Al-Khafaji M., Baker K.",
+   "year": "",
+   "publisher": "Journal of Chinese Medicine Publications",
+   "url": "",
+   "used_for": "Ứng dụng truyền thống, huyệt dễ nhầm"
+  },
+  {
+   "title": "Châm cứu (giáo trình)",
+   "author": "Khoa YHCT, Trường Đại học Y Hà Nội",
+   "year": "",
+   "publisher": "NXB Y học",
+   "url": "",
+   "used_for": "Tên Việt, định vị theo giáo trình VN (Thầy ghi ấn bản)"
+  }
+ ],
+ "image": {
+  "file": "nghinh-huong.webp",
+  "alt": "Sơ đồ vị trí huyệt Nghinh Hương (LI20)",
+  "credit": "Tranh nhân vật minh họa · điểm huyệt Đức Nghiêm Trí chấm · Thầy Nhơn duyệt vị trí 09/12/2026"
+ },
+ "audio": {
+  "file": "",
+  "minutes": 0
+ },
+ "illustration_status": "da-duyet",
+ "review_status": "draft",
+ "review": {
+  "reviewer": "",
+  "date": "",
+  "notes": "Bản nháp Claude soạn 09/12/2026; cần Thầy thẩm định trước khi Approved."
+ },
+ "updated": "2026-12-09"
+}
