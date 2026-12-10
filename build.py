@@ -3590,7 +3590,7 @@ HAT_NGAN.update({'108 Huyệt': ('_chu:穴', '108 Huyệt'), 'Chín đạo': ('c
 def hdd_nav(goc, dang=''):
     ds = [('phap-lanh/108-huyet.html', '108 Huyệt'), ('phap-lanh/108-huyet.html#chin-dao', 'Chín đạo'), ('phap-lanh/108-huyet/danh-sach.html', 'Danh sách huyệt'),
           ('phap-lanh/108-huyet/the-nho.html', 'Thẻ nhớ'), ('phap-lanh/108-huyet/tien-do.html', 'Tiến độ'), ('phap-lanh/an-toan.html', 'An toàn huyệt')]
-    return '<nav class="pl-nav" aria-label="108 Huyệt Đại Đạo"><div class="khung">' + ''.join(
+    return pl_nav(goc, 'phap-lanh/108-huyet.html') + '<nav class="pl-nav" aria-label="108 Huyệt Đại Đạo"><div class="khung">' + ''.join(
         f'<a href="{goc}{h}"{" aria-current=page" if h == dang else ""}>{t}</a>' for h, t in ds) + '</div></nav>'
 
 
