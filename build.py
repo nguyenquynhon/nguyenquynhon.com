@@ -3038,7 +3038,7 @@ KG_CHINH = [('hoi-tho.html', bt('tho', 'bt'), 'Hơi thở tỉnh thức', 'Một
             ('ve-nha.html', bt('yoga', 'bt'), '8 cổng Yoga', 'Về nhà: con đường tỉnh thức qua tám nhánh Yoga.'),
             ('tinh-thuc/den-minh-tam.html', bt('den', 'bt'), 'Thắp đèn Minh Tâm', 'Ý nghĩa ngọn đèn và năm bước thắp đèn.'),
             ('thong-diep.html', _HOA, 'Thông điệp đẹp', 'Giải mã Đức Nghiêm Trí, ý nghĩa logo, hành trình của tôi.')]
-TD_DEP = [('giai-ma.html', '<b class="kg-bt__chu" lang="zh">德嚴智</b>', 'Giải mã Đức Nghiêm Trí', 'Đức làm gốc, Nghiêm để tự rèn, Trí để soi đường.'),
+TD_DEP = [('giai-ma.html', '<span class="kg-bt__chu" lang="zh">德嚴智</span>', 'Giải mã Đức Nghiêm Trí', 'Đức làm gốc, Nghiêm để tự rèn, Trí để soi đường.'),
           ('y-nghia-logo.html', _HOA, 'Ý nghĩa logo hoa hướng dương', 'Hướng về ánh sáng, vươn lên từ sự sống, lan tỏa điều lành.'),
           ('hanh-trinh.html', bt('con-duong', 'bt'), 'Hành trình của tôi', 'Câu chuyện của Nguyễn Quý Nhơn trên con đường chăm sóc sức khỏe.')]
 
@@ -3058,7 +3058,7 @@ KG_CHINH_KHOI = f'''<section class="muc kg-cua kg-chinh" id="khong-gian-chinh"><
 thong_diep = f'''
 {chuong_dau('·', 'Không gian', 'Thông điệp đẹp', 'Những điều tôi muốn gửi gắm', 'qua một pháp danh, một biểu tượng và một hành trình.')}
 <section class="muc kg-cua" style="padding-top:clamp(24px,3vw,40px)"><div class="khung">
-  {the_bt(TD_DEP)}
+  <div class="kg-td">{the_bt(TD_DEP)}</div>
 </div></section>
 '''
 

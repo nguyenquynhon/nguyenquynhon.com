@@ -2676,10 +2676,11 @@ details[open] .dx-mo{transform:rotate(45deg)}
 
 /* Không gian · 4 mục chính và Thông điệp đẹp (10/12/2026): thẻ có biểu tượng */
 .kg-bt .kg-cua__the{text-align:center;padding:26px 22px}
-.kg-bt__ic{display:flex;align-items:center;justify-content:center;width:64px;height:64px;margin:0 auto 12px;border:1px solid rgba(225,182,91,.35);border-radius:50%;color:var(--vang-2);opacity:1!important}
+.kg-bt .kg-bt__ic{display:flex;align-items:center;justify-content:center;width:64px;height:64px;margin:0 auto 12px;border:1px solid rgba(225,182,91,.35);border-radius:50%;color:var(--vang-2);opacity:1!important}
 .kg-bt__ic .bt{width:38px;height:38px}
 .kg-bt__ic img{width:44px;height:44px;border-radius:50%}
-.kg-bt__chu{font:600 15px/1 var(--serif);letter-spacing:.04em;margin:0!important;color:var(--vang-2)!important;font-size:15px!important}
+.kg-bt .kg-bt__chu{display:block;font:600 15px/1 var(--serif)!important;letter-spacing:.04em;margin:0!important;color:var(--vang-2);opacity:1}
+@media (max-width:760px){.kg-td .kg-bt{grid-template-columns:1fr}}
 .kg-chinh .kg-bt{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:860px){.kg-chinh .kg-bt{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.kg-bt .kg-cua__the{padding:18px 12px}.kg-bt__ic{width:54px;height:54px}.kg-bt__ic .bt{width:32px;height:32px}}
+@media (max-width:760px){.kg-bt .kg-cua__the{padding:18px 12px}.kg-bt .kg-bt__ic{width:54px;height:54px}.kg-bt__ic .bt{width:32px;height:32px}}
