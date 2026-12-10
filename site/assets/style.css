@@ -2702,3 +2702,6 @@ body.pl-trang .pl-nav a.pl-tab[aria-current=page]{background:var(--vang);border-
 .kg-chinh .kg-bt{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:860px){.kg-chinh .kg-bt{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.kg-bt .kg-cua__the{padding:18px 12px}.kg-bt .kg-bt__ic{width:54px;height:54px}.kg-bt__ic .bt{width:32px;height:32px}}
+/* Không gian còn 3 mục con (10/12/2026 tối) */
+.kg-chinh.kg-ba .kg-bt{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.kg-chinh.kg-ba .kg-bt{grid-template-columns:1fr}}
