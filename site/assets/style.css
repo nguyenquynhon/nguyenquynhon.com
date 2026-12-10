@@ -2635,3 +2635,32 @@ details[open] .dx-mo{transform:rotate(45deg)}
 .nut-am{padding:0;align-items:center}
 .nut-am .khoa-sol{color:#9AA09C;opacity:.75;transition:color .3s,opacity .3s}
 .nut-am[aria-pressed=true] .khoa-sol{color:var(--vang-2);opacity:1}
+
+/* ===== Lời mở hòa vào trang (Thầy 10/12/2026): tranh tràn rộng, bỏ khung bo + viền, mép tranh mờ dần vào nền;
+   nền mục Lời mở chuyển sang xanh rừng sâu có ánh vàng bình minh, cùng tông với tranh ===== */
+.loi-mo-tranh{position:relative;isolation:isolate;padding-top:clamp(8px,2vw,28px)!important;
+  background:
+    radial-gradient(55% 22% at 72% 6%,rgba(240,190,96,.20),transparent 72%),
+    radial-gradient(60% 18% at 24% 58%,rgba(225,182,91,.08),transparent 75%),
+    radial-gradient(90% 30% at 50% 30%,rgba(30,74,44,.55),transparent 75%),
+    linear-gradient(180deg,var(--nen) 0,#0a1d15 9%,#0e2a1c 30%,#0c2318 52%,#0a1b12 74%,#08140f 90%,var(--nen) 100%)}
+.loi-mo-tranh .bia-tranh{padding-left:0;padding-right:0;background:none}
+.loi-mo-tranh .bia-tranh__khung{border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible}
+.loi-mo-tranh .bia-tranh__khung picture{display:block}
+.loi-mo-tranh .bia-tranh__khung img{
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--mx,7%),#000 calc(100% - var(--mx,7%)),transparent),linear-gradient(180deg,transparent,#000 var(--mt,6%),#000 calc(100% - var(--md,10%)),transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 var(--mx,7%),#000 calc(100% - var(--mx,7%)),transparent),linear-gradient(180deg,transparent,#000 var(--mt,6%),#000 calc(100% - var(--md,10%)),transparent);
+  mask-composite:intersect}
+.loi-mo-tranh .lm-hm-bia .bia-tranh__khung{max-width:1080px;--mx:6%;--mt:4%;--md:12%}
+.loi-mo-tranh .ln-bia{margin-top:clamp(-40px,-3vw,-12px)}
+.loi-mo-tranh .ln-bia .bia-tranh__khung{max-width:780px;--mx:12%;--mt:10%;--md:8%}
+/* ô bấm trên tranh: không vẽ khung vàng sẵn trên máy cảm ứng, chỉ sáng khi chạm */
+.loi-mo-tranh .lm-hm-bia .bia-tranh__o{box-shadow:none;background:none}
+.loi-mo-tranh .lm-hm-bia .bia-tranh__o:active{background:rgba(255,236,180,.12)}
+@media (max-width:760px){
+  .loi-mo-tranh .lm-hm-bia .bia-tranh__khung,.loi-mo-tranh .ln-bia .bia-tranh__khung{margin:0!important;border-radius:0!important;border:0!important}
+  .loi-mo-tranh .lm-hm-bia .bia-tranh__khung{--mx:3%;--mt:3%;--md:9%}
+  .loi-mo-tranh .ln-bia .bia-tranh__khung{--mx:4%;--mt:8%;--md:6%}
+  .loi-mo-tranh .ln-bia{margin-top:-14px}
+}
