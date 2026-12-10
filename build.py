@@ -2148,22 +2148,74 @@ def thap_den_mt():
 </div></section>
 """
 
+# Nội dung bài Thở 4–6 dùng chung: trang bài và mục Phút tĩnh tâm ở Đèn Minh Tâm (Thầy 10/12/2026).
+THO_46 = '''
+  <p class="nghieng">Bạn không cần một căn phòng yên tĩnh hay một giờ rảnh rỗi. Chỉ cần một phút, và hơi thở bạn vẫn luôn mang theo.</p>
+  <h2>Vì sao lại là 4 và 6?</h2>
+  <p>Khi thở ra dài hơn hít vào, cơ thể thường dịu lại. Nhịp tim chậm hơn, vai hạ xuống, tâm trí bớt chạy. Hít vào 4 giây, thở ra 6 giây, mỗi phút chừng sáu nhịp, là một nhịp dễ theo với nhiều người.</p>
+  <h2>Cách thực hành</h2>
+  <ol>
+    <li>Ngồi thẳng lưng, hai bàn chân chạm đất, thả lỏng vai và hàm.</li>
+    <li>Hít vào bằng mũi, đếm thầm 1, 2, 3, 4. Để bụng phồng nhẹ.</li>
+    <li>Thở ra chậm bằng mũi hoặc miệng, đếm 1 đến 6. Để bụng xẹp tự nhiên.</li>
+    <li>Lặp lại sáu lần. Nếu tâm trí đi lạc, nhẹ nhàng đưa nó về với con số.</li>
+  </ol>
+  <p>Nếu thấy hụt hơi, hãy rút ngắn còn 3 và 5. Thở không phải là một bài kiểm tra. Nếu thấy chóng mặt hay khó chịu, hãy dừng lại và thở bình thường.</p>
+  <div class="khung-le" style="margin:40px 0">''' + vong_tho() + '''</div>
+  <h2>Khi nào nên thở 4–6?</h2>
+  <p>Trước một cuộc gọi khó, sau khi đọc một tin làm bạn lo, khi nằm mãi không ngủ được, hoặc đơn giản là giữa hai việc trong ngày. Một phút ngắn ngủi ấy là lúc bạn trở về nhà.</p>
+'''
+
+
+def the_bt(ds):
+    """Thẻ lối vào có biểu tượng (Không gian, Thông điệp nhân sinh): ds = [(href, biểu tượng, tên, một dòng)]."""
+    return '<div class="kg-cua__luoi kg-bt">' + ''.join(
+        f'<a class="kg-cua__the hien-dan" href="{h}"><span class="kg-bt__ic" aria-hidden="true">{ic}</span><b>{t}</b><span>{m}</span></a>' for h, ic, t, m in ds) + '</div>'
+
+
+# Trang Thắp đèn Minh Tâm (Thầy 10/12/2026 tối): ba mục Ý nghĩa · Phút tĩnh tâm (bài thở 4–6) · Biết ơn nhân duyên (thực hành thắp đèn + gieo duyên tùy tâm, TK MB Bank).
+MT_BA = [('#y-nghia', bt('den', 'bt'), 'Ý nghĩa', 'Ý nghĩa ngọn đèn Minh Tâm và ba ánh sáng cần nuôi dưỡng.'),
+         ('#phut-tinh-tam', bt('tho', 'bt'), 'Phút tĩnh tâm', 'Hít vào 4 giây, thở ra 6 giây: một phút trở về.'),
+         ('#biet-on-nhan-duyen', bt('sen', 'bt'), 'Biết ơn nhân duyên', 'Năm bước thắp đèn mỗi ngày và gieo duyên tùy tâm.')]
+
+
+def _mt_phan(html, ma):
+    """Lấy một khối <section> theo id trong thap_den_mt()."""
+    for k in html.split('<section ')[1:]:
+        if f'id="{ma}"' in k.split('>', 1)[0]:
+            return '<section ' + k
+    raise KeyError(ma)
+
+
+def _mt_dau(so, ten, phu, ma):
+    return f'''<section class="muc mt-phan" id="{ma}" style="padding-bottom:0"><div class="khung">
+  {tieu_muc(so, 'Thắp đèn Minh Tâm', ten, phu, lop='chu-vua')}
+</div></section>'''
+
+
+_MT = thap_den_mt()
 den_minh_tam_trang = f'''
-{chuong_dau('02', 'Tỉnh Thức · Ngộ', 'Đèn Minh Tâm', 'Góc nhìn văn hóa · tâm linh', 'Một ngọn đèn không làm thay con đường của người đi, nhưng có thể giúp người ấy nhìn rõ bước chân mình.', '../')}
-{duong_tt('../', '02')}
-<section class="muc"><div class="khung tt-doc hien-dan">
+{chuong_dau('·', 'Không gian', 'Thắp đèn Minh Tâm', 'Góc nhìn văn hóa · tâm linh', 'Một ngọn đèn không làm thay con đường của người đi, nhưng có thể giúp người ấy nhìn rõ bước chân mình.', '../')}
+<section class="muc kg-cua kg-chinh kg-ba" style="padding-top:clamp(24px,3vw,40px)"><div class="khung">{the_bt(MT_BA)}</div></section>
+{_mt_dau('01', 'Ý nghĩa', 'Ý nghĩa của ngọn đèn Minh Tâm', 'y-nghia')}
+<section class="muc" style="padding-top:20px"><div class="khung tt-doc hien-dan">
   <span class="nhan tam-linh">Góc nhìn văn hóa · tâm linh</span>
   <p style="margin-top:18px">Đèn Minh Tâm là góc chia sẻ những suy ngẫm về văn hóa, triết lý phương Đông, nhân sinh và đời sống tỉnh thức.</p>
   <p class="mo">Những bài viết ở đây là chiêm nghiệm cá nhân và góc nhìn văn hóa, không phải kết luận khoa học, cũng không thay thế lời khuyên y khoa.</p>
 </div></section>
-{TDMT_BIA}
-{thap_den_mt()}
+{_mt_phan(_MT, 'thap-den')}{_mt_phan(_MT, 'y-nghia-den')}{_mt_phan(_MT, 'ba-anh-sang')}
 <section class="muc" style="padding-top:clamp(50px,7vw,90px)"><div class="khung">
   {tieu_muc('·', 'Năm nhóm suy ngẫm', 'Soi lại bước chân mình', lop='chu-vua', sen=False)}
   {so_do_vong('Năm nhóm suy ngẫm', [('', DMT_BT[i], t, f'{t}: ' + ' · '.join(ds)) for i, (t, ds) in enumerate(NHOM_DMT)], goc='../', nhan='Chạm từng ô để xem các chủ đề')}
   <p style="text-align:center;margin-top:14px">{DANG_BS}</p>
 </div></section>
-{buoc_tiep('03')}
+{_mt_dau('02', 'Phút tĩnh tâm', 'Thở 4–6: một phút trở về với chính mình', 'phut-tinh-tam')}
+<section class="muc" style="padding-top:20px"><div class="khung bai">
+{THO_46}  <p class="mo"><a href="../bai-viet/tho-4-6.html">Đọc bài Thở 4–6 →</a></p>
+</div></section>
+{_mt_dau('03', 'Biết ơn nhân duyên', 'Thực hành và gieo duyên tùy tâm', 'biet-on-nhan-duyen')}
+{TDMT_BIA}
+{_mt_phan(_MT, 'thuc-hanh-thap-den')}{_mt_phan(_MT, 'tu-van-minh-tam').replace('<b>Đóng góp tùy tâm</b>', '<b>Gieo duyên tùy tâm</b>')}
 '''
 
 # ---------- 03 Một ngày tỉnh thức ----------
@@ -2922,10 +2974,6 @@ HOC_VIEN = [('Cộng đồng miễn phí', 'Bảng tin, hỏi đáp, chia sẻ k
 # Đạo tràng, Sách, Sản phẩm chuyển sang trang Đào tạo (Thầy dặn).
 LOAI_HD = ['Học tập', 'Workshop', 'Giao lưu', 'Tu tập', 'Ngoại khóa', 'Thiện nguyện', 'Hành pháp']
 
-def the_bt(ds):
-    """Thẻ lối vào có biểu tượng (Không gian, Thông điệp nhân sinh): ds = [(href, biểu tượng, tên, một dòng)]."""
-    return '<div class="kg-cua__luoi kg-bt">' + ''.join(
-        f'<a class="kg-cua__the hien-dan" href="{h}"><span class="kg-bt__ic" aria-hidden="true">{ic}</span><b>{t}</b><span>{m}</span></a>' for h, ic, t, m in ds) + '</div>'
 
 
 # 10/12/2026 Thầy: Cộng đồng hiện 4 mục chính; Thông báo và Sắp diễn ra vào Thư mục tạm (cd-tam.html).
@@ -3046,21 +3094,7 @@ bai_mau = '''
   <h1 style="font-size:clamp(36px,5vw,54px)">Thở 4–6: một phút trở về với chính mình</h1>
   <p class="meta">Nguyễn Quý Nhơn · 4 phút đọc</p>
   <img src="../assets/img/chap-tay.jpg" alt="Nguyễn Quý Nhơn ngồi thiền trong áo lanh trắng">
-  <p class="nghieng">Bạn không cần một căn phòng yên tĩnh hay một giờ rảnh rỗi. Chỉ cần một phút, và hơi thở bạn vẫn luôn mang theo.</p>
-  <h2>Vì sao lại là 4 và 6?</h2>
-  <p>Khi thở ra dài hơn hít vào, cơ thể thường dịu lại. Nhịp tim chậm hơn, vai hạ xuống, tâm trí bớt chạy. Hít vào 4 giây, thở ra 6 giây, mỗi phút chừng sáu nhịp, là một nhịp dễ theo với nhiều người.</p>
-  <h2>Cách thực hành</h2>
-  <ol>
-    <li>Ngồi thẳng lưng, hai bàn chân chạm đất, thả lỏng vai và hàm.</li>
-    <li>Hít vào bằng mũi, đếm thầm 1, 2, 3, 4. Để bụng phồng nhẹ.</li>
-    <li>Thở ra chậm bằng mũi hoặc miệng, đếm 1 đến 6. Để bụng xẹp tự nhiên.</li>
-    <li>Lặp lại sáu lần. Nếu tâm trí đi lạc, nhẹ nhàng đưa nó về với con số.</li>
-  </ol>
-  <p>Nếu thấy hụt hơi, hãy rút ngắn còn 3 và 5. Thở không phải là một bài kiểm tra. Nếu thấy chóng mặt hay khó chịu, hãy dừng lại và thở bình thường.</p>
-  <div class="khung-le" style="margin:40px 0">''' + vong_tho() + '''</div>
-  <h2>Khi nào nên thở 4–6?</h2>
-  <p>Trước một cuộc gọi khó, sau khi đọc một tin làm bạn lo, khi nằm mãi không ngủ được, hoặc đơn giản là giữa hai việc trong ngày. Một phút ngắn ngủi ấy là lúc bạn trở về nhà.</p>
-  <p class="mo">Bạn muốn thực hành đều đặn cùng cộng đồng? Mời bạn ghé <a href="../thuc-hanh.html">Đào tạo &amp; Dịch vụ</a> hoặc <a href="../dang-ky.html">đăng ký thành viên</a>.</p>
+''' + THO_46 + '''  <p class="mo">Bạn muốn thực hành đều đặn cùng cộng đồng? Mời bạn ghé <a href="../thuc-hanh.html">Đào tạo &amp; Dịch vụ</a> hoặc <a href="../dang-ky.html">đăng ký thành viên</a>.</p>
 </div></article>
 '''
 
