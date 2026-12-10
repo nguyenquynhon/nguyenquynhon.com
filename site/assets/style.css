@@ -2638,7 +2638,7 @@ details[open] .dx-mo{transform:rotate(45deg)}
 
 /* Pháp Lành · ba tab chính (10/12/2026): 108 Pháp lành · 108 Nguyện lành · 108 Huyệt lành */
 .pl-nav{padding-block:10px 0}
-.pl-nav .khung.pl-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;overflow:visible;padding-block:0 10px}
+.pl-nav .khung.pl-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;overflow:visible;padding-block:0 10px}
 .pl-nav a.pl-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:10px 8px;border-radius:14px;border:1px solid var(--soi-vang);line-height:1.25}
 .pl-nav a.pl-tab b{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(16px,2.1vw,21px);color:var(--vang-2);letter-spacing:.02em}
 .pl-nav a.pl-tab small{font-size:12px;color:var(--mo)}
@@ -2649,10 +2649,11 @@ body.pl-trang .pl-nav a.pl-tab[aria-current=page]{background:var(--vang);border-
 .pl-nav .pl-nav__phu{display:flex;gap:6px;overflow-x:auto;padding-block:8px 10px;border-top:1px solid var(--soi);scrollbar-width:none}
 .pl-nav .pl-nav__phu a{font-size:13.5px;padding:6px 13px}
 @media(max-width:640px){
-  .pl-nav .khung.pl-tabs{gap:6px}
+  .pl-nav .khung.pl-tabs{gap:6px;grid-template-columns:1fr 1fr}
   .pl-nav a.pl-tab{padding:9px 2px;border-radius:12px}
   .pl-nav a.pl-tab small{display:none}
   .pl-nav a.pl-tab b{font-size:14.5px;white-space:nowrap;letter-spacing:0}
+}
 /* ===== Tranh hòa vào trang (Thầy 10/12/2026: "hòa rộng vào trang, không tạo cảm giác ảnh riêng lẻ; màu hài hòa, có độ sâu").
    Áp cho MỌI tranh dùng khuôn bia_tranh(): bỏ viền, bo góc, bóng; mép ảnh mờ dần vào nền (mask chỉ trên ảnh, nút trên tranh không bị mờ);
    nền phía sau tranh là xanh rừng sâu có quầng vàng nhẹ. Chỉnh độ mờ từng tranh bằng biến --mx (hai bên), --mt (trên), --md (dưới). ===== */
@@ -2690,3 +2691,14 @@ body.pl-trang .pl-nav a.pl-tab[aria-current=page]{background:var(--vang);border-
   .loi-mo-tranh .ln-bia .bia-tranh__khung{--mx:4%;--mt:8%;--md:6%}
   .loi-mo-tranh .ln-bia{margin-top:-14px}
 }
+
+/* Không gian · 4 mục chính và Thông điệp đẹp (10/12/2026): thẻ có biểu tượng */
+.kg-bt .kg-cua__the{text-align:center;padding:26px 22px}
+.kg-bt .kg-bt__ic{display:flex;align-items:center;justify-content:center;width:64px;height:64px;margin:0 auto 12px;border:1px solid rgba(225,182,91,.35);border-radius:50%;color:var(--vang-2);opacity:1!important}
+.kg-bt__ic .bt{width:38px;height:38px}
+.kg-bt__ic img{width:44px;height:44px;border-radius:50%}
+.kg-bt .kg-bt__chu{display:block;font:600 15px/1 var(--serif)!important;letter-spacing:.04em;margin:0!important;color:var(--vang-2);opacity:1}
+@media (max-width:760px){.kg-td .kg-bt{grid-template-columns:1fr}}
+.kg-chinh .kg-bt{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:860px){.kg-chinh .kg-bt{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.kg-bt .kg-cua__the{padding:18px 12px}.kg-bt .kg-bt__ic{width:54px;height:54px}.kg-bt__ic .bt{width:32px;height:32px}}
