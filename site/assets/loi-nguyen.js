@@ -300,7 +300,7 @@
       try {
         if (f.size > 5e6) throw new Error('Tệp quá lớn');
         const goi = JSON.parse(await f.text());
-        if (!goi || goi.ung_dung !== '108-loi-nguyen-tinh-thuc') throw new Error('Không phải tệp sao lưu 108 Nguyện lành');
+        if (!goi || goi.ung_dung !== '108-loi-nguyen-tinh-thuc') throw new Error('Không phải tệp sao lưu Nguyện lành');
         let so = 0;
         const hopLe = { trang_thai: (v) => v && typeof v.id === 'string', yeu_thich: (v) => v && typeof v.id === 'string',
           nhat_ky: (v) => v && typeof v.ma === 'string' && typeof v.tao === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v.ngay || ''),
@@ -319,7 +319,7 @@
     });
     $('[data-ln-xoa-het]').addEventListener('click', async () => {
       if (!await xacNhan('Xóa toàn bộ dữ liệu?', 'Mọi nhật ký, đánh dấu, lịch sử và lời nguyện yêu thích trên máy này sẽ bị xóa. Nên xuất bản sao lưu trước nếu muốn giữ lại.', 'Xóa tất cả')) return;
-      try { await Kho.xoaHet(); datLaiForm(); loiNhan('Đã xóa toàn bộ dữ liệu 108 Nguyện lành trên máy này.'); await veTatCa(); } catch (e) { baoLoiLuu(e); }
+      try { await Kho.xoaHet(); datLaiForm(); loiNhan('Đã xóa toàn bộ dữ liệu Nguyện lành trên máy này.'); await veTatCa(); } catch (e) { baoLoiLuu(e); }
     });
     await veTatCa();
     if (location.hash.startsWith('#nk-')) { const o = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (o) o.scrollIntoView(); }
