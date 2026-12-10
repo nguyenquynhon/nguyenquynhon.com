@@ -1,8 +1,8 @@
 # Sinh tự động bởi build.py. Địa chỉ cũ → địa chỉ mới (301).
 /tinh-thuc.html /khong-gian/ 301
 /tinh-thuc /khong-gian/ 301
-/ve-nha.html /phap-lanh/ve-nha/ 301
-/ve-nha /phap-lanh/ve-nha/ 301
+/ve-nha.html /khong-gian/ve-nha/ 301
+/ve-nha /khong-gian/ve-nha/ 301
 /tinh-thuc/triet-ly.html /khong-gian/triet-ly/ 301
 /tinh-thuc/triet-ly /khong-gian/triet-ly/ 301
 /tinh-thuc/den-minh-tam.html /khong-gian/den-minh-tam/ 301
@@ -25,8 +25,10 @@
 /giai-ma /khong-gian/giai-ma-duc-nghiem-tri/ 301
 /y-nghia-logo.html /khong-gian/y-nghia-logo-thuc-tinh/ 301
 /y-nghia-logo /khong-gian/y-nghia-logo-thuc-tinh/ 301
-/hoi-tho.html /phap-lanh/hoi-tho-tinh-thuc/ 301
-/hoi-tho /phap-lanh/hoi-tho-tinh-thuc/ 301
+/hoi-tho.html /khong-gian/hoi-tho-tinh-thuc/ 301
+/hoi-tho /khong-gian/hoi-tho-tinh-thuc/ 301
+/thong-diep.html /khong-gian/thong-diep-dep/ 301
+/thong-diep /khong-gian/thong-diep-dep/ 301
 /phap-lanh.html /phap-lanh/ 301
 /phap-lanh /phap-lanh/ 301
 /y-dao.html /nhan-y-dao/ 301
@@ -107,8 +109,8 @@
 /khong-gian/cau-chuyen /khong-gian/hanh-trinh/ 301
 /bai-viet.html /nhan-y-dao/tri-thuc/ 301
 /bai-viet /nhan-y-dao/tri-thuc/ 301
-/khong-gian/ve-nha/ /phap-lanh/ve-nha/ 301
-/khong-gian/ve-nha /phap-lanh/ve-nha/ 301
+/phap-lanh/ve-nha/ /khong-gian/ve-nha/ 301
+/phap-lanh/ve-nha /khong-gian/ve-nha/ 301
 /khong-gian/thuc-hanh/ /phap-lanh/moi-ngay/ 301
 /khong-gian/thuc-hanh /phap-lanh/moi-ngay/ 301
 /khong-gian/thuc-hanh/tho-4-6/ /phap-lanh/moi-ngay/tho-4-6/ 301
@@ -117,8 +119,8 @@
 /khong-gian/tri-thuc /nhan-y-dao/tri-thuc/ 301
 /khong-gian/cham-soc-suc-khoe/ /nhan-y-dao/cham-soc-suc-khoe/ 301
 /khong-gian/cham-soc-suc-khoe /nhan-y-dao/cham-soc-suc-khoe/ 301
-/khong-gian/hoi-tho-tinh-thuc/ /phap-lanh/hoi-tho-tinh-thuc/ 301
-/khong-gian/hoi-tho-tinh-thuc /phap-lanh/hoi-tho-tinh-thuc/ 301
+/phap-lanh/hoi-tho-tinh-thuc/ /khong-gian/hoi-tho-tinh-thuc/ 301
+/phap-lanh/hoi-tho-tinh-thuc /khong-gian/hoi-tho-tinh-thuc/ 301
 /dang-nhap.html /dang-ky/ 301
 /dang-nhap /dang-ky/ 301
 /dang-nhap/ /dang-ky/ 301

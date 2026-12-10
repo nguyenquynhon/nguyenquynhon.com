@@ -208,7 +208,7 @@ KHOA_SOL = ('<svg class="khoa-sol" width="22" height="22" viewBox="0 0 24 24" fi
 # 09/12/2026: Thầy chọn phương án A (phản biện menu): tên menu theo nhu cầu khách, tên cũ thành dòng phụ (MENU_PHU).
 MENU = [('tinh-thuc.html', 'Về Quý Nhơn'), ('phap-lanh.html', 'Thực hành'), ('y-dao.html', 'Chăm sóc'),
         ('thuc-hanh.html', 'Học viện'), ('dong-hanh.html', 'Cộng đồng')]
-MENU_PHU = {'tinh-thuc.html': 'Không gian · triết lý, hành trình', 'phap-lanh.html': 'Pháp Lành · tự chăm sóc mỗi ngày',
+MENU_PHU = {'tinh-thuc.html': 'Không gian · hơi thở, 8 cổng Yoga, Minh Tâm', 'phap-lanh.html': 'Pháp Lành · tự chăm sóc mỗi ngày',
             'y-dao.html': 'Nhân Y Đạo · dịch vụ, kiến thức YHCT', 'thuc-hanh.html': 'Khóa học, đào tạo', 'dong-hanh.html': 'Hoạt động, nhật ký'}
 # Chân trang: lối vào các trang chính
 KHAM_PHA = [('tinh-thuc/mot-ngay.html', 'Thực hành mỗi ngày'), ('ve-nha.html', 'Con đường tỉnh thức'),
@@ -220,7 +220,7 @@ KHAM_PHA = [('tinh-thuc/mot-ngay.html', 'Thực hành mỗi ngày'), ('ve-nha.ht
 DUONG = {
     'index.html': '',
     'tinh-thuc.html': 'khong-gian/',
-    've-nha.html': 'phap-lanh/ve-nha/',
+    've-nha.html': 'khong-gian/ve-nha/',  # 10/12/2026 Thầy đưa Về nhà 8 cổng Yoga về lại Không gian
     'tinh-thuc/triet-ly.html': 'khong-gian/triet-ly/',
     'tinh-thuc/den-minh-tam.html': 'khong-gian/den-minh-tam/',
     'tinh-thuc/mot-ngay.html': 'phap-lanh/moi-ngay/',
@@ -232,7 +232,8 @@ DUONG = {
     'chung-nhan.html': 'khong-gian/chung-nhan/',
     'giai-ma.html': 'khong-gian/giai-ma-duc-nghiem-tri/',
     'y-nghia-logo.html': 'khong-gian/y-nghia-logo-thuc-tinh/',
-    'hoi-tho.html': 'phap-lanh/hoi-tho-tinh-thuc/',
+    'hoi-tho.html': 'khong-gian/hoi-tho-tinh-thuc/',  # 10/12/2026 về lại Không gian
+    'thong-diep.html': 'khong-gian/thong-diep-dep/',  # 10/12/2026 nhóm Thông điệp đẹp
     'phap-lanh.html': 'phap-lanh/',
     'y-dao.html': 'nhan-y-dao/',
     'thuc-hanh.html': 'hoc-vien/',
@@ -253,15 +254,15 @@ DUONG['y-dao/dong-ho-sinh-hoc.html'] = 'nhan-y-dao/y-thuat/dong-ho-sinh-hoc-tang
 # Trang đã bỏ: chuyển hướng thẳng
 CHUYEN_THEM = {'khong-gian/cau-chuyen/': 'khong-gian/hanh-trinh/', 'bai-viet.html': 'nhan-y-dao/tri-thuc/',
                # 09/12/2026 phương án A: trang chuyển sang cửa đúng nhu cầu, địa chỉ cũ tự chuyển
-               'khong-gian/ve-nha/': 'phap-lanh/ve-nha/', 'khong-gian/thuc-hanh/': 'phap-lanh/moi-ngay/', 'khong-gian/thuc-hanh/tho-4-6/': 'phap-lanh/moi-ngay/tho-4-6/',
-               'khong-gian/tri-thuc/': 'nhan-y-dao/tri-thuc/', 'khong-gian/cham-soc-suc-khoe/': 'nhan-y-dao/cham-soc-suc-khoe/', 'khong-gian/hoi-tho-tinh-thuc/': 'phap-lanh/hoi-tho-tinh-thuc/', 'dang-nhap.html': 'dang-ky/', 'dang-nhap/': 'dang-ky/',
+               'phap-lanh/ve-nha/': 'khong-gian/ve-nha/', 'khong-gian/thuc-hanh/': 'phap-lanh/moi-ngay/', 'khong-gian/thuc-hanh/tho-4-6/': 'phap-lanh/moi-ngay/tho-4-6/',
+               'khong-gian/tri-thuc/': 'nhan-y-dao/tri-thuc/', 'khong-gian/cham-soc-suc-khoe/': 'nhan-y-dao/cham-soc-suc-khoe/', 'phap-lanh/hoi-tho-tinh-thuc/': 'khong-gian/hoi-tho-tinh-thuc/', 'dang-nhap.html': 'dang-ky/', 'dang-nhap/': 'dang-ky/',
                'khong-gian/phap-lanh/': 'phap-lanh/', '108-phap-lanh/': 'phap-lanh/', '108-phap-lanh.html': 'phap-lanh/'}
 # Tên ngắn cho breadcrumb (theo địa chỉ mới)
 TEN_DUONG = {
-    '': 'Trang chủ', 'khong-gian/': 'Về Quý Nhơn', 'phap-lanh/ve-nha/': 'Về nhà', 'khong-gian/triet-ly/': 'Triết lý',
+    '': 'Trang chủ', 'khong-gian/': 'Về Quý Nhơn', 'khong-gian/ve-nha/': 'Về nhà · 8 cổng Yoga', 'khong-gian/thong-diep-dep/': 'Thông điệp đẹp', 'khong-gian/triet-ly/': 'Triết lý',
     'khong-gian/den-minh-tam/': 'Đèn Minh Tâm', 'phap-lanh/moi-ngay/': 'Thực hành mỗi ngày', 'phap-lanh/moi-ngay/tho-4-6/': 'Thở 4–6',
     'nhan-y-dao/tri-thuc/': 'Tri thức sức khỏe', 'khong-gian/loi-cam-ket/': 'Lời cam kết', 'nhan-y-dao/cham-soc-suc-khoe/': 'Dịch vụ chăm sóc',
-    'khong-gian/hanh-trinh/': 'Hành trình của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'khong-gian/giai-ma-duc-nghiem-tri/': 'Giải mã Đức Nghiêm Trí', 'khong-gian/y-nghia-logo-thuc-tinh/': 'Ý nghĩa logo Thức tỉnh', 'phap-lanh/hoi-tho-tinh-thuc/': 'Hơi thở tỉnh thức', 'phap-lanh/': 'Thực hành', 'nhan-y-dao/': 'Chăm sóc', 'hoc-vien/': 'Học viện', 'hoc-vien/yoga-tri-lieu-100h/': 'HLV Yoga trị liệu 100H', 'hoc-vien/xoa-bop-bam-huyet/': 'Xoa bóp bấm huyệt YHCT', 'cong-dong/': 'Cộng đồng',
+    'khong-gian/hanh-trinh/': 'Hành trình của tôi', 'khong-gian/chung-nhan/': 'Bằng cấp và chứng nhận', 'khong-gian/giai-ma-duc-nghiem-tri/': 'Giải mã Đức Nghiêm Trí', 'khong-gian/y-nghia-logo-thuc-tinh/': 'Ý nghĩa logo Thức tỉnh', 'khong-gian/hoi-tho-tinh-thuc/': 'Hơi thở tỉnh thức', 'phap-lanh/': 'Thực hành', 'nhan-y-dao/': 'Chăm sóc', 'hoc-vien/': 'Học viện', 'hoc-vien/yoga-tri-lieu-100h/': 'HLV Yoga trị liệu 100H', 'hoc-vien/xoa-bop-bam-huyet/': 'Xoa bóp bấm huyệt YHCT', 'cong-dong/': 'Cộng đồng',
     'cong-dong/bai': 'Hoạt động', 'dat-lich/': 'Đặt lịch', 'dang-ky/': 'Đăng ký thành viên', 'tim-kiem/': 'Tìm kiếm', 'quan-tri/': 'Quản trị',
     'nhan-y-dao/nhan-dao/': 'Nhân Đạo', 'nhan-y-dao/y-thuat/': 'Y Thuật', 'nhan-y-dao/y-hanh/': 'Y Hành', 'nhan-y-dao/tu-duong/': 'Tu Dưỡng',
     'nhan-y-dao/y-thuat/dong-ho-sinh-hoc-tang-phu/': 'Đồng hồ sinh học tạng phủ',
@@ -2373,9 +2374,7 @@ def loi_nhanh(so, nhan, tieu_de, phu, ds, id_=''):
 # Lối vào nhanh ở đầu cửa Thực hành và cửa Chăm sóc (09/12/2026)
 PL_BAT_DAU = loi_nhanh('', 'Thực hành', 'Bắt đầu từ việc nhỏ', 'Chọn một việc vừa sức hôm nay.', [
     ('#', 'Thở cùng tôi 1 phút', 'Hít vào 4 giây, thở ra 6 giây, sáu nhịp.', 'data-mo-tho'),
-    ('ve-nha.html', 'Về nhà · 8 cánh cổng', 'Con đường tỉnh thức theo tám nhánh Yoga.', ''),
     ('tinh-thuc/mot-ngay.html', 'Thực hành mỗi ngày', 'Việc nhỏ buổi sáng, trưa, tối và 7 ngày.', ''),
-    ('hoi-tho.html', 'Hơi thở tỉnh thức', 'Hiểu và thực hành hơi thở.', ''),
     ('phap-lanh/108-loi-nguyen.html', '108 Lời nguyện', 'Mỗi ngày một lời nguyện lành.', ''),
     ('phap-lanh/an-toan.html', 'An toàn khi thực hành', 'Khi nào nên dừng, khi nào cần gặp thầy thuốc.', '')], id_='bat-dau')
 NYD_CHAM_SOC = loi_nhanh('', 'Chăm sóc', 'Chăm sóc sức khỏe', 'Dịch vụ trực tiếp tại Quảng Ngãi và kiến thức Y học cổ truyền.', [
@@ -3030,12 +3029,38 @@ _VIEC_NHO = khung_le('''<div class="trich hien-dan"><blockquote>Dừng lại m�
   <div class="nhom-nut" style="justify-content:center;margin-top:20px"><a href="#" class="nut" data-mo-tho>Thở cùng tôi 1 phút</a></div></div>''')
 # Các cửa của Không Gian (Thầy duyệt 04/12/2026: Tỉnh thức là cửa đầu tiên)
 # 09/12/2026 phương án A: cửa này chỉ còn câu chuyện, triết lý, biểu tượng của Quý Nhơn; thực hành sang Thực hành, dịch vụ sang Chăm sóc.
-KG_CUA = [('hanh-trinh.html', 'Hành trình của tôi', 'Hành trình của Nguyễn Quý Nhơn.'),
-          ('tinh-thuc/triet-ly.html', 'Triết lý', 'Sức khỏe Tỉnh thức Việt: ba lời, bốn trụ cột.'),
+# 10/12/2026 Thầy sắp lại Không gian: 4 mục chính (KG_CHINH); Hành trình, Giải mã, Ý nghĩa logo vào nhóm Thông điệp đẹp (TD_DEP).
+KG_CUA = [('tinh-thuc/triet-ly.html', 'Triết lý', 'Sức khỏe Tỉnh thức Việt: ba lời, bốn trụ cột.'),
           ('tinh-thuc/loi-cam-ket.html', 'Lời cam kết', 'Năm nguyên tắc khi chia sẻ và chăm sóc.'),
-          ('chung-nhan.html', 'Bằng cấp và chứng nhận', 'Giấy phép hành nghề, chứng nhận đào tạo.'),
-          ('tinh-thuc/den-minh-tam.html', 'Đèn Minh Tâm', 'Ý nghĩa ngọn đèn và cách thắp.'),
-          ('giai-ma.html', 'Giải mã Đức Nghiêm Trí', 'Ý nghĩa pháp danh và thương hiệu.')]
+          ('chung-nhan.html', 'Bằng cấp và chứng nhận', 'Giấy phép hành nghề, chứng nhận đào tạo.')]
+_HOA = '<img src="assets/hoi-tho-tinh-thuc-96.png" alt="" width="44" height="44">'
+KG_CHINH = [('hoi-tho.html', bt('tho', 'bt'), 'Hơi thở tỉnh thức', 'Một hơi thở, một lần trở về với sự sống đang hiện diện.'),
+            ('ve-nha.html', bt('yoga', 'bt'), '8 cổng Yoga', 'Về nhà: con đường tỉnh thức qua tám nhánh Yoga.'),
+            ('tinh-thuc/den-minh-tam.html', bt('den', 'bt'), 'Thắp đèn Minh Tâm', 'Ý nghĩa ngọn đèn và năm bước thắp đèn.'),
+            ('thong-diep.html', _HOA, 'Thông điệp đẹp', 'Giải mã Đức Nghiêm Trí, ý nghĩa logo, hành trình của tôi.')]
+TD_DEP = [('giai-ma.html', '<b class="kg-bt__chu" lang="zh">德嚴智</b>', 'Giải mã Đức Nghiêm Trí', 'Đức làm gốc, Nghiêm để tự rèn, Trí để soi đường.'),
+          ('y-nghia-logo.html', _HOA, 'Ý nghĩa logo hoa hướng dương', 'Hướng về ánh sáng, vươn lên từ sự sống, lan tỏa điều lành.'),
+          ('hanh-trinh.html', bt('con-duong', 'bt'), 'Hành trình của tôi', 'Câu chuyện của Nguyễn Quý Nhơn trên con đường chăm sóc sức khỏe.')]
+
+
+def the_bt(ds):
+    """Thẻ lối vào có biểu tượng (Không gian, Thông điệp đẹp): ds = [(href, biểu tượng, tên, một dòng)]."""
+    return '<div class="kg-cua__luoi kg-bt">' + ''.join(
+        f'<a class="kg-cua__the hien-dan" href="{h}"><span class="kg-bt__ic" aria-hidden="true">{ic}</span><b>{t}</b><span>{m}</span></a>' for h, ic, t, m in ds) + '</div>'
+
+
+KG_CHINH_KHOI = f'''<section class="muc kg-cua kg-chinh" id="khong-gian-chinh"><div class="khung">
+  {tieu_muc('·', 'Không gian', 'Bốn cánh cửa trở về', 'Hơi thở, tám cổng Yoga, ngọn đèn Minh Tâm và những thông điệp đẹp.', lop='chu-vua', sen=False)}
+  {the_bt(KG_CHINH)}
+</div></section>'''
+
+# Thông điệp đẹp (Thầy 10/12/2026): nhóm ba bài Giải mã Đức Nghiêm Trí, Ý nghĩa logo hoa hướng dương, Hành trình của tôi.
+thong_diep = f'''
+{chuong_dau('·', 'Không gian', 'Thông điệp đẹp', 'Những điều tôi muốn gửi gắm', 'qua một pháp danh, một biểu tượng và một hành trình.')}
+<section class="muc kg-cua" style="padding-top:clamp(24px,3vw,40px)"><div class="khung">
+  {the_bt(TD_DEP)}
+</div></section>
+'''
 
 
 KG_CUA_KHOI = loi_nhanh('KG', 'Về Quý Nhơn', 'Tìm hiểu thêm', 'Câu chuyện, triết lý và những điều Quý Nhơn giữ gìn.', [(h, t, m, '') for h, t, m in KG_CUA])
@@ -3047,12 +3072,7 @@ tinh_thuc = f'''
     them='<p class="bia-tranh__dan">Bốn cánh cửa cho người đọc và học viên trên con đường chăm sóc chính mình.</p>'
          + so_do_vong('Tỉnh thức', [(h, ic, t, m) for (t, m, h), ic in zip(CUA_TT, CUA_BT)], 'so-do--bon', mui_ten=True, nhan='Một vòng thực hành mỗi ngày')
          + '<p class="bia-tranh__ghi"><b>Hiểu → Ngộ → Hành → Thức</b> là một vòng thực hành trong đời sống hằng ngày. Đây không phải cấp bậc giác ngộ hay một trạng thái tâm linh đặc biệt.</p>')}
-{duong_tt('', 'tq')}
-<section class="muc kg-cc" id="cau-chuyen-cua-toi" aria-labelledby="kg-cc-ten"><div class="khung tt-doc">
-  {tieu_muc('★', 'Hành trình', 'Câu chuyện của tôi', 'Hành trình của Nguyễn Quý Nhơn.', lop='chu-vua', sen=False)}
-  <blockquote class="kg-cc__trich hien-dan">Bác sĩ tốt nhất trước hết là chính mình.</blockquote>
-  <div class="nhom-nut hien-dan" style="justify-content:center"><a class="nut" href="hanh-trinh.html">Đọc hành trình của tôi →</a></div>
-</div></section>
+{KG_CHINH_KHOI}
 <section class="muc tt-phan" id="la-gi"><div class="khung">
   {tieu_muc('01', 'Sức khỏe tỉnh thức', 'Sức khỏe tỉnh thức là gì?', lop='chu-vua', sen=False)}
   <div class="tt-doc hien-dan">
@@ -4886,6 +4906,7 @@ PAGES = [
     (DH_TEN, DH_TIEU_DE + ' · Đức Nghiêm Trí', 'Đồng hồ sinh học tạng phủ theo Tý Ngọ lưu chú của Y học cổ truyền: 12 khung giờ, vì sao giấc ngủ ban đêm quan trọng, sáu nguyên tắc dưỡng sinh và lịch sinh hoạt một ngày.', dong_ho_trang, '../'),
     (GM_TEN, 'Giải mã Đức Nghiêm Trí · Đức – Nghiêm – Trí · Sức khỏe tỉnh thức Việt', 'Ý nghĩa pháp danh Đức Nghiêm Trí: Đức là gốc con người, Nghiêm là kỷ luật thanh tịnh, Trí là trí tuệ. Ba giá trị cần thực hành mỗi ngày.', giai_ma, ''),
     ('index.html', 'Đức Nghiêm Trí · Sức khỏe tỉnh thức Việt', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí): hơn 7 năm thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', home, ''),
+    ('thong-diep.html', 'Thông điệp đẹp · Đức Nghiêm Trí', 'Giải mã pháp danh Đức Nghiêm Trí, ý nghĩa logo hoa hướng dương và hành trình của Nguyễn Quý Nhơn.', thong_diep, ''),
     ('ve-nha.html', 'Về nhà · Đức Nghiêm Trí', 'Tám cánh cổng quay về ngôi nhà thân xác này: Bát chi Yoga, một phút thở và năm câu tự soi.', ve_nha, ''),
     ('tinh-thuc.html', 'Sức khỏe tỉnh thức · Tự chăm sóc sức khỏe · Đức Nghiêm Trí', 'Sức khỏe tỉnh thức là gì và bắt đầu từ đâu: hiểu mình, chăm sóc sức khỏe chủ động bằng những việc nhỏ mỗi ngày, học có hệ thống cùng Quý Nhơn.', tinh_thuc, ''),
     ('tinh-thuc/triet-ly.html', 'Triết lý Sức khỏe Tỉnh thức Việt · Đức Nghiêm Trí', 'Ba lời nhắc Hiểu mình, Biết chăm sóc, Sống tỉnh thức và bốn trụ cột: tâm tỉnh thức, vận động dưỡng sinh, ăn uống cân bằng, chăm sóc Y học cổ truyền.', triet_ly, '../'),
