@@ -732,15 +732,45 @@ document.querySelectorAll('[data-chon-ct]').forEach((a) => a.addEventListener('c
   if (o) o.value = a.dataset.chonCt;
 }));
 
-// Thành viên: chạm danh xưng trên tranh/trang chủ thì mở thẻ quyền lợi; "Tôi mong muốn trở thành…" chọn sẵn trong đơn
+// Thành viên · thẻ danh xưng (Thầy 11/12/2026): kiểu flashcard. Bấm nút mở thẻ; bấm lại thì đóng; bấm nút khác thì thẻ cũ đóng;
+// cuộn ra khỏi thẻ hoặc rời trang thì tự đóng. Ô trên tranh và liên kết #so-duyen… từ trang chủ cũng mở đúng thẻ.
 {
-  const moDx = () => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    const t = id && document.getElementById(id);
-    const d = t && t.classList.contains('dx-the') && t.querySelector('details');
-    if (d) d.open = true;
-  };
-  moDx(); window.addEventListener('hashchange', moDx);
+  const nuts = [...document.querySelectorAll('[data-dx]')];
+  const thes = [...document.querySelectorAll('[data-dx-the]')];
+  if (thes.length) {
+    let dangMo = null, daThay = false;
+    const dong = () => {
+      thes.forEach((t) => { t.hidden = true; t.classList.remove('mo'); });
+      nuts.forEach((n) => { n.setAttribute('aria-expanded', 'false'); n.classList.remove('dang'); });
+      dangMo = null; daThay = false;
+    };
+    const mo = (id, cuon) => {
+      const t = document.getElementById(id); if (!t) return;
+      if (dangMo === id) return dong();
+      dong(); dangMo = id;
+      const n = nuts.find((x) => x.dataset.dx === id);
+      if (n) { n.after(t); n.setAttribute('aria-expanded', 'true'); n.classList.add('dang'); } // thẻ mở ngay dưới hàng nút vừa bấm
+      t.hidden = false; requestAnimationFrame(() => t.classList.add('mo'));
+      if (cuon) setTimeout(() => t.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30);
+    };
+    dong();
+    nuts.forEach((n) => n.addEventListener('click', () => mo(n.dataset.dx, matchMedia('(max-width:760px)').matches)));
+    document.querySelectorAll('[data-dx-dong]').forEach((b) => b.addEventListener('click', () => { const n = nuts.find((x) => x.dataset.dx === dangMo); dong(); if (n) n.focus(); }));
+    const theoHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (thes.some((t) => t.id === id) && dangMo !== id) mo(id, true); };
+    theoHash(); window.addEventListener('hashchange', theoHash);
+    document.querySelectorAll('.bia-tranh__o[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href').slice(1); if (!thes.some((t) => t.id === id)) return;
+      e.preventDefault(); if (dangMo !== id) mo(id, true); else document.getElementById(id).scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }));
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((ds) => ds.forEach((d) => {
+        if (d.target.id !== dangMo) return;
+        if (d.isIntersecting) daThay = true; else if (daThay) dong();
+      }));
+      thes.forEach((t) => io.observe(t));
+    }
+    window.addEventListener('pagehide', dong);
+  }
   document.querySelectorAll('[data-chon-dx]').forEach((a) => a.addEventListener('click', () => {
     const o = document.querySelector(`#form-dang-ky input[name="Danh xưng mong muốn"][value="${a.dataset.chonDx}"]`);
     if (o) o.checked = true;
