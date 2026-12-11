@@ -1904,6 +1904,34 @@ LM_HM_O = [('hanh-trinh.html', 'Nguyễn Quý Nhơn · Đọc hành trình của
 LM_HM_BIA = bia_tranh('hieu-minh', 'Tranh Lời mở: Nguyễn Quý Nhơn, pháp danh Đức Nghiêm Trí, áo blouse trắng giữa núi rừng lúc bình minh. Qua hơn bảy năm học tập và thực hành Y học cổ truyền, Yoga trị liệu cùng các phương pháp chăm sóc sức khỏe tự nhiên, đồng hành cùng hơn 1.000 người, tôi nhận ra rằng: sức khỏe bền vững bắt đầu từ sự hiểu biết và ý thức chăm sóc chính mình. Ba thẻ: Hiểu mình (hiểu cơ thể, cảm xúc, thói quen và những nhu cầu thật sự của bản thân), Biết chăm sóc (có kiến thức và phương pháp phù hợp để chủ động chăm sóc sức khỏe), Sống tỉnh thức (biết sống chậm lại, lắng nghe, cân bằng và có trách nhiệm với sức khỏe, cuộc sống)',
                       'Lời mở · Hiểu mình · Biết chăm sóc · Sống tỉnh thức', vung=LM_HM_O, the='h2', ma='loi-mo-tieu-de', lop='lm-hm-bia', ca_tranh=True)
 
+# Thầy 11/12/2026: "không cần giữ nguyên tranh, chuyển hóa thành một trang đẹp hơn". Khối Lời mở dựng bằng HTML,
+# ảnh cắt từ tranh cũ (anh-goc/bia/cat_loi_mo.py → assets/img/loi-mo/). Tranh LM_HM_BIA để dành, không dùng.
+LM_THE = [('ve-nha.html', 'hieu-minh', 'Hiểu mình', 'Hiểu cơ thể, cảm xúc, thói quen và những nhu cầu thật sự của bản thân.', 'Về nhà · thở và tự soi'),
+          ('phap-lanh.html', 'cham-soc', 'Biết chăm sóc', 'Có kiến thức và phương pháp phù hợp để chủ động chăm sóc sức khỏe.', 'Thế giới Pháp Lành'),
+          ('tinh-thuc/mot-ngay.html', 'tinh-thuc', 'Sống tỉnh thức', 'Biết sống chậm lại, lắng nghe, cân bằng và có trách nhiệm với sức khỏe, cuộc sống.', 'Một ngày tỉnh thức')]
+
+
+def _lm_anh(ten, alt, lop, w, h):
+    return (f'<picture><source type="image/webp" srcset="assets/img/loi-mo/{ten}.webp">'
+            f'<img class="{lop}" src="assets/img/loi-mo/{ten}.jpg" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async"></picture>')
+
+
+LM_KHOI = f'''<div class="lm2">
+  <div class="lm2__troi" aria-hidden="true">{_lm_anh('binh-minh', '', 'lm2__troi-anh', 269, 240)}</div>
+  <h2 class="lm2__ten" id="loi-mo-tieu-de"><span>Hiểu mình <i>·</i> Biết chăm sóc</span><em>Sống tỉnh thức</em></h2>
+  <span class="lm2__luot" aria-hidden="true"></span>
+  <div class="lm2__gioi hien-dan">
+    <a class="lm2__chan" href="hanh-trinh.html" aria-label="Nguyễn Quý Nhơn · Đọc hành trình của tôi">{_lm_anh('chan-dung', 'Nguyễn Quý Nhơn, pháp danh Đức Nghiêm Trí, áo blouse trắng giữa núi rừng', 'lm2__chan-anh', 568, 880)}<span class="lm2__chan-ten">Nguyễn Quý Nhơn<small>Đọc hành trình của tôi →</small></span></a>
+    <div class="lm2__loi">
+      <p>Tôi là <b>Nguyễn Quý Nhơn</b>, pháp danh <b>Đức Nghiêm Trí</b>. Qua hơn bảy năm học tập và thực hành <b>Y học cổ truyền</b>, <b>Yoga trị liệu</b> cùng các phương pháp <b>chăm sóc sức khỏe</b> tự nhiên, đồng hành cùng hơn 1.000 người, tôi nhận ra rằng:</p>
+      <p class="lm2__nhan">sức khỏe bền vững bắt đầu từ sự hiểu biết và ý thức chăm sóc chính mình.</p>
+    </div>
+  </div>
+  <p class="lm2__goi"><span aria-hidden="true">✦</span> Chạm vào một trong ba thẻ để tìm hiểu chi tiết <span aria-hidden="true">✦</span></p>
+  <ul class="lm2__the">{''.join(f"""<li class="hien-dan"><a href="{h}"><span class="lm2__vong">{_lm_anh(a, '', 'lm2__vong-anh', 360, 360)}</span><b>{t}</b><span class="lm2__mo">{m}</span><span class="lm2__toi">{toi} →</span></a></li>""" for h, a, t, m, toi in LM_THE)}</ul>
+  <p class="lm2__cau hien-dan"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Zm0 0 7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Sức khỏe bền vững bắt đầu từ sự hiểu biết và ý thức chăm sóc chính mình.</span></p>
+</div>'''
+
 # Tranh "Lời Nguyện" (Thầy gửi 06/12/2026): thay khối ảnh Thầy ngồi + tên + đoạn "Tôi xây dựng không gian này…" ở Lời mở.
 # Hai logo sen nhỏ trên tranh đã đổi sang hoa hướng dương (anh-goc/bia/dan_logo_loi_nguyen.py).
 LN_BIA = bia_tranh('loi-nguyen', 'Tranh Lời Nguyện · Đức Nghiêm Trí: Con xin thành tâm dâng trọn vẹn những học tập, thực hành và mọi pháp lành này cúng dường lên Tam Bảo, nguyện cho trí tuệ được khai sáng, thân tâm được an lành, và tất cả chúng sinh cùng tìm thấy con đường sống khỏe, tỉnh thức và an vui. Hoa sen sáng trên mặt hồ, lư hương và đèn lồng đá dưới tán bồ đề.',
@@ -2050,8 +2078,7 @@ home = f'''
 {THAP_DEN}
 
 <section class="muc hoa-van loi-mo-tranh" id="loi-mo" aria-labelledby="loi-mo-tieu-de">
-  {LM_HM_BIA}
-  <p class="lm-goi"><span aria-hidden="true">✦</span> Chạm vào một trong ba thẻ <b>Hiểu mình · Biết chăm sóc · Sống tỉnh thức</b> để tìm hiểu chi tiết <span aria-hidden="true">✦</span></p>
+  {LM_KHOI}
   {LN_BIA}
   <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Nguyễn Quý Nhơn","alternateName":"Đức Nghiêm Trí","description":"Người thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.","knowsAbout":["Y học cổ truyền","Yoga trị liệu","Chăm sóc sức khỏe tự nhiên","Dưỡng sinh","Thiền"],"telephone":"+84915472315","address":{{"@type":"PostalAddress","streetAddress":"5/5/3 Lê Lợi, P. Cẩm Thành","addressLocality":"Quảng Ngãi","addressCountry":"VN"}}}}</script>
 </section>
