@@ -556,6 +556,20 @@ def nut_ve_lai(ten, goc):
     return f'<a class="dau-ve" href="/{cha(DUONG[ten])}" data-tro-lai aria-label="Trở lại trang trước"><span aria-hidden="true">←</span> Trở lại</a>'
 
 
+# Nhịp Tre (Thầy duyệt 11/12/2026): hai chế độ thị giác. Night = không gian tĩnh tại; Ivory = không gian tri thức (đọc dài).
+# Ivory: khu Sức khỏe, khu Học viện và các bài đọc dài ở Không gian / Thực hành. Còn lại Night. Đầu trang, chân trang luôn Night.
+IVORY_KHU = ('y-dao.html', 'thuc-hanh.html')
+IVORY_TRANG = {'hanh-trinh.html', 'giai-ma.html', 'y-nghia-logo.html', 'tinh-thuc/triet-ly.html', 'tinh-thuc/loi-cam-ket.html',
+               'chung-nhan.html'}
+IVORY_BO = {'dat-lich.html'}  # trang có công cụ riêng, giữ Night
+
+
+def lop_body(ten):
+    lop = ['pl-trang'] if ten.startswith('phap-lanh') else ['pl-trang', 'hv-trang'] if ten == 'thuc-hanh.html' else []
+    lop.append('ivory' if ten not in IVORY_BO and (ten in IVORY_TRANG or khu_cua(ten) in IVORY_KHU) else 'night')
+    return ' '.join(lop)
+
+
 def khu_cua(ten):
     """Mục menu chính chứa trang này (để tô sáng)."""
     d = DUONG.get(ten, '')
@@ -649,7 +663,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
 {FONTS}
 <link rel="stylesheet" href="{goc}assets/style.css">{LN_CSS if ten in LN_TEN else ''}
 </head>
-<body{' class="pl-trang"' if ten.startswith('phap-lanh') else ' class="pl-trang hv-trang"' if ten == 'thuc-hanh.html' else ''}>
+<body class="{lop_body(ten)}">
 <header class="dau luon-nen">
   <div class="khung">
     {nut_ve_lai(ten, goc) or f'''<a class="thuonghieu" href="{goc}index.html" aria-label="Đức Nghiêm Trí, về trang chủ">
@@ -2107,7 +2121,7 @@ def _nt_anh(ten, alt):
 home = f"""
 <div class="nt">
 <section class="nt-hero" aria-labelledby="nt-tieu-de"><div class="khung">
-  <div class="nt-hero__anh"><img src="assets/img/rung-tre-tam.svg" alt="Rừng tre trong sương sớm" width="800" height="1000" fetchpriority="high"></div>
+  <div class="nt-hero__anh"><picture><source media="(min-width:900px)" type="image/webp" srcset="assets/img/rung-tre-sang-640.webp 640w, assets/img/rung-tre-sang-960.webp 960w" sizes="(min-width:1280px) 540px, 44vw"><source type="image/webp" srcset="assets/img/rung-tre-sang-dt-600.webp 600w, assets/img/rung-tre-sang-dt-900.webp 900w" sizes="calc(100vw - 40px)"><img src="assets/img/rung-tre-sang-960.jpg" alt="Lối mòn giữa rừng tre trong sương sớm, nắng xuyên qua tán lá" width="960" height="1200" fetchpriority="high" decoding="async"></picture></div>
   <div class="nt-hero__chu">
     <p class="nt-mat">Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt</p>
     <h1 id="nt-tieu-de">Trở về với<br>chính mình</h1>
