@@ -3016,11 +3016,11 @@ h1.cong-trang__nhan{font-family:inherit;font-weight:500;font-size:13px;line-heig
 .tinh-than h2{text-align:center;margin:0 0 6px}
 .tinh-than .nghieng{text-align:center;margin:0 0 22px}
 .tinh-than__ket{text-align:center;color:var(--vang);margin-top:22px}
-.cong-vao--6,.cong-vao--7{display:flex;flex-wrap:wrap;justify-content:center;max-width:1200px;gap:clamp(14px,1.8vw,24px)}
-.cong-vao--6>.cong-vao__o,.cong-vao--7>.cong-vao__o{flex:0 1 calc(25% - 18px);min-width:200px}
-.cong-vao--6 .cong-vao__chu b,.cong-vao--7 .cong-vao__chu b{font-size:clamp(20px,1.8vw,25px)}
-@media(max-width:1080px) and (min-width:721px){.cong-vao--6>.cong-vao__o,.cong-vao--7>.cong-vao__o{flex-basis:calc(33.3% - 18px)}}
-@media(max-width:720px){.cong-vao--6,.cong-vao--7{flex-direction:column;max-width:420px;align-items:stretch}.cong-vao--6>.cong-vao__o,.cong-vao--7>.cong-vao__o{flex:none;min-width:0}}
+.cong-vao--6,.cong-vao--7,.cong-vao--8{display:flex;flex-wrap:wrap;justify-content:center;max-width:1200px;gap:clamp(14px,1.8vw,24px)}
+.cong-vao--6>.cong-vao__o,.cong-vao--7>.cong-vao__o,.cong-vao--8>.cong-vao__o{flex:0 1 calc(25% - 18px);min-width:200px}
+.cong-vao--6 .cong-vao__chu b,.cong-vao--7 .cong-vao__chu b,.cong-vao--8 .cong-vao__chu b{font-size:clamp(20px,1.8vw,25px)}
+@media(max-width:1080px) and (min-width:721px){.cong-vao--6>.cong-vao__o,.cong-vao--7>.cong-vao__o,.cong-vao--8>.cong-vao__o{flex-basis:calc(33.3% - 18px)}}
+@media(max-width:720px){.cong-vao--6,.cong-vao--7,.cong-vao--8{flex-direction:column;max-width:420px;align-items:stretch}.cong-vao--6>.cong-vao__o,.cong-vao--7>.cong-vao__o,.cong-vao--8>.cong-vao__o{flex:none;min-width:0}}
 
 /* =========================================================
    NHỊP TRE · TRANG CHỦ (Thầy duyệt 11/12/2026). Bản thiết kế gốc: thiet-ke-ux/.

@@ -2,12 +2,14 @@
 // - /api/luot-xem: đếm lượt truy cập (số thật, lưu trong Durable Object của Cloudflare)
 // - /api/cong-dong/*: bài Cộng đồng, ảnh, đăng ký tham gia, trang quản trị (Durable Object "CongDong")
 // - /api/phap-lanh/*: Pháp Lành (Durable Object "PhapLanh"); quản trị dùng chung đăng nhập của /quan-tri/
+// - /api/asana/*: 84 Asana Yoga (Durable Object "Asana"): sửa hồ sơ, ảnh, xuất JSON; dùng chung đăng nhập /quan-tri/
 // - /phap-lanh/phap/<MÃ>/: trang một pháp đã đăng, worker điền nội dung vào khuôn
 // - /cong-dong/bai?id=N: trang một bài, điền sẵn tiêu đề và ảnh để chia sẻ Zalo/Facebook đẹp
 // - Mọi đường dẫn khác: trả các trang tĩnh trong thư mục site/
 import { CongDong } from './cong-dong.js';
 import { PhapLanh, veTrangPhap } from './phap-lanh.js';
-export { CongDong, PhapLanh };
+import { Asana } from './asana.js';
+export { CongDong, PhapLanh, Asana };
 
 export class LuotXem {
   constructor(ctx) { this.ctx = ctx; }
@@ -48,6 +50,19 @@ async function apiPhapLanh(req, env, url) {
     }
   }
   return phapLanh(env).fetch(new Request(req, { headers: dau }));
+}
+
+// 84 Asana: ảnh công khai đọc thẳng; phần quản trị phải đăng nhập (không tin đầu x-* do trình duyệt gửi)
+async function apiAsana(req, env, url) {
+  const kho = env.ASANA.get(env.ASANA.idFromName('84-asana'));
+  const dau = new Headers(req.headers);
+  for (const k of ['x-tk', 'x-ten', 'x-quyen']) dau.delete(k);
+  if (url.pathname.startsWith('/api/asana/qt/')) {
+    const nguoi = await nguoiQuanTri(req, env, url);
+    if (!nguoi) return Response.json({ loi: 'Xin đăng nhập lại.' }, { status: 401 });
+    dau.set('x-tk', nguoi.tk); dau.set('x-quyen', (nguoi.quyen || []).join(','));
+  }
+  return kho.fetch(new Request(req, { headers: dau }));
 }
 
 class XoaThe { element(el) { el.remove(); } }
@@ -140,6 +155,7 @@ export default {
       return congDong(env).fetch(new Request(req, { headers: dau }));
     }
     if (url.pathname.startsWith('/api/phap-lanh/')) return apiPhapLanh(req, env, url);
+    if (url.pathname.startsWith('/api/asana/')) return apiAsana(req, env, url);
     const mp = url.pathname.match(/^\/phap-lanh\/phap\/([A-Za-z]\d{2})\/?$/);
     if (mp && req.method === 'GET') {
       if (!url.pathname.endsWith('/')) return Response.redirect(`${url.origin}${url.pathname}/`, 301);

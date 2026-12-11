@@ -12,8 +12,8 @@ export const LOAI = ['Thông báo', 'Học tập', 'Giao lưu', 'Tu tập', 'Ngo
 //   pl_soan:   soạn nháp Pháp Lành, gửi Thầy duyệt (chỉ Thầy đăng pháp)
 export const TAI_KHOAN = {
   'thay': { ten: 'Quý Nhơn', bien: 'MK_THAY', quyen: ['*'] },
-  'tro-ly-1': { ten: 'Trợ lý 1', bien: 'MK_TRO_LY_1', quyen: ['cong_dong', 'pl_soan'] },
-  'tro-ly-2': { ten: 'Trợ lý 2', bien: 'MK_TRO_LY_2', quyen: ['cong_dong', 'pl_soan'] },
+  'tro-ly-1': { ten: 'Trợ lý 1', bien: 'MK_TRO_LY_1', quyen: ['cong_dong', 'pl_soan', 'asana_soan'] },
+  'tro-ly-2': { ten: 'Trợ lý 2', bien: 'MK_TRO_LY_2', quyen: ['cong_dong', 'pl_soan', 'asana_soan'] },
 };
 export const coQuyen = (tk, q) => !!TAI_KHOAN[tk] && (TAI_KHOAN[tk].quyen.includes('*') || TAI_KHOAN[tk].quyen.includes(q));
 const NGAY_PHIEN = 30;

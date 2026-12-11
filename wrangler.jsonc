@@ -6,11 +6,13 @@
   "durable_objects": { "bindings": [
     { "name": "LUOT_XEM", "class_name": "LuotXem" },
     { "name": "CONG_DONG", "class_name": "CongDong" },
-    { "name": "PHAP_LANH", "class_name": "PhapLanh" }
+    { "name": "PHAP_LANH", "class_name": "PhapLanh" },
+    { "name": "ASANA", "class_name": "Asana" }
   ] },
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["LuotXem"] },
     { "tag": "v2", "new_sqlite_classes": ["CongDong"] },
-    { "tag": "v3", "new_sqlite_classes": ["PhapLanh"] }
+    { "tag": "v3", "new_sqlite_classes": ["PhapLanh"] },
+    { "tag": "v4", "new_sqlite_classes": ["Asana"] }
   ]
 }
