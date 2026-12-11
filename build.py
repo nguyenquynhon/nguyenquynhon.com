@@ -622,7 +622,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
     url = f"{WEB}/{d}"
     than = dien_alt(than)
     khu = khu_cua(ten)
-    menu = ''.join(f'<li><a href="{goc}{h}"{" aria-current=page" if h == khu else ""}>{t}<small>{MENU_PHU[h]}</small></a></li>' for h, t in MENU)
+    menu = ''.join(f'<li><a href="{goc}{h}"{" aria-current=page" if h == khu else ""}>{t}</a></li>' for h, t in MENU)  # Thầy 11/12/2026: bỏ dòng chữ nhỏ dưới tên menu (MENU_PHU để dành)
     kham_pha = ''.join(f'<li><a href="{goc}{h}">{t} <i>↗</i></a></li>' for h, t in KHAM_PHA)
     return doi_link(f'''<!doctype html>
 <html lang="vi">
