@@ -2127,11 +2127,11 @@ def _nt_ic(k):
 NT_CAN = [('dau', 'Đau mỏi', 'đau mỏi'), ('ngu', 'Giấc ngủ', 'ngủ'), ('tho', 'Hơi thở', 'thở'),
           ('tam', 'Cảm xúc', 'cảm xúc'), ('an', 'Dinh dưỡng', 'ăn'), ('van', 'Vận động', 'vận động')]
 NT_CUA = [('tinh-thuc.html', 'nt/hieu-minh', 'Hiểu mình', 'Nhận biết thân, tâm và cảm xúc đang có mặt.', 'Người áo ngà ngồi thiền trên hiên tre, nhìn ra bình minh'),
-          ('y-dao.html', 'nt/biet-cham-soc', 'Biết chăm sóc', 'Chọn việc phù hợp để chăm sóc sức khỏe.', 'Ngâm chân nước gừng ấm trong chậu gỗ, bên cạnh gừng và sả'),
-          ('phap-lanh.html', 'thu-vien', 'Sống tỉnh thức', 'Nhận biết trong từng hơi thở, lời nói, việc làm.', 'Chén trà và tấm thảm tập bên hiên')]
-NT_NGAY = [('#', 'mt-biet-on', 'Một phút tĩnh tâm', 'Dừng lại và nhận biết chính mình.', ' data-mo-tho'),
-           ('tinh-thuc/mot-ngay.html', 'phap-lanh', 'Một ngày tỉnh thức', 'Việc nhỏ cho sáng, trưa, chiều, tối.', ''),
-           ('phap-lanh/108-loi-nguyen.html', 'minh-tam', 'Một Nguyện lành', 'Một câu nguyện để mang theo trong ngày.', '')]
+          ('phap-lanh/tim.html', 'nt/biet-cham-soc', 'Biết chăm sóc', 'Chọn việc phù hợp để chăm sóc sức khỏe.', 'Ngâm chân nước gừng ấm trong chậu gỗ, bên cạnh gừng và sả'),
+          ('tinh-thuc/mot-ngay.html', 'nt/song-tinh-thuc', 'Sống tỉnh thức', 'Nhận biết trong từng hơi thở, lời nói, việc làm.', 'Rót trà vào chén gốm trên bàn gỗ, nắng in bóng lá tre')]
+NT_NGAY = [('#', 'nt/ngay-hoi-tho', 'Một phút tĩnh tâm', 'Dừng lại và nhận biết chính mình.', ' data-mo-tho'),
+           ('tinh-thuc/mot-ngay.html', 'nt/ngay-suong-tre', 'Một ngày tỉnh thức', 'Việc nhỏ cho sáng, trưa, chiều, tối.', ''),
+           ('phap-lanh/108-loi-nguyen.html', 'nt/ngay-sen', 'Một Nguyện lành', 'Một câu nguyện để mang theo trong ngày.', '')]
 NT_KHU = [('tinh-thuc.html', 'hanh-trinh', 'Không gian', 'Hiểu mình, triết lý, Minh Tâm'),
           ('phap-lanh.html', 'phap-lanh', 'Thực hành', 'Pháp lành, Nguyện lành, Huyệt lành'),
           ('y-dao.html', 'cham-soc', 'Sức khỏe', 'Chăm sóc, dưỡng sinh, sản phẩm'),
@@ -2139,6 +2139,9 @@ NT_KHU = [('tinh-thuc.html', 'hanh-trinh', 'Không gian', 'Hiểu mình, triết
           ('dong-hanh.html', 'nhat-ky', 'Cộng đồng', 'Sinh hoạt, nhật ký, phụng sự')]
 
 def _nt_anh(ten, alt):
+    if ten.startswith('nt/ngay-'):  # ảnh vuông nhỏ (A05)
+        return (f'<img src="assets/img/{ten}-480.jpg" srcset="assets/img/{ten}-240.webp 240w, assets/img/{ten}-480.webp 480w" '
+                f'sizes="120px" alt="{alt}" loading="lazy" decoding="async">')
     if ten.startswith('nt/'):  # ảnh Thầy gửi theo danh sách A01–A15 (11/12/2026)
         return (f'<img src="assets/img/{ten}-800.jpg" srcset="assets/img/{ten}-480.webp 480w, assets/img/{ten}-800.webp 800w" '
                 f'sizes="(min-width:900px) 360px, 90vw" alt="{alt}" loading="lazy" decoding="async">')
