@@ -648,8 +648,20 @@ def an_anh_thay(html):
 GIU_ANH_THAY = {'thuc-hanh.html', 'yoga-tri-lieu-100h.html', 'xoa-bop-bam-huyet.html'}
 
 
+def logo_theo_nen(html, ten):
+    """Thầy 11/12/2026: trên nền tối logo trắng; trang nền trắng/ngà (Ivory) dùng logo màu xanh gốc trong phần thân."""
+    if 'ivory' not in lop_body(ten).split() or '<main>' not in html:
+        return html
+    dau, _, con = html.partition('<main>')
+    than, _, cuoi = con.partition('</main>')
+    than = than.replace('assets/logo-tre-96.png', 'assets/logo-tre-xanh-96.png').replace('assets/logo-tre-160.png', 'assets/logo-tre-xanh-160.png')
+    # khối nền tối nằm trong trang ngà (dải chương, tâm sơ đồ hs, bìa sách) giữ logo trắng
+    than = re.sub(r'(class="(?:chuong__hoa|hs__tam|bia-sach)"[^>]*>(?:(?!</(?:span|div)>).)*?)logo-tre-xanh-', r'\1logo-tre-', than, flags=re.S)
+    return dau + '<main>' + than + '</main>' + cuoi
+
+
 def trang(*a, **k):
-    html = _trang(*a, **k)
+    html = logo_theo_nen(_trang(*a, **k), a[0])
     if '<!--TIN_MOI-->' in html:
         html = html.replace('<!--TIN_MOI-->', doi_link(tin_moi(), a[0]))
     return html if a[0] in GIU_ANH_THAY else an_anh_thay(html)
