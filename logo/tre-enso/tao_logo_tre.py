@@ -46,6 +46,7 @@ sang.resize((512, 512), Image.LANCZOS).save(G + 'logo-tre-nen-sang-512.png', opt
 toi.resize((512, 512), Image.LANCZOS).save(G + 'logo-tre-512.png', optimize=True)
 xanh_sang.resize((512, 512), Image.LANCZOS).save(G + 'logo-tre-xanh-sang-512.png', optimize=True)
 for z in (160, 96):
+    sang.resize((z, z), Image.LANCZOS).save(f'{A}logo-tre-xanh-{z}.png', optimize=True)  # nền trắng/ngà (Thầy 11/12)
     toi.resize((z, z), Image.LANCZOS).save(f'{A}logo-tre-{z}.png', optimize=True)
 toi.resize((420, 420), Image.LANCZOS).save(f'{A}logo-tre-420.webp', quality=88, method=6)
 # đơn sắc trắng (nền tối)
