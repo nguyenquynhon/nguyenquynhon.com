@@ -18,3 +18,10 @@ for ten, f, c in O:
     im.save(f'{G}cong-kg/{ten}.webp', quality=82)
     im.save(f'{G}cong-kg/{ten}.jpg', quality=84)
     print(ten, im.size)
+
+# Menu Sức khỏe (11/12/2026): cổng Sản phẩm = chai Cốt Lạc Dưỡng Sinh.
+for ten, f, c in [('san-pham', 'cot-lac-duong-sinh.jpg', (150, 30, 585, 760))]:
+    im = Image.open(G + f).convert('RGB').crop(c)
+    im.save(f'{G}cong-kg/{ten}.webp', quality=82)
+    im.save(f'{G}cong-kg/{ten}.jpg', quality=84)
+    print(ten, im.size)

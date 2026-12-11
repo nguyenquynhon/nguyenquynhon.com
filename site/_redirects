@@ -43,8 +43,8 @@
 /pl-phap /phap-lanh/phap-lanh-tu-tap/ 301
 /hv-online.html /hoc-vien/khoa-hoc-online/ 301
 /hv-online /hoc-vien/khoa-hoc-online/ 301
-/hv-sach.html /hoc-vien/sach-va-san-pham/ 301
-/hv-sach /hoc-vien/sach-va-san-pham/ 301
+/hv-sach.html /hoc-vien/sach-va-tai-lieu/ 301
+/hv-sach /hoc-vien/sach-va-tai-lieu/ 301
 /hv-dang-ky.html /hoc-vien/dang-ky-hoc/ 301
 /hv-dang-ky /hoc-vien/dang-ky-hoc/ 301
 /cd-nhat-ky.html /cong-dong/nhat-ky/ 301
@@ -53,6 +53,16 @@
 /nyd-gt /nhan-y-dao/triet-ly-nhan-y-dao/ 301
 /nyd-tam.html /nhan-y-dao/thu-muc-tam/ 301
 /nyd-tam /nhan-y-dao/thu-muc-tam/ 301
+/sk-cham-soc.html /nhan-y-dao/cham-soc/ 301
+/sk-cham-soc /nhan-y-dao/cham-soc/ 301
+/sk-duong-sinh.html /nhan-y-dao/duong-sinh/ 301
+/sk-duong-sinh /nhan-y-dao/duong-sinh/ 301
+/sk-san-pham.html /nhan-y-dao/san-pham/ 301
+/sk-san-pham /nhan-y-dao/san-pham/ 301
+/sk-thu-vien.html /nhan-y-dao/thu-vien/ 301
+/sk-thu-vien /nhan-y-dao/thu-vien/ 301
+/sk-thai-doc.html /nhan-y-dao/thai-doc/ 301
+/sk-thai-doc /nhan-y-dao/thai-doc/ 301
 /phap-lanh.html /phap-lanh/ 301
 /phap-lanh /phap-lanh/ 301
 /y-dao.html /nhan-y-dao/ 301
@@ -155,6 +165,8 @@
 /phap-lanh/nhom-sinh-phap /phap-lanh/nhom/sinh-phap/ 301
 /phap-lanh/nhom-dao-phap.html /phap-lanh/nhom/dao-phap/ 301
 /phap-lanh/nhom-dao-phap /phap-lanh/nhom/dao-phap/ 301
+/hoc-vien/sach-va-san-pham/ /hoc-vien/sach-va-tai-lieu/ 301
+/hoc-vien/sach-va-san-pham /hoc-vien/sach-va-tai-lieu/ 301
 /khong-gian/cau-chuyen/ /khong-gian/hanh-trinh/ 301
 /khong-gian/cau-chuyen /khong-gian/hanh-trinh/ 301
 /khong-gian/thong-diep-dep/ /khong-gian/thong-diep-nhan-sinh/ 301
