@@ -2801,3 +2801,21 @@ body.pl-trang .pl-nav a.pl-tab[aria-current=page]{background:var(--vang);border-
 @media(max-width:760px){.tin-moi__ds{grid-template-columns:1fr}.tin-moi__the{flex-direction:row}.tin-moi__anh{flex:0 0 38%;aspect-ratio:auto}.tin-moi__chu strong{font-size:18px}}
 /* Trang cổng (Thầy 11/12/2026): chỉ tên menu nhỏ + khung cổng */
 h1.cong-trang__nhan{font-family:inherit;font-weight:500;font-size:13px;line-height:1.4;margin:0 0 26px}
+/* Thắp đèn Minh Tâm · ba cổng (Thầy 11/12/2026: sinh động, có chiều sâu nội tâm): ánh sáng ấm thở theo nhịp 4–6 (hít 4 giây sáng dần, thở 6 giây lắng xuống) */
+.mt-ba .cong-vao__vom{position:relative}
+.mt-ba .cong-vao__vom::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 70%,rgba(255,214,140,.28),rgba(255,214,140,0) 62%),linear-gradient(to bottom,rgba(7,16,17,0) 55%,rgba(7,16,17,.55));
+  opacity:.35;animation:mt-tho 10s ease-in-out infinite}
+.mt-ba .cong-vao__o:nth-child(2) .cong-vao__vom::after{animation-delay:-3.3s}
+.mt-ba .cong-vao__o:nth-child(3) .cong-vao__vom::after{animation-delay:-6.6s}
+@keyframes mt-tho{0%{opacity:.35}40%{opacity:1}100%{opacity:.35}}
+.mt-ba .cong-vao__vom img{transition:transform 1.2s ease}
+.mt-ba .cong-vao__o:hover .cong-vao__vom img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.mt-ba .cong-vao__vom::after{animation:none;opacity:.6}}
+.mt-ba .cong-vao__o:first-child .cong-vao__vom{background:radial-gradient(ellipse at 50% 45%,#1d3428,#0a1512 75%)}
+.mt-ba .cong-vao__ic .bia__den{position:static;height:96%;width:auto;max-width:none;margin:6% 0 0;color:inherit}
+.mt-ba .bia__hao{opacity:.9;animation:tho-sang 10s ease-in-out infinite}
+.mt-ba .bia__kinh{opacity:.95}
+.mt-ba .bia__lua{opacity:1;animation:lua-lay 2.8s ease-in-out infinite}
+.mt-ba .tien-do{display:none}
+@media (prefers-reduced-motion:reduce){.mt-ba .bia__hao,.mt-ba .bia__lua{animation:none}}

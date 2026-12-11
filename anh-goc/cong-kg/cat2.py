@@ -32,3 +32,11 @@ for ten, f, c in [('thai-doc', 'thanh-loc-gan-duong-ruot.jpg', (0, 548, 340, 720
     im.save(f'{G}cong-kg/{ten}.webp', quality=82)
     im.save(f'{G}cong-kg/{ten}.jpg', quality=84)
     print(ten, im.size)
+
+# Trang Thắp đèn Minh Tâm (Thầy 11/12/2026: ba thẻ sinh động, có chiều sâu): cắt từ tranh Lời Nguyện và tranh 5 bước (không chữ, không thấy mặt).
+                  ('mt-tinh-tam', 'bia/minh-tam-5-buoc.jpg', (480, 585, 730, 905)),
+                  ('mt-biet-on', 'bia/loi-nguyen.jpg', (300, 1010, 780, 1330))]:
+    im = Image.open(G + f).convert('RGB').crop(c)
+    im.save(f'{G}cong-kg/{ten}.webp', quality=82)
+    im.save(f'{G}cong-kg/{ten}.jpg', quality=84)
+    print(ten, im.size)
