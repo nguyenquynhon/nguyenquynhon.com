@@ -1,0 +1,296 @@
+# GÓC THIỀN TẬP · nguyên văn bài Thầy gửi 11/12/2026. build.py đọc file này để sinh trang (cách viết như goc-hieu-minh.txt).
+# Thêm: "Bài thực hành: <tên>" mở phần thực hành có tên riêng; "Lời hướng dẫn thu âm:" mở lời hướng dẫn (đọc khi thu âm).
+# File âm thanh giọng Thầy: site/assets/am-thanh/thien/<tên bài không dấu>.mp3 — có file thì trang tự hiện nút nghe.
+# "Góc nhìn người thực hành" + các đoạn ở CUỐI bài: chỉ thêm khi Thầy gửi chiêm nghiệm thật.
+
+Chủ đề 1: BÀI THIỀN
+Bắt đầu từ sự dừng lại, lắng nghe và nhận biết chính mình.
+
+Bài 01. Thiền không phải là cố gắng làm cho tâm trí không còn suy nghĩ
+Khi mới tìm hiểu về thiền, nhiều người thường nghĩ rằng ngồi thiền là phải làm cho đầu óc trống rỗng, không được suy nghĩ, không được có cảm xúc và phải giữ cho tâm thật yên.
+Vì nghĩ như vậy nên có người vừa ngồi xuống được vài phút đã cảm thấy mình không thể thiền. Trong đầu vẫn có công việc, gia đình, tiền bạc, những chuyện đã xảy ra và cả những việc chưa đến.
+Họ cho rằng mình không có căn cơ hoặc không phù hợp với thiền.
+Thật ra, suy nghĩ xuất hiện là hoạt động tự nhiên của tâm trí. Chúng ta không cần phải chống lại hay tìm cách xua đuổi tất cả những suy nghĩ ấy.
+Điều quan trọng của sự thực tập ban đầu là nhận biết.
+Biết mình đang suy nghĩ. Biết tâm đang nhớ lại chuyện cũ. Biết mình đang lo lắng về ngày mai. Khi nhận ra điều đó, chúng ta nhẹ nhàng đưa sự chú ý trở về với hơi thở hoặc cảm nhận thân thể.
+Cứ như vậy, hết lần này đến lần khác.
+Đừng vội đánh giá buổi thiền của mình tốt hay không tốt. Có ngày tâm tương đối yên, có ngày suy nghĩ xuất hiện liên tục. Điều đó không có nghĩa là chúng ta đã thực hành thất bại.
+Thiền không phải cuộc chiến với tâm trí. Đó là quá trình học cách nhận biết những gì đang diễn ra bên trong mình.
+Thực hành hôm nay
+Hãy dành 5 phút:
+1. Ngồi ở tư thế thoải mái, lưng được nâng đỡ tự nhiên.
+2. Nhẹ nhàng khép mắt hoặc nhìn xuống phía trước.
+3. Nhận biết hơi thở đang đi vào và đi ra.
+4. Khi suy nghĩ xuất hiện, chỉ cần biết mình đang suy nghĩ.
+5. Nhẹ nhàng quay lại với hơi thở.
+Không cần ép tâm phải yên. Không cần mong đợi một trải nghiệm đặc biệt.
+Chỉ cần ngồi xuống, nhận biết và bắt đầu.
+Có khi điều chúng ta cần học đầu tiên không phải là làm được điều gì đó, mà là biết dừng lại.
+
+Bài 02. Ngồi yên để lắng nghe những gì đang diễn ra bên trong
+Trong cuộc sống, chúng ta thường dành rất nhiều thời gian để lắng nghe người khác, giải quyết công việc và đáp ứng những yêu cầu xung quanh.
+Nhưng có bao giờ chúng ta thật sự dành thời gian để lắng nghe chính mình?
+Có thể cơ thể đã mệt nhưng chúng ta vẫn cố làm. Có thể trong lòng đang buồn nhưng vẫn cố tỏ ra bình thường. Có thể tâm trí đang rối bời nhưng chúng ta lại tiếp tục tìm kiếm những việc khác để làm.
+Chúng ta thường rất bận rộn với thế giới bên ngoài mà quên mất những gì đang diễn ra bên trong.
+Ngồi thiền, ở một góc độ rất gần gũi, là dành cho mình một khoảng thời gian để dừng lại và quan sát.
+Không cần phải giải quyết mọi vấn đề trong lúc ngồi. Không cần phải tìm ra câu trả lời cho tất cả những điều đang suy nghĩ.
+Chỉ cần nhận biết cơ thể đang như thế nào, tâm trạng đang ra sao, hơi thở có thoải mái không.
+Có thể chúng ta sẽ nhận ra mình đang mệt. Có thể nhận ra mình đang lo lắng. Cũng có thể chỉ đơn giản là cảm thấy nhẹ nhàng hơn khi không phải vội vàng làm điều gì.
+Điều quan trọng là học cách nhìn nhận những trạng thái ấy mà không lập tức trách móc hay phán xét bản thân.
+Thực hành hôm nay
+Dành khoảng 7–10 phút ngồi yên:
+* Nhận biết tư thế đang ngồi.
+* Cảm nhận hai bàn chân hoặc phần thân đang tiếp xúc với mặt ngồi.
+* Quan sát hơi thở tự nhiên.
+* Nhận biết cảm xúc đang có mặt.
+* Quan sát những suy nghĩ xuất hiện rồi để chúng đi qua.
+Nếu cảm thấy khó chịu khi ngồi lâu, hãy thay đổi tư thế hoặc kết thúc buổi thực hành.
+Đừng cố ngồi thật lâu chỉ để chứng minh mình có thể thiền.
+Một vài phút thực sự có mặt với chính mình còn quý hơn rất nhiều thời gian ngồi mà tâm trí luôn bị cuốn đi nơi khác.
+
+Bài 03. Không cần chờ đến khi cuộc sống bình yên mới bắt đầu thiền
+Có người nói rằng họ muốn thiền nhưng công việc quá nhiều. Có người nói nhà cửa đông người, con cái thường xuyên làm phiền nên không có thời gian. Có người lại cho rằng phải đợi đến khi nghỉ hưu, cuộc sống ổn định mới có thể thực hành.
+Tôi nghĩ rằng nếu cứ đợi mọi thứ hoàn hảo rồi mới bắt đầu thì có lẽ chúng ta sẽ còn phải chờ rất lâu.
+Cuộc sống vốn có những việc cần giải quyết. Gia đình có trách nhiệm của gia đình. Công việc có áp lực của công việc. Mỗi người đều có những hoàn cảnh riêng.
+Thiền không yêu cầu chúng ta phải rời bỏ những điều đó.
+Chúng ta có thể bắt đầu bằng một khoảng thời gian rất nhỏ trong ngày. Buổi sáng sau khi thức dậy, vài phút trước khi đi ngủ hoặc một khoảng nghỉ ngắn giữa hai công việc.
+Điều quan trọng không phải là tìm được một nơi hoàn toàn không có âm thanh, mà là học cách nhận biết những gì đang diễn ra ngay trong hoàn cảnh hiện tại.
+Khi có tiếng xe, biết mình đang nghe tiếng xe. Khi có tiếng người nói, biết mình đang nghe. Khi có cảm giác khó chịu, biết mình đang khó chịu.
+Không cần phải đợi thế giới im lặng mới thực hành được sự tỉnh thức.
+Thực hành hôm nay
+Hãy chọn một thời điểm cố định:
+* Buổi sáng: Ngồi yên 5 phút trước khi bắt đầu công việc.
+* Buổi trưa: Dừng lại 3 phút để nhận biết thân và hơi thở.
+* Buổi tối: Dành 5 phút nhìn lại một ngày đã qua.
+Nếu có thể duy trì đều đặn, hãy xem đó là một phần tự nhiên trong nếp sống.
+Đừng đợi cuộc sống hết bận rộn mới thực hành.
+Hãy học cách có mặt ngay giữa cuộc sống bận rộn của mình.
+
+Chủ đề 2: AUDIO HƯỚNG DẪN
+Lắng nghe, thực hành và trở về với chính mình.
+
+Bài 04. Vì sao người mới bắt đầu nên thực hành thiền có hướng dẫn?
+Khi mới bắt đầu thực hành thiền, nhiều người thường không biết nên ngồi như thế nào, chú ý vào đâu, khi suy nghĩ xuất hiện thì phải làm gì.
+Có người ngồi được vài phút đã thấy bồn chồn. Có người cố tập trung vào hơi thở nhưng lại cảm thấy khó chịu. Cũng có người không biết mình đang thực hành đúng hay chưa.
+Đây là những điều rất bình thường đối với người mới bắt đầu.
+Một bài thiền có hướng dẫn sẽ giúp chúng ta có một điểm tựa để thực hành. Thay vì phải tự suy nghĩ xem nên làm gì tiếp theo, người nghe có thể nhẹ nhàng đi theo từng lời nhắc.
+Chẳng hạn, bắt đầu bằng việc nhận biết tư thế, cảm nhận cơ thể, quan sát hơi thở rồi dần dần nhận biết những suy nghĩ và cảm xúc đang xuất hiện.
+Tuy nhiên, audio không phải là thứ bắt buộc trong thiền tập. Nó chỉ là một phương tiện hỗ trợ.
+Sau một thời gian, mỗi người có thể tự thực hành mà không cần nghe lời hướng dẫn. Khi ấy, chúng ta không còn phụ thuộc vào giọng nói bên ngoài mà biết tự nhận diện và quay về với sự thực tập.
+Tôi nghĩ rằng điều quan trọng không phải là nghe được bao nhiêu bài thiền, mà là sau khi nghe, chúng ta có thực sự dành thời gian thực hành hay không.
+Thực hành hôm nay
+Hãy chọn một bài thiền hướng dẫn ngắn từ 5–10 phút.
+Khi nghe:
+* Không cần cố hiểu tất cả lời nói.
+* Không cần cố tạo ra cảm giác bình an.
+* Không cần thực hiện theo cách máy móc.
+* Chỉ nhẹ nhàng làm theo những hướng dẫn phù hợp với mình.
+Nếu lời hướng dẫn không phù hợp hoặc khiến cơ thể khó chịu, hãy điều chỉnh hoặc dừng lại.
+Hãy xem audio như một người bạn đồng hành, không phải một người quyết định thay mình.
+
+Bài 05. Một bài thiền buổi sáng – Bắt đầu ngày mới bằng sự có mặt
+Buổi sáng là khoảng thời gian rất đáng quý.
+Sau một đêm nghỉ ngơi, chúng ta thức dậy và bắt đầu một ngày mới với rất nhiều việc cần làm.
+Nhiều người vừa mở mắt đã cầm điện thoại, kiểm tra tin nhắn, đọc tin tức và nghĩ ngay đến những công việc đang chờ phía trước.
+Chưa kịp cảm nhận mình đã thức dậy như thế nào, tâm trí đã bắt đầu chạy theo những việc bên ngoài.
+Nếu có thể, hãy dành cho mình vài phút trước khi bước vào một ngày mới.
+Không cần một nghi thức phức tạp. Chỉ cần ngồi yên, cảm nhận cơ thể và nhận biết hơi thở.
+Đó là một cách nhẹ nhàng để bắt đầu ngày mới bằng sự chủ động thay vì lập tức bị cuốn vào những điều đang chờ đợi.
+Bài thực hành: 5 phút buổi sáng
+Lời hướng dẫn thu âm:
+Hãy chọn một tư thế ngồi thoải mái.
+Nhẹ nhàng thả lỏng hai vai.
+Cảm nhận cơ thể đang có mặt ở đây.
+Bạn vừa thức dậy sau một đêm nghỉ ngơi.
+Hãy nhận biết hơi thở đang đi vào...
+Và hơi thở đang đi ra...
+Không cần cố gắng thay đổi điều gì.
+Chỉ cần biết mình đang thở.
+Cảm nhận hai bàn chân, đôi bàn tay và toàn bộ cơ thể.
+Hãy nhận biết rằng một ngày mới đang bắt đầu.
+Có thể hôm nay sẽ có nhiều công việc. Có thể sẽ có những điều không như mong muốn. Nhưng ngay lúc này, bạn đang có cơ hội bắt đầu ngày mới bằng sự tỉnh táo và bình tĩnh.
+Hãy nhẹ nhàng tự nhắc mình:
+Hôm nay, tôi sẽ cố gắng có mặt trong những việc mình làm.
+Khi ăn, biết mình đang ăn.
+Khi đi, biết mình đang đi.
+Khi làm việc, biết mình đang làm việc.
+Khi mệt, biết dừng lại để nghỉ ngơi.
+Hít vào nhẹ nhàng...
+Thở ra tự nhiên...
+Khi sẵn sàng, hãy từ từ mở mắt và bắt đầu ngày mới.
+
+Bài 06. Một bài thiền buổi tối – Nhẹ nhàng khép lại một ngày
+Sau một ngày làm việc, có thể chúng ta đã trải qua rất nhiều chuyện.
+Có những việc khiến mình vui. Có những việc chưa được như ý. Có những lời nói làm mình suy nghĩ. Cũng có những điều vẫn còn dang dở.
+Nếu mang tất cả những điều ấy lên giường, đôi khi thân thể đã nghỉ nhưng tâm trí vẫn tiếp tục làm việc.
+Một khoảng thời gian ngắn trước khi ngủ có thể giúp chúng ta nhìn lại ngày hôm nay và chuẩn bị cho sự nghỉ ngơi.
+Không phải để đánh giá mình đã làm tốt hay chưa, cũng không phải để cố gắng giải quyết mọi chuyện trong đêm.
+Chỉ đơn giản là nhận biết, ghi nhận và nhẹ nhàng khép lại một ngày.
+Bài thực hành: 7 phút buổi tối
+Lời hướng dẫn thu âm:
+Hãy tìm một tư thế nằm hoặc ngồi thật thoải mái.
+Nếu đang nằm, hãy để hai tay và hai chân được thư giãn.
+Nhẹ nhàng nhận biết cơ thể.
+Một ngày đã trôi qua.
+Có thể hôm nay bạn đã làm được nhiều việc. Cũng có thể còn những điều chưa hoàn thành.
+Không cần vội trách mình.
+Hãy cảm nhận hơi thở đang diễn ra.
+Nhận biết vùng trán...
+Thả lỏng vùng hàm...
+Thả lỏng hai vai...
+Cảm nhận hai bàn tay...
+Hai chân...
+Hãy cho phép cơ thể được nghỉ ngơi.
+Nếu có một suy nghĩ xuất hiện, chỉ cần nhận biết rằng mình đang suy nghĩ.
+Không cần cố giải quyết mọi chuyện ngay lúc này.
+Những việc cần làm, ngày mai chúng ta sẽ tiếp tục.
+Còn bây giờ, hãy dành thời gian cho sự nghỉ ngơi.
+Biết ơn cơ thể đã đồng hành cùng mình trong ngày hôm nay.
+Nhẹ nhàng thở ra...
+Và cho phép mình được nghỉ ngơi.
+Chúc bạn có một đêm an lành.
+
+Chủ đề 3: THỰC HÀNH HƠI THỞ
+Không cần tìm kiếm điều gì xa xôi. Hơi thở đang có mặt ngay đây.
+
+Bài 07. Hơi thở – Điểm tựa gần gũi nhất của sự tỉnh thức
+Trong tất cả những gì chúng ta có thể quan sát ở bản thân, hơi thở là một điều rất gần gũi.
+Chúng ta không cần phải tìm kiếm nó ở đâu xa. Không cần dụng cụ. Không cần điều kiện đặc biệt.
+Dù đang ở nhà, nơi làm việc hay ngoài thiên nhiên, hơi thở vẫn luôn diễn ra.
+Khi chú ý đến hơi thở, chúng ta có một điểm tựa để nhận biết khoảnh khắc hiện tại.
+Có thể lúc này hơi thở đang nhẹ. Có thể đang nhanh hơn sau khi vận động. Cũng có thể đang nông khi chúng ta căng thẳng.
+Không cần phán xét hơi thở đúng hay sai. Chỉ cần nhận biết nó đang như thế nào.
+Trong nhiều phương pháp thiền tập, sự chú ý vào hơi thở được sử dụng như một phương tiện để rèn luyện khả năng nhận biết và duy trì sự chú ý.
+Khi tâm trí đi theo một suy nghĩ nào đó, chúng ta nhận ra và nhẹ nhàng quay lại với hơi thở.
+Điều này có thể diễn ra rất nhiều lần trong một buổi thực hành.
+Không có gì đáng trách cả.
+Mỗi lần nhận ra mình đang bị cuốn đi và quay trở lại cũng chính là một lần thực tập.
+Thực hành hôm nay
+Dành 3–5 phút:
+1. Ngồi thoải mái.
+2. Nhận biết hơi thở vào.
+3. Nhận biết hơi thở ra.
+4. Không cố hít sâu hoặc kéo dài hơi thở.
+5. Khi tâm trí đi nơi khác, nhẹ nhàng trở lại.
+Nếu việc chú ý vào hơi thở khiến bạn khó chịu, hãy chuyển sang cảm nhận bàn chân hoặc âm thanh xung quanh.
+Đừng tìm kiếm một trạng thái đặc biệt.
+Hãy bắt đầu bằng việc biết mình đang thở.
+
+Bài 08. Đừng cố điều khiển hơi thở khi chưa hiểu cơ thể mình
+Khi bắt đầu học thiền, có người thường cố gắng hít thật sâu, giữ hơi thật lâu hoặc thở theo một nhịp nhất định.
+Họ nghĩ rằng thở càng sâu, giữ hơi càng lâu thì càng tốt.
+Nhưng thực hành hơi thở không phải là cuộc thi về khả năng kiểm soát hô hấp.
+Hơi thở là hoạt động sinh lý tự nhiên của cơ thể. Việc cố gắng thay đổi nhịp thở quá mức có thể khiến một số người cảm thấy chóng mặt, khó chịu hoặc lo lắng.
+Đặc biệt, những người có vấn đề về hô hấp, tim mạch hoặc tiền sử hoảng sợ cần thận trọng với các kỹ thuật nín thở và thở nhanh.
+Ở giai đoạn đầu, tôi nghĩ chúng ta chỉ cần học cách quan sát.
+Biết hơi thở đang nhanh hay chậm. Biết vùng ngực và bụng đang chuyển động ra sao. Biết mình có đang gồng cứng khi thở hay không.
+Khi đã có sự nhận biết, chúng ta mới tìm hiểu những kỹ thuật phù hợp dưới sự hướng dẫn của người có chuyên môn.
+Thực hành hôm nay
+Bài thực hành nhận biết hơi thở tự nhiên:
+* Ngồi ở tư thế dễ chịu.
+* Không cố thay đổi nhịp thở.
+* Nhận biết luồng khí qua mũi nếu cảm thấy rõ.
+* Cảm nhận chuyển động tự nhiên của ngực và bụng.
+* Duy trì trong khoảng 3 phút.
+Không nín thở, không cố thở thật sâu.
+Nếu xuất hiện chóng mặt hoặc hụt hơi, hãy dừng thực hành và trở về nhịp thở bình thường.
+Học cách quan sát trước khi học cách điều khiển.
+Đó là nền tảng quan trọng để thực hành hơi thở an toàn và bền vững.
+
+Bài 09. Ba hơi thở tỉnh thức giữa một ngày bận rộn
+Chúng ta không phải lúc nào cũng có 10 hay 20 phút để ngồi thiền.
+Có những ngày công việc nối tiếp công việc. Có khi đang nấu ăn, chăm con, tiếp khách hoặc xử lý những việc không thể trì hoãn.
+Nhưng sự tỉnh thức không nhất thiết phải phụ thuộc vào thời gian dài.
+Đôi khi chỉ cần dừng lại trong một khoảnh khắc ngắn để nhận biết mình đang ở đâu, đang làm gì và cơ thể đang như thế nào.
+Ba hơi thở tỉnh thức là một cách thực hành rất đơn giản.
+Không cần tạo ra một tư thế đặc biệt. Không cần nhắm mắt. Không cần tách mình khỏi công việc.
+Chỉ cần tạm dừng khi điều kiện cho phép và nhận biết ba nhịp thở tự nhiên.
+Đó là một khoảng dừng nhỏ giữa những hoạt động liên tục.
+Thực hành hôm nay
+Mỗi khi chuyển từ việc này sang việc khác, hãy thử:
+* Hơi thở thứ nhất: Nhận biết cơ thể đang có mặt.
+* Hơi thở thứ hai: Nhận biết tâm trí đang hướng về đâu.
+* Hơi thở thứ ba: Nhận biết việc mình sắp thực hiện.
+Không cần thở sâu hay kéo dài hơi thở.
+Bạn có thể thực hành khi chuẩn bị bắt đầu công việc, trước bữa ăn hoặc sau một cuộc trò chuyện.
+Nếu đang lái xe, vận hành máy móc hoặc làm công việc cần tập trung cao, không nên nhắm mắt hay thực hiện thao tác khiến giảm chú ý.
+Ba hơi thở không giải quyết tất cả những vấn đề của cuộc sống.
+Nhưng chúng có thể nhắc chúng ta nhớ rằng mình vẫn có khả năng dừng lại và trở về với việc đang làm.
+
+Chủ đề 4: CHÁNH NIỆM TRONG ĐỜI SỐNG
+Đưa sự tỉnh thức vào từng bước chân, từng hành động và từng sinh hoạt thường ngày.
+
+Bài 10. Thiền không chỉ có trong tư thế ngồi – Tứ oai nghi trong đời sống
+Có một điều tôi nghĩ mọi người nên hiểu ngay từ khi bắt đầu thực hành thiền: thiền không chỉ là ngồi yên một chỗ.
+Trong đời sống, chúng ta luôn thay đổi tư thế và hoạt động. Lúc đi, lúc đứng, lúc nằm, lúc ngồi. Bốn tư thế căn bản ấy trong thực hành Phật pháp được gọi là Tứ oai nghi.
+Nếu chỉ biết ngồi thiền mà không biết thực hành sự tỉnh thức khi đi, đứng, nằm, ngồi thì chúng ta vẫn chưa đưa được sự thực tập vào toàn bộ đời sống.
+Khi đi, chúng ta có thể biết mình đang đi.
+Khi đứng, chúng ta có thể nhận biết thân đang đứng.
+Khi nằm, chúng ta có thể cảm nhận cơ thể đang được nghỉ ngơi.
+Khi ngồi, chúng ta có thể nhận biết tư thế, hơi thở và những gì đang diễn ra trong tâm.
+Điều đáng quý là những thực hành này không đòi hỏi chúng ta phải thay đổi công việc hay hoàn cảnh sống.
+Một người đang đi bộ có thể thực tập. Một người đang đứng nấu ăn cũng có thể thực tập. Một người đang nằm nghỉ sau một ngày làm việc cũng có thể thực tập.
+Chỉ cần biết mình đang làm gì và có mặt với hoạt động ấy.
+Tuy nhiên, chánh niệm không có nghĩa là phải tập trung cứng nhắc vào từng cử động đến mức quên mất công việc và môi trường xung quanh.
+Chúng ta vẫn cần quan sát đường đi, chú ý an toàn và hoàn thành trách nhiệm của mình.
+Thực hành hôm nay: Tứ oai nghi
+1. Khi đi: Nhận biết bước chân chạm đất, thân đang chuyển động và hướng mình đang đi.
+2. Khi đứng: Cảm nhận hai bàn chân tiếp xúc với mặt đất, nhận biết tư thế và sự thăng bằng.
+3. Khi nằm: Nhận biết cơ thể đang tiếp xúc với mặt giường, thả lỏng và cảm nhận sự nghỉ ngơi.
+4. Khi ngồi: Nhận biết tư thế, hơi thở và trạng thái của thân tâm.
+Không cần thực hiện thật chậm hay cố tạo ra một dáng vẻ đặc biệt.
+Hãy thực hành ngay trong những hoạt động vốn có của mình.
+Thiền không phải chỉ có khi chúng ta ngồi xuống. Thiền có thể bắt đầu từ cách chúng ta có mặt trong từng tư thế của đời sống.
+
+Bài 11. Thiền trong khi đi – Mỗi bước chân là một cơ hội trở về
+Có khi nào chúng ta đi từ nhà đến nơi làm việc nhưng đến nơi rồi lại không nhớ rõ mình đã đi qua những gì?
+Có khi chúng ta bước đi nhưng tâm trí lại đang nghĩ về một cuộc họp, một khoản tiền chưa thanh toán hoặc một chuyện đã xảy ra từ hôm qua.
+Thân đang đi một nơi, tâm lại đang ở một nơi khác.
+Đây là điều rất thường gặp trong cuộc sống.
+Thực hành chánh niệm khi đi không có nghĩa là phải đi thật chậm hoặc bước theo một công thức cố định.
+Điều quan trọng là nhận biết mình đang đi.
+Cảm nhận bàn chân tiếp xúc với mặt đất. Nhận biết thân đang chuyển trọng lượng. Biết mình đang di chuyển về đâu.
+Khi đi bộ trong thiên nhiên, chúng ta có thể nhận biết tiếng chim, làn gió, ánh sáng và cảnh vật xung quanh.
+Khi đi trong nhà, chúng ta có thể nhận biết những bước chân bình thường của mình.
+Điều đáng quý là sự thực tập này có thể diễn ra trong những khoảng thời gian rất ngắn.
+Tuy nhiên, khi di chuyển trên đường phố, qua nơi đông người hoặc có phương tiện giao thông, sự an toàn và quan sát môi trường luôn phải được ưu tiên.
+Thực hành hôm nay: Đi trong sự nhận biết
+Hãy chọn một đoạn đường ngắn và an toàn.
+1. Bắt đầu đi với tốc độ tự nhiên.
+2. Nhận biết bàn chân đang tiếp xúc với mặt đất.
+3. Cảm nhận sự chuyển động của hai chân.
+4. Nhận biết thân đang đi về phía trước.
+5. Khi suy nghĩ xuất hiện, nhẹ nhàng trở lại với bước chân.
+Không cần cố gắng loại bỏ mọi suy nghĩ.
+Nếu đang đi bộ, hãy biết mình đang đi bộ. Nếu đang đi đến một nơi nào đó, vẫn cần chú ý đến đường đi và mục tiêu của mình.
+Một bước chân có sự nhận biết cũng là một cơ hội thực tập.
+
+Bài 12. Thiền trong những việc bình thường – Sống tỉnh thức ngay giữa cuộc đời
+Tôi nghĩ rằng đây là điều gần gũi nhất mà mỗi người có thể bắt đầu thực hành.
+Chúng ta không nhất thiết phải dành riêng một giờ mỗi ngày để ngồi thiền mới được gọi là thực hành tỉnh thức.
+Có những việc diễn ra hằng ngày mà chúng ta thường làm trong vô thức.
+Khi ăn, tâm trí lại nghĩ đến công việc.
+Khi nấu ăn, chúng ta lại cầm điện thoại.
+Khi trò chuyện với người thân, chúng ta vừa nghe vừa suy nghĩ đến những việc khác.
+Khi làm việc, chúng ta liên tục chuyển từ việc này sang việc khác mà không nhận biết rõ mình đang làm gì.
+Cuộc sống cứ thế trôi qua.
+Thực hành chánh niệm trong đời sống là học cách đưa sự nhận biết trở lại với những hoạt động bình thường ấy.
+Khi ăn, biết mình đang ăn. Cảm nhận mùi vị và nhai thức ăn một cách tự nhiên.
+Khi rửa chén, biết mình đang rửa chén. Cảm nhận dòng nước, động tác của đôi tay và công việc đang thực hiện.
+Khi trò chuyện, dành sự chú ý để lắng nghe người đối diện.
+Khi làm việc, cố gắng có mặt với công việc đang làm thay vì liên tục để tâm trí bị phân tán.
+Khi nghỉ ngơi, biết mình đang nghỉ ngơi thay vì tiếp tục mang theo áp lực của công việc.
+Đây không phải là những việc cao siêu. Đó là những điều rất bình thường, nhưng chúng ta cần tập để có thể thực hiện với sự nhận biết nhiều hơn.
+Thực hành hôm nay: Chọn một việc để sống tỉnh thức
+Hãy chọn một hoạt động quen thuộc:
+* Khi ăn: Không sử dụng điện thoại trong một bữa ăn.
+* Khi uống nước: Nhận biết hành động cầm ly và uống nước.
+* Khi nấu ăn: Chú ý đến công việc đang làm và giữ an toàn.
+* Khi làm việc: Tập trung hoàn thành từng việc phù hợp.
+* Khi trò chuyện: Lắng nghe mà không vội ngắt lời.
+* Khi nghỉ ngơi: Thật sự cho cơ thể và tâm trí được nghỉ.
+Đừng cố thực hành tất cả trong một ngày.
+Chọn một việc, thực hiện đều đặn và quan sát sự thay đổi.
+Tỉnh thức không nằm ở dáng vẻ bên ngoài hay những lời nói cao siêu.
+Đôi khi, nó bắt đầu từ cách chúng ta ăn một bữa cơm, bước đi trên con đường quen thuộc hay lắng nghe một người thân đang nói chuyện.
+Khi biết có mặt với những điều bình thường, chúng ta đang học cách sống sâu sắc hơn với chính cuộc đời mình.

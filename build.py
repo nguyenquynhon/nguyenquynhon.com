@@ -2808,6 +2808,27 @@ GOC_DS = [
              '11': 'Sách mở và sổ tay trên bàn gỗ, rừng tre ngoài cửa sổ', '12': 'Bồ đoàn thiền trên tấm thảm, sàn gỗ hiên tre buổi sáng',
              '13': 'Mẹt tre đựng gừng, sả và lá thảo dược', '14': 'Sách mở, sổ tay và đèn bàn trên bàn gỗ trong nắng chiều',
              '15': 'Lối đi nhỏ dưới vòm tre dẫn tới cổng gỗ'}},
+    # Góc Thiền tập (Thầy 11/12/2026): lời dẫn, câu đầu góc, lời kết và Bộ thực hành Tứ oai nghi theo nguyên văn Thầy
+    {'khoa': 'goc-thien-tap', 'ten': 'Góc Thiền tập', 'url': 'phap-lanh/goc-thien-tap/', 'nhan': 'Thực hành',
+     'phu': 'Thiền không ở đâu xa.', 'cau': 'Khi đi biết mình đang đi. Khi đứng biết mình đang đứng. Khi nằm biết mình đang nằm. Khi ngồi biết mình đang ngồi.',
+     'dan': ['Thiền không phải là việc chỉ dành cho người ngồi trên bồ đoàn. Thiền là sự thực tập tỉnh thức trong từng hoạt động của đời sống.',
+             'Một người nông dân đang làm ruộng, một người mẹ đang nấu ăn, một người công nhân đang làm việc, một người lái xe đang di chuyển, một người đang chăm sóc gia đình hay một người đang ngồi nghỉ ngơi đều có thể thực tập sự tỉnh thức theo cách phù hợp.',
+             'Không cần phải rời bỏ cuộc sống mới có thể tu tập. Cũng không cần đợi đến khi có một không gian thật yên tĩnh mới bắt đầu thực hành.',
+             'Điều quan trọng là biết mình đang làm gì, thân đang ở đâu, tâm đang hướng về đâu và có nhận biết được những gì đang diễn ra hay không.'],
+     'ket_goc': ['Tôi muốn người đọc khi rời khỏi website không chỉ nhớ một bài viết hay một câu nói, mà có thể bắt đầu thực hành ngay trong ngày hôm ấy.',
+                 'Đó mới là giá trị của Góc thiền tập: đưa sự tỉnh thức ra khỏi trang sách, trở về với từng bước chân và cuộc sống thật của mỗi người.'],
+     # Tứ oai nghi: (tư thế, lời Thầy, số các bài đã có liên quan). Bài thực hành riêng từng tư thế: Đang biên soạn (chờ Thầy gửi).
+     'oai_nghi': [('Thiền trong đi', 'Nhận biết bước chân, chuyển động và không gian xung quanh.', ['11', '10']),
+                  ('Thiền trong đứng', 'Nhận biết tư thế, sự thăng bằng và cảm nhận thân thể.', ['10']),
+                  ('Thiền trong nằm', 'Nhận biết thân thể, thư giãn và nghỉ ngơi có ý thức.', ['06', '10']),
+                  ('Thiền trong ngồi', 'Quan sát thân, hơi thở và những hoạt động của tâm.', ['01', '02', '10'])],
+     'danh_muc': 'Góc thiền tập', 'mo': 'Những bài đọc ngắn về ngồi thiền, thiền có hướng dẫn, thực hành hơi thở và chánh niệm trong đời sống, mỗi bài kèm một thực hành.',
+     'alt': {'01': 'Bồ đoàn thiền trên tấm thảm, sàn gỗ hiên tre buổi sáng', '02': 'Hiên gỗ giữa rừng cây, tấm thảm tập trải dưới nắng',
+             '03': 'Tấm thảm tập trải trên sàn gỗ ngoài vườn, cây xanh và nắng sớm', '04': 'Bàn học gỗ bên cửa sổ rừng tre, sách mở và đèn lồng',
+             '05': 'Hiên gỗ có tấm thảm tập và gối tựa, rừng tre phía sau', '06': 'Bồ đoàn đặt trên thảm, hiên gỗ yên tĩnh nhìn ra rừng cây',
+             '07': 'Tấm thảm và gối tựa trên sàn gỗ hiên tre', '08': 'Hiên gỗ đón nắng sớm, tấm thảm tập và gối tựa giữa rừng tre',
+             '09': 'Cổng gỗ mái ngói giữa rừng tre, đèn đá bên lối đi', '10': 'Lối đá thẳng xuyên rừng tre tới cổng gỗ',
+             '11': 'Lối đá xuyên rừng tre tới cổng gỗ, ánh nắng dịu', '12': 'Góc bàn học gỗ: sách, sổ tay, bút và chén trà trong nắng'}},
 ]
 # Hướng phát triển mỗi chủ đề Góc Hiểu mình thành thư viện thực hành riêng (Thầy 11/12/2026), để dành cho trang chủ đề sau này
 GHM_HUONG = {'Cơ thể': 'Kiến thức cơ thể, vận động, hơi thở, giấc ngủ, dinh dưỡng.', 'Tâm trí': 'Quan sát suy nghĩ, tập trung, nhận thức, thiền tập.',
@@ -2836,18 +2857,25 @@ def _goc_doc(g):
             cd[-1][2] = d; che = ''; continue
         m = re.match(r'Bài (\d+)\.\s*(.+)$', d)
         if m:
-            bai = {'so': m.group(1).zfill(2), 'ten': m.group(2).strip(), 'than': [], 'th_mo': '', 'th_ds': [], 'th_kieu': 'ul', 'th_ten': '', 'ket': [], 'gn': [], 'cd': cd[-1][1], 'ma_cd': cd[-1][0]}
+            bai = {'so': m.group(1).zfill(2), 'ten': m.group(2).strip(), 'than': [], 'th_mo': '', 'th_ds': [], 'th_kieu': 'ul', 'th_ten': '', 'th_h2': '', 'am': [], 'ket': [], 'gn': [], 'cd': cd[-1][1], 'ma_cd': cd[-1][0]}
             cd[-1][3].append(bai); che = 'than'; continue
         m = re.match(r'Thực hành hôm nay(?::\s*(.+))?$', d)
         if m:
             bai['th_ten'] = (m.group(1) or '').strip(); che = 'th'; continue
+        m = re.match(r'Bài thực hành:\s*(.+)$', d)
+        if m and bai:  # phần thực hành có tên riêng (Góc Thiền tập)
+            bai['th_h2'] = d; che = 'th'; continue
+        if d == 'Lời hướng dẫn thu âm:':  # lời đọc cho bản thu âm; mọi dòng sau thuộc lời hướng dẫn
+            che = 'am'; continue
+        if che == 'am':
+            bai['am'].append(d); continue
         if d == 'Góc nhìn người thực hành':  # phần riêng Thầy viết từ trải nghiệm thật; trống thì không hiện
             che = 'gn'; continue
         if che == 'gn':
             bai['gn'].append(d); continue
-        if che == 'th' and not bai['th_mo']:
-            bai['th_mo'] = d; continue
         m = re.match(r'(\*|\d+\.)\s+(.+)$', d)
+        if che == 'th' and not bai['th_mo'] and not m:
+            bai['th_mo'] = d; continue
         if che == 'th' and m and not bai['ket']:
             bai['th_ds'].append(m.group(2)); bai['th_kieu'] = 'ol' if m.group(1) != '*' else 'ul'; continue
         if che == 'th' and bai['th_mo'] and not bai['th_ds'] and not bai['ket']:  # dòng dẫn thứ hai trước danh sách (vd. "Ví dụ:")
@@ -2859,8 +2887,8 @@ def _goc_doc(g):
         for b in c[3]:
             b['slug'] = _ghm_slug(b['ten'])
             b['khoa'] = f"{g['khoa']}/{c[0]}/{b['slug']}.html"
-            n = 2 if b['ket'][-1] == GHM_KHAU else 1  # bài có câu khẩu hiệu ở cuối: thông điệp gồm cả câu trước nó
-            b['thong_diep'], b['ket'] = b['ket'][-n:], b['ket'][:-n]
+            n = 0 if not b['ket'] else 2 if b['ket'][-1] == GHM_KHAU else 1  # bài có câu khẩu hiệu ở cuối: thông điệp gồm cả câu trước nó
+            b['thong_diep'], b['ket'] = (b['ket'][-n:], b['ket'][:-n]) if n else ([], b['ket'])
             b['alt'] = g['alt'].get(b['so'], '')
             b['anh'] = f"{g['khoa']}/bai-{b['so']}"
     return [tuple(c) for c in cd]
@@ -2896,7 +2924,12 @@ def _goc_bai(g, ds, i):
     b, k = ds[i], g['khoa']
     truoc = ds[i - 1] if i > 0 else None
     sau = ds[i + 1] if i + 1 < len(ds) else None
-    dsl = f"<{b['th_kieu']}>" + ''.join(f'<li>{x}</li>' for x in b['th_ds']) + f"</{b['th_kieu']}>"
+    dsl = (f"<{b['th_kieu']}>" + ''.join(f'<li>{x}</li>' for x in b['th_ds']) + f"</{b['th_kieu']}>") if b['th_ds'] else ''
+    tep = SITE / 'assets' / 'am-thanh' / 'thien' / f"{b['slug']}.mp3"  # bản thu giọng Thầy: có file thì hiện nút nghe
+    am = ((f'<div class="ghm-am"><p class="ghm-am__nhan">Lời hướng dẫn</p>'
+           + (f'<audio controls preload="none" src="../../assets/am-thanh/thien/{b["slug"]}.mp3"></audio>' if tep.exists()
+              else '<p class="ghm-am__cho">Bản thu âm giọng đọc đang được chuẩn bị.</p>')
+           + ''.join(f'<p>{x}</p>' for x in b['am']) + '</div>') if b['am'] else '')
     noi = (f'<a class="ghm-noi__o" href="../{truoc["ma_cd"]}/{truoc["slug"]}.html"><small>← Bài trước · {truoc["cd"]}</small><b>{truoc["ten"]}</b></a>' if truoc
            else f'<a class="ghm-noi__o" href="../../{k}.html"><small>← Trở về</small><b>{g["ten"]}</b></a>')
     noi += (f'<a class="ghm-noi__o ghm-noi__o--sau" href="../{sau["ma_cd"]}/{sau["slug"]}.html"><small>Bài tiếp · {sau["cd"]} →</small><b>{sau["ten"]}</b></a>' if sau
@@ -2913,12 +2946,12 @@ def _goc_bai(g, ds, i):
     <p class="ghm-dan">{b['than'][0]}</p>
     {_ghm_than(b['than'][1:])}
     <section class="ghm-th" aria-labelledby="ghm-th">
-      <h2 id="ghm-th">Thực hành hôm nay{': ' + b['th_ten'] if b['th_ten'] else ''}</h2>
-      <p>{b['th_mo']}</p>
-      {dsl}
+      <h2 id="ghm-th">{b['th_h2'] or 'Thực hành hôm nay' + (': ' + b['th_ten'] if b['th_ten'] else '')}</h2>
+      {f"<p>{b['th_mo']}</p>" if b['th_mo'] else ''}
+      {dsl}{am}
       {''.join(f'<p>{p}</p>' for p in b['ket'])}
     </section>
-    <blockquote class="ghm-chot">{''.join(f'<p>{p}</p>' for p in b['thong_diep'])}</blockquote>{(f'<section class="ghm-gn" aria-labelledby="ghm-gn"><h2 id="ghm-gn">Góc nhìn người thực hành</h2>' + ''.join(f'<p>{p}</p>' for p in b['gn']) + '</section>') if b['gn'] else ''}
+    {f'<blockquote class="ghm-chot">' + ''.join(f'<p>{p}</p>' for p in b['thong_diep']) + '</blockquote>' if b['thong_diep'] else ''}{(f'<section class="ghm-gn" aria-labelledby="ghm-gn"><h2 id="ghm-gn">Góc nhìn người thực hành</h2>' + ''.join(f'<p>{p}</p>' for p in b['gn']) + '</section>') if b['gn'] else ''}
   </div>
   <nav class="ghm-noi" aria-label="Bài trước, bài tiếp">{noi}</nav>
   <p class="giua nho ghm-ve"><a href="../{b['ma_cd']}.html">Các bài chủ đề {b['cd']}</a> · <a href="../../{k}.html">{g['ten']}</a></p>
@@ -2949,10 +2982,20 @@ def _goc_trang(g, cds):
     <p class="so-muc"><b>·</b><i></i>{g['nhan']}</p>
     <h1 class="ghm-goc__ten">{g['ten']}</h1>{f'<p class="ghm-goc__phu">{g["phu"]}</p>' if g.get('phu') else ''}
     <p class="nghieng">{g['cau']}</p>
-  </header>
-  <ul class="ghm-cds">{''.join(f"""<li><a class="ghm-cd hien-dan" href="{g['khoa']}/{m}.html"><span class="ghm-cd__anh">{_ghm_anh(ds[0], '', '(min-width:900px) 240px, 40vw')}</span><span class="ghm-cd__chu"><b>{t}</b><span>{mo}</span><small>{len(ds)} bài</small></span></a></li>""" for m, t, mo, ds in cds)}</ul>
+  </header>{('<div class="ghm-goc__dan tt-doc hien-dan">' + ''.join(f'<p>{x}</p>' for x in g['dan']) + '</div>') if g.get('dan') else ''}
+  <ul class="ghm-cds">{''.join(f"""<li><a class="ghm-cd hien-dan" href="{g['khoa']}/{m}.html"><span class="ghm-cd__anh">{_ghm_anh(ds[0], '', '(min-width:900px) 240px, 40vw')}</span><span class="ghm-cd__chu"><b>{t}</b><span>{mo}</span><small>{len(ds)} bài</small></span></a></li>""" for m, t, mo, ds in cds)}</ul>{_goc_oai_nghi(g, cds) if g.get('oai_nghi') else ''}{('<blockquote class="ghm-chot ghm-goc__ket tt-doc hien-dan">' + ''.join(f'<p>{x}</p>' for x in g['ket_goc']) + '</blockquote>') if g.get('ket_goc') else ''}
 </div></section>
 '''
+
+
+def _goc_oai_nghi(g, cds):
+    """Bộ thực hành Tứ oai nghi (Thầy 11/12/2026): 4 tư thế, mỗi tư thế dẫn về các bài đã có; bài riêng đang biên soạn."""
+    bs = {b['so']: b for c in cds for b in c[3]}
+    o = ''.join(f'<li class="ghm-on hien-dan"><b>{t}</b><span>{y}</span><small>Bài liên quan</small><ul>'
+                + ''.join(f'<li><a href="{g["khoa"]}/{bs[x]["ma_cd"]}/{bs[x]["slug"]}.html">{bs[x]["ten"]}</a></li>' for x in ds)
+                + f'</ul><span class="nhan-bs">Bài thực hành riêng · Đang biên soạn</span></li>' for t, y, ds in g['oai_nghi'])
+    return (f'<section class="ghm-oai" id="tu-oai-nghi" aria-labelledby="ghm-oai"><p class="so-muc"><b>·</b><i></i>Đi · Đứng · Nằm · Ngồi</p>'
+            f'<h2 id="ghm-oai">Bộ thực hành Tứ oai nghi</h2><ul class="ghm-oai__ds">{o}</ul></section>')
 
 
 GOC_PAGES, GOC_BAI = [], {}
@@ -2985,6 +3028,8 @@ dang('Sức khỏe', '2026-12-11', 'Góc Dưỡng sinh', '15 bài nền tảng v
      'goc-duong-sinh.html', 'goc-duong-sinh/bai-01-480.webp', 'goc-duong-sinh/bai-01-720.jpg')
 dang('Sức khỏe', '2026-12-11', 'Góc YHCT', '15 bài nền tảng về âm dương, ngũ hành, tạng phủ, kinh lạc và chăm sóc sức khỏe theo Y học cổ truyền.',
      'goc-yhct.html', 'goc-yhct/bai-01-480.webp', 'goc-yhct/bai-01-720.jpg')
+dang('Sức khỏe', '2026-12-11', 'Góc Thiền tập', '12 bài về ngồi thiền, thiền có hướng dẫn, thực hành hơi thở và chánh niệm trong đời sống.',
+     'goc-thien-tap.html', 'goc-thien-tap/bai-01-480.webp', 'goc-thien-tap/bai-01-720.jpg')
 # Lối vào Góc Dưỡng sinh trên trang Dưỡng sinh
 GDS_LOI = (f'<section class="muc" style="padding:clamp(24px,3vw,40px) 0"><div class="khung"><a class="ghm-loi hien-dan" href="goc-duong-sinh.html">'
            f'<span class="ghm-loi__anh">{_ghm_anh(GOC_BAI["goc-duong-sinh"][0], "", "160px")}</span>'
@@ -3002,7 +3047,7 @@ GOC_TV = [('hieu-minh', 'Góc hiểu mình', ['Cơ thể', 'Tâm trí', 'Cảm x
 # Bài trong thư viện: (tiêu đề, góc, loại, link, mô tả). Thêm bài mới: thêm một dòng vào đây.
 BAI_TV = [('Đồng hồ sinh học cơ thể: hiểu giờ hoạt động tạng phủ', 'yhct', 'Bài viết', 'y-dao/dong-ho-sinh-hoc.html', '12 khung giờ theo Tý Ngọ lưu chú và cách dưỡng sinh thuận nhịp ngày đêm.'),
           ('Thở 4–6: một phút trở về với chính mình', 'thien-tap', 'Bài viết', 'bai-viet/tho-4-6.html', 'Một cách thở đơn giản ai cũng làm được, ở bất cứ đâu, để thân và tâm dịu lại.'),
-          ('Âm dương Yoga trị liệu ứng dụng', 'doc', 'Sách', 'hv-sach.html#sach', 'Tư duy âm dương của Y học cổ truyền gặp thực hành Yoga trị liệu.')] + [(b['ten'], 'hieu-minh', b['cd'], b['khoa'], b['than'][0]) for b in GHM_BAI] + [(b['ten'], 'duong-sinh', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-duong-sinh']] + [(b['ten'], 'yhct', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-yhct']]
+          ('Âm dương Yoga trị liệu ứng dụng', 'doc', 'Sách', 'hv-sach.html#sach', 'Tư duy âm dương của Y học cổ truyền gặp thực hành Yoga trị liệu.')] + [(b['ten'], 'hieu-minh', b['cd'], b['khoa'], b['than'][0]) for b in GHM_BAI] + [(b['ten'], 'duong-sinh', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-duong-sinh']] + [(b['ten'], 'yhct', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-yhct']] + [(b['ten'], 'thien-tap', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-thien-tap']]
 TRANG_THAI = ['Đã chuẩn hóa', 'Đang nghiên cứu', 'Đang hoàn thiện', 'Chờ xác nhận']
 TEN_GOC = {k: t for k, t, _ in GOC_TV}
 
@@ -3019,7 +3064,7 @@ thu_vien = f'''
 </div></section>
 <section class="muc dai-phu" style="padding-top:clamp(50px,7vw,90px)"><div class="khung">
   {tieu_muc('·', 'Sáu góc', 'Các góc của thư viện', lop='chu-vua', sen=False)}
-  <div class="tt-nhom">{''.join(f'<div class="the hien-dan" id="{k}">{bt(GOC_BT.get(k, "sach"), "bt bt-the")}<h3>{t}</h3><ul class="ds">{"".join(f"<li>{x}</li>" for x in ds)}</ul>' + (f'<span class="nhan-bs">{sum(1 for b in BAI_TV if b[1] == k)} bài</span>' if any(b[1] == k for b in BAI_TV) else DANG_BS) + (('<p><a href="../goc-hieu-minh.html">Vào Góc Hiểu mình →</a></p>' if k == 'hieu-minh' else '<p><a href="../goc-duong-sinh.html">Vào Góc Dưỡng sinh →</a></p>' if k == 'duong-sinh' else '<p><a href="../goc-yhct.html">Vào Góc YHCT →</a></p>' if k == 'yhct' else '')) + '</div>' for k, t, ds in GOC_TV)}</div>
+  <div class="tt-nhom">{''.join(f'<div class="the hien-dan" id="{k}">{bt(GOC_BT.get(k, "sach"), "bt bt-the")}<h3>{t}</h3><ul class="ds">{"".join(f"<li>{x}</li>" for x in ds)}</ul>' + (f'<span class="nhan-bs">{sum(1 for b in BAI_TV if b[1] == k)} bài</span>' if any(b[1] == k for b in BAI_TV) else DANG_BS) + (('<p><a href="../goc-hieu-minh.html">Vào Góc Hiểu mình →</a></p>' if k == 'hieu-minh' else '<p><a href="../goc-duong-sinh.html">Vào Góc Dưỡng sinh →</a></p>' if k == 'duong-sinh' else '<p><a href="../goc-yhct.html">Vào Góc YHCT →</a></p>' if k == 'yhct' else '<p><a href="../goc-thien-tap.html">Vào Góc Thiền tập →</a></p>' if k == 'thien-tap' else '')) + '</div>' for k, t, ds in GOC_TV)}</div>
 </div></section>
 <section class="muc" style="padding-top:0"><div class="khung tt-doc hien-dan">
   <p class="so-muc"><b>·</b><i></i>Công trình nghiên cứu</p>
