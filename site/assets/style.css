@@ -3039,6 +3039,7 @@ h1.cong-trang__nhan{font-family:inherit;font-weight:500;font-size:13px;line-heig
 .nt-hero .khung{display:grid;gap:26px}
 .nt-hero__anh{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#2a3a30}
 .nt-hero__anh img{width:100%;height:100%;object-fit:cover}
+.nt-hero__anh picture{display:block;width:100%;height:100%}
 .nt-hero__nut{display:grid;gap:10px;margin-top:24px}
 @media(min-width:900px){.nt-hero{padding-block:40px 70px}.nt-hero .khung{grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}.nt-hero__chu{order:-1}.nt-hero__anh{aspect-ratio:4/5}.nt-hero__nut{display:flex;flex-wrap:wrap}}
 /* Ba cánh cửa */
@@ -3099,3 +3100,265 @@ h1.cong-trang__nhan{font-family:inherit;font-weight:500;font-size:13px;line-heig
 @media(max-width:899px){.nt-ket .nt-hero__nut{display:grid;justify-content:stretch}}
 .nt-hero{padding-top:84px}
 @media(min-width:900px){.nt-hero{padding-top:112px}}
+
+/* =========================================================
+   NHỊP TRE · IVORY (không gian tri thức) — body.ivory (lop_body trong build.py)
+   Đổi biến màu gốc sang giấy ngà; đầu trang, chân trang, bảng nổi vẫn Night.
+   ========================================================= */
+body.ivory{--nen:#F3EDE1;--nen-2:#EAE1CF;--ngoc:#FBF8F1;--ngoc-2:#F6F0E3;--chu:#1D2620;--mo:#55625A;--vang:#8A6420;--vang-2:#0F3D1F;--vang-3:#6B4E17;
+  --soi:rgba(15,61,31,.14);--soi-vang:rgba(15,61,31,.32);--chon-nen:#0F3D1F;--chon-chu:#FBF8F1;background:#F3EDE1;color:#1D2620}
+body.ivory main{background:#F3EDE1;color:#1D2620}
+body.ivory main a:not([class]){color:#0F3D1F}
+body.ivory main a:not([class]):hover{color:#4F8F2E}
+body.ivory::before{opacity:.05}
+/* Đầu trang, chân trang, hộp nổi giữ Night */
+body.ivory .dau,body.ivory .chan2,body.ivory .hop,body.ivory .bang-tin{--nen:#0E1A14;--chu:#F4EDDF;--mo:rgba(244,237,223,.66);--vang:#E1B65B;--vang-2:#F3D386;--soi:rgba(225,182,91,.16);--soi-vang:rgba(225,182,91,.42);color:#F4EDDF}
+body.ivory .vet ol,body.ivory .vet a{color:#55625A}
+body.ivory .vet [aria-current]{color:#1D2620}
+
+/* >>> NHỊP TRE · IVORY TỰ ĐỘNG (tao_ivory.py, đừng sửa tay) */
+body.ivory main a:hover{color:#1D2620}
+body.ivory main .nut.vien{background:#FBF8F1}
+body.ivory main .nut.vien:hover{color:#1D2620}
+body.ivory main .chu-doc{color:#0F3D1F}
+body.ivory main .diem-den{background:#FBF8F1}
+body.ivory main .sach__chu p{color:#1D2620}
+body.ivory main .canh__trong{background:#FBF8F1}
+body.ivory main .nhan.tam-linh{color:#1D2620}
+body.ivory main .ds li{color:#1D2620}
+body.ivory main .form input,body.ivory main .form select,body.ivory main .form textarea{background:#FBF8F1}
+body.ivory main .ban-quyen{color:#55625A}
+body.ivory main .tam-chi{background:#FBF8F1}
+body.ivory main .cong__vom{background:#FBF8F1}
+body.ivory main .cong__nhan{background:#FBF8F1}
+body.ivory main .the-cong__so span{background:#FBF8F1}
+body.ivory main .bia__doc b{color:#0F3D1F}
+body.ivory main .tt-nav{background:#FBF8F1}
+body.ivory main .tt-buoc b{background:#FBF8F1}
+body.ivory main .buoc-tiep{background:#FBF8F1}
+body.ivory main .tv-tim input{background:#FBF8F1}
+body.ivory main .tv-bai{background:#FBF8F1}
+body.ivory main .cua__ten{color:#1D2620}
+body.ivory main .ve-lai{background:#FBF8F1}
+body.ivory main .luot-xem{color:#55625A}
+body.ivory main .dk__form label small,body.ivory main .dk__form legend small{color:#55625A}
+body.ivory main .dk__goi-y{color:#55625A}
+body.ivory main .cd-sap__dong{background:#FBF8F1}
+body.ivory main .cd-the{background:#FBF8F1}
+body.ivory main .cd-anh{background:#FBF8F1}
+body.ivory main .cd-nhan-sap{color:#1D2620}
+body.ivory main .qt__xoa{color:#1D2620!important}
+body.ivory main .vet ol{color:#55625A}
+body.ivory main .kg-cua__the{background:#FBF8F1}
+body.ivory main a.kg-cua__the:hover{background:#FBF8F1}
+body.ivory main .tk__o input{background:#FBF8F1}
+body.ivory main .pl-nav{background:#FBF8F1}
+body.ivory main .pl-rung{background:#FBF8F1}
+body.ivory main .pl-tram__cham{background:#FBF8F1}
+body.ivory main body.pl-trang{background:#FBF8F1}
+body.ivory main body.pl-trang main{color:#1D2620;background:#FBF8F1}
+body.ivory main body.pl-trang main a{color:#0F3D1F}
+body.ivory main body.pl-trang main a:hover{color:#0F3D1F}
+body.ivory main body.pl-trang .vet ol{color:#55625A}
+body.ivory main body.pl-trang .vet [aria-current]{color:#1D2620}
+body.ivory main body.pl-trang .nhan-bs{color:#55625A}
+body.ivory main body.pl-trang .pl-nut--vien{color:#1D2620}
+body.ivory main body.pl-trang .pl-nut--xanh{color:#1D2620}
+body.ivory main body.pl-trang .pl-nut--trang{color:#1D2620;background:#FBF8F1}
+body.ivory main body.pl-trang .pl-nut--xanh:hover{color:#1D2620}
+body.ivory main .pl-bia__ten{color:#1D2620}
+body.ivory main .pl-bia__dan{color:#1D2620}
+body.ivory main .pl-bia__ba{color:#1D2620}
+body.ivory main .pl-tim-the{background:#FBF8F1}
+body.ivory main .pl-tim-the__hoi{color:#1D2620}
+body.ivory main body.pl-trang .pl-tim{background:#FBF8F1}
+body.ivory main body.pl-trang .pl-tim .nut{color:#1D2620}
+body.ivory main .pl-goi-y{color:#55625A}
+body.ivory main body.pl-trang .pl-chip{color:#1D2620}
+body.ivory main body.pl-trang .pl-chip:hover{color:#0F3D1F}
+body.ivory main .pl-tieu{color:#1D2620}
+body.ivory main body.pl-trang .pl-band--sat{background:#FBF8F1}
+body.ivory main body.pl-trang .pl-rung{background:#FBF8F1}
+body.ivory main .pl-loi-a{background:#FBF8F1}
+body.ivory main .pl-the-lon__ten{color:#1D2620}
+body.ivory main .pl-v9__o{color:#1D2620}
+body.ivory main .pl-v9__tam{background:#FBF8F1}
+body.ivory main .pl-v9__tam b{color:#1D2620}
+body.ivory main .pl-v9__tam small{color:#1D2620}
+body.ivory main body.pl-trang .pl-huy{color:#1D2620}
+body.ivory main body.pl-trang .pl-o:hover .pl-huy,body.ivory main body.pl-trang .pl-o.chon .pl-huy{color:#1D2620}
+body.ivory main body.pl-trang .pl-o.chon b{color:#0F3D1F}
+body.ivory main body.pl-trang .pl-loi-the{background:#FBF8F1}
+body.ivory main body.pl-trang .pl-the-cho{background:#FBF8F1}
+body.ivory main body.pl-trang .pl-cho-tho b{color:#0F3D1F}
+body.ivory main body.pl-trang .pl-o-trong{background:#FBF8F1}
+body.ivory main body.pl-trang .pl-nhan{color:#0F3D1F}
+body.ivory main body.pl-trang .pl-nav{background:#FBF8F1}
+body.ivory main body.pl-trang .pl-nav a{color:#1D2620}
+body.ivory main body.pl-trang .pl-canh-bao{color:#1D2620}
+body.ivory main body.pl-trang .pl-chu-giai{color:#55625A}
+body.ivory main .pl-cong-tu2__chu{color:#1D2620}
+body.ivory main .pl-cong-tu2__nhan{color:#0F3D1F}
+body.ivory main .pl-cong-tu2 h2{color:#1D2620}
+body.ivory main .pl-cong-tu2 p{color:#1D2620}
+body.ivory main body.pl-trang main a.pl-o,body.ivory main body.pl-trang main a.pl-o:hover{color:#1D2620}
+body.ivory main body.pl-trang main a.pl-v9__o,body.ivory main body.pl-trang main a.pl-v9__o:hover{color:#1D2620}
+body.ivory main body.pl-trang main a.pl-nut--xanh,body.ivory main body.pl-trang main a.pl-nut--xanh:hover{color:#1D2620}
+body.ivory main body.pl-trang main a.pl-nut--vien,body.ivory main body.pl-trang main a.pl-nut--trang{color:#1D2620}
+body.ivory main .hv-bia__ba{color:#1D2620}
+body.ivory main .hv-gia-tri{background:#FBF8F1}
+body.ivory main .hv-gia-tri__o svg{color:#0F3D1F}
+body.ivory main .hv-gia-tri__o b{color:#1D2620}
+body.ivory main .hv-gia-tri__o small{color:#55625A}
+body.ivory main .hv-the__o{background:#FBF8F1}
+body.ivory main .hv-loi__cau p{color:#1D2620}
+body.ivory main .hv-loi__cau footer{color:#1D2620}
+body.ivory main .hv-loi__bon span{color:#1D2620}
+body.ivory main .hv-loi__bon svg{color:#1D2620}
+body.ivory main body.hv-trang .muc.dai-phu{background:#FBF8F1}
+body.ivory main body.hv-trang .the{color:#1D2620;background:#FBF8F1}
+body.ivory main body.hv-trang .the h3{color:#1D2620}
+body.ivory main body.hv-trang main h2,body.ivory main body.hv-trang main h3{color:#1D2620}
+body.ivory main body.hv-trang .so-muc{color:#55625A}
+body.ivory main body.hv-trang .so-muc b{color:#0F3D1F}
+body.ivory main body.hv-trang .ds li{color:#1D2620}
+body.ivory main body.hv-trang .khung-le{background:#FBF8F1}
+body.ivory main body.hv-trang .form input,body.ivory main body.hv-trang .form select,body.ivory main body.hv-trang .form textarea{color:#1D2620;background:#FBF8F1}
+body.ivory main body.hv-trang .form select option{background:#FBF8F1}
+body.ivory main body.hv-trang .tt-nav{background:#FBF8F1}
+body.ivory main body.hv-trang .tt-nav a{color:#1D2620}
+body.ivory main body.hv-trang .nut:not(.vien){color:#1D2620}
+body.ivory main body.hv-trang .nut.vien{color:#1D2620}
+body.ivory main body.hv-trang .kham-pha{color:#0F3D1F}
+body.ivory main body.hv-trang .mo,body.ivory main body.hv-trang .nho{color:#55625A}
+body.ivory main .cc-muc-luc{background:#FBF8F1}
+body.ivory main .cc-doc p,body.ivory main .cc-doc li{color:#1D2620}
+body.ivory main .cc-ba-chu li{background:#FBF8F1}
+body.ivory main body.pl-trang main a.pl-the-phap{color:#1D2620;background:#FBF8F1}
+body.ivory main .pl-the-phap small{color:#0F3D1F}
+body.ivory main .pl-the-phap span{color:#55625A}
+body.ivory main .pl-ph__dau h1{color:#1D2620}
+body.ivory main .pl-ph__phu{color:#55625A}
+body.ivory main .pl-ph__meta li{background:#FBF8F1}
+body.ivory main .pl-ph__meta b{color:#0F3D1F}
+body.ivory main .pl-ph__phan h2{color:#1D2620}
+body.ivory main .pl-ph__buoc li{background:#FBF8F1}
+body.ivory main .pl-ph__buoc small{color:#0F3D1F}
+body.ivory main .pl-ph__so{color:#1D2620}
+body.ivory main .pl-ph__tap{background:#FBF8F1}
+body.ivory main .pl-tap__so{color:#0F3D1F}
+body.ivory main .pl-tap__dong{color:#0F3D1F}
+body.ivory main .pl-ph__chan{color:#55625A}
+body.ivory main .pl-at .pl-canh-bao h2{color:#1D2620}
+body.ivory main .pl-at__bang div{background:#FBF8F1}
+body.ivory main .phan-cach{background:#FBF8F1}
+body.ivory main .phan-cach__cau{color:#1D2620}
+body.ivory main .pl-gt__phu{color:#0F3D1F}
+body.ivory main .pl-gt__ba>div{background:#FBF8F1}
+body.ivory main .pl-gt__icon{color:#0F3D1F}
+body.ivory main .pl-gt__ba small{color:#55625A}
+body.ivory main .pl-gt__qua{color:#0F3D1F}
+body.ivory main .pl-gt__them summary{color:#0F3D1F}
+body.ivory main .pl-gt__them h3{color:#1D2620}
+body.ivory main .pl-gt__thong-diep{color:#0F3D1F}
+body.ivory main .pl-ht__cap{color:#0F3D1F}
+body.ivory main body.pl-trang main .pl-ht a{color:#1D2620;background:#FBF8F1}
+body.ivory main .pl-ht i{color:#0F3D1F}
+body.ivory main .pl-ht span{color:#55625A}
+body.ivory main .pl-ht__ba{color:#0F3D1F}
+body.ivory main .o4__bt b{color:#1D2620}
+body.ivory main .o4__bt i{background:#FBF8F1}
+body.ivory main .o4-den .o4__bt{color:#1D2620}
+body.ivory main .o4-tho .o4__bt{color:#1D2620}
+body.ivory main .o4-sen .o4__bt{color:#1D2620}
+body.ivory main .muc.dai-phu,body.ivory main .truc-bia.dai-phu,body.ivory main body.hv-trang .muc.dai-phu{background:#FBF8F1}
+body.ivory main .hat-nav{background:#FBF8F1}
+body.ivory main .hat-nav__hat{background:#FBF8F1}
+body.ivory main .ktt__nut .bt,body.ivory main .ktt__nut img{background:#FBF8F1}
+body.ivory main .to-ong__vien2{background:#FBF8F1}
+body.ivory main .to-ong__chu b{color:#1D2620}
+body.ivory main .to-ong__chu small{color:#0F3D1F}
+body.ivory main .to-ong__cau{color:#1D2620}
+body.ivory main .to-ong__xuong{color:#0F3D1F}
+body.ivory main .sp-the__video{background:#FBF8F1}
+body.ivory main .sp-the__video video{background:#FBF8F1}
+body.ivory main .sp-the__chu h3{color:#1D2620}
+body.ivory main .sp-the__chu .nghieng{color:#0F3D1F}
+body.ivory main .sp-the__chu p{color:#1D2620}
+body.ivory main .sp-the__tt dt{color:#55625A}
+body.ivory main .kg-cc__trich{color:#1D2620}
+body.ivory main .yt-the li{background:#FBF8F1}
+body.ivory main .anh-thay figcaption{background:#FBF8F1}
+body.ivory main .dh-ky{background:#FBF8F1}
+body.ivory main .sp-bai__than h3{color:#1D2620}
+body.ivory main .sp-bai__than>.nghieng{color:#0F3D1F}
+body.ivory main .sp-bai__than p{color:#1D2620}
+body.ivory main .sp-bai__phan h4{color:#0F3D1F}
+body.ivory main .sp-bai__phan .ds b{color:#1D2620}
+body.ivory main .sp-bai__ghi{color:#55625A!important}
+body.ivory main .sp-bai__cham{color:#0F3D1F!important}
+body.ivory main .sp-bai__ky b{color:#1D2620}
+body.ivory main .sp-bai__ky span{color:#0F3D1F}
+body.ivory main .sp-bai__mua{background:#FBF8F1}
+body.ivory main .sp-bai__cb{background:#FBF8F1}
+body.ivory main .sp-bai__cb dd{color:#1D2620}
+body.ivory main .sp-bai__cb dd b,body.ivory main .sp-bai__mua b{color:#0F3D1F}
+body.ivory main .sp-bai__buoc b{color:#0F3D1F}
+body.ivory main .hs button{color:#1D2620}
+body.ivory main .hs button .bt{color:#1D2620}
+body.ivory main .vn__o b{color:#1D2620}
+body.ivory main .dnui__chu b{color:#1D2620}
+body.ivory main .ct__chu b{color:#1D2620}
+body.ivory main .bp__nut:hover{color:#1D2620}
+body.ivory main .doc-them__than{background:#FBF8F1}
+body.ivory main .chip-luoi li{background:#FBF8F1}
+body.ivory main .bn li{color:#1D2620}
+body.ivory main .bn__so{background:#FBF8F1}
+body.ivory main .nut-am .khoa-sol{color:#1D2620}
+body.ivory main .dl-tien li{color:#55625A}
+body.ivory main .dl-tien li b{color:#55625A}
+body.ivory main .dl-tien__chu{color:#55625A}
+body.ivory main .dl-buoc__dan{color:#55625A}
+body.ivory main .dl-o__nhan small{color:#55625A}
+body.ivory main .dl-form input:not([type=checkbox]):not([type=radio]),body.ivory main .dl-form select,body.ivory main .dl-form textarea{background:#FBF8F1}
+body.ivory main .dl-cap-cuu b{color:#1D2620}
+body.ivory main .dl-cap-cuu p{color:#1D2620}
+body.ivory main .dl-cap-cuu a{color:#1D2620}
+body.ivory main .dl-xem pre{color:#1D2620}
+body.ivory main .dl-luu{color:#55625A}
+body.ivory main .dl-zalo{color:#1D2620}
+body.ivory main .dl-loi{color:#1D2620}
+body.ivory main .dl-sau__ds{color:#1D2620}
+body.ivory main .dl-sau__luu{color:#55625A}
+body.ivory main .dx-nut{background:#FBF8F1}
+body.ivory main .dx-moi__hoa{background:#FBF8F1}
+body.ivory main .dk-qt__ten{color:#0F3D1F}
+body.ivory main .lm2__ten{color:#1D2620}
+body.ivory main .lm2__chan-ten{color:#1D2620}
+body.ivory main .lm2__loi{color:#1D2620}
+body.ivory main .lm2__loi b{color:#1D2620}
+body.ivory main .lm2__mo{color:#1D2620}
+body.ivory main .bang-tin__khung,body.ivory main .bp__khung,body.ivory main .bp__tam--0,body.ivory main .bp__tam--2,body.ivory main .bp__tam--3,body.ivory main .chan,body.ivory main .chan2,body.ivory main .cong-vao__vom,body.ivory main .dau-so__o,body.ivory main .dx-the,body.ivory main .hv-the__chu,body.ivory main .ktt__tang,body.ivory main .ktt__tang--2,body.ivory main .ktt__tang--3,body.ivory main .pl-ban-do,body.ivory main .pl-bia,body.ivory main .pl-bia__anh,body.ivory main .pl-loi-a__chu,body.ivory main .pl-the-lon,body.ivory main .pl-the-lon--nhat,body.ivory main .so-do__hat,body.ivory main .the-cong,body.ivory main .the-so,body.ivory main .to-ong__anh{--nen:#0E1A14;--nen-2:#0B1817;--ngoc:#123029;--ngoc-2:#0D221E;--chu:#F4EDDF;--mo:rgba(244,237,223,.66);--vang:#E1B65B;--vang-2:#F3D386;--vang-3:#9A6F22;--soi:rgba(225,182,91,.16);--soi-vang:rgba(225,182,91,.42);color:#F4EDDF}
+/* <<< NHỊP TRE · IVORY TỰ ĐỘNG */
+
+/* === NHỊP TRE · IVORY TAY (sửa tay, đặt sau khối tự động) === */
+body.ivory .chuong{--chu:#F4EDDF;--mo:rgba(244,237,223,.66);--vang:#E1B65B;--vang-2:#F3D386;color:#F4EDDF}
+body.ivory main .cong-vao__o{background:#FBF8F1;border-color:#DDD3BF;color:#1D2620;box-shadow:0 1px 0 rgba(15,61,31,.04)}
+body.ivory main .cong-vao__o:hover,body.ivory main .cong-vao__o:focus-visible{border-color:#4F8F2E;box-shadow:0 12px 30px -12px rgba(15,61,31,.25)}
+body.ivory main .cong-vao__vom::after{background:none;box-shadow:inset 0 0 0 1px rgba(15,61,31,.12)}
+body.ivory main .cong-vao__chu b{color:#1D2620}
+body.ivory main .cong-vao__chu span{color:#55625A;opacity:1}
+body.ivory main .cong-vao__chu i,body.ivory main .cong-vao__chu small{color:#0F3D1F}
+body.ivory main .cong-vao__ic svg,body.ivory main .cong-vao__ic .kg-bt__chu{color:#0F3D1F}
+body.ivory .vet:has(+ script + .chuong) ol,body.ivory .vet:has(+ .chuong) ol{color:rgba(244,237,223,.62)}
+body.ivory .vet:has(+ script + .chuong) [aria-current],body.ivory .vet:has(+ .chuong) [aria-current]{color:#EEE7D8}
+body.ivory main .the{background:#FBF8F1;border-color:#DDD3BF;color:#1D2620}
+body.ivory main .the h3{color:#1D2620}
+body.ivory main .the p{color:#55625A}
+body.ivory main .the .so{color:#4F8F2E}
+body.ivory .vet:has(+ script + .chuong) a,body.ivory .vet:has(+ .chuong) a{color:rgba(244,237,223,.62)}
+body.ivory main .cn{background:#FBF8F1;border-color:#DDD3BF}
+body.ivory main .cn figcaption p:last-child{color:#55625A}
+body.ivory main .goi--sau{--goi:#8A6420;--goi-nen:rgba(138,100,32,.08)}
+body.ivory main .goi--nhe{--goi:#1F6B5A;--goi-nen:rgba(31,107,90,.08)}
+body.ivory main .tt-trang-thai{color:#FBF8F1;background:#1F4A3A}
