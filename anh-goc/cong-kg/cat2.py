@@ -25,3 +25,10 @@ for ten, f, c in [('san-pham', 'cot-lac-duong-sinh.jpg', (150, 30, 585, 760))]:
     im.save(f'{G}cong-kg/{ten}.webp', quality=82)
     im.save(f'{G}cong-kg/{ten}.jpg', quality=84)
     print(ten, im.size)
+
+# Cổng Thải độc (11/12/2026): góc thảo dược, nước ép trên poster Thanh lọc Gan – Đường ruột (không có mặt người).
+for ten, f, c in [('thai-doc', 'thanh-loc-gan-duong-ruot.jpg', (0, 548, 340, 720))]:
+    im = Image.open(G + f).convert('RGB').crop(c)
+    im.save(f'{G}cong-kg/{ten}.webp', quality=82)
+    im.save(f'{G}cong-kg/{ten}.jpg', quality=84)
+    print(ten, im.size)

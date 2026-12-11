@@ -209,7 +209,7 @@ KHOA_SOL = ('<svg class="khoa-sol" width="22" height="22" viewBox="0 0 24 24" fi
 MENU = [('tinh-thuc.html', 'Về Quý Nhơn'), ('phap-lanh.html', 'Thực hành'), ('y-dao.html', 'Sức khỏe'),
         ('thuc-hanh.html', 'Học viện'), ('dong-hanh.html', 'Cộng đồng')]
 MENU_PHU = {'tinh-thuc.html': 'Không gian · hành trình tỉnh thức, Minh Tâm', 'phap-lanh.html': 'Pháp Lành · tự chăm sóc mỗi ngày',
-            'y-dao.html': 'Chăm sóc, dưỡng sinh, sản phẩm, thải độc', 'thuc-hanh.html': 'Khóa học, đào tạo', 'dong-hanh.html': 'Hoạt động, nhật ký'}
+            'y-dao.html': 'Chăm sóc, thải độc, dưỡng sinh, sản phẩm', 'thuc-hanh.html': 'Khóa học, đào tạo', 'dong-hanh.html': 'Hoạt động, nhật ký'}
 # Chân trang: lối vào các trang chính
 KHAM_PHA = [('tinh-thuc/mot-ngay.html', 'Thực hành mỗi ngày'), ('ve-nha.html', 'Con đường tỉnh thức'),
             ('sk-san-pham.html', 'Sản phẩm dưỡng sinh'), ('dat-lich.html', 'Đặt lịch tư vấn / CSSK'),
@@ -1437,6 +1437,32 @@ def _sp_luu_y(phan, so):
     return f'<section class="sp-bai__phan sp-bai__phan--than-trong"><h4>{t}</h4>{n}</section>'
 
 
+# Sản phẩm GỌN (Thầy 11/12/2026): ngoài chỉ hiện ảnh, tên, giá, MỘT đoạn ngắn công dụng + nút mua;
+# thông tin, thành phần, cách dùng, lưu ý và toàn văn nằm trong "Xem chi tiết sản phẩm" để khách tự mở.
+def sp_gon(ma, lop, anh, so, ten, nghieng, mo_ta, gia, gia_ghi, chi_tiet, ky='', nhan='Sản phẩm', mua='', luu='Trước khi dùng, mời bạn đọc phần lưu ý trong chi tiết sản phẩm.', nut_ct='Xem chi tiết sản phẩm', the=''):
+    return f"""<article class="khung sp-bai sp-gon{' ' + lop if lop else ''} hien-dan" id="{ma}">
+  {anh}
+  <div class="sp-bai__than">
+    <p class="so-muc"><b>{so}</b><i></i>{nhan}</p>
+    <h3>{ten}</h3>
+    <p class="nghieng">{nghieng}</p>
+    {the}
+    <p class="sp-gon__mo">{mo_ta}</p>
+    {mua or f"""<div class="sp-bai__mua">
+      <p><b>{gia}</b> ({gia_ghi}). Đặt mua qua Zalo, thanh toán bằng chuyển khoản trước hoặc nhận hàng trả tiền (COD).</p>
+      <div class="nhom-nut"><a class="nut" href="{ZALO}" target="_blank" rel="noopener">Hỏi mua qua Zalo</a></div>
+    </div>"""}
+    <p class="sp-gon__luu">{luu}</p>
+    {doc_them(chi_tiet + ky, nut_ct, 'sp-gon__ct')}
+  </div>
+</article>"""
+
+
+def _sp_toan(phan):
+    return ''.join(f'<section class="sp-bai__phan">'
+                   f'<h4>{t}</h4>{n}</section>' for t, n in phan)
+
+
 SP_TOM_RUOU = (chip_luoi([('ban-tay', 'Chỉ dùng ngoài da, không uống'), ('xoa-bop', 'Kết hợp thao tác xoa bóp'),
                           ('dong-ho', '2–3 lần/ngày theo nhãn'), ('la', 'Chai xịt 100 ml')], 'chip-luoi--4')
                + '<h4 class="sp-tom__td">Cách dùng</h4>'
@@ -1444,30 +1470,20 @@ SP_TOM_RUOU = (chip_luoi([('ban-tay', 'Chỉ dùng ngoài da, không uống'), (
                              ('Xoa bóp', 'Xịt vừa đủ, xoa nhẹ bằng lòng bàn tay.'), ('Hoàn tất', 'Để khô tự nhiên, rửa tay, đậy kín nắp.')])
                + _sp_luu_y(CL_PHAN, '5.'))
 
-SP_RUOU = f"""<article class="khung sp-bai hien-dan" id="ruou-xoa-bop">
-  <figure class="sp-bai__anh"><picture>
+SP_RUOU = sp_gon('ruou-xoa-bop', '', '''<figure class="sp-bai__anh"><picture>
     <source type="image/webp" srcset="assets/img/cot-lac-duong-sinh-800.webp 800w, assets/img/cot-lac-duong-sinh-1536.webp 1536w" sizes="(max-width:1200px) 100vw, 1160px">
-    <img src="assets/img/cot-lac-duong-sinh.jpg" width="1536" height="1024" loading="lazy" alt="Chai xịt Cốt Lạc Dưỡng Sinh, rượu xoa bóp thảo dược, bên gừng, quế và túi chườm thảo dược, nền tre trúc"></picture></figure>
-  <div class="sp-bai__than">
-    <p class="so-muc"><b>06.1</b><i></i>Sản phẩm</p>
-    <h3>Cốt Lạc Dưỡng Sinh – Rượu xoa bóp thảo dược</h3>
-    <p class="nghieng">Chăm sóc cơ xương khớp từ đôi bàn tay – Thuận tự nhiên, dưỡng thân mỗi ngày</p>
-    <dl class="sp-the__tt sp-bai__cb">
+    <img src="assets/img/cot-lac-duong-sinh.jpg" width="1536" height="1024" loading="lazy" alt="Chai xịt Cốt Lạc Dưỡng Sinh, rượu xoa bóp thảo dược, bên gừng, quế và túi chườm thảo dược, nền tre trúc"></picture></figure>''', '06.1', 'Cốt Lạc Dưỡng Sinh – Rượu xoa bóp thảo dược',
+    'Chăm sóc cơ xương khớp từ đôi bàn tay – Thuận tự nhiên, dưỡng thân mỗi ngày',
+    'Rượu xoa bóp thảo dược dùng ngoài da, kết hợp thao tác xoa bóp ở những vùng hay căng mỏi sau lao động, vận động hoặc sinh hoạt hằng ngày, hỗ trợ thư giãn.',
+    '108.000 đ', 'chai 100 ml',
+    '''<dl class="sp-the__tt sp-bai__cb">
       <dt>Dung tích</dt><dd>100 ml</dd>
       <dt>Giá</dt><dd><b>108.000 đ</b></dd>
-    </dl>
-    {SP_TOM_RUOU}
-    {doc_them('''<p>Cốt Lạc Dưỡng Sinh là sản phẩm rượu xoa bóp thảo dược do Thầy Nhơn nghiên cứu và bào chế, dựa trên định hướng chăm sóc sức khỏe theo Y học cổ truyền và kinh nghiệm thực hành xoa bóp, massage trị liệu.</p>
+    </dl>''' + SP_TOM_RUOU + '''<p>Cốt Lạc Dưỡng Sinh là sản phẩm rượu xoa bóp thảo dược do Thầy Nhơn nghiên cứu và bào chế, dựa trên định hướng chăm sóc sức khỏe theo Y học cổ truyền và kinh nghiệm thực hành xoa bóp, massage trị liệu.</p>
     <p>Sản phẩm được thiết kế để sử dụng ngoài da, kết hợp với thao tác xoa bóp tại những vùng cơ thể thường xuyên xuất hiện cảm giác căng mỏi sau lao động, vận động hoặc sinh hoạt hằng ngày.</p>
-    <p>Với định hướng chăm sóc cơ thể thuận tự nhiên, Cốt Lạc Dưỡng Sinh hướng đến việc hỗ trợ thư giãn thông qua sự kết hợp giữa chế phẩm xoa bóp thảo dược và phương pháp tác động bằng đôi bàn tay.</p>''' + ''.join(f'<section class="sp-bai__phan"><h4>{t}</h4>{n}</section>' for t, n in CL_PHAN if not t.startswith('5.')), 'Đọc toàn văn giới thiệu sản phẩm')}
-    <p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</span></p>
-    <p class="sp-bai__cham">Chăm sóc cơ thể bằng sự hiểu biết. Nuôi dưỡng sức khỏe bằng sự điều độ. Trân trọng từng chuyển động trong hành trình sống khỏe thuận tự nhiên.</p>
-    <div class="sp-bai__mua">
-      <p><b>108.000 đ</b> (chai 100 ml). Đặt mua qua Zalo, thanh toán bằng chuyển khoản trước hoặc nhận hàng trả tiền (COD).</p>
-      <div class="nhom-nut"><a class="nut" href="{ZALO}" target="_blank" rel="noopener">Hỏi mua qua Zalo</a></div>
-    </div>
-  </div>
-</article>"""
+    <p>Với định hướng chăm sóc cơ thể thuận tự nhiên, Cốt Lạc Dưỡng Sinh hướng đến việc hỗ trợ thư giãn thông qua sự kết hợp giữa chế phẩm xoa bóp thảo dược và phương pháp tác động bằng đôi bàn tay.</p>''' + _sp_toan([x for x in CL_PHAN if not x[0].startswith('5.')]),
+    '<p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</span></p>'
+    '<p class="sp-bai__cham">Chăm sóc cơ thể bằng sự hiểu biết. Nuôi dưỡng sức khỏe bằng sự điều độ. Trân trọng từng chuyển động trong hành trình sống khỏe thuận tự nhiên.</p>')
 
 
 # Đường mía thảo dược dưỡng sinh: bài + ảnh Thầy gửi 08/12/2026 (nguyên văn, chỉ sắp trình bày).
@@ -1523,31 +1539,268 @@ SP_TOM_DUONG_MIA = ('<h4 class="sp-tom__td">Thành phần</h4>'
                     + buoc_ngang([('2–3 viên', 'Cho vào cốc.'), ('Nước nóng', 'Thêm nước nóng, khuấy đều.'), ('Theo nhãn', 'Không tự ý tăng lượng.')])
                     + _sp_luu_y(DM_PHAN, '4.'))
 
-SP_DUONG_MIA = f"""<article class="khung sp-bai hien-dan" id="duong-mia">
-  <figure class="sp-bai__anh"><picture>
+SP_DUONG_MIA = sp_gon('duong-mia', '', '''<figure class="sp-bai__anh"><picture>
     <source type="image/webp" srcset="assets/img/duong-mia-thao-duoc-800.webp 800w, assets/img/duong-mia-thao-duoc-1400.webp 1400w" sizes="(max-width:1200px) 100vw, 1160px">
-    <img src="assets/img/duong-mia-thao-duoc.jpg" width="1672" height="941" loading="lazy" alt="Đĩa đường mía thảo dược cắt viên, bên cạnh mía, gừng, lát hà thủ ô, vỏ sò và muối biển trên bàn gỗ, nền tre trúc"></picture></figure>
-  <div class="sp-bai__than">
-    <p class="so-muc"><b>06.2</b><i></i>Sản phẩm</p>
-    <h3>Đường mía thảo dược dưỡng sinh</h3>
-    <p class="nghieng">Vị ngọt tự nhiên – Gìn giữ nếp sống thuận tự nhiên</p>
-    <dl class="sp-the__tt sp-bai__cb">
+    <img src="assets/img/duong-mia-thao-duoc.jpg" width="1672" height="941" loading="lazy" alt="Đĩa đường mía thảo dược cắt viên, bên cạnh mía, gừng, lát hà thủ ô, vỏ sò và muối biển trên bàn gỗ, nền tre trúc"></picture></figure>''', '06.2', 'Đường mía thảo dược dưỡng sinh Nhà Trúc',
+    'Vị ngọt tự nhiên – Gìn giữ nếp sống thuận tự nhiên',
+    'Mật mía kết hợp Hà thủ ô, gừng, vỏ sò và muối biển thô theo hướng thực dưỡng truyền thống: một lựa chọn tạo vị ngọt cho người quan tâm đến nguyên liệu tự nhiên và lối sống dưỡng sinh. Pha 2–3 viên với nước nóng.',
+    '185.000 đ/kg', 'túi 1 kg',
+    '''<dl class="sp-the__tt sp-bai__cb">
       <dt>Khối lượng</dt><dd>1 kg/túi</dd>
       <dt>Hạn sử dụng</dt><dd>6 tháng</dd>
       <dt>Bảo quản</dt><dd>Tốt nhất trong ngăn mát</dd>
       <dt>Giá</dt><dd><b>185.000 đ/kg</b></dd>
-    </dl>
-    {SP_TOM_DUONG_MIA}
-    {doc_them('''<p>Đường mía thảo dược dưỡng sinh là sản phẩm kết hợp mật mía cùng một số nguyên liệu có nguồn gốc tự nhiên như Hà thủ ô, gừng, vỏ sò và muối biển thô. Sản phẩm được giới thiệu theo hướng thực dưỡng truyền thống, mang đến một lựa chọn tạo vị ngọt cho những người quan tâm đến nguyên liệu tự nhiên và lối sống dưỡng sinh.</p>
+    </dl>''' + SP_TOM_DUONG_MIA + '''<p>Đường mía thảo dược dưỡng sinh là sản phẩm kết hợp mật mía cùng một số nguyên liệu có nguồn gốc tự nhiên như Hà thủ ô, gừng, vỏ sò và muối biển thô. Sản phẩm được giới thiệu theo hướng thực dưỡng truyền thống, mang đến một lựa chọn tạo vị ngọt cho những người quan tâm đến nguyên liệu tự nhiên và lối sống dưỡng sinh.</p>
     <p>Trong văn hóa ẩm thực phương Đông, mía và gừng là những nguyên liệu quen thuộc. Khi kết hợp cùng các thành phần thảo dược, chúng tạo nên một sản phẩm có hương vị riêng, gợi nhớ cách chế biến thực phẩm truyền thống.</p>
-    <p>Tại Đức Nghiêm Trí, chúng tôi quan tâm không chỉ đến thành phần của một sản phẩm mà còn đến nguồn gốc, cách chế biến, chất lượng và sự phù hợp với người sử dụng.</p>''' + ''.join(f'<section class="sp-bai__phan"><h4>{t}</h4>{n}</section>' for t, n in DM_PHAN if not t.startswith('4.')), 'Đọc toàn văn giới thiệu sản phẩm')}
-    <p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</span></p>
-    <div class="sp-bai__mua">
-      <p><b>185.000 đ/kg</b> (túi 1 kg). Đặt mua qua Zalo, thanh toán bằng chuyển khoản trước hoặc nhận hàng trả tiền (COD).</p>
-      <div class="nhom-nut"><a class="nut" href="{ZALO}" target="_blank" rel="noopener">Hỏi mua qua Zalo</a></div>
-    </div>
-  </div>
-</article>"""
+    <p>Tại Đức Nghiêm Trí, chúng tôi quan tâm không chỉ đến thành phần của một sản phẩm mà còn đến nguồn gốc, cách chế biến, chất lượng và sự phù hợp với người sử dụng.</p>''' + _sp_toan([x for x in DM_PHAN if not x[0].startswith('4.')]),
+    '<p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</span></p>')
+
+
+# Siro Atiso đỏ dưỡng sinh Nhà Trúc: bài + poster Thầy gửi 11/12/2026 (nguyên văn, chỉ sắp trình bày).
+# Ảnh gốc anh-goc/san-pham/siro-atiso-do-goc-thay-gui.png.
+AT_PHAN = [
+    ('1. Atiso đỏ – Giá trị từ sắc đỏ thiên nhiên',
+     '<p>Atiso đỏ (Hibiscus sabdariffa), còn được gọi là bụp giấm, là loại thực vật nhiệt đới được sử dụng phổ biến trong ẩm thực và đồ uống truyền thống.</p>'
+     '<p>Đài hoa Atiso đỏ chứa nhiều hợp chất thực vật có giá trị, đáng chú ý là:</p>' + _dm_ds([
+        '<b>Anthocyanin:</b> Nhóm sắc tố thực vật tạo nên màu đỏ đặc trưng, có hoạt tính chống oxy hóa.',
+        '<b>Polyphenol và flavonoid:</b> Những hợp chất thực vật được quan tâm trong các nghiên cứu về sức khỏe.',
+        '<b>Acid hữu cơ:</b> Góp phần tạo nên vị chua thanh tự nhiên đặc trưng của Atiso đỏ.'])
+     + '<p class="sp-bai__ghi">Một số nghiên cứu trên người cho thấy chế phẩm Atiso đỏ có tiềm năng hỗ trợ cải thiện một số chỉ số huyết áp và chuyển hóa. Tuy nhiên, bằng chứng còn hạn chế và kết quả nghiên cứu không thể mặc nhiên áp dụng cho mọi sản phẩm siro thủ công.</p>'),
+    ('2. Ba nguyên liệu – Một tinh thần thuận tự nhiên', _dm_ds([
+        '<b>Atiso đỏ:</b> Nguyên liệu chủ đạo tạo nên sắc đỏ và hương vị đặc trưng.',
+        '<b>Đường mía thô:</b> Tạo vị ngọt, cân bằng vị chua của Atiso đỏ.',
+        '<b>Muối thô:</b> Thành phần phối hợp trong công thức chế biến, góp phần hoàn thiện hương vị.'])
+     + '<p>Ba nguyên liệu được kết hợp theo phương pháp chế biến thủ công của Nhà Trúc.</p>'),
+    ('3. Cách thưởng thức',
+     '<p>Có thể pha siro với nước lọc hoặc nước ấm tùy sở thích.</p>' + _dm_ds([
+        'Pha loãng với nước để tạo thức uống giải khát.',
+        'Dùng cùng đá khi muốn thưởng thức vị chua ngọt mát lành.',
+        'Có thể kết hợp với một lát chanh hoặc lá bạc hà để tăng hương vị.'])
+     + '<p class="sp-bai__ghi">Nên sử dụng lượng vừa phải và tính cả lượng đường từ siro trong khẩu phần ăn hằng ngày.</p>'),
+    ('4. Thông tin sản phẩm', _dm_ds([
+        'Tên sản phẩm: Siro Atiso đỏ dưỡng sinh Nhà Trúc.',
+        'Thương hiệu: Nhà Trúc.',
+        'Đơn vị giới thiệu: Đức Nghiêm Trí – Thầy Nhơn.',
+        'Thành phần: Atiso đỏ, đường mía thô tự nhiên, muối thô.',
+        'Quy cách: Hũ 500g.',
+        'Giá bán: 550.000 đồng/hũ.',
+        'Phương pháp chế biến: Thủ công.'])),
+    ('5. Một lưu ý nhỏ khi sử dụng',
+     '<p>Atiso đỏ là thực phẩm có thể sử dụng trong chế độ ăn uống thông thường, nhưng không phải thuốc điều trị bệnh.</p>'
+     '<p>Người có huyết áp thấp, người đang sử dụng thuốc điều trị huyết áp hoặc thuốc hạ đường huyết nên tham khảo ý kiến nhân viên y tế nếu muốn sử dụng thường xuyên. Phụ nữ mang thai và cho con bú nên thận trọng.</p>'
+     '<p>Sản phẩm có sử dụng đường mía nên người mắc đái tháo đường cần đặc biệt lưu ý lượng đường tiêu thụ.</p>'),
+    ('6. Thông điệp từ Đức Nghiêm Trí',
+     '<p>Chúng tôi tin rằng chăm sóc sức khỏe không nhất thiết phải bắt đầu từ những điều phức tạp.</p>'
+     '<p>Đôi khi, đó là sự lựa chọn một nguyên liệu tốt, một thức uống phù hợp, một bữa ăn cân bằng và sự hiểu biết về chính cơ thể mình.</p>'
+     '<p>Nhà Trúc lựa chọn con đường làm sản phẩm thủ công, trân trọng nguyên liệu tự nhiên và gửi gắm sự chỉn chu trong từng hũ siro.</p>'
+     '<p class="sp-bai__cham">Nhà Trúc – Chắt lọc từ thiên nhiên, gửi trao sự an lành.</p>'),
+]
+
+SP_TOM_ATISO = ('<h4 class="sp-tom__td">Thành phần</h4>'
+                + chip_luoi([('sen', 'Atiso đỏ'), ('tra', 'Đường mía thô'), ('song-lanh', 'Muối thô')], 'chip-luoi--3')
+                + '<h4 class="sp-tom__td">Cách thưởng thức</h4>'
+                + buoc_ngang([('Pha loãng', 'Với nước lọc hoặc nước ấm.'), ('Thêm đá', 'Vị chua ngọt mát lành.'), ('Chanh, bạc hà', 'Một lát chanh hoặc lá bạc hà.')])
+                + _sp_luu_y(AT_PHAN, '5.'))
+
+SP_ATISO = sp_gon('atiso-do', 'sp-bai--doc', '''<figure class="sp-bai__anh"><picture>
+    <source type="image/webp" srcset="assets/img/siro-atiso-do-600.webp 600w, assets/img/siro-atiso-do-1024.webp 1024w" sizes="(max-width:600px) 100vw, 480px">
+    <img src="assets/img/siro-atiso-do.jpg" width="1024" height="1536" loading="lazy" alt="Hũ Siro Atiso đỏ dưỡng sinh Nhà Trúc nắp giấy buộc dây, bên đài hoa Atiso đỏ, khúc mía và bát muối thô trên nia tre"></picture></figure>''', '06.3', 'Siro Atiso đỏ dưỡng sinh Nhà Trúc',
+    'Vị chua thanh từ thiên nhiên – Chắt lọc bằng sự tận tâm',
+    'Siro thủ công từ đài hoa Atiso đỏ, đường mía thô và muối thô: màu đỏ ruby tự nhiên, vị chua thanh hòa vị ngọt dịu. Pha với nước lọc hoặc nước ấm làm thức uống giải khát.',
+    '550.000 đ/hũ', 'hũ 500 g',
+    '''<dl class="sp-the__tt sp-bai__cb">
+      <dt>Quy cách</dt><dd>Hũ 500 g</dd>
+      <dt>Chế biến</dt><dd>Thủ công</dd>
+      <dt>Giá</dt><dd><b>550.000 đ/hũ</b></dd>
+    </dl>''' + SP_TOM_ATISO + '''<p>Sản phẩm dưỡng sinh thuộc hệ sinh thái Đức Nghiêm Trí.</p>
+    <p>Có những giá trị chăm sóc sức khỏe không đến từ sự cầu kỳ, mà bắt đầu từ việc lựa chọn những nguyên liệu tự nhiên và trân trọng từng công đoạn chế biến.</p>
+    <p>Siro Atiso đỏ dưỡng sinh Nhà Trúc được hình thành từ tinh thần ấy.</p>
+    <p>Sản phẩm được lựa chọn và chế biến hoàn toàn thủ công từ những nguyên liệu thuần tự nhiên, kết hợp giữa đài hoa Atiso đỏ, đường mía thô tự nhiên và muối thô.</p>
+    <p>Qua quá trình chế biến tỉ mỉ, những nguyên liệu mộc mạc được kết hợp để tạo nên một sản phẩm siro có màu đỏ ruby tự nhiên, vị chua thanh đặc trưng của Atiso đỏ, hòa quyện cùng vị ngọt dịu của đường mía.</p>
+    <p>Đây không đơn thuần là một thức uống giải khát, mà còn là một lựa chọn nhỏ trong lối sống hướng đến thực phẩm tự nhiên và sự chăm sóc sức khỏe có ý thức.</p>''' + _sp_toan([x for x in AT_PHAN if not x[0].startswith('5.')]),
+    '<p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Sản phẩm dưỡng sinh trong hệ sinh thái Đức Nghiêm Trí.</span></p>')
+
+
+# Thanh lọc toàn diện: bài + poster Thầy gửi 11/12/2026 (nguyên văn, chỉ sắp trình bày). Poster có ảnh Thầy, Thầy tự gửi.
+# Ảnh gốc anh-goc/dich-vu/thanh-loc-toan-dien-goc-thay-gui.png.
+def _tl_ds(ds):
+    return '<ul class="ds">' + ''.join(f'<li>{x}</li>' for x in ds) + '</ul>'
+
+
+TL_PHAN = [
+    ('I. Thời gian và hình thức', _tl_ds([
+        '<b>Thời gian:</b> Từ 7 đến 30 ngày.',
+        '<b>Hình thức:</b> Chăm sóc tập trung tại cơ sở hoặc theo dõi có hướng dẫn tùy điều kiện chuyên môn và tình trạng sức khỏe.',
+        '<b>Đối tượng:</b> Người trưởng thành có nhu cầu điều chỉnh lối sống, dinh dưỡng, tiêu hóa và phục hồi thể trạng.',
+        '<b>Phương pháp:</b> Cá nhân hóa theo thể trạng, tiền sử sức khỏe và khả năng đáp ứng của từng người.'])),
+    ('II. Lộ trình 3 giai đoạn',
+     '<h5>Giai đoạn 1 – Điều chỉnh và thanh lọc</h5><p><i>Thời gian dự kiến: 1–5 ngày</i></p>'
+     '<p>Đây là giai đoạn chuẩn bị và giảm tải cho cơ thể trước khi bước vào chương trình chăm sóc chuyên sâu.</p><p>Các hoạt động gồm:</p>' + _tl_ds([
+        'Đánh giá thể trạng, tiền sử bệnh lý và thói quen sinh hoạt.',
+        'Điều chỉnh chế độ ăn uống, giảm thực phẩm chế biến sẵn và những yếu tố bất lợi.',
+        'Xây dựng chế độ dinh dưỡng phù hợp với khả năng tiêu hóa.',
+        'Hướng dẫn uống nước, nghỉ ngơi, vận động nhẹ và điều hòa hơi thở.',
+        'Chăm sóc tiêu hóa và hỗ trợ duy trì chức năng sinh lý tự nhiên của cơ thể.'])
+     + '<p><b>Mục tiêu:</b> Tạo nền tảng ổn định, giúp cơ thể thích nghi với những thay đổi trước khi chuyển sang giai đoạn tiếp theo.</p>'
+     '<h5>Giai đoạn 2 – Chăm sóc và phục hồi chuyên sâu</h5><p><i>Thời gian: Cá nhân hóa theo liệu trình</i></p>'
+     '<p>Đây là giai đoạn trọng tâm của chương trình.</p>'
+     '<p>Dựa trên kết quả đánh giá sức khỏe, chuyên gia sẽ lựa chọn phương pháp chăm sóc phù hợp. Trong những trường hợp đủ điều kiện, có thể cân nhắc phương pháp nhịn ăn có giám sát chuyên môn.</p>'
+     '<p>Chương trình quan tâm đến cơ chế Autophagy (tự thực bào) – một quá trình sinh học giúp tế bào phân giải và tái chế những thành phần bên trong tế bào.</p>'
+     '<p>Bên cạnh đó, người tham gia được hướng dẫn:</p>' + _tl_ds([
+        'Theo dõi tình trạng sức khỏe và khả năng đáp ứng của cơ thể.',
+        'Chăm sóc tiêu hóa và cân bằng dinh dưỡng.',
+        'Thực hành thiền, hơi thở và thư giãn.',
+        'Vận động dưỡng sinh phù hợp.',
+        'Nghỉ ngơi và điều chỉnh nhịp sinh hoạt.'])
+     + '<p class="sp-bai__ghi"><b>Lưu ý:</b> Nhịn ăn không phải phương pháp bắt buộc cho tất cả mọi người. Việc áp dụng phải có chỉ định, sàng lọc chống chỉ định và theo dõi y tế phù hợp. Không tự ý nhịn ăn kéo dài tại nhà.</p>'
+     '<h5>Giai đoạn 3 – Hòa nhập và tái lập dinh dưỡng</h5><p><i>Thời gian: Theo tình trạng và mức độ phục hồi</i></p>'
+     '<p>Sau giai đoạn điều chỉnh ăn uống hoặc nhịn ăn có giám sát, cơ thể cần được đưa trở lại chế độ dinh dưỡng một cách phù hợp.</p>'
+     '<p>Đây là giai đoạn rất quan trọng, không đơn thuần là ăn uống trở lại mà còn là quá trình xây dựng nền tảng chăm sóc sức khỏe lâu dài.</p>'
+     '<p>Nội dung thực hiện:</p>' + _tl_ds([
+        'Hướng dẫn ăn trở lại theo từng bước phù hợp.',
+        'Lựa chọn thực phẩm dễ tiêu hóa, cân đối năng lượng và dưỡng chất.',
+        'Hướng dẫn chuẩn bị các món ăn dưỡng sinh tại nhà.',
+        'Điều chỉnh khẩu phần, thời gian ăn và thói quen tiêu hóa.',
+        'Xây dựng chế độ vận động, nghỉ ngơi, thiền và hơi thở.',
+        'Hướng dẫn duy trì lối sống thuận tự nhiên sau khi kết thúc chương trình.'])
+     + '<p><b>Mục tiêu:</b> Giúp người tham gia từng bước trở lại nhịp sinh hoạt bình thường, xây dựng thói quen ăn uống và chăm sóc sức khỏe bền vững.</p>'),
+    ('III. Những giá trị cốt lõi của chương trình',
+     '<p>Thanh lọc toàn diện không chỉ tập trung vào chế độ ăn uống mà còn tiếp cận sức khỏe trên nhiều phương diện:</p><ol class="ds">'
+     '<li><b>Thân:</b> Dinh dưỡng, tiêu hóa, vận động, nghỉ ngơi và chăm sóc cơ thể.</li>'
+     '<li><b>Hơi thở:</b> Thực hành thở tự nhiên, thư giãn và điều hòa nhịp sinh hoạt.</li>'
+     '<li><b>Tâm:</b> Thiền định, quan sát thân tâm và giảm căng thẳng.</li>'
+     '<li><b>Lối sống:</b> Hình thành thói quen ăn uống, vận động và sinh hoạt phù hợp.</li></ol>'
+     '<p>Chúng tôi không hướng đến những lời hứa chữa khỏi bệnh hay kết quả thần kỳ trong vài ngày. Điều quan trọng là giúp mỗi người hiểu cơ thể, biết chăm sóc bản thân và từng bước xây dựng nền tảng sức khỏe chủ động.</p>'),
+    ('IV. Đối tượng tham gia',
+     '<p>Chương trình có thể được tư vấn cho:</p>' + _tl_ds([
+        'Người muốn điều chỉnh chế độ ăn uống và sinh hoạt.',
+        'Người có thói quen ăn uống thiếu cân bằng.',
+        'Người muốn cải thiện chất lượng giấc ngủ và thể trạng.',
+        'Người có vấn đề tiêu hóa cần được đánh giá và chăm sóc phù hợp.',
+        'Người mong muốn thực hành dưỡng sinh, thiền và chăm sóc sức khỏe tự nhiên.'])
+     + '<p class="sp-bai__ghi">Đối với người có bệnh lý mạn tính, sức khỏe suy yếu, đang sử dụng thuốc hoặc có bệnh lý phức tạp, cần được bác sĩ đánh giá trước khi tham gia. Chương trình không thay thế chẩn đoán, điều trị y khoa hoặc thuốc đang được kê đơn.</p>'),
+    ('V. Quy trình tham gia', _tl_ds([
+        '<b>Bước 1 – Đăng ký tư vấn:</b> Trao đổi về mục tiêu, nhu cầu và tình trạng sức khỏe.',
+        '<b>Bước 2 – Thăm khám, đánh giá:</b> Xem xét tiền sử bệnh lý, thuốc đang sử dụng, thể trạng và các yếu tố nguy cơ.',
+        '<b>Bước 3 – Xây dựng liệu trình:</b> Lựa chọn thời gian 7–30 ngày và phương pháp chăm sóc phù hợp.',
+        '<b>Bước 4 – Thực hiện chương trình:</b> Theo dõi, hướng dẫn và điều chỉnh trong suốt quá trình.',
+        '<b>Bước 5 – Hòa nhập:</b> Hướng dẫn dinh dưỡng, vận động và duy trì thói quen chăm sóc sức khỏe tại nhà.'])),
+    ('VI. Chi phí chương trình',
+     '<p><b>Trọn gói: 7.500.000 – 10.000.000 VNĐ/người</b></p><p>Mức phí được xác định sau khi tư vấn trực tiếp, căn cứ vào:</p>' + _tl_ds([
+        'Thời gian tham gia: 7–30 ngày.',
+        'Tình trạng sức khỏe và nhu cầu chăm sóc.',
+        'Hình thức theo dõi và chăm sóc phù hợp.'])
+     + '<p>Chi phí được thống nhất trước khi bắt đầu liệu trình. Không thu thêm chi phí dịch vụ ngoài gói đã thống nhất.</p>'),
+    ('VII. Đăng ký tư vấn',
+     '<p>Mỗi cơ thể có một nền tảng sức khỏe và khả năng thích nghi khác nhau. Vì vậy, chúng tôi không áp dụng một công thức thanh lọc chung cho tất cả mọi người.</p>'
+     '<p>Hãy bắt đầu bằng việc hiểu rõ tình trạng sức khỏe của mình.</p>'),
+]
+
+def goi_tt(ds):
+    """Dải 3 thông tin nhận diện gói: [(biểu tượng, nhãn, giá trị)]."""
+    return '<ul class="goi__tt">' + ''.join(f'<li>{bt(ic, "bt")}<span><small>{n}</small><b>{v}</b></span></li>' for ic, n, v in ds) + '</ul>'
+
+
+SP_THANH_LOC = sp_gon('toan-dien', 'sp-bai--poster goi goi--sau', '''<figure class="sp-bai__anh"><picture>
+    <source type="image/webp" srcset="assets/img/thanh-loc-toan-dien-600.webp 600w, assets/img/thanh-loc-toan-dien-1199.webp 1199w" sizes="(max-width:760px) 100vw, 720px">
+    <img src="assets/img/thanh-loc-toan-dien.jpg" width="1199" height="1312" loading="lazy" alt="Poster chương trình Thanh lọc toàn diện của Đức Nghiêm Trí: lộ trình 3 giai đoạn, thời gian 7–30 ngày, chi phí trọn gói 7.500.000–10.000.000 VNĐ"></picture></figure>''',
+    '01', 'Thanh lọc toàn diện',
+    'Chương trình chăm sóc – thanh lọc – phục hồi sức khỏe thuận tự nhiên',
+    'Chương trình 7–30 ngày, lộ trình 3 giai đoạn: Điều chỉnh và thanh lọc · Chăm sóc và phục hồi chuyên sâu · Hòa nhập và tái lập dinh dưỡng. Kết hợp Y học cổ truyền, Naturopathy, dưỡng sinh, dinh dưỡng, vận động nhẹ nhàng, thiền và hơi thở. Mỗi người được thăm khám, đánh giá và tư vấn trước khi chọn liệu trình.',
+    '', '',
+    '''<p>Có những lúc cơ thể cần được nghỉ ngơi, điều chỉnh lại nhịp sinh hoạt, dinh dưỡng và những thói quen đã tích tụ qua nhiều năm.</p>
+    <p>Thanh lọc toàn diện là chương trình chăm sóc sức khỏe chuyên sâu, được xây dựng theo hướng tiếp cận tự nhiên, kết hợp kiến thức Y học cổ truyền, Naturopathy, dưỡng sinh, dinh dưỡng, vận động nhẹ nhàng và thực hành thiền – hơi thở.</p>
+    <p>Chương trình hướng đến việc giảm tải những thói quen sinh hoạt bất lợi, hỗ trợ chức năng tiêu hóa, xây dựng lại nền tảng dinh dưỡng và tạo điều kiện để cơ thể duy trì các cơ chế điều hòa, tái tạo tự nhiên.</p>
+    <p>Mỗi người sẽ được thăm khám, đánh giá và tư vấn trước khi lựa chọn thời gian cũng như phương pháp chăm sóc phù hợp.</p>''' + _sp_toan(TL_PHAN),
+    '<p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Hướng dẫn: Thầy Nhơn · Điện thoại: 0915.472.315</span><span>Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</span></p>',
+    nhan='Gói 1 · Chuyên sâu',
+    the=goi_tt([('lich', 'Thời gian', '7–30 ngày'), ('nguoi', 'Hình thức', 'Tại cơ sở hoặc theo dõi'), ('am-duong', 'Trọng tâm', 'Thân · Hơi thở · Tâm · Lối sống')]),
+    mua=f'''<div class="sp-bai__mua">
+      <p>Chi phí trọn gói <b>7.500.000 – 10.000.000 đ/người</b>, xác định sau khi tư vấn trực tiếp, thống nhất trước khi bắt đầu, không thu thêm ngoài gói.</p>
+      <div class="nhom-nut"><a class="nut" href="dat-lich.html">Đăng ký tư vấn</a><a class="nut vien" href="tel:0915472315">Gọi 0915.472.315</a></div>
+    </div>''',
+    luu='Lưu ý: nhịn ăn không bắt buộc với mọi người, chỉ áp dụng khi có chỉ định, sàng lọc chống chỉ định và theo dõi y tế. Không tự ý nhịn ăn kéo dài tại nhà. Người có bệnh mạn tính hoặc đang dùng thuốc cần được bác sĩ đánh giá trước.',
+    nut_ct='Xem chi tiết chương trình')
+
+# Gói 2 · Thanh lọc Gan – Đường ruột: bài + poster Thầy gửi 11/12/2026 (nguyên văn, chỉ sắp trình bày).
+# Ảnh gốc anh-goc/dich-vu/thanh-loc-gan-duong-ruot-goc-thay-gui.png (poster có ảnh Thầy, Thầy tự gửi).
+# Nhận diện hai gói (Thầy 11/12): Gói 1 Chuyên sâu = màu vàng (goi--sau), Gói 2 Linh hoạt = màu xanh ngọc (goi--nhe).
+GL_PHAN = [
+    ('1. Giới thiệu chương trình',
+     '<p>Trong cuộc sống hiện đại, thói quen ăn uống thiếu cân bằng, sử dụng nhiều thực phẩm chế biến sẵn, ăn tối muộn, ít vận động và căng thẳng kéo dài có thể ảnh hưởng đến hoạt động của hệ tiêu hóa và sức khỏe chuyển hóa.</p>'
+     '<p>Không phải ai cũng có điều kiện dành 7–30 ngày để tham gia một chương trình thanh lọc chuyên sâu. Đặc biệt, với người đang đi làm, việc thay đổi hoàn toàn chế độ sinh hoạt đôi khi rất khó thực hiện.</p>'
+     '<p>Xuất phát từ nhu cầu đó, Đức Nghiêm Trí xây dựng chương trình Thanh lọc Gan – Đường ruột, một liệu trình chăm sóc sức khỏe thuận tự nhiên, có thể kết hợp với nhịp sống và công việc hằng ngày.</p>'
+     '<p>Chương trình tập trung vào việc điều chỉnh dinh dưỡng ban ngày, tạo khoảng nghỉ ăn uống vào buổi tối, kết hợp sử dụng thức uống thảo dược và nước ép tự nhiên theo hướng dẫn chuyên môn.</p>'
+     '<p>Mục tiêu là giúp người tham gia hình thành thói quen ăn uống hợp lý, chăm sóc hệ tiêu hóa và chủ động bảo vệ sức khỏe lâu dài.</p>'),
+    ('2. Thời gian thực hiện', _tl_ds([
+        '<b>Thời gian:</b> Từ 1–14 ngày.',
+        '<b>Hình thức:</b> Chăm sóc và theo dõi theo liệu trình cá nhân.',
+        '<b>Phương pháp:</b> Điều chỉnh dinh dưỡng ban ngày kết hợp thức uống thảo dược vào buổi tối.',
+        '<b>Đối tượng:</b> Người trưởng thành có nhu cầu điều chỉnh thói quen ăn uống và chăm sóc sức khỏe tiêu hóa.'])),
+    ('3. Lộ trình thanh lọc 3 bước',
+     '<h5>Bước 1 – Điều chỉnh dinh dưỡng ban ngày</h5>'
+     '<p>Buổi sáng và buổi trưa, người tham gia vẫn duy trì chế độ ăn uống phù hợp với nhu cầu năng lượng và công việc.</p><p>Chuyên gia hướng dẫn:</p>' + _tl_ds([
+        'Lựa chọn thực phẩm tự nhiên, cân bằng dinh dưỡng.',
+        'Hạn chế thực phẩm chế biến sẵn, đồ ăn quá nhiều dầu mỡ và đường bổ sung.',
+        'Điều chỉnh lượng thức ăn và thời gian ăn.',
+        'Bổ sung nước phù hợp với thể trạng.',
+        'Khuyến khích vận động nhẹ và duy trì thói quen sinh hoạt lành mạnh.'])
+     + '<h5>Bước 2 – Chăm sóc buổi tối với thức uống tự nhiên</h5>'
+     '<p>Lúc 20h30, người tham gia sử dụng thức uống chăm sóc buổi tối theo công thức và hướng dẫn riêng của chuyên gia.</p>'
+     '<p>Thức uống được xây dựng từ các nguyên liệu tự nhiên như:</p>' + _tl_ds([
+        'Thảo dược phù hợp.', 'Nước ép hoa quả.', 'Các thành phần thực vật được lựa chọn theo công thức của chương trình.'])
+     + '<p>Tùy tình trạng sức khỏe, chuyên gia sẽ hướng dẫn thời điểm sử dụng, thành phần và lượng dùng phù hợp.</p>'
+     '<p>Người tham gia có thể thực hiện khoảng nghỉ ăn uống vào buổi tối, không sử dụng thêm thức ăn đặc nếu phù hợp với thể trạng và phương án dinh dưỡng đã được tư vấn.</p>'
+     '<p>Mục đích:</p>' + _tl_ds([
+        'Hạn chế thói quen ăn tối quá muộn.', 'Điều chỉnh thời gian ăn uống.',
+        'Hỗ trợ duy trì hoạt động tiêu hóa phù hợp.', 'Tạo điều kiện để cơ thể có khoảng nghỉ giữa các bữa ăn.'])
+     + '<h5>Bước 3 – Theo dõi và duy trì</h5>'
+     '<p>Trong suốt liệu trình, người tham gia được hướng dẫn theo dõi tình trạng cơ thể và điều chỉnh chế độ chăm sóc.</p><p>Các nội dung bao gồm:</p>' + _tl_ds([
+        'Theo dõi khả năng tiêu hóa và đại tiện.', 'Quan sát chất lượng giấc ngủ.', 'Điều chỉnh chế độ ăn uống.',
+        'Hướng dẫn lựa chọn thực phẩm phù hợp.', 'Xây dựng thói quen ăn uống và sinh hoạt bền vững sau chương trình.'])),
+    ('4. Những ai phù hợp với chương trình?',
+     '<p>Chương trình được thiết kế hướng đến:</p>' + _tl_ds([
+        'Người đang đi làm, bận rộn và ít thời gian nghỉ dưỡng.', 'Người có thói quen ăn tối muộn.',
+        'Người muốn điều chỉnh chế độ ăn uống thiếu cân bằng.', 'Người mong muốn chăm sóc sức khỏe tiêu hóa.',
+        'Người muốn xây dựng thói quen ăn uống và sinh hoạt thuận tự nhiên.'])
+     + '<p class="sp-bai__ghi">Người mắc bệnh gan, thận, đường tiêu hóa, đái tháo đường, người đang sử dụng thuốc hoặc có thể trạng suy yếu cần được đánh giá y tế trước khi tham gia. Chương trình không thay thế việc chẩn đoán và điều trị bệnh.</p>'),
+    ('5. Ưu điểm của chương trình', _tl_ds([
+        'Không cần nghỉ làm trong điều kiện sức khỏe cho phép.', 'Không phải thay đổi hoàn toàn chế độ ăn uống ban ngày.',
+        'Có hướng dẫn dinh dưỡng và thức uống theo liệu trình.', 'Có chuyên gia theo dõi và tư vấn.',
+        'Thời gian linh hoạt từ 1–14 ngày.', 'Hướng đến việc hình thành thói quen chăm sóc sức khỏe lâu dài.'])),
+    ('6. Chi phí liệu trình',
+     '<p><b>Trọn gói: 3.000.000 – 5.000.000 VNĐ</b></p><p>Chi phí được tư vấn căn cứ vào:</p>' + _tl_ds([
+        'Thời gian thực hiện.', 'Tình trạng sức khỏe và nhu cầu chăm sóc.', 'Công thức thức uống và hình thức theo dõi phù hợp.'])
+     + '<p>Chi phí được thống nhất trước khi bắt đầu. Không phát sinh thêm chi phí ngoài gói dịch vụ đã thỏa thuận.</p>'),
+    ('7. Đăng ký tư vấn',
+     '<p>Không nhất thiết phải chờ đến khi sức khỏe có vấn đề mới bắt đầu quan tâm đến cơ thể.</p>'
+     '<p>Đôi khi, chăm sóc sức khỏe bắt đầu từ những thay đổi rất nhỏ: ăn uống đúng cách, nghỉ ngơi hợp lý và biết lắng nghe những tín hiệu của cơ thể.</p>'),
+]
+
+SP_GAN_RUOT = sp_gon('gan-duong-ruot', 'sp-bai--poster goi goi--nhe', '''<figure class="sp-bai__anh"><picture>
+    <source type="image/webp" srcset="assets/img/thanh-loc-gan-duong-ruot-600.webp 600w, assets/img/thanh-loc-gan-duong-ruot-1199.webp 1199w" sizes="(max-width:760px) 100vw, 720px">
+    <img src="assets/img/thanh-loc-gan-duong-ruot.jpg" width="1199" height="1312" loading="lazy" alt="Poster chương trình Thanh lọc Gan – Đường ruột của Đức Nghiêm Trí: lộ trình 3 bước, 1–14 ngày, chi phí 3.000.000–5.000.000 VNĐ"></picture></figure>''',
+    '02', 'Thanh lọc Gan – Đường ruột',
+    'Thanh lọc nhẹ nhàng – Linh hoạt – Phù hợp cho người bận rộn',
+    'Ban ngày vẫn ăn uống bình thường theo hướng dẫn dinh dưỡng; buổi tối dùng thức uống thảo dược và nước ép tự nhiên theo công thức của chuyên gia; được theo dõi và điều chỉnh suốt liệu trình. Không cần nghỉ làm.',
+    '', '',
+    _sp_toan(GL_PHAN),
+    '<p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Hướng dẫn: Thầy Nhơn (Nguyễn Quý Nhơn) · Điện thoại tư vấn: 0915.472.315</span><span>Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</span></p>',
+    nhan='Gói 2 · Linh hoạt',
+    the=goi_tt([('lich', 'Thời gian', '1–14 ngày'), ('nguoi', 'Hình thức', 'Tại nhà, vẫn đi làm'), ('an-uong', 'Trọng tâm', 'Gan · tiêu hóa')]),
+    mua=f'''<div class="sp-bai__mua">
+      <p>Chi phí trọn gói <b>3.000.000 – 5.000.000 đ</b>, tư vấn theo thời gian và tình trạng sức khỏe, thống nhất trước khi bắt đầu, không phát sinh thêm.</p>
+      <div class="nhom-nut"><a class="nut" href="dat-lich.html">Đăng ký tư vấn</a><a class="nut vien" href="tel:0915472315">Gọi 0915.472.315</a></div>
+    </div>''',
+    luu='Lưu ý: người mắc bệnh gan, thận, đường tiêu hóa, đái tháo đường, đang dùng thuốc hoặc thể trạng suy yếu cần được đánh giá y tế trước khi tham gia. Chương trình không thay thế chẩn đoán và điều trị bệnh.',
+    nut_ct='Xem chi tiết chương trình')
+
+
+# Bảng chọn gói đầu trang Thải độc: hai ô nhận diện, bấm xuống đúng gói.
+GOI_CHON = f'''<section class="muc goi-chon-muc"><div class="khung"><div class="goi-chon hien-dan">
+  <a class="goi-chon__o goi--sau" href="#toan-dien"><small>Gói 1 · Chuyên sâu</small><b>Thanh lọc toàn diện</b><span>7–30 ngày · tại cơ sở hoặc theo dõi có hướng dẫn</span><em>7,5 – 10 triệu đ</em></a>
+  <a class="goi-chon__o goi--nhe" href="#gan-duong-ruot"><small>Gói 2 · Linh hoạt</small><b>Thanh lọc Gan – Đường ruột</b><span>1–14 ngày · tại nhà, không cần nghỉ làm</span><em>3 – 5 triệu đ</em></a>
+</div></div></section>'''
 
 
 def the_dien():
@@ -2768,10 +3021,10 @@ def dau_tam(khu):
 # Sản phẩm lấy nội dung cũ (phần chính + "Đọc toàn văn"); mục chưa có nội dung ghi "Đang biên soạn", không viết thay Thầy.
 # Nhân Y Đạo (nyd-gt.html) không còn là cổng, vẫn mở từ "Hành trình Y Đạo" ở Không gian và từ Thư mục tạm.
 SK_CONG = [('sk-cham-soc.html', 'cong-kg/cham-soc', '', 'Chăm sóc', 'Đả thông kinh lạc · Xoa bóp bấm huyệt'),
-           ('sk-duong-sinh.html', 'cong-kg/sach-san-pham', '', 'Dưỡng sinh', 'Đường mía · Hà thủ ô · Cao Atiso'),
+           ('sk-thai-doc.html', 'cong-kg/thai-doc', '', 'Thải độc', 'Thanh lọc toàn diện · Gan – Đường ruột'),
+           ('sk-duong-sinh.html', 'cong-kg/sach-san-pham', '', 'Dưỡng sinh', 'Đường mía · Hà thủ ô · Atiso đỏ'),
            ('sk-san-pham.html', 'cong-kg/san-pham', '', 'Sản phẩm', 'Rượu xoa bóp'),
-           ('sk-thu-vien.html', 'cong-kg/yhct', '', 'Thư viện', 'Bài thuốc Bổ khí quyết · Bài thuốc hỗ trợ đau dạ dày'),
-           ('sk-thai-doc.html', '', bt('la', 'bt'), 'Thải độc', 'Thanh lọc thải độc toàn diện · đường ruột')]
+           ('sk-thu-vien.html', 'cong-kg/yhct', '', 'Thư viện', 'Bài thuốc Bổ khí quyết · Bài thuốc hỗ trợ đau dạ dày')]
 y_dao = cong_trang('Sức khỏe', 'Năm cánh cổng sức khỏe', SK_CONG, 'nyd-tam.html')
 
 
@@ -2808,10 +3061,10 @@ sk_cham_soc = f'''
 '''
 sk_duong_sinh = f'''
 {chuong_dau('·', 'Sức khỏe', 'Dưỡng sinh', 'Ăn uống có hiểu biết', 'chăm sóc có phương pháp, sống thuận tự nhiên.')}
-{sk_muc([('duong-mia', 'Đường mía'), ('ha-thu-o', 'Hà thủ ô'), ('cao-atiso', 'Cao Atiso')])}
+{sk_muc([('duong-mia', 'Đường mía'), ('ha-thu-o', 'Hà thủ ô'), ('atiso-do', 'Atiso đỏ')])}
 {sk_sp(SP_DUONG_MIA, '01')}
 {sk_cho('ha-thu-o', '02', 'Hà thủ ô')}
-{sk_cho('cao-atiso', '03', 'Cao Atiso')}
+{sk_sp(SP_ATISO, '03')}
 {SK_AN_TOAN}
 '''
 sk_san_pham = f'''
@@ -2828,14 +3081,14 @@ sk_thu_vien = f'''
 '''
 sk_thai_doc = f'''
 {chuong_dau('·', 'Sức khỏe', 'Thải độc', 'Thanh lọc nhẹ nhàng', 'thuận theo cơ thể, không ép buộc.')}
-{sk_muc([('toan-dien', 'Thanh lọc toàn diện'), ('duong-ruot', 'Thanh lọc đường ruột')])}
-{sk_cho('toan-dien', '01', 'Thanh lọc thải độc toàn diện')}
-{sk_cho('duong-ruot', '02', 'Thanh lọc thải độc đường ruột')}
+{GOI_CHON}
+{sk_sp(SP_THANH_LOC, '01')}
+{sk_sp(SP_GAN_RUOT, '02')}
 {SK_AN_TOAN}
 '''
 SK_SP_DS = f'''<section class="muc" id="san-pham"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan"><p class="so-muc"><b>·</b><i></i>Sản phẩm dưỡng sinh</p><h2>Từ thảo dược quen thuộc</h2><p class="mo">Sản phẩm dùng trong chăm sóc hằng ngày, không phải thuốc chữa bệnh. Xin hỏi trực tiếp về thành phần và cách dùng.</p></div>
-  <div class="hien-dan"><ul class="ds">{''.join(f'<li><a href="sk-san-pham.html#ruou-xoa-bop">{t} · xem chi tiết ↓</a></li>' if t.startswith('Cốt Lạc') else f'<li><a href="sk-duong-sinh.html#duong-mia">{t} · xem chi tiết ↓</a></li>' if t.startswith('Đường mía') else f'<li>{t}</li>' for t in SAN_PHAM)}</ul><div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div></div>
+  <div class="hien-dan"><ul class="ds">{''.join(f'<li><a href="sk-san-pham.html#ruou-xoa-bop">{t} · xem chi tiết ↓</a></li>' if t.startswith('Cốt Lạc') else f'<li><a href="sk-duong-sinh.html#duong-mia">{t} · xem chi tiết ↓</a></li>' if t.startswith('Đường mía') else f'<li><a href="sk-duong-sinh.html#atiso-do">{t} · xem chi tiết ↓</a></li>' if t.startswith('Siro Atiso') else f'<li>{t}</li>' for t in SAN_PHAM)}</ul><div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div></div>
 </div>
 </section>
 '''
@@ -5309,8 +5562,8 @@ for _r in LN_HIEN:
     TEN_DUONG[f"{LN_GOC}{_r['slug']}/"] = f"Lời nguyện {_r['number']:03d}"
 # Nhật ký là trang riêng tư trên máy: không lập chỉ mục. Khi chưa có bản ghi nào đăng thì cả phân hệ chưa lập chỉ mục.
 KHONG_CHI_MUC.add('phap-lanh/108-loi-nguyen/nhat-ky.html')
-NOINDEX_THEM = {'phap-lanh/108-loi-nguyen/nhat-ky.html', 'hv-tam.html', 'pl-tam.html', 'cd-tam.html', 'kg-tam.html', 'nyd-tam.html', 'sk-thu-vien.html', 'sk-thai-doc.html'}
-KHONG_CHI_MUC |= {'hv-tam.html', 'pl-tam.html', 'cd-tam.html', 'kg-tam.html', 'nyd-tam.html', 'sk-thu-vien.html', 'sk-thai-doc.html'}
+NOINDEX_THEM = {'phap-lanh/108-loi-nguyen/nhat-ky.html', 'hv-tam.html', 'pl-tam.html', 'cd-tam.html', 'kg-tam.html', 'nyd-tam.html', 'sk-thu-vien.html'}
+KHONG_CHI_MUC |= {'hv-tam.html', 'pl-tam.html', 'cd-tam.html', 'kg-tam.html', 'nyd-tam.html', 'sk-thu-vien.html'}
 if not LN_HIEN:
     CHO_HOAN_THIEN |= {'phap-lanh/108-loi-nguyen.html', 'phap-lanh/108-loi-nguyen/thu-vien.html'}
     KHONG_CHI_MUC |= CHO_HOAN_THIEN
@@ -5627,10 +5880,10 @@ PAGES = [
 ] + [
     ('y-dao.html', 'Sức khỏe · Chăm sóc, dưỡng sinh, sản phẩm, thải độc · Đức Nghiêm Trí', 'Năm cánh cổng sức khỏe: chăm sóc trực tiếp, dưỡng sinh, sản phẩm thảo dược, thư viện bài thuốc và thải độc.', y_dao, ''),
     ('sk-cham-soc.html', 'Chăm sóc · Đả thông kinh lạc, xoa bóp bấm huyệt · Đức Nghiêm Trí', 'Chăm sóc trực tiếp tại Quảng Ngãi: đả thông kinh lạc, xoa bóp bấm huyệt theo Y học cổ truyền.', sk_cham_soc, ''),
-    ('sk-duong-sinh.html', 'Dưỡng sinh · Đường mía, Hà thủ ô, Cao Atiso · Đức Nghiêm Trí', 'Dưỡng sinh: đường mía thảo dược, Hà thủ ô, Cao Atiso.', sk_duong_sinh, ''),
+    ('sk-duong-sinh.html', 'Dưỡng sinh · Đường mía, Hà thủ ô, Siro Atiso đỏ · Đức Nghiêm Trí', 'Dưỡng sinh: đường mía thảo dược, Hà thủ ô, Siro Atiso đỏ dưỡng sinh Nhà Trúc.', sk_duong_sinh, ''),
     ('sk-san-pham.html', 'Sản phẩm · Rượu xoa bóp Cốt Lạc Dưỡng Sinh · Đức Nghiêm Trí', 'Cốt Lạc Dưỡng Sinh, rượu xoa bóp thảo dược dùng ngoài da, kết hợp thao tác xoa bóp.', sk_san_pham, ''),
     ('sk-thu-vien.html', 'Thư viện bài thuốc · Đức Nghiêm Trí', 'Thư viện bài thuốc Y học cổ truyền để tham khảo.', sk_thu_vien, ''),
-    ('sk-thai-doc.html', 'Thải độc · Thanh lọc cơ thể · Đức Nghiêm Trí', 'Thanh lọc thải độc toàn diện và thanh lọc đường ruột.', sk_thai_doc, ''),
+    ('sk-thai-doc.html', 'Thải độc · Thanh lọc cơ thể · Đức Nghiêm Trí', 'Hai gói thanh lọc: Thanh lọc toàn diện 7–30 ngày (chuyên sâu) và Thanh lọc Gan – Đường ruột 1–14 ngày (linh hoạt, không cần nghỉ làm).', sk_thai_doc, ''),
     ('nyd-gt.html', 'Nhân Y Đạo · Y thuật, y đức và tu dưỡng · Đức Nghiêm Trí', 'Nhân Y Đạo: lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành. Tri thức Y học cổ truyền, thực hành chăm sóc an toàn, y đức và tu dưỡng.', nyd_gt, ''),
     ('nyd-tam.html', 'Thư mục tạm · Sức khỏe · Đức Nghiêm Trí', 'Các mục khác của Chăm sóc đang chờ xem xét.', nyd_tam, ''),
 ] + [(h, f'{t} · Nhân Y Đạo · Đức Nghiêm Trí', f'{t}: {p.lower()}. Chuyên mục Nhân Y Đạo của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', nyd_trang_con(i), '../')
