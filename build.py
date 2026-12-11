@@ -1900,6 +1900,7 @@ LM_HM_O = [('hanh-trinh.html', 'Nguyễn Quý Nhơn · Đọc hành trình của
            ('ve-nha.html', 'Hiểu mình · Về nhà, thở và tự soi', 6.6, 43, 27, 36),
            ('phap-lanh.html', 'Biết chăm sóc · Thế giới Pháp Lành', 36, 43, 28, 36),
            ('tinh-thuc/mot-ngay.html', 'Sống tỉnh thức · Một ngày tỉnh thức', 65.3, 43, 28, 36)]
+# Thầy 11/12/2026: bỏ logo + "01 · Lời mở" trên tranh, tiêu đề đưa lên cao (anh-goc/bia/nang_tieu_de_hieu_minh.py), tranh rộng hơn.
 LM_HM_BIA = bia_tranh('hieu-minh', 'Tranh Lời mở: Nguyễn Quý Nhơn, pháp danh Đức Nghiêm Trí, áo blouse trắng giữa núi rừng lúc bình minh. Qua hơn bảy năm học tập và thực hành Y học cổ truyền, Yoga trị liệu cùng các phương pháp chăm sóc sức khỏe tự nhiên, đồng hành cùng hơn 1.000 người, tôi nhận ra rằng: sức khỏe bền vững bắt đầu từ sự hiểu biết và ý thức chăm sóc chính mình. Ba thẻ: Hiểu mình (hiểu cơ thể, cảm xúc, thói quen và những nhu cầu thật sự của bản thân), Biết chăm sóc (có kiến thức và phương pháp phù hợp để chủ động chăm sóc sức khỏe), Sống tỉnh thức (biết sống chậm lại, lắng nghe, cân bằng và có trách nhiệm với sức khỏe, cuộc sống)',
                       'Lời mở · Hiểu mình · Biết chăm sóc · Sống tỉnh thức', vung=LM_HM_O, the='h2', ma='loi-mo-tieu-de', lop='lm-hm-bia', ca_tranh=True)
 
@@ -2050,6 +2051,7 @@ home = f'''
 
 <section class="muc hoa-van loi-mo-tranh" id="loi-mo" aria-labelledby="loi-mo-tieu-de">
   {LM_HM_BIA}
+  <p class="lm-goi"><span aria-hidden="true">✦</span> Chạm vào một trong ba thẻ <b>Hiểu mình · Biết chăm sóc · Sống tỉnh thức</b> để tìm hiểu chi tiết <span aria-hidden="true">✦</span></p>
   {LN_BIA}
   <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Nguyễn Quý Nhơn","alternateName":"Đức Nghiêm Trí","description":"Người thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.","knowsAbout":["Y học cổ truyền","Yoga trị liệu","Chăm sóc sức khỏe tự nhiên","Dưỡng sinh","Thiền"],"telephone":"+84915472315","address":{{"@type":"PostalAddress","streetAddress":"5/5/3 Lê Lợi, P. Cẩm Thành","addressLocality":"Quảng Ngãi","addressCountry":"VN"}}}}</script>
 </section>
@@ -2063,8 +2065,7 @@ home = f'''
 
 <!-- Thông tin mới (Thầy 11/12/2026): thay khối "Nguyện niệm lành". Ba thẻ mới nhất từ Sức khỏe, Học viện, Cộng đồng (TIN_MOI; Cộng đồng do main.js lấy bài mới nhất). -->
 <section class="muc tin-moi" id="thong-tin-moi" aria-labelledby="tin-moi-ten"><div class="khung">
-  <p class="so-muc tin-moi__so"><b>·</b><i></i>Mới cập nhật</p>
-  <h2 class="tin-moi__ten" id="tin-moi-ten">Thông tin mới</h2>
+  <h2 class="an-chu" id="tin-moi-ten">Thông tin mới</h2>
   <ul class="tin-moi__ds"><!--TIN_MOI--></ul>
 </div></section>
 '''

@@ -2935,3 +2935,13 @@ h1.cong-trang__nhan{font-family:inherit;font-weight:500;font-size:13px;line-heig
 .dk__dx .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .dk__dx .chip span{display:block;text-align:center;border-radius:10px;padding:10px 6px}
 @media (max-width:560px){.dk-qt__o{grid-template-columns:1fr}.dk__dx .chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Trang chủ · Lời mở rộng hơn + dòng hướng dẫn ba thẻ (Thầy 11/12/2026) */
+.loi-mo-tranh .lm-hm-bia .bia-tranh__khung{max-width:1280px;--mx:3%;--mt:2%;--md:8%}
+.loi-mo-tranh .lm-hm-bia .bia-tranh__o{border-radius:18px;animation:lm-sang 3.4s ease-in-out infinite}
+.loi-mo-tranh .lm-hm-bia .bia-tranh__o:hover,.loi-mo-tranh .lm-hm-bia .bia-tranh__o:focus-visible{background:rgba(255,236,180,.10);box-shadow:0 0 0 2px rgba(246,220,154,.9),0 0 26px rgba(240,208,138,.5)}
+@keyframes lm-sang{0%,100%{box-shadow:0 0 0 1px rgba(240,208,138,.25)}50%{box-shadow:0 0 0 1.5px rgba(240,208,138,.75),0 0 20px rgba(225,182,91,.35)}}
+.lm-goi{margin:clamp(-26px,-2vw,-8px) auto clamp(18px,3vw,30px);padding:0 20px;max-width:760px;text-align:center;font:italic 500 clamp(17px,2vw,21px)/1.5 var(--serif);color:var(--vang-2,#f0d08a);position:relative;z-index:2}
+.lm-goi b{font-weight:600;font-style:normal;font-family:var(--sans);font-size:.78em;letter-spacing:.04em}
+.lm-goi span{font-style:normal;font-size:.7em;opacity:.7;margin:0 6px}
+@media (max-width:760px){.loi-mo-tranh .lm-hm-bia .bia-tranh__khung{--mx:0%;--mt:1%;--md:6%;margin:0}.lm-hm-bia{padding:0 0 8px}}
+@media (prefers-reduced-motion:reduce){.loi-mo-tranh .lm-hm-bia .bia-tranh__o{animation:none}}
