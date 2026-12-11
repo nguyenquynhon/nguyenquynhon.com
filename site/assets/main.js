@@ -871,3 +871,45 @@ document.querySelectorAll('.hat-nav').forEach((nav) => {
     if (a) { const img = the.querySelector('.tin-moi__anh'); img.innerHTML = ''; const i = new Image(); i.alt = ''; i.loading = 'lazy'; i.src = a.startsWith('/') ? a : '/api/cong-dong/anh/' + a; img.append(i); }
   }).catch(() => {});
 }
+
+/* Đặt lịch sức khỏe qua Zalo (Thầy 11/12/2026): chỉ một kênh Zalo, web không lưu dữ liệu */
+document.querySelectorAll('form[data-dat-lich]').forEach((f) => {
+  const xem = f.querySelector('[data-dl-xem]');
+  const bao = f.querySelector('.thong-bao');
+  const ngay = f.querySelector('[data-dl-ngay]');
+  if (ngay) { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); ngay.min = d.toISOString().slice(0, 10); }
+  const doiNgay = (v) => { if (!v) return ''; const [y, m, d] = v.split('-'); const t = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'][new Date(+y, m - 1, +d).getDay()]; return `${t}, ${d}/${m}/${y}`; };
+  const lay = (ten) => [...f.querySelectorAll(`[name="${ten}"]:checked`)].map((i) => i.value).join(', ');
+  const giaTri = (ten) => (f.elements[ten]?.value || '').trim();
+  const noiDung = () => {
+    const tg = [doiNgay(giaTri('Ngày')), lay('Buổi') && `buổi ${lay('Buổi').toLowerCase()}`].filter(Boolean).join(', ');
+    return ['Chào Quý Nhơn, tôi muốn đặt lịch sức khỏe.',
+      `• Dịch vụ: ${lay('Dịch vụ') || '…'}`,
+      lay('Đang gặp') && `• Đang gặp: ${lay('Đang gặp')}`,
+      `• Thời gian mong muốn: ${tg || 'xin Quý Nhơn sắp xếp'}`,
+      `• Họ tên: ${giaTri('Họ tên') || '…'}`,
+      `• Zalo: ${giaTri('Zalo') || '…'}`,
+      lay('Lưu ý') && `• Cần lưu ý: ${lay('Lưu ý')}`,
+      giaTri('Ghi chú') && `• Ghi chú: ${giaTri('Ghi chú')}`].filter(Boolean).join('\n');
+  };
+  const veLai = () => { if (xem) xem.textContent = noiDung(); };
+  f.addEventListener('input', veLai); f.addEventListener('change', veLai); veLai();
+  /* "Không có" lưu ý thì bỏ các ô khác, và ngược lại */
+  f.querySelectorAll('[name="Lưu ý"]').forEach((o) => o.addEventListener('change', () => {
+    if (!o.checked) return;
+    f.querySelectorAll('[name="Lưu ý"]').forEach((k) => { if (k !== o && ((o.value === 'Không có') || (k.value === 'Không có'))) k.checked = false; });
+    veLai();
+  }));
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    bao.classList.remove('hien');
+    if (!lay('Dịch vụ')) { bao.textContent = 'Xin chọn ít nhất một dịch vụ ở bước 1.'; bao.classList.add('hien'); f.querySelector('[name="Dịch vụ"]').focus(); return; }
+    if (!f.reportValidity()) return;
+    let daChep = false;
+    try { await navigator.clipboard.writeText(noiDung()); daChep = true; } catch {}
+    bao.textContent = daChep ? 'Đã chép nội dung. Zalo đang mở: bạn dán vào khung chat với Quý Nhơn và bấm gửi.'
+      : 'Zalo đang mở. Máy chưa cho chép tự động, bạn chép đoạn tin nhắn phía trên rồi dán vào Zalo nhé.';
+    bao.classList.add('hien');
+    window.open(`https://zalo.me/${CAI_DAT.zalo}`, '_blank', 'noopener');
+  });
+});
