@@ -99,7 +99,7 @@ def thanh_xt(hien):
 def trang(ten, tieu_de, than, chan=True, dau_trang=True):
     hien = ten if ten in dict(MENU) else ''
     html = f'''<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{tieu_de} · Nhịp Tre · Đức Nghiêm Trí</title><meta name="robots" content="noindex"><link rel="stylesheet" href="nhip-tre.css">
+<title>{tieu_de} · Nhịp Tre · Đức Nghiêm Trí</title><meta name="claude:search" content="Bản xem trước ngôn ngữ thiết kế website Nhịp Tre cho một không gian sức khỏe tỉnh thức: chín trang mẫu nền tối và nền giấy ngà, logo tre xanh. Người xem bấm qua trang chủ, các khu và trang thực hành, bật chế độ khung xám (wireframe) và đổi phông tiêu đề. Giống một bộ mockup UX/UI web responsive."><meta name="robots" content="noindex"><link rel="stylesheet" href="nhip-tre.css">
 <script>var q=location.search;if(q.indexOf('khung')>-1)document.documentElement.classList.add('wf');if(q.indexOf('phongb')>-1)document.documentElement.classList.add('phong-b');if(q.indexOf('chup')>-1)document.documentElement.classList.add('chup');</script></head>
 <body class="{ten}">{thanh_xt(ten)}{dau(hien) if dau_trang else ''}<main>{than}</main>{CHAN if chan else ''}</body></html>'''
     open(os.path.join(RA, ten + '.html'), 'w', encoding='utf-8').write(html)
