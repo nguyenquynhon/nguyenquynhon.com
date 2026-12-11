@@ -2467,12 +2467,12 @@ def the_bt(ds):
         f'<a class="kg-cua__the hien-dan" href="{h}"><span class="kg-bt__ic" aria-hidden="true">{ic}</span><b>{t}</b><span>{m}</span></a>' for h, ic, t, m in ds) + '</div>'
 
 
-def cong_vao(ds, nhan='Cổng'):
+def cong_vao(ds, nhan='Cổng', goc=''):
     """Cánh cổng hình vòm (Thầy 10/12/2026: trang menu chỉ hiện các cánh cổng, duyệt theo sơ đồ thư mục).
     ds = [(href, ảnh hoặc '', biểu tượng, tên, một dòng)]. Ảnh: đường dẫn trong assets/img/ không đuôi (có .webp + .jpg)."""
     o = ''
     for i, (h, anh, ic, t, m) in enumerate(ds, 1):
-        hinh = (f'<picture><source srcset="assets/img/{anh}.webp" type="image/webp"><img src="assets/img/{anh}.jpg" alt="" loading="lazy"></picture>'
+        hinh = (f'<picture><source srcset="{goc}assets/img/{anh}.webp" type="image/webp"><img src="{goc}assets/img/{anh}.jpg" alt="" loading="lazy"></picture>'
                 if anh else f'<span class="cong-vao__ic" aria-hidden="true">{ic}</span>')
         o += (f'<a class="cong-vao__o hien-dan" href="{h}"><span class="cong-vao__vom">{hinh}</span>'
               f'<span class="cong-vao__chu"><b>{t}</b><span>{m}</span><i>Bước vào →</i></span></a>')
@@ -2494,6 +2494,9 @@ def cong_trang(nhan, ten, ds, tam, dan='Chọn một cánh cổng để bước 
 MT_BA = [('#y-nghia', bt('den', 'bt'), 'Ý nghĩa', 'Ý nghĩa ngọn đèn Minh Tâm và ba ánh sáng cần nuôi dưỡng.'),
          ('#phut-tinh-tam', bt('tho', 'bt'), 'Phút tĩnh tâm', 'Hít vào 4 giây, thở ra 6 giây: một phút trở về.'),
          ('#biet-on-nhan-duyen', bt('sen', 'bt'), 'Biết ơn nhân duyên', 'Năm bước thắp đèn mỗi ngày và gieo duyên tùy tâm.')]
+# Thầy 11/12/2026: ba thẻ quá đơn điệu → cổng vòm có tranh theo ý từng chữ (anh-goc/cong-kg/cat2.py):
+# Ý nghĩa = chính Đèn Minh Tâm (SVG) đang sáng; Phút tĩnh tâm = người ngồi thiền quay lưng đón bình minh; Biết ơn nhân duyên = đóa sen sáng trên mặt nước lặng.
+MT_ANH = ('', 'cong-kg/mt-tinh-tam', 'cong-kg/mt-biet-on')  # Ý nghĩa: vẽ chính Đèn Minh Tâm (den_minh_tam), đèn sáng, hào quang thở
 
 
 def _mt_phan(html, ma):
@@ -2513,7 +2516,7 @@ def _mt_dau(so, ten, phu, ma):
 _MT = thap_den_mt()
 den_minh_tam_trang = f'''
 {chuong_dau('·', 'Không gian', 'Thắp đèn Minh Tâm', 'Góc nhìn văn hóa · tâm linh', 'Một ngọn đèn không làm thay con đường của người đi, nhưng có thể giúp người ấy nhìn rõ bước chân mình.', '../')}
-<section class="muc kg-cua kg-chinh kg-ba" style="padding-top:clamp(24px,3vw,40px)"><div class="khung">{the_bt(MT_BA)}</div></section>
+<section class="muc kg-cua mt-ba" style="padding-top:clamp(24px,3vw,40px)"><div class="khung">{cong_vao([(h, a, den_minh_tam() if not a else ic, t, m) for (h, ic, t, m), a in zip(MT_BA, MT_ANH)], goc='../')}</div></section>
 {_mt_dau('01', 'Ý nghĩa', 'Ý nghĩa của ngọn đèn Minh Tâm', 'y-nghia')}
 <section class="muc" style="padding-top:20px"><div class="khung tt-doc hien-dan">
   <span class="nhan tam-linh">Góc nhìn văn hóa · tâm linh</span>
