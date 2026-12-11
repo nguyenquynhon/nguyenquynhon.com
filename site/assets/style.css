@@ -3012,7 +3012,7 @@ h1.cong-trang__nhan{font-family:inherit;font-weight:500;font-size:13px;line-heig
 .cd-anh--trong{background:radial-gradient(circle at 50% 45%,rgba(79,143,46,.18),transparent 60%),#0c1a14}
 
 /* ===== CẤU TRÚC V2 (Thầy duyệt 11/12/2026): đoạn mở đầu trang cổng, bài Tinh thần Đức Nghiêm Trí ===== */
-.cong-trang__mo{max-width:620px;margin:-12px auto 30px;text-align:center;color:var(--chu-mo,rgba(244,237,223,.78));font-size:15.5px;line-height:1.7}
+.cong-trang__mo{max-width:620px;margin:-12px auto 30px;text-align:center;color:inherit;opacity:.82;font-size:15.5px;line-height:1.7}
 .tinh-than h2{text-align:center;margin:0 0 6px}
 .tinh-than .nghieng{text-align:center;margin:0 0 22px}
 .tinh-than__ket{text-align:center;color:var(--vang);margin-top:22px}
