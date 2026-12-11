@@ -34,9 +34,17 @@ def sang_len(rgb):
     return out
 
 sang = vuong(C, a)              # màu gốc, dùng trên nền sáng
-toi = vuong(sang_len(C), a)     # dùng trên nền tối của web
+xanh_sang = vuong(sang_len(C), a)  # bản xanh nâng sáng (để dành)
+# Thầy 11/12/2026: trên nền tối đậm dùng tre + vòng Enso màu TRẮNG cho nổi; ngọn lửa và sen giữ vàng làm điểm nhấn.
+def trang_hoa(rgb):
+    f = rgb / 255.0; mx, mn = f.max(-1), f.min(-1)
+    vang = (f[..., 0] > f[..., 1] * 1.08) & (mx - mn > 0.25)
+    out = rgb.copy(); out[~vang] = 250
+    return out
+toi = vuong(trang_hoa(C), a)
 sang.resize((512, 512), Image.LANCZOS).save(G + 'logo-tre-nen-sang-512.png', optimize=True)
 toi.resize((512, 512), Image.LANCZOS).save(G + 'logo-tre-512.png', optimize=True)
+xanh_sang.resize((512, 512), Image.LANCZOS).save(G + 'logo-tre-xanh-sang-512.png', optimize=True)
 for z in (160, 96):
     toi.resize((z, z), Image.LANCZOS).save(f'{A}logo-tre-{z}.png', optimize=True)
 toi.resize((420, 420), Image.LANCZOS).save(f'{A}logo-tre-420.webp', quality=88, method=6)
