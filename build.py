@@ -2766,26 +2766,38 @@ mot_ngay = f'''
 {buoc_tiep('04')}
 '''
 
-# ---------- Góc Hiểu mình (Thầy gửi 11/12/2026: 15 bài nền tảng mở đầu, 5 chủ đề) ----------
-# NỘI DUNG nguyên văn ở noi-dung/goc-hieu-minh.txt (thêm bài/chủ đề: sửa file đó, chạy lại build.py). Ảnh: anh-goc/hieu-minh/xuat.py.
+# ---------- Các "Góc" bài đọc (Thầy gửi 11/12/2026): Góc Hiểu mình, Góc Dưỡng sinh ----------
+# NỘI DUNG nguyên văn ở noi-dung/<góc>.txt (thêm bài/chủ đề: sửa file đó, chạy lại build.py). Ảnh: anh-goc/hieu-minh/xuat.py.
 # Thầy dặn: KHÔNG hiện số thứ tự bài, chỉ tên chủ đề + tên bài. Mỗi bài theo hồ sơ 5 phần:
 # Tiêu đề · Lời dẫn (đoạn đầu) · Nội dung chia sẻ · Thực hành hôm nay · Thông điệp cuối bài (câu kết).
-# Địa chỉ: /nhan-y-dao/tri-thuc/goc-hieu-minh/ → /<chủ đề>/ → /<chủ đề>/<bài>/. Thông tin quản trị: noi-dung/goc-hieu-minh.json (tự sinh).
+# Địa chỉ: /<góc>/ → /<góc>/<chủ đề>/ → /<góc>/<chủ đề>/<bài>/. Thông tin quản trị: noi-dung/<góc>.json (tự sinh).
 import unicodedata as _ud_hm
-GHM_GOC = 'nhan-y-dao/tri-thuc/goc-hieu-minh/'
 GHM_KHAU = 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức.'
 GHM_TINH_THAN = 'Không dạy người khác phải trở thành ai. Chỉ cùng nhau học cách hiểu mình, biết chăm sóc và sống tỉnh thức hơn mỗi ngày.'
-# Mỗi chủ đề sẽ thành thư viện thực hành riêng (định hướng Thầy 11/12/2026)
+# cấu hình từng góc: khóa (tên file nội dung, thư mục ảnh, khóa trang), tên, địa chỉ, nhãn trên tiêu đề, câu dưới tiêu đề, danh mục quản trị, mô tả, chú thích ảnh theo số bài
+GOC_DS = [
+    {'khoa': 'goc-hieu-minh', 'ten': 'Góc Hiểu mình', 'url': 'nhan-y-dao/tri-thuc/goc-hieu-minh/', 'nhan': 'Tri thức sức khỏe', 'cau': GHM_TINH_THAN,
+     'danh_muc': 'Góc hiểu mình', 'mo': 'Những bài đọc ngắn về cơ thể, tâm trí, cảm xúc, thói quen và lối sống, mỗi bài kèm một thực hành hôm nay.',
+     'alt': {'01': 'Bồ đoàn thiền trên tấm thảm, sàn gỗ hiên tre buổi sáng', '02': 'Hiên gỗ đón nắng sớm, tấm thảm tập và gối tựa giữa rừng tre',
+             '03': 'Lối đá nhỏ xuyên rừng tre dẫn tới cổng gỗ', '04': 'Hiên gỗ giữa rừng cây, tấm thảm tập trải dưới nắng',
+             '05': 'Bồ đoàn đặt trên thảm, hiên gỗ yên tĩnh nhìn ra rừng cây', '06': 'Lối đá xuyên rừng tre tới cổng gỗ, ánh nắng dịu',
+             '07': 'Cổng gỗ mái ngói giữa rừng tre, đèn đá bên lối đi', '08': 'Hiên gỗ có chậu cây xanh, tấm thảm trải trong nắng chiều',
+             '09': 'Lối đá quanh co trong rừng tre dẫn về cổng gỗ', '10': 'Bàn gỗ bên cửa sổ có sách mở, sổ tay và đèn bàn',
+             '11': 'Góc bàn học gỗ: sách, sổ tay, bút và chén trà trong nắng', '12': 'Tấm thảm và gối tựa trên sàn gỗ hiên tre',
+             '13': 'Mẹt tre đựng gừng, sả và lá thảo dược', '14': 'Gừng tươi, sả và lá xanh bày trên mẹt tre', '15': 'Lối đá trong rừng tre dẫn tới cổng gỗ mái ngói'}},
+    {'khoa': 'goc-duong-sinh', 'ten': 'Góc Dưỡng sinh', 'url': 'nhan-y-dao/duong-sinh/goc-duong-sinh/', 'nhan': 'Dưỡng sinh', 'cau': GHM_TINH_THAN,
+     'danh_muc': 'Góc dưỡng sinh', 'mo': 'Những bài đọc ngắn về Yoga trị liệu, vận động, hơi thở, tự chăm sóc và dưỡng sinh, mỗi bài kèm một thực hành hôm nay.',
+     'alt': {'01': 'Tấm thảm tập trải trên sàn gỗ ngoài vườn, cây xanh và nắng sớm', '02': 'Hiên gỗ có tấm thảm tập và gối tựa, rừng tre phía sau',
+             '03': 'Tấm thảm và gối tựa trên sàn gỗ hiên tre', '04': 'Lối đi nhỏ dưới vòm tre dẫn tới cổng gỗ', '05': 'Lối đá thẳng xuyên rừng tre tới cổng gỗ',
+             '06': 'Lối đá trong vườn tre có đèn đá, nắng dịu', '07': 'Hiên gỗ giữa rừng cây, tấm thảm tập trải dưới nắng', '08': 'Bồ đoàn đặt trên thảm, hiên gỗ yên tĩnh',
+             '09': 'Lối đá xuyên rừng tre tới cổng gỗ, ánh nắng dịu', '10': 'Mẹt tre đựng gừng, sả và lá thảo dược', '11': 'Gừng thái lát, sả và lá xanh trên mẹt tre',
+             '12': 'Mẹt tre bày gừng, sả và rau thơm', '13': 'Gừng, sả và lá thảo dược trên mẹt tre, nắng sớm', '14': 'Mẹt thảo dược quen thuộc: gừng, sả, lá xanh',
+             '15': 'Cổng gỗ mái ngói giữa rừng tre, đèn đá bên lối đi'}},
+]
+# Hướng phát triển mỗi chủ đề Góc Hiểu mình thành thư viện thực hành riêng (Thầy 11/12/2026), để dành cho trang chủ đề sau này
 GHM_HUONG = {'Cơ thể': 'Kiến thức cơ thể, vận động, hơi thở, giấc ngủ, dinh dưỡng.', 'Tâm trí': 'Quan sát suy nghĩ, tập trung, nhận thức, thiền tập.',
              'Cảm xúc': 'Nhận diện cảm xúc, quản lý căng thẳng, nuôi dưỡng sự bình an.', 'Thói quen': 'Xây dựng nếp sống lành mạnh, thay đổi hành vi.',
              'Lối sống': 'Sống thuận tự nhiên, cân bằng, kết nối cộng đồng và môi trường.'}
-GHM_ALT = {'01': 'Bồ đoàn thiền trên tấm thảm, sàn gỗ hiên tre buổi sáng', '02': 'Hiên gỗ đón nắng sớm, tấm thảm tập và gối tựa giữa rừng tre',
-           '03': 'Lối đá nhỏ xuyên rừng tre dẫn tới cổng gỗ', '04': 'Hiên gỗ giữa rừng cây, tấm thảm tập trải dưới nắng',
-           '05': 'Bồ đoàn đặt trên thảm, hiên gỗ yên tĩnh nhìn ra rừng cây', '06': 'Lối đá xuyên rừng tre tới cổng gỗ, ánh nắng dịu',
-           '07': 'Cổng gỗ mái ngói giữa rừng tre, đèn đá bên lối đi', '08': 'Hiên gỗ có chậu cây xanh, tấm thảm trải trong nắng chiều',
-           '09': 'Lối đá quanh co trong rừng tre dẫn về cổng gỗ', '10': 'Bàn gỗ bên cửa sổ có sách mở, sổ tay và đèn bàn',
-           '11': 'Góc bàn học gỗ: sách, sổ tay, bút và chén trà trong nắng', '12': 'Tấm thảm và gối tựa trên sàn gỗ hiên tre',
-           '13': 'Mẹt tre đựng gừng, sả và lá thảo dược', '14': 'Gừng tươi, sả và lá xanh bày trên mẹt tre', '15': 'Lối đá trong rừng tre dẫn tới cổng gỗ mái ngói'}
 
 
 def _ghm_slug(t):
@@ -2794,10 +2806,10 @@ def _ghm_slug(t):
     return re.sub(r'[^a-z0-9]+', '-', t).strip('-')
 
 
-def _ghm_doc():
-    """Đọc noi-dung/goc-hieu-minh.txt → [(mã, tên, mô tả, [bài])]."""
+def _goc_doc(g):
+    """Đọc noi-dung/<khóa>.txt → [(mã, tên, mô tả, [bài])]."""
     cd, bai, che = [], None, ''
-    for d in (pathlib.Path(__file__).parent / 'noi-dung' / 'goc-hieu-minh.txt').read_text(encoding='utf-8').splitlines():
+    for d in (pathlib.Path(__file__).parent / 'noi-dung' / f"{g['khoa']}.txt").read_text(encoding='utf-8').splitlines():
         d = d.strip()
         if not d or d.startswith('#'):
             continue
@@ -2818,32 +2830,22 @@ def _ghm_doc():
         m = re.match(r'(\*|\d+\.)\s+(.+)$', d)
         if che == 'th' and m and not bai['ket']:
             bai['th_ds'].append(m.group(2)); bai['th_kieu'] = 'ol' if m.group(1) != '*' else 'ul'; continue
+        if che == 'th' and bai['th_mo'] and not bai['th_ds'] and not bai['ket']:  # dòng dẫn thứ hai trước danh sách (vd. "Ví dụ:")
+            bai['th_mo'] += '</p><p>' + d; continue
         (bai['than'] if che == 'than' else bai['ket']).append(d)
     for c in cd:
         for b in c[3]:
             b['slug'] = _ghm_slug(b['ten'])
-            b['khoa'] = f"hieu-minh/{c[0]}/{b['slug']}.html"
+            b['khoa'] = f"{g['khoa']}/{c[0]}/{b['slug']}.html"
             n = 2 if b['ket'][-1] == GHM_KHAU else 1  # bài có câu khẩu hiệu ở cuối: thông điệp gồm cả câu trước nó
             b['thong_diep'], b['ket'] = b['ket'][-n:], b['ket'][:-n]
-            b['alt'] = GHM_ALT.get(b['so'], '')
+            b['alt'] = g['alt'].get(b['so'], '')
+            b['anh'] = f"{g['khoa']}/bai-{b['so']}"
     return [tuple(c) for c in cd]
 
 
-GHM_CD = _ghm_doc()
-GHM_BAI = [b for c in GHM_CD for b in c[3]]  # thứ tự đọc
-DUONG['hieu-minh.html'] = GHM_GOC
-TEN_DUONG[GHM_GOC] = 'Góc Hiểu mình'
-for _m, _t, _, _ds in GHM_CD:
-    DUONG[f'hieu-minh/{_m}.html'] = f'{GHM_GOC}{_m}/'
-    TEN_DUONG[f'{GHM_GOC}{_m}/'] = _t
-    for _b in _ds:
-        DUONG[_b['khoa']] = f"{GHM_GOC}{_m}/{_b['slug']}/"
-        TEN_DUONG[DUONG[_b['khoa']]] = _b['ten']
-IVORY_TRANG |= {'hieu-minh.html'} | {f'hieu-minh/{c[0]}.html' for c in GHM_CD} | {b['khoa'] for b in GHM_BAI}
-
-
 def _ghm_anh(b, goc, sizes, lazy=True):
-    a = f"{goc}assets/img/hieu-minh/bai-{b['so']}"
+    a = f"{goc}assets/img/{b['anh']}"
     return (f'<picture><source type="image/webp" srcset="{a}-480.webp 480w, {a}-720.webp 688w" sizes="{sizes}">'
             f'<img src="{a}-720.jpg" alt="{b["alt"]}" width="688" height="516"{" loading=\"lazy\"" if lazy else ""} decoding="async"></picture>')
 
@@ -2853,19 +2855,19 @@ def _ghm_the(b, goc, href):
             f'<span class="ghm-the__chu"><small>{b["cd"]}</small><b>{b["ten"]}</b><span>{b["than"][0]}</span><i>Đọc bài →</i></span></a></li>')
 
 
-def _ghm_bai(i):
-    b = GHM_BAI[i]
-    truoc = GHM_BAI[i - 1] if i > 0 else None
-    sau = GHM_BAI[i + 1] if i + 1 < len(GHM_BAI) else None
-    ds = f"<{b['th_kieu']}>" + ''.join(f'<li>{x}</li>' for x in b['th_ds']) + f"</{b['th_kieu']}>"
+def _goc_bai(g, ds, i):
+    b, k = ds[i], g['khoa']
+    truoc = ds[i - 1] if i > 0 else None
+    sau = ds[i + 1] if i + 1 < len(ds) else None
+    dsl = f"<{b['th_kieu']}>" + ''.join(f'<li>{x}</li>' for x in b['th_ds']) + f"</{b['th_kieu']}>"
     noi = (f'<a class="ghm-noi__o" href="../{truoc["ma_cd"]}/{truoc["slug"]}.html"><small>← Bài trước · {truoc["cd"]}</small><b>{truoc["ten"]}</b></a>' if truoc
-           else f'<a class="ghm-noi__o" href="../../hieu-minh.html"><small>← Trở về</small><b>Góc Hiểu mình</b></a>')
+           else f'<a class="ghm-noi__o" href="../../{k}.html"><small>← Trở về</small><b>{g["ten"]}</b></a>')
     noi += (f'<a class="ghm-noi__o ghm-noi__o--sau" href="../{sau["ma_cd"]}/{sau["slug"]}.html"><small>Bài tiếp · {sau["cd"]} →</small><b>{sau["ten"]}</b></a>' if sau
-            else f'<a class="ghm-noi__o ghm-noi__o--sau" href="../../hieu-minh.html"><small>Trở về →</small><b>Góc Hiểu mình</b></a>')
+            else f'<a class="ghm-noi__o ghm-noi__o--sau" href="../../{k}.html"><small>Trở về →</small><b>{g["ten"]}</b></a>')
     return f'''
 <article class="muc ghm-bai"><div class="khung tt-doc">
   <header class="ghm-dau hien-dan">
-    <p class="so-muc"><b>·</b><i></i><a href="../../hieu-minh.html">Góc Hiểu mình</a> · <a href="../{b['ma_cd']}.html">{b['cd']}</a></p>
+    <p class="so-muc"><b>·</b><i></i><a href="../../{k}.html">{g['ten']}</a> · <a href="../{b['ma_cd']}.html">{b['cd']}</a></p>
     <h1 class="ghm-ten">{b['ten']}</h1>
     <p class="ghm-nhan"><span>Cơ bản</span><span>Kiến thức và thực hành</span></p>
   </header>
@@ -2876,53 +2878,79 @@ def _ghm_bai(i):
     <section class="ghm-th" aria-labelledby="ghm-th">
       <h2 id="ghm-th">Thực hành hôm nay</h2>
       <p>{b['th_mo']}</p>
-      {ds}
+      {dsl}
       {''.join(f'<p>{p}</p>' for p in b['ket'])}
     </section>
     <blockquote class="ghm-chot">{''.join(f'<p>{p}</p>' for p in b['thong_diep'])}</blockquote>
   </div>
   <nav class="ghm-noi" aria-label="Bài trước, bài tiếp">{noi}</nav>
-  <p class="giua nho ghm-ve"><a href="../{b['ma_cd']}.html">Các bài chủ đề {b['cd']}</a> · <a href="../../hieu-minh.html">Góc Hiểu mình</a></p>
+  <p class="giua nho ghm-ve"><a href="../{b['ma_cd']}.html">Các bài chủ đề {b['cd']}</a> · <a href="../../{k}.html">{g['ten']}</a></p>
 </div></article>
 '''
 
 
-def _ghm_chu_de(c):
+def _goc_chu_de(g, cds, c):
     m, t, mo, ds = c
+    chip = (f'<nav class="ghm-chip" aria-label="Chủ đề khác">' + ''.join(f'<a href="{x}.html"{" aria-current=\"page\"" if x == m else ""}>{y}</a>' for x, y, _, _ in cds) + '</nav>') if len(cds) > 1 else ''
     return f'''
 <section class="muc ghm-goc"><div class="khung">
   <header class="ghm-goc__dau hien-dan">
-    <p class="so-muc"><b>·</b><i></i><a href="../hieu-minh.html">Góc Hiểu mình</a></p>
+    <p class="so-muc"><b>·</b><i></i><a href="../{g['khoa']}.html">{g['ten']}</a></p>
     <h1 class="ghm-goc__ten">{t}</h1>
     <p class="nghieng">{mo}</p>
   </header>
   <ul class="ghm-ds">{''.join(_ghm_the(b, '../', f"{m}/{b['slug']}.html") for b in ds)}</ul>
-  <nav class="ghm-chip" aria-label="Chủ đề khác">{''.join(f'<a href="{x}.html"{" aria-current=\"page\"" if x == m else ""}>{y}</a>' for x, y, _, _ in GHM_CD)}</nav>
+  {chip}
 </div></section>
 '''
 
 
-ghm_trang = f'''
+def _goc_trang(g, cds):
+    return f'''
 <section class="muc ghm-goc"><div class="khung">
   <header class="ghm-goc__dau hien-dan">
-    <p class="so-muc"><b>·</b><i></i>Tri thức sức khỏe</p>
-    <h1 class="ghm-goc__ten">Góc Hiểu mình</h1>
-    <p class="nghieng">{GHM_TINH_THAN}</p>
+    <p class="so-muc"><b>·</b><i></i>{g['nhan']}</p>
+    <h1 class="ghm-goc__ten">{g['ten']}</h1>
+    <p class="nghieng">{g['cau']}</p>
   </header>
-  <ul class="ghm-cds">{''.join(f"""<li><a class="ghm-cd hien-dan" href="hieu-minh/{m}.html"><span class="ghm-cd__anh">{_ghm_anh(ds[0], '', '(min-width:900px) 240px, 40vw')}</span><span class="ghm-cd__chu"><b>{t}</b><span>{mo}</span><small>{len(ds)} bài</small></span></a></li>""" for m, t, mo, ds in GHM_CD)}</ul>
+  <ul class="ghm-cds">{''.join(f"""<li><a class="ghm-cd hien-dan" href="{g['khoa']}/{m}.html"><span class="ghm-cd__anh">{_ghm_anh(ds[0], '', '(min-width:900px) 240px, 40vw')}</span><span class="ghm-cd__chu"><b>{t}</b><span>{mo}</span><small>{len(ds)} bài</small></span></a></li>""" for m, t, mo, ds in cds)}</ul>
 </div></section>
 '''
-GHM_PAGES = ([('hieu-minh.html', 'Góc Hiểu mình · Cơ thể, Tâm trí, Cảm xúc, Thói quen, Lối sống · Đức Nghiêm Trí',
-               'Góc Hiểu mình: những bài đọc ngắn về cơ thể, tâm trí, cảm xúc, thói quen và lối sống, mỗi bài kèm một thực hành hôm nay.', ghm_trang, '')]
-             + [(f'hieu-minh/{c[0]}.html', f'{c[1]} · Góc Hiểu mình · Đức Nghiêm Trí', c[2], _ghm_chu_de(c), '../') for c in GHM_CD]
-             + [(b['khoa'], f"{b['ten']} · {b['cd']} · Góc Hiểu mình · Đức Nghiêm Trí", b['than'][0][:158], _ghm_bai(i), '../../') for i, b in enumerate(GHM_BAI)])
-for _b in GHM_BAI:
-    ANH_OG[_b['khoa']] = f"hieu-minh/bai-{_b['so']}-720.jpg"
-for _c in GHM_CD:
-    ANH_OG[f'hieu-minh/{_c[0]}.html'] = f"hieu-minh/bai-{_c[3][0]['so']}-720.jpg"
-ANH_OG['hieu-minh.html'] = 'hieu-minh/bai-01-720.jpg'
+
+
+GOC_PAGES, GOC_BAI = [], {}
+for _g in GOC_DS:
+    _k, _cds = _g['khoa'], _goc_doc(_g)
+    _ds = [b for c in _cds for b in c[3]]  # thứ tự đọc
+    _g['cds'], GOC_BAI[_k] = _cds, _ds
+    DUONG[f'{_k}.html'] = _g['url']
+    TEN_DUONG[_g['url']] = _g['ten']
+    for _m, _t, _, _bs in _cds:
+        DUONG[f'{_k}/{_m}.html'] = f"{_g['url']}{_m}/"
+        TEN_DUONG[f"{_g['url']}{_m}/"] = _t
+        for _b in _bs:
+            DUONG[_b['khoa']] = f"{_g['url']}{_m}/{_b['slug']}/"
+            TEN_DUONG[DUONG[_b['khoa']]] = _b['ten']
+    IVORY_TRANG |= {f'{_k}.html'} | {f'{_k}/{c[0]}.html' for c in _cds} | {b['khoa'] for b in _ds}
+    GOC_PAGES += ([(f'{_k}.html', f"{_g['ten']} · {', '.join(c[1] for c in _cds)} · Đức Nghiêm Trí", f"{_g['ten']}: {_g['mo'][0].lower()}{_g['mo'][1:]}", _goc_trang(_g, _cds), '')]
+                  + [(f'{_k}/{c[0]}.html', f"{c[1]} · {_g['ten']} · Đức Nghiêm Trí", c[2], _goc_chu_de(_g, _cds, c), '../') for c in _cds]
+                  + [(b['khoa'], f"{b['ten']} · {b['cd']} · {_g['ten']} · Đức Nghiêm Trí", b['than'][0][:158], _goc_bai(_g, _ds, i), '../../') for i, b in enumerate(_ds)])
+    for _b in _ds:
+        ANH_OG[_b['khoa']] = f"{_b['anh']}-720.jpg"
+    for _c in _cds:
+        ANH_OG[f'{_k}/{_c[0]}.html'] = f"{_c[3][0]['anh']}-720.jpg"
+    ANH_OG[f'{_k}.html'] = f"{_ds[0]['anh']}-720.jpg"
+GHM_BAI = GOC_BAI['goc-hieu-minh']
+# Địa chỉ cũ của 15 bài Góc Hiểu mình (khóa 'hieu-minh/...') giữ nguyên vì khóa chỉ dùng trong mã; địa chỉ web không đổi.
 dang('Sức khỏe', '2026-12-11', 'Góc Hiểu mình', '15 bài nền tảng về cơ thể, tâm trí, cảm xúc, thói quen và lối sống, mỗi bài kèm một thực hành hôm nay.',
-     'hieu-minh.html', 'hieu-minh/bai-01-480.webp', 'hieu-minh/bai-01-720.jpg')
+     'goc-hieu-minh.html', 'goc-hieu-minh/bai-01-480.webp', 'goc-hieu-minh/bai-01-720.jpg')
+dang('Sức khỏe', '2026-12-11', 'Góc Dưỡng sinh', '15 bài nền tảng về Yoga trị liệu, vận động, hơi thở, tự chăm sóc và dưỡng sinh, mỗi bài kèm một thực hành hôm nay.',
+     'goc-duong-sinh.html', 'goc-duong-sinh/bai-01-480.webp', 'goc-duong-sinh/bai-01-720.jpg')
+# Lối vào Góc Dưỡng sinh trên trang Dưỡng sinh
+GDS_LOI = (f'<section class="muc" style="padding:clamp(24px,3vw,40px) 0"><div class="khung"><a class="ghm-loi hien-dan" href="goc-duong-sinh.html">'
+           f'<span class="ghm-loi__anh">{_ghm_anh(GOC_BAI["goc-duong-sinh"][0], "", "160px")}</span>'
+           f'<span><small>Góc Dưỡng sinh · bài đọc và thực hành</small><b>{" · ".join(c[1] for c in GOC_DS[1]["cds"])}</b>'
+           f'<span>{GOC_DS[1]["mo"]}</span><i>Vào Góc Dưỡng sinh →</i></span></a></div></section>')
 
 
 # ---------- 04 Thư viện tỉnh thức ----------
@@ -2935,7 +2963,7 @@ GOC_TV = [('hieu-minh', 'Góc hiểu mình', ['Cơ thể', 'Tâm trí', 'Cảm x
 # Bài trong thư viện: (tiêu đề, góc, loại, link, mô tả). Thêm bài mới: thêm một dòng vào đây.
 BAI_TV = [('Đồng hồ sinh học cơ thể: hiểu giờ hoạt động tạng phủ', 'yhct', 'Bài viết', 'y-dao/dong-ho-sinh-hoc.html', '12 khung giờ theo Tý Ngọ lưu chú và cách dưỡng sinh thuận nhịp ngày đêm.'),
           ('Thở 4–6: một phút trở về với chính mình', 'thien-tap', 'Bài viết', 'bai-viet/tho-4-6.html', 'Một cách thở đơn giản ai cũng làm được, ở bất cứ đâu, để thân và tâm dịu lại.'),
-          ('Âm dương Yoga trị liệu ứng dụng', 'doc', 'Sách', 'hv-sach.html#sach', 'Tư duy âm dương của Y học cổ truyền gặp thực hành Yoga trị liệu.')] + [(b['ten'], 'hieu-minh', b['cd'], b['khoa'], b['than'][0]) for b in GHM_BAI]
+          ('Âm dương Yoga trị liệu ứng dụng', 'doc', 'Sách', 'hv-sach.html#sach', 'Tư duy âm dương của Y học cổ truyền gặp thực hành Yoga trị liệu.')] + [(b['ten'], 'hieu-minh', b['cd'], b['khoa'], b['than'][0]) for b in GHM_BAI] + [(b['ten'], 'duong-sinh', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-duong-sinh']]
 TRANG_THAI = ['Đã chuẩn hóa', 'Đang nghiên cứu', 'Đang hoàn thiện', 'Chờ xác nhận']
 TEN_GOC = {k: t for k, t, _ in GOC_TV}
 
@@ -2952,7 +2980,7 @@ thu_vien = f'''
 </div></section>
 <section class="muc dai-phu" style="padding-top:clamp(50px,7vw,90px)"><div class="khung">
   {tieu_muc('·', 'Sáu góc', 'Các góc của thư viện', lop='chu-vua', sen=False)}
-  <div class="tt-nhom">{''.join(f'<div class="the hien-dan" id="{k}">{bt(GOC_BT.get(k, "sach"), "bt bt-the")}<h3>{t}</h3><ul class="ds">{"".join(f"<li>{x}</li>" for x in ds)}</ul>' + (f'<span class="nhan-bs">{sum(1 for b in BAI_TV if b[1] == k)} bài</span>' if any(b[1] == k for b in BAI_TV) else DANG_BS) + ('<p><a href="../hieu-minh.html">Vào Góc Hiểu mình →</a></p>' if k == 'hieu-minh' else '') + '</div>' for k, t, ds in GOC_TV)}</div>
+  <div class="tt-nhom">{''.join(f'<div class="the hien-dan" id="{k}">{bt(GOC_BT.get(k, "sach"), "bt bt-the")}<h3>{t}</h3><ul class="ds">{"".join(f"<li>{x}</li>" for x in ds)}</ul>' + (f'<span class="nhan-bs">{sum(1 for b in BAI_TV if b[1] == k)} bài</span>' if any(b[1] == k for b in BAI_TV) else DANG_BS) + (('<p><a href="../goc-hieu-minh.html">Vào Góc Hiểu mình →</a></p>' if k == 'hieu-minh' else '<p><a href="../goc-duong-sinh.html">Vào Góc Dưỡng sinh →</a></p>' if k == 'duong-sinh' else '')) + '</div>' for k, t, ds in GOC_TV)}</div>
 </div></section>
 <section class="muc" style="padding-top:0"><div class="khung tt-doc hien-dan">
   <p class="so-muc"><b>·</b><i></i>Công trình nghiên cứu</p>
@@ -3605,6 +3633,7 @@ sk_cham_soc = f'''
 '''
 sk_duong_sinh = f'''
 {chuong_dau('·', 'Sức khỏe', 'Dưỡng sinh', 'Ăn uống có hiểu biết', 'chăm sóc có phương pháp, sống thuận tự nhiên.')}
+{GDS_LOI}
 {sk_muc([('duong-mia', 'Đường mía'), ('ha-thu-o', 'Hà thủ ô'), ('atiso-do', 'Atiso đỏ')])}
 {sk_sp(SP_DUONG_MIA, '01')}
 {sk_cho('ha-thu-o', '02', 'Hà thủ ô')}
@@ -6902,7 +6931,7 @@ PAGES = [
     ('quan-tri.html', 'Quản trị · Đức Nghiêm Trí', 'Trang quản trị chung của web: Cộng đồng, Pháp Lành.', quan_tri, ''),
     ('dang-ky.html', 'Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Đăng ký thành viên Học viện Sức khỏe Tỉnh thức của Nguyễn Quý Nhơn (Đức Nghiêm Trí): cùng học Yoga trị liệu, dưỡng sinh, thiền và hơi thở, tự chăm sóc sức khỏe tại nhà.', dang_ky, ''),
     ('bai-viet/tho-4-6.html', 'Thở 4–6: một phút trở về · Đức Nghiêm Trí', 'Cách thở 4–6 đơn giản giúp thân và tâm dịu lại trong một phút.', bai_mau, '../'),
-] + LN_PAGES + AS_PAGES + GHM_PAGES
+] + LN_PAGES + AS_PAGES + GOC_PAGES
 PAGES = [(t, TIEU_DE_V2.get(t, td), mt, than, goc) for t, td, mt, than, goc in PAGES if t not in BO_TRANG_V2]  # Cấu trúc V2
 
 def file_ra(d):
@@ -6961,11 +6990,12 @@ if __name__ == '__main__':
         + ''.join(f"  <url><loc>{WEB}/{DUONG[t]}</loc></url>\n" for t in ds) + '</urlset>\n', encoding='utf-8')
     (SITE / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /quan-tri\nDisallow: /api/\nSitemap: {WEB}/sitemap.xml\n', encoding='utf-8')
     print('đã tạo tim-kiem/chi-muc.json, _redirects, sitemap.xml, robots.txt')
-    # Góc Hiểu mình: hồ sơ quản trị từng bài (Thầy 11/12/2026). Từ khóa lấy từ tên chủ đề + tên bài; Thầy sửa thêm được trong bảng này sau.
-    (pathlib.Path(__file__).parent / 'noi-dung' / 'goc-hieu-minh.json').write_text(json.dumps([{
-        'tieu_de': b['ten'], 'danh_muc': 'Góc hiểu mình', 'chu_de': b['cd'], 'trinh_do': 'Cơ bản', 'loai': 'Kiến thức và thực hành', 'trang_thai': 'Đã biên soạn',
-        'tu_khoa': [b['cd'].lower()] + [x for x in re.split(r'[,–?:]\s*', b['ten'].lower()) if x][:2], 'anh': f"/assets/img/hieu-minh/bai-{b['so']}-720.jpg",
-        'dia_chi': '/' + DUONG[b['khoa']], 'thu_tu': b['so']} for b in GHM_BAI], ensure_ascii=False, indent=1), encoding='utf-8')
+    # Các Góc bài đọc: hồ sơ quản trị từng bài (Thầy 11/12/2026). Từ khóa lấy từ tên chủ đề + tên bài; Thầy sửa thêm được sau.
+    for _g in GOC_DS:
+        (pathlib.Path(__file__).parent / 'noi-dung' / f"{_g['khoa']}.json").write_text(json.dumps([{
+            'tieu_de': b['ten'], 'danh_muc': _g['danh_muc'], 'chu_de': b['cd'], 'trinh_do': 'Cơ bản', 'loai': 'Kiến thức và thực hành', 'trang_thai': 'Đã biên soạn',
+            'tu_khoa': [b['cd'].lower()] + [x for x in re.split(r'[,–?:]\s*', b['ten'].lower()) if x][:2], 'anh': f"/assets/img/{b['anh']}-720.jpg",
+            'dia_chi': '/' + DUONG[b['khoa']], 'thu_tu': b['so']} for b in GOC_BAI[_g['khoa']]], ensure_ascii=False, indent=1), encoding='utf-8')
     # 84 Asana: bảng xuất dữ liệu (mở bằng Excel/Google Sheets) để Thầy rà soát, không đưa lên web
     import csv as _csv
     with open(AS_DIR / 'xuat-84-asana.csv', 'w', encoding='utf-8-sig', newline='') as _f:
