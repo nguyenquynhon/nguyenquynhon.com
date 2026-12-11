@@ -105,7 +105,7 @@
       // Bài mở đăng ký không ghi ngày (ví dụ chiêu sinh lớp học, lịch linh hoạt) vẫn nhận đăng ký tham gia.
       if (b.dang_ky && (sap || !b.ngay)) ds.push(formDangKy(b));
       else if (sap) ds.push(h('p', { class: 'mo' }, 'Muốn tham gia, bạn nhắn Zalo ', h('a', { href: 'https://zalo.me/0915472315', target: '_blank', rel: 'noopener' }, '0915.472.315'), '.'));
-      ds.push(h('p', { class: 'cd-bai__cuoi' }, h('a', { class: 'nut vien', href: `${goc}cong-dong/#nhat-ky` }, '← Các hoạt động khác')));
+      ds.push(h('p', { class: 'cd-bai__cuoi' }, h('a', { class: 'nut vien', href: `${goc}cong-dong/nhat-ky/#nhat-ky` }, '← Các hoạt động khác')));
       oBai.replaceChildren(...ds);
     }).catch(() => oBai.replaceChildren(veCD, h('p', { class: 'cd-trong' }, 'Chưa tải được bài. Xin tải lại trang sau ít phút.')));
   }
