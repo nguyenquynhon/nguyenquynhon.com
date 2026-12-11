@@ -5,7 +5,7 @@ GOC = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(GOC))
 import build  # noqa: E402
 
-logo = 'data:image/png;base64,' + base64.b64encode((GOC / 'site/assets/hoi-tho-tinh-thuc-160.png').read_bytes()).decode()
+logo = 'data:image/png;base64,' + base64.b64encode((GOC / 'site/assets/logo-tre-160.png').read_bytes()).decode()
 svg = build.dong_ho_svg(logo=logo, lien_ket=False)
 html = f'''<!doctype html><html lang="vi"><head><meta charset="utf-8">{build.FONTS}
 <style>html,body{{margin:0;background:#071011}}
