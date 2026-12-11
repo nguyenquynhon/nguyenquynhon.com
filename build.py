@@ -3520,8 +3520,7 @@ _VIEC_NHO = khung_le('''<div class="trich hien-dan"><blockquote>Dừng lại m�
 # Các cửa của Không Gian (Thầy duyệt 04/12/2026: Tỉnh thức là cửa đầu tiên)
 # 09/12/2026 phương án A: cửa này chỉ còn câu chuyện, triết lý, biểu tượng của Quý Nhơn; thực hành sang Thực hành, dịch vụ sang Chăm sóc.
 # 10/12/2026 Thầy sắp lại Không gian: 4 mục chính (KG_CHINH); Hành trình, Giải mã, Ý nghĩa logo vào nhóm Thông điệp đẹp (TD_DEP).
-KG_CUA = [('hoi-tho.html', 'Hơi thở tỉnh thức', 'Một hơi thở, một lần trở về với sự sống đang hiện diện.'),
-          ('tinh-thuc/loi-cam-ket.html', 'Lời cam kết', 'Năm nguyên tắc khi chia sẻ và chăm sóc.'),
+KG_CUA = [('tinh-thuc/loi-cam-ket.html', 'Lời cam kết', 'Năm nguyên tắc khi chia sẻ và chăm sóc.'),
           ('chung-nhan.html', 'Bằng cấp và chứng nhận', 'Giấy phép hành nghề, chứng nhận đào tạo.')]
 _HOA = '<img src="assets/hoi-tho-tinh-thuc-96.png" alt="" width="44" height="44">'
 # 10/12/2026 tối Thầy: Không gian còn 3 mục con. Hành trình tỉnh thức = Triết lý · Hành trình Yogi (8 nhánh Yoga) · Hành trình Y Đạo (Nhân Y Đạo).
@@ -3533,7 +3532,8 @@ HT_TT = [('tinh-thuc/triet-ly.html', bt('la-ban', 'bt'), 'Triết lý', 'Sức k
          ('nyd-gt.html', bt('sen', 'bt'), 'Hành trình Y Đạo', 'Nhân Y Đạo: lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành.')]
 # 10/12/2026 tối Thầy: Thông điệp nhân sinh có 2 mục con; Hành trình của tôi để lối nhỏ cuối trang.
 TD_DEP = [('y-nghia-logo.html', _HOA, 'Giải mã hoa hướng dương', 'Hướng về ánh sáng, vươn lên từ sự sống, lan tỏa điều lành.'),
-          ('giai-ma.html', '<span class="kg-bt__chu" lang="zh">德嚴智</span>', 'Đức Nghiêm Trí', 'Đức làm gốc, Nghiêm để tự rèn, Trí để soi đường.')]
+          ('giai-ma.html', '<span class="kg-bt__chu" lang="zh">德嚴智</span>', 'Đức Nghiêm Trí', 'Đức làm gốc, Nghiêm để tự rèn, Trí để soi đường.'),
+          ('hoi-tho.html', bt('tho', 'bt'), 'Hơi thở tỉnh thức', 'Một hơi thở, một lần trở về với sự sống đang hiện diện.')]  # Thầy 11/12/2026
 
 
 KG_CHINH_KHOI = f'''<section class="muc kg-cua kg-chinh kg-ba" id="khong-gian-chinh"><div class="khung">
@@ -3543,9 +3543,9 @@ KG_CHINH_KHOI = f'''<section class="muc kg-cua kg-chinh kg-ba" id="khong-gian-ch
 
 # Thông điệp nhân sinh (Thầy 10/12/2026, trước gọi Thông điệp đẹp): nhóm ba bài Giải mã Đức Nghiêm Trí, Ý nghĩa logo hoa hướng dương, Hành trình của tôi.
 thong_diep = f'''
-{chuong_dau('·', 'Không gian', 'Thông điệp nhân sinh', 'Những điều tôi muốn gửi gắm', 'qua một biểu tượng và một pháp danh.')}
+{chuong_dau('·', 'Không gian', 'Thông điệp nhân sinh', 'Những điều tôi muốn gửi gắm', 'qua một biểu tượng, một pháp danh và một hơi thở.')}
 <section class="muc kg-cua" style="padding-top:clamp(24px,3vw,40px)"><div class="khung">
-  {cong_vao([(h, a, ic, t, m) for (h, ic, t, m), a in zip(TD_DEP, ('', ''))])}
+  {cong_vao([(h, a, ic, t, m) for (h, ic, t, m), a in zip(TD_DEP, ('', '', ''))])}
   <p class="giua nho" style="text-transform:none;margin-top:28px"><a href="hanh-trinh.html">Hành trình của tôi →</a></p>
 </div></section>
 '''
@@ -3619,7 +3619,7 @@ kg_tam = f'''
 # Nội dung tổng quan cũ (bìa bốn cửa, sáu phần Sức khỏe tỉnh thức, Tìm hiểu thêm) chuyển nguyên vào Thư mục tạm (kg-tam.html).
 KG_CONG = [('hanh-trinh-tt.html', 'cong-kg/hanh-trinh', '', 'Hành trình tỉnh thức', 'Triết lý · Hành trình Yogi · Hành trình Y Đạo'),
            ('tinh-thuc/den-minh-tam.html', 'cong-kg/minh-tam', '', 'Thắp đèn Minh Tâm', 'Ý nghĩa · Phút tĩnh tâm · Biết ơn nhân duyên'),
-           ('thong-diep.html', '', '<img src="assets/hoi-tho-tinh-thuc-420.webp" alt="" width="200" height="200">', 'Thông điệp nhân sinh', 'Giải mã hoa hướng dương · Đức Nghiêm Trí')]
+           ('thong-diep.html', '', '<img src="assets/hoi-tho-tinh-thuc-420.webp" alt="" width="200" height="200">', 'Thông điệp nhân sinh', 'Hoa hướng dương · Đức Nghiêm Trí · Hơi thở')]
 tinh_thuc = cong_trang('Không gian', 'Ba cánh cổng trở về', KG_CONG, 'kg-tam.html')
 
 # Dấu ấn hành trình (Thầy gửi infographic 05/12/2026). Con số và mốc theo lời Thầy.
