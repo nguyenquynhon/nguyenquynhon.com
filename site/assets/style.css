@@ -2878,3 +2878,60 @@ h1.cong-trang__nhan{font-family:inherit;font-weight:500;font-size:13px;line-heig
 .dl__ben .ban-do{width:100%;height:220px;border:0;border-radius:10px;margin-bottom:18px}
 @media (max-width:900px){.dl__luoi{grid-template-columns:1fr}.dl__ben{position:static}}
 @media (max-width:560px){.dl-tien li span{display:none}.dl-hai{grid-template-columns:1fr}.dl-dieu-huong .nut{min-width:0;flex:1}.dl-form{font-size:16.5px}}
+/* Trang chủ · Bản đồ không gian (Thầy 11/12/2026): bỏ tiêu đề lớn, chỉ mũi tên + chữ nhỏ */
+.ban-do-6__dau--gon{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.ban-do-6__mui{width:30px;height:30px;color:var(--vang);animation:bd-mui 2.6s ease-in-out infinite}
+.ban-do-6__dau--gon h2.ban-do-6__nho{margin:0;font:500 13px/1.4 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--vang-2,#f0d08a)}
+#ban-do{scroll-margin-top:70px}
+@keyframes bd-mui{0%,100%{transform:translateY(0);opacity:.7}50%{transform:translateY(6px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.ban-do-6__mui{animation:none}}
+/* ===== Thành viên · nút danh xưng + thẻ flashcard (Thầy 11/12/2026) ===== */
+.tv-bia .bia-tranh__o{border-radius:12px;box-shadow:0 0 0 1.5px rgba(240,208,138,.75),0 0 18px rgba(225,182,91,.45);animation:tv-sang 3.2s ease-in-out infinite}
+.tv-bia .bia-tranh__o:hover,.tv-bia .bia-tranh__o:focus-visible{box-shadow:0 0 0 2px #f6dc9a,0 0 26px rgba(240,208,138,.8);background:rgba(240,208,138,.12)}
+@keyframes tv-sang{0%,100%{box-shadow:0 0 0 1px rgba(240,208,138,.45),0 0 10px rgba(225,182,91,.25)}50%{box-shadow:0 0 0 1.5px rgba(240,208,138,.9),0 0 22px rgba(225,182,91,.55)}}
+.tv-bia__moi{position:absolute;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;background:linear-gradient(180deg,#f3d38a,#d9a94b);color:#2a1d06;font:700 clamp(13px,2.1vw,24px)/1 var(--serif);letter-spacing:.02em;text-decoration:none;box-shadow:0 6px 24px rgba(225,182,91,.45),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .2s,box-shadow .2s}
+.tv-bia__moi:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(225,182,91,.6)}
+.dx__goi{margin:0 0 18px;text-align:center;font:italic 500 clamp(19px,2.4vw,24px)/1.4 var(--serif);color:var(--vang-2,#f0d08a)}
+.dx__goi span{font-style:normal;font-size:.7em;opacity:.7;margin:0 6px}
+.dx-nuts{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;grid-auto-flow:row dense}
+.dx-nuts .dx-the{grid-column:1/-1}
+.dx-nut{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 10px 18px;border:1px solid rgba(225,182,91,.45);border-radius:16px;background:rgba(18,48,41,.55);color:var(--chu);font:inherit;cursor:pointer;text-align:center;min-height:150px;transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
+.dx-nut--ps{border-style:dashed}
+.dx-nut .bt{width:44px;height:44px;color:var(--vang)}
+.dx-nut b{font:600 clamp(21px,2vw,25px)/1.2 var(--serif);color:var(--vang-2,#f0d08a)}
+.dx-nut span{font-size:14px;line-height:1.45;color:var(--mo)}
+.dx-nut:hover{transform:translateY(-3px);border-color:var(--vang);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.dx-nut.dang{border-color:var(--vang);background:rgba(225,182,91,.14);box-shadow:0 0 0 1px var(--vang),0 10px 28px rgba(225,182,91,.18)}
+.dx-nut:focus-visible{outline:2px solid var(--vang);outline-offset:3px}
+.dx-mo-the{margin-top:16px}
+.dx-the{border:1px solid var(--vang);border-radius:18px;background:linear-gradient(180deg,rgba(18,48,41,.95),rgba(9,22,20,.95));padding:clamp(18px,3vw,30px);opacity:0;transform:translateY(-8px) scale(.985);transition:opacity .3s,transform .3s;scroll-margin:120px}
+.dx-the.mo{opacity:1;transform:none}
+.dx-the--ps{border-style:dashed}
+.dx-the[hidden]{display:none}
+.dx-the__dau{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.dx-the__dau .bt{width:52px;height:52px;color:var(--vang);flex:none}
+.dx-the__dau h3{margin:0;font:600 clamp(26px,3vw,34px)/1.1 var(--serif);color:var(--vang-2,#f0d08a)}
+.dx-the__dau p{margin:4px 0 0;color:var(--mo);font-size:15.5px}
+.dx-dong{margin-left:auto;align-self:flex-start;width:40px;height:40px;border-radius:50%;border:1px solid rgba(225,182,91,.45);background:none;color:var(--vang);font-size:24px;line-height:1;cursor:pointer}
+.dx-the__hai{display:grid;grid-template-columns:1fr 1fr;gap:20px 34px;font-size:15.5px;line-height:1.6}
+.dx-the__hai h4{margin:0 0 6px;font:600 12.5px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--vang)}
+.dx-the__hai ul{margin:0;padding-left:18px}
+.dx-the__hai li{margin:4px 0}
+.dx-the .dx-chon{margin-top:20px;white-space:normal;text-align:center;line-height:1.35}
+.dx-the .dx-ghi{margin:18px 0 0;padding-top:14px;border-top:1px solid rgba(225,182,91,.15);font-size:13.5px;max-width:none}
+.dx-moi{margin:34px auto 0;text-align:center;max-width:720px}
+.dx-moi__nut{display:inline-flex;align-items:center;gap:14px;padding:14px 30px 14px 16px;border-radius:999px;background:linear-gradient(180deg,#f3d38a,#d9a94b);color:#2a1d06;font:700 clamp(20px,2.4vw,26px)/1.1 var(--serif);text-decoration:none;box-shadow:0 10px 30px rgba(225,182,91,.35);transition:transform .2s,box-shadow .2s}
+.dx-moi__nut:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(225,182,91,.5)}
+.dx-moi__hoa{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#0f2a24}
+.dx-moi__hoa img{width:32px;height:32px}
+.dx-moi__loi{margin:14px auto 0;font-size:15.5px;line-height:1.6;color:var(--mo)}
+@media (max-width:900px){.dx-nuts{grid-template-columns:repeat(2,1fr)}.dx-nut--ps{grid-column:1/-1}.dx-the__hai{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.tv-bia .bia-tranh__o{animation:none}.dx-the{transition:none}}
+/* Đơn đăng ký · Mối quan tâm theo nhóm (Thầy 11/12/2026: gọn, có trật tự) */
+.dk-qt__nhom{margin:0 0 12px}
+.dk-qt__ten{margin:0 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(225,182,91,.75)}
+.dk-qt__o{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dk-qt__o .chip span{display:block;width:100%;text-align:left;border-radius:10px;padding:10px 14px}
+.dk__dx .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.dk__dx .chip span{display:block;text-align:center;border-radius:10px;padding:10px 6px}
+@media (max-width:560px){.dk-qt__o{grid-template-columns:1fr}.dk__dx .chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
