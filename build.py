@@ -2070,7 +2070,7 @@ BAN_DO_NUT = [('tinh-thuc.html', 'mat-troi', 'Không gian', 'Bốn cánh cửa H
 # Bản đồ kiểu tổ ong (Thầy 06/12/2026: học bố cục "Hệ thống Âm Nguyện", tự vẽ lại, ảnh lấy từ tranh bìa của từng khu,
 # cắt bằng anh-goc/to-ong/cat_o.py). Ô 1 nền vàng nổi bật; ô tâm là logo Hơi thở tỉnh thức. Vòng sơ đồ cũ (so_do_vong) để dành.
 TO_ONG = [('tinh-thuc.html', 'khong-gian', 'Không gian', 'Hành trình · Minh Tâm', 'Người ngồi thiền bên đèn đá giữa núi rừng'),
-          ('phap-lanh.html', 'phap-lanh', 'Thực hành', 'Pháp Lành', 'Người ngồi thiền trên đá bên hồ sương sớm'),
+          ('phap-lanh.html', 'nt/khu-thuc-hanh', 'Thực hành', 'Pháp Lành', 'Người ngồi thiền trên đá bên hồ sương sớm'),
           ('y-dao.html', 'nhan-y-dao', 'Sức khỏe', 'Nhân Y Đạo', 'Sách Y học cổ truyền và hoa sen'),
           ('thuc-hanh.html', 'hoc-vien', 'Học viện', 'Đào tạo', 'Người đọc sách bên hiên nhà gỗ'),
           ('dong-hanh.html', 'cong-dong', 'Cộng đồng', 'Hoạt động', 'Nhóm người ngồi thiền đón bình minh'),
@@ -2132,13 +2132,16 @@ NT_CUA = [('tinh-thuc.html', 'nt/hieu-minh', 'Hiểu mình', 'Nhận biết thâ
 NT_NGAY = [('#', 'nt/ngay-hoi-tho', 'Một phút tĩnh tâm', 'Dừng lại và nhận biết chính mình.', ' data-mo-tho'),
            ('tinh-thuc/mot-ngay.html', 'nt/ngay-suong-tre', 'Một ngày tỉnh thức', 'Việc nhỏ cho sáng, trưa, chiều, tối.', ''),
            ('phap-lanh/108-loi-nguyen.html', 'nt/ngay-sen', 'Một Nguyện lành', 'Một câu nguyện để mang theo trong ngày.', '')]
-NT_KHU = [('tinh-thuc.html', 'hanh-trinh', 'Không gian', 'Hiểu mình, triết lý, Minh Tâm'),
-          ('phap-lanh.html', 'phap-lanh', 'Thực hành', 'Pháp lành, Nguyện lành, Huyệt lành'),
-          ('y-dao.html', 'cham-soc', 'Sức khỏe', 'Chăm sóc, dưỡng sinh, sản phẩm'),
-          ('thuc-hanh.html', 'online', 'Học viện', 'Khóa học, đào tạo, tài liệu'),
-          ('dong-hanh.html', 'nhat-ky', 'Cộng đồng', 'Sinh hoạt, nhật ký, phụng sự')]
+NT_KHU = [('tinh-thuc.html', 'nt/khu-khong-gian', 'Không gian', 'Hiểu mình, triết lý, Minh Tâm'),
+          ('phap-lanh.html', 'nt/khu-thuc-hanh', 'Thực hành', 'Pháp lành, Nguyện lành, Huyệt lành'),
+          ('y-dao.html', 'nt/khu-suc-khoe', 'Sức khỏe', 'Chăm sóc, dưỡng sinh, sản phẩm'),
+          ('thuc-hanh.html', 'nt/khu-hoc-vien', 'Học viện', 'Khóa học, đào tạo, tài liệu'),
+          ('dong-hanh.html', 'nt/khu-cong-dong', 'Cộng đồng', 'Sinh hoạt, nhật ký, phụng sự')]
 
 def _nt_anh(ten, alt):
+    if ten.startswith('nt/khu-'):  # ảnh 3:4 Năm khu (A06, kho ảnh 11/12/2026)
+        return (f'<img src="assets/img/{ten}-480.jpg" srcset="assets/img/{ten}-300.webp 300w, assets/img/{ten}-480.webp 480w" '
+                f'sizes="(min-width:900px) 240px, 72px" alt="{alt}" loading="lazy" decoding="async">')
     if ten.startswith('nt/ngay-'):  # ảnh vuông nhỏ (A05)
         return (f'<img src="assets/img/{ten}-480.jpg" srcset="assets/img/{ten}-240.webp 240w, assets/img/{ten}-480.webp 480w" '
                 f'sizes="120px" alt="{alt}" loading="lazy" decoding="async">')
