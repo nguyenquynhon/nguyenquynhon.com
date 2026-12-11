@@ -1439,20 +1439,20 @@ def _sp_luu_y(phan, so):
 
 # Sản phẩm GỌN (Thầy 11/12/2026): ngoài chỉ hiện ảnh, tên, giá, MỘT đoạn ngắn công dụng + nút mua;
 # thông tin, thành phần, cách dùng, lưu ý và toàn văn nằm trong "Xem chi tiết sản phẩm" để khách tự mở.
-def sp_gon(ma, lop, anh, so, ten, nghieng, mo_ta, gia, gia_ghi, chi_tiet, ky=''):
+def sp_gon(ma, lop, anh, so, ten, nghieng, mo_ta, gia, gia_ghi, chi_tiet, ky='', nhan='Sản phẩm', mua='', luu='Trước khi dùng, mời bạn đọc phần lưu ý trong chi tiết sản phẩm.', nut_ct='Xem chi tiết sản phẩm'):
     return f"""<article class="khung sp-bai sp-gon{' ' + lop if lop else ''} hien-dan" id="{ma}">
   {anh}
   <div class="sp-bai__than">
-    <p class="so-muc"><b>{so}</b><i></i>Sản phẩm</p>
+    <p class="so-muc"><b>{so}</b><i></i>{nhan}</p>
     <h3>{ten}</h3>
     <p class="nghieng">{nghieng}</p>
     <p class="sp-gon__mo">{mo_ta}</p>
-    <div class="sp-bai__mua">
+    {mua or f"""<div class="sp-bai__mua">
       <p><b>{gia}</b> ({gia_ghi}). Đặt mua qua Zalo, thanh toán bằng chuyển khoản trước hoặc nhận hàng trả tiền (COD).</p>
       <div class="nhom-nut"><a class="nut" href="{ZALO}" target="_blank" rel="noopener">Hỏi mua qua Zalo</a></div>
-    </div>
-    <p class="sp-gon__luu">Trước khi dùng, mời bạn đọc phần lưu ý trong chi tiết sản phẩm.</p>
-    {doc_them(chi_tiet + ky, 'Xem chi tiết sản phẩm', 'sp-gon__ct')}
+    </div>"""}
+    <p class="sp-gon__luu">{luu}</p>
+    {doc_them(chi_tiet + ky, nut_ct, 'sp-gon__ct')}
   </div>
 </article>"""
 
@@ -1619,6 +1619,101 @@ SP_ATISO = sp_gon('atiso-do', 'sp-bai--doc', '''<figure class="sp-bai__anh"><pic
     <p>Đây không đơn thuần là một thức uống giải khát, mà còn là một lựa chọn nhỏ trong lối sống hướng đến thực phẩm tự nhiên và sự chăm sóc sức khỏe có ý thức.</p>''' + _sp_toan([x for x in AT_PHAN if not x[0].startswith('5.')]),
     '<p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Sản phẩm dưỡng sinh trong hệ sinh thái Đức Nghiêm Trí.</span></p>')
 
+
+# Thanh lọc toàn diện: bài + poster Thầy gửi 11/12/2026 (nguyên văn, chỉ sắp trình bày). Poster có ảnh Thầy, Thầy tự gửi.
+# Ảnh gốc anh-goc/dich-vu/thanh-loc-toan-dien-goc-thay-gui.png.
+def _tl_ds(ds):
+    return '<ul class="ds">' + ''.join(f'<li>{x}</li>' for x in ds) + '</ul>'
+
+
+TL_PHAN = [
+    ('I. Thời gian và hình thức', _tl_ds([
+        '<b>Thời gian:</b> Từ 7 đến 30 ngày.',
+        '<b>Hình thức:</b> Chăm sóc tập trung tại cơ sở hoặc theo dõi có hướng dẫn tùy điều kiện chuyên môn và tình trạng sức khỏe.',
+        '<b>Đối tượng:</b> Người trưởng thành có nhu cầu điều chỉnh lối sống, dinh dưỡng, tiêu hóa và phục hồi thể trạng.',
+        '<b>Phương pháp:</b> Cá nhân hóa theo thể trạng, tiền sử sức khỏe và khả năng đáp ứng của từng người.'])),
+    ('II. Lộ trình 3 giai đoạn',
+     '<h5>Giai đoạn 1 – Điều chỉnh và thanh lọc</h5><p><i>Thời gian dự kiến: 1–5 ngày</i></p>'
+     '<p>Đây là giai đoạn chuẩn bị và giảm tải cho cơ thể trước khi bước vào chương trình chăm sóc chuyên sâu.</p><p>Các hoạt động gồm:</p>' + _tl_ds([
+        'Đánh giá thể trạng, tiền sử bệnh lý và thói quen sinh hoạt.',
+        'Điều chỉnh chế độ ăn uống, giảm thực phẩm chế biến sẵn và những yếu tố bất lợi.',
+        'Xây dựng chế độ dinh dưỡng phù hợp với khả năng tiêu hóa.',
+        'Hướng dẫn uống nước, nghỉ ngơi, vận động nhẹ và điều hòa hơi thở.',
+        'Chăm sóc tiêu hóa và hỗ trợ duy trì chức năng sinh lý tự nhiên của cơ thể.'])
+     + '<p><b>Mục tiêu:</b> Tạo nền tảng ổn định, giúp cơ thể thích nghi với những thay đổi trước khi chuyển sang giai đoạn tiếp theo.</p>'
+     '<h5>Giai đoạn 2 – Chăm sóc và phục hồi chuyên sâu</h5><p><i>Thời gian: Cá nhân hóa theo liệu trình</i></p>'
+     '<p>Đây là giai đoạn trọng tâm của chương trình.</p>'
+     '<p>Dựa trên kết quả đánh giá sức khỏe, chuyên gia sẽ lựa chọn phương pháp chăm sóc phù hợp. Trong những trường hợp đủ điều kiện, có thể cân nhắc phương pháp nhịn ăn có giám sát chuyên môn.</p>'
+     '<p>Chương trình quan tâm đến cơ chế Autophagy (tự thực bào) – một quá trình sinh học giúp tế bào phân giải và tái chế những thành phần bên trong tế bào.</p>'
+     '<p>Bên cạnh đó, người tham gia được hướng dẫn:</p>' + _tl_ds([
+        'Theo dõi tình trạng sức khỏe và khả năng đáp ứng của cơ thể.',
+        'Chăm sóc tiêu hóa và cân bằng dinh dưỡng.',
+        'Thực hành thiền, hơi thở và thư giãn.',
+        'Vận động dưỡng sinh phù hợp.',
+        'Nghỉ ngơi và điều chỉnh nhịp sinh hoạt.'])
+     + '<p class="sp-bai__ghi"><b>Lưu ý:</b> Nhịn ăn không phải phương pháp bắt buộc cho tất cả mọi người. Việc áp dụng phải có chỉ định, sàng lọc chống chỉ định và theo dõi y tế phù hợp. Không tự ý nhịn ăn kéo dài tại nhà.</p>'
+     '<h5>Giai đoạn 3 – Hòa nhập và tái lập dinh dưỡng</h5><p><i>Thời gian: Theo tình trạng và mức độ phục hồi</i></p>'
+     '<p>Sau giai đoạn điều chỉnh ăn uống hoặc nhịn ăn có giám sát, cơ thể cần được đưa trở lại chế độ dinh dưỡng một cách phù hợp.</p>'
+     '<p>Đây là giai đoạn rất quan trọng, không đơn thuần là ăn uống trở lại mà còn là quá trình xây dựng nền tảng chăm sóc sức khỏe lâu dài.</p>'
+     '<p>Nội dung thực hiện:</p>' + _tl_ds([
+        'Hướng dẫn ăn trở lại theo từng bước phù hợp.',
+        'Lựa chọn thực phẩm dễ tiêu hóa, cân đối năng lượng và dưỡng chất.',
+        'Hướng dẫn chuẩn bị các món ăn dưỡng sinh tại nhà.',
+        'Điều chỉnh khẩu phần, thời gian ăn và thói quen tiêu hóa.',
+        'Xây dựng chế độ vận động, nghỉ ngơi, thiền và hơi thở.',
+        'Hướng dẫn duy trì lối sống thuận tự nhiên sau khi kết thúc chương trình.'])
+     + '<p><b>Mục tiêu:</b> Giúp người tham gia từng bước trở lại nhịp sinh hoạt bình thường, xây dựng thói quen ăn uống và chăm sóc sức khỏe bền vững.</p>'),
+    ('III. Những giá trị cốt lõi của chương trình',
+     '<p>Thanh lọc toàn diện không chỉ tập trung vào chế độ ăn uống mà còn tiếp cận sức khỏe trên nhiều phương diện:</p><ol class="ds">'
+     '<li><b>Thân:</b> Dinh dưỡng, tiêu hóa, vận động, nghỉ ngơi và chăm sóc cơ thể.</li>'
+     '<li><b>Hơi thở:</b> Thực hành thở tự nhiên, thư giãn và điều hòa nhịp sinh hoạt.</li>'
+     '<li><b>Tâm:</b> Thiền định, quan sát thân tâm và giảm căng thẳng.</li>'
+     '<li><b>Lối sống:</b> Hình thành thói quen ăn uống, vận động và sinh hoạt phù hợp.</li></ol>'
+     '<p>Chúng tôi không hướng đến những lời hứa chữa khỏi bệnh hay kết quả thần kỳ trong vài ngày. Điều quan trọng là giúp mỗi người hiểu cơ thể, biết chăm sóc bản thân và từng bước xây dựng nền tảng sức khỏe chủ động.</p>'),
+    ('IV. Đối tượng tham gia',
+     '<p>Chương trình có thể được tư vấn cho:</p>' + _tl_ds([
+        'Người muốn điều chỉnh chế độ ăn uống và sinh hoạt.',
+        'Người có thói quen ăn uống thiếu cân bằng.',
+        'Người muốn cải thiện chất lượng giấc ngủ và thể trạng.',
+        'Người có vấn đề tiêu hóa cần được đánh giá và chăm sóc phù hợp.',
+        'Người mong muốn thực hành dưỡng sinh, thiền và chăm sóc sức khỏe tự nhiên.'])
+     + '<p class="sp-bai__ghi">Đối với người có bệnh lý mạn tính, sức khỏe suy yếu, đang sử dụng thuốc hoặc có bệnh lý phức tạp, cần được bác sĩ đánh giá trước khi tham gia. Chương trình không thay thế chẩn đoán, điều trị y khoa hoặc thuốc đang được kê đơn.</p>'),
+    ('V. Quy trình tham gia', _tl_ds([
+        '<b>Bước 1 – Đăng ký tư vấn:</b> Trao đổi về mục tiêu, nhu cầu và tình trạng sức khỏe.',
+        '<b>Bước 2 – Thăm khám, đánh giá:</b> Xem xét tiền sử bệnh lý, thuốc đang sử dụng, thể trạng và các yếu tố nguy cơ.',
+        '<b>Bước 3 – Xây dựng liệu trình:</b> Lựa chọn thời gian 7–30 ngày và phương pháp chăm sóc phù hợp.',
+        '<b>Bước 4 – Thực hiện chương trình:</b> Theo dõi, hướng dẫn và điều chỉnh trong suốt quá trình.',
+        '<b>Bước 5 – Hòa nhập:</b> Hướng dẫn dinh dưỡng, vận động và duy trì thói quen chăm sóc sức khỏe tại nhà.'])),
+    ('VI. Chi phí chương trình',
+     '<p><b>Trọn gói: 7.500.000 – 10.000.000 VNĐ/người</b></p><p>Mức phí được xác định sau khi tư vấn trực tiếp, căn cứ vào:</p>' + _tl_ds([
+        'Thời gian tham gia: 7–30 ngày.',
+        'Tình trạng sức khỏe và nhu cầu chăm sóc.',
+        'Hình thức theo dõi và chăm sóc phù hợp.'])
+     + '<p>Chi phí được thống nhất trước khi bắt đầu liệu trình. Không thu thêm chi phí dịch vụ ngoài gói đã thống nhất.</p>'),
+    ('VII. Đăng ký tư vấn',
+     '<p>Mỗi cơ thể có một nền tảng sức khỏe và khả năng thích nghi khác nhau. Vì vậy, chúng tôi không áp dụng một công thức thanh lọc chung cho tất cả mọi người.</p>'
+     '<p>Hãy bắt đầu bằng việc hiểu rõ tình trạng sức khỏe của mình.</p>'),
+]
+
+SP_THANH_LOC = sp_gon('toan-dien', 'sp-bai--poster', '''<figure class="sp-bai__anh"><picture>
+    <source type="image/webp" srcset="assets/img/thanh-loc-toan-dien-600.webp 600w, assets/img/thanh-loc-toan-dien-1199.webp 1199w" sizes="(max-width:760px) 100vw, 720px">
+    <img src="assets/img/thanh-loc-toan-dien.jpg" width="1199" height="1312" loading="lazy" alt="Poster chương trình Thanh lọc toàn diện của Đức Nghiêm Trí: lộ trình 3 giai đoạn, thời gian 7–30 ngày, chi phí trọn gói 7.500.000–10.000.000 VNĐ"></picture></figure>''',
+    '01', 'Thanh lọc toàn diện',
+    'Chương trình chăm sóc – thanh lọc – phục hồi sức khỏe thuận tự nhiên',
+    'Chương trình 7–30 ngày, lộ trình 3 giai đoạn: Điều chỉnh và thanh lọc · Chăm sóc và phục hồi chuyên sâu · Hòa nhập và tái lập dinh dưỡng. Kết hợp Y học cổ truyền, Naturopathy, dưỡng sinh, dinh dưỡng, vận động nhẹ nhàng, thiền và hơi thở. Mỗi người được thăm khám, đánh giá và tư vấn trước khi chọn liệu trình.',
+    '', '',
+    '''<p>Có những lúc cơ thể cần được nghỉ ngơi, điều chỉnh lại nhịp sinh hoạt, dinh dưỡng và những thói quen đã tích tụ qua nhiều năm.</p>
+    <p>Thanh lọc toàn diện là chương trình chăm sóc sức khỏe chuyên sâu, được xây dựng theo hướng tiếp cận tự nhiên, kết hợp kiến thức Y học cổ truyền, Naturopathy, dưỡng sinh, dinh dưỡng, vận động nhẹ nhàng và thực hành thiền – hơi thở.</p>
+    <p>Chương trình hướng đến việc giảm tải những thói quen sinh hoạt bất lợi, hỗ trợ chức năng tiêu hóa, xây dựng lại nền tảng dinh dưỡng và tạo điều kiện để cơ thể duy trì các cơ chế điều hòa, tái tạo tự nhiên.</p>
+    <p>Mỗi người sẽ được thăm khám, đánh giá và tư vấn trước khi lựa chọn thời gian cũng như phương pháp chăm sóc phù hợp.</p>''' + _sp_toan(TL_PHAN),
+    '<p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Hướng dẫn: Thầy Nhơn · Điện thoại: 0915.472.315</span><span>Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</span></p>',
+    nhan='Chương trình',
+    mua=f'''<div class="sp-bai__mua">
+      <p>Chi phí trọn gói <b>7.500.000 – 10.000.000 đ/người</b>, xác định sau khi tư vấn trực tiếp, thống nhất trước khi bắt đầu, không thu thêm ngoài gói.</p>
+      <div class="nhom-nut"><a class="nut" href="dat-lich.html">Đăng ký tư vấn</a><a class="nut vien" href="tel:0915472315">Gọi 0915.472.315</a></div>
+    </div>''',
+    luu='Lưu ý: nhịn ăn không bắt buộc với mọi người, chỉ áp dụng khi có chỉ định, sàng lọc chống chỉ định và theo dõi y tế. Không tự ý nhịn ăn kéo dài tại nhà. Người có bệnh mạn tính hoặc đang dùng thuốc cần được bác sĩ đánh giá trước.',
+    nut_ct='Xem chi tiết chương trình')
 
 def the_dien():
     return ''.join(
@@ -2899,7 +2994,7 @@ sk_thu_vien = f'''
 sk_thai_doc = f'''
 {chuong_dau('·', 'Sức khỏe', 'Thải độc', 'Thanh lọc nhẹ nhàng', 'thuận theo cơ thể, không ép buộc.')}
 {sk_muc([('toan-dien', 'Thanh lọc toàn diện'), ('duong-ruot', 'Thanh lọc đường ruột')])}
-{sk_cho('toan-dien', '01', 'Thanh lọc thải độc toàn diện')}
+{sk_sp(SP_THANH_LOC, '01')}
 {sk_cho('duong-ruot', '02', 'Thanh lọc thải độc đường ruột')}
 {SK_AN_TOAN}
 '''
@@ -5379,8 +5474,8 @@ for _r in LN_HIEN:
     TEN_DUONG[f"{LN_GOC}{_r['slug']}/"] = f"Lời nguyện {_r['number']:03d}"
 # Nhật ký là trang riêng tư trên máy: không lập chỉ mục. Khi chưa có bản ghi nào đăng thì cả phân hệ chưa lập chỉ mục.
 KHONG_CHI_MUC.add('phap-lanh/108-loi-nguyen/nhat-ky.html')
-NOINDEX_THEM = {'phap-lanh/108-loi-nguyen/nhat-ky.html', 'hv-tam.html', 'pl-tam.html', 'cd-tam.html', 'kg-tam.html', 'nyd-tam.html', 'sk-thu-vien.html', 'sk-thai-doc.html'}
-KHONG_CHI_MUC |= {'hv-tam.html', 'pl-tam.html', 'cd-tam.html', 'kg-tam.html', 'nyd-tam.html', 'sk-thu-vien.html', 'sk-thai-doc.html'}
+NOINDEX_THEM = {'phap-lanh/108-loi-nguyen/nhat-ky.html', 'hv-tam.html', 'pl-tam.html', 'cd-tam.html', 'kg-tam.html', 'nyd-tam.html', 'sk-thu-vien.html'}
+KHONG_CHI_MUC |= {'hv-tam.html', 'pl-tam.html', 'cd-tam.html', 'kg-tam.html', 'nyd-tam.html', 'sk-thu-vien.html'}
 if not LN_HIEN:
     CHO_HOAN_THIEN |= {'phap-lanh/108-loi-nguyen.html', 'phap-lanh/108-loi-nguyen/thu-vien.html'}
     KHONG_CHI_MUC |= CHO_HOAN_THIEN
@@ -5700,7 +5795,7 @@ PAGES = [
     ('sk-duong-sinh.html', 'Dưỡng sinh · Đường mía, Hà thủ ô, Siro Atiso đỏ · Đức Nghiêm Trí', 'Dưỡng sinh: đường mía thảo dược, Hà thủ ô, Siro Atiso đỏ dưỡng sinh Nhà Trúc.', sk_duong_sinh, ''),
     ('sk-san-pham.html', 'Sản phẩm · Rượu xoa bóp Cốt Lạc Dưỡng Sinh · Đức Nghiêm Trí', 'Cốt Lạc Dưỡng Sinh, rượu xoa bóp thảo dược dùng ngoài da, kết hợp thao tác xoa bóp.', sk_san_pham, ''),
     ('sk-thu-vien.html', 'Thư viện bài thuốc · Đức Nghiêm Trí', 'Thư viện bài thuốc Y học cổ truyền để tham khảo.', sk_thu_vien, ''),
-    ('sk-thai-doc.html', 'Thải độc · Thanh lọc cơ thể · Đức Nghiêm Trí', 'Thanh lọc thải độc toàn diện và thanh lọc đường ruột.', sk_thai_doc, ''),
+    ('sk-thai-doc.html', 'Thải độc · Thanh lọc cơ thể · Đức Nghiêm Trí', 'Chương trình Thanh lọc toàn diện 7–30 ngày, 3 giai đoạn, cá nhân hóa sau thăm khám; thanh lọc đường ruột đang biên soạn.', sk_thai_doc, ''),
     ('nyd-gt.html', 'Nhân Y Đạo · Y thuật, y đức và tu dưỡng · Đức Nghiêm Trí', 'Nhân Y Đạo: lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành. Tri thức Y học cổ truyền, thực hành chăm sóc an toàn, y đức và tu dưỡng.', nyd_gt, ''),
     ('nyd-tam.html', 'Thư mục tạm · Sức khỏe · Đức Nghiêm Trí', 'Các mục khác của Chăm sóc đang chờ xem xét.', nyd_tam, ''),
 ] + [(h, f'{t} · Nhân Y Đạo · Đức Nghiêm Trí', f'{t}: {p.lower()}. Chuyên mục Nhân Y Đạo của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', nyd_trang_con(i), '../')

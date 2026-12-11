@@ -2757,3 +2757,5 @@ body.pl-trang .pl-nav a.pl-tab[aria-current=page]{background:var(--vang);border-
 .sp-gon .sp-bai__mua{margin-top:14px}
 .sp-gon__luu{font-size:13.5px;opacity:.72;margin:10px 0 0}
 .sp-gon__ct{margin-top:14px}
+.sp-bai--poster .sp-bai__anh{max-width:720px;margin-left:auto;margin-right:auto}
+.sp-bai__phan h5{font-size:16px;margin:18px 0 4px;color:var(--vang)}
