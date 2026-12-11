@@ -1183,7 +1183,7 @@ THAP_DEN_BIA = f"""<section class="thap-den bia" id="thap-den" aria-label="Trang
     <p class="thap-den__goi-y">Giữ trong một hơi thở vào, chậm và êm</p>
     <a class="bia__vao" href="#loi-mo">Bước vào nhà ↗</a>
   </div>
-  <div class="bia__doc" aria-hidden="true"><i></i><b>德嚴智</b><small>Đức Nghiêm Trí</small><i></i></div>
+  <div class="bia__doc" aria-hidden="true"><i></i><b><span>德</span><span>嚴</span><span>智</span></b><small>Đức Nghiêm Trí</small><i></i></div>
   <button class="nut-tron nut-dung-chuyen-dong" type="button" data-dung-chuyen-dong aria-pressed="false" aria-label="Tạm dừng chuyển động">II</button>
 </section>"""
 THAP_DEN = THAP_DEN_BIA  # bản vẽ SVG, để dành
@@ -1229,7 +1229,7 @@ THAP_DEN = THAP_DEN_ANH  # bìa ảnh, để dành
 THAP_DEN_GON = f"""<section class="bia bia--gon da-thap" id="bia" aria-label="Trang bìa · Đèn Minh Tâm">
   <div class="bia__tia" aria-hidden="true"></div>
   {den_minh_tam()}
-  <div class="bia__doc" aria-hidden="true"><i></i><b>德嚴智</b><small>Đức Nghiêm Trí</small><i></i></div>
+  <div class="bia__doc" aria-hidden="true"><i></i><b><span>德</span><span>嚴</span><span>智</span></b><small>Đức Nghiêm Trí</small><i></i></div>
   <div class="bia__chu">
     <p class="bia__tren" aria-hidden="true">Đức <i></i></p>
     <h1><span class="an-chu">Đức </span><span>Nghiêm</span><span class="bia__lui">Trí</span></h1>
@@ -2155,7 +2155,7 @@ home = f"""
 <section class="nt-bia" aria-labelledby="nt-tieu-de">
   <div class="nt-bia__nen" aria-hidden="true"></div>
   <div class="nt-bia__tranh"><div class="nt-bia__mo"><picture><source type="image/webp" srcset="assets/img/rung-tre-sang-640.webp 640w, assets/img/rung-tre-sang-960.webp 960w, assets/img/rung-tre-sang-1200.webp 1200w" sizes="(min-width:900px) 80svh, 100vw"><img src="assets/img/rung-tre-sang-960.jpg" alt="Rừng trúc trong sương sớm, nắng xuyên qua tán lá, lối đất dẫn vào sâu" width="960" height="1200" fetchpriority="high" decoding="async"></picture></div></div>
-  <p class="nt-bia__doc" aria-hidden="true">德嚴智 · 健康覺醒</p>
+  <div class="nt-bia__doc" aria-hidden="true"><i></i><b><span>德</span><span>嚴</span><span>智</span></b><small>Nguyễn Quý Nhơn</small><i></i></div>
   <div class="khung nt-bia__chu">
     <div class="nt-bia__khoi">
       <p class="nt-bia__duc">Đức<i></i></p>
