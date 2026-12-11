@@ -2799,3 +2799,5 @@ body.pl-trang .pl-nav a.pl-tab[aria-current=page]{background:var(--vang);border-
 .tin-moi__chu span{font-size:14px;line-height:1.55;opacity:.82}
 .tin-moi__chu em{font-style:normal;color:var(--vang);font-size:13.5px;margin-top:auto}
 @media(max-width:760px){.tin-moi__ds{grid-template-columns:1fr}.tin-moi__the{flex-direction:row}.tin-moi__anh{flex:0 0 38%;aspect-ratio:auto}.tin-moi__chu strong{font-size:18px}}
+/* Trang cổng (Thầy 11/12/2026): chỉ tên menu nhỏ + khung cổng */
+h1.cong-trang__nhan{font-family:inherit;font-weight:500;font-size:13px;line-height:1.4;margin:0 0 26px}

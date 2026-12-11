@@ -656,9 +656,8 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
       <span><b>Đức Nghiêm Trí</b></span>
     </a>'''}
     <nav aria-label="Menu chính" class="phai">
-      <ul class="menu">{menu}<li class="menu__phu"><a href="{goc}tim-kiem.html">Tìm kiếm</a></li><li class="menu__phu"><a href="{goc}dang-ky.html">Đăng ký thành viên</a></li><li class="menu__dn"><a href="{goc}dat-lich.html">Đặt lịch chăm sóc</a></li></ul>
+      <ul class="menu">{menu}<li class="menu__phu"><a href="{goc}tim-kiem.html">Tìm kiếm</a></li><li class="menu__dn"><a href="{goc}dat-lich.html">Đặt lịch chăm sóc</a></li></ul>
       <a class="nut-tron nut-tien" href="{goc}tim-kiem.html" aria-label="Tìm kiếm" title="Tìm kiếm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
-      <a class="nut-tron nut-tien nut-tk" href="{goc}dang-ky.html" aria-label="Tài khoản · Đăng ký thành viên" title="Tài khoản · Đăng ký thành viên"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
       <a class="nut-cong-dong" href="{goc}dat-lich.html" title="Đặt lịch chăm sóc sức khỏe">Đặt lịch</a>
       <button class="nut-tron nut-am" type="button" aria-pressed="false" aria-label="Bật âm thanh nền" data-am="{goc}assets/am-thanh/nen.mp3">{KHOA_SOL}</button>
       <button class="nut-tron nut-menu" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -2481,12 +2480,11 @@ def cong_vao(ds, nhan='Cổng'):
 
 
 def cong_trang(nhan, ten, ds, tam, dan='Chọn một cánh cổng để bước vào.', them=''):
-    """Trang menu chính dạng cổng (Thầy 10–11/12/2026): chỉ tên trang + các cánh cổng + lối nhỏ vào Thư mục tạm."""
+    """Trang menu chính dạng cổng (Thầy 10–11/12/2026): chỉ tên menu + các cánh cổng + lối nhỏ vào Thư mục tạm.
+    Thầy 11/12/2026: bỏ dòng "Ba/Bốn/Năm cánh cổng…" và "Chọn một cánh cổng…", chỉ để khung cổng (ten, dan giữ tham số cho khỏi sửa nơi gọi)."""
     return f'''
 <section class="muc cong-trang"><div class="khung">
-  <p class="cong-trang__nhan hien-dan">{nhan}</p>
-  <h1 class="cong-trang__ten hien-dan">{ten}</h1>
-  <p class="cong-trang__dan hien-dan">{dan}</p>
+  <h1 class="cong-trang__nhan hien-dan">{nhan}</h1>
   {cong_vao(ds)}
   {them}<p class="giua nho cong-trang__tam"><a href="{tam}">Thư mục tạm →</a></p>
 </div></section>
@@ -3398,9 +3396,9 @@ CD_CHINH_KHOI = f'''<section class="muc kg-cua kg-chinh" id="cong-dong-chinh"><d
 </div></section>'''
 
 # 11/12/2026 Thầy: Cộng đồng dạng trang cổng. Bìa tranh cũ vào Thư mục tạm; Nhật ký thành trang con cd-nhat-ky.html.
-CD_CONG = [('cham-soc.html', 'cong-kg/cham-soc', '', 'Dịch vụ chăm sóc sức khỏe', 'Xoa bóp, bấm huyệt, Yoga trị liệu tại Quảng Ngãi'),
-           ('cd-nhat-ky.html', 'cong-kg/nhat-ky', '', 'Nhật ký', 'Những việc thầy trò đã cùng nhau làm'),
-           ('dang-ky.html', 'cong-kg/thanh-vien', '', 'Thành viên', 'Năm danh xưng, đăng ký thành viên'),
+CD_CONG = [('cham-soc.html', 'cong-kg/cham-soc', '', 'Chăm sóc sức khỏe', 'Xoa bóp, bấm huyệt, Yoga trị liệu tại Quảng Ngãi'),
+           ('cd-nhat-ky.html', 'cong-kg/nhat-ky', '', 'Nhật ký đồng hành', 'Những việc thầy trò đã cùng nhau làm'),
+           ('dang-ky.html', 'cong-kg/thanh-vien', '', 'Thành viên cộng đồng', 'Năm danh xưng, đăng ký thành viên'),
            ('tinh-thuc/thu-vien.html', 'cong-kg/thu-vien', '', 'Thư viện tỉnh thức', 'Bài viết, tài liệu sức khỏe')]
 dong_hanh = cong_trang('Cộng đồng', 'Bốn cánh cổng đồng hành', CD_CONG, 'cd-tam.html')
 cd_nhat_ky = f'''
