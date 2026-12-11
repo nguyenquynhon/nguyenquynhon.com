@@ -8,7 +8,8 @@ import re
 
 SITE = pathlib.Path(__import__('os').environ.get('NQN_SITE') or pathlib.Path(__file__).parent / 'site')  # NQN_SITE: chỉ dùng khi xem thử bản nháp ngoài thư mục site/
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap">')
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap">'
+         '<link rel="stylesheet" href="/assets/font/noto-serif.css">')  # Tiêu đề Noto Serif (Thầy chọn 11/12/2026, thay Cormorant Garamond)
 CONNECTY = 'https://connecty.vn/com/459/discussion'
 CONNECTY_HOC = 'https://connecty.vn/com/459/learning'
 ZALO = 'https://zalo.me/0915472315'
@@ -649,7 +650,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
 <link rel="stylesheet" href="{goc}assets/style.css">{LN_CSS if ten in LN_TEN else ''}
 </head>
 <body{' class="pl-trang"' if ten.startswith('phap-lanh') else ' class="pl-trang hv-trang"' if ten == 'thuc-hanh.html' else ''}>
-<header class="dau{'' if ten == 'index.html' else ' luon-nen'}">
+<header class="dau luon-nen">
   <div class="khung">
     {nut_ve_lai(ten, goc) or f'''<a class="thuonghieu" href="{goc}index.html" aria-label="Đức Nghiêm Trí, về trang chủ">
       <img src="{goc}assets/logo-tre-96.png" alt="" width="40" height="40">
@@ -2074,7 +2075,96 @@ def truc_di(ten):
 </div></nav>'''
 
 
-home = f'''
+# ================= TRANG CHỦ · NHỊP TRE (Thầy duyệt 11/12/2026) =================
+# Bố cục theo bản thiết kế "Nhịp Tre" (thiet-ke-ux/): Night toàn trang, hộp Ivory cho phần chọn/đọc.
+# Bản trang chủ cũ (bìa bồ đề + Lời mở + tổ ong) để dành trong TRANG_CHU_CU bên dưới.
+def _nt_ic(k):
+    p = {'dau': '<path d="M8 4c-2 2-2 5 0 7l4 4c2 2 2 5 0 7M16 4c2 2 2 5 0 7"/>',
+         'ngu': '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>',
+         'tho': '<path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h6"/>',
+         'tam': '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+         'an': '<path d="M5 11h14a7 7 0 0 1-14 0ZM12 4v4M8.5 5.5l1 2M15.5 5.5l-1 2"/>',
+         'van': '<circle cx="13" cy="4.5" r="2"/><path d="m7 21 3-7 3 2v5M10 14l1-5 4 3 3-1M8 10l3-1"/>'}[k]
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
+
+NT_CAN = [('dau', 'Đau mỏi', 'đau mỏi'), ('ngu', 'Giấc ngủ', 'ngủ'), ('tho', 'Hơi thở', 'thở'),
+          ('tam', 'Cảm xúc', 'cảm xúc'), ('an', 'Dinh dưỡng', 'ăn'), ('van', 'Vận động', 'vận động')]
+NT_CUA = [('tinh-thuc.html', 'mt-tinh-tam', 'Hiểu mình', 'Nhận biết thân, tâm và cảm xúc đang có mặt.', 'Người ngồi yên đón bình minh trên núi'),
+          ('y-dao.html', 'yoga-tri-lieu', 'Biết chăm sóc', 'Chọn việc phù hợp để chăm sóc sức khỏe.', 'Mọi người cùng tập vươn vai ngoài trời'),
+          ('phap-lanh.html', 'thu-vien', 'Sống tỉnh thức', 'Nhận biết trong từng hơi thở, lời nói, việc làm.', 'Chén trà và tấm thảm tập bên hiên')]
+NT_NGAY = [('#', 'mt-biet-on', 'Một phút tĩnh tâm', 'Dừng lại và nhận biết chính mình.', ' data-mo-tho'),
+           ('tinh-thuc/mot-ngay.html', 'phap-lanh', 'Một ngày tỉnh thức', 'Việc nhỏ cho sáng, trưa, chiều, tối.', ''),
+           ('phap-lanh/108-loi-nguyen.html', 'minh-tam', 'Một Nguyện lành', 'Một câu nguyện để mang theo trong ngày.', '')]
+NT_KHU = [('tinh-thuc.html', 'hanh-trinh', 'Không gian', 'Hiểu mình, triết lý, Minh Tâm'),
+          ('phap-lanh.html', 'phap-lanh', 'Thực hành', 'Pháp lành, Nguyện lành, Huyệt lành'),
+          ('y-dao.html', 'cham-soc', 'Sức khỏe', 'Chăm sóc, dưỡng sinh, sản phẩm'),
+          ('thuc-hanh.html', 'online', 'Học viện', 'Khóa học, đào tạo, tài liệu'),
+          ('dong-hanh.html', 'nhat-ky', 'Cộng đồng', 'Sinh hoạt, nhật ký, phụng sự')]
+
+def _nt_anh(ten, alt):
+    return f'<img src="assets/img/cong-kg/{ten}.webp" alt="{alt}" loading="lazy" decoding="async">'
+
+home = f"""
+<div class="nt">
+<section class="nt-hero" aria-labelledby="nt-tieu-de"><div class="khung">
+  <div class="nt-hero__anh"><img src="assets/img/rung-tre-tam.svg" alt="Rừng tre trong sương sớm" width="800" height="1000" fetchpriority="high"></div>
+  <div class="nt-hero__chu">
+    <p class="nt-mat">Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt</p>
+    <h1 id="nt-tieu-de">Trở về với<br>chính mình</h1>
+    <p class="nt-dan">Không gian chia sẻ tri thức và thực hành chăm sóc sức khỏe thuận tự nhiên. Không ai cần hoàn hảo mới có thể bắt đầu.</p>
+    <div class="nt-hero__nut"><a class="nt-nut nt-nut--chinh" href="#can-gi">Hôm nay bạn cần gì?</a><a class="nt-nut nt-nut--phu" href="#" data-mo-tho>Một phút tĩnh tâm</a></div>
+  </div>
+</div></section>
+
+<section class="nt-khoi nt-khoi--gon" aria-labelledby="nt-ba-cua"><div class="khung">
+  <p class="nt-mat">Ba cánh cửa</p>
+  <h2 id="nt-ba-cua" class="nt-h2 nt-h2--vua">Hiểu mình · Biết chăm sóc · Sống tỉnh thức</h2>
+  <div class="nt-ba-cua">{''.join(f'<a class="nt-cua" href="{h}"><span class="nt-cua__anh">{_nt_anh(a, alt)}</span><b>{t}</b><span class="nt-cua__mo">{m}</span></a>' for h, a, t, m, alt in NT_CUA)}</div>
+</div></section>
+
+<section class="nt-khoi" id="can-gi" aria-labelledby="nt-can-gi"><div class="khung">
+  <div class="nt-hop-can">
+    <div><p class="nt-mat">Bắt đầu từ điều bạn cần</p><h2 id="nt-can-gi" class="nt-h2">Hôm nay bạn cần gì?</h2>
+      <p class="nt-mo">Chọn một điều nhỏ để chăm sóc bản thân. Mỗi lựa chọn dẫn tới những thực hành ngắn, có ghi rõ khi nào không nên làm.</p></div>
+    <div><div class="nt-chips">{''.join(f'<a class="nt-chip" href="/phap-lanh/tim/?q={q}">{_nt_ic(k)}{t}</a>' for k, t, q in NT_CAN)}</div>
+      <p class="nt-mo nt-nho">Cần người chăm sóc trực tiếp? <a class="nt-lien" href="y-dao.html">Xem cách chăm sóc tại Sức khỏe</a></p></div>
+  </div>
+</div></section>
+
+<section class="nt-khoi" style="padding-top:0" aria-labelledby="nt-ngay"><div class="khung">
+  <div class="nt-dau-hang"><div><p class="nt-mat">Thực hành mỗi ngày</p><h2 id="nt-ngay" class="nt-h2">Một việc nhỏ, làm đều</h2></div><a class="nt-lien" href="phap-lanh.html">Tất cả thực hành</a></div>
+  {''.join(f'<a class="nt-hang" href="{h}"{x}><span class="nt-hang__anh">{_nt_anh(a, t)}</span><span><b>{t}</b><small>{m}</small></span></a>' for h, a, t, m, x in NT_NGAY)}
+</div></section>
+
+<section class="nt-khoi nt-tuyen" aria-label="Tinh thần Đức Nghiêm Trí"><div class="khung">
+  <div class="nt-dot" aria-hidden="true"><i></i></div>
+  <p class="nt-mat">Tinh thần Đức Nghiêm Trí</p>
+  <p class="nt-tuyen__cau">“Chúng ta chia sẻ để cùng học hỏi, thực hành để tự mình trải nghiệm.”</p>
+  <p class="nt-mo">Điều gì đã có cơ sở thì trình bày rõ căn cứ. Điều gì thuộc kinh nghiệm thì nói đúng là kinh nghiệm. Điều gì còn cần nghiên cứu thì không vội kết luận.</p>
+  <a class="nt-lien" href="tinh-thuc/triet-ly.html">Đọc Triết lý Sức khỏe Tỉnh thức</a>
+</div></section>
+
+<section class="nt-khoi" aria-labelledby="nt-khu"><div class="khung">
+  <div class="nt-dot" aria-hidden="true"><i></i></div>
+  <p class="nt-mat">Năm khu của ngôi nhà</p><h2 id="nt-khu" class="nt-h2">Bạn muốn đi đâu?</h2>
+  <div class="nt-nam-khu">{''.join(f'<a class="nt-khu" href="{h}"><span class="nt-khu__anh">{_nt_anh(a, t)}</span><span class="nt-khu__chu"><b>{t}</b><small>{m}</small></span><em aria-hidden="true">→</em></a>' for h, a, t, m in NT_KHU)}</div>
+</div></section>
+
+<section class="nt-khoi tin-moi" id="thong-tin-moi" style="padding-top:0" aria-labelledby="tin-moi-ten"><div class="khung">
+  <p class="nt-mat">Mới cập nhật</p><h2 class="nt-h2" id="tin-moi-ten" style="text-align:left">Thông tin mới</h2>
+  <ul class="tin-moi__ds"><!--TIN_MOI--></ul>
+</div></section>
+
+<section class="nt-khoi nt-ket" aria-labelledby="nt-ket"><div class="khung">
+  <h2 id="nt-ket" class="nt-h2">Cùng nhau học hỏi và đồng hành</h2>
+  <p class="nt-mo">Học viện cho người muốn học có lộ trình. Cộng đồng cho người muốn cùng thực hành và phụng sự.</p>
+  <div class="nt-hero__nut" style="justify-content:center"><a class="nt-nut nt-nut--chinh" href="thuc-hanh.html">Xem Học viện</a><a class="nt-nut nt-nut--phu" href="dong-hanh.html">Đến Cộng đồng</a></div>
+</div></section>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Nguyễn Quý Nhơn","alternateName":"Đức Nghiêm Trí","description":"Người thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.","knowsAbout":["Y học cổ truyền","Yoga trị liệu","Chăm sóc sức khỏe tự nhiên","Dưỡng sinh","Thiền"],"telephone":"+84915472315","address":{{"@type":"PostalAddress","streetAddress":"5/5/3 Lê Lợi, P. Cẩm Thành","addressLocality":"Quảng Ngãi","addressCountry":"VN"}}}}</script>
+</div>
+"""
+
+TRANG_CHU_CU = f'''
 {THAP_DEN}
 
 <section class="muc hoa-van loi-mo-tranh" id="loi-mo" aria-labelledby="loi-mo-tieu-de">
