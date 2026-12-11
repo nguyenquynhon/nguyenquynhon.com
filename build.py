@@ -209,12 +209,12 @@ KHOA_SOL = ('<svg class="khoa-sol" width="22" height="22" viewBox="0 0 24 24" fi
 # 09/12/2026: Thầy chọn phương án A (phản biện menu): tên menu theo nhu cầu khách, tên cũ thành dòng phụ (MENU_PHU).
 MENU = [('tinh-thuc.html', 'Không gian'), ('phap-lanh.html', 'Thực hành'), ('y-dao.html', 'Sức khỏe'),
         ('thuc-hanh.html', 'Học viện'), ('dong-hanh.html', 'Cộng đồng')]
-MENU_PHU = {'tinh-thuc.html': 'Hành trình tỉnh thức, Minh Tâm, thông điệp', 'phap-lanh.html': 'Pháp Lành · tự chăm sóc mỗi ngày',
-            'y-dao.html': 'Chăm sóc, thải độc, dưỡng sinh, sản phẩm', 'thuc-hanh.html': 'Khóa học, đào tạo', 'dong-hanh.html': 'Hoạt động, nhật ký'}
+MENU_PHU = {'tinh-thuc.html': 'Hiểu mình', 'phap-lanh.html': 'Biết chăm sóc · tự thực hành',
+            'y-dao.html': 'Biết chăm sóc · được chăm sóc', 'thuc-hanh.html': 'Sống tỉnh thức · học sâu', 'dong-hanh.html': 'Sống tỉnh thức · đồng hành'}  # Cấu trúc V2 (11/12/2026)
 # Chân trang: lối vào các trang chính
-KHAM_PHA = [('tinh-thuc/mot-ngay.html', 'Thực hành mỗi ngày'), ('ve-nha.html', 'Con đường tỉnh thức'),
-            ('sk-san-pham.html', 'Sản phẩm dưỡng sinh'), ('dat-lich.html', 'Đặt lịch tư vấn / CSSK'),
-            ('dang-ky.html', 'Đăng ký thành viên'), ('tim-kiem.html', 'Tìm kiếm')]  # Thầy rút gọn 06/12/2026
+KHAM_PHA = [('phap-lanh/tim.html', 'Hôm nay bạn cần gì?'), ('tinh-thuc/mot-ngay.html', 'Một ngày tỉnh thức'),
+            ('cham-soc.html', 'Chăm sóc sức khỏe'), ('dat-lich.html', 'Đặt lịch chăm sóc'),
+            ('dang-ky.html', 'Thành viên'), ('tim-kiem.html', 'Tìm kiếm')]  # Cấu trúc V2 (11/12/2026)
 
 # Địa chỉ dạng thư mục (Thầy đồng ý 04/12/2026). Khóa = tên file cũ, giá trị = địa chỉ mới (không có "/" đầu).
 # Địa chỉ cũ tự chuyển sang địa chỉ mới nhờ site/_redirects (sinh ở cuối file này).
@@ -236,8 +236,9 @@ DUONG = {
     'hoi-tho.html': 'khong-gian/hoi-tho-tinh-thuc/',  # 10/12/2026 về lại Không gian
     'thong-diep.html': 'khong-gian/thong-diep-nhan-sinh/',  # 10/12/2026 nhóm Thông điệp nhân sinh (trước là Thông điệp đẹp)
     'hanh-trinh-tt.html': 'khong-gian/hanh-trinh-tinh-thuc/',  # 10/12/2026 Hành trình tỉnh thức
+    'bieu-tuong.html': 'khong-gian/bieu-tuong-y-nghia/',  # Cấu trúc V2 (11/12/2026): Biểu tượng và ý nghĩa
     'hv-tam.html': 'hoc-vien/thu-muc-tam/', 'pl-tam.html': 'phap-lanh/thu-muc-tam/', 'cd-tam.html': 'cong-dong/thu-muc-tam/', 'kg-tam.html': 'khong-gian/thu-muc-tam/',
-    'pl-phap.html': 'phap-lanh/phap-lanh-tu-tap/', 'hv-online.html': 'hoc-vien/khoa-hoc-online/', 'hv-sach.html': 'hoc-vien/sach-va-tai-lieu/', 'hv-dang-ky.html': 'hoc-vien/dang-ky-hoc/', 'cd-nhat-ky.html': 'cong-dong/nhat-ky/', 'nyd-gt.html': 'nhan-y-dao/triet-ly-nhan-y-dao/', 'nyd-tam.html': 'nhan-y-dao/thu-muc-tam/', 'sk-cham-soc.html': 'nhan-y-dao/cham-soc/', 'sk-duong-sinh.html': 'nhan-y-dao/duong-sinh/', 'sk-san-pham.html': 'nhan-y-dao/san-pham/', 'sk-thu-vien.html': 'nhan-y-dao/thu-vien/', 'sk-thai-doc.html': 'nhan-y-dao/thai-doc/',  # trang con (11/12/2026)  # Thư mục tạm (10/12/2026)
+    'pl-phap.html': 'phap-lanh/phap-lanh-tu-tap/', 'hv-online.html': 'hoc-vien/khoa-hoc-online/', 'hv-sach.html': 'hoc-vien/sach-va-tai-lieu/', 'hv-dang-ky.html': 'hoc-vien/dang-ky-hoc/', 'cd-nhat-ky.html': 'cong-dong/nhat-ky/', 'nyd-gt.html': 'nhan-y-dao/triet-ly-nhan-y-dao/', 'nyd-tam.html': 'nhan-y-dao/thu-muc-tam/', 'sk-cham-soc.html': 'nhan-y-dao/cham-soc-suc-khoe/', 'sk-duong-sinh.html': 'nhan-y-dao/duong-sinh/', 'sk-san-pham.html': 'nhan-y-dao/san-pham/', 'sk-thu-vien.html': 'nhan-y-dao/tri-thuc/', 'sk-thai-doc.html': 'nhan-y-dao/thai-doc/',  # trang con (11/12/2026)  # Thư mục tạm (10/12/2026)
     'phap-lanh.html': 'phap-lanh/',
     'y-dao.html': 'nhan-y-dao/',
     'thuc-hanh.html': 'hoc-vien/',
@@ -260,7 +261,9 @@ CHUYEN_THEM = {'hoc-vien/sach-va-san-pham/': 'hoc-vien/sach-va-tai-lieu/', 'khon
                # 09/12/2026 phương án A: trang chuyển sang cửa đúng nhu cầu, địa chỉ cũ tự chuyển
                'phap-lanh/ve-nha/': 'khong-gian/ve-nha/', 'khong-gian/thuc-hanh/': 'phap-lanh/moi-ngay/', 'khong-gian/thuc-hanh/tho-4-6/': 'phap-lanh/moi-ngay/tho-4-6/',
                'khong-gian/tri-thuc/': 'nhan-y-dao/tri-thuc/', 'khong-gian/cham-soc-suc-khoe/': 'nhan-y-dao/cham-soc-suc-khoe/', 'phap-lanh/hoi-tho-tinh-thuc/': 'khong-gian/hoi-tho-tinh-thuc/', 'dang-nhap.html': 'dang-ky/', 'dang-nhap/': 'dang-ky/',
-               'khong-gian/phap-lanh/': 'phap-lanh/', '108-phap-lanh/': 'phap-lanh/', '108-phap-lanh.html': 'phap-lanh/'}
+               'khong-gian/phap-lanh/': 'phap-lanh/', '108-phap-lanh/': 'phap-lanh/', '108-phap-lanh.html': 'phap-lanh/',
+               # Cấu trúc V2 (Thầy duyệt 11/12/2026): một nội dung một địa chỉ gốc
+               'nhan-y-dao/cham-soc/': 'nhan-y-dao/cham-soc-suc-khoe/', 'nhan-y-dao/thu-vien/': 'nhan-y-dao/tri-thuc/'}
 # Tên ngắn cho breadcrumb (theo địa chỉ mới)
 TEN_DUONG = {
     '': 'Trang chủ', 'khong-gian/': 'Không gian', 'khong-gian/ve-nha/': 'Về nhà · 8 cổng Yoga', 'khong-gian/thong-diep-nhan-sinh/': 'Thông điệp nhân sinh', 'khong-gian/hanh-trinh-tinh-thuc/': 'Hành trình tỉnh thức', 'hoc-vien/thu-muc-tam/': 'Thư mục tạm', 'phap-lanh/thu-muc-tam/': 'Thư mục tạm', 'cong-dong/thu-muc-tam/': 'Thư mục tạm', 'khong-gian/thu-muc-tam/': 'Thư mục tạm', 'phap-lanh/phap-lanh-tu-tap/': 'Pháp lành', 'hoc-vien/khoa-hoc-online/': 'Khóa học online', 'hoc-vien/sach-va-tai-lieu/': 'Sách và tài liệu', 'hoc-vien/dang-ky-hoc/': 'Đăng ký học', 'cong-dong/nhat-ky/': 'Nhật ký', 'nhan-y-dao/triet-ly-nhan-y-dao/': 'Nhân Y Đạo', 'nhan-y-dao/thu-muc-tam/': 'Thư mục tạm', 'nhan-y-dao/cham-soc/': 'Chăm sóc', 'nhan-y-dao/duong-sinh/': 'Dưỡng sinh', 'nhan-y-dao/san-pham/': 'Sản phẩm', 'nhan-y-dao/thu-vien/': 'Thư viện', 'nhan-y-dao/thai-doc/': 'Thải độc', 'khong-gian/triet-ly/': 'Triết lý',
@@ -458,8 +461,23 @@ def buoc_ngang(buoc, lop=''):
         f'<li><span class="bn__so">{i}</span><b>{t}</b>{f"<span>{m}</span>" if m else ""}</li>' for i, (t, m) in enumerate(buoc, 1)) + '</ol>'
 
 
+# Cấu trúc V2 (Thầy duyệt 11/12/2026): trang giữ địa chỉ cũ nhưng thuộc nhánh khác trong menu → cha riêng cho breadcrumb.
+CHA_RIENG = {
+    'nhan-y-dao/triet-ly-nhan-y-dao/': 'hoc-vien/',  # Học viện › Nền tảng nghề
+    **{f'nhan-y-dao/{_c}/': 'nhan-y-dao/triet-ly-nhan-y-dao/' for _c in ('nhan-dao', 'y-thuat', 'y-hanh', 'tu-duong', 'y-duc', 'nghien-cuu')},
+    'nhan-y-dao/y-thuat/dong-ho-sinh-hoc-tang-phu/': 'nhan-y-dao/tri-thuc/',  # bài tri thức sức khỏe
+    'nhan-y-dao/thai-doc/': 'nhan-y-dao/cham-soc-suc-khoe/',
+    'khong-gian/chung-nhan/': 'khong-gian/hanh-trinh/', 'khong-gian/loi-cam-ket/': 'khong-gian/hanh-trinh/',
+    'khong-gian/hoi-tho-tinh-thuc/': 'khong-gian/thong-diep-nhan-sinh/',
+    'khong-gian/y-nghia-logo-thuc-tinh/': 'khong-gian/bieu-tuong-y-nghia/', 'khong-gian/giai-ma-duc-nghiem-tri/': 'khong-gian/bieu-tuong-y-nghia/',
+    'dang-ky/': 'cong-dong/', 'dat-lich/': 'nhan-y-dao/',
+}
+
+
 def cha(d):
     """Trang cha theo địa chỉ mới: 'khong-gian/ve-nha/' → 'khong-gian/'; trang cấp một → '' (trang chủ)."""
+    if d in CHA_RIENG:
+        return CHA_RIENG[d]
     phan = [x for x in d.strip('/').split('/') if x]
     while phan:
         phan.pop()
@@ -573,6 +591,11 @@ def lop_body(ten):
 def khu_cua(ten):
     """Mục menu chính chứa trang này (để tô sáng)."""
     d = DUONG.get(ten, '')
+    if d:  # Cấu trúc V2: theo chuỗi breadcrumb (trang giữ địa chỉ cũ vẫn tô đúng menu)
+        goc_khu = chuoi_cha(d)[1][0] if len(chuoi_cha(d)) > 1 else ''
+        for h, _ in MENU:
+            if DUONG[h] == goc_khu:
+                return h
     for h, _ in MENU:
         if d and d.startswith(DUONG[h]):
             return h
@@ -581,7 +604,7 @@ def khu_cua(ten):
     return ''
 
 
-KHONG_CHI_MUC = {'quan-tri.html', 'cong-dong/bai.html', 'tim-kiem.html', 'phap-lanh/tim.html'}
+KHONG_CHI_MUC = {'quan-tri.html', 'cong-dong/bai.html', 'tim-kiem.html'}  # V2 11/12/2026: phap-lanh/tim.html thành cổng "Hôm nay bạn cần gì?", vào sitemap
 # Trang chờ hoàn thiện: không đưa vào sitemap, báo máy tìm kiếm chưa lập chỉ mục (Nhân Y Đạo, 04/12/2026)
 CHO_HOAN_THIEN = {'y-dao/nhan-dao.html'}  # 5 chuyên mục kia đã có lời giới thiệu Thầy duyệt 04/12/2026
 KHONG_CHI_MUC |= CHO_HOAN_THIEN
@@ -2450,8 +2473,29 @@ def tru_cot(goc='../'):
     return '\n  '.join(o)
 
 
+# Tinh thần Đức Nghiêm Trí: nguyên văn Thầy gửi 11/12/2026, không sửa chữ.
+TINH_THAN_DNT = [
+    'Đức Nghiêm Trí không hướng đến việc xây dựng một hình tượng cá nhân, cũng không đặt ra một khuôn mẫu để mọi người phải noi theo.',
+    'Đây là không gian chia sẻ tri thức, những điều chiêm nghiệm và các phương pháp thực hành chăm sóc sức khỏe thuận tự nhiên.',
+    'Những nội dung được biên soạn từ quá trình học hỏi, nghiên cứu, thực hành và đối chiếu giữa các nền tảng tri thức phù hợp. Điều gì đã có cơ sở thì trình bày rõ căn cứ. Điều gì thuộc kinh nghiệm thì nói đúng là kinh nghiệm. Điều gì còn cần nghiên cứu thì không vội kết luận.',
+    'Chúng ta cùng bắt đầu từ ba điều giản dị:',
+]
+TINH_THAN_BA = [('Hiểu mình', 'học cách nhận biết cơ thể, tâm trí, cảm xúc và những điều đang ảnh hưởng đến cuộc sống.'),
+                ('Biết chăm sóc', 'học cách lựa chọn những hành động phù hợp để chăm sóc sức khỏe và nuôi dưỡng đời sống.'),
+                ('Sống tỉnh thức', 'thực hành sự nhận biết trong từng hơi thở, lời nói, hành động và mối quan hệ.')]
+TINH_THAN_SAU = ['Không ai cần phải hoàn hảo mới có thể bắt đầu. Không ai phải đi theo cùng một con đường. Mỗi người đều có hoàn cảnh, khả năng và nhịp chuyển hóa riêng.',
+                 'Chúng ta chia sẻ để cùng học hỏi, thực hành để tự mình trải nghiệm, lắng nghe để hiểu nhau và đồng hành để những điều lành có thể lan tỏa.']
+TINH_THAN_KHOI = f'''<section class="muc tinh-than" id="tinh-than-duc-nghiem-tri"><div class="khung tt-doc hien-dan">
+  <h2>Tinh thần Đức Nghiêm Trí</h2>
+  <p class="nghieng">Cùng nhau hiểu mình – Biết chăm sóc – Sống tỉnh thức</p>
+  {''.join(f'<p>{x}</p>' for x in TINH_THAN_DNT)}
+  {''.join(f'<p><b>{t}</b> – {m}</p>' for t, m in TINH_THAN_BA)}
+  {''.join(f'<p>{x}</p>' for x in TINH_THAN_SAU)}
+  <p class="tinh-than__ket"><b>Một niệm tỉnh thức – Một hành động lành – Một đời sống an vui.</b></p>
+</div></section>'''
 triet_ly = f'''
 {chuong_dau('01', 'Tỉnh Thức · Hiểu', 'Sức khỏe Tỉnh thức Việt', 'Sức khỏe bắt đầu từ sự hiểu mình.', 'Nền tảng tư tưởng của Đức Nghiêm Trí', '../')}
+{TINH_THAN_KHOI}
 {duong_tt('../', '01')}
 <section class="muc"><div class="khung tt-doc hien-dan">
   <p>Sức khỏe không chỉ là điều chúng ta tìm kiếm khi đau ốm. Đó còn là cách chúng ta lắng nghe cơ thể, chăm sóc tâm trí, điều chỉnh lối sống và chủ động nuôi dưỡng sức khỏe mỗi ngày.</p>
@@ -2612,12 +2656,13 @@ def cong_vao(ds, nhan='Cổng', goc=''):
     return f'<div class="cong-vao cong-vao--{len(ds)}">{o}</div>'
 
 
-def cong_trang(nhan, ten, ds, tam, dan='Chọn một cánh cổng để bước vào.', them=''):
+def cong_trang(nhan, ten, ds, tam, dan='Chọn một cánh cổng để bước vào.', them='', mo=''):
     """Trang menu chính dạng cổng (Thầy 10–11/12/2026): chỉ tên menu + các cánh cổng + lối nhỏ vào Thư mục tạm.
     Thầy 11/12/2026: bỏ dòng "Ba/Bốn/Năm cánh cổng…" và "Chọn một cánh cổng…", chỉ để khung cổng (ten, dan giữ tham số cho khỏi sửa nơi gọi)."""
     return f'''
 <section class="muc cong-trang"><div class="khung">
   <h1 class="cong-trang__nhan hien-dan">{nhan}</h1>
+  {f'<p class="cong-trang__mo hien-dan">{mo}</p>' if mo else ''}
   {cong_vao(ds)}
   {them}<p class="giua nho cong-trang__tam"><a href="{tam}">Thư mục tạm →</a></p>
 </div></section>
@@ -2709,7 +2754,7 @@ TRANG_THAI = ['Đã chuẩn hóa', 'Đang nghiên cứu', 'Đang hoàn thiện',
 TEN_GOC = {k: t for k, t, _ in GOC_TV}
 
 thu_vien = f'''
-{chuong_dau('04', 'Tỉnh Thức · Thức', 'Thư viện tỉnh thức', 'Đọc chậm, học dần, thực hành lâu.', 'Kho tri thức của Đức Nghiêm Trí, được bổ sung dần theo thời gian.', '../')}
+{chuong_dau('04', 'Sức khỏe · Tri thức', 'Tri thức sức khỏe', 'Đọc chậm, học dần, thực hành lâu.', 'Kho tri thức của Đức Nghiêm Trí, được bổ sung dần theo thời gian.', '../')}
 {duong_tt('../', '04')}
 <section class="muc"><div class="khung" data-thu-vien>
   <div class="tv-loc hien-dan">
@@ -2805,12 +2850,16 @@ DAT_LICH_KHOI = DICH_VU_KHOI[DICH_VU_KHOI.index(_MOC_DL):DICH_VU_KHOI.index(_MOC
 CHAM_SOC_KHOI = DICH_VU_KHOI.replace(DAT_LICH_KHOI, '')
 
 cham_soc = f'''
-{chuong_dau('·', 'Không gian · Chăm sóc sức khỏe', 'Chăm sóc sức khỏe', 'Lắng nghe trước, rồi mới chọn cách chăm sóc phù hợp.', 'Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi, những phương pháp tôi sử dụng và nền tảng chuyên môn.')}
+{chuong_dau('·', 'Sức khỏe · Chăm sóc sức khỏe', 'Chăm sóc sức khỏe', 'Lắng nghe trước, rồi mới chọn cách chăm sóc phù hợp.', 'Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi, những phương pháp tôi sử dụng và nền tảng chuyên môn.')}
 {CHAM_SOC_KHOI}
 <section class="muc"><div class="khung"><div class="luoi luoi-2">
   <a class="buoc-tiep hien-dan" href="dat-lich.html"><small>Phòng chăm sóc sức khỏe · Quảng Ngãi</small><b>Đặt lịch sức khỏe →</b><span>Hỏi giờ hẹn và chi phí qua Zalo trước khi đến.</span></a>
-  <a class="buoc-tiep hien-dan" href="tinh-thuc/mot-ngay.html"><small>Không gian</small><b>Tự chăm sóc tại nhà →</b><span>Những việc nhỏ buổi sáng, trưa, tối bạn tự làm được.</span></a>
-</div></div></section>
+  <a class="buoc-tiep hien-dan" href="tinh-thuc/mot-ngay.html"><small>Thực hành</small><b>Tự chăm sóc tại nhà →</b><span>Những việc nhỏ buổi sáng, trưa, tối bạn tự làm được.</span></a>
+  <a class="buoc-tiep hien-dan" href="sk-thai-doc.html"><small>Chăm sóc sức khỏe</small><b>Thải độc · Thanh lọc cơ thể →</b><span>Thanh lọc toàn diện · Thanh lọc Gan – Đường ruột.</span></a>
+  <a class="buoc-tiep hien-dan" href="phap-lanh/an-toan.html"><small>An toàn</small><b>An toàn khi thực hành →</b><span>Khi nào nên dừng, khi nào cần gặp thầy thuốc.</span></a>
+</div>
+<p class="giua nho" style="text-transform:none;margin-top:24px"><a href="chung-nhan.html">Bằng cấp và chứng nhận</a> · <a href="tinh-thuc/loi-cam-ket.html">Lời cam kết</a></p>
+</div></section>
 '''
 
 # ================= MODULE ĐẶT LỊCH SỨC KHỎE (Thầy gửi đặc tả 11/12/2026) =================
@@ -3222,12 +3271,19 @@ HV_BIA = f'''<section class="pl-bia hv-bia">
 
 HV_PHAP_LY = 'Chương trình giáo dục sức khỏe của Đức Nghiêm Trí, không phải cơ sở giáo dục nghề nghiệp hay đại học được cấp phép.'  # câu Thầy chốt 04/12/2026
 # 11/12/2026 Thầy: Học viện dạng trang cổng. Bìa + giá trị cũ (HV_BIA) vào Thư mục tạm; Khóa học online, Sách và sản phẩm, Đăng ký học thành trang con.
-HV_CONG = [('yoga-tri-lieu-100h.html', 'cong-kg/yoga-tri-lieu', '', 'Đào tạo Yoga trị liệu', 'Huấn luyện viên Yoga trị liệu 100H'),
-           ('xoa-bop-bam-huyet.html', 'cong-kg/yhct', '', 'Đào tạo chăm sóc sức khỏe YHCT', 'Xoa bóp bấm huyệt Y học cổ truyền'),
-           ('hv-online.html', 'cong-kg/online', '', 'Khóa học online', 'Học mọi lúc, ở bất cứ đâu'),
-           ('hv-sach.html', 'cong-kg/thu-vien', '', 'Sách và tài liệu', 'Sách, giáo trình, tài liệu học tập')]
-thuc_hanh = cong_trang('Học viện Sức khỏe Tỉnh thức', 'Bốn cánh cổng học tập', HV_CONG, 'hv-tam.html',
-    them=f'<p class="nho giua" style="text-transform:none;letter-spacing:.04em;margin-top:28px">{HV_PHAP_LY} · <a href="hv-dang-ky.html">Đăng ký học</a></p>\n  ')
+# Cấu trúc V2 (Thầy duyệt 11/12/2026): Học viện = trụ Sống tỉnh thức (học sâu). Giới thiệu là đoạn mở đầu trang;
+# Chương trình = hai khóa đào tạo; Nền tảng nghề = Nhân Y Đạo (giữ địa chỉ /nhan-y-dao/…); Giảng viên dẫn tới bằng cấp, chứng nhận.
+# "Lộ trình học" chưa có nội dung Thầy duyệt nên chưa hiện cổng (không để trang rỗng công khai).
+HV_CONG = [('yoga-tri-lieu-100h.html', 'cong-kg/yoga-tri-lieu', '', 'Chương trình · Yoga trị liệu 100H', 'Huấn luyện viên Yoga trị liệu'),
+           ('xoa-bop-bam-huyet.html', 'cong-kg/yhct', '', 'Chương trình · Xoa bóp bấm huyệt', 'Chăm sóc sức khỏe theo Y học cổ truyền'),
+           ('hv-online.html', 'cong-kg/online', '', 'Khóa học', 'Học trực tuyến mọi lúc, ở bất cứ đâu'),
+           ('nyd-gt.html', 'bia/nhan-y-dao', '', 'Nền tảng nghề', 'Nhân Y Đạo · Y Đức · Mười nguyên tắc'),
+           ('chung-nhan.html', '', bt('sach', 'bt'), 'Giảng viên', 'Học tập, chứng chỉ, giấy phép hành nghề'),
+           ('hv-sach.html', 'cong-kg/thu-vien', '', 'Tài liệu học tập', 'Sách, giáo trình, tài liệu đồng hành'),
+           ('hv-dang-ky.html', '', bt('nguoi', 'bt'), 'Đăng ký khóa học', 'Giữ chỗ cho khóa học bạn quan tâm')]
+thuc_hanh = cong_trang('Học viện Sức khỏe Tỉnh thức', 'Học viện', HV_CONG, 'hv-tam.html',
+    mo=f'Mỗi chương trình đều đã tổ chức thực tế. Lịch, học phí báo theo từng khóa · Zalo <a href="tel:0915472315">0915.472.315</a>',
+    them=f'<p class="nho giua" style="text-transform:none;letter-spacing:.04em;margin-top:28px">{HV_PHAP_LY}</p>\n  ')
 hv_online = f'''
 {chuong_dau('·', 'Học viện', 'Khóa học online', 'Học mọi lúc, ở bất cứ đâu', 'bài học theo lộ trình, hỏi đáp, tài liệu đồng hành.')}
 <section class="muc" id="hoc-online" style="padding-top:20px"><div class="khung">
@@ -3241,14 +3297,14 @@ hv_online = f'''
 '''
 dang('Học viện', '2026-12-11', 'Sách và tài liệu', 'Sách Âm dương Yoga trị liệu ứng dụng, giáo trình và tài liệu đồng hành cùng người học.', 'hv-sach.html', 'cong-kg/thu-vien.webp', 'cong-kg/thu-vien.jpg')
 hv_sach = f'''
-{chuong_dau('·', 'Học viện', 'Sách và tài liệu', 'Học để hiểu', 'sách, giáo trình và tài liệu đồng hành cùng người học.')}
+{chuong_dau('·', 'Học viện', 'Tài liệu học tập', 'Học để hiểu', 'sách, giáo trình và tài liệu đồng hành cùng người học.')}
 <section class="muc dai-phu" id="sach"><div class="khung hai-cot" style="align-items:center">
   <div class="hien-dan"><div class="the-sach">{bia_sach()}<div><p class="so-muc"><b>02</b><i></i>Sách</p><h2 style="font-size:clamp(26px,3vw,36px)">Âm dương Yoga trị liệu ứng dụng</h2><p class="mo">Tư duy âm dương của Y học cổ truyền gặp thực hành Yoga trị liệu.</p></div></div></div>
   <div class="hien-dan"><p>Cuốn sách đầu tay của Quý Nhơn, đã ra mắt, cũng là tài liệu nền cho các khóa Yoga trị liệu. Sách, tài liệu và ghi chép khác được sắp xếp dần trong <a href="tinh-thuc/thu-vien.html">Thư viện tỉnh thức</a>.</p><div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi mua sách qua Zalo</a></div></div>
 </div></section>
 '''
 hv_dang_ky = f'''
-{chuong_dau('·', 'Học viện', 'Đăng ký học', 'Giữ chỗ cho bạn', 'điền vài dòng, tôi sẽ liên hệ lại.')}
+{chuong_dau('·', 'Học viện', 'Đăng ký khóa học', 'Giữ chỗ cho bạn', 'điền vài dòng, tôi sẽ liên hệ lại.')}
 <section class="muc dai-phu" id="dang-ky"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan">
     <p class="so-muc"><b>04</b><i></i>Đăng ký</p><h2>Giữ chỗ cho bạn</h2>
@@ -3282,12 +3338,14 @@ def dau_tam(khu):
 # 11/12/2026 Thầy: menu Chăm sóc đổi tên "Sức khỏe", 5 cổng Chăm sóc · Dưỡng sinh · Sản phẩm · Thư viện · Thải độc.
 # Sản phẩm lấy nội dung cũ (phần chính + "Đọc toàn văn"); mục chưa có nội dung ghi "Đang biên soạn", không viết thay Thầy.
 # Nhân Y Đạo (nyd-gt.html) không còn là cổng, vẫn mở từ "Hành trình Y Đạo" ở Không gian và từ Thư mục tạm.
-SK_CONG = [('sk-cham-soc.html', 'cong-kg/cham-soc', '', 'Chăm sóc', 'Đả thông kinh lạc · Xoa bóp bấm huyệt'),
-           ('sk-thai-doc.html', 'cong-kg/thai-doc', '', 'Thải độc', 'Thanh lọc toàn diện · Gan – Đường ruột'),
+# Cấu trúc V2 (Thầy duyệt 11/12/2026): Sức khỏe = trụ Biết chăm sóc (được chăm sóc). Hai trang Chăm sóc gộp làm một
+# (cham-soc.html là gốc, sk-cham-soc chuyển 301); Thải độc nằm trong Chăm sóc sức khỏe; Thư viện bài thuốc gộp vào Tri thức sức khỏe.
+SK_CONG = [('cham-soc.html', 'cong-kg/cham-soc', '', 'Chăm sóc sức khỏe', 'Xoa bóp bấm huyệt · Yoga trị liệu · Thải độc'),
            ('sk-duong-sinh.html', 'cong-kg/sach-san-pham', '', 'Dưỡng sinh', 'Đường mía · Hà thủ ô · Atiso đỏ'),
-           ('sk-san-pham.html', 'cong-kg/san-pham', '', 'Sản phẩm', 'Rượu xoa bóp'),
-           ('sk-thu-vien.html', 'cong-kg/yhct', '', 'Thư viện', 'Bài thuốc Bổ khí quyết · Bài thuốc hỗ trợ đau dạ dày')]
-y_dao = cong_trang('Sức khỏe', 'Năm cánh cổng sức khỏe', SK_CONG, 'nyd-tam.html')
+           ('sk-san-pham.html', 'cong-kg/san-pham', '', 'Thảo dược và sản phẩm', 'Rượu xoa bóp Cốt Lạc'),
+           ('tinh-thuc/thu-vien.html', 'cong-kg/thu-vien', '', 'Tri thức sức khỏe', 'Bài viết, tài liệu sức khỏe'),
+           ('dat-lich.html', 'cong-kg/yhct', '', 'Đặt lịch chăm sóc', 'Gửi nhu cầu qua Zalo, hẹn giờ trước khi đến')]
+y_dao = cong_trang('Sức khỏe', 'Năm cánh cổng sức khỏe', SK_CONG, 'nyd-tam.html', mo='Biết chăm sóc · khi cần người đồng hành chăm sóc trực tiếp.')
 
 
 def sk_muc(ds):
@@ -3330,7 +3388,7 @@ sk_duong_sinh = f'''
 {SK_AN_TOAN}
 '''
 sk_san_pham = f'''
-{chuong_dau('·', 'Sức khỏe', 'Sản phẩm', 'Từ thảo dược quen thuộc', 'dùng trong chăm sóc hằng ngày, không phải thuốc chữa bệnh.')}
+{chuong_dau('·', 'Sức khỏe', 'Thảo dược và sản phẩm', 'Từ thảo dược quen thuộc', 'dùng trong chăm sóc hằng ngày, không phải thuốc chữa bệnh.')}
 {sk_sp(SP_RUOU, '01')}
 {SK_AN_TOAN}
 '''
@@ -3618,13 +3676,28 @@ CD_CHINH_KHOI = f'''<section class="muc kg-cua kg-chinh" id="cong-dong-chinh"><d
 </div></section>'''
 
 # 11/12/2026 Thầy: Cộng đồng dạng trang cổng. Bìa tranh cũ vào Thư mục tạm; Nhật ký thành trang con cd-nhat-ky.html.
-CD_CONG = [('cham-soc.html', 'cong-kg/cham-soc', '', 'Chăm sóc sức khỏe', 'Xoa bóp, bấm huyệt, Yoga trị liệu tại Quảng Ngãi'),
+# Cấu trúc V2 (Thầy duyệt 11/12/2026): Cộng đồng = trụ Sống tỉnh thức (đồng hành). Chăm sóc sức khỏe và Tri thức về Sức khỏe.
+# Hoạt động (Thông báo + Sắp diễn ra) đặt ngay trong trang; Đóng góp Minh Tâm và Phụng sự dẫn về nội dung gốc (không chép lại).
+CD_CONG = [('dang-ky.html', 'cong-kg/thanh-vien', '', 'Thành viên', 'Năm danh xưng, đăng ký thành viên'),
            ('cd-nhat-ky.html', 'cong-kg/nhat-ky', '', 'Nhật ký đồng hành', 'Những việc thầy trò đã cùng nhau làm'),
-           ('dang-ky.html', 'cong-kg/thanh-vien', '', 'Thành viên cộng đồng', 'Năm danh xưng, đăng ký thành viên'),
-           ('tinh-thuc/thu-vien.html', 'cong-kg/thu-vien', '', 'Thư viện tỉnh thức', 'Bài viết, tài liệu sức khỏe')]
-dong_hanh = cong_trang('Cộng đồng', 'Bốn cánh cổng đồng hành', CD_CONG, 'cd-tam.html')
+           ('#hoat-dong', 'bia/cong-dong', '', 'Hoạt động', 'Thông báo và hoạt động sắp diễn ra'),
+           ('tinh-thuc/den-minh-tam.html#dong-gop-minh-tam', 'cong-kg/mt-biet-on', '', 'Đóng góp Minh Tâm', 'Gieo duyên tùy tâm, duy trì chương trình phụng sự'),
+           ('cd-nhat-ky.html#phung-su-tam-bao', 'bia/cong-tu', '', 'Phụng sự', 'Nhật ký phụng sự Tam Bảo và cộng đồng')]
+CD_HOAT_DONG = '''<div data-cong-dong data-goc="/" id="hoat-dong">
+<section class="muc cd-muc" id="thong-bao"><div class="khung">
+  <p class="so-muc hien-dan"><b>01</b><i></i>Thông báo</p>
+  <div class="cd-thong-bao" data-cd-thong-bao><p class="cd-trong">Đang tải…</p></div>
+</div></section>
+<section class="muc cd-muc dai-phu" id="sap-dien-ra"><div class="khung">
+  <p class="so-muc hien-dan"><b>02</b><i></i>Sắp diễn ra</p>
+  <div class="cd-sap" data-cd-sap><p class="cd-trong">Đang tải…</p></div>
+</div></section>
+</div>
+<script src="assets/cong-dong.js" defer></script>'''
+dong_hanh = cong_trang('Cộng đồng', 'Cộng đồng', CD_CONG, 'cd-tam.html',
+    mo='Chúng ta chia sẻ để cùng học hỏi, thực hành để tự mình trải nghiệm, lắng nghe để hiểu nhau và đồng hành để những điều lành có thể lan tỏa.') + CD_HOAT_DONG
 cd_nhat_ky = f'''
-{chuong_dau('·', 'Cộng đồng', 'Nhật ký', 'Không ai phải đi một mình', 'những việc thầy trò đã cùng nhau làm.')}
+{chuong_dau('·', 'Cộng đồng', 'Nhật ký đồng hành', 'Không ai phải đi một mình', 'những việc thầy trò đã cùng nhau làm.')}
 <div data-cong-dong data-goc="/">
 <section class="muc cd-muc dai-phu" id="nhat-ky"><div class="khung">
   {tieu_muc('01', 'Nhật ký hoạt động', 'Những việc đã cùng nhau làm', 'Học tập, workshop, giao lưu, tu tập, sinh hoạt ngoại khóa, thiện nguyện và hành pháp.', lop='chu-vua', sen=False)}
@@ -3764,11 +3837,19 @@ KG_CHINH_KHOI = f'''<section class="muc kg-cua kg-chinh kg-ba" id="khong-gian-ch
 </div></section>'''
 
 # Thông điệp nhân sinh (Thầy 10/12/2026, trước gọi Thông điệp đẹp): nhóm ba bài Giải mã Đức Nghiêm Trí, Ý nghĩa logo hoa hướng dương, Hành trình của tôi.
+# Cấu trúc V2 (11/12/2026): trang Thông điệp nhân sinh (giữ địa chỉ) thành "Chiêm nghiệm"; hai bài giải mã sang "Biểu tượng và ý nghĩa".
+CN_CONG = [('hoi-tho.html', '', bt('tho', 'bt'), 'Hơi thở tỉnh thức', 'Một hơi thở, một lần trở về với sự sống đang hiện diện.'),
+           ('tinh-thuc/den-minh-tam.html#tu-soi-tam', '', bt('sen', 'bt'), 'Tự soi tâm', 'Năm câu hỏi hiện lần lượt, đọc chậm và tự trả lời trong lòng.')]
 thong_diep = f'''
-{chuong_dau('·', 'Không gian', 'Thông điệp nhân sinh', 'Những điều tôi muốn gửi gắm', 'qua một biểu tượng, một pháp danh và một hơi thở.')}
+{chuong_dau('·', 'Không gian', 'Chiêm nghiệm', 'Dừng lại, nhìn vào trong', 'một hơi thở, vài câu hỏi tự soi.')}
 <section class="muc kg-cua" style="padding-top:clamp(24px,3vw,40px)"><div class="khung">
-  {cong_vao([(h, a, ic, t, m) for (h, ic, t, m), a in zip(TD_DEP, ('', '', ''))])}
-  <p class="giua nho" style="text-transform:none;margin-top:28px"><a href="hanh-trinh.html">Hành trình của tôi →</a></p>
+  {cong_vao(CN_CONG)}
+</div></section>
+'''
+bieu_tuong = f'''
+{chuong_dau('·', 'Không gian', 'Biểu tượng và ý nghĩa', 'Những điều tôi muốn gửi gắm', 'qua một biểu tượng và một pháp danh.')}
+<section class="muc kg-cua" style="padding-top:clamp(24px,3vw,40px)"><div class="khung">
+  {cong_vao([(h, '', ic, t, m) for h, ic, t, m in TD_DEP[:2]])}
 </div></section>
 '''
 
@@ -3839,10 +3920,15 @@ kg_tam = f'''
 
 # Không gian dạng trang cổng (Thầy 10/12/2026 22:35): vào menu chỉ thấy ba cánh cổng, bấm cổng mở trang con.
 # Nội dung tổng quan cũ (bìa bốn cửa, sáu phần Sức khỏe tỉnh thức, Tìm hiểu thêm) chuyển nguyên vào Thư mục tạm (kg-tam.html).
+# Cấu trúc V2 (Thầy duyệt 11/12/2026): Không gian = trụ Hiểu mình, 7 cổng. Địa chỉ các trang giữ nguyên.
 KG_CONG = [('hanh-trinh-tt.html', 'cong-kg/hanh-trinh', '', 'Hành trình tỉnh thức', 'Triết lý · Hành trình Yogi · Hành trình Y Đạo'),
-           ('tinh-thuc/den-minh-tam.html', 'cong-kg/minh-tam', '', 'Thắp đèn Minh Tâm', 'Ý nghĩa · Phút tĩnh tâm · Biết ơn nhân duyên'),
-           ('thong-diep.html', '', '<img src="assets/hoi-tho-tinh-thuc-420.webp" alt="" width="200" height="200">', 'Thông điệp nhân sinh', 'Hoa hướng dương · Đức Nghiêm Trí · Hơi thở')]
-tinh_thuc = cong_trang('Không gian', 'Ba cánh cổng trở về', KG_CONG, 'kg-tam.html')
+           ('ve-nha.html', 'bia/yogi', '', 'Về nhà – Hiểu mình', 'Tám nhánh Yoga, tám cánh cổng quay về'),
+           ('tinh-thuc/triet-ly.html', 'bia/tinh-thuc', '', 'Triết lý Sức khỏe Tỉnh thức Việt', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức'),
+           ('tinh-thuc/den-minh-tam.html', 'cong-kg/minh-tam', '', 'Đèn Minh Tâm', 'Ý nghĩa · Phút tĩnh tâm · Biết ơn nhân duyên'),
+           ('thong-diep.html', 'cong-kg/mt-tinh-tam', '', 'Chiêm nghiệm', 'Hơi thở tỉnh thức · Tự soi tâm'),
+           ('bieu-tuong.html', '', '<img src="assets/logo-tre-96.png" alt="" width="96" height="96">', 'Biểu tượng và ý nghĩa', 'Biểu tượng · Đức Nghiêm Trí'),
+           ('hanh-trinh.html', 'bia/hanh-trinh', '', 'Người khởi xướng', 'Hành trình · Chứng nhận · Lời cam kết')]
+tinh_thuc = cong_trang('Không gian', 'Bảy cánh cổng trở về', KG_CONG, 'kg-tam.html', mo='Hiểu mình · nhận biết thân, tâm và cảm xúc đang có mặt.')
 
 # Dấu ấn hành trình (Thầy gửi infographic 05/12/2026). Con số và mốc theo lời Thầy.
 # Mốc có giấy tờ đã đăng thì trỏ tới mục tương ứng (#cn-xx); mốc chưa có ảnh giấy tờ thì ghi "Giấy tờ đang bổ sung".
@@ -4769,10 +4855,15 @@ pl_phap = f'''
 '''
 
 
-PL_CONG = [('pl-phap.html', 'cong-kg/phap-lanh', '', 'Pháp lành', 'Chín nhóm thực hành, mỗi pháp một trang'),
-           ('phap-lanh/108-loi-nguyen.html', 'cong-kg/nguyen-lanh', '', 'Nguyện lành', 'Mỗi ngày một lời nguyện lành'),
-           ('phap-lanh/108-huyet.html', 'cong-kg/huyet-lanh', '', 'Huyệt lành', 'Huyệt đạo, mỗi huyệt một trang')]
-phap_lanh = cong_trang('Thực hành', 'Ba cánh cổng thực hành', PL_CONG, 'pl-tam.html')
+# Cấu trúc V2 (Thầy duyệt 11/12/2026): Thực hành = trụ Biết chăm sóc (tự mình), 7 cổng, cổng đầu theo nhu cầu.
+PL_CONG = [('phap-lanh/tim.html', 'phap-lanh/pl-tra-cuu', '', 'Hôm nay bạn cần gì?', 'Đau mỏi, giấc ngủ, hơi thở, cảm xúc…'),
+           ('pl-phap.html', 'cong-kg/phap-lanh', '', '108 Pháp lành', 'Chín nhóm thực hành, mỗi pháp một trang'),
+           ('phap-lanh/108-loi-nguyen.html', 'cong-kg/nguyen-lanh', '', '108 Nguyện lành', 'Mỗi ngày một lời nguyện lành'),
+           ('phap-lanh/108-huyet.html', 'cong-kg/huyet-lanh', '', '108 Huyệt lành', 'Huyệt đạo, mỗi huyệt một trang'),
+           ('tinh-thuc/mot-ngay.html', 'phap-lanh/loi-tinh-thuc', '', 'Một ngày tỉnh thức', 'Việc nhỏ cho sáng, trưa, chiều, tối'),
+           ('phap-lanh/an-toan.html', '', bt('khien', 'bt'), 'An toàn thực hành', 'Khi nào nên dừng, khi nào cần gặp thầy thuốc'),
+           ('phap-lanh/lo-trinh.html', 'phap-lanh/pl-bia', '', 'Bản đồ thực hành', 'Biết mình đang ở đâu, đi tiếp thế nào')]
+phap_lanh = cong_trang('Thực hành', 'Bảy cánh cổng thực hành', PL_CONG, 'pl-tam.html', mo='Biết chăm sóc · tự mình thực hành mỗi ngày, an toàn và vừa sức.')
 
 pl_tam = f'''
 {dau_tam('Thực hành')}
@@ -4880,7 +4971,7 @@ pl_lo_trinh = f'''
 {pl_nav('../', 'phap-lanh/lo-trinh.html')}
 <section class="pl-band"><div class="khung pl-hep" style="text-align:center">
   <p class="so-muc" style="justify-content:center"><b>·</b><i></i>Hành trình thực hành</p>
-  <h1 class="pl-h2">Bản đồ hành trình</h1>
+  <h1 class="pl-h2">Bản đồ thực hành</h1>
   <p class="pl-dan">Từ một pháp đầu tiên, qua các lộ trình theo chủ đề, tới Hành trình Thân – Tâm – Trí. Đi theo nhịp của mình, không chạy theo thành tích.</p>
 </div></section>
 <section class="pl-band pl-rung"><div class="khung">{pl_hanh_trinh('../')}
@@ -5159,7 +5250,8 @@ CC_PHAN = [
 ]
 
 # Liên kết cuối trang: chỉ tới những trang đã có thật trên web.
-CC_DI_TIEP = [('cham-soc.html#chuyen-mon', 'Giới thiệu chuyên môn', 'Học tập, chứng chỉ và giấy phép hành nghề.'),
+CC_DI_TIEP = [('chung-nhan.html', 'Bằng cấp và chứng nhận', 'Học tập, chứng chỉ và giấy phép hành nghề.'),  # Cấu trúc V2: trang con của Người khởi xướng
+              ('tinh-thuc/loi-cam-ket.html', 'Lời cam kết', 'Những nguyên tắc khi chia sẻ và chăm sóc.'),
               ('tinh-thuc/triet-ly.html', 'Sức khỏe Tỉnh thức Việt', 'Ba lời nhắc và bốn trụ cột chăm sóc chính mình.'),
               ('nyd-gt.html', 'Nhân Y Đạo', 'Lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành.'),
               ('thuc-hanh.html', 'Học viện', 'Đào tạo, workshop, đạo tràng và học trực tuyến.'),
@@ -6127,6 +6219,38 @@ LN_PAGES = [
      for r in LN_HIEN]
 LN_TEN = {t for t, *_ in LN_PAGES}
 
+# ================= CẤU TRÚC V2 (Thầy duyệt 11/12/2026) =================
+# Tên hiển thị trên breadcrumb theo menu V2. Địa chỉ giữ nguyên.
+TEN_DUONG.update({
+    'khong-gian/ve-nha/': 'Về nhà – Hiểu mình', 'khong-gian/triet-ly/': 'Triết lý Sức khỏe Tỉnh thức Việt',
+    'khong-gian/thong-diep-nhan-sinh/': 'Chiêm nghiệm', 'khong-gian/bieu-tuong-y-nghia/': 'Biểu tượng và ý nghĩa',
+    'khong-gian/hanh-trinh/': 'Người khởi xướng', 'khong-gian/den-minh-tam/': 'Đèn Minh Tâm',
+    'phap-lanh/tim/': 'Hôm nay bạn cần gì?', 'phap-lanh/phap-lanh-tu-tap/': '108 Pháp lành', LN_GOC: '108 Nguyện lành', HDD_GOC: '108 Huyệt lành',
+    'phap-lanh/moi-ngay/': 'Một ngày tỉnh thức', 'phap-lanh/an-toan/': 'An toàn thực hành', 'phap-lanh/lo-trinh/': 'Bản đồ thực hành',
+    'nhan-y-dao/cham-soc-suc-khoe/': 'Chăm sóc sức khỏe', 'nhan-y-dao/san-pham/': 'Thảo dược và sản phẩm', 'nhan-y-dao/tri-thuc/': 'Tri thức sức khỏe',
+    'nhan-y-dao/triet-ly-nhan-y-dao/': 'Nền tảng nghề · Nhân Y Đạo',
+    'hoc-vien/sach-va-tai-lieu/': 'Tài liệu học tập', 'hoc-vien/dang-ky-hoc/': 'Đăng ký khóa học', 'hoc-vien/khoa-hoc-online/': 'Khóa học',
+    'cong-dong/nhat-ky/': 'Nhật ký đồng hành', 'dang-ky/': 'Thành viên', 'dat-lich/': 'Đặt lịch chăm sóc',
+})
+for _k in ('nhan-y-dao/cham-soc/', 'nhan-y-dao/thu-vien/'):
+    TEN_DUONG.pop(_k, None)
+# Trang công khai nhưng là trang cá nhân hoặc còn khối trống: ẩn khỏi Google (vẫn mở được)
+NOINDEX_THEM |= {'phap-lanh/108-huyet/the-nho.html', 'phap-lanh/108-huyet/tien-do.html'}
+# Hai trang trùng đã gộp (chuyển 301 về trang gốc): ngừng sinh trang, biến nội dung vẫn để trong build.py
+BO_TRANG_V2 = {'sk-cham-soc.html', 'sk-thu-vien.html'}
+TIEU_DE_V2 = {
+    've-nha.html': 'Về nhà – Hiểu mình · Đức Nghiêm Trí',
+    'thong-diep.html': 'Chiêm nghiệm · Hơi thở tỉnh thức, tự soi tâm · Đức Nghiêm Trí',
+    'phap-lanh/tim.html': 'Hôm nay bạn cần gì? · Thực hành · Đức Nghiêm Trí',
+    'pl-phap.html': '108 Pháp lành · Chín nhóm thực hành · Đức Nghiêm Trí',
+    'phap-lanh/lo-trinh.html': 'Bản đồ thực hành · Đức Nghiêm Trí',
+    'sk-san-pham.html': 'Thảo dược và sản phẩm · Rượu xoa bóp Cốt Lạc · Đức Nghiêm Trí',
+    'tinh-thuc/thu-vien.html': 'Tri thức sức khỏe · Sức khỏe tự nhiên · Đức Nghiêm Trí',
+    'hv-sach.html': 'Tài liệu học tập · Học viện · Đức Nghiêm Trí',
+    'hv-dang-ky.html': 'Đăng ký khóa học · Học viện · Đức Nghiêm Trí',
+    'dang-ky.html': 'Thành viên · Cộng đồng Sức khỏe Tỉnh thức · Đức Nghiêm Trí',
+}
+
 PAGES = [
     (CC_TEN, CC_TIEU_DE, CC_MO_TA, cau_chuyen, ''),
     (HT_TEN, 'Hơi thở tỉnh thức · Thở chánh niệm 1 phút · Đức Nghiêm Trí', 'Hơi thở tỉnh thức: ba bước Nhận biết, Quan sát, Hiện diện, bài thực hành 1–3 phút, lưu ý an toàn và cùng thở 1 phút.', hoi_tho_trang, ''),
@@ -6138,6 +6262,7 @@ PAGES = [
     ('pl-tam.html', 'Thư mục tạm · Thực hành · Đức Nghiêm Trí', 'Các mục khác của Thực hành đang chờ xem xét.', pl_tam, ''),
     ('cd-tam.html', 'Thư mục tạm · Cộng đồng · Đức Nghiêm Trí', 'Thông báo và hoạt động sắp diễn ra của Cộng đồng.', cd_tam, ''),
     ('hanh-trinh-tt.html', 'Hành trình tỉnh thức · Triết lý, Yogi, Y Đạo · Đức Nghiêm Trí', 'Hành trình tỉnh thức: triết lý Sức khỏe Tỉnh thức Việt, hành trình Yogi qua tám nhánh Yoga và hành trình Y Đạo cùng Nhân Y Đạo.', hanh_trinh_tt, ''),
+    ('bieu-tuong.html', 'Biểu tượng và ý nghĩa · Đức Nghiêm Trí', 'Biểu tượng và ý nghĩa: giải mã biểu tượng của Đức Nghiêm Trí và ý nghĩa ba chữ Đức – Nghiêm – Trí.', bieu_tuong, ''),
     ('thong-diep.html', 'Thông điệp nhân sinh · Đức Nghiêm Trí', 'Thông điệp nhân sinh: ý nghĩa hoa hướng dương, biểu tượng Hơi thở tỉnh thức, và ý nghĩa pháp danh Đức Nghiêm Trí.', thong_diep, ''),
     ('ve-nha.html', 'Về nhà · Đức Nghiêm Trí', 'Tám cánh cổng quay về ngôi nhà thân xác này: Bát chi Yoga, một phút thở và năm câu tự soi.', ve_nha, ''),
     ('tinh-thuc.html', 'Không gian · Đức Nghiêm Trí', 'Ba cánh cổng của Không gian: Hành trình tỉnh thức, Thắp đèn Minh Tâm và Thông điệp nhân sinh.', tinh_thuc, ''),
@@ -6183,6 +6308,7 @@ PAGES = [
     ('dang-ky.html', 'Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Đăng ký thành viên Học viện Sức khỏe Tỉnh thức của Nguyễn Quý Nhơn (Đức Nghiêm Trí): cùng học Yoga trị liệu, dưỡng sinh, thiền và hơi thở, tự chăm sóc sức khỏe tại nhà.', dang_ky, ''),
     ('bai-viet/tho-4-6.html', 'Thở 4–6: một phút trở về · Đức Nghiêm Trí', 'Cách thở 4–6 đơn giản giúp thân và tâm dịu lại trong một phút.', bai_mau, '../'),
 ] + LN_PAGES
+PAGES = [(t, TIEU_DE_V2.get(t, td), mt, than, goc) for t, td, mt, than, goc in PAGES if t not in BO_TRANG_V2]  # Cấu trúc V2
 
 def file_ra(d):
     """Địa chỉ mới → file trong site/: '' → index.html, 'x/' → x/index.html, 'cong-dong/bai' → cong-dong/bai.html."""
