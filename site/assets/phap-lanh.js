@@ -165,7 +165,7 @@
         return '<a class="pl-o pl-loi-the" href="/phap-lanh/loi/' + esc(l[0]) + '/">' + (huy ? huy.innerHTML : '') + '<h3>' + esc(l[1]) + '</h3><p>' + esc(l[2]) + '</p></a>';
       }).join('') + '</div>';
     } else {
-      h += '<p class="pl-dan" style="margin-top:18px">Chưa tìm thấy lối nào khớp với "' + esc(q) + '". Bạn thử gõ cách khác, hoặc xem <a href="/phap-lanh/#tam-loi">Tám lối chăm sóc</a>.</p>';
+      h += '<p class="pl-dan" style="margin-top:18px">Chưa tìm thấy lối nào khớp với "' + esc(q) + '". Bạn thử gõ cách khác, hoặc xem <a href="/phap-lanh/thu-muc-tam/#tam-loi">Tám lối chăm sóc</a>.</p>';
     }
     kq.innerHTML = h;
   }
