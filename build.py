@@ -583,7 +583,7 @@ IVORY_BO = {'dat-lich.html'}  # trang có công cụ riêng, giữ Night
 
 
 def lop_body(ten):
-    lop = ['pl-trang'] if ten.startswith('phap-lanh') else ['pl-trang', 'hv-trang'] if ten == 'thuc-hanh.html' else []
+    lop = ['pl-trang'] if ten.startswith('phap-lanh') and not ten.startswith('phap-lanh/84-asana') else ['pl-trang', 'hv-trang'] if ten == 'thuc-hanh.html' else []
     lop.append('ivory' if ten not in IVORY_BO and (ten in IVORY_TRANG or khu_cua(ten) in IVORY_KHU) else 'night')
     return ' '.join(lop)
 
@@ -684,7 +684,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
 <link rel="icon" href="{goc}assets/favicon.png">
 <link rel="apple-touch-icon" href="{goc}assets/apple-touch-icon.png">
 {FONTS}
-<link rel="stylesheet" href="{goc}assets/style.css">{LN_CSS if ten in LN_TEN else ''}
+<link rel="stylesheet" href="{goc}assets/style.css">{LN_CSS if ten in LN_TEN else ''}{AS_CSS if ten.startswith('phap-lanh/84-asana') else ''}
 </head>
 <body class="{lop_body(ten)}">
 <header class="dau{'' if ten == 'index.html' else ' luon-nen'}">
@@ -3295,6 +3295,7 @@ HV_CONG = [('yoga-tri-lieu-100h.html', 'cong-kg/yoga-tri-lieu', '', 'Chương tr
            ('nyd-gt.html', 'bia/nhan-y-dao', '', 'Nền tảng nghề', 'Nhân Y Đạo · Y Đức · Mười nguyên tắc'),
            ('chung-nhan.html', '', bt('sach', 'bt'), 'Giảng viên', 'Học tập, chứng chỉ, giấy phép hành nghề'),
            ('hv-sach.html', 'cong-kg/thu-vien', '', 'Tài liệu học tập', 'Sách, giáo trình, tài liệu đồng hành'),
+           ('phap-lanh/84-asana.html', 'asana/cong', '', 'Nền tảng 84 Asana', 'Góc nghiên cứu tư thế cổ điển cho HLV'),  # Thầy giao 11/12/2026
            ('hv-dang-ky.html', '', bt('nguoi', 'bt'), 'Đăng ký khóa học', 'Giữ chỗ cho khóa học bạn quan tâm')]
 thuc_hanh = cong_trang('Học viện Sức khỏe Tỉnh thức', 'Học viện', HV_CONG, 'hv-tam.html',
     mo=f'Mỗi chương trình đều đã tổ chức thực tế. Lịch, học phí báo theo từng khóa · Zalo <a href="tel:0915472315">0915.472.315</a>',
@@ -4877,8 +4878,9 @@ PL_CONG = [('phap-lanh/tim.html', 'phap-lanh/pl-tra-cuu', '', 'Hôm nay bạn c�
            ('phap-lanh/108-huyet.html', 'cong-kg/huyet-lanh', '', '108 Huyệt lành', 'Huyệt đạo, mỗi huyệt một trang'),
            ('tinh-thuc/mot-ngay.html', 'phap-lanh/loi-tinh-thuc', '', 'Một ngày tỉnh thức', 'Việc nhỏ cho sáng, trưa, chiều, tối'),
            ('phap-lanh/an-toan.html', '', bt('khien', 'bt'), 'An toàn thực hành', 'Khi nào nên dừng, khi nào cần gặp thầy thuốc'),
-           ('phap-lanh/lo-trinh.html', 'phap-lanh/pl-bia', '', 'Bản đồ thực hành', 'Biết mình đang ở đâu, đi tiếp thế nào')]
-phap_lanh = cong_trang('Thực hành', 'Bảy cánh cổng thực hành', PL_CONG, 'pl-tam.html', mo='Biết chăm sóc · tự mình thực hành mỗi ngày, an toàn và vừa sức.')
+           ('phap-lanh/lo-trinh.html', 'phap-lanh/pl-bia', '', 'Bản đồ thực hành', 'Biết mình đang ở đâu, đi tiếp thế nào'),
+           ('phap-lanh/84-asana.html', 'asana/cong', '', '84 Asana Yoga', 'Thư viện tư thế Yoga cổ điển · Thân – Tâm – Trí')]  # Thầy giao 11/12/2026
+phap_lanh = cong_trang('Thực hành', 'Tám cánh cổng thực hành', PL_CONG, 'pl-tam.html', mo='Biết chăm sóc · tự mình thực hành mỗi ngày, an toàn và vừa sức.')
 
 pl_tam = f'''
 {dau_tam('Thực hành')}
@@ -6266,6 +6268,319 @@ TIEU_DE_V2 = {
     'dang-ky.html': 'Thành viên · Cộng đồng Sức khỏe Tỉnh thức · Đức Nghiêm Trí',
 }
 
+# ===== 84 ASANA YOGA · SỨC KHỎE TỈNH THỨC (Thầy giao 11/12/2026) =====
+# Dữ liệu NGOÀI mã: noi-dung/84-asana/asana.json (84 bản ghi, đọc HUONG-DAN.md cùng thư mục). Sửa dữ liệu không cần sửa giao diện.
+# Cổng công khai: chỉ bản ghi publication_status = "published" VÀ đủ as_thieu() mới hiện tên và có trang riêng. Còn lại chỉ hiện số + "Đang nghiên cứu".
+# Xem thử bản nháp trên máy (KHÔNG đưa lên web): cp -r site /tmp/xt && NQN_SITE=/tmp/xt NQN_XEM_THU=1 python3 build.py
+# Giao diện: site/assets/asana.css + asana.js, chỉ nạp ở các trang này (không làm nặng trang chủ).
+AS_DIR = pathlib.Path(__file__).parent / 'noi-dung' / '84-asana'
+AS_DL = json.loads((AS_DIR / 'asana.json').read_text(encoding='utf-8'))
+AS_DS = sorted(AS_DL['asana'], key=lambda a: a['serial_number'])
+AS_XEM_THU = _os.environ.get('NQN_XEM_THU') == '1'
+AS_GOC = 'phap-lanh/84-asana/'
+AS_PUB = ('draft', 'under_review', 'verified', 'published')
+AS_NHOM = {'than': ('Thân', 'Điều thân – Dưỡng thân'), 'tam': ('Tâm', 'An tâm – Điều tâm'), 'tri': ('Trí', 'Minh trí – Tỉnh thức')}
+AS_TU_THE = {'ngoi': 'Tư thế ngồi', 'dung': 'Tư thế đứng', 'nam': 'Tư thế nằm', 'thang-bang': 'Tư thế thăng bằng',
+             'dao-nguoc': 'Tư thế đảo ngược', 'gap-van': 'Tư thế gập và vặn'}
+AS_CAP = {'1': 'Cơ bản', '2': 'Trung bình', '3': 'Nâng cao'}
+AS_BS = '<span class="as-bs">Đang nghiên cứu</span>'
+AS_CSS = '<link rel="stylesheet" href="/assets/asana.css">'
+
+# Kiểm dữ liệu khi build: đúng 84 số, không trùng, trạng thái hợp lệ (sai thì dừng build, không đưa dữ liệu hỏng lên web)
+assert len(AS_DS) == 84, f'84 Asana: có {len(AS_DS)} bản ghi, cần đúng 84'
+assert [a['serial_number'] for a in AS_DS] == list(range(1, 85)), '84 Asana: số thứ tự phải đủ 1…84, không trùng'
+assert len({a['id'] for a in AS_DS}) == 84, '84 Asana: trùng id'
+for _a in AS_DS:
+    assert _a.get('publication_status') in AS_PUB, f"84 Asana: {_a['id']} publication_status lạ '{_a.get('publication_status')}'"
+    assert _a.get('primary_category', '') in ('', *AS_NHOM), f"84 Asana: {_a['id']} primary_category lạ"
+    assert all(t in AS_TU_THE for t in _a.get('posture_types', [])), f"84 Asana: {_a['id']} posture_types lạ"
+    assert _a.get('slug', '') == '' or re.fullmatch(r'[a-z0-9-]+', _a['slug']), f"84 Asana: {_a['id']} slug sai"
+_as_ten = [a['sanskrit_name'].strip().lower() for a in AS_DS if a.get('sanskrit_name', '').strip()]
+assert len(_as_ten) == len(set(_as_ten)), '84 Asana: trùng tên Sanskrit (dị bản chưa xử lý)'
+_as_slug = [a['slug'] for a in AS_DS if a.get('slug')]
+assert len(_as_slug) == len(set(_as_slug)), '84 Asana: trùng slug'
+
+
+def _as_r(v):
+    if isinstance(v, dict):
+        return all(_as_r(x) for x in v.values())
+    if isinstance(v, list):
+        return all(_as_r(x) for x in v)
+    return v in (None, '', 0)
+
+
+def as_thieu(a):
+    """Phần còn thiếu để được công khai (danh mục và an toàn trước tiên). Rỗng = đủ điều kiện."""
+    t = []
+    for k, ten in (('slug', 'địa chỉ (slug)'), ('sanskrit_name', 'tên Sanskrit'), ('vietnamese_name', 'tên tiếng Việt'),
+                   ('source_reference', 'mã tham chiếu trong bản thảo')):
+        if not (a.get(k) or '').strip():
+            t.append(ten)
+    if a.get('research_status') != 'da-xac-minh':
+        t.append('research_status = da-xac-minh')
+    if not (a.get('review') or {}).get('reviewer'):
+        t.append('người duyệt')
+    if not _as_r(a.get('practice_steps')) and _as_r(a.get('contraindications')) and _as_r(a.get('precautions')):
+        t.append('chống chỉ định / thận trọng (bắt buộc khi có hướng dẫn thực hành)')
+    return t
+
+
+for _a in AS_DS:
+    if _a['publication_status'] == 'published' and as_thieu(_a):
+        print(f"[84 Asana] {_a['id']} ghi published nhưng còn thiếu: {', '.join(as_thieu(_a))} → CHƯA đăng")
+AS_HIEN = [a for a in AS_DS if (a['publication_status'] == 'published' and not as_thieu(a)) or AS_XEM_THU]
+AS_HIEN_ID = {a['id'] for a in AS_HIEN}
+
+
+def as_slug(a):
+    return a.get('slug') or f"so-{a['serial_number']:02d}"
+
+
+def as_khoa(a):
+    return f"phap-lanh/84-asana/{as_slug(a)}.html"
+
+
+DUONG['phap-lanh/84-asana.html'] = AS_GOC
+TEN_DUONG[AS_GOC] = '84 Asana'
+for _a in AS_HIEN:
+    DUONG[as_khoa(_a)] = f'{AS_GOC}{as_slug(_a)}/'
+    TEN_DUONG[f'{AS_GOC}{as_slug(_a)}/'] = _a.get('sanskrit_name') or f"Asana số {_a['serial_number']:02d}"
+IVORY_TRANG |= {'phap-lanh/84-asana.html'} | {as_khoa(a) for a in AS_HIEN}
+if AS_XEM_THU:  # trang thư viện có nội dung thật của Thầy (nguồn gốc, Thân – Tâm – Trí, triết lý) nên được vào Google; bản xem thử thì không
+    CHO_HOAN_THIEN.add('phap-lanh/84-asana.html')
+CHO_HOAN_THIEN.update(as_khoa(a) for a in AS_HIEN if AS_XEM_THU)
+KHONG_CHI_MUC |= CHO_HOAN_THIEN
+
+
+def as_o(v, the='p'):
+    """In một ô dữ liệu; rỗng → nhãn Đang nghiên cứu."""
+    if _as_r(v):
+        return AS_BS
+    if isinstance(v, list):
+        return '<ul>' + ''.join(f'<li>{x}</li>' for x in v if x) + '</ul>'
+    return f'<{the}>{v}</{the}>'
+
+
+def as_nhan_tt(a):
+    xm = a.get('research_status') == 'da-xac-minh'
+    return f'<span class="as-tt as-tt--{"xm" if xm else "nc"}">{"Đã xác minh" if xm else "Đang nghiên cứu"}</span>'
+
+
+def as_the(a, goc):
+    """Thẻ trong thư viện. Chưa công khai: chỉ số thứ tự + Đang nghiên cứu (không lộ tên nháp)."""
+    n = a['serial_number']
+    if a['id'] not in AS_HIEN_ID:
+        return (f'<li class="as-the as-the--cho" data-so="{n}" data-nhom="" data-tu-the="" data-tim="{n} {n:02d}">'
+                f'<div class="as-the__anh"><span class="as-the__so-lon">{n:02d}</span></div>'
+                f'<div class="as-the__chu"><p class="as-the__so">Số {n:02d}</p><p class="as-the__ten-cho">Hồ sơ đang nghiên cứu</p>'
+                f'<p class="as-the__nhan"><span class="as-tt as-tt--nc">Đang nghiên cứu</span></p></div></li>')
+    nhom = ' '.join([a.get('primary_category', '')] + a.get('secondary_categories', [])).strip()
+    tim = ' '.join([str(n), f'{n:02d}', a.get('sanskrit_name', ''), a.get('transliteration', ''), a.get('vietnamese_name', ''),
+                    a.get('english_name', ''), *a.get('alternate_names', [])])
+    anh = (f'<img src="{a["image_url"]}" alt="{a.get("vietnamese_name", "")}" loading="lazy" decoding="async">'
+           if a.get('image_url') and a.get('image_status') == 'da-duyet' else f'<span class="as-the__so-lon">{n:02d}</span>')
+    pc = a.get('primary_category', '')
+    nhan_nhom = f'<span class="as-nhom as-nhom--{pc}">{AS_NHOM[pc][0]}</span>' if pc else ''
+    cap = AS_CAP.get(str(a.get('difficulty_level') or ''), '')
+    nhan_cap = f'<span class="as-cap">{cap}</span>' if cap else ''
+    return (f'<li class="as-the" data-so="{n}" data-nhom="{nhom}" data-tu-the="{" ".join(a.get("posture_types", []))}" data-tim="{tim}">'
+            f'<a href="{goc}{as_khoa(a)}"><div class="as-the__anh">{anh}</div><div class="as-the__chu">'
+            f'<p class="as-the__so">Số {n:02d}</p><h3 class="as-the__sk">{a.get("sanskrit_name") or "Chưa có tên"}</h3>'
+            f'<p class="as-the__vi">{a.get("vietnamese_name", "")}</p>'
+            f'<p class="as-the__nhan">{nhan_nhom}{nhan_cap}{as_nhan_tt(a)}</p>'
+            f'<span class="as-the__xem">Xem chi tiết →</span></div></a></li>')
+
+
+AS_BA = [('than', 'Thân', 'Điều thân – Dưỡng thân', 'Nhận biết cơ thể, nuôi dưỡng khả năng vận động, sức mạnh, sự linh hoạt và cân bằng.',
+          ['Cơ xương khớp.', 'Tư thế và trục cơ thể.', 'Sức mạnh và khả năng chịu tải.', 'Thăng bằng.', 'Phối hợp vận động.', 'Nhận biết giới hạn cơ thể.']),
+         ('tam', 'Tâm', 'An tâm – Điều tâm', 'Thông qua sự ổn định của tư thế và hơi thở tự nhiên, thực hành nhận biết trạng thái cảm xúc, thư giãn và an định.',
+          ['Nhận biết cảm xúc.', 'Thư giãn cơ thể.', 'Quan sát hơi thở.', 'Nuôi dưỡng sự an định.', 'Giảm căng thẳng trong đời sống.', 'Phát triển khả năng tự quan sát.']),
+         ('tri', 'Trí', 'Minh trí – Tỉnh thức', 'Thực hành sự tập trung, nhận biết và quan sát những chuyển động của thân thể, hơi thở và tâm ý.',
+          ['Khả năng chú ý.', 'Nhận thức cơ thể.', 'Quan sát.', 'Tập trung.', 'Thiền định.', 'Tự nhận thức.'])]
+AS_HUONG_DAN = ['Yoga Asana là gì?', 'Chuẩn bị trước khi thực hành', 'Cách nhận biết giới hạn cơ thể', 'Nguyên tắc hít thở',
+                'Cách sử dụng dụng cụ hỗ trợ', 'Cách lựa chọn tư thế phù hợp', 'Khi nào không nên tự tập?', 'Cách xây dựng thói quen thực hành']
+AS_BAI_MAU = ['Thực hành nhận biết cơ thể', 'Thực hành đứng vững', 'Thực hành thư giãn', 'Thực hành ngồi tĩnh', 'Thực hành quan sát hơi thở']
+AS_HLV = ['Nghiên cứu nguồn gốc Sanskrit', 'Đối chiếu văn bản cổ', 'Phân tích giải phẫu', 'Cơ sinh học', 'Phân loại vận động',
+          'Phương pháp điều chỉnh', 'Phân cấp thực hành', 'Xây dựng giáo án', 'Đánh giá kỹ năng hướng dẫn']
+AS_HO_SO = [('A', 'Nhận diện', 'Số thứ tự, tên Sanskrit, phiên âm, tên Việt, tên khác, nguồn và mã tham chiếu trong bản thảo.'),
+            ('B', 'Hình ảnh', 'Ảnh toàn thân, nhìn nghiêng, chính diện, hình giải phẫu, biến thể có dụng cụ.'),
+            ('C', 'Nguồn gốc', 'Tư liệu cổ, thời kỳ, mô tả gốc, bản dịch, dị bản tên gọi, ghi chú học thuật.'),
+            ('D', 'Phân tích giải phẫu', 'Khớp tham gia, nhóm cơ hoạt động và kéo giãn, trục vận động, mức chịu tải.'),
+            ('E', 'Ứng dụng Thân – Tâm – Trí', 'Ba khối nội dung, không gán công dụng chữa bệnh.'),
+            ('F', 'Hướng dẫn thực hành', 'Chuẩn bị, đi vào, duy trì, thoát tư thế, hơi thở, thời lượng, sai lệch thường gặp.'),
+            ('G', 'Biến thể', 'Dễ, có dụng cụ, tiêu chuẩn, nâng cao: chỉ biến thể đã xác minh kỹ thuật.'),
+            ('H', 'An toàn', 'Đối tượng phù hợp, chống chỉ định, thận trọng, khi nào phải dừng.'),
+            ('I', 'Pháp lành – Quán chiếu', 'Một thông điệp, một câu hỏi tự quan sát, một thực hành tỉnh thức.'),
+            ('J', 'Ghi nhận của tôi', 'Đã xem, đã thực hành, ghi chú, ngày tập gần nhất: lưu trên máy của bạn.')]
+
+
+def as_nguon_ds():
+    return '<ul class="as-nguon">' + ''.join(
+        f'<li><b>{s["ten"]}</b> · {s["tac_gia"]}, {s["nam"]}.{" " + s["ghi_chu"] if s.get("ghi_chu") else ""}</li>' for s in AS_DL['nguon']) + '</ul>'
+
+
+def as_tong_quan():
+    goc = '../'
+    so_cb = len([a for a in AS_HIEN if a['publication_status'] == 'published'])
+    loc = [('tat-ca', 'Tất cả 84 Asana'), ('than', 'Thân'), ('tam', 'Tâm'), ('tri', 'Trí')] + list(AS_TU_THE.items())
+    nut_loc = ''.join(f'<button type="button" class="as-loc__nut" data-loc="{k}" aria-pressed="{"true" if k == "tat-ca" else "false"}">{t}</button>' for k, t in loc)
+    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': '84 Asana Yoga · Sức khỏe Tỉnh thức', 'inLanguage': 'vi',
+          'url': f'{WEB}/{AS_GOC}', 'isPartOf': {'@type': 'WebSite', 'name': 'Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt', 'url': WEB + '/'},
+          'about': ['84 Asana Yoga', 'Yoga cổ điển', 'Jogapradīpikā'],
+          'mainEntity': {'@type': 'ItemList', 'numberOfItems': so_cb, 'itemListElement': [
+              {'@type': 'ListItem', 'position': a['serial_number'], 'name': a['sanskrit_name'], 'url': f"{WEB}/{AS_GOC}{as_slug(a)}/"}
+              for a in AS_HIEN if a['publication_status'] == 'published']}}
+    xem_thu = '<p class="as-xem-thu">BẢN XEM THỬ TRÊN MÁY · có cả bản ghi nháp · không đưa lên web</p>' if AS_XEM_THU else ''
+    return f'''
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+{xem_thu}
+<section class="as-hero" aria-labelledby="h1-trang">
+  <picture><source srcset="{goc}assets/img/asana/hero.webp" type="image/webp"><img class="as-hero__anh" src="{goc}assets/img/asana/hero.jpg" alt="Sàn tập gỗ bên hiên tre, tấm thảm trải dưới nắng sớm" width="1600" height="900"></picture>
+  <div class="khung as-hero__chu">
+    <p class="as-hero__nho">Thực hành · Thư viện</p>
+    <h1 id="h1-trang" class="as-hero__ten">84 ASANA YOGA</h1>
+    <p class="as-hero__phu">SỨC KHỎE TỈNH THỨC</p>
+    <p class="as-hero__mo">84 tư thế Yoga cổ điển – hành trình khám phá nghệ thuật điều thân, an tâm và khai mở trí tuệ quan sát.</p>
+    <ul class="as-hero__ds"><li>84 tư thế được tuyển chọn từ tư liệu Yoga cổ điển.</li><li>03 phương diện thực hành: Thân – Tâm – Trí.</li><li>Một hành trình chăm sóc sức khỏe tỉnh thức.</li></ul>
+    <div class="nhom-nut"><a class="nut" href="#thu-vien-asana">Khám phá 84 Asana</a><a class="nut vien" href="#than-tam-tri">Khám phá Thân – Tâm – Trí</a></div>
+  </div>
+</section>
+
+<section class="muc as-muc" id="nguon-goc"><div class="khung as-hep">
+  {tieu_muc('01', 'Nguồn gốc và di sản', 'Từ di sản Yoga cổ điển đến thực hành sức khỏe tỉnh thức', lop='chu-vua', sen=False)}
+  <p>Yoga là một truyền thống thực hành lâu đời của Ấn Độ. Qua nhiều thế hệ, các tư thế Asana được lưu truyền, phát triển và diễn giải trong nhiều trường phái khác nhau.</p>
+  <p>Thư viện 84 Asana của Đức Nghiêm Trí lấy bản thảo Jogapradīpikā năm 1737 làm nguồn tuyển chọn và nghiên cứu. Mỗi tư thế được giữ lại tên gọi cổ điển, đồng thời được nghiên cứu về hình thái, phương pháp thực hành và khả năng ứng dụng chăm sóc sức khỏe trong đời sống hiện đại.</p>
+  <h3 class="as-h3">Nguồn tham khảo</h3>
+  {as_nguon_ds()}
+  <p class="as-ghi">Các tài liệu nghiên cứu và bản dịch liên quan sẽ được ghi kèm từng tư thế khi đã đối chiếu.</p>
+  <aside class="as-luu-y"><h3 class="as-h3">Lưu ý về lịch sử</h3>
+    <p>84 Asana ở đây là danh mục của một truyền thống tư liệu cụ thể: văn bản Jogapradīpikā. Đây không phải danh sách duy nhất, cũng không phải danh sách nguyên thủy của toàn bộ Yoga cổ đại. Các truyền thống khác nhau ghi những danh mục 84 tư thế khác nhau, và con số 84 thường mang ý nghĩa biểu tượng (xem khảo sát của Gudrun Bühnemann, 2007).</p>
+    <p>Tên và hình thái từng tư thế chỉ được công bố sau khi đối chiếu với nguồn. Tư thế chưa đối chiếu xong giữ trạng thái <b>Đang nghiên cứu</b>.</p></aside>
+</div></section>
+
+<section class="muc as-muc" id="than-tam-tri"><div class="khung">
+  {tieu_muc('02', 'Bản đồ Thân – Tâm – Trí', 'Thân được vững vàng – Tâm được an định – Trí được sáng tỏ', 'Mỗi tư thế là một cơ hội trở về, nhận biết và chăm sóc chính mình.', lop='chu-vua', sen=False)}
+  <div class="as-ba">{''.join(f"""<article class="as-ba__the as-ba__the--{k}"><p class="as-ba__chu">{c}</p><h3>{t.upper()}</h3><p class="as-ba__mo">{m}</p>
+    <ul>{''.join(f'<li>{x}</li>' for x in ds)}</ul><button type="button" class="as-ba__loc" data-den-loc="{k}">Xem tư thế nhóm {c} →</button></article>""" for k, c, t, m, ds in AS_BA)}</div>
+  <p class="as-ghi giua">Đây là ba phương diện ứng dụng của Đức Nghiêm Trí, không phải ba nhóm nguyên thủy được ghi trong Jogapradīpikā. Mỗi tư thế có một nhóm mục tiêu chính và có thể có nhiều mục tiêu hỗ trợ; số tư thế mỗi nhóm không chia đều khi chưa thẩm định xong.</p>
+</div></section>
+
+<section class="muc as-muc" id="thu-vien-asana"><div class="khung">
+  {tieu_muc('03', 'Thư viện', 'Thư viện 84 Asana', f'Đã công bố {so_cb}/84 tư thế. Các tư thế còn lại đang được nghiên cứu và đối chiếu nguồn.', lop='chu-vua', sen=False)}
+  <div class="as-loc" role="group" aria-label="Lọc tư thế">{nut_loc}</div>
+  <label class="as-tim"><span class="an">Tìm tư thế</span><input type="search" id="as-tim" placeholder="Tìm theo tên Sanskrit, tên Việt, số thứ tự…" autocomplete="off"></label>
+  <p class="as-dem" id="as-dem" aria-live="polite"></p>
+  <ol class="as-luoi" id="as-luoi">{''.join(as_the(a, goc) for a in AS_DS)}</ol>
+  <p class="as-rong" id="as-rong" hidden>Chưa có tư thế nào trong nhóm này được công bố. Các hồ sơ đang được nghiên cứu.</p>
+</div></section>
+
+<section class="muc as-muc" id="ho-so"><div class="khung as-hep">
+  {tieu_muc('04', 'Hồ sơ từng tư thế', 'Mỗi Asana một hồ sơ riêng', 'Mười phần, phần nào chưa đối chiếu xong ghi rõ Đang nghiên cứu.', lop='chu-vua', sen=False)}
+  <ol class="as-ho-so">{''.join(f'<li><b>{c}</b><div><h3>{t}</h3><p>{m}</p></div></li>' for c, t, m in AS_HO_SO)}</ol>
+  <figure class="as-vi-du"><figcaption>Ví dụ phần Pháp lành – Quán chiếu · Tadāsana</figcaption>
+    <p><b>Thông điệp</b> “Đứng vững giữa cuộc đời, nhưng không đánh mất sự mềm mại.”</p>
+    <p><b>Câu hỏi</b> “Tôi có đang thực sự cảm nhận cơ thể mình trong giây phút này không?”</p>
+    <p><b>Thực hành</b> “Đứng yên, cảm nhận hai bàn chân tiếp xúc với mặt đất, nhận biết hơi thở tự nhiên và quan sát thân thể mà không phán xét.”</p></figure>
+</div></section>
+
+<section class="muc as-muc" id="huong-dan"><div class="khung">
+  {tieu_muc('05', 'Hướng dẫn thực hành', 'Dành cho người mới bắt đầu', 'Đi chậm, vừa sức, lắng nghe cơ thể.', lop='chu-vua', sen=False)}
+  <ol class="as-chu-de">{''.join(f'<li><span>{i:02d}</span><b>{t}</b>{"<a href=" + chr(34) + goc + "phap-lanh/an-toan.html" + chr(34) + ">Xem trang An toàn thực hành →</a>" if i == 7 else AS_BS}</li>' for i, t in enumerate(AS_HUONG_DAN, 1))}</ol>
+  <h3 class="as-h3 giua">Bài thực hành mẫu</h3>
+  <ul class="as-bai-mau">{''.join(f'<li><b>{t}</b>{AS_BS}</li>' for t in AS_BAI_MAU)}</ul>
+  <p class="as-ghi giua">Các bài mẫu không tự ghép tư thế khó cho người cao tuổi hoặc người có bệnh lý. Người có bệnh lý, đang mang thai hay vừa phẫu thuật nên hỏi ý kiến thầy thuốc trước khi tập.</p>
+</div></section>
+
+<section class="muc as-muc" id="goc-nghien-cuu"><div class="khung as-hep">
+  {tieu_muc('06', 'Góc nghiên cứu', 'Dành cho huấn luyện viên và người đào tạo', lop='chu-vua', sen=False)}
+  <ul class="as-hlv">{''.join(f'<li>{t}{AS_BS}</li>' for t in AS_HLV)}</ul>
+  <p class="as-ghi">Tài liệu PDF chỉ mở tải khi đã biên tập xong và có quyền sử dụng phù hợp. Góc nghiên cứu là tài liệu học tập, không phải chứng chỉ hay công nhận của tổ chức nào.
+  Chương trình đào tạo có hệ thống: <a href="{goc}yoga-tri-lieu-100h.html">Huấn luyện viên Yoga trị liệu 100H</a>.</p>
+</div></section>
+
+<section class="muc as-ket" id="triet-ly"><div class="khung as-hep">
+  <p>Yoga không chỉ là khả năng thực hiện một tư thế đẹp.</p>
+  <p>Đó còn là hành trình học cách lắng nghe cơ thể, nhận biết hơi thở, quan sát tâm ý và sống có ý thức hơn trong từng hành động.</p>
+  <p>Khi thân được chăm sóc, tâm được an định và trí được sáng tỏ, mỗi ngày sống đều có thể trở thành một thực hành tỉnh thức.</p>
+  <p class="as-ket__ky"><b>ĐỨC NGHIÊM TRÍ</b><span>SỨC KHỎE TỈNH THỨC VIỆT</span></p>
+</div></section>
+<script src="{goc}assets/asana.js" defer></script>
+'''
+
+
+def as_trang(a):
+    goc = '../../'
+    n = a['serial_number']
+    ten = a.get('sanskrit_name') or f'Asana số {n:02d}'
+    pst = a.get('practice_steps') or {}
+    an = a.get('anatomy') or {}
+    bt_ = a.get('variations') or {}
+    qc = a.get('contemplation') or {}
+    nguon = a.get('references') or []
+
+    def dong(nhan, v):
+        return f'<div class="as-dl__d"><dt>{nhan}</dt><dd>{as_o(v, "span") if not isinstance(v, list) else as_o(v)}</dd></div>'
+
+    def phan(ma, chu, tieu, ruot):
+        return f'<section class="as-phan" id="{ma}"><h2><span>{chu}</span>{tieu}</h2>{ruot}</section>'
+
+    anh = (f'<img src="{a["image_url"]}" alt="{a.get("vietnamese_name", "")}" loading="lazy">'
+           if a.get('image_url') and a.get('image_status') == 'da-duyet' else '<p class="as-cho-anh">Đang nghiên cứu hình thái gốc</p>')
+    nhom = ''.join(f'<span class="as-nhom as-nhom--{k}">{AS_NHOM[k][0]}</span>' for k in [a.get('primary_category')] + a.get('secondary_categories', []) if k)
+    xem_thu = '<p class="as-xem-thu">BẢN XEM THỬ TRÊN MÁY · bản ghi nháp · không đưa lên web</p>' if AS_XEM_THU else ''
+    return f'''
+{xem_thu}
+<section class="muc as-dau"><div class="khung as-hep">
+  <p class="as-dau__so">Số {n:02d} / 84 · {as_nhan_tt(a)}</p>
+  <h1 class="as-dau__ten" id="h1-trang">{ten}</h1>
+  <p class="as-dau__vi">{a.get('vietnamese_name') or 'Tên tiếng Việt đang nghiên cứu'}</p>
+  <p class="as-dau__nhom">{nhom}</p>
+  <nav class="as-muc-luc" aria-label="Các phần của hồ sơ">{''.join(f'<a href="#phan-{c.lower()}">{c} · {t}</a>' for c, t, _ in AS_HO_SO)}</nav>
+</div></section>
+<div class="khung as-hep as-ho-so-than">
+{phan('phan-a', 'A', 'Nhận diện', '<dl class="as-dl">' + dong('Số thứ tự', f'{n:02d}') + dong('Tên Sanskrit', a.get('sanskrit_name')) + dong('Phiên âm', a.get('transliteration'))
+      + dong('Tên tiếng Việt', a.get('vietnamese_name')) + dong('Tên tiếng Anh', a.get('english_name')) + dong('Tên gọi khác', a.get('alternate_names'))
+      + dong('Tên ghi trong nguồn', a.get('source_name')) + dong('Nguồn tư liệu', a.get('source_text')) + dong('Mã tham chiếu', a.get('source_reference'))
+      + f'<div class="as-dl__d"><dt>Trạng thái</dt><dd>{as_nhan_tt(a)}</dd></div></dl>')}
+{phan('phan-b', 'B', 'Hình ảnh', f'<div class="as-anh">{anh}</div><p class="as-ghi">Không dùng hình AI để giả làm minh họa bản thảo cổ. Chưa xác minh hình thái lịch sử thì không tự dựng tư thế.</p>')}
+{phan('phan-c', 'C', 'Nguồn gốc', '<dl class="as-dl">' + dong('Tư liệu', a.get('source_text')) + dong('Mô tả trong tài liệu', a.get('historical_description'))
+      + dong('Bản dịch hoặc diễn giải', a.get('historical_translation')) + dong('Dị bản tên gọi', a.get('alternate_names')) + '</dl>'
+      + ('<h3 class="as-h3">Tài liệu tham khảo</h3><ul>' + ''.join(f"<li>{r.get('title', '')}{', ' + r['author'] if r.get('author') else ''}{', ' + str(r['year']) if r.get('year') else ''}</li>" for r in nguon) + '</ul>' if nguon else ''))}
+{phan('phan-d', 'D', 'Phân tích giải phẫu', '<dl class="as-dl">' + dong('Khớp tham gia', an.get('joints')) + dong('Nhóm cơ hoạt động', an.get('active_muscles'))
+      + dong('Nhóm cơ được kéo giãn', an.get('stretched_muscles')) + dong('Trục vận động', an.get('axis')) + dong('Mức độ chịu tải', an.get('load'))
+      + dong('Giữ thăng bằng', an.get('balance')) + dong('Yếu tố cần kiểm soát', an.get('control_points')) + '</dl>')}
+{phan('phan-e', 'E', 'Ứng dụng Thân – Tâm – Trí', '<div class="as-ba as-ba--nho">' + ''.join(
+      f'<div class="as-ba__the as-ba__the--{k}"><p class="as-ba__chu">{AS_NHOM[k][0]}</p>{as_o(a.get(f))}</div>'
+      for k, f in (('than', 'body_objectives'), ('tam', 'mind_objectives'), ('tri', 'intellect_objectives'))) + '</div><p class="as-ghi">Không gán công dụng chữa bệnh khi chưa có nghiên cứu đáng tin cậy.</p>')}
+{phan('phan-f', 'F', 'Hướng dẫn thực hành', '<dl class="as-dl">' + dong('Chuẩn bị', pst.get('preparation')) + dong('Đi vào tư thế', pst.get('enter'))
+      + dong('Duy trì', pst.get('hold')) + dong('Thoát tư thế', pst.get('exit')) + dong('Hơi thở', a.get('breathing_guidance'))
+      + dong('Thời lượng gợi ý', pst.get('duration')) + dong('Sai lệch thường gặp', pst.get('common_errors')) + dong('Cách điều chỉnh', pst.get('adjustments')) + '</dl>')}
+{phan('phan-g', 'G', 'Biến thể', '<dl class="as-dl">' + dong('Phiên bản dễ', bt_.get('de')) + dong('Có dụng cụ hỗ trợ', bt_.get('dung_cu'))
+      + dong('Tiêu chuẩn', bt_.get('tieu_chuan')) + dong('Nâng cao', bt_.get('nang_cao')) + '</dl>')}
+{phan('phan-h', 'H', 'An toàn', '<dl class="as-dl">' + dong('Đối tượng phù hợp', a.get('suitable_for')) + dong('Chống chỉ định', a.get('contraindications'))
+      + dong('Thận trọng', a.get('precautions')) + dong('Cần chuyên gia đánh giá', a.get('needs_assessment')) + dong('Dừng ngay khi', a.get('stop_when')) + '</dl>'
+      + f'<p class="as-ghi">Nội dung giáo dục sức khỏe, không thay thế chẩn đoán và điều trị y khoa. Xem thêm <a href="{goc}phap-lanh/an-toan.html">An toàn thực hành</a>.</p>')}
+{phan('phan-i', 'I', 'Pháp lành – Quán chiếu', '<dl class="as-dl">' + dong('Thông điệp', qc.get('message')) + dong('Câu hỏi tự quan sát', qc.get('question')) + dong('Thực hành tỉnh thức', qc.get('practice')) + '</dl>')}
+{phan('phan-j', 'J', 'Ghi nhận của tôi', f"""<div class="as-ghi-nhan" data-asana="{a['id']}">
+    <label><input type="checkbox" data-k="xem"> Đã xem hướng dẫn</label>
+    <label><input type="checkbox" data-k="tap"> Đã thực hành</label>
+    <label class="as-ghi-nhan__o">Ngày thực hành gần nhất <input type="date" data-k="ngay"></label>
+    <label class="as-ghi-nhan__o">Ghi chú cá nhân <textarea rows="3" data-k="ghi" maxlength="1000"></textarea></label>
+    <p class="as-ghi">Chỉ lưu trên máy của bạn, không cần đăng nhập, không gửi đi đâu.</p></div>""")}
+<p class="as-ve"><a class="nut vien" href="{goc}phap-lanh/84-asana.html#thu-vien-asana">← Về thư viện 84 Asana</a></p>
+</div>
+<script src="{goc}assets/asana.js" defer></script>
+'''
+
+
+AS_PAGES = [('phap-lanh/84-asana.html', '84 Asana Yoga Cổ Điển | Sức Khỏe Tỉnh Thức – Đức Nghiêm Trí',
+             'Khám phá thư viện 84 Asana Yoga cổ điển, tìm hiểu nguồn gốc, cách thực hành và ứng dụng chăm sóc Thân – Tâm – Trí cùng Đức Nghiêm Trí.',
+             as_tong_quan(), '../')] + [
+    (as_khoa(a), f"{a.get('sanskrit_name') or 'Asana số %02d' % a['serial_number']} · 84 Asana Yoga · Đức Nghiêm Trí",
+     f"Hồ sơ tư thế số {a['serial_number']} trong thư viện 84 Asana Yoga cổ điển (Jogapradīpikā): nhận diện, nguồn gốc, thực hành, an toàn và quán chiếu Thân – Tâm – Trí.",
+     as_trang(a), '../../') for a in AS_HIEN]
+
+
 PAGES = [
     (CC_TEN, CC_TIEU_DE, CC_MO_TA, cau_chuyen, ''),
     (HT_TEN, 'Hơi thở tỉnh thức · Thở chánh niệm 1 phút · Đức Nghiêm Trí', 'Hơi thở tỉnh thức: ba bước Nhận biết, Quan sát, Hiện diện, bài thực hành 1–3 phút, lưu ý an toàn và cùng thở 1 phút.', hoi_tho_trang, ''),
@@ -6322,7 +6637,7 @@ PAGES = [
     ('quan-tri.html', 'Quản trị · Đức Nghiêm Trí', 'Trang quản trị chung của web: Cộng đồng, Pháp Lành.', quan_tri, ''),
     ('dang-ky.html', 'Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Đăng ký thành viên Học viện Sức khỏe Tỉnh thức của Nguyễn Quý Nhơn (Đức Nghiêm Trí): cùng học Yoga trị liệu, dưỡng sinh, thiền và hơi thở, tự chăm sóc sức khỏe tại nhà.', dang_ky, ''),
     ('bai-viet/tho-4-6.html', 'Thở 4–6: một phút trở về · Đức Nghiêm Trí', 'Cách thở 4–6 đơn giản giúp thân và tâm dịu lại trong một phút.', bai_mau, '../'),
-] + LN_PAGES
+] + LN_PAGES + AS_PAGES
 PAGES = [(t, TIEU_DE_V2.get(t, td), mt, than, goc) for t, td, mt, than, goc in PAGES if t not in BO_TRANG_V2]  # Cấu trúc V2
 
 def file_ra(d):
@@ -6381,3 +6696,12 @@ if __name__ == '__main__':
         + ''.join(f"  <url><loc>{WEB}/{DUONG[t]}</loc></url>\n" for t in ds) + '</urlset>\n', encoding='utf-8')
     (SITE / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /quan-tri\nDisallow: /api/\nSitemap: {WEB}/sitemap.xml\n', encoding='utf-8')
     print('đã tạo tim-kiem/chi-muc.json, _redirects, sitemap.xml, robots.txt')
+    # 84 Asana: bảng xuất dữ liệu (mở bằng Excel/Google Sheets) để Thầy rà soát, không đưa lên web
+    import csv as _csv
+    with open(AS_DIR / 'xuat-84-asana.csv', 'w', encoding='utf-8-sig', newline='') as _f:
+        _w = _csv.writer(_f)
+        _cot = ['serial_number', 'id', 'slug', 'sanskrit_name', 'source_name', 'transliteration', 'vietnamese_name', 'english_name', 'source_reference',
+                'primary_category', 'secondary_categories', 'posture_types', 'difficulty_level', 'image_status', 'research_status', 'publication_status', 'research_notes']
+        _w.writerow(_cot)
+        for _a in AS_DS:
+            _w.writerow([', '.join(_a.get(c) or []) if isinstance(_a.get(c), list) else _a.get(c, '') for c in _cot])
