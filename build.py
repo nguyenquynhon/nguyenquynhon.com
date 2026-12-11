@@ -656,9 +656,9 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
       <span><b>Đức Nghiêm Trí</b></span>
     </a>'''}
     <nav aria-label="Menu chính" class="phai">
-      <ul class="menu">{menu}<li class="menu__phu"><a href="{goc}tim-kiem.html">Tìm kiếm</a></li><li class="menu__dn"><a href="{goc}dat-lich.html">Đặt lịch chăm sóc</a></li></ul>
+      <ul class="menu">{menu}<li class="menu__phu"><a href="{goc}tim-kiem.html">Tìm kiếm</a></li><li class="menu__dn"><a href="{goc}dat-lich.html">Đặt lịch sức khỏe</a></li></ul>
       <a class="nut-tron nut-tien" href="{goc}tim-kiem.html" aria-label="Tìm kiếm" title="Tìm kiếm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
-      <a class="nut-cong-dong" href="{goc}dat-lich.html" title="Đặt lịch chăm sóc sức khỏe">Đặt lịch</a>
+      <a class="nut-cong-dong" href="{goc}dat-lich.html" title="Đặt lịch sức khỏe">Đặt lịch</a>
       <button class="nut-tron nut-am" type="button" aria-pressed="false" aria-label="Bật âm thanh nền" data-am="{goc}assets/am-thanh/nen.mp3">{KHOA_SOL}</button>
       <button class="nut-tron nut-menu" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </nav>
@@ -1315,7 +1315,7 @@ CANH = [
     ('Tâm tỉnh thức', 'Trụ cột 1', 'thien-ao-nau.jpg', 'Quan sát bản thân, thực hành chánh niệm, nuôi dưỡng sự an ổn bên trong. Sống có nhận thức và trách nhiệm.', 'tinh-thuc/triet-ly.html#tam', 'Tìm hiểu →'),
     ('Vận động dưỡng sinh', 'Trụ cột 2', 'bang-day.jpg', 'Yoga trị liệu, khí công, điều hòa hơi thở. Vận động vừa sức để thân thể mềm mại và linh hoạt.', 'thuc-hanh.html', 'Xem lớp thực hành →'),
     ('Ăn uống cân bằng', 'Trụ cột 3', 'ban-tay.jpg', 'Ăn thuận tự nhiên, hiểu âm dương trong thực phẩm, xây thói quen ăn uống hợp với thể trạng mình.', 'tinh-thuc/triet-ly.html', 'Tìm hiểu thêm →'),
-    ('Trị liệu YHCT', 'Trụ cột 4', 'cham-soc-vai.jpg', 'Xoa bóp, bấm huyệt, châm cứu trong phạm vi chuyên môn, tác động cột sống, massage trị liệu.', 'dat-lich.html', 'Đặt lịch chăm sóc →'),
+    ('Trị liệu YHCT', 'Trụ cột 4', 'cham-soc-vai.jpg', 'Xoa bóp, bấm huyệt, châm cứu trong phạm vi chuyên môn, tác động cột sống, massage trị liệu.', 'dat-lich.html', 'Đặt lịch sức khỏe →'),
     ('108 Pháp Lành', 'Sắp ra mắt', 'nguyen-cau.jpg', 'Một trăm lẻ tám pháp nhỏ để tự chăm sóc thân và tâm mỗi ngày. Đang được biên soạn và duyệt từng pháp.', 'phap-lanh.html', 'Xem Thế giới Pháp Lành →'),
 ]
 VI_TRI = [(50, 19), (76.8, 34.5), (76.8, 65.5), (50, 81), (23.2, 65.5), (23.2, 34.5)]
@@ -2244,7 +2244,7 @@ def chuong_dau(so, nhan, ten, dan, phu, goc=''):
     return f'''<section class="chuong chuong--dau" aria-labelledby="h1-trang" data-chuong>
   <div class="chuong__dau">
     <span class="chuong__hoa" aria-hidden="true"><i></i><b></b><img src="{goc}assets/hoi-tho-tinh-thuc-96.png" alt="" width="34" height="34"><b></b><i></i></span>
-    <p class="chuong__dan">{dan}</p>
+    {f'<p class="chuong__dan">{dan}</p>' if dan else ''}
   </div>
   <div class="chuong__giua">
     <p class="so-muc"><b>{so}</b><i></i>{nhan}</p>
@@ -2675,16 +2675,102 @@ cham_soc = f'''
 {chuong_dau('·', 'Không gian · Chăm sóc sức khỏe', 'Chăm sóc sức khỏe', 'Lắng nghe trước, rồi mới chọn cách chăm sóc phù hợp.', 'Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi, những phương pháp tôi sử dụng và nền tảng chuyên môn.')}
 {CHAM_SOC_KHOI}
 <section class="muc"><div class="khung"><div class="luoi luoi-2">
-  <a class="buoc-tiep hien-dan" href="dat-lich.html"><small>Phòng chăm sóc sức khỏe · Quảng Ngãi</small><b>Đặt lịch chăm sóc →</b><span>Hỏi giờ hẹn và chi phí qua Zalo trước khi đến.</span></a>
+  <a class="buoc-tiep hien-dan" href="dat-lich.html"><small>Phòng chăm sóc sức khỏe · Quảng Ngãi</small><b>Đặt lịch sức khỏe →</b><span>Hỏi giờ hẹn và chi phí qua Zalo trước khi đến.</span></a>
   <a class="buoc-tiep hien-dan" href="tinh-thuc/mot-ngay.html"><small>Không gian</small><b>Tự chăm sóc tại nhà →</b><span>Những việc nhỏ buổi sáng, trưa, tối bạn tự làm được.</span></a>
 </div></div></section>
 '''
 
+# ================= MODULE ĐẶT LỊCH SỨC KHỎE (Thầy gửi đặc tả 11/12/2026) =================
+# Một kênh duy nhất: Zalo. Form 6 bước A–E + Xem lại. Bấm "GỬI ĐĂNG KÝ QUA ZALO": kiểm tra ô bắt buộc,
+# soạn tin nhắn theo mẫu của Thầy, chép vào bộ nhớ tạm, mở Zalo. Web KHÔNG lưu dữ liệu (không máy chủ,
+# không localStorage, không công cụ phân tích). Đường dẫn Zalo đặt riêng ở site/assets/dat-lich-cau-hinh.json
+# (sửa file này là đổi, không cần sửa mã). Mã chạy: site/assets/dat-lich.js. CSS: khối .dl cuối style.css.
+DL_NHU_CAU = ['Đau cổ vai gáy', 'Đau lưng, cột sống, thần kinh tọa', 'Đau nhức cơ xương khớp', 'Mất ngủ, căng thẳng, mệt mỏi',
+              'Rối loạn tiêu hóa', 'Phục hồi vận động', 'Chăm sóc sức khỏe tổng thể', 'Dưỡng sinh, phòng bệnh', 'Khác']
+DL_PHUONG_PHAP = ['Xoa bóp, massage trị liệu', 'Bấm huyệt YHCT', 'Yoga trị liệu', 'Dưỡng sinh và điều hòa hơi thở',
+                  'Chăm sóc sức khỏe thuận tự nhiên', 'Tư vấn chế độ ăn uống và sinh hoạt', 'Chưa rõ phương pháp, mong muốn được tư vấn']
+DL_BAO_LAU = ['Dưới 1 tuần', '1–4 tuần', '1–6 tháng', 'Trên 6 tháng', 'Không nhớ rõ']
+DL_GIO = ['Sáng', 'Chiều', 'Tối', 'Giờ nào cũng được']
+DL_HINH_THUC = ['Trực tiếp tại phòng', 'Trực tuyến', 'Cần tư vấn thêm']
+DL_CAP_CUU = ('<div class="dl-cap-cuu" role="note"><b>Khi có dấu hiệu nguy hiểm, đừng chờ đặt lịch</b>'
+              '<p>Đau ngực, khó thở, yếu hoặc tê nửa người, méo miệng, nói khó, ngất, sốt cao co giật, chấn thương nặng, đau bụng dữ dội: '
+              'xin gọi ngay <a href="tel:115">115</a> hoặc đến cơ sở y tế gần nhất.</p></div>')
+DL_BUOC = ['Thông tin', 'Nhu cầu', 'Tiền sử', 'Mong muốn', 'Lịch hẹn', 'Xem lại']
+
+
+def _dl_chon(ten, ds, kieu='checkbox'):
+    return '<div class="chips dl-chon">' + ''.join(f'<label class="chip"><input type="{kieu}" name="{ten}" value="{v}"><span>{v}</span></label>' for v in ds) + '</div>'
+
+
+def _dl_o(nhan, ruot, phu='', lop=''):
+    return f'<label class="dl-o{(" " + lop) if lop else ""}"><span class="dl-o__nhan">{nhan}{f" <small>{phu}</small>" if phu else ""}</span>{ruot}</label>'
+
+
+def _dl_nhom(nhan, ruot, phu=''):
+    return f'<fieldset class="dl-nhom"><legend class="dl-o__nhan">{nhan}{f" <small>{phu}</small>" if phu else ""}</legend>{ruot}</fieldset>'
+
+
+def _dl_trang(so, ten, dan, ruot, bo_qua=False):
+    return (f'<section class="dl-buoc" data-buoc="{so}" aria-labelledby="dl-b{so}">'
+            f'<h2 class="dl-buoc__ten" id="dl-b{so}" tabindex="-1"><b>{"ABCDE✓"[so - 1]}</b>{ten}</h2><p class="dl-buoc__dan">{dan}</p>{ruot}'
+            f'{"<p class=dl-bo-qua><button type=button class=nut-chu data-dl-toi>Không có hoặc không nhớ · bỏ qua bước này →</button></p>" if bo_qua else ""}</section>')
+
+
+_DL_NGAY = '<select name="sinh_ngay" aria-label="Ngày sinh"><option value="">Ngày</option>' + ''.join(f'<option>{i:02d}</option>' for i in range(1, 32)) + '</select>'
+_DL_THANG = '<select name="sinh_thang" aria-label="Tháng sinh"><option value="">Tháng</option>' + ''.join(f'<option>{i:02d}</option>' for i in range(1, 13)) + '</select>'
+_DL_NAM = '<select name="sinh_nam" aria-label="Năm sinh"><option value="">Năm</option>' + ''.join(f'<option>{i}</option>' for i in range(2026, 1919, -1)) + '</select>'
+
+DL_FORM = f'''<form class="dl-form the hien-dan" data-dat-lich novalidate>
+  <div class="dl-tien" aria-hidden="true"><ol>{''.join(f'<li data-dl-moc="{i}"><b>{i}</b><span>{t}</span></li>' for i, t in enumerate(DL_BUOC, 1))}</ol><div class="dl-tien__thanh"><i data-dl-thanh></i></div></div>
+  <p class="dl-tien__chu" data-dl-chu aria-live="polite">Bước 1 / 6</p>
+  {_dl_trang(1, 'Thông tin cá nhân', 'Chỉ họ tên và số điện thoại là bắt buộc.',
+             _dl_o('Họ và tên <em>*</em>', '<input name="ho_ten" required autocomplete="name" maxlength="80">')
+             + _dl_o('Số điện thoại (Zalo) <em>*</em>', '<input name="dien_thoai" type="tel" required autocomplete="tel" inputmode="tel" maxlength="15" pattern="(\\+?84|0)[0-9 .]{{8,12}}">', 'để Quý Nhơn nhắn lại')
+             + _dl_nhom('Ngày tháng năm sinh', f'<div class="dl-ba">{_DL_NGAY}{_DL_THANG}{_DL_NAM}</div>')
+             + _dl_nhom('Giới tính', _dl_chon('gioi_tinh', ['Nam', 'Nữ', 'Không muốn nêu'], 'radio'))
+             + _dl_o('Địa chỉ hiện tại', '<input name="dia_chi" autocomplete="street-address" maxlength="160" placeholder="Phường/xã, tỉnh/thành">'))}
+  {_dl_trang(2, 'Nhu cầu chăm sóc', 'Chọn một hoặc nhiều điều bạn đang cần.',
+             _dl_nhom('Bạn cần chăm sóc điều gì?', _dl_chon('nhu_cau', DL_NHU_CAU))
+             + _dl_o('Mô tả tình trạng sức khỏe hiện tại', '<textarea name="mo_ta" rows="4" maxlength="800" placeholder="Ví dụ: mỏi cổ vai gáy khi ngồi máy tính lâu, tê tay phải về đêm…"></textarea>')
+             + DL_CAP_CUU)}
+  {_dl_trang(3, 'Tiền sử sức khỏe', 'Mục nào không có hoặc không nhớ, bạn cứ để trống.',
+             _dl_nhom('Tình trạng xuất hiện bao lâu?', _dl_chon('bao_lau', DL_BAO_LAU, 'radio'))
+             + _dl_o('Bệnh lý đã được chẩn đoán', '<input name="chan_doan" maxlength="200" placeholder="Nếu có">')
+             + '<div class="dl-hai">' + _dl_o('Đã từng điều trị ở đâu', '<input name="noi_dieu_tri" maxlength="160">')
+             + _dl_o('Phương pháp đã điều trị', '<input name="pp_dieu_tri" maxlength="160">') + '</div>'
+             + _dl_nhom('Hiện có dùng thuốc hoặc đang điều trị y tế không?', _dl_chon('dung_thuoc', ['Không', 'Có', 'Không rõ'], 'radio')
+                        + '<input class="dl-them" name="thuoc" maxlength="200" placeholder="Nếu có: tên thuốc hoặc nơi đang điều trị" data-dl-hien="dung_thuoc=Có" hidden>')
+             + _dl_o('Thông tin bổ sung', '<textarea name="bo_sung" rows="3" maxlength="500" placeholder="Ví dụ: đang mang thai, huyết áp, tim mạch, vừa chấn thương…"></textarea>'), bo_qua=True)}
+  {_dl_trang(4, 'Mong muốn chăm sóc', 'Chưa rõ thì chọn ô cuối, Quý Nhơn sẽ tư vấn.',
+             _dl_nhom('Phương pháp bạn mong muốn', _dl_chon('phuong_phap', DL_PHUONG_PHAP))
+             + _dl_o('Mong muốn và kỳ vọng của bạn', '<textarea name="ky_vong" rows="3" maxlength="500" placeholder="Ví dụ: ngủ sâu hơn, bớt đau lưng để đi bộ được…"></textarea>'))}
+  {_dl_trang(5, 'Đăng ký lịch', 'Đây là lịch mong muốn. Quý Nhơn sẽ nhắn lại để chốt giờ.',
+             _dl_o('Ngày mong muốn', '<input type="date" name="ngay" data-dl-ngay>')
+             + _dl_nhom('Khung giờ mong muốn', _dl_chon('khung_gio', DL_GIO, 'radio'))
+             + _dl_nhom('Hình thức chăm sóc', _dl_chon('hinh_thuc', DL_HINH_THUC, 'radio')))}
+  {_dl_trang(6, 'Xem lại và gửi qua Zalo', 'Đọc lại nội dung. Muốn sửa, bấm vào tên bước ở trên hoặc nút Quay lại.',
+             '<div class="dl-xem"><pre data-dl-xem></pre></div>'
+             '<label class="dl-dong-y"><input type="checkbox" name="dong_y" required><span>Tôi đồng ý gửi các thông tin trên, gồm thông tin sức khỏe, cho Quý Nhơn qua Zalo để được tư vấn và sắp xếp lịch chăm sóc. <em>*</em></span></label>'
+             '<p class="dl-luu">Website không lưu thông tin của bạn. Nội dung chỉ đi qua Zalo giữa bạn và Quý Nhơn. Đây là đăng ký nhu cầu chăm sóc, không thay thế chẩn đoán và điều trị y khoa.</p>'
+             '<button class="nut dl-gui" type="submit"><span class="dl-zalo" aria-hidden="true">Zalo</span>GỬI ĐĂNG KÝ QUA ZALO</button>'
+             '<div class="dl-sau" data-dl-sau hidden role="status" tabindex="-1"></div>')}
+  <div class="dl-dieu-huong"><button type="button" class="nut vien" data-dl-lui>← Quay lại</button><button type="button" class="nut" data-dl-toi>Tiếp tục →</button></div>
+  <p class="dl-loi" data-dl-loi role="alert" hidden></p>
+</form>
+<noscript><p class="dl-luu">Trình duyệt đang tắt JavaScript. Xin nhắn Zalo trực tiếp: <a href="{ZALO}">0915.472.315</a>.</p></noscript>'''
+
 dat_lich = f'''
-{chuong_dau('·', 'Đặt lịch', 'Đặt lịch chăm sóc', 'Lắng nghe trước, rồi mới chọn cách chăm sóc phù hợp.', 'Phòng chăm sóc sức khỏe 5/5/3 Lê Lợi, Quảng Ngãi. Đặt lịch qua Zalo hoặc điện thoại.')}
-{DAT_LICH_KHOI}
-<section class="muc"><div class="khung tt-doc hien-dan"><div class="tt-an-toan"><b>Trước khi đến</b><p>Tôi không hứa chữa khỏi mọi bệnh. Với những bệnh cần can thiệp y khoa, tôi luôn khuyên bạn gặp bác sĩ chuyên khoa. Nếu bạn đang mang thai, có bệnh tim mạch, huyết áp hay vừa chấn thương, xin báo trước để tôi cân nhắc cách chăm sóc an toàn.</p></div>
-<p class="mo" style="margin-top:22px">Muốn biết các cách chăm sóc, mời bạn xem trang <a href="cham-soc.html">Chăm sóc sức khỏe</a>.</p></div></section>
+{chuong_dau('·', 'Đặt lịch', 'Đặt lịch sức khỏe', '', 'Sáu bước ngắn, gửi qua Zalo. Quý Nhơn nhắn lại để xác nhận lịch hẹn.')}
+<section class="muc dl" id="dat-lich"><div class="khung dl__luoi">
+  {DL_FORM}
+  <aside class="dl__ben hien-dan">
+    <p class="so-muc"><b>·</b><i></i>Phòng chăm sóc sức khỏe</p>
+    <ul class="ds"><li>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi</li><li>Zalo: 0915.472.315</li><li>Lịch hẹn chỉ chính thức khi Quý Nhơn nhắn xác nhận</li></ul>
+    <iframe class="ban-do" title="Bản đồ đến phòng chăm sóc sức khỏe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=5%2F5%2F3%20L%C3%AA%20L%E1%BB%A3i%2C%20Qu%E1%BA%A3ng%20Ng%C3%A3i&output=embed"></iframe>
+    <div class="tt-an-toan"><b>Trước khi đến</b><p>Tôi không hứa chữa khỏi mọi bệnh. Với những bệnh cần can thiệp y khoa, tôi luôn khuyên bạn gặp bác sĩ chuyên khoa. Nếu bạn đang mang thai, có bệnh tim mạch, huyết áp hay vừa chấn thương, xin báo trước để tôi cân nhắc cách chăm sóc an toàn.</p></div>
+  </aside>
+</div></section>
+<script src="assets/dat-lich.js" defer></script>
 '''
 
 # ================= NHÂN Y ĐẠO (Thầy giao 04/12/2026: đổi tên trang Y Đạo thành Nhân Y Đạo) =================
@@ -3097,7 +3183,7 @@ sk_cham_soc = f'''
 {sk_cho('da-thong-kinh-lac', '01', 'Đả thông kinh lạc')}
 {sk_cho('xoa-bop-bam-huyet', '02', 'Xoa bóp bấm huyệt', DICH_VU[0][1])}
 <section class="muc"><div class="khung"><div class="luoi luoi-2">
-  <a class="buoc-tiep hien-dan" href="dat-lich.html"><small>Phòng chăm sóc sức khỏe · Quảng Ngãi</small><b>Đặt lịch chăm sóc →</b><span>Hỏi giờ hẹn và chi phí qua Zalo trước khi đến.</span></a>
+  <a class="buoc-tiep hien-dan" href="dat-lich.html"><small>Phòng chăm sóc sức khỏe · Quảng Ngãi</small><b>Đặt lịch sức khỏe →</b><span>Hỏi giờ hẹn và chi phí qua Zalo trước khi đến.</span></a>
   <a class="buoc-tiep hien-dan" href="cham-soc.html"><small>Dịch vụ</small><b>Các cách chăm sóc khác →</b><span>Châm cứu, tác động cột sống, massage, Yoga trị liệu, hướng dẫn lối sống.</span></a>
 </div></div></section>
 {SK_AN_TOAN}
@@ -5939,7 +6025,7 @@ PAGES = [
     (YT_TEN, 'Huấn luyện viên Yoga trị liệu 100H · Tích hợp Y học cổ truyền và Y học tự nhiên · Học viện Sức khỏe Tỉnh thức', 'Chương trình đào tạo Huấn luyện viên Yoga trị liệu 100 giờ dành cho người đã tốt nghiệp HLV Yoga 200H: Yoga trị liệu, Y học cổ truyền ứng dụng, Naturopathy, giải phẫu chức năng. Khóa K1 khai giảng 16/07/2026 tại Đà Nẵng.', yoga_tri_lieu, ''),
     ('cham-soc.html', 'Chăm sóc sức khỏe · Xoa bóp bấm huyệt, Yoga trị liệu tại Quảng Ngãi · Đức Nghiêm Trí', 'Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi: xoa bóp bấm huyệt, châm cứu, tác động cột sống, massage trị liệu, Yoga trị liệu, hướng dẫn lối sống. Phương pháp và nền tảng chuyên môn của Nguyễn Quý Nhơn.', cham_soc, ''),
     ('chung-nhan.html', 'Bằng cấp và chứng nhận của Nguyễn Quý Nhơn · Y sỹ Y học cổ truyền · Đức Nghiêm Trí', 'Giấy phép hành nghề Y học cổ truyền số 802/QNG-GPHN, chứng chỉ Tác động cột sống, chứng nhận Yoga, Naturopathy, Kinesiology, Ayurveda và bằng kỹ sư của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', chung_nhan, ''),
-    ('dat-lich.html', 'Đặt lịch chăm sóc · Đức Nghiêm Trí', 'Đặt lịch chăm sóc sức khỏe tại 5/5/3 Lê Lợi, Quảng Ngãi qua Zalo hoặc điện thoại 0915.472.315.', dat_lich, ''),
+    ('dat-lich.html', 'Đặt lịch sức khỏe · Đức Nghiêm Trí', 'Đặt lịch chăm sóc sức khỏe tại 5/5/3 Lê Lợi, Quảng Ngãi: sáu bước ngắn, gửi qua Zalo 0915.472.315, Quý Nhơn nhắn lại xác nhận.', dat_lich, ''),
     ('tim-kiem.html', 'Tìm kiếm · Đức Nghiêm Trí', 'Tìm bài viết, thực hành, chương trình và hoạt động trên web Đức Nghiêm Trí.', tim_kiem, ''),
     ('dong-hanh.html', 'Cộng đồng · Hoạt động của Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Thông báo, hoạt động sắp diễn ra và nhật ký học tập, giao lưu, tu tập, ngoại khóa, thiện nguyện, hành pháp của Quý Nhơn và học viên.', dong_hanh, ''),
     ('cd-nhat-ky.html', 'Nhật ký hoạt động · Cộng đồng · Đức Nghiêm Trí', 'Nhật ký học tập, tu tập, thiện nguyện và phụng sự Tam Bảo của Quý Nhơn và học viên.', cd_nhat_ky, ''),

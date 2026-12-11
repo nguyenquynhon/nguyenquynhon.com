@@ -871,3 +871,4 @@ document.querySelectorAll('.hat-nav').forEach((nav) => {
     if (a) { const img = the.querySelector('.tin-moi__anh'); img.innerHTML = ''; const i = new Image(); i.alt = ''; i.loading = 'lazy'; i.src = a.startsWith('/') ? a : '/api/cong-dong/anh/' + a; img.append(i); }
   }).catch(() => {});
 }
+
