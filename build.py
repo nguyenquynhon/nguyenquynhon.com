@@ -612,6 +612,8 @@ GIU_ANH_THAY = {'thuc-hanh.html', 'yoga-tri-lieu-100h.html', 'xoa-bop-bam-huyet.
 
 def trang(*a, **k):
     html = _trang(*a, **k)
+    if '<!--TIN_MOI-->' in html:
+        html = html.replace('<!--TIN_MOI-->', doi_link(tin_moi(), a[0]))
     return html if a[0] in GIU_ANH_THAY else an_anh_thay(html)
 
 
@@ -1437,6 +1439,17 @@ def _sp_luu_y(phan, so):
     return f'<section class="sp-bai__phan sp-bai__phan--than-trong"><h4>{t}</h4>{n}</section>'
 
 
+# SỔ ĐĂNG cho khối "Thông tin mới" trang chủ (Thầy 11/12/2026: tự động lấy bài/mục mới nhất của Sức khỏe, Học viện, Cộng đồng).
+# Mỗi khi thêm bài/mục mới ở Sức khỏe hoặc Học viện, gọi dang(...) ngay dưới phần nội dung đó với ngày đăng.
+# Trang chủ tự chọn mục mới nhất mỗi khu (ngày lớn nhất; cùng ngày thì mục ghi sau). Cộng đồng do main.js lấy từ /api/cong-dong/bai.
+MOI = []
+
+
+def dang(khu, ngay, ten, mo, href, webp, jpg):
+    """ngay dạng 'YYYY-MM-DD'; webp, jpg = đường dẫn ảnh dưới assets/img/ (ảnh không thấy mặt người)."""
+    MOI.append((khu, ngay, len(MOI), ten, mo, href, webp, jpg))
+
+
 # Sản phẩm GỌN (Thầy 11/12/2026): ngoài chỉ hiện ảnh, tên, giá, MỘT đoạn ngắn công dụng + nút mua;
 # thông tin, thành phần, cách dùng, lưu ý và toàn văn nằm trong "Xem chi tiết sản phẩm" để khách tự mở.
 def sp_gon(ma, lop, anh, so, ten, nghieng, mo_ta, gia, gia_ghi, chi_tiet, ky='', nhan='Sản phẩm', mua='', luu='Trước khi dùng, mời bạn đọc phần lưu ý trong chi tiết sản phẩm.', nut_ct='Xem chi tiết sản phẩm', the=''):
@@ -1484,6 +1497,7 @@ SP_RUOU = sp_gon('ruou-xoa-bop', '', '''<figure class="sp-bai__anh"><picture>
     <p>Với định hướng chăm sóc cơ thể thuận tự nhiên, Cốt Lạc Dưỡng Sinh hướng đến việc hỗ trợ thư giãn thông qua sự kết hợp giữa chế phẩm xoa bóp thảo dược và phương pháp tác động bằng đôi bàn tay.</p>''' + _sp_toan([x for x in CL_PHAN if not x[0].startswith('5.')]),
     '<p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</span></p>'
     '<p class="sp-bai__cham">Chăm sóc cơ thể bằng sự hiểu biết. Nuôi dưỡng sức khỏe bằng sự điều độ. Trân trọng từng chuyển động trong hành trình sống khỏe thuận tự nhiên.</p>')
+dang('Sức khỏe', '2026-12-08', 'Cốt Lạc Dưỡng Sinh – Rượu xoa bóp thảo dược', 'Dùng ngoài da, kết hợp xoa bóp ở vùng hay căng mỏi. 108.000 đ/chai 100 ml.', 'sk-san-pham.html#ruou-xoa-bop', 'cot-lac-duong-sinh-800.webp', 'cot-lac-duong-sinh.jpg')
 
 
 # Đường mía thảo dược dưỡng sinh: bài + ảnh Thầy gửi 08/12/2026 (nguyên văn, chỉ sắp trình bày).
@@ -1554,6 +1568,7 @@ SP_DUONG_MIA = sp_gon('duong-mia', '', '''<figure class="sp-bai__anh"><picture>
     <p>Trong văn hóa ẩm thực phương Đông, mía và gừng là những nguyên liệu quen thuộc. Khi kết hợp cùng các thành phần thảo dược, chúng tạo nên một sản phẩm có hương vị riêng, gợi nhớ cách chế biến thực phẩm truyền thống.</p>
     <p>Tại Đức Nghiêm Trí, chúng tôi quan tâm không chỉ đến thành phần của một sản phẩm mà còn đến nguồn gốc, cách chế biến, chất lượng và sự phù hợp với người sử dụng.</p>''' + _sp_toan([x for x in DM_PHAN if not x[0].startswith('4.')]),
     '<p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</span></p>')
+dang('Sức khỏe', '2026-12-08', 'Đường mía thảo dược dưỡng sinh Nhà Trúc', 'Vị ngọt tự nhiên theo hướng thực dưỡng truyền thống. 185.000 đ/kg.', 'sk-duong-sinh.html#duong-mia', 'duong-mia-thao-duoc-800.webp', 'duong-mia-thao-duoc.jpg')
 
 
 # Siro Atiso đỏ dưỡng sinh Nhà Trúc: bài + poster Thầy gửi 11/12/2026 (nguyên văn, chỉ sắp trình bày).
@@ -1619,6 +1634,7 @@ SP_ATISO = sp_gon('atiso-do', 'sp-bai--doc', '''<figure class="sp-bai__anh"><pic
     <p>Qua quá trình chế biến tỉ mỉ, những nguyên liệu mộc mạc được kết hợp để tạo nên một sản phẩm siro có màu đỏ ruby tự nhiên, vị chua thanh đặc trưng của Atiso đỏ, hòa quyện cùng vị ngọt dịu của đường mía.</p>
     <p>Đây không đơn thuần là một thức uống giải khát, mà còn là một lựa chọn nhỏ trong lối sống hướng đến thực phẩm tự nhiên và sự chăm sóc sức khỏe có ý thức.</p>''' + _sp_toan([x for x in AT_PHAN if not x[0].startswith('5.')]),
     '<p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Sản phẩm dưỡng sinh trong hệ sinh thái Đức Nghiêm Trí.</span></p>')
+dang('Sức khỏe', '2026-12-11', 'Siro Atiso đỏ dưỡng sinh Nhà Trúc', 'Siro thủ công vị chua thanh, màu đỏ ruby tự nhiên. 550.000 đ/hũ 500 g.', 'sk-duong-sinh.html#atiso-do', 'siro-atiso-do-600.webp', 'siro-atiso-do.jpg')
 
 
 # Thanh lọc toàn diện: bài + poster Thầy gửi 11/12/2026 (nguyên văn, chỉ sắp trình bày). Poster có ảnh Thầy, Thầy tự gửi.
@@ -1721,6 +1737,7 @@ SP_THANH_LOC = sp_gon('toan-dien', 'sp-bai--poster goi goi--sau', '''<figure cla
     </div>''',
     luu='Lưu ý: nhịn ăn không bắt buộc với mọi người, chỉ áp dụng khi có chỉ định, sàng lọc chống chỉ định và theo dõi y tế. Không tự ý nhịn ăn kéo dài tại nhà. Người có bệnh mạn tính hoặc đang dùng thuốc cần được bác sĩ đánh giá trước.',
     nut_ct='Xem chi tiết chương trình')
+dang('Sức khỏe', '2026-12-11', 'Thanh lọc toàn diện', 'Gói chuyên sâu 7–30 ngày, lộ trình 3 giai đoạn, cá nhân hóa sau thăm khám.', 'sk-thai-doc.html#toan-dien', 'cong-kg/thai-doc.webp', 'cong-kg/thai-doc.jpg')
 
 # Gói 2 · Thanh lọc Gan – Đường ruột: bài + poster Thầy gửi 11/12/2026 (nguyên văn, chỉ sắp trình bày).
 # Ảnh gốc anh-goc/dich-vu/thanh-loc-gan-duong-ruot-goc-thay-gui.png (poster có ảnh Thầy, Thầy tự gửi).
@@ -1794,6 +1811,7 @@ SP_GAN_RUOT = sp_gon('gan-duong-ruot', 'sp-bai--poster goi goi--nhe', '''<figure
     </div>''',
     luu='Lưu ý: người mắc bệnh gan, thận, đường tiêu hóa, đái tháo đường, đang dùng thuốc hoặc thể trạng suy yếu cần được đánh giá y tế trước khi tham gia. Chương trình không thay thế chẩn đoán và điều trị bệnh.',
     nut_ct='Xem chi tiết chương trình')
+dang('Sức khỏe', '2026-12-11', 'Thanh lọc Gan – Đường ruột', 'Gói linh hoạt 1–14 ngày, không cần nghỉ làm. 3.000.000 – 5.000.000 đ.', 'sk-thai-doc.html#gan-duong-ruot', 'cong-kg/thai-doc.webp', 'cong-kg/thai-doc.jpg')
 
 
 # Bảng chọn gói đầu trang Thải độc: hai ô nhận diện, bấm xuống đúng gói.
@@ -1847,22 +1865,28 @@ def bia_tranh(anh, alt, h1, vung=(), them='', goc='', w=1199, h=1312, the='h1', 
 </section>'''
 
 
-# Thông tin mới trang chủ (Thầy 11/12/2026): mỗi khu một thẻ, bài/mục mới nhất. Có mục mới thì sửa dòng của khu đó.
-# (khu, ngày, tên, một dòng, liên kết, ảnh không đuôi dưới assets/img/ có .webp + .jpg)
-TIN_MOI = [('Sức khỏe', '11/12/2026', 'Hai gói thanh lọc mới', 'Thanh lọc toàn diện 7–30 ngày · Thanh lọc Gan – Đường ruột 1–14 ngày, không cần nghỉ làm.', 'sk-thai-doc.html', 'cong-kg/thai-doc'),
-           ('Học viện', '11/12/2026', 'Sách và tài liệu', 'Sách Âm dương Yoga trị liệu ứng dụng, giáo trình và tài liệu đồng hành cùng người học.', 'hv-sach.html', 'cong-kg/thu-vien'),
-           ('Cộng đồng', '', 'Nhật ký cộng đồng', 'Những buổi học, buổi tu tập và hoạt động phụng sự gần đây.', 'cd-nhat-ky.html', 'cong-kg/nhat-ky')]
+# Thông tin mới trang chủ (Thầy 11/12/2026): mỗi khu một thẻ, TỰ chọn mục mới nhất từ sổ MOI (dang(...)).
+# Trang chủ chỉ đặt chỗ <!--TIN_MOI-->; trang() điền vào lúc xuất trang, khi mọi mục đã đăng xong.
+TIN_CD = ('Cộng đồng', '', 'Nhật ký cộng đồng', 'Những buổi học, buổi tu tập và hoạt động phụng sự gần đây.', 'cd-nhat-ky.html', 'cong-kg/nhat-ky.webp', 'cong-kg/nhat-ky.jpg')
+
+
+def _ngay_vn(n):
+    return '/'.join(reversed(n.split('-'))) if n else ''
 
 
 def tin_moi():
     o = []
-    for khu, ngay, ten, mo, href, anh in TIN_MOI:
+    for khu in ('Sức khỏe', 'Học viện', 'Cộng đồng'):
+        ds = sorted((m for m in MOI if m[0] == khu), key=lambda m: (m[1], m[2]))
+        t = (khu, ds[-1][1], *ds[-1][3:]) if ds else (TIN_CD if khu == 'Cộng đồng' else None)
+        if not t:
+            continue
+        _, ngay, ten, mo, href, webp, jpg = t
         cd = ' data-tin-cd' if khu == 'Cộng đồng' else ''
         o.append(f'<li><a class="tin-moi__the hien-dan" href="{href}"{cd}>'
-                 f'<span class="tin-moi__anh"><picture><source type="image/webp" srcset="assets/img/{anh}.webp"><img src="assets/img/{anh}.jpg" alt="" loading="lazy"></picture></span>'
-                 f'<span class="tin-moi__chu"><small><b>{khu}</b>{" · " + ngay if ngay else ""}</small><strong>{ten}</strong><span>{mo}</span><em>Xem →</em></span></a></li>')
+                 f'<span class="tin-moi__anh"><picture><source type="image/webp" srcset="assets/img/{webp}"><img src="assets/img/{jpg}" alt="" loading="lazy"></picture></span>'
+                 f'<span class="tin-moi__chu"><small><b>{khu}</b>{" · " + _ngay_vn(ngay) if ngay else ""}</small><strong>{ten}</strong><span>{mo}</span><em>Xem →</em></span></a></li>')
     return ''.join(o)
-
 
 LM_O = [('tinh-thuc/den-minh-tam.html', 'Thắp đèn Minh tâm', 2.4, 57.8, 47.1, 11.8),
         ('hoi-tho.html', 'Hơi thở tỉnh thức', 51, 57.8, 46.7, 11.8),
@@ -2041,7 +2065,7 @@ home = f'''
 <section class="muc tin-moi" id="thong-tin-moi" aria-labelledby="tin-moi-ten"><div class="khung">
   <p class="so-muc tin-moi__so"><b>·</b><i></i>Mới cập nhật</p>
   <h2 class="tin-moi__ten" id="tin-moi-ten">Thông tin mới</h2>
-  <ul class="tin-moi__ds">{tin_moi()}</ul>
+  <ul class="tin-moi__ds"><!--TIN_MOI--></ul>
 </div></section>
 '''
 
@@ -2995,6 +3019,7 @@ hv_online = f'''
     the='h2', ma='hoc-online-tieu-de', lop='bia-tranh--trong')}
 </div></section>
 '''
+dang('Học viện', '2026-12-11', 'Sách và tài liệu', 'Sách Âm dương Yoga trị liệu ứng dụng, giáo trình và tài liệu đồng hành cùng người học.', 'hv-sach.html', 'cong-kg/thu-vien.webp', 'cong-kg/thu-vien.jpg')
 hv_sach = f'''
 {chuong_dau('·', 'Học viện', 'Sách và tài liệu', 'Học để hiểu', 'sách, giáo trình và tài liệu đồng hành cùng người học.')}
 <section class="muc dai-phu" id="sach"><div class="khung hai-cot" style="align-items:center">
