@@ -1,0 +1,7 @@
+# Kho ảnh Thầy gửi 11/12/2026 (A06–A15)
+
+Thầy gửi dư có chủ ý để dùng cho mọi mục liên quan.
+- goc/: 15 ảnh gốc (bản PNG đầy đủ ở /mnt/project-files/kho-anh/goc/).
+- cat/: ảnh ghép đã cắt thành ảnh lẻ, đặt tên theo chủ đề: cong-tre (cổng tre, lối đá → Không gian), san-tap (sàn gỗ, thảm → Thực hành), thao-duoc (mẹt gừng sả lá → Sức khỏe; thao-duoc-anh-chup = ảnh chụp thật), ban-hoc (bàn học, đèn, sách → Học viện), vong-tron (ngồi vòng tròn dưới gốc cây → Cộng đồng; vong-tron-gan có người hướng dẫn ở gần, tránh đặt chỗ nổi bật).
+
+Nguồn số: p00-0→cong-tre-01, p01-0→san-tap-01, p02-0→thao-duoc-anh-chup-01, p03-0→ban-hoc-01, p03-1→vong-tron-01, p04-0→vong-tron-gan-01, p05-0→vong-tron-gan-02, p06-0→ban-hoc-02, p06-1→vong-tron-02, p07-0→ban-hoc-03, p07-1→vong-tron-03, p08-0→cong-tre-02, p08-1→san-tap-02, p08-2→thao-duoc-01, p08-3→ban-hoc-04, p08-4→vong-tron-04, p09-0→cong-tre-03, p09-1→san-tap-03, p09-2→thao-duoc-02, p09-3→ban-hoc-05, p09-4→vong-tron-05, p10-0→cong-tre-04, p10-1→san-tap-04, p10-2→thao-duoc-03, p10-3→ban-hoc-06, p10-4→vong-tron-06, p11-0→cong-tre-05, p11-1→san-tap-05, p11-2→thao-duoc-04, p11-3→ban-hoc-07, p11-4→vong-tron-07, p12-0→cong-tre-06, p12-1→san-tap-06, p12-2→thao-duoc-05, p12-3→ban-hoc-08, p12-4→vong-tron-08, p13-0→cong-tre-07, p13-1→san-tap-07, p13-2→thao-duoc-06, p13-3→ban-hoc-09, p13-4→vong-tron-09, p14-0→cong-tre-08, p14-1→san-tap-08, p14-2→thao-duoc-07, p14-3→ban-hoc-10, p14-4→vong-tron-10
