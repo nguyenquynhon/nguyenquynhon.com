@@ -3373,3 +3373,26 @@ body.ivory main .cn figcaption p:last-child{color:#55625A}
 body.ivory main .goi--sau{--goi:#8A6420;--goi-nen:rgba(138,100,32,.08)}
 body.ivory main .goi--nhe{--goi:#1F6B5A;--goi-nen:rgba(31,107,90,.08)}
 body.ivory main .tt-trang-thai{color:#FBF8F1;background:#1F4A3A}
+
+/* === NHỊP TRE · BÌA RỪNG TRE (Thầy 11/12/2026: ảnh hòa vào nền, bố cục chữ kiểu bìa chùa, chữ Nghiêm Trí vừa đủ) */
+.nt-bia{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;padding:120px 0 clamp(90px,12vh,130px)}
+.nt-bia__anh{position:absolute;inset:0;z-index:-1}
+.nt-bia__anh picture,.nt-bia__anh img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.nt-bia__anh::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(14,26,20,.5) 0%,rgba(14,26,20,0) 20%,rgba(14,26,20,0) 52%,rgba(14,26,20,.7) 82%,#0E1A14 100%),
+  linear-gradient(90deg,rgba(14,26,20,.78) 0%,rgba(14,26,20,.35) 40%,rgba(14,26,20,0) 65%)}
+.nt-bia__chu{position:relative;color:#EEE7D8;max-width:var(--rong)}
+.nt-bia__duc{display:flex;align-items:center;gap:14px;margin:0 0 6px;font:400 clamp(17px,1.6vw,22px)/1 var(--serif);letter-spacing:.32em;text-transform:uppercase;color:#E8DCC0}
+.nt-bia__duc i{display:block;width:clamp(48px,6vw,90px);height:1px;background:#C9AE7C}
+.nt-bia__ten{margin:0;font:500 clamp(40px,6.4vw,84px)/1.02 var(--serif);letter-spacing:.08em;text-transform:uppercase;color:#F4EDDF;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.nt-bia__ten span{display:block}
+.nt-bia__phu{margin:14px 0 0;font:italic 400 clamp(16px,1.5vw,20px)/1.4 var(--serif);letter-spacing:.06em;color:#E1CFA0}
+.nt-bia__dan{margin:22px 0 0;max-width:30em;font-size:clamp(15.5px,1.2vw,17px);line-height:1.7;color:rgba(238,231,216,.86)}
+.nt-bia .nt-hero__nut{margin-top:26px}
+.nt-bia__doc{position:absolute;right:clamp(18px,4vw,64px);top:50%;transform:translateY(-50%);margin:0;writing-mode:vertical-rl;font:400 clamp(26px,2.6vw,38px)/1 serif;letter-spacing:.5em;color:rgba(238,231,216,.55)}
+.nt-bia__xuong{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:500 12.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(238,231,216,.75);text-decoration:none}
+.nt-bia__xuong span{display:block;text-align:center;margin-top:8px}
+@media(max-width:899px){.nt-bia{padding-bottom:84px}.nt-bia__doc{display:none}
+  .nt-bia__anh::after{background:linear-gradient(180deg,rgba(14,26,20,.5) 0%,rgba(14,26,20,0) 18%,rgba(14,26,20,.15) 40%,rgba(14,26,20,.82) 70%,#0E1A14 100%)}}
+@media(prefers-reduced-motion:no-preference){.nt-bia__chu>*{animation:nt-hien .9s ease both}.nt-bia__chu>*:nth-child(2){animation-delay:.12s}.nt-bia__chu>*:nth-child(3){animation-delay:.24s}.nt-bia__chu>*:nth-child(n+4){animation-delay:.36s}}
+@keyframes nt-hien{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
