@@ -103,7 +103,7 @@ CUA_BT = ['sach', 'den', 'yoga', 'mat-troi']  # Hiểu · Ngộ · Hành · Th�
 
 
 def _hoa_tam(goc=''):
-    return f'<img src="{goc}assets/hoi-tho-tinh-thuc-160.png" alt="" width="96" height="96" loading="lazy">'
+    return f'<img src="{goc}assets/logo-tre-160.png" alt="" width="96" height="96" loading="lazy">'
 
 
 def so_do_vong(tam, nut, lop='', goc='', mui_ten=False, nhan=''):
@@ -167,7 +167,7 @@ HAT_NGAN = {  # chữ gốc trên thanh → (biểu tượng, tên ngắn)
 
 def _hat_hinh(k, goc):
     if k == '_hoa':
-        return f'<img src="{goc}assets/hoi-tho-tinh-thuc-96.png" alt="" width="26" height="26">'
+        return f'<img src="{goc}assets/logo-tre-96.png" alt="" width="26" height="26">'
     if k.startswith('_chu:'):
         return f'<b lang="zh">{k[5:]}</b>'
     return bt(k if k in BT else 'hat', 'bt')
@@ -639,10 +639,10 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{tieu_de}">
 <meta property="og:description" content="{mo_ta}">
-<meta property="og:image" content="{WEB}/assets/img/{ANH_OG.get(ten, 'nguyen-quy-nhon-duc-nghiem-tri-1080.jpg')}">
+<meta property="og:image" content="{WEB}/assets/img/{ANH_OG.get(ten, 'og-duc-nghiem-tri.jpg')}">
 <meta name="twitter:card" content="summary_large_image">
 {schema_trang(ten, tieu_de, mo_ta, url)}
-<meta name="theme-color" content="#071011">
+<meta name="theme-color" content="#0F3D1F">
 <link rel="icon" href="{goc}assets/favicon.png">
 <link rel="apple-touch-icon" href="{goc}assets/apple-touch-icon.png">
 {FONTS}
@@ -652,7 +652,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
 <header class="dau{'' if ten == 'index.html' else ' luon-nen'}">
   <div class="khung">
     {nut_ve_lai(ten, goc) or f'''<a class="thuonghieu" href="{goc}index.html" aria-label="Đức Nghiêm Trí, về trang chủ">
-      <img src="{goc}assets/hoi-tho-tinh-thuc-96.png" alt="" width="40" height="40">
+      <img src="{goc}assets/logo-tre-96.png" alt="" width="40" height="40">
       <span><b>Đức Nghiêm Trí</b></span>
     </a>'''}
     <nav aria-label="Menu chính" class="phai">
@@ -674,7 +674,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
     <p class="chan2__cau">Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</p>
     <div class="chan2__luoi">
       <div class="chan2__ten">
-        <b><img src="{goc}assets/hoi-tho-tinh-thuc-96.png" alt="" width="34" height="34">Đức Nghiêm Trí</b>
+        <b><img src="{goc}assets/logo-tre-96.png" alt="" width="34" height="34">Đức Nghiêm Trí</b>
         <small>Sức khỏe Tỉnh thức Việt · Nguyễn Quý Nhơn</small>
       </div>
       <div>
@@ -1342,7 +1342,7 @@ def banh_xe():
     return f'''<div class="banh-xe hien-dan" data-banh-xe="#chi-tiet-canh">
     {BANH_XE_NEN}
     <span class="mat-troi-tren" aria-hidden="true"></span><span class="mat-trang-duoi" aria-hidden="true"></span>
-    <img class="tam-sen" src="assets/hoi-tho-tinh-thuc-160.png" alt="">
+    <img class="tam-sen" src="assets/logo-tre-160.png" alt="">
     {canh}
   </div>'''
 
@@ -1829,7 +1829,7 @@ def the_dien():
 
 
 def bia_sach(goc=''):
-    return f'<div class="bia-sach" aria-hidden="true"><small>NGUYỄN QUÝ NHƠN</small><b>Âm dương<br>Yoga trị liệu<br>ứng dụng</b><img src="{goc}assets/hoi-tho-tinh-thuc-160.png" alt=""></div>'
+    return f'<div class="bia-sach" aria-hidden="true"><small>NGUYỄN QUÝ NHƠN</small><b>Âm dương<br>Yoga trị liệu<br>ứng dụng</b><img src="{goc}assets/logo-tre-160.png" alt=""></div>'
 
 
 def canh_ve_nha_tc():
@@ -2008,12 +2008,12 @@ def truc_bia(i, k, ten, anh, anh_dt, alt, dong, nut):
                 f'<img src="assets/img/{anh}.jpg" alt="{alt}" loading="lazy" decoding="async"></picture></a>')
     else:
         hinh = (f'<a class="truc-bia__anh truc-bia__anh--logo" href="{k}" aria-label="{nut}">'
-                f'<img src="assets/hoi-tho-tinh-thuc-160.png" alt="" width="120" height="120" loading="lazy">'
+                f'<img src="assets/logo-tre-160.png" alt="" width="120" height="120" loading="lazy">'
                 f'<b>Thành viên</b><span>Học viện Sức khỏe Tỉnh thức</span></a>')
     return f'''<section class="truc-bia{' dai-phu' if i % 2 else ''}" id="truc-{so}" aria-labelledby="truc-{so}-ten">
   <div class="khung">
     <header class="truc-bia__dau hien-dan">
-      <span class="chuong__hoa" aria-hidden="true"><i></i><b></b><img src="assets/hoi-tho-tinh-thuc-96.png" alt="" width="34" height="34"><b></b><i></i></span>
+      <span class="chuong__hoa" aria-hidden="true"><i></i><b></b><img src="assets/logo-tre-96.png" alt="" width="34" height="34"><b></b><i></i></span>
       <h2 class="so-muc truc-bia__ten" id="truc-{so}-ten"><b>{so}</b><i></i>{ten}</h2>
     </header>
     {hinh}
@@ -2044,7 +2044,7 @@ def to_ong():
       <span class="to-ong__vien"><span class="to-ong__vien2"><span class="to-ong__anh"><picture><source type="image/webp" srcset="assets/img/to-ong/{a}.webp"><img src="assets/img/to-ong/{a}.jpg" alt="{alt}" loading="lazy" decoding="async"></picture></span></span></span>
       <span class="to-ong__chu"><b>{t}</b><small>{n}</small></span></a></li>''' for i, (k, a, t, n, alt) in enumerate(TO_ONG, 1))
     tam = ('<li class="to-ong__o to-ong__tam" aria-hidden="true"><span class="to-ong__vien"><span class="to-ong__vien2"><span class="to-ong__anh">'
-           '<i class="to-ong__cham-vong"></i><img src="assets/hoi-tho-tinh-thuc-160.png" alt="" width="160" height="160" loading="lazy"></span></span></span></li>')
+           '<i class="to-ong__cham-vong"></i><img src="assets/logo-tre-160.png" alt="" width="160" height="160" loading="lazy"></span></span></span></li>')
     return f'<ul class="to-ong hien-dan" role="list">{o}{tam}</ul>'
 
 
@@ -2272,7 +2272,7 @@ def chuong_dau(so, nhan, ten, dan, phu, goc=''):
     """Màn mở đầu trang con, cùng kiểu màn chương Minh Tâm; tên là H1 duy nhất của trang."""
     return f'''<section class="chuong chuong--dau" aria-labelledby="h1-trang" data-chuong>
   <div class="chuong__dau">
-    <span class="chuong__hoa" aria-hidden="true"><i></i><b></b><img src="{goc}assets/hoi-tho-tinh-thuc-96.png" alt="" width="34" height="34"><b></b><i></i></span>
+    <span class="chuong__hoa" aria-hidden="true"><i></i><b></b><img src="{goc}assets/logo-tre-96.png" alt="" width="34" height="34"><b></b><i></i></span>
     {f'<p class="chuong__dan">{dan}</p>' if dan else ''}
   </div>
   <div class="chuong__giua">
@@ -2403,13 +2403,13 @@ def tu_soi_tam(goc='../'):
     n = len(TSM_HOI)
     the = ''.join(f'<li class="tsm__the" id="soi-{i}" aria-label="Câu {i} trên {n}"><span class="tsm__so">{i:02d}<i>/ 0{n}</i></span>'
                   f'<p class="tsm__hoi">{h}</p><p class="tsm__goi">{g}</p></li>' for i, (h, g) in enumerate(TSM_HOI, 1))
-    the += (f'<li class="tsm__the tsm__the--ket" id="soi-loi-nhan" aria-label="Lời nhắn cuối"><img class="tsm__hoa" src="{goc}assets/hoi-tho-tinh-thuc-96.png" alt="" width="56" height="56" loading="lazy">'
+    the += (f'<li class="tsm__the tsm__the--ket" id="soi-loi-nhan" aria-label="Lời nhắn cuối"><img class="tsm__hoa" src="{goc}assets/logo-tre-96.png" alt="" width="56" height="56" loading="lazy">'
             f'<span class="tsm__so tsm__so--chu">Lời nhắn</span>{"".join(f"<p>{x}</p>" for x in TSM_NHAN)}'
             '<div class="tsm__cuoi"><button type="button" class="nut vien" data-tsm-lai hidden>Soi lại từ đầu</button>'
             '<a href="#" class="nut" data-mo-tho>1 phút tĩnh tâm</a></div></li>')
     cham = ''.join(f'<button type="button" class="tsm__cham" data-tsm-di="{i}" aria-label="{"Lời nhắn cuối" if i == n else f"Câu {i + 1}"}"></button>' for i in range(n + 1))
     return f'''<div class="tsm hien-dan" id="tu-soi-tam" data-tu-soi>
-  <img class="tsm__logo" src="{goc}assets/hoi-tho-tinh-thuc-96.png" alt="" width="48" height="48" loading="lazy">
+  <img class="tsm__logo" src="{goc}assets/logo-tre-96.png" alt="" width="48" height="48" loading="lazy">
   <h3 class="tsm__ten">Tự soi tâm</h3>
   <p class="tsm__phu">Phút tĩnh thức – Trở về chăm sóc chính mình</p>
   <p class="tsm__dan">Năm câu hỏi hiện lần lượt. Đọc chậm, dừng lại và tự trả lời trong lòng. Không cần ghi lại, không cần đăng nhập.</p>
@@ -3835,7 +3835,7 @@ def danh_xung_khoi():
   <div class="dx-nuts">{nut}</div>
   <div class="dx-mo-the">{the}</div>
   <div class="dx-moi">
-    <a class="dx-moi__nut" href="#form-dang-ky"><span class="dx-moi__hoa" aria-hidden="true"><img src="assets/hoi-tho-tinh-thuc-96.png" alt="" width="36" height="36"></span>{DX_MOI[0]} <i aria-hidden="true">→</i></a>
+    <a class="dx-moi__nut" href="#form-dang-ky"><span class="dx-moi__hoa" aria-hidden="true"><img src="assets/logo-tre-96.png" alt="" width="36" height="36"></span>{DX_MOI[0]} <i aria-hidden="true">→</i></a>
     <p class="dx-moi__loi">{DX_MOI[1]} Đăng ký xong, bạn là <b>Sơ duyên</b> ngay.</p>
   </div>
 </div></section>'''
@@ -5448,7 +5448,7 @@ DH_4_NGAN = ['Ngủ đúng giờ', 'Ăn thuận nhịp', 'Vận động', 'Tiêu
 DH_ANH = 'dong-ho-sinh-hoc-tang-phu'  # assets/img/{DH_ANH}-1080.jpg/.webp: hình chia sẻ, chụp từ dong_ho_svg() bằng anh-goc/dong-ho/chup.py
 
 
-def dong_ho_svg(logo='/assets/hoi-tho-tinh-thuc-160.png', lien_ket=True):
+def dong_ho_svg(logo='/assets/logo-tre-160.png', lien_ket=True):
     """Đồng hồ 12 thời thần: giờ Tý ở đỉnh, Ngọ ở đáy, đi theo chiều kim đồng hồ.
     Màu ô đi từ tối (đêm, âm) sang sáng (ngày, dương), viền vàng thương hiệu."""
     import math
@@ -5599,7 +5599,7 @@ dong_ho_trang = f"""
 # ===== Dải phân cách giữa các phần (học bố cục chùa Hưng Long, tự vẽ lại, Thầy giao 06/12/2026) =====
 def phan_cach(cau):
     return (f'<div class="phan-cach" role="presentation"><span class="phan-cach__hoa" aria-hidden="true"><i></i><b></b>'
-            f'<img src="/assets/hoi-tho-tinh-thuc-96.png" alt="" width="44" height="44" loading="lazy"><b></b><i></i></span>'
+            f'<img src="/assets/logo-tre-96.png" alt="" width="44" height="44" loading="lazy"><b></b><i></i></span>'
             f'<p class="phan-cach__cau">{cau}</p></div>')
 
 # Câu dưới mỗi dải: lời Thầy đã có trong hồ sơ và trên web. Khóa = tên trang trong PAGES; dấu = chữ nằm trong thẻ mở phần đứng sau dải.

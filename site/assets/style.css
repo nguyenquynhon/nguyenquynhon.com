@@ -2996,3 +2996,17 @@ h1.cong-trang__nhan{font-family:inherit;font-weight:500;font-size:13px;line-heig
   .lm2__cau{border-radius:18px;padding:14px 18px}
 }
 @media (prefers-reduced-motion:reduce){.lm2__vong{animation:none}.lm2__the a{transition:none}}
+
+/* NHẬN DIỆN TRE XANH (Thầy gửi 11/12/2026): logo tre + vòng Enso + đèn Minh Tâm.
+   Bảng màu: xanh trúc #0F3D1F (chủ đạo), xanh lá #4F8F2E (tự nhiên), vàng minh tâm #F7C744 (điểm nhấn).
+   Web giữ nền tối; chỉ đưa xanh trúc vào chân trang, đầu trang khi cuộn, vạch nhấn. Vàng đèn cũ giữ nguyên cho chữ và nút. */
+:root{--xanh-truc:#0F3D1F;--xanh-la:#4F8F2E;--vang-mt:#F7C744}
+.chan2{background:linear-gradient(180deg,#09170F,#0F3D1F 62%,#0C3018);border-top-color:rgba(79,143,46,.45)}
+.chan2__ten img{width:64px;height:64px}
+@media (max-width:760px){.chan2__ten img{width:52px;height:52px}}
+.thuonghieu img,.chuong__hoa img,.tam-sen,.to-ong__tam img,.tsm__logo,.tsm__hoa{filter:drop-shadow(0 0 10px rgba(247,199,68,.28))}
+.dau{border-bottom-color:rgba(79,143,46,.28)}
+.to-ong__tam .to-ong__anh{background:radial-gradient(circle at 50% 50%,#13241a 0,#0b1912 60%,#07120c 100%)}
+.to-ong__tam img{width:56%}
+.dx-moi__hoa{background:var(--xanh-truc)}
+.cd-anh--trong{background:radial-gradient(circle at 50% 45%,rgba(79,143,46,.18),transparent 60%),#0c1a14}
