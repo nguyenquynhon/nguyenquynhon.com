@@ -6,7 +6,9 @@ GOC = pathlib.Path('anh-goc/kho-anh/cat')
 BO = {'goc-hieu-minh': ['san-tap-05', 'san-tap-03', 'cong-tre-02', 'san-tap-06', 'san-tap-08', 'cong-tre-05', 'cong-tre-03', 'san-tap-04',
          'cong-tre-07', 'ban-hoc-04', 'ban-hoc-06', 'san-tap-07', 'thao-duoc-02', 'thao-duoc-05', 'cong-tre-08'],
       'goc-duong-sinh': ['san-tap-01', 'san-tap-02', 'san-tap-07', 'cong-tre-01', 'cong-tre-04', 'cong-tre-06', 'san-tap-06', 'san-tap-08', 'cong-tre-05',
-                         'thao-duoc-01', 'thao-duoc-03', 'thao-duoc-04', 'thao-duoc-06', 'thao-duoc-07', 'cong-tre-03']}
+                         'thao-duoc-01', 'thao-duoc-03', 'thao-duoc-04', 'thao-duoc-06', 'thao-duoc-07', 'cong-tre-03'],
+      'goc-yhct': ['ban-hoc-01', 'cong-tre-02', 'san-tap-03', 'ban-hoc-05', 'thao-duoc-01', 'cong-tre-06', 'ban-hoc-07', 'thao-duoc-anh-chup-01',
+                   'san-tap-04', 'ban-hoc-08', 'ban-hoc-09', 'san-tap-05', 'thao-duoc-02', 'ban-hoc-10', 'cong-tre-01']}
 for goc, NGUON in BO.items():
   RA = pathlib.Path('site/assets/img') / goc
   RA.mkdir(parents=True, exist_ok=True)
