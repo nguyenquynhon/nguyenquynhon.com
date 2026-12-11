@@ -2783,3 +2783,19 @@ body.pl-trang .pl-nav a.pl-tab[aria-current=page]{background:var(--vang);border-
 .goi-chon__o span{font-size:14px;opacity:.8}
 .goi-chon__o em{font-style:normal;color:var(--goi);font-weight:600;margin-top:4px}
 @media (max-width:640px){.goi-chon{grid-template-columns:1fr}.goi__tt{grid-template-columns:1fr}}
+/* Thông tin mới trang chủ (Thầy 11/12/2026): 3 thẻ mới nhất Sức khỏe · Học viện · Cộng đồng */
+.tin-moi{text-align:center}
+.tin-moi__so{justify-content:center}
+.tin-moi__ten{margin:8px 0 22px;font:500 clamp(28px,3.4vw,44px)/1.2 var(--serif);color:var(--vang-2)}
+.tin-moi__ds{list-style:none;margin:0 auto;padding:0;max-width:1080px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left}
+.tin-moi__the{display:flex;flex-direction:column;height:100%;border:1px solid rgba(225,182,91,.45);border-radius:14px;overflow:hidden;background:rgba(225,182,91,.05);color:var(--chu);text-decoration:none;transition:border-color .2s,transform .2s}
+.tin-moi__the:hover{border-color:var(--vang);transform:translateY(-2px)}
+.tin-moi__anh{display:block;aspect-ratio:16/9;overflow:hidden;background:#0d1a17}
+.tin-moi__anh img{width:100%;height:100%;object-fit:cover;display:block}
+.tin-moi__chu{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px}
+.tin-moi__chu small{font-size:12px;letter-spacing:.08em;opacity:.75}
+.tin-moi__chu small b{color:var(--vang);text-transform:uppercase;font-weight:600}
+.tin-moi__chu strong{font:600 21px/1.25 var(--serif)}
+.tin-moi__chu span{font-size:14px;line-height:1.55;opacity:.82}
+.tin-moi__chu em{font-style:normal;color:var(--vang);font-size:13.5px;margin-top:auto}
+@media(max-width:760px){.tin-moi__ds{grid-template-columns:1fr}.tin-moi__the{flex-direction:row}.tin-moi__anh{flex:0 0 38%;aspect-ratio:auto}.tin-moi__chu strong{font-size:18px}}
