@@ -31,6 +31,8 @@
 /thong-diep /khong-gian/thong-diep-nhan-sinh/ 301
 /hanh-trinh-tt.html /khong-gian/hanh-trinh-tinh-thuc/ 301
 /hanh-trinh-tt /khong-gian/hanh-trinh-tinh-thuc/ 301
+/bieu-tuong.html /khong-gian/bieu-tuong-y-nghia/ 301
+/bieu-tuong /khong-gian/bieu-tuong-y-nghia/ 301
 /hv-tam.html /hoc-vien/thu-muc-tam/ 301
 /hv-tam /hoc-vien/thu-muc-tam/ 301
 /pl-tam.html /phap-lanh/thu-muc-tam/ 301
@@ -53,14 +55,14 @@
 /nyd-gt /nhan-y-dao/triet-ly-nhan-y-dao/ 301
 /nyd-tam.html /nhan-y-dao/thu-muc-tam/ 301
 /nyd-tam /nhan-y-dao/thu-muc-tam/ 301
-/sk-cham-soc.html /nhan-y-dao/cham-soc/ 301
-/sk-cham-soc /nhan-y-dao/cham-soc/ 301
+/sk-cham-soc.html /nhan-y-dao/cham-soc-suc-khoe/ 301
+/sk-cham-soc /nhan-y-dao/cham-soc-suc-khoe/ 301
 /sk-duong-sinh.html /nhan-y-dao/duong-sinh/ 301
 /sk-duong-sinh /nhan-y-dao/duong-sinh/ 301
 /sk-san-pham.html /nhan-y-dao/san-pham/ 301
 /sk-san-pham /nhan-y-dao/san-pham/ 301
-/sk-thu-vien.html /nhan-y-dao/thu-vien/ 301
-/sk-thu-vien /nhan-y-dao/thu-vien/ 301
+/sk-thu-vien.html /nhan-y-dao/tri-thuc/ 301
+/sk-thu-vien /nhan-y-dao/tri-thuc/ 301
 /sk-thai-doc.html /nhan-y-dao/thai-doc/ 301
 /sk-thai-doc /nhan-y-dao/thai-doc/ 301
 /phap-lanh.html /phap-lanh/ 301
@@ -193,3 +195,7 @@
 /108-phap-lanh/ /phap-lanh/ 301
 /108-phap-lanh.html /phap-lanh/ 301
 /108-phap-lanh /phap-lanh/ 301
+/nhan-y-dao/cham-soc/ /nhan-y-dao/cham-soc-suc-khoe/ 301
+/nhan-y-dao/cham-soc /nhan-y-dao/cham-soc-suc-khoe/ 301
+/nhan-y-dao/thu-vien/ /nhan-y-dao/tri-thuc/ 301
+/nhan-y-dao/thu-vien /nhan-y-dao/tri-thuc/ 301
