@@ -854,3 +854,20 @@ document.querySelectorAll('.hat-nav').forEach((nav) => {
   };
   addEventListener('hashchange', moTheoNeo); moTheoNeo();
 }
+
+// Thông tin mới trang chủ (11/12/2026): thẻ Cộng đồng lấy bài mới nhất (không ghim) từ /api/cong-dong/bai. Lỗi thì giữ thẻ Nhật ký sẵn có.
+{
+  const the = document.querySelector('[data-tin-cd]');
+  if (the) fetch('/api/cong-dong/bai').then(r => r.json()).then(d => {
+    const b = (d.bai || []).filter(x => !x.ghim).sort((a, c) => (c.ngay || '').localeCompare(a.ngay || '') || c.id - a.id)[0];
+    if (!b) return;
+    const ngay = b.ngay ? b.ngay.split('-').reverse().join('/') : '';
+    the.href = '/cong-dong/bai?id=' + encodeURIComponent(b.id);
+    const chu = the.querySelector('.tin-moi__chu');
+    chu.querySelector('small').innerHTML = '<b>Cộng đồng</b>' + (ngay ? ' · ' + ngay : '');
+    chu.querySelector('strong').textContent = b.tieu_de || '';
+    chu.querySelector('span').textContent = b.tom_tat || '';
+    const a = (b.anh || [])[0];
+    if (a) { const img = the.querySelector('.tin-moi__anh'); img.innerHTML = ''; const i = new Image(); i.alt = ''; i.loading = 'lazy'; i.src = a.startsWith('/') ? a : '/api/cong-dong/anh/' + a; img.append(i); }
+  }).catch(() => {});
+}
