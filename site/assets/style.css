@@ -3973,3 +3973,7 @@ body.night .bln__hoi summary,body.night .bln__di{color:var(--vang);border-color:
 h1,h2,h3,h4,h5,h6,summary,label,figcaption,legend,dt,caption,blockquote,
 [class*="__ten"],[class*="-ten"],[class*="__tieu"],[class*="tieu-de"],[class*="__dan"],[class*="__h"],[class*="nghieng"],[class*="khau"],[class*="__cau"]{text-wrap:balance;overflow-wrap:break-word}
 p,li,dd,td{text-wrap:pretty}
+
+/* ===== LỐI SANG THỰC HÀNH (Thầy 12/12/2026: bài tập thở, luyện tập có một bản gốc ở Thực hành) ===== */
+.ghm-th__lien{margin-top:18px;padding-top:12px;border-top:1px solid rgba(225,182,91,.25);font-size:.95em}
+.ghm-th__lien a{white-space:nowrap}
