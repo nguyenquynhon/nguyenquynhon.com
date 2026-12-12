@@ -67,6 +67,16 @@ export async function xuLy(req, kho, { ip = '' } = {}) {
   let than = {};
   if (req.method === 'POST') { try { than = await req.json(); } catch (e) { return loi('Dữ liệu gửi lên không đọc được.'); } if (!than || typeof than !== 'object') than = {}; }
   try {
+    // Duyệt bài: danh sách công khai; ghi chỉ khi worker/index.js đã xác nhận đăng nhập quản trị của Quý Nhơn (đầu x-quyen do worker đặt)
+    if (duong === 'duyet' && req.method === 'GET') return json({ ds: await kho.all('SELECT practice_id, slug, review_status, reviewed_by, reviewed_at FROM content_reviews') });
+    if (duong === 'qt/duyet' && req.method === 'POST') {
+      if (!(req.headers.get('x-quyen') || '').split(',').includes('*')) return loi('Chỉ Quý Nhơn được duyệt bài.', 403);
+      const id = String(than.practice_id || ''), slug = String(than.slug || ''), tt = than.review_status;
+      if (!/^[A-Z]{2,4}-[A-Za-z0-9-]{1,60}$/.test(id) || !/^[a-z0-9-]{1,120}$/.test(slug) || !['da_duyet', 'cho_duyet'].includes(tt)) return loi('Dữ liệu duyệt không hợp lệ.');
+      const ai = decodeURIComponent(req.headers.get('x-ten') || 'Quý Nhơn').slice(0, 60), luc = bayGio();
+      await kho.run('INSERT INTO content_reviews(practice_id,slug,review_status,reviewed_by,reviewed_at) VALUES(?,?,?,?,?) ON CONFLICT(practice_id) DO UPDATE SET slug=excluded.slug, review_status=excluded.review_status, reviewed_by=excluded.reviewed_by, reviewed_at=excluded.reviewed_at', id, slug, tt, ai, luc);
+      return json({ ok: true, practice_id: id, review_status: tt, reviewed_by: ai, reviewed_at: luc });
+    }
     if (duong === 'dang-ky' && req.method === 'POST') return await dangKy(kho, than, ip);
     if (duong === 'dang-nhap' && req.method === 'POST') return await dangNhap(kho, than, ip);
     if (duong === 'khoi-phuc' && req.method === 'POST') return await khoiPhuc(kho, than, ip);

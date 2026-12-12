@@ -69,6 +69,38 @@ async function apiAsana(req, env, url) {
   return kho.fetch(new Request(req, { headers: dau }));
 }
 
+// Practice Engine: phần quản trị (duyệt bài) phải đăng nhập chung /quan-tri/; không tin đầu x-* do trình duyệt gửi
+async function apiThucHanhQT(req, env, url) {
+  const dau = new Headers(req.headers);
+  for (const k of ['x-tk', 'x-ten', 'x-quyen']) dau.delete(k);
+  if (url.pathname.startsWith('/api/thuc-hanh/qt/')) {
+    const nguoi = await nguoiQuanTri(req, env, url);
+    if (!nguoi) return Response.json({ loi: 'Xin đăng nhập ở trang quản trị.' }, { status: 401 });
+    dau.set('x-tk', nguoi.tk); dau.set('x-ten', encodeURIComponent(nguoi.ten)); dau.set('x-quyen', (nguoi.quyen || []).join(','));
+  }
+  return apiThucHanh(new Request(req, { headers: dau }), env);
+}
+
+// Bài thực hành Quý Nhơn đã bấm duyệt: bỏ nhãn "Chờ duyệt" và mở cho máy tìm kiếm (không cần dựng lại web)
+async function trangBaiThucHanh(req, env, url, slug) {
+  const trang = await env.ASSETS.fetch(req);
+  if (!trang.ok || !env.THUC_HANH) return trang;
+  let ds = [];
+  try {
+    const r = await apiThucHanh(new Request(`${url.origin}/api/thuc-hanh/duyet`), env);
+    if (r.ok) ds = ((await r.json()).ds || []).filter(x => x.review_status === 'da_duyet');
+  } catch (e) { return trang; }
+  if (!ds.length) return trang;
+  let rw = new HTMLRewriter();
+  if (slug) {
+    if (!ds.some(x => x.slug === slug)) return trang;
+    rw = rw.on('meta[name="robots"]', new XoaThe()).on('.pe-duyet', new XoaThe());
+  } else {
+    for (const x of ds) rw = rw.on(`a.pe-bai-the[href="/thuc-hanh/bai-thuc-hanh/${x.slug}/"] em`, new XoaThe());
+  }
+  return rw.transform(trang);
+}
+
 class XoaThe { element(el) { el.remove(); } }
 class DatHtml {
   constructor(gt) { this.gt = gt; }
@@ -177,7 +209,9 @@ export default {
     }
     if (url.pathname.startsWith('/api/phap-lanh/')) return apiPhapLanh(req, env, url);
     if (url.pathname.startsWith('/api/asana/')) return apiAsana(req, env, url);
-    if (url.pathname.startsWith('/api/thuc-hanh/')) return apiThucHanh(req, env);
+    if (url.pathname.startsWith('/api/thuc-hanh/')) return apiThucHanhQT(req, env, url);
+    const mpe = url.pathname.match(/^\/thuc-hanh\/bai-thuc-hanh\/(?:([a-z0-9-]+)\/)?$/);
+    if (mpe && req.method === 'GET') return trangBaiThucHanh(req, env, url, mpe[1]);
     if (url.pathname === '/api/tuong-tac') return apiTuongTac(req, env, url);
     // Thực hành dời từ /phap-lanh/ sang /thuc-hanh/ (Thầy duyệt 12/12/2026): trang pháp cũ chuyển 301
     const mcu = url.pathname.match(/^\/phap-lanh\/phap\/(.*)$/);

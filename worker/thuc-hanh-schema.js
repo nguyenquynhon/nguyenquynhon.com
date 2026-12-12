@@ -160,4 +160,11 @@ CREATE TABLE IF NOT EXISTS saved_articles (
   saved_at TEXT NOT NULL,
   PRIMARY KEY (user_id, url)
 );
+CREATE TABLE IF NOT EXISTS content_reviews (
+  practice_id TEXT PRIMARY KEY,
+  slug TEXT NOT NULL,
+  review_status TEXT NOT NULL,
+  reviewed_by TEXT NOT NULL,
+  reviewed_at TEXT NOT NULL
+);
 `;

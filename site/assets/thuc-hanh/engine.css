@@ -212,3 +212,12 @@ html:not(.pe-js) .pe-tab{position:static}
 .pe-trang a.pe-nut:not(.pe-nut--vien):not(.pe-nut--do),.pe-trang label.pe-nut:not(.pe-nut--vien){color:#fff}
 .pe-trang a.pe-nut--vien,.pe-trang label.pe-nut--vien{color:var(--pe-xanh)}
 .pe-trang label.pe-nut{display:inline-flex;cursor:pointer}
+
+/* Duyệt và xuất bản (quản trị) */
+.pe-duyet-khung{margin:0 0 24px;background:var(--pe-giay);border:1px solid var(--pe-vien);border-radius:16px;padding:18px 20px}
+.pe-duyet-ds{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.pe-duyet-dong{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid rgba(0,0,0,.12);border-radius:12px}
+.pe-duyet-dong .pe-nut{min-height:44px}
+.pe-duyet-tb{color:#9a3b2a;min-height:1.2em}
+.pe-duyet-gc{font-size:16px;line-height:1.6;margin:6px 0 0;color:inherit;text-transform:none;letter-spacing:0}
+.pe-duyet-dong .pe-nut--vien{color:var(--pe-xanh)!important;background:transparent!important}
