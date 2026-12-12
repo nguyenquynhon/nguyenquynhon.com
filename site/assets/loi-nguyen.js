@@ -99,7 +99,7 @@
       }
       if (nkGan && nk.length) {
         nk.sort((a, b) => b.tao.localeCompare(a.tao));
-        nkGan.innerHTML = '<ul class="ln-nho">' + nk.slice(0, 3).map((n) => `<li><a href="/phap-lanh/108-loi-nguyen/nhat-ky/#nk-${encodeURIComponent(n.ma)}"><span class="ln-nho__so">✎</span><span><b>${thoat(n.cam_nhan || 'Trang nhật ký')}</b><small>${thoat(docNgay(n.ngay))}${n.ln ? ' · ' + thoat(tenLN(n.ln)) : ''}</small></span></a></li>`).join('') + '</ul>';
+        nkGan.innerHTML = '<ul class="ln-nho">' + nk.slice(0, 3).map((n) => `<li><a href="/thuc-hanh/108-nguyen-lanh/nhat-ky/#nk-${encodeURIComponent(n.ma)}"><span class="ln-nho__so">✎</span><span><b>${thoat(n.cam_nhan || 'Trang nhật ký')}</b><small>${thoat(docNgay(n.ngay))}${n.ln ? ' · ' + thoat(tenLN(n.ln)) : ''}</small></span></a></li>`).join('') + '</ul>';
       }
       if (yt && dsYt.length) { dsYt.sort((a, b) => b.luc.localeCompare(a.luc)); yt.innerHTML = '<ul class="ln-nho">' + dsYt.slice(0, 5).map((v) => theNho(v.id)).join('') + '</ul>'; }
       const daDoc = new Set(tt.filter((v) => v.doc).map((v) => v.id));

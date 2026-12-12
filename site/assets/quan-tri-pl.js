@@ -45,7 +45,7 @@
           h('button', { type: 'button', class: 'nut vien' + (loc === k ? ' qt__dang-loc' : ''), onclick: () => { loc = k; veBang(); } },
             k ? `${TT[k]} (${dem(k)})` : `Tất cả (${ds.length})`))),
         h('span', { class: 'qt__nut' },
-          h('a', { class: 'nut vien', href: '/phap-lanh/', target: '_blank' }, 'Xem Pháp Lành ↗'),
+          h('a', { class: 'nut vien', href: '/thuc-hanh/', target: '_blank' }, 'Xem Pháp Lành ↗'),
           h('button', { class: 'nut', type: 'button', onclick: () => moSua(null) }, '+ Pháp mới'))),
       h('p', { class: 'qt__meta' }, K.la_thay
         ? 'Pháp chỉ hiện trên web khi Thầy bấm "Đăng lên web". Trợ lý gửi bài sang "Chờ Thầy duyệt".'
@@ -58,7 +58,7 @@
         h('div', { class: 'qt__nut' },
           h('button', { class: 'nut vien', type: 'button', onclick: () => moSua(p.ma) }, 'Sửa'),
           h('a', { class: 'nut vien', href: API + 'xem-thu/' + p.ma, target: '_blank' }, 'Xem thử ↗'),
-          p.trang_thai === 'da_dang' ? h('a', { class: 'nut vien', href: `/phap-lanh/phap/${p.ma}/`, target: '_blank' }, 'Trên web ↗') : ''))))
+          p.trang_thai === 'da_dang' ? h('a', { class: 'nut vien', href: `/thuc-hanh/phap/${p.ma}/`, target: '_blank' }, 'Trên web ↗') : ''))))
         : h('p', { class: 'mo' }, ds.length ? 'Không có pháp nào ở mục này.' : 'Chưa có pháp nào. Bấm "+ Pháp mới" để soạn pháp đầu tiên theo mẫu 17 phần.'));
   }
 

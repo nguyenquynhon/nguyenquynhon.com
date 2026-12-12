@@ -3,7 +3,7 @@
 // - /api/cong-dong/*: bài Cộng đồng, ảnh, đăng ký tham gia, trang quản trị (Durable Object "CongDong")
 // - /api/phap-lanh/*: Pháp Lành (Durable Object "PhapLanh"); quản trị dùng chung đăng nhập của /quan-tri/
 // - /api/asana/*: 84 Asana Yoga (Durable Object "Asana"): sửa hồ sơ, ảnh, xuất JSON; dùng chung đăng nhập /quan-tri/
-// - /phap-lanh/phap/<MÃ>/: trang một pháp đã đăng, worker điền nội dung vào khuôn
+// - /thuc-hanh/phap/<MÃ>/ (trước 12/12/2026 là /phap-lanh/phap/): trang một pháp đã đăng, worker điền nội dung vào khuôn
 // - /cong-dong/bai?id=N: trang một bài, điền sẵn tiêu đề và ảnh để chia sẻ Zalo/Facebook đẹp
 // - Mọi đường dẫn khác: trả các trang tĩnh trong thư mục site/
 import { CongDong } from './cong-dong.js';
@@ -72,7 +72,7 @@ class DatHtml {
 }
 
 async function trangPhap(req, env, url, ma, ban_nhap = null) {
-  const khuon = await env.ASSETS.fetch(new Request(new URL('/phap-lanh/phap/', url)));
+  const khuon = await env.ASSETS.fetch(new Request(new URL('/thuc-hanh/phap/', url)));
   if (!khuon.ok) return khuon;
   let p = ban_nhap;
   if (!p && /^[A-Z]\d{2}$/.test(ma)) {
@@ -84,7 +84,7 @@ async function trangPhap(req, env, url, ma, ban_nhap = null) {
   if (!p) return new Response(khuon.body, { status: 404, headers: khuon.headers });
   const tieuDe = `${p.ten} · ${ma} · Pháp Lành · Đức Nghiêm Trí`;
   const moTa = (p.phu_de || p.gioi_thieu || '').replace(/\s+/g, ' ').slice(0, 180);
-  const dauUrl = `${url.origin}/phap-lanh/phap/${ma}/`;
+  const dauUrl = `${url.origin}/thuc-hanh/phap/${ma}/`;
   let ra = new HTMLRewriter();
   if (!ban_nhap) ra = ra.on('meta[name="robots"]', new XoaThe());
   const nhan = { nhap: 'Bản nháp', cho_duyet: 'Chờ duyệt', da_dang: 'Đã đăng', luu_tru: 'Lưu trữ' };
@@ -156,7 +156,10 @@ export default {
     }
     if (url.pathname.startsWith('/api/phap-lanh/')) return apiPhapLanh(req, env, url);
     if (url.pathname.startsWith('/api/asana/')) return apiAsana(req, env, url);
-    const mp = url.pathname.match(/^\/phap-lanh\/phap\/([A-Za-z]\d{2})\/?$/);
+    // Thực hành dời từ /phap-lanh/ sang /thuc-hanh/ (Thầy duyệt 12/12/2026): trang pháp cũ chuyển 301
+    const mcu = url.pathname.match(/^\/phap-lanh\/phap\/(.*)$/);
+    if (mcu) return Response.redirect(`${url.origin}/thuc-hanh/phap/${mcu[1]}${url.search}`, 301);
+    const mp = url.pathname.match(/^\/thuc-hanh\/phap\/([A-Za-z]\d{2})\/?$/);
     if (mp && req.method === 'GET') {
       if (!url.pathname.endsWith('/')) return Response.redirect(`${url.origin}${url.pathname}/`, 301);
       return trangPhap(req, env, url, mp[1].toUpperCase());

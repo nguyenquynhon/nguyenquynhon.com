@@ -34,7 +34,7 @@
   }
   window.PL_LAY_PHAP = layPhap;
   var theP = function (p) {
-    return '<a class="pl-o pl-the-phap" href="/phap-lanh/phap/' + esc0(p.ma) + '/"><small>' + esc0(p.ma) + (p.thoi_luong ? ' · ' + p.thoi_luong + ' phút' : '') +
+    return '<a class="pl-o pl-the-phap" href="/thuc-hanh/phap/' + esc0(p.ma) + '/"><small>' + esc0(p.ma) + (p.thoi_luong ? ' · ' + p.thoi_luong + ' phút' : '') +
       (p.muc_do ? ' · ' + esc0(p.muc_do) : '') + '</small><b>' + esc0(p.ten) + '</b>' + (p.phu_de ? '<span>' + esc0(p.phu_de) + '</span>' : '') + '</a>';
   };
   var oDs = document.querySelectorAll('[data-pl-ds]');
@@ -162,10 +162,10 @@
     if (loi.length) {
       h += '<h2 class="pl-h3" style="margin-top:22px">Lối chăm sóc gần với điều bạn cần</h2><div class="pl-loi-luoi">' + loi.map(function (l) {
         var huy = document.querySelector('[data-pl-huy="' + l[0] + '"]');
-        return '<a class="pl-o pl-loi-the" href="/phap-lanh/loi/' + esc(l[0]) + '/">' + (huy ? huy.innerHTML : '') + '<h3>' + esc(l[1]) + '</h3><p>' + esc(l[2]) + '</p></a>';
+        return '<a class="pl-o pl-loi-the" href="/thuc-hanh/loi/' + esc(l[0]) + '/">' + (huy ? huy.innerHTML : '') + '<h3>' + esc(l[1]) + '</h3><p>' + esc(l[2]) + '</p></a>';
       }).join('') + '</div>';
     } else {
-      h += '<p class="pl-dan" style="margin-top:18px">Chưa tìm thấy lối nào khớp với "' + esc(q) + '". Bạn thử gõ cách khác, hoặc xem <a href="/phap-lanh/thu-muc-tam/#tam-loi">Tám lối chăm sóc</a>.</p>';
+      h += '<p class="pl-dan" style="margin-top:18px">Chưa tìm thấy lối nào khớp với "' + esc(q) + '". Bạn thử gõ cách khác, hoặc xem <a href="/thuc-hanh/thu-muc-tam/#tam-loi">Tám lối chăm sóc</a>.</p>';
     }
     kq.innerHTML = h;
   }

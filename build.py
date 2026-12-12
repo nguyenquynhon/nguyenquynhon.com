@@ -7697,6 +7697,46 @@ def file_ra(d):
     return SITE / (d + '.html')
 
 
+# ===== ĐỊA CHỈ THỰC HÀNH: /phap-lanh/ → /thuc-hanh/ (Thầy duyệt 12/12/2026, đặc tả Thực hành) =====
+# Khóa trang (tên file cũ) giữ nguyên; chỉ đổi địa chỉ xuất bản. Địa chỉ cũ chuyển 301 (từng trang + quy tắc chung /phap-lanh/*).
+# /api/phap-lanh/ (máy chủ) giữ nguyên. /thuc-hanh trước đây chuyển sang /hoc-vien/: nay là trang Thực hành.
+TH_DOI = [('phap-lanh/phap-lanh-tu-tap/', 'thuc-hanh/108-phap-lanh/'), ('phap-lanh/108-loi-nguyen/', 'thuc-hanh/108-nguyen-lanh/'),
+          ('phap-lanh/108-huyet-dai-dao/', 'thuc-hanh/108-huyet-lanh/'), ('phap-lanh/moi-ngay/', 'thuc-hanh/mot-ngay-tinh-thuc/'),
+          ('phap-lanh/lo-trinh/', 'thuc-hanh/ban-do-thuc-hanh/'), ('phap-lanh/', 'thuc-hanh/')]
+
+
+def doi_th(u):
+    for a, b in TH_DOI:
+        if u == a[:-1]:
+            return b[:-1]
+        if u.startswith(a):
+            return b + u[len(a):]
+    return u
+
+
+_TH_CU = {}
+for _k, _v in list(DUONG.items()):
+    if doi_th(_v) != _v:
+        _TH_CU[_v] = doi_th(_v)
+        DUONG[_k] = doi_th(_v)
+for _k, _v in list(CHUYEN_THEM.items()):
+    CHUYEN_THEM[_k] = doi_th(_v)
+for _cu, _moi in _TH_CU.items():
+    CHUYEN_THEM.setdefault(_cu, _moi)
+for _dd in (TEN_DUONG, CHA_RIENG):
+    for _k in [k for k in _dd if doi_th(k) != k]:
+        _dd[doi_th(_k)] = _dd.pop(_k)
+for _k in list(CHA_RIENG):
+    CHA_RIENG[_k] = doi_th(CHA_RIENG[_k])
+_TH_RE = re.compile(r'(?<![\w/.-])/phap-lanh(/[^"\'\s<>)`]*)?(?=["\'\s<>)`]|$)')
+
+
+def th_html(h):
+    """Đổi mọi địa chỉ tuyệt đối /phap-lanh/… còn sót trong trang (liên kết viết sẵn, JSON nhúng) sang /thuc-hanh/…"""
+    h = re.sub(re.escape(WEB) + r'/phap-lanh(/[^"\'\s<>)`]*)?', lambda m: WEB + '/' + doi_th('phap-lanh' + (m.group(1) or '/')), h)
+    return _TH_RE.sub(lambda m: '/' + doi_th('phap-lanh' + (m.group(1) or '/')), h)
+
+
 def chi_muc_tim_kiem():
     """Chỉ mục cho trang Tìm kiếm: tên, địa chỉ, mô tả, các tiêu đề mục và chữ của từng trang."""
     ds = []
@@ -7717,7 +7757,7 @@ if __name__ == '__main__':
     for ten, td, mt, than, goc in PAGES:
         p = file_ra(DUONG[ten])
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(trang(ten, td, mt, hat_nav(chen_phan_cach(ten, than), goc), goc), encoding='utf-8')
+        p.write_text(th_html(trang(ten, td, mt, hat_nav(chen_phan_cach(ten, than), goc), goc)), encoding='utf-8')
         print('đã tạo', p.relative_to(SITE))
     # Khung Pháp Lành cho worker (tên nhóm, chữ mã, màu, tên lối): một nguồn duy nhất là build.py
     (pathlib.Path(__file__).parent / 'worker' / 'pl-khung.json').write_text(json.dumps({
@@ -7736,7 +7776,9 @@ if __name__ == '__main__':
                     dong.append(f'/{cu[:-1]} /{moi} 301')
             continue
         dong.append(f'/{cu} /{moi} 301')
-        dong.append(f'/{cu[:-5]} /{moi} 301')
+        if cu[:-5] != 'thuc-hanh':  # /thuc-hanh nay là trang Thực hành (12/12/2026)
+            dong.append(f'/{cu[:-5]} /{moi} 301')
+    dong += [f'/{a}* /{b}:splat 301' for a, b in TH_DOI]  # địa chỉ /phap-lanh/… cũ không có trong danh sách
     (SITE / '_redirects').write_text('\n'.join(dong) + '\n', encoding='utf-8')
     # Sơ đồ trang cho Google
     ds = [t for t, *_ in PAGES if t not in KHONG_CHI_MUC]
