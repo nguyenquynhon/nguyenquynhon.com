@@ -2774,8 +2774,8 @@ import unicodedata as _ud_hm
 GHM_KHAU = 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức.'
 GHM_TINH_THAN = 'Không dạy người khác phải trở thành ai. Chỉ cùng nhau học cách hiểu mình, biết chăm sóc và sống tỉnh thức hơn mỗi ngày.'
 # cấu hình từng góc: khóa (tên file nội dung, thư mục ảnh, khóa trang), tên, địa chỉ, nhãn trên tiêu đề, câu dưới tiêu đề, danh mục quản trị, mô tả, chú thích ảnh theo số bài
-GOC_DS = [
-    {'khoa': 'goc-hieu-minh', 'ten': 'Góc Hiểu mình', 'url': 'nhan-y-dao/tri-thuc/goc-hieu-minh/', 'nhan': 'Tri thức sức khỏe', 'cau': GHM_TINH_THAN,
+GOC_DS = [  # Góc Hiểu mình: Thầy 12/12/2026 chuyển từ Sức khỏe › Tri thức sang Không gian › Về nhà (301 trong khối KHÔNG GIAN)
+    {'khoa': 'goc-hieu-minh', 'ten': 'Góc Hiểu mình', 'url': 'khong-gian/ve-nha/goc-hieu-minh/', 'nhan': 'Về nhà – Hiểu mình', 'cau': GHM_TINH_THAN,
      'danh_muc': 'Góc hiểu mình', 'mo': 'Những bài đọc ngắn về cơ thể, tâm trí, cảm xúc, thói quen và lối sống, mỗi bài kèm một thực hành hôm nay.',
      'alt': {'01': 'Bồ đoàn thiền trên tấm thảm, sàn gỗ hiên tre buổi sáng', '02': 'Hiên gỗ đón nắng sớm, tấm thảm tập và gối tựa giữa rừng tre',
              '03': 'Lối đá nhỏ xuyên rừng tre dẫn tới cổng gỗ', '04': 'Hiên gỗ giữa rừng cây, tấm thảm tập trải dưới nắng',
@@ -7357,6 +7357,10 @@ AS_PAGES = [('phap-lanh/84-asana.html', '84 Asana Yoga Cổ Điển | Sức Kh�
 # Chủ đề chưa có bài ghi "Đang biên soạn" (Giai đoạn 2 chờ Thầy gửi hoặc duyệt bài, KHÔNG tự viết).
 # Mỗi chủ đề: (tên, href) — href '' = Đang biên soạn; '#x' = mục trên chính trang gốc; 'x.html' = trang khác (tính từ gốc web).
 _GHM = 'nhan-y-dao/tri-thuc/goc-hieu-minh/'
+# Thầy 12/12/2026 "Làm cả 2": Góc Hiểu mình về hẳn Về nhà – Hiểu mình. Địa chỉ cũ (góc, chủ đề, bài) chuyển 301 sang địa chỉ mới.
+_GHM_MOI = 'khong-gian/ve-nha/goc-hieu-minh/'
+CHUYEN_THEM.update({_v.replace(_GHM_MOI, _GHM, 1): _v for _v in list(DUONG.values()) if _v.startswith(_GHM_MOI)})
+_GHM = _GHM_MOI
 KG_HT = [  # cánh cổng 01 · Hành trình tỉnh thức (khóa trang gốc, tên, một dòng, lưu ý cho người đọc, chủ đề)
     dict(khoa='kg-tinh-thuc-la-gi.html', ten='Tỉnh thức là gì?', mo='Hiểu đúng về tỉnh thức: không phải một danh hiệu, một trạng thái thần bí hay điều gì xa vời.', ghi='',
          cd=[('Tỉnh thức là gì?', ''), ('Tỉnh thức có phải là giác ngộ?', ''), ('Hành trình tỉnh thức bắt đầu từ đâu?', ''),
@@ -7620,6 +7624,7 @@ ve_nha = f'''
 <section class="muc"><div class="khung">
   <p class="so-muc hien-dan kgh-giua"><b>·</b><i></i>Cho người mới bắt đầu</p>
   <div class="kgh-moi">{''.join(f'<a class="kgh-moi__o hien-dan" href="{_GHM}{h}"><small>Góc Hiểu mình</small><b>{t}</b></a>' for t, h in (KG_VN[0]['doc'][0], KG_VN[2]['doc'][0], KG_VN[3]['doc'][0]))}</div>
+  <p class="kgh-phu hien-dan"><a href="{_GHM}">Đọc cả mười lăm bài ở Góc Hiểu mình →</a></p>
 </div></section>
 <section class="muc dai-phu" id="mot-phut"><div class="khung" style="max-width:760px">
   {tieu_muc('·', 'Một phút tĩnh tâm', 'Thở cùng tôi', lop='chu-vua', sen=False)}
@@ -7636,11 +7641,32 @@ ve_nha = f'''
 thong_diep = chuong_dau('06', 'Hành trình tỉnh thức', 'Chiêm nghiệm cuộc sống', '', KG_HT[5]['mo']) + kg_nhom_khoi(KG_HT, 5).replace(
     f'<h2 class="hien-dan">Trong nhóm {KG_HT[5]["ten"]}</h2>\n  <p class="kgh-nhom__mo hien-dan">{KG_HT[5]["mo"]}</p>', '<h2 class="hien-dan">Các chủ đề</h2>', 1)
 triet_ly += kg_nhom_khoi(KG_HT, 1, goc='../')
+# Thầy 12/12/2026 "Làm cả 2": bài thực hành từng bước của Hơi thở tỉnh thức sang Thực hành (trang gốc /phap-lanh/moi-ngay/hoi-tho-tinh-thuc/).
+# Trang Không gian chỉ giữ phần vì sao + một lối dẫn sang. Nội dung HT_BAI, HT_AN_TOAN giữ nguyên văn.
+_HT_CU = hoi_tho_trang[hoi_tho_trang.index('<section class="muc dai-phu" id="bai-thuc-hanh">'):]
+_HT_CU = _HT_CU[:_HT_CU.index('</section>') + len('</section>')]
+hoi_tho_trang = hoi_tho_trang.replace(_HT_CU, f'''<section class="muc dai-phu" id="bai-thuc-hanh"><div class="khung tt-doc">
+  {tieu_muc('02', 'Thực hành', 'Muốn thực hành từng bước?', 'Ở đây là lý do vì sao. Cách làm từng bước nằm ở mục Thực hành.', lop='chu-vua', sen=False)}
+  <div class="nhom-nut hien-dan" style="justify-content:center"><a class="nut" href="bai-viet/tho-tinh-thuc.html">Bài thực hành hơi thở tỉnh thức →</a></div>
+</div></section>''', 1)
+tho_tinh_thuc = f'''
+{chuong_dau('·', 'Thực hành', 'Hơi thở tỉnh thức', 'Một ngày tỉnh thức', 'Bài thực hành từng bước. Thời lượng gợi ý: 1–3 phút khi mới bắt đầu.', goc='../')}
+<section class="muc" style="padding-top:clamp(30px,4vw,60px)"><div class="khung tt-doc">
+  <ol class="dmt-buoc hien-dan">{''.join(f'<li><span>{i}</span><p>{x}</p></li>' for i, x in enumerate(HT_BAI, 1))}</ol>
+  <div class="tt-an-toan hien-dan" style="margin-top:22px">{bt('canh-bao', 'bt ht-canh-bao')}<b>Lưu ý an toàn</b><p>{HT_AN_TOAN}</p></div>
+  <div class="nhom-nut hien-dan" style="justify-content:center;margin-top:28px"><a href="#" class="nut" data-mo-tho>Thở cùng tôi 1 phút</a><a class="nut vien" href="tho-4-6.html">Thở 4–6</a></div>
+  <p class="kgh-ve hien-dan">Vì sao hơi thở là điểm tựa của tỉnh thức? <a href="../hoi-tho.html">Đọc ở Không gian →</a></p>
+</div></section>
+'''
+DUONG['bai-viet/tho-tinh-thuc.html'] = 'phap-lanh/moi-ngay/hoi-tho-tinh-thuc/'
+TEN_DUONG['phap-lanh/moi-ngay/hoi-tho-tinh-thuc/'] = 'Hơi thở tỉnh thức'
 hoi_tho_trang += kg_nhom_khoi(KG_HT, 2)
 den_minh_tam_trang += kg_nhom_khoi(KG_HT, 4, goc='../')
 bieu_tuong += kg_nhom_khoi(KG_HT, 6)
 cau_chuyen += kg_nhom_khoi(KG_HT, 7)
-KG_TRANG_MOI = [('kg-tinh-thuc-la-gi.html', 'Tỉnh thức là gì? · Hành trình tỉnh thức · Đức Nghiêm Trí',
+KG_TRANG_MOI = [('bai-viet/tho-tinh-thuc.html', 'Hơi thở tỉnh thức · Bài thực hành từng bước · Thực hành · Đức Nghiêm Trí',
+                 'Bài thực hành hơi thở tỉnh thức từng bước, 1–3 phút khi mới bắt đầu, kèm lưu ý an toàn.', tho_tinh_thuc, '../'),
+                ('kg-tinh-thuc-la-gi.html', 'Tỉnh thức là gì? · Hành trình tỉnh thức · Đức Nghiêm Trí',
                  'Hiểu đúng về tỉnh thức: không phải danh hiệu, trạng thái thần bí hay điều xa vời. Các chủ đề đang biên soạn.', kg_nhom_trang(KG_HT, 0, 'ht'), ''),
                 ('tam-nhanh-yoga.html', 'Tám nhánh Yoga và hành trình người thực hành · Đức Nghiêm Trí',
                  'Tám cánh cổng của người thực hành theo cách đúc kết của Đức Nghiêm Trí, và nền tảng tám nhánh Yoga theo Yoga Sutra của Patanjali.', tam_nhanh_yoga, '')] + [
