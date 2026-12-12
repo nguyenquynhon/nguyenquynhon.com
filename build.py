@@ -1885,7 +1885,7 @@ def bia_sach(goc=''):
 def canh_ve_nha_tc():
     """Ảnh Về nhà trên trang chủ: 8 vòng sáng là liên kết sang trang Về nhà, mở đúng cánh cổng."""
     nut = ''.join(
-        f'<a class="vn-nut" href="ve-nha.html#cong-{i+1}" style="--i:{i};left:{x/1448*100:.2f}%;top:{y/1086*100:.2f}%" '
+        f'<a class="vn-nut" href="tam-nhanh-yoga.html#cong-{i+1}" style="--i:{i};left:{x/1448*100:.2f}%;top:{y/1086*100:.2f}%" '
         f'aria-label="Cánh cổng {i+1}: {TOM_TAT[i][0]} ({CONG[i][0]})"><span>{i+1}</span></a>'
         for i, (x, y) in enumerate(VI_TRI_ANH))
     return f'''<div class="vn-canh">
@@ -2467,7 +2467,7 @@ BON_TRU = [
      [('Thở 4–6: một phút trở về', 'bai-viet/tho-4-6.html')], ('Đọc Đèn Minh Tâm', 'tinh-thuc/den-minh-tam.html')),
     ('van-dong', 'Vận động dưỡng sinh', 'bang-day.jpg', 'Yoga trị liệu, khí công, hơi thở, phục hồi chức năng vận động.',
      ['Yoga trị liệu', 'Vận động phù hợp', 'Dưỡng sinh', 'Chăm sóc hệ cơ xương khớp', 'Duy trì khả năng vận động', 'Phục hồi và tự chăm sóc tại nhà'],
-     [], ('Xem tám cánh cổng Về Nhà', 've-nha.html')),
+     [], ('Xem tám cánh cổng Yoga', 'tam-nhanh-yoga.html')),
     ('an-uong', 'Ăn uống cân bằng', 'ban-tay.jpg', 'Ăn thuận tự nhiên, hiểu âm dương và đặc tính thực phẩm.',
      ['Dinh dưỡng căn bản', 'Ăn uống điều độ', 'Thực phẩm tự nhiên', 'Âm dương trong văn hóa dưỡng sinh', 'Ayurveda và thực dưỡng', 'Lựa chọn thực phẩm phù hợp với cá nhân'],
      [], ('Vào góc Dưỡng sinh của thư viện', 'tinh-thuc/thu-vien.html#duong-sinh')),
@@ -5907,7 +5907,7 @@ hoi_tho_trang = f"""
 </div></section>
 <section class="muc" style="padding-top:0"><div class="khung">
   <div class="luoi luoi-2">
-    <a class="buoc-tiep hien-dan" href="ve-nha.html#cong-4"><small>Về nhà · Cánh cổng 4</small><b>Điều hòa hơi thở (Pranayama) →</b><span>Hơi thở là chiếc cầu nối giữa thân thể và tâm trí.</span></a>
+    <a class="buoc-tiep hien-dan" href="tam-nhanh-yoga.html#cong-4"><small>Tám nhánh Yoga · Cánh cổng 4</small><b>Điều hòa hơi thở (Pranayama) →</b><span>Hơi thở là chiếc cầu nối giữa thân thể và tâm trí.</span></a>
     <a class="buoc-tiep hien-dan" href="tinh-thuc/den-minh-tam.html#thap-den"><small>Đèn Minh Tâm</small><b>Thắp đèn Minh Tâm →</b><span>Thắp sáng sự hiểu biết, soi đường trở về chính mình.</span></a>
   </div>
 </div></section>
@@ -6681,8 +6681,6 @@ NOINDEX_THEM |= {'phap-lanh/108-huyet/the-nho.html', 'phap-lanh/108-huyet/tien-d
 # Hai trang trùng đã gộp (chuyển 301 về trang gốc): ngừng sinh trang, biến nội dung vẫn để trong build.py
 BO_TRANG_V2 = {'sk-cham-soc.html', 'sk-thu-vien.html'}
 TIEU_DE_V2 = {
-    've-nha.html': 'Về nhà – Hiểu mình · Đức Nghiêm Trí',
-    'thong-diep.html': 'Chiêm nghiệm · Hơi thở tỉnh thức, tự soi tâm · Đức Nghiêm Trí',
     'phap-lanh/tim.html': 'Hôm nay bạn cần gì? · Thực hành · Đức Nghiêm Trí',
     'pl-phap.html': '108 Pháp lành · Chín nhóm thực hành · Đức Nghiêm Trí',
     'phap-lanh/lo-trinh.html': 'Bản đồ thực hành · Đức Nghiêm Trí',
@@ -7060,6 +7058,304 @@ AS_PAGES = [('phap-lanh/84-asana.html', '84 Asana Yoga Cổ Điển | Sức Kh�
 
 
 
+# ================= KHÔNG GIAN · HAI CÁNH CỔNG (Thầy gửi đặc tả 12/12/2026, Giai đoạn 1: kiến trúc) =================
+# Trang tổng /khong-gian/ chỉ nhấn hai cánh cổng lớn: Hành trình tỉnh thức · Về nhà – Hiểu mình. 14 nhóm nằm BÊN TRONG từng cổng.
+# Thầy dặn: không thành thư viện bài quá lớn (đi như hành trình được dẫn dắt); Người khởi xướng không nổi bật;
+# Không gian giải thích VÌ SAO, Thực hành hướng dẫn LÀM THẾ NÀO. Một nội dung một trang gốc: nhóm nào đã có trang thì
+# trang đó là trang gốc của nhóm (thêm khối "Trong nhóm này" ở cuối), nhóm chưa có thì có trang nhóm mới.
+# Chủ đề chưa có bài ghi "Đang biên soạn" (Giai đoạn 2 chờ Thầy gửi hoặc duyệt bài, KHÔNG tự viết).
+# Mỗi chủ đề: (tên, href) — href '' = Đang biên soạn; '#x' = mục trên chính trang gốc; 'x.html' = trang khác (tính từ gốc web).
+_GHM = 'nhan-y-dao/tri-thuc/goc-hieu-minh/'
+KG_HT = [  # cánh cổng 01 · Hành trình tỉnh thức (khóa trang gốc, tên, một dòng, lưu ý cho người đọc, chủ đề)
+    dict(khoa='kg-tinh-thuc-la-gi.html', ten='Tỉnh thức là gì?', mo='Hiểu đúng về tỉnh thức: không phải một danh hiệu, một trạng thái thần bí hay điều gì xa vời.', ghi='',
+         cd=[('Tỉnh thức là gì?', ''), ('Tỉnh thức có phải là giác ngộ?', ''), ('Hành trình tỉnh thức bắt đầu từ đâu?', ''),
+             ('Sống tỉnh thức khác gì với sống theo thói quen?', ''), ('Tỉnh thức trong những việc bình thường', ''),
+             ('Nhận biết hiện tại và khả năng quan sát chính mình', ''), ('Những hiểu lầm thường gặp về tỉnh thức', '')]),
+    dict(khoa='tinh-thuc/triet-ly.html', ten='Triết lý Sức khỏe Tỉnh thức Việt', mo='Nền tảng tư tưởng và định hướng chăm sóc con người của Đức Nghiêm Trí.', ghi='',
+         cd=[('Sức khỏe Tỉnh thức Việt là gì?', '#h1-trang'), ('Hiểu mình – Biết chăm sóc – Sống tỉnh thức', '#tinh-than-duc-nghiem-tri'),
+             ('Sức khỏe là một hành trình, không chỉ là sự vắng mặt của bệnh tật', ''), ('Bốn trụ cột Sức khỏe Tỉnh thức Việt', '#tam'),
+             ('Thân – Tâm – Trí có mối liên hệ như thế nào?', ''), ('Chủ động chăm sóc sức khỏe và trách nhiệm với bản thân', ''),
+             ('Cơ chế tự điều hòa và phục hồi tự nhiên của cơ thể', ''), ('Vì sao chăm sóc sức khỏe cần nhìn nhận con người một cách toàn diện?', '')]),
+    dict(khoa='hoi-tho.html', ten='Hơi thở và cốt lõi tỉnh thức', mo='Vì sao hơi thở là điểm tựa để nhận biết hiện tại.',
+         ghi='Phần giải thích cơ chế sinh lý của hơi thở được tách riêng với phần chiêm nghiệm và triết lý thực hành. Bài tập thở cụ thể nằm ở Thực hành.',
+         cd=[('Vì sao hơi thở là điểm tựa của sự tỉnh thức?', '#y-nghia'), ('Hơi thở tự nhiên và hơi thở có ý thức', ''),
+             ('Quan sát hơi thở mà không cần điều khiển', ''), ('Hơi thở và khả năng nhận biết trạng thái thân tâm', ''),
+             ('Hơi thở trong đời sống thường ngày', '#doi-song'), ('Những điều cần tránh khi thực hành hơi thở', ''),
+             ('Cốt lõi biểu tượng logo: vòng thở tỉnh thức', '')]),
+    dict(khoa='tam-nhanh-yoga.html', ten='Tám nhánh Yoga và hành trình người thực hành', mo='Nền tảng Yoga truyền thống và cách nhìn nhận thực hành của Đức Nghiêm Trí.',
+         ghi='Tám cánh cổng ở đầu trang này là cách đúc kết và diễn giải riêng của Đức Nghiêm Trí, không phải bản phân loại cổ điển. Phần tám nhánh theo Yoga Sutra của Patanjali được biên soạn riêng.',
+         cd=[('Yoga là gì? Hiểu đúng về con đường Yoga', ''), ('Tám nhánh Yoga theo Yoga Sutra của Patanjali', ''),
+             ('Yama – Nền tảng đạo đức trong đời sống', ''), ('Niyama – Tu dưỡng và kỷ luật bản thân', ''),
+             ('Asana – Nhận biết thân thể qua tư thế', ''), ('Pranayama – Hơi thở và năng lượng sống trong truyền thống Yoga', ''),
+             ('Pratyahara – Hướng sự chú ý vào bên trong', ''), ('Dharana – Sự tập trung', ''), ('Dhyana – Thiền định', ''),
+             ('Samadhi – Trạng thái định trong hệ thống Yoga truyền thống', ''),
+             ('Tám bậc thực hành của một Yogi theo cách đúc kết và diễn giải riêng của Đức Nghiêm Trí', '#cong-1'),
+             ('Từ thực hành đến chuyển hóa đời sống', '')]),
+    dict(khoa='tinh-thuc/den-minh-tam.html', ten='Đèn Minh Tâm', mo='Một biểu tượng và một cách thực hành tự soi chiếu: phần ý nghĩa và phần thực hành.',
+         ghi='Đèn Minh Tâm là nội dung thực hành nội tâm, không phải công cụ chẩn đoán hoặc điều trị bệnh.',
+         cd=[('Đèn Minh Tâm là gì?', '#y-nghia-den'), ('Ý nghĩa của ánh sáng Minh Tâm', '#ba-anh-sang'), ('Biểu tượng hoa sen và ánh sáng', ''),
+             ('Minh Tâm – soi sáng nhận thức hay tìm kiếm điều bên ngoài?', ''), ('Tự soi tâm là gì?', '#tu-soi-tam'),
+             ('Nhận biết suy nghĩ, cảm xúc và phản ứng', ''), ('Biết ơn nhân duyên trong đời sống', '#biet-on-nhan-duyen'),
+             ('Một phút tĩnh tâm mỗi ngày', '#phut-tinh-tam'), ('Thực hành Đèn Minh Tâm trong đời sống', '#thuc-hanh-thap-den')]),
+    dict(khoa='thong-diep.html', ten='Chiêm nghiệm cuộc sống', mo='Những góc nhìn giúp quan sát cuộc sống và nhận ra cách mình đang sống.',
+         ghi='Ở đây không quy kết bệnh tật là quả báo, lỗi tâm thức hay hệ quả của việc thiếu tỉnh thức. Góc nhìn triết lý, trải nghiệm cá nhân và kiến thức y khoa được tách riêng.',
+         cd=[('Bệnh từ đâu? Đau khổ hay bài học?', ''), ('Sống an nhiên tự tại là đích đến hay hành trình?', ''),
+             ('Vô thường và cách con người đối diện với thay đổi', ''), ('Khổ đau và khả năng nhận biết khổ đau', ''),
+             ('Nhân duyên trong đời sống', ''), ('Buông bỏ và chấp nhận khác nhau như thế nào?', ''), ('Biết đủ và sống đơn giản', ''),
+             ('Tâm an có phải là không còn cảm xúc?', ''), ('Biết ơn trong những điều bình dị', ''), ('Khi nào chúng ta thật sự lắng nghe chính mình?', '')]),
+    dict(khoa='bieu-tuong.html', ten='Biểu tượng và ý nghĩa', mo='Hệ thống nhận diện và các biểu tượng của Đức Nghiêm Trí.',
+         ghi='Ý nghĩa được giải thích theo định hướng và cách diễn giải của thương hiệu, không gán nguồn gốc lịch sử hay giáo lý chưa được xác minh.',
+         cd=[('Ý nghĩa biểu tượng logo Đức Nghiêm Trí', ''), ('Hình tượng cây tre – sức sống và sự bền bỉ', ''),
+             ('Vòng tròn hơi thở – sự trở về và tính liên tục', ''), ('Hoa sen – sự thanh khiết và trưởng dưỡng', ''),
+             ('Ánh sáng – biểu tượng của nhận biết', ''), ('Màu sắc và tinh thần nhận diện thương hiệu', ''),
+             ('Ý nghĩa pháp danh Đức Nghiêm Trí', 'giai-ma.html')]),
+    dict(khoa='hanh-trinh.html', ten='Người khởi xướng', mo='Vừa đủ để hiểu nguồn gốc và trách nhiệm của người khởi xướng không gian này.', ghi='',
+         cd=[('Đức Nghiêm Trí – Người khởi xướng Sức khỏe Tỉnh thức Việt', '#cau-chuyen'), ('Hành trình từ kỹ sư đến con đường chăm sóc sức khỏe tự nhiên', '#ky-su'),
+             ('Những trải nghiệm sức khỏe đã làm thay đổi nhận thức', '#dau-benh'), ('Hành trình học hỏi và thực hành YHCT, Yoga trị liệu và chăm sóc tự nhiên', 'chung-nhan.html'),
+             ('Duyên lành với Phật pháp và pháp danh Đức Nghiêm Trí', '#quy-y'), ('Những bài học từ quá trình đồng hành cùng cộng đồng', '#gioi-han'),
+             ('Lời cam kết trong học tập, thực hành và phụng sự', 'tinh-thuc/loi-cam-ket.html')]),
+]
+KG_VN = [  # cánh cổng 02 · Về nhà – Hiểu mình. doc = bài đã có ở Góc Hiểu mình (trang gốc bên Sức khỏe, chỉ liên kết)
+    dict(khoa='vn-than-the.html', dia='khong-gian/ve-nha/than-the/', ten='Nhận biết thân thể', mo='Lắng nghe tín hiệu của cơ thể trước khi nó phải lên tiếng bằng cơn đau.', ghi='',
+         cd=[('Cơ thể đang nói với chúng ta điều gì?', ''), ('Học cách lắng nghe tín hiệu cơ thể', ''), ('Nhận biết căng thẳng và thư giãn', ''),
+             ('Quan sát tư thế và thói quen vận động', ''), ('Nhận biết giới hạn của cơ thể', ''), ('Mối liên hệ giữa nghỉ ngơi và sức khỏe', ''),
+             ('Vì sao không nên đợi đến khi đau mới quan tâm cơ thể?', '')],
+         doc=[('Cơ thể luôn có cách nói riêng', 'co-the/co-the-luon-co-cach-noi-rieng/'), ('Đừng đợi cơ thể lên tiếng mới bắt đầu chăm sóc', 'co-the/dung-doi-co-the-len-tieng-moi-bat-dau-cham-soc/')]),
+    dict(khoa='vn-hoi-tho.html', dia='khong-gian/ve-nha/hoi-tho/', ten='Nhận biết hơi thở', mo='Hơi thở của mình lúc này ra sao: nông hay sâu, vội hay chậm.',
+         ghi='Không ép buộc hơi thở. Nếu thấy chóng mặt, khó chịu hay hồi hộp, hãy dừng lại và thở tự nhiên.',
+         cd=[('Hơi thở hiện tại của tôi như thế nào?', ''), ('Nhận biết hơi thở nông, nhanh hoặc gấp', ''), ('Quan sát hơi thở khi căng thẳng', ''),
+             ('Hơi thở khi nghỉ ngơi', ''), ('Trở về với hơi thở trong những khoảnh khắc bận rộn', ''), ('Học cách không ép buộc hơi thở', ''),
+             ('Những dấu hiệu cần dừng thực hành', '')],
+         doc=[('Hơi thở – Cánh cửa trở về với cơ thể', 'co-the/hoi-tho-canh-cua-tro-ve-voi-co-the/')]),
+    dict(khoa='vn-tam.html', dia='khong-gian/ve-nha/tam-va-suy-nghi/', ten='Nhận biết tâm và suy nghĩ', mo='Tâm mình đang ở đâu, và suy nghĩ nào đang dẫn mình đi.', ghi='',
+         cd=[('Tâm mình đang ở đâu?', ''), ('Nhận biết suy nghĩ đang diễn ra', ''), ('Phân biệt suy nghĩ và sự thật', ''),
+             ('Vì sao chúng ta thường phản ứng theo thói quen?', ''), ('Quan sát tâm khi vui, buồn, lo lắng hoặc tức giận', ''),
+             ('Tập dừng lại trước khi phản ứng', ''), ('Lắng nghe chính mình mà không vội phán xét', '')],
+         doc=[('Không phải suy nghĩ nào cũng là sự thật', 'tam-tri/khong-phai-suy-nghi-nao-cung-la-su-that/'), ('Khi tâm trí không chịu nghỉ ngơi', 'tam-tri/khi-tam-tri-khong-chiu-nghi-ngoi/'),
+              ('Học cách quan sát thay vì phản ứng ngay lập tức', 'tam-tri/hoc-cach-quan-sat-thay-vi-phan-ung-ngay-lap-tuc/')]),
+    dict(khoa='vn-cam-xuc.html', dia='khong-gian/ve-nha/cam-xuc/', ten='Nhận biết cảm xúc', mo='Gọi tên cảm xúc đang có mặt, thấy nó trên cơ thể, không vội chiều theo.',
+         ghi='Khi cảm xúc quá mạnh hoặc kéo dài, hãy tìm đến người thân, chuyên gia tâm lý hay cơ sở y tế. Đó là một cách chăm sóc mình.',
+         cd=[('Cảm xúc là gì?', ''), ('Nhận diện cảm xúc đang có mặt', ''), ('Cảm xúc và biểu hiện trên cơ thể', ''),
+             ('Vì sao chúng ta có xu hướng né tránh cảm xúc?', ''), ('Chấp nhận cảm xúc không có nghĩa là chiều theo mọi cảm xúc', ''),
+             ('Cách quan sát cảm xúc trong giao tiếp', ''), ('Khi cảm xúc quá mạnh, cần tìm kiếm sự hỗ trợ như thế nào?', '')],
+         doc=[('Cảm xúc không phải là điều cần phải che giấu', 'cam-xuc/cam-xuc-khong-phai-la-dieu-can-phai-che-giau/'),
+              ('Đằng sau cơn giận có thể là một điều chưa được thấu hiểu', 'cam-xuc/dang-sau-con-gian-co-the-la-mot-dieu-chua-duoc-thau-hieu/'),
+              ('Đừng vội vàng xua đuổi nỗi buồn', 'cam-xuc/dung-voi-vang-xua-duoi-noi-buon/')]),
+    dict(khoa='vn-thoi-quen.html', dia='khong-gian/ve-nha/thoi-quen-loi-song/', ten='Nhận biết thói quen và lối sống', mo='Nhìn lại một ngày của mình: điều gì nuôi dưỡng, điều gì làm mình mệt.', ghi='',
+         cd=[('Một ngày của tôi đang diễn ra như thế nào?', ''), ('Thói quen nào đang nuôi dưỡng sức khỏe?', ''), ('Thói quen nào đang làm cơ thể mệt mỏi?', ''),
+             ('Mối liên hệ giữa ăn uống, vận động và nghỉ ngơi', ''), ('Nhận biết sự lệ thuộc vào thiết bị và thông tin', ''),
+             ('Sống chậm lại giữa nhịp sống bận rộn', ''), ('Bắt đầu thay đổi từ một việc nhỏ', '')],
+         doc=[('Cuộc sống được tạo nên từ những điều lặp lại', 'thoi-quen/cuoc-song-duoc-tao-nen-tu-nhung-dieu-lap-lai/'),
+              ('Vì sao chúng ta biết điều tốt nhưng vẫn khó thực hiện?', 'thoi-quen/vi-sao-chung-ta-biet-dieu-tot-nhung-van-kho-thuc-hien/'),
+              ('Sống thuận tự nhiên bắt đầu từ những điều giản dị', 'loi-song/song-thuan-tu-nhien-bat-dau-tu-nhung-dieu-gian-di/')]),
+    dict(khoa='vn-tu-soi.html', dia='khong-gian/ve-nha/tu-soi-chieu/', ten='Tự soi chiếu và quay về', mo='Vài câu hỏi để dừng lại, nhìn lại một ngày và trở về với chính mình.', ghi='',
+         cd=[('Hôm nay tôi có thật sự lắng nghe mình?', ''), ('Tôi đang sống theo lựa chọn hay theo thói quen?', ''), ('Điều gì đang khiến tôi mệt mỏi?', ''),
+             ('Tôi đang cần điều gì trong hiện tại?', ''), ('Biết ơn cơ thể và những điều bình dị', ''), ('Nhìn lại một ngày bằng sự tỉnh thức', ''),
+             ('Một phút trở về với chính mình', 've-nha.html#mot-phut')],
+         doc=[('Sống tỉnh thức là biết mình đang sống như thế nào', 'loi-song/song-tinh-thuc-la-biet-minh-dang-song-nhu-the-nao/')]),
+]
+DUONG.update({'kg-tinh-thuc-la-gi.html': 'khong-gian/tinh-thuc-la-gi/', 'tam-nhanh-yoga.html': 'khong-gian/tam-nhanh-yoga/',
+              **{n['khoa']: n['dia'] for n in KG_VN}})
+TEN_DUONG.update({'khong-gian/hanh-trinh-tinh-thuc/': 'Hành trình tỉnh thức', 'khong-gian/ve-nha/': 'Về nhà – Hiểu mình',
+                  'khong-gian/tinh-thuc-la-gi/': 'Tỉnh thức là gì?', 'khong-gian/tam-nhanh-yoga/': 'Tám nhánh Yoga',
+                  'khong-gian/thong-diep-nhan-sinh/': 'Chiêm nghiệm cuộc sống', 'khong-gian/hoi-tho-tinh-thuc/': 'Hơi thở tỉnh thức',
+                  **{n['dia']: n['ten'] for n in KG_VN}})
+# Breadcrumb: mọi nhóm của cổng 01 nằm dưới Hành trình tỉnh thức (địa chỉ giữ nguyên)
+for _n in KG_HT:
+    CHA_RIENG[DUONG[_n['khoa']]] = 'khong-gian/hanh-trinh-tinh-thuc/'
+# Nhóm chưa có bài nào: vẫn mở được nhưng ẩn khỏi Google, sitemap, tìm kiếm cho tới khi có bài (Giai đoạn 2)
+_KG_TRONG = {n['khoa'] for n in KG_HT + KG_VN if not any(h for _, h in n['cd']) and not n.get('doc')}
+NOINDEX_THEM |= _KG_TRONG
+KHONG_CHI_MUC |= _KG_TRONG
+
+# Sổ "Mới trong Không gian" (trang tổng hiện 3 mục mới nhất, xen kẽ hai cổng). Có bài mới: thêm một dòng (ngày, 'ht'|'vn', tên, một dòng, href).
+KG_MOI = [
+    ('2026-12-11', 'ht', 'Tinh thần Đức Nghiêm Trí', 'Cùng nhau hiểu mình, biết chăm sóc, sống tỉnh thức.', 'tinh-thuc/triet-ly.html#tinh-than-duc-nghiem-tri'),
+    ('2026-12-11', 'vn', 'Góc Hiểu mình', 'Mười lăm bài nền tảng về cơ thể, tâm trí, cảm xúc, thói quen và lối sống.', _GHM),
+    ('2026-12-10', 'ht', 'Thắp đèn Minh Tâm', 'Ý nghĩa ngọn đèn, phút tĩnh tâm và biết ơn nhân duyên.', 'tinh-thuc/den-minh-tam.html'),
+    ('2026-12-06', 'ht', 'Hơi thở tỉnh thức', 'Một hơi thở, một lần trở về với sự sống đang hiện diện.', 'hoi-tho.html'),
+    ('2026-12-06', 'ht', 'Đức Nghiêm Trí', 'Ý nghĩa ba chữ Đức – Nghiêm – Trí.', 'giai-ma.html'),
+    ('2026-12-02', 'vn', 'Năm câu tự soi', 'Hôm nay bạn thế nào? Mở từng câu, đọc chậm, trả lời trong lòng.', 've-nha.html#tu-soi'),
+]
+_KG_CONG_TEN = {'ht': 'Hành trình tỉnh thức', 'vn': 'Về nhà – Hiểu mình'}
+
+
+def kg_moi(n=3, chi=None):
+    """n mục mới nhất; chi=None thì xen kẽ hai cổng (bắt đầu từ cổng có mục mới nhất)."""
+    ds = sorted(KG_MOI, key=lambda x: x[0], reverse=True)
+    if chi:
+        return [x for x in ds if x[1] == chi][:n]
+    hang = {k: [x for x in ds if x[1] == k] for k in ('ht', 'vn')}
+    luot, ra = ds[0][1] if ds else 'ht', []
+    while len(ra) < n and (hang['ht'] or hang['vn']):
+        if hang[luot]:
+            ra.append(hang[luot].pop(0))
+        luot = 'vn' if luot == 'ht' else 'ht'
+    return ra
+
+
+def kg_the_moi(ds, goc=''):
+    return '<div class="kgh-moi">' + ''.join(
+        f'<a class="kgh-moi__o hien-dan" href="{goc}{h}"><small>{_KG_CONG_TEN[c]}</small><b>{t}</b><span>{m}</span></a>' for _, c, t, m, h in ds) + '</div>'
+
+
+def kg_duong(ds, goc='', so_dau=1):
+    """Con đường các nhóm (dọc, đánh số chặng), mỗi chặng: tên + một dòng + vài chủ đề + Bước vào. Không xếp thành lưới thẻ ngang hàng (Thầy 12/12/2026)."""
+    o = ''
+    for i, n in enumerate(ds, so_dau):
+        mau = ' · '.join(t for t, _ in n['cd'][:3])
+        co = sum(1 for _, h in n['cd'] if h) + len(n.get('doc', []))
+        o += (f'<li class="kgh-chang hien-dan"><a href="{goc}{n["khoa"]}"><span class="kgh-chang__so">{i:02d}</span>'
+              f'<span class="kgh-chang__chu"><b>{n["ten"]}</b><span>{n["mo"]}</span><small>{mau}…</small></span>'
+              f'<i>{"Bước vào →" if co else "Xem chủ đề →"}</i></a></li>')
+    return f'<ol class="kgh-duong">{o}</ol>'
+
+
+def _kg_chu_de(n, goc):
+    o = ''
+    for t, h in n['cd']:
+        if not h:
+            o += f'<li class="kgh-cd--cho"><span>{t}</span><em>Đang biên soạn</em></li>'
+        else:
+            o += f'<li><a href="{h if h.startswith("#") else goc + h}">{t} →</a></li>'
+    return f'<ol class="kgh-cd">{o}</ol>'
+
+
+def kg_nhom_khoi(ds, i, goc='', cong='ht'):
+    """Khối "Trong nhóm này": chủ đề, bài đã có, lối sang nhóm trước/sau, về cổng, sang Thực hành."""
+    n = ds[i]
+    ve = 'hanh-trinh-tt.html' if cong == 'ht' else 've-nha.html'
+    so_ht = 7 if cong == 'ht' else len(ds)
+    truoc = ds[i - 1] if i > 0 else None
+    sau = ds[i + 1] if i + 1 < so_ht else None
+    doc = ''.join(f'<li><a href="{goc}{_GHM}{h}">{t} →</a></li>' for t, h in n.get('doc', []))
+    return f'''<section class="muc kgh-nhom" id="trong-nhom"><div class="khung kgh-hep">
+  <p class="so-muc hien-dan"><b>{i + 1:02d}</b><i></i>{_KG_CONG_TEN[cong]}</p>
+  <h2 class="hien-dan">Trong nhóm {n["ten"]}</h2>
+  <p class="kgh-nhom__mo hien-dan">{n["mo"]}</p>
+  {f'<p class="kgh-ghi hien-dan">{n["ghi"]}</p>' if n["ghi"] else ''}
+  {_kg_chu_de(n, goc)}
+  {f'<div class="kgh-doc hien-dan"><b>Đọc trước những bài đã có</b><span>Ở Góc Hiểu mình</span><ul>{doc}</ul></div>' if doc else ''}
+  <nav class="kgh-tiep hien-dan" aria-label="Nhóm trước và sau">
+    {f'<a href="{goc}{truoc["khoa"]}"><small>← Nhóm trước</small>{truoc["ten"]}</a>' if truoc else '<span></span>'}
+    {f'<a class="kgh-tiep__sau" href="{goc}{sau["khoa"]}"><small>Nhóm tiếp →</small>{sau["ten"]}</a>' if sau else '<span></span>'}
+  </nav>
+  <p class="kgh-ve hien-dan"><a href="{goc}{ve}">← Trở lại cánh cổng {_KG_CONG_TEN[cong]}</a> · <a href="{goc}phap-lanh.html">Muốn thực hành? Sang Thực hành →</a></p>
+</div></section>'''
+
+
+def kg_nhom_trang(ds, i, cong):
+    """Trang nhóm mới (nhóm chưa có trang gốc)."""
+    n = ds[i]
+    return chuong_dau(f'{i + 1:02d}', _KG_CONG_TEN[cong], n['ten'], '', n['mo']) + kg_nhom_khoi(ds, i, cong=cong).replace(
+        f'<h2 class="hien-dan">Trong nhóm {n["ten"]}</h2>\n  <p class="kgh-nhom__mo hien-dan">{n["mo"]}</p>', '<h2 class="hien-dan">Các chủ đề</h2>', 1)
+
+
+_KG_THUC_HANH = '''<section class="muc kgh-sang dai-phu"><div class="khung kgh-hep giua">
+  <p class="so-muc hien-dan"><b>·</b><i></i>Tiếp nối</p>
+  <h2 class="hien-dan">Muốn bắt đầu thực hành?</h2>
+  <p class="hien-dan">Không gian giải thích vì sao. Thực hành hướng dẫn làm thế nào.</p>
+  <div class="nhom-nut hien-dan" style="justify-content:center"><a class="nut" href="phap-lanh.html">Đi đến Thực hành →</a></div>
+</div></section>'''
+
+# ---- Trang tổng /khong-gian/ ----
+KG_HAI_CONG = [('hanh-trinh-tt.html', 'cong-kg/hanh-trinh', '', 'Hành trình tỉnh thức',
+                'Tìm hiểu con đường trở về với chính mình qua nhận thức, triết lý sống, sự thực hành và những chiêm nghiệm về thân – tâm – trí.'),
+               ('ve-nha.html', 'nt/hieu-minh-800', '', 'Về nhà – Hiểu mình',
+                'Bắt đầu từ những điều gần gũi nhất: nhận biết cơ thể, quan sát hơi thở, hiểu cảm xúc và nhìn lại những thói quen đang hình thành đời sống của mình.')]
+tinh_thuc = f'''
+<section class="muc cong-trang kgh-tong"><div class="khung">
+  <h1 class="cong-trang__nhan hien-dan">Không gian</h1>
+  <p class="cong-trang__mo hien-dan">Hiểu mình – Nhận biết thân, tâm và cảm xúc đang có mặt.</p>
+  <div class="kgh-hai">{cong_vao(KG_HAI_CONG)}</div>
+  <p class="kgh-noi hien-dan">Hành trình tỉnh thức giúp mình hiểu con đường. Về nhà – Hiểu mình giúp mình bắt đầu tự quan sát và đem sự hiểu biết vào đời sống.</p>
+</div></section>
+<section class="muc kgh-dung dai-phu"><div class="khung kgh-hep giua">
+  <p class="so-muc hien-dan"><b>·</b><i></i>Dừng lại một chút</p>
+  <p class="kgh-dung__hoi hien-dan">Hôm nay tôi có thật sự lắng nghe mình?</p>
+  <div class="nhom-nut hien-dan" style="justify-content:center"><a class="nut" href="#" data-mo-tho>1 phút tĩnh tâm</a></div>
+</div></section>
+<section class="muc kgh-moi-muc"><div class="khung">
+  <p class="so-muc hien-dan kgh-giua"><b>·</b><i></i>Mới trong Không gian</p>
+  {kg_the_moi(kg_moi())}
+</div></section>
+{_KG_THUC_HANH}
+<p class="giua nho cong-trang__tam"><a href="kg-tam.html">Thư mục tạm →</a></p>
+'''
+
+# ---- Cánh cổng 01 · Hành trình tỉnh thức (/khong-gian/hanh-trinh-tinh-thuc/) ----
+KG_HT_TIEU_BIEU = [('tam-nhanh-yoga.html#cong-1', 'Tám cánh cổng của người thực hành', 'Cách Đức Nghiêm Trí đúc kết tám bậc thực hành của một Yogi.'),
+                   ('tinh-thuc/triet-ly.html', 'Triết lý Sức khỏe Tỉnh thức Việt', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức và bốn trụ cột.'),
+                   ('tinh-thuc/den-minh-tam.html', 'Đèn Minh Tâm', 'Ý nghĩa ngọn đèn và cách tự soi chiếu mỗi ngày.')]
+hanh_trinh_tt = f'''
+{chuong_dau('01', 'Không gian', 'Hành trình tỉnh thức', '', 'Tìm hiểu con đường trở về với chính mình qua nhận thức, triết lý sống, sự thực hành và những chiêm nghiệm về thân – tâm – trí.')}
+<section class="muc kgh-gioi"><div class="khung kgh-hep">
+  <p class="kgh-dan hien-dan">Hành trình này giúp mình hiểu con đường: tỉnh thức là gì, vì sao hơi thở là điểm tựa, Yoga và Đèn Minh Tâm nói gì với đời sống hôm nay. Đi lần lượt từng chặng, hay chọn chặng mình đang cần.</p>
+  {kg_duong(KG_HT[:7])}
+  <p class="kgh-phu hien-dan">Muốn biết ai khởi xướng không gian này và vì sao? <a href="hanh-trinh.html">Đọc về người khởi xướng →</a></p>
+</div></section>
+<section class="muc dai-phu"><div class="khung">
+  <p class="so-muc hien-dan kgh-giua"><b>·</b><i></i>Bài tiêu biểu</p>
+  <div class="kgh-moi">{''.join(f'<a class="kgh-moi__o hien-dan" href="{h}"><b>{t}</b><span>{m}</span></a>' for h, t, m in KG_HT_TIEU_BIEU)}</div>
+  <p class="so-muc hien-dan kgh-giua" style="margin-top:clamp(34px,4vw,50px)"><b>·</b><i></i>Mới cập nhật</p>
+  {kg_the_moi(kg_moi(3, 'ht'))}
+</div></section>
+<section class="muc kgh-sang"><div class="khung kgh-hep giua">
+  <p class="hien-dan">Hiểu con đường rồi, mời bạn quay về quan sát chính mình.</p>
+  <div class="nhom-nut hien-dan" style="justify-content:center"><a class="nut" href="ve-nha.html">Về nhà – Hiểu mình →</a><a class="nut vien" href="phap-lanh.html">Sang Thực hành</a></div>
+</div></section>
+'''
+
+# ---- Nhóm 4 · Tám nhánh Yoga (/khong-gian/tam-nhanh-yoga/): tranh 8 cánh cổng Yogi cũ (trước ở /khong-gian/ve-nha/) ----
+_YOGI = ve_nha.split('\n<section class="muc dai-phu"')[0]
+tam_nhanh_yoga = _YOGI + kg_nhom_khoi(KG_HT, 3)
+
+# ---- Cánh cổng 02 · Về nhà – Hiểu mình (/khong-gian/ve-nha/, giữ một phút thở và năm câu tự soi cũ) ----
+ve_nha = f'''
+<script>if(/^#cong-\\d$/.test(location.hash))location.replace('/khong-gian/tam-nhanh-yoga/'+location.hash)</script>
+{chuong_dau('02', 'Không gian', 'Về nhà – Hiểu mình', '', 'Bắt đầu từ những điều gần gũi nhất: nhận biết cơ thể, quan sát hơi thở, hiểu cảm xúc và nhìn lại những thói quen đang hình thành đời sống của mình.')}
+<section class="muc kgh-gioi"><div class="khung kgh-hep">
+  <p class="kgh-dan hien-dan">Cánh cổng này dành cho việc tự quan sát: dừng lại, nhìn vào thân, hơi thở, tâm và cảm xúc đang có mặt. Những bài tập kỹ thuật cụ thể nằm ở mục Thực hành.</p>
+  {kg_duong(KG_VN)}
+</div></section>
+<section class="muc dai-phu" id="tu-soi"><div class="khung hai-cot" style="align-items:start">
+  <div class="hien-dan">
+    <p class="so-muc"><b>·</b><i></i>Câu hỏi tự quan sát</p>
+    <h2>Hôm nay bạn thế nào?</h2>
+    <p class="mo">Mở từng câu, đọc chậm, trả lời trong lòng. Không có câu trả lời đúng hay sai.</p>
+  </div>
+  <div class="soi hien-dan">{''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in CAU_HOI)}</div>
+</div></section>
+<section class="muc"><div class="khung">
+  <p class="so-muc hien-dan kgh-giua"><b>·</b><i></i>Cho người mới bắt đầu</p>
+  <div class="kgh-moi">{''.join(f'<a class="kgh-moi__o hien-dan" href="{_GHM}{h}"><small>Góc Hiểu mình</small><b>{t}</b></a>' for t, h in (KG_VN[0]['doc'][0], KG_VN[2]['doc'][0], KG_VN[3]['doc'][0]))}</div>
+</div></section>
+<section class="muc dai-phu" id="mot-phut"><div class="khung" style="max-width:760px">
+  {tieu_muc('·', 'Một phút tĩnh tâm', 'Thở cùng tôi', lop='chu-vua', sen=False)}
+  {khung_le(vong_tho())}
+</div></section>
+<section class="muc kgh-sang"><div class="khung kgh-hep giua">
+  <p class="hien-dan">Muốn tìm bài tập cụ thể cho thân và hơi thở? Mục Thực hành có sẵn từng bước. Muốn hiểu con đường phía sau? Mời bạn sang Hành trình tỉnh thức.</p>
+  <div class="nhom-nut hien-dan" style="justify-content:center"><a class="nut" href="phap-lanh.html">Đi đến Thực hành →</a><a class="nut vien" href="hanh-trinh-tt.html">Hành trình tỉnh thức</a></div>
+  <p class="kgh-ve">Nếu một câu hỏi chạm vào điều bạn đang mang, hãy <a href="{ZALO}" target="_blank" rel="noopener">nhắn cho tôi qua Zalo</a>. Đôi khi chỉ cần có người nghe.</p>
+</div></section>
+'''
+
+# ---- Nhóm có trang gốc sẵn: thêm khối "Trong nhóm này" ở cuối trang ----
+thong_diep = chuong_dau('06', 'Hành trình tỉnh thức', 'Chiêm nghiệm cuộc sống', '', KG_HT[5]['mo']) + kg_nhom_khoi(KG_HT, 5).replace(
+    f'<h2 class="hien-dan">Trong nhóm {KG_HT[5]["ten"]}</h2>\n  <p class="kgh-nhom__mo hien-dan">{KG_HT[5]["mo"]}</p>', '<h2 class="hien-dan">Các chủ đề</h2>', 1)
+triet_ly += kg_nhom_khoi(KG_HT, 1, goc='../')
+hoi_tho_trang += kg_nhom_khoi(KG_HT, 2)
+den_minh_tam_trang += kg_nhom_khoi(KG_HT, 4, goc='../')
+bieu_tuong += kg_nhom_khoi(KG_HT, 6)
+cau_chuyen += kg_nhom_khoi(KG_HT, 7)
+KG_TRANG_MOI = [('kg-tinh-thuc-la-gi.html', 'Tỉnh thức là gì? · Hành trình tỉnh thức · Đức Nghiêm Trí',
+                 'Hiểu đúng về tỉnh thức: không phải danh hiệu, trạng thái thần bí hay điều xa vời. Các chủ đề đang biên soạn.', kg_nhom_trang(KG_HT, 0, 'ht'), ''),
+                ('tam-nhanh-yoga.html', 'Tám nhánh Yoga và hành trình người thực hành · Đức Nghiêm Trí',
+                 'Tám cánh cổng của người thực hành theo cách đúc kết của Đức Nghiêm Trí, và nền tảng tám nhánh Yoga theo Yoga Sutra của Patanjali.', tam_nhanh_yoga, '')] + [
+    (n['khoa'], f"{n['ten']} · Về nhà – Hiểu mình · Đức Nghiêm Trí", f"{n['ten']}: {n['mo']}", kg_nhom_trang(KG_VN, i, 'vn'), '') for i, n in enumerate(KG_VN)]
+
+
 PAGES = [
     (CC_TEN, CC_TIEU_DE, CC_MO_TA, cau_chuyen, ''),
     (HT_TEN, 'Hơi thở tỉnh thức · Thở chánh niệm 1 phút · Đức Nghiêm Trí', 'Hơi thở tỉnh thức: ba bước Nhận biết, Quan sát, Hiện diện, bài thực hành 1–3 phút, lưu ý an toàn và cùng thở 1 phút.', hoi_tho_trang, ''),
@@ -7071,11 +7367,12 @@ PAGES = [
     ('hv-tam.html', 'Thư mục tạm · Học viện · Đức Nghiêm Trí', 'Các chương trình khác của Học viện đang chờ xem xét.', hv_tam, ''),
     ('pl-tam.html', 'Thư mục tạm · Thực hành · Đức Nghiêm Trí', 'Các mục khác của Thực hành đang chờ xem xét.', pl_tam, ''),
     ('cd-tam.html', 'Thư mục tạm · Cộng đồng · Đức Nghiêm Trí', 'Thông báo và hoạt động sắp diễn ra của Cộng đồng.', cd_tam, ''),
-    ('hanh-trinh-tt.html', 'Hành trình tỉnh thức · Triết lý, Yogi, Y Đạo · Đức Nghiêm Trí', 'Hành trình tỉnh thức: triết lý Sức khỏe Tỉnh thức Việt, hành trình Yogi qua tám nhánh Yoga và hành trình Y Đạo cùng Nhân Y Đạo.', hanh_trinh_tt, ''),
+    ('hanh-trinh-tt.html', 'Hành trình tỉnh thức · Không gian · Đức Nghiêm Trí', 'Hành trình tỉnh thức: tỉnh thức là gì, triết lý Sức khỏe Tỉnh thức Việt, hơi thở, tám nhánh Yoga, Đèn Minh Tâm, chiêm nghiệm cuộc sống và biểu tượng.', hanh_trinh_tt, ''),
     ('bieu-tuong.html', 'Biểu tượng và ý nghĩa · Đức Nghiêm Trí', 'Biểu tượng và ý nghĩa: giải mã biểu tượng của Đức Nghiêm Trí và ý nghĩa ba chữ Đức – Nghiêm – Trí.', bieu_tuong, ''),
-    ('thong-diep.html', 'Thông điệp nhân sinh · Đức Nghiêm Trí', 'Thông điệp nhân sinh: ý nghĩa hoa hướng dương, biểu tượng Hơi thở tỉnh thức, và ý nghĩa pháp danh Đức Nghiêm Trí.', thong_diep, ''),
-    ('ve-nha.html', 'Về nhà · Đức Nghiêm Trí', 'Tám cánh cổng quay về ngôi nhà thân xác này: Bát chi Yoga, một phút thở và năm câu tự soi.', ve_nha, ''),
-    ('tinh-thuc.html', 'Không gian · Đức Nghiêm Trí', 'Ba cánh cổng của Không gian: Hành trình tỉnh thức, Thắp đèn Minh Tâm và Thông điệp nhân sinh.', tinh_thuc, ''),
+    ('thong-diep.html', 'Chiêm nghiệm cuộc sống · Hành trình tỉnh thức · Đức Nghiêm Trí', 'Chiêm nghiệm cuộc sống: những góc nhìn giúp quan sát cuộc sống và nhận ra cách mình đang sống. Các chủ đề đang biên soạn.', thong_diep, ''),
+    ('ve-nha.html', 'Về nhà – Hiểu mình · Đức Nghiêm Trí', 'Về nhà – Hiểu mình: nhận biết thân thể, hơi thở, tâm, cảm xúc, thói quen và tự soi chiếu. Năm câu tự soi và một phút tĩnh tâm.', ve_nha, ''),
+] + KG_TRANG_MOI + [
+    ('tinh-thuc.html', 'Không gian · Hiểu mình · Đức Nghiêm Trí', 'Không gian: hiểu mình, nhận biết thân, tâm và cảm xúc đang có mặt. Hai cánh cổng Hành trình tỉnh thức và Về nhà – Hiểu mình.', tinh_thuc, ''),
     ('kg-tam.html', 'Thư mục tạm · Không gian · Đức Nghiêm Trí', 'Các mục khác của Không gian đang chờ xem xét.', kg_tam, ''),
     ('tinh-thuc/triet-ly.html', 'Triết lý Sức khỏe Tỉnh thức Việt · Đức Nghiêm Trí', 'Ba lời nhắc Hiểu mình, Biết chăm sóc, Sống tỉnh thức và bốn trụ cột: tâm tỉnh thức, vận động dưỡng sinh, ăn uống cân bằng, chăm sóc Y học cổ truyền.', triet_ly, '../'),
     ('tinh-thuc/den-minh-tam.html', 'Đèn Minh Tâm · Thiền và đời sống · Đức Nghiêm Trí', 'Góc suy ngẫm về văn hóa phương Đông, thiền và hơi thở trong đời sống, nhân sinh. Góc nhìn văn hóa · tâm linh, không phải kết luận khoa học.', den_minh_tam_trang, '../'),
