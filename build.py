@@ -2536,6 +2536,27 @@ TINH_THAN_KHOI = f'''<section class="muc tinh-than" id="tinh-than-duc-nghiem-tri
   {''.join(f'<p>{x}</p>' for x in TINH_THAN_SAU)}
   <p class="tinh-than__ket"><b>Một niệm tỉnh thức – Một hành động lành – Một đời sống an vui.</b></p>
 </div></section>'''
+# Ba lời nhắc = ba cánh cửa vòm (Thầy 12/12/2026: "thiết kế lại 3 ô thành những cánh cửa sinh động"). Chữ giữ nguyên BA_LOI.
+# Mỗi cửa: (ảnh trong assets/img/ không đuôi, có .webp + .jpg; href kiểu cũ; tên trang đến). CSS .bln-* cuối style.css.
+BA_LOI_CUA = [('goc-hieu-minh/bai-01-720', 've-nha.html', 'Về nhà – Hiểu mình'),
+              ('goc-hieu-minh/bai-13-720', 'phap-lanh.html', 'Thực hành'),
+              ('goc-hieu-minh/bai-07-720', 'hanh-trinh-tt.html', 'Hành trình tỉnh thức')]
+
+
+def ba_loi_cua(goc=''):
+    o = ''
+    for i, ((t, m, q), (anh, h, den)) in enumerate(zip(BA_LOI, BA_LOI_CUA), 1):
+        h = goc + h
+        o += (f'<article class="bln__o hien-dan">'
+              f'<a class="bln__vom" href="{h}" tabindex="-1" aria-hidden="true"><picture><source srcset="{goc}assets/img/{anh}.webp" type="image/webp">'
+              f'<img src="{goc}assets/img/{anh}.jpg" alt="" loading="lazy"></picture><span class="bln__sang"></span></a>'
+              f'<span class="bln__so">{i:02d}</span>'
+              f'<div class="bln__chu"><h3><a href="{h}">{t}</a></h3><p>{m}</p>'
+              f'<details class="bln__hoi"><summary>Câu hỏi thực hành</summary><p>{q}</p></details>'
+              f'<a class="bln__di" href="{h}">Bước vào {den} <i aria-hidden="true">→</i></a></div></article>')
+    return f'<div class="bln">{o}</div>'
+
+
 triet_ly = f'''
 {chuong_dau('01', 'Tỉnh Thức · Hiểu', 'Sức khỏe Tỉnh thức Việt', 'Sức khỏe bắt đầu từ sự hiểu mình.', 'Nền tảng tư tưởng của Đức Nghiêm Trí', '../')}
 {TINH_THAN_KHOI}
@@ -2546,7 +2567,7 @@ triet_ly = f'''
 </div></section>
 <section class="muc dai-phu" style="padding-top:clamp(50px,7vw,90px)"><div class="khung">
   {tieu_muc('·', 'Ba lời nhắc', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức', lop='chu-vua', sen=False)}
-  <div class="luoi luoi-3">{''.join(f'<div class="the hien-dan"><span class="so">{i:02d}</span><h3>{t}</h3><p>{m}</p><p class="tt-hoi"><small>Câu hỏi thực hành</small>{q}</p></div>' for i, (t, m, q) in enumerate(BA_LOI, 1))}</div>
+  {ba_loi_cua('../')}
 </div></section>
 <section class="muc"><div class="khung">
   {tieu_muc('·', 'Bốn trụ cột', 'Sức khỏe Tỉnh thức Việt', 'Đây là mô hình giáo dục và định hướng thực hành của Đức Nghiêm Trí, không phải bốn yếu tố duy nhất quyết định sức khỏe.', lop='chu-vua', sen=False)}
