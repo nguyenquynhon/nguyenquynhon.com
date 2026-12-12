@@ -3746,9 +3746,9 @@ a.th-the:hover{border-color:rgba(225,182,91,.75);transform:translateY(-2px)}
 
 /* Ấn triện 德嚴智 ở chân trang (Thầy gửi 12/12/2026): chỉ thay logo chân trang, logo đầu trang giữ tre + Enso. */
 .chan2__an{display:block;flex:none;line-height:0}
-.chan2__ten .chan2__an img{width:auto;height:88px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.chan2__ten .chan2__an img{width:auto;height:59px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
 .chan2__ten small{margin-left:0}
-@media (max-width:760px){.chan2__ten .chan2__an img{width:auto;height:72px}}
+@media (max-width:760px){.chan2__ten .chan2__an img{width:auto;height:48px}}
 
 /* ===== Năm nhóm suy ngẫm (Đèn Minh Tâm, 12/12/2026) ===== */
 .nnsn-nhan{text-align:center;margin:0 0 18px}
