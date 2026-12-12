@@ -902,3 +902,14 @@ document.querySelectorAll('.hat-nav').forEach((nav) => {
   }).catch(() => {});
 }
 
+
+/* Ghi chép riêng cuối bài Năm nhóm suy ngẫm (12/12/2026): chỉ lưu trong máy người đọc (localStorage), không gửi đi đâu. */
+(() => {
+  document.querySelectorAll('[data-ghi-rieng]').forEach((k) => {
+    const khoa = 'ghi-' + k.dataset.ghiRieng, o = k.querySelector('textarea'), xoa = k.querySelector('[data-ghi-xoa]');
+    try { o.value = localStorage.getItem(khoa) || ''; } catch (e) {}
+    let hen;
+    o.addEventListener('input', () => { clearTimeout(hen); hen = setTimeout(() => { try { o.value ? localStorage.setItem(khoa, o.value) : localStorage.removeItem(khoa); } catch (e) {} }, 400); });
+    if (xoa) xoa.addEventListener('click', () => { o.value = ''; try { localStorage.removeItem(khoa); } catch (e) {} });
+  });
+})();
