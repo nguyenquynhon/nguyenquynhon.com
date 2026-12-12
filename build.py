@@ -2813,7 +2813,10 @@ den_minh_tam_trang = f'''
 </div></section>
 {_mt_dau('02', 'Phút tĩnh tâm', 'Thở 4–6: một phút trở về với chính mình', 'phut-tinh-tam')}
 <section class="muc" style="padding-top:20px"><div class="khung bai">
-{THO_46}  <p class="mo"><a href="../bai-viet/tho-4-6.html">Đọc bài Thở 4–6 →</a></p>
+  <p class="nghieng">Bạn không cần một căn phòng yên tĩnh hay một giờ rảnh rỗi. Chỉ cần một phút, và hơi thở bạn vẫn luôn mang theo.</p>
+  <p>Bài thở 4–6 có hướng dẫn từng bước, vòng thở và lưu ý an toàn nằm ở mục Thực hành.</p>
+  <!-- Thầy 12/12/2026: bài tập thở đặt một bản gốc trong hệ thống thực hành, nơi khác dẫn link sang. -->
+  <div class="nhom-nut" style="justify-content:center;margin-top:22px"><a class="nut" href="../bai-viet/tho-4-6.html">Thực hành Thở 4–6 →</a><a href="#" class="nut vien" data-mo-tho>1 phút tĩnh tâm</a></div>
 </div></section>
 {_mt_dau('03', 'Biết ơn nhân duyên', 'Thực hành và gieo duyên tùy tâm', 'biet-on-nhan-duyen')}
 {TDMT_BIA}
@@ -3006,6 +3009,19 @@ def _ghm_than(ds):
     return ''.join(ra) + (f'</{kieu}>' if kieu else '')
 
 
+# Thầy 12/12/2026: bài tập thở, luyện tập đặt một bản gốc trong hệ thống thực hành; bài đọc ở nơi khác chỉ dẫn link sang.
+_TH_LINK = {('goc-duong-sinh', 'hoi-tho'): [('bai-viet/tho-tinh-thuc.html', 'Hơi thở tỉnh thức từng bước'), ('bai-viet/tho-4-6.html', 'Thở 4–6')],
+            ('goc-duong-sinh', 'van-dong'): [('phap-lanh/loi-dau-moi.html', 'Đau mỏi và vận động')],
+            ('goc-duong-sinh', 'yoga-tri-lieu'): [('phap-lanh/loi-dau-moi.html', 'Đau mỏi và vận động')]}
+
+
+def _th_link(k, cd):
+    ds = _TH_LINK.get((k, cd))
+    if not ds:
+        return ''
+    return ('<p class="ghm-th__lien">Thực hành có hướng dẫn: ' + ' · '.join(f'<a href="../../{h}">{t} →</a>' for h, t in ds) + '</p>')
+
+
 def _goc_bai(g, ds, i):
     b, k = ds[i], g['khoa']
     truoc = ds[i - 1] if i > 0 else None
@@ -3035,7 +3051,7 @@ def _goc_bai(g, ds, i):
       <h2 id="ghm-th">{b['th_h2'] or 'Thực hành hôm nay' + (': ' + b['th_ten'] if b['th_ten'] else '')}</h2>
       {f"<p>{b['th_mo']}</p>" if b['th_mo'] else ''}
       {dsl}{am}
-      {''.join(f'<p>{p}</p>' for p in b['ket'])}
+      {''.join(f'<p>{p}</p>' for p in b['ket'])}{_th_link(k, b['ma_cd'])}
     </section>
     {f'<blockquote class="ghm-chot">' + ''.join(f'<p>{p}</p>' for p in b['thong_diep']) + '</blockquote>' if b['thong_diep'] else ''}{(f'<section class="ghm-gn" aria-labelledby="ghm-gn"><h2 id="ghm-gn">Góc nhìn người thực hành</h2>' + ''.join(f'<p>{p}</p>' for p in b['gn']) + '</section>') if b['gn'] else ''}
   </div>
@@ -7743,8 +7759,8 @@ ve_nha = f'''
 </div></section>
 {kg_moi_tranh('vn', 'moi-trong-khong-gian')}
 <section class="muc dai-phu" id="mot-phut"><div class="khung" style="max-width:760px">
-  {tieu_muc('·', 'Một phút tĩnh tâm', 'Thở cùng tôi', lop='chu-vua', sen=False)}
-  {khung_le(vong_tho())}
+  {tieu_muc('·', 'Một phút tĩnh tâm', 'Thở cùng tôi', 'Hít vào 4 giây, thở ra 6 giây. Bài hướng dẫn từng bước nằm ở mục Thực hành.', lop='chu-vua', sen=False)}
+  <div class="nhom-nut hien-dan" style="justify-content:center"><a href="#" class="nut" data-mo-tho>1 phút tĩnh tâm</a><a class="nut vien" href="bai-viet/tho-4-6.html">Thực hành Thở 4–6 →</a><a class="nut vien" href="bai-viet/tho-tinh-thuc.html">Hơi thở tỉnh thức từng bước →</a></div>
 </div></section>
 <section class="muc kgh-sang"><div class="khung kgh-hep giua">
   <p class="hien-dan">Muốn tìm bài tập cụ thể cho thân và hơi thở? Mục Thực hành có sẵn từng bước. Muốn hiểu con đường phía sau? Mời bạn sang Hành trình tỉnh thức.</p>

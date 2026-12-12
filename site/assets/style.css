@@ -4022,3 +4022,6 @@ p,li,dd,td{text-wrap:pretty}
 .tt-luu__bo{grid-row:1/3;grid-column:2;min-height:44px;padding:0 14px;border:1px solid var(--soi-vang);border-radius:999px;background:transparent;color:var(--vang);cursor:pointer}
 .tt-luu__trong,.tt-luu__ghi{color:var(--mo)}
 .tt-luu__ghi{font-size:13px;margin-top:14px}
+/* ===== LỐI SANG THỰC HÀNH (Thầy 12/12/2026: bài tập thở, luyện tập có một bản gốc ở Thực hành) ===== */
+.ghm-th__lien{margin-top:18px;padding-top:12px;border-top:1px solid rgba(225,182,91,.25);font-size:.95em}
+.ghm-th__lien a{white-space:nowrap}
