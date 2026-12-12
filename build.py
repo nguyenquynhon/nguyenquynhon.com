@@ -4304,6 +4304,7 @@ quan_tri = f'''
 <script src="assets/quan-tri.js" defer></script>
 <script src="assets/quan-tri-pl.js" defer></script>
 <script src="assets/quan-tri-asana.js" defer></script>
+<p class="giua nho"><a href="pe/soan.html">Soạn bài thực hành (Practice Engine) →</a></p>
 '''
 
 # ================= BÀI VIẾT =================
@@ -5477,7 +5478,8 @@ TH_CUM = [
         ('phap-lanh/108-huyet.html', 'cong-kg/huyet-lanh', '108 Huyệt lành', 'Thư viện tìm hiểu huyệt vị và chăm sóc theo YHCT.')]),
     ('nuoi-duong', 'Nuôi dưỡng', 'Ý hướng sống và nhịp sống mỗi ngày', [
         ('phap-lanh/108-loi-nguyen.html', 'cong-kg/nguyen-lanh', '108 Nguyện lành', 'Nuôi dưỡng ý hướng sống và thực hành điều lành.'),
-        ('tinh-thuc/mot-ngay.html', 'phap-lanh/loi-tinh-thuc', 'Một ngày tỉnh thức', 'Gợi ý cách đưa thực hành vào bốn thời điểm trong ngày.')]),
+        ('tinh-thuc/mot-ngay.html', 'phap-lanh/loi-tinh-thuc', 'Một ngày tỉnh thức', 'Gợi ý cách đưa thực hành vào bốn thời điểm trong ngày.'),
+        ('pe/index.html', 'thuc-hanh/cong', 'Chương trình thực hành', 'Thử thách 7 ngày, nhật ký, đồng hồ và tiến trình của riêng bạn.')]),
     ('ho-tro', 'Hỗ trợ', 'Thực hành vừa sức, biết bước tiếp theo', [
         ('phap-lanh/an-toan.html', 'phap-lanh/pl-bia', 'An toàn thực hành', 'Nền tảng an toàn trước khi áp dụng bất cứ phương pháp nào.'),
         ('phap-lanh/lo-trinh.html', 'cong-kg/hanh-trinh', 'Bản đồ thực hành', 'Giúp người dùng nhìn lại và tiếp tục hành trình.')]),
@@ -8677,6 +8679,220 @@ KG_TRANG_MOI = [x for x in KG_TRANG_MOI if x[0] != 'kg-tinh-thuc-la-gi.html'] + 
     (b['khoa'], f'{b["ten"]} · Hành trình tỉnh thức · Đức Nghiêm Trí', f'{b["ten"]} {b["dan"]}', htt_bai_trang(b), '../') for b in HTT_BAI]
 
 
+# ===== PRACTICE ENGINE · HỆ THỐNG THỰC HÀNH SỨC KHỎE TỈNH THỨC (Thầy giao 12/12/2026, master prompt v1.0) =====
+# Một bộ máy thực hành dùng chung cho mọi bài (108 Pháp lành, 84 Asana, 108 Huyệt, chương trình 7/21 ngày):
+#   - Nội dung bài: noi-dung/thuc-hanh/<MÃ>.json (đọc HUONG-DAN.md). Thêm bài = thêm một file JSON, KHÔNG sửa mã giao diện.
+#   - Bật/tắt công cụ từng bài bằng khối "tools" trong JSON (assessment, guide, timer, journal, quiz, challenge, progress).
+#   - Công cụ chạy trong trình duyệt: site/assets/thuc-hanh/engine.js + engine.css (lưu IndexedDB trên máy, không cần đăng ký).
+#   - Tài khoản + đồng bộ (máy chủ): worker/thuc-hanh.js, CHƯA BẬT trên web; khi chưa bật, engine tự ghi "sắp mở".
+# Đọc PRACTICE-ENGINE.md ở gốc kho.
+PE_DIR = pathlib.Path(_os.environ.get('NQN_PE_DIR') or pathlib.Path(__file__).parent / 'noi-dung' / 'thuc-hanh')  # NQN_PE_DIR: chỉ dùng khi kiểm thử
+PE_GOC = 'thuc-hanh/bai-thuc-hanh/'
+PE_SO_TAY = 'thuc-hanh/so-tay/'
+PE_SOAN = 'quan-tri/bai-thuc-hanh/'
+PE_CONG_CU = [('gioi-thieu', 'Giới thiệu', 'guide'), ('tu-danh-gia', 'Tự đánh giá', 'assessment'), ('huong-dan', 'Hướng dẫn', 'guide'),
+              ('dong-ho', 'Đồng hồ', 'timer'), ('thu-thach', 'Thử thách', 'challenge'), ('kien-thuc', 'Kiến thức', 'quiz'),
+              ('nhat-ky', 'Nhật ký', 'journal'), ('tien-trinh', 'Tiến trình', 'progress')]
+PE_DUYET = {'nhap': 'Bản nháp', 'cho_duyet': 'Chờ Quý Nhơn duyệt', 'da_duyet': 'Đã duyệt'}
+PE_CAU_HOI_TD = ('single', 'truefalse', 'scale', 'habit', 'body')
+PE_CAU_HOI_KT = ('single', 'truefalse', 'situation', 'match')
+
+
+def _pe_e(s):
+    return str(s or '').replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+
+
+def pe_kiem(b, ten_file):
+    """Kiểm một bài khi build: sai thì dừng, không đưa dữ liệu hỏng lên web."""
+    loi = lambda m: f'Practice Engine · {ten_file}: {m}'
+    assert b.get('schema_version') == 1, loi('schema_version phải là 1')
+    assert re.fullmatch(r'[A-Z]{2,4}-\d{3}', b.get('id', '')), loi('id dạng PL-001')
+    assert re.fullmatch(r'[a-z0-9-]+', b.get('slug', '')), loi('slug chỉ gồm a-z, 0-9, -')
+    assert b.get('title'), loi('thiếu title')
+    assert b.get('review_status') in PE_DUYET, loi(f'review_status phải là một trong {list(PE_DUYET)}')
+    t = b.get('tools') or {}
+    assert set(t) <= {k for _, _, k in PE_CONG_CU}, loi('tools có khóa lạ')
+    if t.get('assessment'):
+        a = b.get('assessment') or {}
+        assert a.get('id') and a.get('questions'), loi('bật assessment nhưng thiếu bộ câu hỏi')
+        for q in a['questions']:
+            assert q.get('type') in PE_CAU_HOI_TD, loi(f"câu {q.get('id')} loại lạ")
+            assert q['type'] == 'scale' or q.get('options'), loi(f"câu {q.get('id')} thiếu lựa chọn")
+        assert a.get('bands'), loi('assessment thiếu bands (lời gợi ý theo điểm)')
+    if t.get('quiz'):
+        for q in (b.get('quiz') or {}).get('questions') or []:
+            assert q.get('type') in PE_CAU_HOI_KT, loi(f"câu {q.get('id')} loại lạ")
+            assert q['type'] == 'match' and len(q.get('pairs') or []) >= 2 or q['type'] != 'match', loi(f"câu ghép {q.get('id')} cần ≥ 2 cặp")
+            assert q['type'] in ('match', 'truefalse') or isinstance(q.get('answer'), int), loi(f"câu {q.get('id')} thiếu đáp án")
+            assert q.get('explain'), loi(f"câu {q.get('id')} thiếu lời giải thích")
+    if t.get('challenge'):
+        ds = (b.get('challenge') or {}).get('days') or []
+        assert ds and [d['day'] for d in ds] == list(range(1, len(ds) + 1)), loi('challenge.days phải đánh số 1, 2, 3… liên tục')
+    assert b.get('stop_signs'), loi('mỗi bài thực hành phải có dấu hiệu cần dừng (stop_signs)')
+    return b
+
+
+PE_BAI = [pe_kiem(json.loads(p.read_text(encoding='utf-8')), p.name) for p in sorted(PE_DIR.glob('*.json'))]
+assert len({b['id'] for b in PE_BAI}) == len(PE_BAI) and len({b['slug'] for b in PE_BAI}) == len(PE_BAI), 'Practice Engine: trùng id hoặc slug'
+PE_HIEN = [b for b in PE_BAI if b.get('visible', True)]
+
+
+def pe_khoa(b):
+    return f"pe/{b['slug']}.html"
+
+
+DUONG.update({'pe/index.html': PE_GOC, 'pe/so-tay.html': PE_SO_TAY, 'pe/soan.html': PE_SOAN})
+TEN_DUONG.update({PE_GOC: 'Chương trình thực hành', PE_SO_TAY: 'Sổ tay thực hành', PE_SOAN: 'Soạn bài thực hành'})
+CHA_RIENG[PE_SO_TAY] = PE_GOC
+for _b in PE_HIEN:
+    DUONG[pe_khoa(_b)] = f"{PE_GOC}{_b['slug']}/"
+    TEN_DUONG[f"{PE_GOC}{_b['slug']}/"] = _b['title']
+IVORY_TRANG |= {'pe/index.html', 'pe/so-tay.html', 'pe/soan.html'} | {pe_khoa(b) for b in PE_HIEN}
+# Bài chưa được Thầy duyệt: vẫn dùng được nhưng không lập chỉ mục, không vào sitemap. Sổ tay và trang soạn là công cụ riêng.
+CHO_HOAN_THIEN.update(pe_khoa(b) for b in PE_HIEN if b['review_status'] != 'da_duyet')
+NOINDEX_THEM |= {'pe/so-tay.html', 'pe/soan.html'}
+KHONG_CHI_MUC |= CHO_HOAN_THIEN | {'pe/so-tay.html', 'pe/soan.html'}
+PE_TAI = '<link rel="stylesheet" href="/assets/thuc-hanh/engine.css">'
+
+
+def pe_js(du_lieu=None):
+    nhung = f'<script>window.PE_BAI={json.dumps(du_lieu, ensure_ascii=False)};</script>' if du_lieu else ''
+    ds = [{'id': b['id'], 'slug': b['slug'], 'title': b['title'], 'url': f"/{PE_GOC}{b['slug']}/",
+           'days': len((b.get('challenge') or {}).get('days') or []), 'challenge': (b.get('challenge') or {}).get('id', '')} for b in PE_HIEN]
+    return (f'{PE_TAI}{nhung}<script>window.PE_DS={json.dumps(ds, ensure_ascii=False)};</script>'
+            '<script src="/assets/thuc-hanh/engine.js" defer></script>')
+
+
+def _pe_ds(ds, lop='pe-ds'):
+    return f'<ul class="{lop}">' + ''.join(f'<li>{_pe_e(x)}</li>' for x in ds) + '</ul>' if ds else ''
+
+
+def _pe_anh(b, lop='pe-dau__anh', w=700):
+    a = b.get('image') or {}
+    if not a.get('file'):
+        return ''
+    return (f'<picture class="{lop}"><source type="image/webp" srcset="/assets/img/{a["file"]}-480.webp 480w, /assets/img/{a["file"]}-700.webp 700w" sizes="(min-width:900px) 460px, 100vw">'
+            f'<img src="/assets/img/{a["file"]}-700.jpg" alt="{_pe_e(a.get("alt"))}" width="{a.get("w", w)}" height="{a.get("h", 560)}"></picture>')
+
+
+def pe_trang(b):
+    t = b.get('tools') or {}
+    cong = [(m, n) for m, n, k in PE_CONG_CU if t.get(k)]
+    duyet = '' if b['review_status'] == 'da_duyet' else (
+        f'<p class="pe-duyet" role="note"><b>{PE_DUYET[b["review_status"]]}</b> Bản thử nghiệm: nội dung đang chờ Quý Nhơn duyệt. '
+        'Các công cụ (tự đánh giá, đồng hồ, nhật ký, thử thách) đã dùng được, dữ liệu lưu trên máy của bạn.</p>')
+    m = b.get('media') or {}
+    video = (f'<video class="pe-video" controls preload="none" src="{_pe_e(m["video"])}"></video>' if m.get('video') else
+             f'<p class="pe-cho">{_pe_e(m.get("video_note") or "Video hướng dẫn")} <span class="nhan-bs">Đang biên soạn</span></p>')
+    audio = f'<audio class="pe-audio" controls preload="none" src="{_pe_e(m["audio"])}"></audio>' if m.get('audio') else ''
+    lien = ''.join(f'<li><a href="{_pe_e(x["href"])}">{_pe_e(x["label"])} →</a></li>' for x in b.get('related') or [])
+    bang = {
+        'gioi-thieu': f'''<div class="pe-doc">{''.join(f'<p>{_pe_e(x)}</p>' for x in b.get('intro') or [])}
+  <h3>Mục tiêu</h3><p>{_pe_e(b.get('goal'))}</p>
+  {f'<h3>Lợi ích của vận động phù hợp</h3>{_pe_ds(b.get("benefits"))}<p class="pe-ghi">{_pe_e(b.get("benefits_note"))}</p>' if b.get('benefits') else ''}
+  <h3>Phù hợp với</h3>{_pe_ds(b.get('audience'))}
+  <h3>Cần hỏi ý kiến chuyên môn trước</h3>{_pe_ds(b.get('not_for'), 'pe-ds pe-ds--luu-y')}
+  {f'<h3>Đọc thêm</h3><ul class="pe-lien">{lien}</ul>' if lien else ''}</div>''',
+        'tu-danh-gia': '<div data-pe="assessment"></div>',
+        'huong-dan': f'''<div class="pe-doc"><h3>Chuẩn bị</h3>{_pe_ds(b.get('prepare'))}
+  <h3>Các bước</h3><ol class="pe-buoc">{''.join(f'<li><b>{_pe_e(s["title"])}</b><span>{_pe_e(s["text"])}</span></li>' for s in b.get('steps') or [])}</ol>
+  <h3>Hình ảnh và video</h3>{video}{audio}
+  <h3>Lưu ý an toàn</h3>{_pe_ds(b.get('safety'))}
+  <div class="pe-dung" id="dau-hieu-dung"><h3>Dấu hiệu cần dừng thực hành</h3>{_pe_ds(b.get('stop_signs'))}
+  {f'<p class="pe-khan"><b>Khẩn cấp:</b> {_pe_e(b["emergency"])} <a href="tel:115">Gọi 115</a></p>' if b.get('emergency') else ''}
+  <p><a href="/thuc-hanh/an-toan/">An toàn thực hành →</a></p></div></div>''',
+        'dong-ho': '<div data-pe="timer"></div>',
+        'thu-thach': '<div data-pe="challenge"></div>',
+        'kien-thuc': '<div data-pe="quiz"></div>',
+        'nhat-ky': '<div data-pe="journal"></div>',
+        'tien-trinh': '<div data-pe="progress"></div>',
+    }
+    tieu = dict((m, n) for m, n, _ in PE_CONG_CU)
+    return f'''
+<section class="pe-trang pe-dau"><div class="khung">
+  {_pe_anh(b)}
+  <div class="pe-dau__chu">
+    <p class="pe-nhan">{_pe_e(b.get('collection_label'))} · {_pe_e(b.get('category_label'))} · <span>{_pe_e(b['id'])}</span></p>
+    <h1 id="h1-trang">{_pe_e(b['title'])}</h1>
+    <p class="pe-phu">{_pe_e(b.get('subtitle'))}</p>
+    <ul class="pe-the-nho"><li>Cấp độ: <b>{_pe_e(b.get('level_label'))}</b></li><li><b>{_pe_e(b.get('duration_label'))}</b></li><li>Miễn phí · không cần đăng ký</li></ul>
+    {duyet}
+  </div>
+</div></section>
+<div class="pe-trang" data-pe-bai="{_pe_e(b['id'])}"><div class="khung">
+  <nav class="pe-tab" aria-label="Các phần của bài thực hành" data-pe-tabs>{''.join(f'<a href="#{m}" data-pe-tab="{m}">{n}</a>' for m, n in cong)}</nav>
+  {''.join(f'<section class="pe-panel" id="{m}" data-pe-panel aria-labelledby="{m}-ten"><h2 id="{m}-ten">{tieu[m]}</h2>{bang[m]}</section>' for m, _ in cong)}
+  <p class="pe-so-tay-link"><a href="/{PE_SO_TAY}">Mở Sổ tay thực hành của tôi →</a></p>
+</div></div>
+{pe_js(b)}'''
+
+
+def pe_hub():
+    the = ''.join(f'''<a class="pe-bai-the" href="/{PE_GOC}{b['slug']}/">{_pe_anh(b, 'pe-bai-the__anh')}
+  <span class="pe-bai-the__chu"><small>{_pe_e(b.get('collection_label'))} · {_pe_e(b['id'])}</small><b>{_pe_e(b['title'])}</b>
+  <span>{_pe_e(b.get('duration_label'))} · {_pe_e(b.get('level_label'))}</span>
+  {'' if b['review_status'] == 'da_duyet' else f'<em>{PE_DUYET[b["review_status"]]}</em>'}<i data-pe-tien-do="{_pe_e(b['id'])}"></i></span></a>''' for b in PE_HIEN)
+    return f'''
+<section class="pe-trang pe-dau pe-dau--hub"><div class="khung">
+  <div class="pe-dau__chu">
+    <p class="pe-nhan">Thực hành · Nuôi dưỡng</p>
+    <h1 id="h1-trang">Chương trình thực hành</h1>
+    <p class="pe-phu">Biến tri thức thành hành động. Biến hành động thành thói quen. Biến thói quen thành năng lực tự chăm sóc.</p>
+    <ul class="pe-the-nho"><li>Miễn phí</li><li>Không cần đăng ký</li><li>Dữ liệu lưu trên máy của bạn</li></ul>
+  </div>
+</div></section>
+<section class="pe-trang"><div class="khung">
+  <h2 class="pe-h2">Các bài đang mở</h2>
+  <div class="pe-bai-luoi">{the}</div>
+  <div class="pe-hop">
+    <h2 class="pe-h2">Sổ tay thực hành của tôi</h2>
+    <p>Nhật ký, thử thách đang làm, tiến trình theo tuần và tháng, nhắc nhở và xuất dữ liệu. Mọi thứ nằm trên thiết bị của bạn.</p>
+    <a class="pe-nut" href="/{PE_SO_TAY}">Mở Sổ tay →</a>
+  </div>
+  <p class="pe-ghi">Đây là công cụ hỗ trợ tự chăm sóc, không chẩn đoán bệnh, không thay thế chẩn đoán và điều trị y khoa. <a href="/thuc-hanh/an-toan/">An toàn thực hành →</a></p>
+</div></section>
+{pe_js()}'''
+
+
+PE_SO_TAY_HTML = f'''
+<section class="pe-trang pe-dau pe-dau--hub"><div class="khung"><div class="pe-dau__chu">
+  <p class="pe-nhan">Thực hành · Hồ sơ cá nhân</p>
+  <h1 id="h1-trang">Sổ tay thực hành</h1>
+  <p class="pe-phu">Hành trình tự chăm sóc của riêng bạn. Chỉ ghi nhận những gì bạn đã thực sự làm.</p>
+</div></div></section>
+<div class="pe-trang" data-pe-so-tay><div class="khung">
+  <nav class="pe-tab" aria-label="Các phần của sổ tay" data-pe-tabs>
+    <a href="#tien-trinh" data-pe-tab="tien-trinh">Tiến trình</a><a href="#nhat-ky" data-pe-tab="nhat-ky">Nhật ký</a>
+    <a href="#thu-thach" data-pe-tab="thu-thach">Thử thách</a><a href="#nhac-nho" data-pe-tab="nhac-nho">Nhắc nhở</a>
+    <a href="#du-lieu" data-pe-tab="du-lieu">Dữ liệu</a><a href="#tai-khoan" data-pe-tab="tai-khoan">Tài khoản</a></nav>
+  <section class="pe-panel" id="tien-trinh" data-pe-panel><h2>Tiến trình</h2><div data-pe="progress" data-pe-tat-ca></div></section>
+  <section class="pe-panel" id="nhat-ky" data-pe-panel><h2>Nhật ký</h2><div data-pe="journal" data-pe-tat-ca></div></section>
+  <section class="pe-panel" id="thu-thach" data-pe-panel><h2>Thử thách và huy hiệu</h2><div data-pe="challenges"></div></section>
+  <section class="pe-panel" id="nhac-nho" data-pe-panel><h2>Nhắc nhở</h2><div data-pe="reminder"></div></section>
+  <section class="pe-panel" id="du-lieu" data-pe-panel><h2>Dữ liệu và quyền riêng tư</h2><div data-pe="data"></div></section>
+  <section class="pe-panel" id="tai-khoan" data-pe-panel><h2>Tài khoản</h2><div data-pe="account"></div></section>
+  <p class="pe-so-tay-link"><a href="/{PE_GOC}">← Chương trình thực hành</a></p>
+</div></div>
+{pe_js()}'''
+
+PE_SOAN_HTML = f'''
+<section class="pe-trang pe-dau pe-dau--hub"><div class="khung"><div class="pe-dau__chu">
+  <p class="pe-nhan">Quản trị · Practice Engine</p>
+  <h1 id="h1-trang">Soạn bài thực hành</h1>
+  <p class="pe-phu">Soạn hoặc sửa một bài, bật tắt từng công cụ, kiểm tra rồi tải file JSON. Không cần sửa mã giao diện.</p>
+</div></div></section>
+<div class="pe-trang"><div class="khung" data-pe-soan></div></div>
+<script>window.PE_TAT_CA={json.dumps(PE_BAI, ensure_ascii=False)};</script>
+{PE_TAI}<script src="/assets/thuc-hanh/soan.js" defer></script>'''
+
+PE_PAGES = [('pe/index.html', 'Chương trình thực hành · Tự đánh giá, nhật ký, thử thách 7 ngày · Đức Nghiêm Trí',
+             'Chương trình thực hành miễn phí: tự đánh giá, hướng dẫn, đồng hồ, nhật ký, thử thách 7 ngày và tiến trình. Không cần đăng ký, dữ liệu lưu trên máy của bạn.', pe_hub(), '../'),
+            ('pe/so-tay.html', 'Sổ tay thực hành · Đức Nghiêm Trí', 'Nhật ký, tiến trình, thử thách, nhắc nhở và dữ liệu thực hành cá nhân.', PE_SO_TAY_HTML, '../'),
+            ('pe/soan.html', 'Soạn bài thực hành · Quản trị · Đức Nghiêm Trí', 'Công cụ soạn bài thực hành.', PE_SOAN_HTML, '../')] + [
+    (pe_khoa(b), f"{b['title']} · {b['id']} · {b.get('collection_label', '')} · Đức Nghiêm Trí",
+     f"{b.get('subtitle', '')} {b.get('duration_label', '')}: tự đánh giá, hướng dẫn an toàn, đồng hồ, nhật ký, thử thách và tiến trình.".strip(), pe_trang(b), '../') for b in PE_HIEN]
+
+
 PAGES = [
     (CC_TEN, CC_TIEU_DE, CC_MO_TA, cau_chuyen, ''),
     (HT_TEN, 'Hơi thở tỉnh thức · Thở chánh niệm 1 phút · Đức Nghiêm Trí', 'Hơi thở tỉnh thức: ba bước Nhận biết, Quan sát, Hiện diện, bài thực hành 1–3 phút, lưu ý an toàn và cùng thở 1 phút.', hoi_tho_trang, ''),
@@ -8735,7 +8951,7 @@ PAGES = [
     ('quan-tri.html', 'Quản trị · Đức Nghiêm Trí', 'Trang quản trị chung của web: Cộng đồng, Pháp Lành.', quan_tri, ''),
     ('dang-ky.html', 'Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Đăng ký thành viên Học viện Sức khỏe Tỉnh thức của Nguyễn Quý Nhơn (Đức Nghiêm Trí): cùng học Yoga trị liệu, dưỡng sinh, thiền và hơi thở, tự chăm sóc sức khỏe tại nhà.', dang_ky, ''),
     ('bai-viet/tho-4-6.html', 'Thở 4–6: một phút trở về · Đức Nghiêm Trí', 'Cách thở 4–6 đơn giản giúp thân và tâm dịu lại trong một phút.', bai_mau, '../'),
-] + LN_PAGES + AS_PAGES + GOC_PAGES
+] + LN_PAGES + AS_PAGES + GOC_PAGES + PE_PAGES
 PAGES = [(t, TIEU_DE_V2.get(t, td), mt, than, goc) for t, td, mt, than, goc in PAGES if t not in BO_TRANG_V2]  # Cấu trúc V2
 
 def file_ra(d):
@@ -8817,7 +9033,7 @@ if __name__ == '__main__':
     # Chuyển hướng địa chỉ cũ (.html) sang địa chỉ mới, giữ link đã chia sẻ không bị hỏng
     dong = ['# Sinh tự động bởi build.py. Địa chỉ cũ → địa chỉ mới (301).']
     for cu, moi in list(DUONG.items()) + list(CHUYEN_THEM.items()):
-        if cu in LN_TEN:  # 108 Lời nguyện chưa từng có địa chỉ .html cũ, không cần chuyển hướng
+        if cu in LN_TEN or cu.startswith('pe/'):  # 108 Lời nguyện, Practice Engine chưa từng có địa chỉ .html cũ, không cần chuyển hướng
             continue
         if cu in ('index.html', 'cong-dong/bai.html') or cu.endswith('/'):
             if cu.endswith('/'):
