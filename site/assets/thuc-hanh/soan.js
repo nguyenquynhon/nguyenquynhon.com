@@ -61,7 +61,7 @@
   // ---- kiểm tra (giống pe_kiem trong build.py) ----
   function kiem(b) {
     var loi = [];
-    if (!/^[A-Z]{2,4}-\d{3}$/.test(b.id)) loi.push('Mã bài dạng PL-001.');
+    if (!/^[A-Z]{2,4}-[A-Za-z0-9-]{1,60}$/.test(b.id)) loi.push('Mã bài dạng PL-001, PL-T01 hoặc AS-JP001.');
     if (!/^[a-z0-9-]+$/.test(b.slug)) loi.push('Đường dẫn (slug) chỉ gồm chữ thường không dấu, số, dấu gạch.');
     if (!b.title) loi.push('Thiếu tên bài.');
     if (!b.stop_signs.length) loi.push('Mỗi bài phải có dấu hiệu cần dừng thực hành.');

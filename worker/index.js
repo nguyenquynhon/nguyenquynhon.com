@@ -2,6 +2,7 @@
 // - /api/luot-xem: đếm lượt truy cập (số thật, lưu trong Durable Object của Cloudflare)
 // - /api/cong-dong/*: bài Cộng đồng, ảnh, đăng ký tham gia, trang quản trị (Durable Object "CongDong")
 // - /api/phap-lanh/*: Pháp Lành (Durable Object "PhapLanh"); quản trị dùng chung đăng nhập của /quan-tri/
+// - /api/thuc-hanh/*: Practice Engine, tài khoản thành viên + đồng bộ (Durable Object "ThucHanh", Thầy bật 12/12/2026)
 // - /api/asana/*: 84 Asana Yoga (Durable Object "Asana"): sửa hồ sơ, ảnh, xuất JSON; dùng chung đăng nhập /quan-tri/
 // - /thuc-hanh/phap/<MÃ>/ (trước 12/12/2026 là /phap-lanh/phap/): trang một pháp đã đăng, worker điền nội dung vào khuôn
 // - /cong-dong/bai?id=N: trang một bài, điền sẵn tiêu đề và ảnh để chia sẻ Zalo/Facebook đẹp
@@ -9,7 +10,8 @@
 import { CongDong } from './cong-dong.js';
 import { PhapLanh, veTrangPhap } from './phap-lanh.js';
 import { Asana } from './asana.js';
-export { CongDong, PhapLanh, Asana };
+import { ThucHanh, apiThucHanh } from './thuc-hanh.js';
+export { CongDong, PhapLanh, Asana, ThucHanh };
 
 export class LuotXem {
   constructor(ctx) { this.ctx = ctx; }
@@ -156,6 +158,7 @@ export default {
     }
     if (url.pathname.startsWith('/api/phap-lanh/')) return apiPhapLanh(req, env, url);
     if (url.pathname.startsWith('/api/asana/')) return apiAsana(req, env, url);
+    if (url.pathname.startsWith('/api/thuc-hanh/')) return apiThucHanh(req, env);
     // Thực hành dời từ /phap-lanh/ sang /thuc-hanh/ (Thầy duyệt 12/12/2026): trang pháp cũ chuyển 301
     const mcu = url.pathname.match(/^\/phap-lanh\/phap\/(.*)$/);
     if (mcu) return Response.redirect(`${url.origin}/thuc-hanh/phap/${mcu[1]}${url.search}`, 301);

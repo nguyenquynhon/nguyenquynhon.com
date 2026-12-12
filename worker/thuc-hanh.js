@@ -171,7 +171,7 @@ function hopLe(r) {
   if (!RE_ISO.test(r.updated_at || '') || !RE_ISO.test(r.created_at || '')) return false;
   if (r.deleted_at != null && !RE_ISO.test(r.deleted_at)) return false;
   if (!r.data || typeof r.data !== 'object' || Array.isArray(r.data)) return false;
-  if (r.practice_id != null && !/^[A-Z]{2,4}-\d{3}$/.test(r.practice_id)) return false;
+  if (r.practice_id != null && !/^[A-Z]{2,4}-[A-Za-z0-9-]{1,60}$/.test(r.practice_id)) return false;
   return JSON.stringify(r.data).length <= DU_LIEU_TOI_DA;
 }
 // Thử thách: gộp các ngày đã hoàn thành của hai bên (không để thiết bị này xóa mất ngày đã làm ở thiết bị kia)

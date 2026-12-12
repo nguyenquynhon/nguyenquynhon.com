@@ -8706,7 +8706,7 @@ def pe_kiem(b, ten_file):
     """Kiểm một bài khi build: sai thì dừng, không đưa dữ liệu hỏng lên web."""
     loi = lambda m: f'Practice Engine · {ten_file}: {m}'
     assert b.get('schema_version') == 1, loi('schema_version phải là 1')
-    assert re.fullmatch(r'[A-Z]{2,4}-\d{3}', b.get('id', '')), loi('id dạng PL-001')
+    assert re.fullmatch(r'[A-Z]{2,4}-[A-Za-z0-9-]{1,60}', b.get('id', '')), loi('id dạng PL-001, PL-T01, AS-JP001')
     assert re.fullmatch(r'[a-z0-9-]+', b.get('slug', '')), loi('slug chỉ gồm a-z, 0-9, -')
     assert b.get('title'), loi('thiếu title')
     assert b.get('review_status') in PE_DUYET, loi(f'review_status phải là một trong {list(PE_DUYET)}')
