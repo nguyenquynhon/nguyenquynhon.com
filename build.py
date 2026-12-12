@@ -8801,7 +8801,8 @@ def pe_trang(b):
     video = (f'<video class="pe-video" controls preload="none" src="{_pe_e(m["video"])}"></video>' if m.get('video') else
              f'<p class="pe-cho">{_pe_e(m.get("video_note") or "Video hướng dẫn")} <span class="nhan-bs">Đang biên soạn</span></p>')
     audio = f'<audio class="pe-audio" controls preload="none" src="{_pe_e(m["audio"])}"></audio>' if m.get('audio') else ''
-    lien = ''.join(f'<li><a href="{_pe_e(x["href"])}">{_pe_e(x["label"])} →</a></li>' for x in b.get('related') or [])
+    _lh = lambda h: h if h.startswith(('/', 'http', '#', '../', 'mailto:', 'tel:')) else '../' + h   # khóa trang ở pe/, liên kết khóa cũ tính từ gốc
+    lien = ''.join(f'<li><a href="{_pe_e(_lh(x["href"]))}">{_pe_e(x["label"])} →</a></li>' for x in b.get('related') or [])
     bang = {
         'gioi-thieu': f'''<div class="pe-doc">{''.join(f'<p>{_pe_e(x)}</p>' for x in b.get('intro') or [])}
   <h3>Mục tiêu</h3><p>{_pe_e(b.get('goal'))}</p>
