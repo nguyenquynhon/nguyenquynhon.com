@@ -3814,3 +3814,6 @@ a.vn__tam:hover b,a.vn__tam:focus-visible b{text-decoration:underline;text-under
 .bas-mt p{margin:8px 0;line-height:1.7}
 .bas-mt p:first-child{font:italic 500 clamp(19px,2vw,23px)/1.45 var(--serif);color:var(--vang-2)}
 .bas-len{margin-top:6px;font-size:14px}
+.nnsn-tranh .bia-tranh__khung{max-width:760px;margin:0 auto}
+@media (max-width:760px){.bia-tranh--ca.nnsn-tranh .bia-tranh__khung{border:0;border-radius:0;margin:0}}
+.bia-tranh.nnsn-tranh{padding-top:clamp(8px,1.5vw,20px)}
