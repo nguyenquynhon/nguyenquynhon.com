@@ -3820,3 +3820,6 @@ a.vn__tam:hover b,a.vn__tam:focus-visible b{text-decoration:underline;text-under
 .bas-bia__dan{max-width:620px;margin:0 auto 6px;text-align:center;font:italic 500 clamp(18px,1.9vw,21px)/1.55 var(--serif);color:var(--chu)}
 .bas-bia .bia-tranh__them{padding-top:clamp(6px,1.5vw,16px)}
 @media (max-width:760px){.bas-bia:not(.bia-tranh--trong){padding-top:158px}}
+.nnsn-tranh .bia-tranh__khung{max-width:760px;margin:0 auto}
+@media (max-width:760px){.bia-tranh--ca.nnsn-tranh .bia-tranh__khung{border:0;border-radius:0;margin:0}}
+.bia-tranh.nnsn-tranh{padding-top:clamp(8px,1.5vw,20px)}
