@@ -561,6 +561,45 @@ def tieu_muc(so, nhan, tieu_de, phu='', lop='chu-lon', trai=False, sen=True):
             + (f'<p class="nghieng">{phu}</p>' if phu else '') + '</header>')
 
 
+# ===== BA NÚT CUỐI BÀI (Thầy 12/12/2026): Yêu thích · Chia sẻ · Lưu để đọc lại, có đếm số người =====
+# Một hàm chung cho mọi trang bài viết. JS: assets/tuong-tac.js; máy chủ: worker/tuong-tac.js (Durable Object TuongTac).
+# Bài đã lưu xem ở Sổ tay thực hành (#bai-da-luu). Thêm vào khuôn bài mới: đặt {nut_tuong_tac()} ở cuối thân bài.
+_TT_SVG = {
+    'yeu': '<path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 6.9 4.5c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.3 0 5.5 3.1 4.2 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/>',
+    'chia': '<circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="m8.3 10.8 7.4-4M8.3 13.2l7.4 4"/>',
+    'luu': '<path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.2-6.5 4.2v-16a1 1 0 0 1 1-1z"/>',
+}
+
+
+def _tt_svg(k):
+    return f'<svg class="tt-nut__bt" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">{_TT_SVG[k]}</svg>'
+
+
+def nut_tuong_tac(dan='Bài viết có ích cho bạn?'):
+    def nut(k, chu, them=''):
+        return (f'<button type="button" class="tt-nut__o tt-nut__o--{k}" data-tt="{k}"{them}>{_tt_svg(k)}'
+                f'<span>{chu}</span><b class="tt-nut__so" data-tt-so="{k}" hidden></b></button>')
+    return f'''<aside class="tt-nut" data-tuong-tac aria-label="Yêu thích, chia sẻ, lưu bài">
+  <p class="tt-nut__dan">{dan}</p>
+  <div class="tt-nut__hang">
+    {nut('yeu', 'Yêu thích', ' aria-pressed="false"')}
+    <div class="tt-nut__chia-boc">
+      {nut('chia', 'Chia sẻ', ' aria-expanded="false" aria-haspopup="true"')}
+      <div class="tt-nut__bang" data-tt-bang hidden>
+        <button type="button" data-chia="facebook">Facebook</button>
+        <button type="button" data-chia="zalo">Zalo</button>
+        <button type="button" data-chia="chep">Sao chép liên kết</button>
+        <button type="button" data-chia="may" hidden>Ứng dụng khác…</button>
+      </div>
+    </div>
+    {nut('luu', 'Lưu bài', ' aria-pressed="false"')}
+  </div>
+  <p class="tt-nut__bao" data-tt-bao role="status" aria-live="polite"></p>
+  <p class="tt-nut__ghi">Con số là số người đã bấm. Số chia sẻ là số người bấm nút chia sẻ trên web, không phải số lượt chia sẻ trên Facebook hay Zalo. <a href="/thuc-hanh/so-tay/#bai-da-luu">Xem bài đã lưu →</a></p>
+</aside>
+<script src="/assets/tuong-tac.js" defer></script>'''
+
+
 def schema_trang(ten, tieu_de, mo_ta, url):
     """JSON-LD cho máy tìm kiếm: trang Không gian/Tỉnh thức có WebPage (breadcrumb nằm trong vet())."""
     if ten not in TEN_SEO:
@@ -3016,6 +3055,7 @@ def _goc_bai(g, ds, i):
     </section>
     {f'<blockquote class="ghm-chot">' + ''.join(f'<p>{p}</p>' for p in b['thong_diep']) + '</blockquote>' if b['thong_diep'] else ''}{(f'<section class="ghm-gn" aria-labelledby="ghm-gn"><h2 id="ghm-gn">Góc nhìn người thực hành</h2>' + ''.join(f'<p>{p}</p>' for p in b['gn']) + '</section>') if b['gn'] else ''}
   </div>
+  {nut_tuong_tac()}
   <nav class="ghm-noi" aria-label="Bài trước, bài tiếp">{noi}</nav>
   <p class="giua nho ghm-ve"><a href="../{b['ma_cd']}.html">Các bài chủ đề {b['cd']}</a> · <a href="../../{k}.html">{g['ten']}</a></p>
 </div></article>
@@ -3214,6 +3254,7 @@ ban_do_nlns = f'''
     <p class="giua nghieng">Bản đồ Năng lượng Nhân sinh – Một hành trình khám phá con người, bắt đầu từ sự thấu hiểu chính mình.</p>
     <p class="bdn-ky">Biên soạn và nghiên cứu: Nguyễn Quý Nhơn<br>Đức Nghiêm Trí – Sức khỏe Tỉnh thức Việt</p>
   </div>
+  {nut_tuong_tac()}
   <p class="giua nho ghm-ve"><a href="tinh-thuc/thu-vien.html">← Tri thức sức khỏe</a></p>
 </div></article>
 '''
@@ -4266,7 +4307,7 @@ CD_SODO_BT = ['van-dong', 'cot-song', 'xoa-bop', 'cham-cuu', 'ban-tay', 'khien',
 cd_bai = f'''
 <article class="muc cd-bai" data-cong-dong data-goc="/"><div class="khung bai" data-cd-bai>
   <p class="cd-trong">Đang tải bài…</p>
-</div></article>
+</div><div class="khung bai">{nut_tuong_tac()}</div></article>
 <template data-cd-bt>{''.join(bt(k, 'bt cd-sodo__bt').replace('<svg ', f'<svg data-k="{k}" ', 1) for k in CD_SODO_BT)}</template>
 <script src="../assets/cong-dong.js" defer></script>
 '''
@@ -4330,7 +4371,7 @@ bai_mau = '''
   <h1 style="font-size:clamp(36px,5vw,54px)">Thở 4–6: một phút trở về với chính mình</h1>
   <p class="meta">Nguyễn Quý Nhơn · 4 phút đọc</p>
   <img src="../assets/img/chap-tay.jpg" alt="Nguyễn Quý Nhơn ngồi thiền trong áo lanh trắng">
-''' + THO_46 + '''  <p class="mo">Bạn muốn thực hành đều đặn cùng cộng đồng? Mời bạn ghé <a href="../thuc-hanh.html">Đào tạo &amp; Dịch vụ</a> hoặc <a href="../dang-ky.html">đăng ký thành viên</a>.</p>
+''' + THO_46 + nut_tuong_tac() + '''  <p class="mo">Bạn muốn thực hành đều đặn cùng cộng đồng? Mời bạn ghé <a href="../thuc-hanh.html">Đào tạo &amp; Dịch vụ</a> hoặc <a href="../dang-ky.html">đăng ký thành viên</a>.</p>
 </div></article>
 '''
 
@@ -6117,6 +6158,7 @@ cau_chuyen = f'''
         {cc_trich('Hiểu mình · Biết chăm sóc · Sống tỉnh thức.')}
         <p class="cc-ky__ten"><b>Đức Nghiêm Trí – Nguyễn Quý Nhơn</b><span>Người sáng lập Đức Nghiêm Trí – Sức khỏe Tỉnh thức Việt</span></p>
       </footer>
+      {nut_tuong_tac('Câu chuyện có chạm đến bạn?')}
       <aside class="cc-luu-y" aria-label="Lưu ý về nội dung">
         <p><b>Về câu chuyện này.</b> Đây là trải nghiệm cá nhân của người viết, không phải phương pháp chữa bệnh hay lời khuyên điều trị. Khi có vấn đề sức khỏe, xin hãy thăm khám tại cơ sở y tế. Trang đăng ngày <time datetime="{CC_NGAY}">04/12/2026</time>.</p>
       </aside>
@@ -6573,6 +6615,7 @@ dong_ho_trang = f"""
   <div class="hien-dan"><div class="cc-trich dh-tho"><p>{'<br>'.join(DH_6_THO)}</p></div>
   {doc_them(''.join(f'<p>{p}</p>' for p in DH_6) + f'<p>{DH_6_KET}</p>')}</div>
   {trang_ket(DH_LOI_KET, 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', 'ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT')}
+  {nut_tuong_tac()}
 </div></section>
 </article>
 <section class="muc" style="padding-top:0"><div class="khung">
@@ -7905,6 +7948,7 @@ def nnsn_bai_trang(b):
   {nguon}
   {''.join(f'<p class="nnsn-lq"><a href="{g}{h}">Đọc thêm trên web: {x} →</a></p>' for x, h in lq)}
   <p class="mo nnsn-ghi">{NNSN_GHI}</p>
+  {nut_tuong_tac()}
 </div></section>
 <section class="muc dai-phu"><div class="khung">
   <p class="so-muc kgh-giua"><b>·</b><i></i>Bài liên quan</p>
@@ -8459,6 +8503,7 @@ def bt_bai_trang(b):
   {_bt_than(b['than'])}
   <div class="cc-trich"><p>{b['cot']}</p><cite>THÔNG ĐIỆP CỐT LÕI</cite></div>
   <p class="bty-bai__ghi">{BT_GHI}</p>
+  {nut_tuong_tac()}
 </div></section>
 <section class="muc dai-phu"><div class="khung kgh-hep">
   <nav class="kgh-tiep" aria-label="Bài trước và sau">
@@ -8615,6 +8660,7 @@ def htt_bai_trang(b):
   <figure class="bty-bai__hinh">{htt_anh(b, goc)}</figure>
   {than}
   {f'<div class="cc-trich"><p>{cot}</p><cite>ĐIỀU ĐỌNG LẠI</cite></div>' if cot else ''}
+  {nut_tuong_tac()}
 </div></section>
 <section class="muc dai-phu"><div class="khung kgh-hep">
   <nav class="kgh-tiep" aria-label="Bài trước và sau">
@@ -8881,16 +8927,17 @@ PE_SO_TAY_HTML = f'''
   <nav class="pe-tab" aria-label="Các phần của sổ tay" data-pe-tabs>
     <a href="#tien-trinh" data-pe-tab="tien-trinh">Tiến trình</a><a href="#nhat-ky" data-pe-tab="nhat-ky">Nhật ký</a>
     <a href="#thu-thach" data-pe-tab="thu-thach">Thử thách</a><a href="#nhac-nho" data-pe-tab="nhac-nho">Nhắc nhở</a>
-    <a href="#du-lieu" data-pe-tab="du-lieu">Dữ liệu</a><a href="#tai-khoan" data-pe-tab="tai-khoan">Tài khoản</a></nav>
+    <a href="#bai-da-luu" data-pe-tab="bai-da-luu">Bài đã lưu</a><a href="#du-lieu" data-pe-tab="du-lieu">Dữ liệu</a><a href="#tai-khoan" data-pe-tab="tai-khoan">Tài khoản</a></nav>
   <section class="pe-panel" id="tien-trinh" data-pe-panel><h2>Tiến trình</h2><div data-pe="progress" data-pe-tat-ca></div></section>
   <section class="pe-panel" id="nhat-ky" data-pe-panel><h2>Nhật ký</h2><div data-pe="journal" data-pe-tat-ca></div></section>
   <section class="pe-panel" id="thu-thach" data-pe-panel><h2>Thử thách và huy hiệu</h2><div data-pe="challenges"></div></section>
   <section class="pe-panel" id="nhac-nho" data-pe-panel><h2>Nhắc nhở</h2><div data-pe="reminder"></div></section>
+  <section class="pe-panel" id="bai-da-luu" data-pe-panel><h2>Bài đã lưu</h2><div class="tt-luu" data-bai-da-luu><p class="tt-luu__trong">Đang mở danh sách…</p></div></section>
   <section class="pe-panel" id="du-lieu" data-pe-panel><h2>Dữ liệu và quyền riêng tư</h2><div data-pe="data"></div></section>
   <section class="pe-panel" id="tai-khoan" data-pe-panel><h2>Tài khoản</h2><div data-pe="account"></div></section>
   <p class="pe-so-tay-link"><a href="/{PE_GOC}">← Chương trình thực hành</a></p>
 </div></div>
-{pe_js()}'''
+{pe_js()}<script src="/assets/tuong-tac.js" defer></script>'''
 
 PE_SOAN_HTML = f'''
 <section class="pe-trang pe-dau pe-dau--hub"><div class="khung"><div class="pe-dau__chu">

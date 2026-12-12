@@ -71,6 +71,7 @@ export async function xuLy(req, kho, { ip = '' } = {}) {
     if (duong === 'dang-nhap' && req.method === 'POST') return await dangNhap(kho, than, ip);
     if (duong === 'khoi-phuc' && req.method === 'POST') return await khoiPhuc(kho, than, ip);
     const nguoi = await nguoiDung(kho, req);
+    if (!nguoi && duong === 'bai-luu' && req.method === 'GET') return json({ dang_nhap: false, ds: [] });  // khách: không báo lỗi đỏ
     if (!nguoi) return loi('Xin đăng nhập.', 401);
     if (duong === 'toi' && req.method === 'GET') return json({ nguoi: congKhai(nguoi) });
     if (duong === 'dang-xuat' && req.method === 'POST') { await kho.run('DELETE FROM auth_sessions WHERE token_hash=?', nguoi._phien); return json({ ok: true }, 200, { 'set-cookie': cookie('', 0) }); }
@@ -83,6 +84,7 @@ export async function xuLy(req, kho, { ip = '' } = {}) {
       await kho.run('INSERT INTO user_settings(user_id,data,updated_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET data=excluded.data, updated_at=excluded.updated_at', nguoi.id, s, bayGio());
       return json({ ok: true });
     }
+    if (duong === 'bai-luu') return await baiLuu(kho, nguoi, req.method, than);
     if (duong === 'xoa-du-lieu' && req.method === 'POST') { if (than.xac_nhan !== 'XOA') return loi('Thiếu xác nhận.'); return json({ da_xoa: await xoaDuLieu(kho, nguoi.id) }); }
     if (duong === 'xoa-tai-khoan' && req.method === 'POST') {
       if (than.xac_nhan !== 'XOA') return loi('Thiếu xác nhận.');
@@ -248,13 +250,36 @@ async function xuat(kho, u) {
   const ban_ghi = [];
   for (const [kind, bang] of Object.entries(BANG)) for (const r of await kho.all(`SELECT * FROM ${bang} WHERE user_id=? AND deleted_at IS NULL ORDER BY created_at`, u.id)) ban_ghi.push(raNgoai(kind, r));
   const cd = (await kho.all('SELECT data FROM user_settings WHERE user_id=?', u.id))[0];
-  return json({ dinh_dang: 'duc-nghiem-tri-thuc-hanh', schema_version: 1, xuat_luc: bayGio(), nguoi: congKhai(u), cai_dat: cd ? JSON.parse(cd.data) : {}, ban_ghi });
+  const bai_da_luu = await kho.all('SELECT url, title, saved_at FROM saved_articles WHERE user_id=? ORDER BY saved_at DESC', u.id);
+  return json({ dinh_dang: 'duc-nghiem-tri-thuc-hanh', schema_version: 1, xuat_luc: bayGio(), nguoi: congKhai(u), cai_dat: cd ? JSON.parse(cd.data) : {}, ban_ghi, bai_da_luu });
 }
 async function xoaDuLieu(kho, uid) {
   let n = 0;
   for (const bang of Object.values(BANG)) { n += (await kho.all(`SELECT COUNT(*) AS n FROM ${bang} WHERE user_id=?`, uid))[0].n; await kho.run(`DELETE FROM ${bang} WHERE user_id=?`, uid); }
-  for (const b of ['progress_records', 'achievements', 'sync_logs']) await kho.run(`DELETE FROM ${b} WHERE user_id=?`, uid);
+  for (const b of ['progress_records', 'achievements', 'sync_logs', 'saved_articles']) await kho.run(`DELETE FROM ${b} WHERE user_id=?`, uid);
   return n;
+}
+
+// ---- Bài đã lưu (nút "Lưu" cuối mỗi bài viết) ----
+// GET: danh sách. POST {them:[{u,t,l}], bo:[u]}: thêm/bỏ, trả danh sách mới. Chỉ giữ địa chỉ trong web + tên bài.
+const BAI_LUU_TOI_DA = 300;
+const RE_DUONG_BAI = /^\/[A-Za-z0-9\-._~\/%]*(\?id=\d{1,9})?$/;
+async function baiLuu(kho, u, phuong, than) {
+  if (phuong === 'POST') {
+    const them = Array.isArray(than.them) ? than.them.slice(0, BAI_LUU_TOI_DA) : [];
+    const bo = Array.isArray(than.bo) ? than.bo.slice(0, BAI_LUU_TOI_DA) : [];
+    for (const x of bo) { const d = chu(x, 300); if (RE_DUONG_BAI.test(d)) await kho.run('DELETE FROM saved_articles WHERE user_id=? AND url=?', u.id, d); }
+    for (const x of them) {
+      const d = chu(x && x.u, 300), t = chu(x && x.t, 160) || d;
+      const l = RE_ISO.test(String(x && x.l || '')) ? x.l : bayGio();
+      if (!RE_DUONG_BAI.test(d)) continue;
+      await kho.run('INSERT INTO saved_articles(user_id,url,title,saved_at) VALUES(?,?,?,?) ON CONFLICT(user_id,url) DO UPDATE SET title=excluded.title', u.id, d, t, l);
+    }
+    const n = (await kho.all('SELECT COUNT(*) AS n FROM saved_articles WHERE user_id=?', u.id))[0].n;
+    if (n > BAI_LUU_TOI_DA) await kho.run('DELETE FROM saved_articles WHERE user_id=? AND url IN (SELECT url FROM saved_articles WHERE user_id=? ORDER BY saved_at ASC LIMIT ?)', u.id, u.id, n - BAI_LUU_TOI_DA);
+  } else if (phuong !== 'GET') return loi('Không có chức năng này.', 404);
+  const ds = await kho.all('SELECT url AS u, title AS t, saved_at AS l FROM saved_articles WHERE user_id=? ORDER BY saved_at DESC', u.id);
+  return json({ ds });
 }
 
 // ---- Durable Object (cách A) ----

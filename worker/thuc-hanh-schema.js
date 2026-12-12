@@ -152,4 +152,12 @@ CREATE TABLE IF NOT EXISTS sync_logs (
   luc TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_sync_logs_user ON sync_logs(user_id, id);
+-- Bài đã lưu để đọc lại (nút "Lưu" cuối bài, Thầy 12/12/2026): chỉ địa chỉ + tên bài
+CREATE TABLE IF NOT EXISTS saved_articles (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  url TEXT NOT NULL,
+  title TEXT NOT NULL,
+  saved_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, url)
+);
 `;

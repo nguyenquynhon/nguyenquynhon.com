@@ -3,6 +3,7 @@
 // - /api/cong-dong/*: bài Cộng đồng, ảnh, đăng ký tham gia, trang quản trị (Durable Object "CongDong")
 // - /api/phap-lanh/*: Pháp Lành (Durable Object "PhapLanh"); quản trị dùng chung đăng nhập của /quan-tri/
 // - /api/thuc-hanh/*: Practice Engine, tài khoản thành viên + đồng bộ (Durable Object "ThucHanh", Thầy bật 12/12/2026)
+// - /api/tuong-tac: ba nút cuối bài (Yêu thích · Chia sẻ · Lưu), đếm số người theo thiết bị (Durable Object "TuongTac")
 // - /api/asana/*: 84 Asana Yoga (Durable Object "Asana"): sửa hồ sơ, ảnh, xuất JSON; dùng chung đăng nhập /quan-tri/
 // - /thuc-hanh/phap/<MÃ>/ (trước 12/12/2026 là /phap-lanh/phap/): trang một pháp đã đăng, worker điền nội dung vào khuôn
 // - /cong-dong/bai?id=N: trang một bài, điền sẵn tiêu đề và ảnh để chia sẻ Zalo/Facebook đẹp
@@ -11,7 +12,8 @@ import { CongDong } from './cong-dong.js';
 import { PhapLanh, veTrangPhap } from './phap-lanh.js';
 import { Asana } from './asana.js';
 import { ThucHanh, apiThucHanh } from './thuc-hanh.js';
-export { CongDong, PhapLanh, Asana, ThucHanh };
+import { TuongTac } from './tuong-tac.js';
+export { CongDong, PhapLanh, Asana, ThucHanh, TuongTac };
 
 export class LuotXem {
   constructor(ctx) { this.ctx = ctx; }
@@ -143,6 +145,23 @@ async function trangBai(req, env, url) {
   return rw.transform(trang);
 }
 
+async function apiTuongTac(req, env, url) {
+  if (!env.TUONG_TAC) return Response.json({ loi: 'Chưa mở.' }, { status: 503 });
+  if (req.method !== 'GET' && req.method !== 'POST') return new Response('', { status: 405 });
+  const dau = new Headers({ 'content-type': 'application/json' });
+  if (req.method === 'POST') {
+    const nguon = req.headers.get('origin');
+    if (nguon && new URL(nguon).host !== url.host) return Response.json({ loi: 'Yêu cầu không hợp lệ.' }, { status: 403 });
+    const ip = req.headers.get('cf-connecting-ip') || '';
+    if (ip) {
+      const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('tuong-tac|' + ip + '|' + Math.floor(Date.now() / 3600000))));
+      dau.set('x-ip-bam', [...h.slice(0, 12)].map(x => x.toString(16).padStart(2, '0')).join(''));
+    }
+  }
+  const kho = env.TUONG_TAC.get(env.TUONG_TAC.idFromName('tuong-tac'));
+  return kho.fetch(new Request(url.toString(), { method: req.method, headers: dau, body: req.method === 'POST' ? await req.text() : undefined }));
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -159,6 +178,7 @@ export default {
     if (url.pathname.startsWith('/api/phap-lanh/')) return apiPhapLanh(req, env, url);
     if (url.pathname.startsWith('/api/asana/')) return apiAsana(req, env, url);
     if (url.pathname.startsWith('/api/thuc-hanh/')) return apiThucHanh(req, env);
+    if (url.pathname === '/api/tuong-tac') return apiTuongTac(req, env, url);
     // Thực hành dời từ /phap-lanh/ sang /thuc-hanh/ (Thầy duyệt 12/12/2026): trang pháp cũ chuyển 301
     const mcu = url.pathname.match(/^\/phap-lanh\/phap\/(.*)$/);
     if (mcu) return Response.redirect(`${url.origin}/thuc-hanh/phap/${mcu[1]}${url.search}`, 301);
