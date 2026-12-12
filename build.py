@@ -3091,7 +3091,17 @@ BDN_HANH = ['Bản đồ Năng lượng Nhân sinh là một công trình dài h
             'Hiện nay, công trình đang tiếp tục được chuẩn hóa về hệ thống chỉ số, nguyên lý diễn giải, bản đồ liên kết và phương pháp ứng dụng thực tế.',
             'Những nội dung chuyên sâu sẽ được giới thiệu thông qua tài liệu sách, cẩm nang thực hành và các chương trình đào tạo riêng.',
             'Đây sẽ là hành trình dành cho những ai mong muốn tìm hiểu sâu hơn về bản thân, khám phá những góc nhìn mới và chủ động xây dựng một đời sống cân bằng.']
-BDN_SAP = ['Hệ thống chỉ số', 'Ma trận 9 ô năng lượng', 'Nguyên lý diễn giải', 'Bản đồ liên kết Số học – Ngũ hành – Luân xa – Tạng phủ', 'Phương pháp ứng dụng thực tế']
+# Hai tầng (Thầy 12/12/2026): trang giới thiệu + 4 bản đồ chuyên sâu (Đang biên soạn) + Phát triển sau. Không tự viết bảng quy chiếu số ↔ tạng phủ.
+BDN_SAU = [('01', 'lich', 'Bản đồ ngày sinh', 'Ma trận 9 ô và chỉ số Đường đời.'),
+           ('02', 'sach', 'Bản đồ họ tên', 'Linh hồn, Nhân cách và Định mệnh.'),
+           ('03', 'am-duong', 'Bản đồ Ngũ hành', 'Các nguyên lý tương sinh, tương khắc và cân bằng.'),
+           ('04', 'thien', 'Bản đồ Thân – Tâm', 'Luân xa, tạng phủ, cảm xúc và chăm sóc bản thân.')]
+BDN_PHAT_TRIEN = [('Sách và tài liệu chuyên sâu', ''),
+                  ('Khóa học giải mã Bản đồ Năng lượng Nhân sinh', 'Dành cho người muốn học cách lập bản đồ, hiểu nguyên lý và thực hành có hệ thống.')]
+BDN_RANH_GIOI = ['Số học là công cụ tham chiếu để tự khám phá, không phải xét nghiệm sức khỏe.',
+                 'Ngũ hành, luân xa và tạng phủ là các hệ thống lý luận được đặt cạnh nhau để nghiên cứu, không mặc nhiên xem là tương đương về mặt khoa học.',
+                 'Mọi hướng dẫn chăm sóc sức khỏe phải dựa trên tình trạng thực tế và nguyên tắc an toàn, không áp dụng máy móc theo con số.']
+BDN_RANH_KET = 'Điều tôi muốn công trình này hướng đến không phải là khiến mọi người tin vào con số, mà là dùng con số như một điểm khởi đầu để mỗi người học cách quan sát, hiểu và chăm sóc chính mình.'
 _BDN_ANH = {'anh': 'ban-do-nlns/bia', 'alt': 'Góc bàn học tre bên cửa sổ, đèn lồng, sách mở và ấm trà'}
 
 ban_do_nlns = f'''
@@ -3127,13 +3137,23 @@ ban_do_nlns = f'''
 
     <section class="ghm-th bdn-khong" id="khong-phai-dinh-menh" aria-labelledby="bdn-khong"><h2 id="bdn-khong">Đây không phải là một công cụ định mệnh</h2>
       {''.join(f'<p>{p}</p>' for p in BDN_KHONG)}
+      <h3 class="bdn-rg__ten">Ba ranh giới tôi giữ khi phát triển công trình</h3>
+      <ol class="bdn-rg">{''.join(f'<li>{x}</li>' for x in BDN_RANH_GIOI)}</ol>
+      <p>{BDN_RANH_KET}</p>
     </section>
     <blockquote class="ghm-chot"><p>{BDN_KHONG_CHOT}</p></blockquote>
 
     <section aria-labelledby="bdn-hanh"><h2 id="bdn-hanh">Hành trình nghiên cứu và thực hành</h2>
       <p>{BDN_HANH[0]}</p>
       {doc_them(''.join(f'<p>{p}</p>' for p in BDN_HANH[1:]), 'Đọc tiếp')}
-      <div class="bdn-sap"><b>Nội dung chuyên sâu</b><ul>{''.join(f'<li>{x} <span class="nhan-bs">Đang biên soạn</span></li>' for x in BDN_SAP)}</ul></div>
+    </section>
+
+    <section id="noi-dung-chuyen-sau" aria-labelledby="bdn-sau"><h2 id="bdn-sau">Các nội dung chuyên sâu</h2>
+      <ul class="bdn-o bdn-o--sau">{''.join(f'<li id="ban-do-{so}">{bt(ic, "bt")}<small>{so}</small><b>{t}</b><span>{m}</span><span class="nhan-bs">Đang biên soạn</span></li>' for so, ic, t, m in BDN_SAU)}</ul>
+    </section>
+
+    <section id="phat-trien-sau" aria-labelledby="bdn-pt"><h2 id="bdn-pt">Phát triển sau</h2>
+      <ul class="bdn-pt">{''.join(f'<li><b>{t}</b>' + (f'<span>{m}</span>' if m else '') + '<span class="nhan-bs">Sắp ra mắt</span></li>' for t, m in BDN_PHAT_TRIEN)}</ul>
     </section>
 
     <p class="bdn-khau">Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</p>
