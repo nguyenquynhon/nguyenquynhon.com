@@ -7407,9 +7407,12 @@ CHUYEN_THEM.update({_v.replace(_GHM_MOI, _GHM, 1): _v for _v in list(DUONG.value
 _GHM = _GHM_MOI
 KG_HT = [  # cánh cổng 01 · Hành trình tỉnh thức (khóa trang gốc, tên, một dòng, lưu ý cho người đọc, chủ đề)
     dict(khoa='kg-tinh-thuc-la-gi.html', ten='Tỉnh thức là gì?', mo='Hiểu đúng về tỉnh thức: không phải một danh hiệu, một trạng thái thần bí hay điều gì xa vời.', ghi='',
-         cd=[('Tỉnh thức là gì?', ''), ('Tỉnh thức có phải là giác ngộ?', ''), ('Hành trình tỉnh thức bắt đầu từ đâu?', ''),
-             ('Sống tỉnh thức khác gì với sống theo thói quen?', ''), ('Tỉnh thức trong những việc bình thường', ''),
-             ('Nhận biết hiện tại và khả năng quan sát chính mình', ''), ('Những hiểu lầm thường gặp về tỉnh thức', '')]),
+         cd=[('Tỉnh thức là gì?', 'tinh-thuc-la-gi/hieu-don-gian-ve-tinh-thuc.html'), ('Tỉnh thức có phải là giác ngộ?', 'tinh-thuc-la-gi/tinh-thuc-co-phai-la-giac-ngo.html'),
+             ('Hành trình tỉnh thức bắt đầu từ đâu?', 'tinh-thuc-la-gi/hanh-trinh-tinh-thuc-bat-dau-tu-dau.html'),
+             ('Sống tỉnh thức khác gì với sống theo thói quen?', 'tinh-thuc-la-gi/song-tinh-thuc-khac-song-theo-thoi-quen.html'),
+             ('Tỉnh thức trong những việc bình thường', 'tinh-thuc-la-gi/tinh-thuc-trong-nhung-viec-binh-thuong.html'),
+             ('Nhận biết hiện tại và khả năng quan sát chính mình', 'tinh-thuc-la-gi/nhan-biet-hien-tai-quan-sat-chinh-minh.html'),
+             ('Những hiểu lầm thường gặp về tỉnh thức', 'tinh-thuc-la-gi/nhung-hieu-lam-thuong-gap-ve-tinh-thuc.html')]),  # Thầy gửi 7 bài 12/12/2026 (HTT_BAI)
     dict(khoa='tinh-thuc/triet-ly.html', ten='Triết lý Sức khỏe Tỉnh thức Việt', mo='Nền tảng tư tưởng và định hướng chăm sóc con người của Đức Nghiêm Trí.', ghi='',
          cd=[('Sức khỏe Tỉnh thức Việt là gì?', '#h1-trang'), ('Hiểu mình – Biết chăm sóc – Sống tỉnh thức', '#tinh-than-duc-nghiem-tri'),
              ('Sức khỏe là một hành trình, không chỉ là sự vắng mặt của bệnh tật', ''), ('Bốn trụ cột Sức khỏe Tỉnh thức Việt', '#tam'),
@@ -7509,6 +7512,7 @@ KHONG_CHI_MUC |= _KG_TRONG
 
 # Sổ "Mới trong Không gian" (trang tổng hiện 3 mục mới nhất, xen kẽ hai cổng). Có bài mới: thêm một dòng (ngày, 'ht'|'vn', tên, một dòng, href).
 KG_MOI = [
+    ('2026-12-12', 'ht', 'Tỉnh thức là gì? · Bảy bài nền tảng', 'Hiểu đúng về tỉnh thức và bắt đầu nhận biết chính mình, mỗi bài một cách thực hành.', 'kg-tinh-thuc-la-gi.html'),
     ('2026-12-12', 'ht', 'Ý nghĩa biểu tượng Đức Nghiêm Trí', 'Cây tre, hoa sen, vòng tròn hơi thở, ánh sáng, màu sắc và pháp danh.', 'bieu-tuong.html'),
     ('2026-12-12', 'ht', 'Ba ánh sáng cần nuôi dưỡng', 'Sáng nơi Thân · Sáng nơi Tâm · Sáng nơi Trí. Minh Tâm là nơi ba ánh sáng giao hòa.', 'ba-anh-sang.html'),
     ('2026-12-11', 'ht', 'Tinh thần Đức Nghiêm Trí', 'Cùng nhau hiểu mình, biết chăm sóc, sống tỉnh thức.', 'tinh-thuc/triet-ly.html#tinh-than-duc-nghiem-tri'),
@@ -8483,6 +8487,192 @@ TEN_DUONG[DUONG['giai-ma.html']] = BT_BAI[6]['ten']
 ANH_OG.update({'bieu-tuong/cay-tre.html': 'nt/ngay-suong-tre-480.jpg', 'bieu-tuong/vong-tron-hoi-tho.html': 'nt/ngay-hoi-tho-480.jpg',
                'bieu-tuong/hoa-sen.html': 'nt/ngay-sen-480.jpg', 'bieu-tuong/anh-sang.html': 'den-minh-tam/bai-01-720.jpg'})
 KG_TRANG_MOI += [(b['khoa'], f'{b["ten"]} · Ý nghĩa biểu tượng · Đức Nghiêm Trí', f'{b["ten"]}: {b["mo"]}', bt_bai_trang(b), '../') for b in BT_BAI[:6]]
+
+
+# ===== HÀNH TRÌNH TỈNH THỨC · BẢY BÀI NỀN TẢNG (Thầy gửi 12/12/2026, nguyên văn) =====
+# Nhóm 01 "Tỉnh thức là gì?" của cổng Hành trình tỉnh thức: trang nhóm kg-tinh-thuc-la-gi.html (/khong-gian/tinh-thuc-la-gi/)
+# thành trang chuyên mục (thông điệp, 7 thẻ, lời kết, bản đồ liên kết). Bảy bài: /khong-gian/tinh-thuc-la-gi/<slug>/ (Ivory).
+# Nội dung bài ở noi-dung/hanh-trinh-tinh-thuc.txt (cú pháp ghi ở đầu file). Ảnh: anh-goc/hanh-trinh-tt/tao_anh.py.
+# Thầy dặn: không thần bí hóa, không đồng nhất tỉnh thức với thiền/giác ngộ, không hứa hết bệnh; giữ lưu ý an toàn.
+HTT_THONG_DIEP = 'Tỉnh thức không phải là đi tìm một điều gì xa xôi, mà là học cách nhận biết rõ hơn những gì đang diễn ra nơi chính mình và trong cuộc sống.'
+HTT_GHI = 'Bảy bài này là bộ nội dung nền tảng theo định hướng thực hành tỉnh thức trong đời sống. Chúng chưa phải một giáo trình thiền hay tài liệu giải thích đầy đủ giáo lý Phật giáo.'
+HTT_ANH_ALT = ['Cổng tre cuối lối đá giữa rừng tre buổi sớm', 'Sàn gỗ tập luyện đón nắng sớm giữa vườn cây', 'Lối đá nhỏ dẫn vào cổng tre',
+               'Bàn học gỗ với sổ ghi chép, đèn lồng và ấm trà bên cửa sổ', 'Nong tre đựng gừng, sả và lá thuốc', 'Gối thiền và thảm tập trên sàn gỗ lúc bình minh',
+               'Bàn học có sách mở, đèn bàn và chậu hoa nhỏ']
+
+
+def _htt_doc(duong):
+    """Đọc noi-dung/hanh-trinh-tinh-thuc.txt → danh sách bài (slug, ten, dan, dòng)."""
+    ds = []
+    for d in duong.read_text(encoding='utf-8').splitlines():
+        if d.startswith('#') and not d.startswith('##') and not d.startswith('###') or not d.strip():
+            continue
+        if d.startswith('=== '):
+            slug, ten = [x.strip() for x in d[4:].split('|', 1)]
+            ds.append(dict(slug=slug, ten=ten, dan='', dong=[]))
+        elif d.startswith('~ '):
+            ds[-1]['dan'] = d[2:].strip()
+        else:
+            ds[-1]['dong'].append(d)
+    return ds
+
+
+_HTT_DAM = re.compile(r'^(Bước \d+\.|Ngày \d+ – [^:]+:|Phút thứ [^:]+:|Thời gian:|Bài tập:|Buổi sáng:|Bữa ăn:|Vận động:|Giao tiếp:|Buổi tối:)')
+
+
+def _htt_than(dong):
+    """Dòng văn → HTML. Mục "Thực hành…" vào khung thực hành; "!" gộp thành khung lưu ý; "|" thành bảng."""
+    o, th, cot = [], False, ''
+    i = 0
+    dam = lambda x: _HTT_DAM.sub(r'<b>\1</b>', x)
+
+    def dong_th():
+        nonlocal th
+        if th:
+            o.append('</div>'); th = False
+    while i < len(dong):
+        d = dong[i]
+        if d.startswith('## '):
+            dong_th()
+            t = d[3:]
+            if re.sub(r'^\d+\.\s*', '', t).startswith('Thực hành'):
+                o.append('<div class="htt-th">'); th = True
+                o.append(f'<h2 class="bty-bai__h htt-th__h">{t}</h2>')
+            else:
+                o.append(f'<h2 class="bty-bai__h">{t}</h2>')
+            i += 1
+        elif d.startswith('### '):
+            o.append(f'<h3 class="htt-h3">{d[4:]}</h3>'); i += 1
+        elif d[:2] in ('- ', '+ ', '| ', '! '):
+            k = d[:2]; nhom = []
+            while i < len(dong) and dong[i][:2] == k:
+                nhom.append(dong[i][2:].strip()); i += 1
+            if k == '- ':
+                o.append('<ul class="bty-bai__ds">' + ''.join(f'<li>{dam(x)}</li>' for x in nhom) + '</ul>')
+            elif k == '+ ':
+                o.append('<ol class="bty-bai__ds htt-so">' + ''.join(f'<li>{x}</li>' for x in nhom) + '</ol>')
+            elif k == '! ':
+                o.append('<div class="tt-an-toan htt-luu-y"><b>Lưu ý</b>' + ''.join(f'<p>{x}</p>' for x in nhom) + '</div>')
+            else:
+                hang = [[c.strip() for c in x.split('|')] for x in nhom]
+                o.append('<div class="htt-bang-boc"><table class="htt-bang"><thead><tr>' + ''.join(f'<th scope="col">{c}</th>' for c in hang[0]) + '</tr></thead><tbody>'
+                         + ''.join('<tr>' + ''.join(f'<td data-cot="{hang[0][j]}">{c}</td>' for j, c in enumerate(r)) + '</tr>' for r in hang[1:]) + '</tbody></table></div>')
+        elif d.startswith('> '):
+            dong_th(); cot = d[2:].strip(); i += 1
+        else:
+            o.append(f'<p>{dam(d)}</p>'); i += 1
+    dong_th()
+    return ''.join(o), cot
+
+
+HTT_BAI = _htt_doc(pathlib.Path(__file__).parent / 'noi-dung' / 'hanh-trinh-tinh-thuc.txt')
+assert len(HTT_BAI) == 7, len(HTT_BAI)
+for _i, _b in enumerate(HTT_BAI, 1):
+    _b.update(so=_i, khoa=f'tinh-thuc-la-gi/{_b["slug"]}.html', anh=f'hanh-trinh-tt/bai-{_i}', alt=HTT_ANH_ALT[_i - 1])
+    assert KG_HT[0]['cd'][_i - 1][1] == _b['khoa'], _b['khoa']
+
+
+def htt_anh(b, goc='', lop='bty-anh'):
+    return (f'<picture class="{lop}"><source srcset="{goc}assets/img/{b["anh"]}-480.webp 480w, {goc}assets/img/{b["anh"]}-720.webp 720w" sizes="(max-width:600px) 92vw, 560px" type="image/webp">'
+            f'<img src="{goc}assets/img/{b["anh"]}-720.jpg" alt="{b["alt"]}" width="720" height="480" loading="lazy"></picture>')
+
+
+def htt_the(b, goc=''):
+    """Cánh cổng vòm, cùng kiểu thẻ Ý nghĩa biểu tượng."""
+    return (f'<a class="bty-the hien-dan" href="{goc}{b["khoa"]}"><span class="bty-the__vom">{htt_anh(b, goc, "bty-the__anh")}'
+            f'<span class="bty-the__so">{b["so"]:02d}</span></span>'
+            f'<span class="bty-the__chu"><b>{b["ten"]}</b><span>{b["dan"]}</span><i>Bước vào →</i></span></a>')
+
+
+def htt_bai_trang(b):
+    goc = '../'
+    i = b['so'] - 1
+    truoc = HTT_BAI[i - 1] if i > 0 else None
+    sau = HTT_BAI[i + 1] if i + 1 < len(HTT_BAI) else None
+    than, cot = _htt_than(b['dong'])
+    return f'''{chuong_dau(f'{b["so"]:02d}', 'Tỉnh thức là gì?', b['ten'], 'Hành trình tỉnh thức · Đức Nghiêm Trí', b['dan'], goc=goc)}
+<section class="muc" style="padding-top:clamp(26px,4vw,56px)"><div class="khung bai bty-bai htt-bai">
+  <figure class="bty-bai__hinh">{htt_anh(b, goc)}</figure>
+  {than}
+  {f'<div class="cc-trich"><p>{cot}</p><cite>ĐIỀU ĐỌNG LẠI</cite></div>' if cot else ''}
+</div></section>
+<section class="muc dai-phu"><div class="khung kgh-hep">
+  <nav class="kgh-tiep" aria-label="Bài trước và sau">
+    {f'<a href="{goc}{truoc["khoa"]}"><small>← Bài trước</small>{truoc["ten"]}</a>' if truoc else '<span></span>'}
+    {f'<a class="kgh-tiep__sau" href="{goc}{sau["khoa"]}"><small>Bài tiếp →</small>{sau["ten"]}</a>' if sau else f'<a class="kgh-tiep__sau" href="{goc}kg-tinh-thuc-la-gi.html#loi-ket"><small>Đọc tiếp →</small>Lời kết chuyên mục</a>'}
+  </nav>
+  <p class="kgh-ve"><a href="{goc}kg-tinh-thuc-la-gi.html">← Tỉnh thức là gì? · Bảy bài nền tảng</a></p>
+</div></section>'''
+
+
+HTT_KET_TIEU = 'Hành trình tỉnh thức – Bắt đầu từ chính mình'
+HTT_KET_MO = ['Chúng ta không cần phải đợi đến khi có nhiều thời gian, có một không gian thật yên tĩnh hay đạt được một trạng thái đặc biệt mới bắt đầu thực hành tỉnh thức.',
+              'Hành trình ấy có thể bắt đầu ngay hôm nay.']
+HTT_KET_TU = ['Từ một lần biết lắng nghe cơ thể.', 'Từ một bữa ăn có ý thức.', 'Từ một hơi thở được nhận biết.', 'Từ một lần biết dừng lại trước khi phản ứng.',
+              'Từ một lựa chọn chăm sóc sức khỏe đúng đắn.', 'Từ một hành động tử tế với chính mình và những người xung quanh.']
+HTT_KET_SAU = ['Đức Nghiêm Trí hướng đến việc chia sẻ những hiểu biết và phương pháp thực hành gần gũi, có thể ứng dụng trong đời sống, giúp mỗi người từng bước nâng cao khả năng tự nhận biết và chăm sóc bản thân.',
+               'Không đặt nặng hình thức. Không chạy theo những trải nghiệm xa vời. Không tuyệt đối hóa bất kỳ phương pháp nào.',
+               'Bởi hành trình hiểu mình không thể được thực hiện thay bởi một người khác.',
+               'Mỗi người cần tự quan sát, tự thực hành, tự kiểm chứng và tự chịu trách nhiệm với đời sống của mình.']
+# Bản đồ liên kết (Thầy 12/12/2026): 7 bài là kiến thức nền, dẫn sang các hệ thống thực hành. Chỉ liên kết trang có thật.
+HTT_BAN_DO = [('01', 'Hành trình tỉnh thức', 'Hiểu tỉnh thức và khả năng nhận biết chính mình.', ''),
+              ('02', 'Triết lý Sức khỏe Tỉnh thức Việt', 'Nguyên lý chăm sóc Thân – Tâm – Trí.', 'tinh-thuc/triet-ly.html'),
+              ('03', '108 Pháp lành', 'Thực hành hằng ngày trong đời sống.', 'pl-phap.html'),
+              ('04', '84 Asana Yoga', 'Vận động, nhận biết và chăm sóc cơ thể.', 'phap-lanh/84-asana.html'),
+              ('05', 'Hơi thở và thiền', 'Rèn luyện sự chú tâm và quan sát.', 'goc-thien-tap.html')]
+
+
+def htt_ban_do(goc=''):
+    o = ''
+    for so, t, m, h in HTT_BAN_DO:
+        if h:
+            o += f'<a class="kgh-moi__o htt-bd__o hien-dan" href="{goc}{h}"><small>{so}</small><b>{t} →</b><span>{m}</span></a>'
+        else:
+            o += f'<div class="kgh-moi__o htt-bd__o htt-bd__o--day hien-dan" aria-current="page"><small>{so} · Đang ở đây</small><b>{t}</b><span>{m}</span></div>'
+    return f'<div class="htt-bd">{o}</div>'
+
+
+_htt_nhom = kg_nhom_khoi(KG_HT, 0)
+_htt_nhom = re.sub(r'\s*<ol class="kgh-cd">.*?</ol>', '', _htt_nhom, count=1, flags=re.S)  # bảy bài đã có thẻ ở trên
+_htt_nhom = _htt_nhom.replace(f'<h2 class="hien-dan">Trong nhóm {KG_HT[0]["ten"]}</h2>\n  <p class="kgh-nhom__mo hien-dan">{KG_HT[0]["mo"]}</p>', '<h2 class="hien-dan">Tiếp tục hành trình</h2>', 1)
+kg_tinh_thuc_la_gi = f'''
+{chuong_dau('01', 'Hành trình tỉnh thức', 'Tỉnh thức là gì?', 'Chuyên mục 01 · Hành trình tỉnh thức', 'Hiểu mình – Biết chăm sóc – Sống tỉnh thức.')}
+<section class="muc kgh-gioi" style="padding-top:clamp(26px,4vw,56px)"><div class="khung kgh-hep">
+  <p class="tom-chot hien-dan">{HTT_THONG_DIEP}</p>
+  <p class="hien-dan bty-dan2">Mỗi bài giúp hiểu một điều, soi chiếu lại chính mình và có một cách thực hành cụ thể.</p>
+  <p class="kgh-ghi hien-dan">{HTT_GHI}</p>
+</div></section>
+<section class="muc bty-lop dai-phu" id="bay-bai"><div class="khung">
+  <p class="so-muc kgh-giua hien-dan"><b>07</b><i></i>Bài nền tảng</p>
+  <h2 class="bty-lop__ten hien-dan">Bảy bài nền tảng</h2>
+  <div class="bty-luoi htt-luoi">{''.join(htt_the(b) for b in HTT_BAI)}</div>
+</div></section>
+<section class="muc" id="loi-ket"><div class="khung kgh-hep">
+  <p class="so-muc kgh-giua hien-dan"><b>·</b><i></i>Lời kết chuyên mục</p>
+  <h2 class="bty-lop__ten hien-dan">{HTT_KET_TIEU}</h2>
+  <div class="hien-dan bty-ket htt-ket">{''.join(f'<p>{p}</p>' for p in HTT_KET_MO)}
+    <ul class="htt-ket__tu">{''.join(f'<li>{x}</li>' for x in HTT_KET_TU)}</ul>
+    {''.join(f'<p>{p}</p>' for p in HTT_KET_SAU)}</div>
+  {trang_ket('Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', '', 'ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT')}
+</div></section>
+<section class="muc dai-phu" id="ban-do"><div class="khung">
+  <p class="so-muc kgh-giua hien-dan"><b>·</b><i></i>Bản đồ liên kết</p>
+  <h2 class="bty-lop__ten hien-dan">Từ hiểu biết đến thực hành</h2>
+  <p class="giua hien-dan htt-bd__mo">Bảy bài trên là kiến thức nền. Khi đã hiểu, mời bạn đi tiếp sang các hệ thống thực hành.</p>
+  {htt_ban_do()}
+</div></section>
+{_htt_nhom}'''
+for _b in HTT_BAI:
+    DUONG[_b['khoa']] = f'khong-gian/tinh-thuc-la-gi/{_b["slug"]}/'
+    TEN_DUONG[DUONG[_b['khoa']]] = _b['ten']
+    CHA_RIENG[DUONG[_b['khoa']]] = 'khong-gian/tinh-thuc-la-gi/'
+    IVORY_TRANG.add(_b['khoa'])
+    ANH_OG[_b['khoa']] = f'{_b["anh"]}-720.jpg'
+ANH_OG['kg-tinh-thuc-la-gi.html'] = 'hanh-trinh-tt/bai-1-720.jpg'
+KG_TRANG_MOI = [x for x in KG_TRANG_MOI if x[0] != 'kg-tinh-thuc-la-gi.html'] + [
+    ('kg-tinh-thuc-la-gi.html', 'Tỉnh thức là gì? Bảy bài nền tảng · Hành trình tỉnh thức · Đức Nghiêm Trí',
+     'Tỉnh thức là gì, có phải giác ngộ, bắt đầu từ đâu, khác gì sống theo thói quen: bảy bài nền tảng giúp hiểu đúng và thực hành nhận biết chính mình trong đời sống.', kg_tinh_thuc_la_gi, '')] + [
+    (b['khoa'], f'{b["ten"]} · Hành trình tỉnh thức · Đức Nghiêm Trí', f'{b["ten"]} {b["dan"]}', htt_bai_trang(b), '../') for b in HTT_BAI]
 
 
 PAGES = [
