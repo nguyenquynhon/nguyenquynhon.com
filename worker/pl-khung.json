@@ -1,56 +1,56 @@
 {
  "nhom": [
   [
-   "than-phap",
-   "Thân Pháp",
-   "T",
-   "#D9824A"
+   "tri-phap",
+   "Trở về với chính mình",
+   "R",
+   "#8E877C"
   ],
   [
    "khi-phap",
-   "Khí Pháp",
+   "Hơi thở tỉnh thức",
    "K",
    "#5B8FC9"
   ],
   [
+   "than-phap",
+   "Thân thể tỉnh thức",
+   "T",
+   "#D9824A"
+  ],
+  [
    "duong-phap",
-   "Dưỡng Pháp",
+   "Ăn uống tỉnh thức",
    "D",
    "#D2A03A"
   ],
   [
    "nghi-phap",
-   "Nghỉ Pháp",
+   "Nghỉ ngơi và tái tạo",
    "G",
    "#7A7FC4"
   ],
   [
    "tam-phap",
-   "Tâm Pháp",
+   "Tâm thức và cảm xúc",
    "M",
    "#4E9A6B"
   ],
   [
-   "tri-phap",
-   "Trí Pháp",
-   "R",
-   "#8E877C"
-  ],
-  [
    "nhan-phap",
-   "Nhân Pháp",
+   "Lời nói và quan hệ",
    "N",
    "#CF7A88"
   ],
   [
    "sinh-phap",
-   "Sinh Pháp",
+   "Sống tỉnh thức mỗi ngày",
    "S",
    "#6E9F4F"
   ],
   [
    "dao-phap",
-   "Đạo Pháp",
+   "Biết ơn và phụng sự",
    "O",
    "#B98A33"
   ]
