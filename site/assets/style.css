@@ -3544,7 +3544,7 @@ body.ivory main .tt-trang-thai{color:#FBF8F1;background:#1F4A3A}
 .bdn-sap ul{margin:0;padding-left:1.2em}
 .bdn-sap li{margin-bottom:6px;line-height:1.6}
 .bdn-sap .nhan-bs{margin-left:6px;vertical-align:middle}
-.bdn-khau{text-align:center;font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);color:var(--vang-2);margin:clamp(36px,5vw,56px) 0 8px}
+.bdn .ghm-than .bdn-khau{text-align:center;font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);color:var(--vang-2);margin:clamp(36px,5vw,56px) 0 8px}
 .bdn-ky{text-align:center;color:var(--mo);font-size:15px;margin-top:18px}
 /* THỰC HÀNH · GIAI ĐOẠN 1 (đặc tả 12/12/2026): trang chính bốn cụm, Hôm nay bạn cần gì?, Một ngày tỉnh thức, An toàn, Bản đồ thực hành */
 .th-mo{padding-bottom:clamp(10px,2vw,24px)}
@@ -3729,3 +3729,14 @@ a.th-the:hover{border-color:rgba(225,182,91,.75);transform:translateY(-2px)}
   .kgh-tiep__sau{text-align:left;align-items:flex-start}
 }
 .kgh-giua{display:flex;justify-content:center;width:100%}
+
+.bdn-rg__ten{font-size:clamp(18px,1.6vw,21px);color:var(--vang-2);margin:22px 0 10px}
+.bdn-rg{margin:0 0 1em;padding-left:1.3em}
+.bdn-rg li{line-height:1.7;margin-bottom:8px}
+.bdn-rg li::marker{color:var(--vang);font-weight:600}
+.bdn-o--sau small{font-family:var(--serif);font-size:15px;letter-spacing:.12em;color:var(--vang)}
+.bdn-o--sau .nhan-bs,.bdn-pt .nhan-bs{align-self:flex-start;margin-top:4px}
+.bdn-pt{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.bdn-pt li{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px dashed var(--soi-vang);border-radius:12px}
+.bdn-pt b{line-height:1.4;font-family:var(--serif);font-size:clamp(18px,1.5vw,21px);color:var(--vang-2)}
+.bdn-pt span:not(.nhan-bs){color:var(--mo);font-size:15.5px;line-height:1.6}
