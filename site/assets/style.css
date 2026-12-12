@@ -3795,3 +3795,22 @@ a.th-the:hover{border-color:rgba(225,182,91,.75);transform:translateY(-2px)}
 .nnsn-ghi-rieng button{background:none;border:0;color:var(--vang);text-decoration:underline;cursor:pointer;font:inherit;padding:0;margin-left:6px}
 .nnsn-nguon{margin:0 0 20px}
 .nnsn-lq{font-size:15px}
+
+/* ===== BA ÁNH SÁNG CẦN NUÔI DƯỠNG (12/12/2026): Venn có liên kết + trang triết lý nền ===== */
+.vn__vung{position:absolute;width:44%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:1}
+.vn__lk{z-index:2;text-decoration:none;border-radius:14px;padding:6px 4px;transition:background .3s}
+.vn__lk:hover,.vn__lk:focus-visible{background:rgba(225,182,91,.12)}
+.vn__lk:hover b,.vn__lk:focus-visible b{color:var(--vang-2)}
+a.vn__tam{z-index:3;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;border-radius:50%}
+a.vn__tam:hover b,a.vn__tam:focus-visible b{text-decoration:underline;text-underline-offset:3px}
+.vn:has(.vn__vung:hover) .vn__sang{opacity:1}
+.bas-as{scroll-margin-top:90px}
+.bas-as__bt{display:flex;justify-content:center;margin:6px 0 0}
+.bas-as__bt .bt{width:44px;height:44px;color:var(--vang)}
+.bas-nhom{text-align:center;font:600 clamp(19px,2.2vw,24px)/1.3 var(--serif);color:var(--vang-2);margin:clamp(26px,3.5vw,40px) 0 14px}
+.bas-th ul{margin:8px 0 0;padding-left:18px;text-align:left;line-height:1.6}
+.bas-th small{display:block;color:var(--vang);letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.bas-mt{margin:26px auto 0;max-width:640px;text-align:center}
+.bas-mt p{margin:8px 0;line-height:1.7}
+.bas-mt p:first-child{font:italic 500 clamp(19px,2vw,23px)/1.45 var(--serif);color:var(--vang-2)}
+.bas-len{margin-top:6px;font-size:14px}

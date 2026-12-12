@@ -348,8 +348,9 @@ def hoa_sen_so_do(tam, canh, vong_chu='', nhan='Chạm từng cánh để đọc
             f'<ul>{"".join(nut)}</ul><p class="hs__mo so-do__mo" aria-live="polite">{nhan}</p></div>')
 
 
-def venn3(tam, vong, phu_tam=''):
-    """Ba vòng màu nước giao nhau, vùng giữa sáng vàng. vong = [(chữ lớn, dòng đậm, câu ngắn)] đúng 3 mục."""
+def venn3(tam, vong, phu_tam='', hrefs=None, tam_href=''):
+    """Ba vòng màu nước giao nhau, vùng giữa sáng vàng. vong = [(chữ lớn, dòng đậm, câu ngắn)] đúng 3 mục.
+    hrefs = 3 đường dẫn thì mỗi vòng là một liên kết riêng; tam_href thì vùng giữa là liên kết (Ba ánh sáng, 12/12/2026)."""
     global _SO_DO_DEM
     _SO_DO_DEM += 1
     mid = f'vn-{_SO_DO_DEM}'
@@ -358,14 +359,17 @@ def venn3(tam, vong, phu_tam=''):
     grad = ''.join(f'<radialGradient id="{mid}-{i}"><stop offset="0" stop-color="{c}" stop-opacity=".2"/><stop offset=".7" stop-color="{c}" stop-opacity=".55"/><stop offset="1" stop-color="{c}" stop-opacity=".85"/></radialGradient>' for i, c in enumerate(mau))
     vt = ''.join(f'<circle cx="{x}" cy="{y}" r="25" fill="url(#{mid}-{i})" filter="url(#{mid}-mn)"/>' for i, (x, y) in enumerate(tam_xy))
     nhan_xy = [(22, 33), (78, 33), (50, 80)]
-    nhan = ''.join(f'<div class="vn__o vn__o--{i}" style="left:{x}%;top:{y}%"><b>{c}</b><strong>{d}</strong>{f"<span>{m}</span>" if m else ""}</div>'
-                   for i, ((c, d, m), (x, y)) in enumerate(zip(vong, nhan_xy)))
+    hrefs = hrefs or [''] * 3
+    the = lambda h, lop, st, nd: (f'<a class="{lop} vn__lk" href="{h}" style="{st}">{nd}</a>' if h else f'<div class="{lop}" style="{st}">{nd}</div>')
+    nhan = ''.join(the(h, f'vn__o vn__o--{i}', f'left:{x}%;top:{y}%', f'<b>{c}</b><strong>{d}</strong>{f"<span>{m}</span>" if m else ""}')
+                   for i, ((c, d, m), (x, y), h) in enumerate(zip(vong, nhan_xy, hrefs)))
+    vung = ''.join(f'<a class="vn__vung" href="{h}" style="left:{x}%;top:{y}%" aria-hidden="true" tabindex="-1"></a>' for (x, y), h in zip(tam_xy, hrefs) if h)
     return (f'<figure class="vn hien-dan"><svg viewBox="0 0 100 100" aria-hidden="true"><defs>{grad}'
             f'<radialGradient id="{mid}-s"><stop offset="0" stop-color="#F3D386" stop-opacity=".95"/><stop offset=".5" stop-color="#E1B65B" stop-opacity=".45"/><stop offset="1" stop-color="#E1B65B" stop-opacity="0"/></radialGradient>'
             f'<filter id="{mid}-mn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="7"/>'
             f'<feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs>{vt}'
             f'<circle cx="50" cy="47" r="15" fill="url(#{mid}-s)" class="vn__sang"/></svg>'
-            f'{nhan}<div class="vn__tam" style="left:50%;top:47%"><b>{tam}</b>{f"<span>{phu_tam}</span>" if phu_tam else ""}</div></figure>')
+            f'{vung}{nhan}{the(tam_href, "vn__tam", "left:50%;top:47%", f"<b>{tam}</b>" + (f"<span>{phu_tam}</span>" if phu_tam else ""))}</figure>')
 
 
 def day_nui(dinh):
@@ -7389,7 +7393,7 @@ KG_HT = [  # cánh cổng 01 · Hành trình tỉnh thức (khóa trang gốc, t
     dict(khoa='tinh-thuc/triet-ly.html', ten='Triết lý Sức khỏe Tỉnh thức Việt', mo='Nền tảng tư tưởng và định hướng chăm sóc con người của Đức Nghiêm Trí.', ghi='',
          cd=[('Sức khỏe Tỉnh thức Việt là gì?', '#h1-trang'), ('Hiểu mình – Biết chăm sóc – Sống tỉnh thức', '#tinh-than-duc-nghiem-tri'),
              ('Sức khỏe là một hành trình, không chỉ là sự vắng mặt của bệnh tật', ''), ('Bốn trụ cột Sức khỏe Tỉnh thức Việt', '#tam'),
-             ('Thân – Tâm – Trí có mối liên hệ như thế nào?', ''), ('Chủ động chăm sóc sức khỏe và trách nhiệm với bản thân', ''),
+             ('Ba ánh sáng cần nuôi dưỡng: Thân – Tâm – Trí', 'ba-anh-sang.html'), ('Thân – Tâm – Trí có mối liên hệ như thế nào?', ''), ('Chủ động chăm sóc sức khỏe và trách nhiệm với bản thân', ''),
              ('Cơ chế tự điều hòa và phục hồi tự nhiên của cơ thể', ''), ('Vì sao chăm sóc sức khỏe cần nhìn nhận con người một cách toàn diện?', '')]),
     dict(khoa='hoi-tho.html', ten='Hơi thở và cốt lõi tỉnh thức', mo='Vì sao hơi thở là điểm tựa để nhận biết hiện tại.',
          ghi='Phần giải thích cơ chế sinh lý của hơi thở được tách riêng với phần chiêm nghiệm và triết lý thực hành. Bài tập thở cụ thể nằm ở Thực hành.',
@@ -7485,6 +7489,7 @@ KHONG_CHI_MUC |= _KG_TRONG
 
 # Sổ "Mới trong Không gian" (trang tổng hiện 3 mục mới nhất, xen kẽ hai cổng). Có bài mới: thêm một dòng (ngày, 'ht'|'vn', tên, một dòng, href).
 KG_MOI = [
+    ('2026-12-12', 'ht', 'Ba ánh sáng cần nuôi dưỡng', 'Sáng nơi Thân · Sáng nơi Tâm · Sáng nơi Trí. Minh Tâm là nơi ba ánh sáng giao hòa.', 'ba-anh-sang.html'),
     ('2026-12-11', 'ht', 'Tinh thần Đức Nghiêm Trí', 'Cùng nhau hiểu mình, biết chăm sóc, sống tỉnh thức.', 'tinh-thuc/triet-ly.html#tinh-than-duc-nghiem-tri'),
     ('2026-12-11', 'vn', 'Góc Hiểu mình', 'Mười lăm bài nền tảng về cơ thể, tâm trí, cảm xúc, thói quen và lối sống.', _GHM),
     ('2026-12-10', 'ht', 'Thắp đèn Minh Tâm', 'Ý nghĩa ngọn đèn, phút tĩnh tâm và biết ơn nhân duyên.', 'tinh-thuc/den-minh-tam.html'),
@@ -8009,6 +8014,165 @@ KG_TRANG_MOI = [('bai-viet/tho-tinh-thuc.html', 'Hơi thở tỉnh thức · Bà
                 ('tam-nhanh-yoga.html', 'Tám nhánh Yoga và hành trình người thực hành · Đức Nghiêm Trí',
                  'Tám cánh cổng của người thực hành theo cách đúc kết của Đức Nghiêm Trí, và nền tảng tám nhánh Yoga theo Yoga Sutra của Patanjali.', tam_nhanh_yoga, '')] + [
     (n['khoa'], f"{n['ten']} · Về nhà – Hiểu mình · Đức Nghiêm Trí", f"{n['ten']}: {n['mo']}", kg_nhom_trang(KG_VN, i, 'vn'), '') for i, n in enumerate(KG_VN)]
+
+
+# ===== BA ÁNH SÁNG CẦN NUÔI DƯỠNG (Thầy gửi 12/12/2026): triết lý nền Thân · Tâm · Trí, Minh Tâm ở giao điểm =====
+# Nguyên văn trang giới thiệu Thầy gửi (từ tiêu đề đến Lời kết), giữ "chúng tôi". Địa chỉ Thầy đề xuất: /ba-anh-sang-can-nuoi-duong/.
+# Ba ánh sáng là triết lý nền; Năm nhóm suy ngẫm là hệ nội dung riêng, chỉ liên kết sang, KHÔNG nhập làm một (Thầy dặn).
+# Sơ đồ Venn: mỗi vòng là một liên kết riêng (neo tới phần ánh sáng đó trong trang), vùng giữa dẫn sang Đèn Minh Tâm.
+BAS_TEN = 'ba-anh-sang.html'
+BAS_DAN = 'Con người không chỉ cần một cơ thể khỏe mạnh, một tâm hồn bình an hay một trí tuệ sáng suốt. Một đời sống thực sự hài hòa cần được nuôi dưỡng đồng thời cả ba phương diện ấy.'
+BAS_KHOI = ['Trong hành trình làm người, chúng ta thường dành rất nhiều thời gian để chăm lo cho công việc, gia đình, tài chính và những trách nhiệm bên ngoài. Nhưng đôi khi lại quên mất ba điều căn bản đang nâng đỡ toàn bộ cuộc sống: sức khỏe của thân thể, sự an ổn của tâm hồn và sự sáng suốt của trí tuệ.',
+            'Có người có một cơ thể khỏe mạnh nhưng tâm trí luôn bất an. Có người sống tình cảm, giàu lòng thương nhưng thiếu khả năng nhận định và lựa chọn. Cũng có người hiểu biết nhiều, tư duy tốt nhưng lại ít quan tâm đến sức khỏe và những cảm xúc bên trong mình.',
+            'Điều đó gợi mở một cách nhìn toàn diện hơn về con người.',
+            'Tại Đức Nghiêm Trí, chúng tôi nhìn nhận hành trình chăm sóc và phát triển bản thân qua ba phương diện: Thân – Tâm – Trí, được biểu đạt bằng hình ảnh ba ánh sáng cần nuôi dưỡng.',
+            'Ba ánh sáng không tồn tại riêng biệt. Chúng có sự liên hệ, ảnh hưởng và nâng đỡ lẫn nhau. Khi một phương diện bị bỏ quên, đời sống tổng thể cũng có thể mất đi sự hài hòa.']
+# Mỗi ánh sáng: id, số mục, nhãn, chữ vòng, tên, câu dẫn, đoạn mở, tên nhóm mục, 5 mục (tên, câu), câu hỏi, câu kết, biểu tượng, liên kết tiếp trên web
+BAS_BA = [
+    dict(id='sang-noi-than', so='02', nhan='Ánh sáng thứ nhất', chu='Thân', ten='Thân – Sáng nơi thân', bt='yoga',
+         dan='Biết chăm sóc cơ thể là biết trân trọng sự sống.',
+         mo=['Thân là nền tảng vật chất để con người tồn tại, trải nghiệm, lao động, học hỏi và thực hành những điều mình nhận thức được.',
+             'Cơ thể không chỉ là hình hài bên ngoài. Đó còn là một hệ thống sống phức tạp, luôn vận động và chịu ảnh hưởng bởi chế độ ăn uống, giấc ngủ, vận động, môi trường và những thói quen hằng ngày.',
+             'Chúng ta thường chỉ chú ý đến cơ thể khi đau bệnh hoặc mệt mỏi. Nhưng chăm sóc sức khỏe đúng nghĩa không nên bắt đầu từ lúc cơ thể lên tiếng cầu cứu.',
+             'Đó là một quá trình chủ động quan sát, hiểu biết và nuôi dưỡng cơ thể mỗi ngày.'],
+         nhom='Những điều cần nuôi dưỡng nơi thân',
+         muc=[('Ăn uống có hiểu biết', 'Học cách lựa chọn thực phẩm đa dạng, phù hợp với nhu cầu cơ thể, điều kiện sống và tình trạng sức khỏe. Ăn uống không chỉ để no mà còn cần quan tâm đến chất lượng và sự cân bằng dinh dưỡng.'),
+              ('Vận động và dưỡng sinh', 'Duy trì vận động phù hợp với tuổi tác và thể trạng. Yoga trị liệu, đi bộ, các bài tập dưỡng sinh, vận động khớp và điều hòa hơi thở có thể trở thành những phương pháp thực hành thiết thực.'),
+              ('Nghỉ ngơi và phục hồi', 'Giấc ngủ, thời gian thư giãn và sự cân bằng giữa hoạt động với nghỉ ngơi là những yếu tố quan trọng trong chăm sóc sức khỏe.'),
+              ('Hiểu và lắng nghe cơ thể', 'Nhận biết những thay đổi về thể trạng, cảm giác đau, mức độ mệt mỏi và khả năng vận động. Khi có dấu hiệu bất thường, cần tìm kiếm sự đánh giá y tế phù hợp thay vì tự suy đoán.'),
+              ('Sống thuận tự nhiên', 'Tạo dựng những thói quen phù hợp với nhịp sinh hoạt, điều kiện môi trường và khả năng thích nghi của bản thân.')],
+         hoi='Bạn đang thực sự chăm sóc cơ thể mình mỗi ngày, hay chỉ tìm cách khắc phục khi sức khỏe đã suy giảm?',
+         ket='Ánh sáng nơi thân được nuôi dưỡng bằng sự hiểu biết, kỷ luật và lòng trân trọng cơ thể.',
+         tiep=[('Thực hành mỗi ngày', 'phap-lanh.html'), ('Một ngày tỉnh thức', 'tinh-thuc/mot-ngay.html'), ('Sức khỏe và chăm sóc', 'y-dao.html')]),
+    dict(id='sang-noi-tam', so='03', nhan='Ánh sáng thứ hai', chu='Tâm', ten='Tâm – Sáng nơi tâm', bt='sen',
+         dan='Hiểu được tâm mình là bước đầu của sự chuyển hóa.',
+         mo=['Nếu thân là nền tảng của sự sống thì tâm là thế giới nội tâm, nơi chúng ta trải nghiệm cảm xúc, suy nghĩ, mong muốn, những tổn thương và những niềm vui trong cuộc đời.',
+             'Có những người không thiếu thốn vật chất nhưng vẫn cảm thấy bất an. Có những người đạt được nhiều thành tựu nhưng chưa tìm thấy sự bình yên. Cũng có những người chỉ vì một lời nói, một sự việc hoặc một ký ức mà mang theo nỗi buồn trong thời gian dài.',
+             'Đôi khi, điều khiến chúng ta mệt mỏi không chỉ nằm ở hoàn cảnh bên ngoài, mà còn ở cách tâm mình tiếp nhận và phản ứng với hoàn cảnh ấy.',
+             'Nuôi dưỡng ánh sáng nơi tâm không có nghĩa là loại bỏ mọi cảm xúc tiêu cực hoặc cố gắng lúc nào cũng vui vẻ.',
+             'Đó là học cách nhận biết, hiểu rõ và chuyển hóa những trạng thái nội tâm bằng sự tỉnh thức.'],
+         nhom='Những điều cần nuôi dưỡng nơi tâm',
+         muc=[('Nhận biết chính mình', 'Học cách quan sát suy nghĩ, cảm xúc và những phản ứng thường xuất hiện trong đời sống. Biết khi nào mình đang vui, buồn, lo lắng, nóng giận hay bất an.'),
+              ('Nuôi dưỡng lòng từ bi', 'Biết cảm thông với chính mình và người khác. Không vội vàng phán xét, không lấy những thiếu sót nhất thời để phủ nhận giá trị của một con người.'),
+              ('Thực hành buông bỏ', 'Nhận diện những điều đang khiến bản thân bị ràng buộc bởi kỳ vọng, cố chấp, ganh đua và những chuyện đã qua. Học cách chấp nhận thực tại mà không đồng nghĩa với buông xuôi.'),
+              ('Nuôi dưỡng sự biết ơn', 'Biết trân trọng những điều bình dị: sức khỏe, gia đình, những người đồng hành, cơ hội được học hỏi và từng ngày còn được sống.'),
+              ('Thực hành chánh niệm', 'Đưa sự chú ý trở về với hiện tại thông qua hơi thở, thiền tập, ăn uống, đi đứng, làm việc và giao tiếp.')],
+         hoi='Bạn đã dành bao nhiêu thời gian để chăm sóc thế giới bên trong mình, hay chỉ mải miết chạy theo những điều bên ngoài?',
+         ket='Ánh sáng nơi tâm được nuôi dưỡng bằng sự tỉnh thức, lòng từ bi và khả năng thấu hiểu.',
+         tiep=[('Về nhà – Hiểu mình', 've-nha.html'), ('Hơi thở tỉnh thức', 'hoi-tho.html'), ('Năm nhóm suy ngẫm', 'nnsn.html')]),
+    dict(id='sang-noi-tri', so='04', nhan='Ánh sáng thứ ba', chu='Trí', ten='Trí – Sáng nơi trí', bt='den',
+         dan='Biết suy xét để không bị dẫn dắt bởi sự thiếu hiểu biết.',
+         mo=['Trí không đơn thuần là lượng kiến thức mà một người tích lũy được. Biết nhiều chưa chắc đã hiểu sâu. Có khả năng ghi nhớ chưa chắc đã biết vận dụng. Và có kiến thức chưa chắc đã có đủ sáng suốt để lựa chọn điều đúng đắn.',
+             'Ánh sáng nơi trí là khả năng quan sát, học hỏi, phân tích, suy xét và nhận ra bản chất của vấn đề trong giới hạn hiểu biết của mình.',
+             'Một người có trí sáng không nhất thiết phải biết tất cả. Nhưng họ biết phân biệt điều mình đã biết với điều mình chưa biết, biết đặt câu hỏi, biết kiểm chứng và sẵn sàng điều chỉnh nhận thức khi có thêm thông tin.',
+             'Trí tuệ cần được nuôi dưỡng bằng học hỏi, trải nghiệm và thực hành.'],
+         nhom='Những điều cần nuôi dưỡng nơi trí',
+         muc=[('Học hỏi không ngừng', 'Mở rộng hiểu biết thông qua sách vở, giáo dục, trải nghiệm thực tế, quan sát thiên nhiên và giao tiếp với những người có tri thức.'),
+              ('Tư duy phản biện', 'Không vội tin, không vội bác bỏ. Biết đặt câu hỏi về nguồn gốc thông tin, căn cứ và những góc nhìn khác nhau trước khi đưa ra kết luận.'),
+              ('Khả năng phân biệt', 'Biết phân biệt điều cần thiết với điều không cần thiết, điều có giá trị lâu dài với những hấp dẫn nhất thời, sự thật với suy diễn.'),
+              ('Trí tuệ ứng dụng', 'Chuyển kiến thức thành hành động phù hợp. Một hiểu biết chỉ thực sự có giá trị khi giúp chúng ta đưa ra những lựa chọn tốt hơn trong đời sống.'),
+              ('Minh triết sống', 'Không chỉ tìm kiếm tri thức để thành công, mà còn học cách sống có trách nhiệm, biết đủ, biết dừng đúng lúc và biết tôn trọng những giá trị của con người.')],
+         hoi='Những điều bạn đang tin tưởng và lựa chọn hôm nay được xây dựng trên sự hiểu biết thực sự, hay chỉ dựa vào thói quen và những điều nghe thấy từ người khác?',
+         ket='Ánh sáng nơi trí được nuôi dưỡng bằng học hỏi, suy xét và sự sáng suốt.',
+         tiep=[('Tri thức sức khỏe', 'tinh-thuc/thu-vien.html'), ('Học viện Sức khỏe Tỉnh thức', 'thuc-hanh.html'), ('Triết lý Sức khỏe Tỉnh thức Việt', 'tinh-thuc/triet-ly.html')]),
+]
+BAS_MT_DAU = 'Thân – Tâm – Trí là ba phương diện khác nhau nhưng có mối liên hệ mật thiết trong đời sống con người.'
+BAS_MT_HINH = [('yoga', 'Thân', 'Thân là nền tảng để sống và hành động.'), ('sen', 'Tâm', 'Tâm là nơi trải nghiệm, cảm nhận và hình thành những phản ứng nội tâm.'),
+               ('den', 'Trí', 'Trí là khả năng nhận thức, học hỏi và lựa chọn cách ứng xử.')]
+BAS_MT_LIEN = ['Khi cơ thể mệt mỏi, khả năng tập trung và điều hòa cảm xúc có thể bị ảnh hưởng.',
+               'Khi tâm trí căng thẳng kéo dài, con người có thể gặp khó khăn trong việc nghỉ ngơi, giao tiếp và đưa ra quyết định.',
+               'Khi thiếu hiểu biết, chúng ta dễ lựa chọn những phương pháp chăm sóc bản thân không phù hợp hoặc bị dẫn dắt bởi những thông tin thiếu căn cứ.',
+               'Vì vậy, chăm sóc Thân mà bỏ quên Tâm và Trí là chưa toàn diện. Nuôi dưỡng Tâm mà không quan tâm đến sức khỏe cơ thể cũng chưa đủ. Tích lũy kiến thức mà không thực hành và chuyển hóa thì tri thức vẫn chỉ nằm trên lý thuyết.']
+BAS_MT_KET = ['<b>MINH TÂM</b> là hình ảnh biểu trưng cho sự giao hòa của ba ánh sáng ấy.',
+              'Đó là khi con người biết chăm sóc cơ thể, nhận biết nội tâm và sử dụng trí tuệ để lựa chọn cách sống phù hợp.',
+              'Không cần trở thành một người hoàn hảo. Điều quan trọng là mỗi ngày đều biết mình đang thiếu điều gì, cần nuôi dưỡng điều gì và có thể bắt đầu từ đâu.']
+BAS_TH_DAU = 'Để ba ánh sáng không chỉ dừng lại ở một triết lý, mỗi người có thể bắt đầu bằng những việc rất bình dị.'
+BAS_TH = [('mat-troi', 'Buổi sáng', 'Nuôi dưỡng ánh sáng nơi thân', ['Thức dậy và dành thời gian nhận biết trạng thái cơ thể.', 'Uống nước theo nhu cầu.',
+           'Thực hành vận động nhẹ, yoga hoặc dưỡng sinh phù hợp.', 'Ăn sáng đầy đủ nếu phù hợp với nhu cầu và lịch sinh hoạt.']),
+          ('sen', 'Trong ngày', 'Nuôi dưỡng ánh sáng nơi tâm', ['Dành những khoảng dừng ngắn để quan sát hơi thở.', 'Nhận biết cảm xúc trước khi phản ứng.',
+           'Lắng nghe người khác với sự tôn trọng.', 'Thực hành biết ơn và hạn chế những phản ứng nóng vội.']),
+          ('den', 'Mỗi ngày', 'Nuôi dưỡng ánh sáng nơi trí', ['Dành thời gian đọc và học một điều có ích.', 'Kiểm chứng những thông tin quan trọng trước khi tin tưởng hoặc chia sẻ.',
+           'Quan sát và rút kinh nghiệm từ những việc đã trải qua.', 'Suy xét lại những lựa chọn của bản thân.'])]
+BAS_TOI_DAN = 'Trước khi kết thúc một ngày, hãy dành vài phút tự hỏi:'
+BAS_TOI = ['Hôm nay tôi đã làm gì để chăm sóc cơ thể?', 'Tâm tôi đã trải qua những trạng thái nào?', 'Tôi đã học được điều gì mới?', 'Ngày mai tôi muốn nuôi dưỡng điều gì tốt đẹp hơn?']
+BAS_TH_KET = 'Không cần thực hiện tất cả một cách hoàn hảo. Sự đều đặn và phù hợp quan trọng hơn những nỗ lực nhất thời.'
+BAS_VE = ['Mỗi người đều có một hành trình riêng. Có người bắt đầu từ việc chăm sóc sức khỏe, có người bắt đầu từ thiền tập, cũng có người bắt đầu bằng việc học hỏi và thay đổi nhận thức.',
+          'Không có một điểm khởi đầu duy nhất dành cho tất cả.',
+          'Điều quan trọng là nhận ra rằng con người cần được chăm sóc một cách toàn diện, không chỉ ở cơ thể mà còn ở đời sống nội tâm và khả năng nhận thức.',
+          'Đức Nghiêm Trí mong muốn xây dựng một không gian để mỗi người có thể tìm hiểu, học hỏi và thực hành những phương pháp chăm sóc, phát triển bản thân phù hợp với đời sống thực tế.',
+          'Chúng tôi không hướng đến việc đưa ra một khuôn mẫu sống chung cho tất cả mọi người.',
+          'Chúng tôi tin rằng mỗi người cần có khả năng hiểu mình, biết chăm sóc mình và chịu trách nhiệm với những lựa chọn của chính mình.',
+          'Bởi sau cùng, ánh sáng không phải là điều có thể nhận thay từ người khác. Mỗi người cần tự nuôi dưỡng và thắp sáng trong chính cuộc đời mình.']
+BAS_KET = ['Sáng nơi thân để sống khỏe.', 'Sáng nơi tâm để sống an.', 'Sáng nơi trí để sống sáng suốt.']
+BAS_KET_PHU = 'Ba ánh sáng cùng được nuôi dưỡng, con người có thêm nền tảng để sống hài hòa, trưởng thành và tỉnh thức.'
+
+
+def bas_anh_sang(a):
+    muc = ''.join(f'<li><span>{i}</span><p><b>{t}</b><br>{m}</p></li>' for i, (t, m) in enumerate(a['muc'], 1))
+    tiep = ' · '.join(f'<a href="{h}">{t}</a>' for t, h in a['tiep'])
+    return f'''<section class="muc{' dai-phu' if a['so'] != '03' else ''} bas-as" id="{a['id']}"><div class="khung tt-doc">
+  {tieu_muc(a['so'], a['nhan'], a['ten'], a['dan'], lop='chu-vua', sen=False)}
+  <div class="hien-dan bas-as__bt" aria-hidden="true">{bt(a['bt'], 'bt')}</div>
+  <div class="hien-dan"><p class="tom-chot">{a['mo'][-1]}</p>{doc_them(''.join(f'<p>{p}</p>' for p in a['mo']), 'Đọc phần mở')}</div>
+  <h3 class="bas-nhom hien-dan">{a['nhom']}</h3>
+  <ol class="dmt-buoc hien-dan">{muc}</ol>
+  <div class="cc-trich hien-dan"><p>{a['hoi']}</p><cite>MỘT CÂU HỎI DÀNH CHO BẠN</cite></div>
+  <p class="tom-chot hien-dan">{a['ket']}</p>
+  <p class="kgh-ve hien-dan">Nuôi dưỡng tiếp: {tiep}</p>
+  <p class="kgh-ve bas-len hien-dan"><a href="#so-do-ba-anh-sang">↑ Về sơ đồ ba ánh sáng</a></p>
+</div></section>'''
+
+
+ba_anh_sang = f'''
+{chuong_dau('·', 'Triết lý nền', 'Ba ánh sáng cần nuôi dưỡng', 'Sáng nơi Thân · Sáng nơi Tâm · Sáng nơi Trí', BAS_DAN)}
+<section class="muc" style="padding-top:clamp(30px,4vw,60px)" id="so-do-ba-anh-sang"><div class="khung">
+  {venn3('Minh Tâm', [(a['chu'], a['ten'].split(' – ')[1], '') for a in BAS_BA], 'Thân · Tâm · Trí',
+         hrefs=['#' + a['id'] for a in BAS_BA], tam_href='tinh-thuc/den-minh-tam.html')}
+  <p class="bia-tranh__nhan hien-dan" style="text-align:center">Chạm từng vòng để đọc từng ánh sáng · chạm Minh Tâm ở giữa để sang Đèn Minh Tâm</p>
+</div></section>
+<section class="muc dai-phu" id="khoi-nguon"><div class="khung tt-doc">
+  {tieu_muc('01', 'Khởi nguồn', 'Khởi nguồn từ sự hiểu biết chính mình', lop='chu-vua', sen=False)}
+  <div class="hien-dan"><p class="tom-chot">{BAS_KHOI[3]}</p>{doc_them(''.join(f'<p>{p}</p>' for p in BAS_KHOI))}</div>
+</div></section>
+{''.join(bas_anh_sang(a) for a in BAS_BA)}
+<section class="muc dai-phu" id="minh-tam-giao-hoa"><div class="khung tt-doc">
+  {tieu_muc('05', 'Minh Tâm', 'Minh Tâm – Nơi ba ánh sáng giao hòa', BAS_MT_DAU, lop='chu-vua', sen=False)}
+  <p class="hien-dan" style="text-align:center;margin-top:18px">Chúng ta có thể hình dung:</p>
+  <div class="luoi luoi-3">{''.join(f'<div class="the gm-hanh hien-dan">{bt(b, "bt gm-hanh__bt")}<h3>{t}</h3><p>{m}</p></div>' for b, t, m in BAS_MT_HINH)}</div>
+  <div class="hien-dan" style="margin-top:20px">{doc_them(''.join(f'<p>{p}</p>' for p in BAS_MT_LIEN), 'Ba phương diện ảnh hưởng nhau thế nào')}</div>
+  <div class="bas-mt hien-dan">{''.join(f'<p>{p}</p>' for p in BAS_MT_KET)}</div>
+  <div class="nhom-nut hien-dan" style="justify-content:center;margin-top:22px"><a class="nut" href="tinh-thuc/den-minh-tam.html">Sang Đèn Minh Tâm →</a></div>
+</div></section>
+<section class="muc" id="thuc-hanh-ba-anh-sang"><div class="khung tt-doc">
+  {tieu_muc('06', 'Thực hành', 'Thực hành ba ánh sáng trong đời sống hằng ngày', BAS_TH_DAU, lop='chu-vua', sen=False)}
+  <div class="luoi luoi-3 bas-th">{''.join(f'<div class="the gm-hanh hien-dan">{bt(b, "bt gm-hanh__bt")}<small>{t}</small><h3>{p}</h3><ul>{"".join(f"<li>{x}</li>" for x in ds)}</ul></div>' for b, t, p, ds in BAS_TH)}</div>
+  <h3 class="bas-nhom hien-dan">Buổi tối – Trở về với chính mình</h3>
+  <p class="hien-dan" style="text-align:center">{BAS_TOI_DAN}</p>
+  <ol class="dmt-buoc hien-dan">{''.join(f'<li><span>{i}</span><p>{x}</p></li>' for i, x in enumerate(BAS_TOI, 1))}</ol>
+  <p class="tom-chot hien-dan">{BAS_TH_KET}</p>
+  <p class="kgh-ve hien-dan">Bắt đầu từ việc nhỏ: <a href="tinh-thuc/mot-ngay.html">Một ngày tỉnh thức</a> · <a href="phap-lanh/tim.html">Hôm nay bạn cần gì?</a></p>
+</div></section>
+<section class="muc dai-phu" id="hanh-trinh-tro-ve"><div class="khung tt-doc">
+  {tieu_muc('07', 'Hành trình', 'Ba ánh sáng – Một hành trình trở về', lop='chu-vua', sen=False)}
+  <div class="hien-dan"><p class="tom-chot">{BAS_VE[-1]}</p>{doc_them(''.join(f'<p>{p}</p>' for p in BAS_VE))}</div>
+</div></section>
+<section class="muc" style="padding-top:clamp(20px,3vw,40px)" id="loi-ket"><div class="khung" style="max-width:900px">
+  <p class="so-muc kgh-giua"><b>·</b><i></i>Lời kết</p>
+  {trang_ket('<br>'.join(BAS_KET), BAS_KET_PHU, 'ĐỨC NGHIÊM TRÍ · HIỂU MÌNH · BIẾT CHĂM SÓC · SỐNG TỈNH THỨC')}
+  <p class="kgh-ve hien-dan">Muốn đọc thêm để nuôi dưỡng nhận thức mỗi ngày? <a href="nnsn.html">Năm nhóm suy ngẫm</a> · <a href="tinh-thuc/triet-ly.html">Triết lý Sức khỏe Tỉnh thức Việt</a></p>
+</div></section>
+'''
+DUONG[BAS_TEN] = 'ba-anh-sang-can-nuoi-duong/'
+TEN_DUONG['ba-anh-sang-can-nuoi-duong/'] = 'Ba ánh sáng cần nuôi dưỡng'
+CHA_RIENG['ba-anh-sang-can-nuoi-duong/'] = 'khong-gian/triet-ly/'  # Không gian › Triết lý › Ba ánh sáng
+ANH_OG[BAS_TEN] = 'ba-anh-sang-720.jpg'
+# Lối vào: chủ đề trong nhóm Triết lý (KG_HT), mục mới (KG_MOI), nút ở phần Ba ánh sáng của Đèn Minh Tâm (dưới đây)
+_i0 = den_minh_tam_trang.index('id="ba-anh-sang"')
+_i1 = den_minh_tam_trang.index('</div></section>', _i0)
+den_minh_tam_trang = (den_minh_tam_trang[:_i1] + '\n  <div class="nhom-nut hien-dan" style="justify-content:center;margin-top:18px"><a class="nut" href="../ba-anh-sang.html">Đọc trọn Ba ánh sáng cần nuôi dưỡng →</a></div>\n'
+                      + den_minh_tam_trang[_i1:])
+KG_TRANG_MOI.append((BAS_TEN, 'Ba ánh sáng cần nuôi dưỡng: Thân – Tâm – Trí | Đức Nghiêm Trí',
+                     'Khám phá triết lý Thân – Tâm – Trí qua ba ánh sáng cần nuôi dưỡng: chăm sóc cơ thể, chuyển hóa nội tâm và phát triển trí tuệ để sống tỉnh thức.', ba_anh_sang, ''))
 
 
 PAGES = [
