@@ -3926,3 +3926,31 @@ body.night .bln__hoi summary,body.night .bln__di{color:var(--vang);border-color:
 .bty-the__anh.bty-anh--logo img{width:66%}
 @media (max-width:600px){.bty-the__anh.bty-anh--mau{gap:6px}.bty-the__anh.bty-anh--mau .btym-o{width:22px;height:22px}}
 .bty-bai__hinh img,.bty-bai__hinh picture{border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important}
+
+/* ===== Hành trình tỉnh thức · bảy bài nền tảng (12/12/2026) ===== */
+.htt-luoi{max-width:1120px;grid-template-columns:repeat(auto-fit,minmax(240px,256px));justify-content:center}
+.htt-th{margin:30px 0 10px;padding:6px clamp(16px,3vw,28px) 18px;border:1px solid var(--soi-vang);border-radius:16px;background:rgba(225,182,91,.06)}
+.htt-th .htt-th__h{margin-top:18px}
+.htt-h3{font-size:clamp(17px,1.9vw,19px);margin:20px 0 4px;color:var(--vang-2,var(--vang))}
+.htt-so{list-style:decimal}
+.htt-luu-y{margin:18px 0}
+.htt-luu-y b{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--vang)}
+.htt-bang-boc{overflow-x:auto;margin:14px 0 18px}
+.htt-bang{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+.htt-bang th,.htt-bang td{padding:12px 14px;border-bottom:1px solid var(--soi-vang);text-align:left;vertical-align:top}
+.htt-bang th{font:600 13px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--vang)}
+.htt-bang td:first-child{color:var(--mo)}
+@media (max-width:600px){
+  .htt-bang thead{display:none}
+  .htt-bang tr{display:block;padding:10px 0;border-bottom:1px solid var(--soi-vang)}
+  .htt-bang td{display:block;border:0;padding:4px 0}
+  .htt-bang td::before{content:attr(data-cot);display:block;font:600 11px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--vang)}
+}
+.htt-ket__tu{list-style:none;padding:0;margin:14px 0 18px;text-align:center}
+.htt-ket__tu li{font:italic 500 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--vang-2,var(--vang));margin:4px 0}
+.htt-bd__mo{max-width:640px;margin:8px auto 0;color:var(--mo)}
+.htt-bd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);max-width:1160px;margin:26px auto 0}
+.htt-bd__o small{font:600 12px/1 var(--sans);letter-spacing:.2em;color:var(--vang)}
+.htt-bd__o--day{border-style:dashed;opacity:.85}
+@media (max-width:980px){.htt-bd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.htt-bd{grid-template-columns:1fr}}
