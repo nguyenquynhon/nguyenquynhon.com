@@ -1,0 +1,155 @@
+// Practice Engine · lược đồ dữ liệu máy chủ (migration 0001). Một nguồn duy nhất:
+//   - Durable Object "ThucHanh" chạy chuỗi này khi khởi động (CREATE ... IF NOT EXISTS).
+//   - D1: cùng nội dung nằm ở migrations/thuc-hanh/0001_practice_engine.sql (kiểm thử đối chiếu hai bản giống nhau).
+// Bảng nội dung (practice_*, assessment_questions, quiz_questions, challenge_days) để dành cho quản trị trên máy chủ;
+// hiện nội dung bài vẫn nằm trong noi-dung/thuc-hanh/*.json của kho mã.
+export const SCHEMA_SQL = `
+CREATE TABLE IF NOT EXISTS users (
+  id TEXT PRIMARY KEY,
+  ten_dang_nhap TEXT NOT NULL UNIQUE,
+  ten_hien_thi TEXT NOT NULL DEFAULT '',
+  mat_khau_hash TEXT NOT NULL,
+  mat_khau_salt TEXT NOT NULL,
+  khoi_phuc_hash TEXT NOT NULL,
+  khoi_phuc_salt TEXT NOT NULL,
+  dong_y_luc TEXT NOT NULL,
+  seq INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS auth_sessions (
+  token_hash TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_auth_sessions_user ON auth_sessions(user_id);
+CREATE TABLE IF NOT EXISTS login_attempts (
+  khoa TEXT PRIMARY KEY,
+  so INTEGER NOT NULL DEFAULT 0,
+  khoa_den INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS guest_profiles (
+  guest_id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  so_ban_ghi INTEGER NOT NULL DEFAULT 0,
+  migrated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS practice_categories (
+  id TEXT PRIMARY KEY,
+  collection TEXT NOT NULL,
+  ten TEXT NOT NULL,
+  thu_tu INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS practice_contents (
+  id TEXT PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  category_id TEXT REFERENCES practice_categories(id),
+  title TEXT NOT NULL,
+  review_status TEXT NOT NULL DEFAULT 'nhap',
+  visible INTEGER NOT NULL DEFAULT 1,
+  tools TEXT NOT NULL DEFAULT '{}',
+  data TEXT NOT NULL DEFAULT '{}',
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS practice_steps (
+  content_id TEXT NOT NULL REFERENCES practice_contents(id) ON DELETE CASCADE,
+  thu_tu INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  text TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY (content_id, thu_tu)
+);
+CREATE TABLE IF NOT EXISTS practice_media (
+  id TEXT PRIMARY KEY,
+  content_id TEXT NOT NULL REFERENCES practice_contents(id) ON DELETE CASCADE,
+  loai TEXT NOT NULL,
+  url TEXT NOT NULL,
+  mo_ta TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS assessment_questions (
+  id TEXT PRIMARY KEY,
+  content_id TEXT NOT NULL REFERENCES practice_contents(id) ON DELETE CASCADE,
+  assessment_id TEXT NOT NULL,
+  thu_tu INTEGER NOT NULL,
+  type TEXT NOT NULL,
+  text TEXT NOT NULL,
+  data TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS quiz_questions (
+  id TEXT PRIMARY KEY,
+  content_id TEXT NOT NULL REFERENCES practice_contents(id) ON DELETE CASCADE,
+  quiz_id TEXT NOT NULL,
+  thu_tu INTEGER NOT NULL,
+  type TEXT NOT NULL,
+  text TEXT NOT NULL,
+  data TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS practice_challenges (
+  id TEXT PRIMARY KEY,
+  content_id TEXT NOT NULL REFERENCES practice_contents(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  so_ngay INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS challenge_days (
+  challenge_id TEXT NOT NULL REFERENCES practice_challenges(id) ON DELETE CASCADE,
+  day INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  data TEXT NOT NULL DEFAULT '{}',
+  PRIMARY KEY (challenge_id, day)
+);
+CREATE TABLE IF NOT EXISTS practice_sessions (
+  id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, practice_id TEXT,
+  data TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, deleted_at TEXT, schema_version INTEGER NOT NULL DEFAULT 1, seq INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_practice_sessions_user_seq ON practice_sessions(user_id, seq);
+CREATE TABLE IF NOT EXISTS practice_journals (
+  id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, practice_id TEXT,
+  data TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, deleted_at TEXT, schema_version INTEGER NOT NULL DEFAULT 1, seq INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_practice_journals_user_seq ON practice_journals(user_id, seq);
+CREATE TABLE IF NOT EXISTS assessment_results (
+  id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, practice_id TEXT,
+  data TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, deleted_at TEXT, schema_version INTEGER NOT NULL DEFAULT 1, seq INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_assessment_results_user_seq ON assessment_results(user_id, seq);
+CREATE TABLE IF NOT EXISTS quiz_attempts (
+  id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, practice_id TEXT,
+  data TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, deleted_at TEXT, schema_version INTEGER NOT NULL DEFAULT 1, seq INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_quiz_attempts_user_seq ON quiz_attempts(user_id, seq);
+CREATE TABLE IF NOT EXISTS challenge_participants (
+  id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, practice_id TEXT,
+  data TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, deleted_at TEXT, schema_version INTEGER NOT NULL DEFAULT 1, seq INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_challenge_participants_user_seq ON challenge_participants(user_id, seq);
+CREATE TABLE IF NOT EXISTS progress_records (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  ngay TEXT NOT NULL,
+  giay INTEGER NOT NULL DEFAULT 0,
+  so_buoi INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, ngay)
+);
+CREATE TABLE IF NOT EXISTS achievements (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  ma TEXT NOT NULL,
+  ten TEXT NOT NULL,
+  dat_luc TEXT NOT NULL,
+  PRIMARY KEY (user_id, ma)
+);
+CREATE TABLE IF NOT EXISTS user_settings (
+  user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  data TEXT NOT NULL DEFAULT '{}',
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sync_logs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  record_id TEXT,
+  kind TEXT,
+  viec TEXT NOT NULL,
+  du_lieu_cu TEXT,
+  luc TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_sync_logs_user ON sync_logs(user_id, id);
+`;

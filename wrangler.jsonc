@@ -7,12 +7,14 @@
     { "name": "LUOT_XEM", "class_name": "LuotXem" },
     { "name": "CONG_DONG", "class_name": "CongDong" },
     { "name": "PHAP_LANH", "class_name": "PhapLanh" },
-    { "name": "ASANA", "class_name": "Asana" }
+    { "name": "ASANA", "class_name": "Asana" },
+    { "name": "THUC_HANH", "class_name": "ThucHanh" }
   ] },
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["LuotXem"] },
     { "tag": "v2", "new_sqlite_classes": ["CongDong"] },
     { "tag": "v3", "new_sqlite_classes": ["PhapLanh"] },
-    { "tag": "v4", "new_sqlite_classes": ["Asana"] }
+    { "tag": "v4", "new_sqlite_classes": ["Asana"] },
+    { "tag": "v5", "new_sqlite_classes": ["ThucHanh"] }
   ]
 }
