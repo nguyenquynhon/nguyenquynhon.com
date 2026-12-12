@@ -7677,6 +7677,234 @@ ve_nha = f'''
 </div></section>
 '''
 
+# ===== ĐÈN MINH TÂM · NĂM NHÓM SUY NGẪM (Thầy gửi đặc tả 12/12/2026) =====
+# Chuyên mục /khong-gian/den-minh-tam/nam-nhom-suy-ngam/ + 5 trang nhóm /khong-gian/den-minh-tam/<nhóm>/.
+# Chữ lấy nguyên văn đặc tả. Chủ đề chưa có bài ghi "Đang biên soạn". KHÔNG tự viết bài: bài nền tảng chờ Thầy gửi hoặc duyệt.
+# Chỗ chồng lấn với trang khác: chỉ liên kết sang trang gốc (lq = bài liên quan đã có; noi = nơi khác trên web), không chép lại.
+# Thêm bài: thêm dict vào NNSN_BAI (nhom = khóa nhóm, cd = tên chủ đề đúng như trong NNSN, tang = Khai mở | Chiêm nghiệm | Thực hành, 6 phần).
+_GTT = 'thuc-hanh/goc-thien-tap/'
+_GYH = 'nhan-y-dao/tri-thuc/goc-yhct/'
+NNSN_DAN = 'Có những điều không thể hiểu chỉ bằng việc đọc. Cần có những phút giây lắng lại, quan sát và chiêm nghiệm để mỗi người tự nhận ra con đường của mình.'
+NNSN_TINH_THAN = 'Đọc để hiểu, suy ngẫm để nhận ra, thực hành để chuyển hóa và cuối cùng là trở về với chính mình.'
+NNSN = [
+    dict(khoa='minh-tam', ten='Minh tâm', bt='den', nhan='QUAN SÁT TÂM · HIỂU MÌNH · CHUYỂN HÓA',
+         thong_diep='Thắp sáng bên trong để nhìn rõ chính mình.',
+         trong_tam='Hiểu điều gì đang diễn ra bên trong mình?',
+         mo=['Minh tâm là hành trình quay về quan sát thế giới nội tâm. Khi hiểu được tâm mình đang vận hành như thế nào, chúng ta có cơ hội nhận diện những suy nghĩ, cảm xúc, ham muốn và phản ứng đang chi phối đời sống.',
+             'Không phải để phán xét bản thân, cũng không phải để cố gắng loại bỏ mọi cảm xúc, mà là học cách nhận biết, hiểu rõ và chuyển hóa những điều chưa an ổn bên trong.'],
+         cd=[('Hiểu về tâm', 'Tâm là gì? Tâm vận hành như thế nào?', [('Không phải suy nghĩ nào cũng là sự thật', _GHM + 'tam-tri/khong-phai-suy-nghi-nao-cung-la-su-that/')]),
+             ('Tham – Sân – Si', 'Nhận diện ba gốc rễ của những bất an.', []),
+             ('Chánh niệm và tỉnh thức', 'Biết mình đang nghĩ gì, cảm nhận gì và làm gì.', [('Học cách quan sát thay vì phản ứng ngay lập tức', _GHM + 'tam-tri/hoc-cach-quan-sat-thay-vi-phan-ung-ngay-lap-tuc/')]),
+             ('Cái tôi và bản ngã', 'Vì sao con người dễ bị tổn thương, tự ái và cố chấp?', []),
+             ('Buông bỏ và chấp nhận', 'Học cách không bị trói buộc bởi suy nghĩ.', []),
+             ('Tâm an và trí sáng', 'Nuôi dưỡng sự bình tĩnh, sáng suốt trong cuộc sống.', [('Ba ánh sáng cần nuôi dưỡng', 'tinh-thuc/den-minh-tam.html#ba-anh-sang')]),
+             ('Tự nhận thức', 'Nhìn lại những khuôn mẫu suy nghĩ và hành vi của chính mình.', [('Tự soi tâm: năm câu hỏi', 'tinh-thuc/den-minh-tam.html#tu-soi-tam')])],
+         hoi='Tôi có thật sự hiểu những gì đang diễn ra bên trong mình?',
+         noi=[('Về nhà · Nhận biết tâm và suy nghĩ', 'vn-tam.html', 'Bước tự quan sát ban đầu: tâm mình đang ở đâu, suy nghĩ nào đang dẫn mình đi.'),
+              ('Đèn Minh Tâm · Tự soi tâm', 'tinh-thuc/den-minh-tam.html#tu-soi-tam', 'Năm câu hỏi đọc chậm và tự trả lời trong lòng.')]),
+    dict(khoa='dao-song', ten='Đạo sống', bt='sen', nhan='ĐẠO ĐỨC · NHÂN CÁCH · CÁCH LÀM NGƯỜI',
+         thong_diep='Đạo không ở đâu xa, đạo bắt đầu từ cách chúng ta sống.',
+         trong_tam='Nên sống và đối xử với mọi người như thế nào?',
+         mo=['Đạo sống không phải là những lời nói cao siêu hay những nguyên tắc chỉ tồn tại trong sách vở. Đạo thể hiện qua từng suy nghĩ, lời nói, hành động và cách con người đối xử với bản thân, gia đình, cộng đồng và thiên nhiên.',
+             'Một người sống có đạo không nhất thiết phải nói nhiều về đạo lý. Điều quan trọng là biết sống tử tế, có trách nhiệm, biết ơn và có lòng thương người.'],
+         cd=[('Đạo làm người', 'Nhân nghĩa, lễ, trí, tín và lòng tử tế.', []),
+             ('Lòng biết ơn', 'Biết trân trọng những gì đang có.', []),
+             ('Khiêm nhường', 'Học cách lắng nghe và nhìn nhận giới hạn của mình.', []),
+             ('Từ bi và bao dung', 'Hiểu người trước khi phán xét người.', []),
+             ('Nhân quả trong đời sống', 'Suy ngẫm về mối liên hệ giữa hành động và kết quả.', []),
+             ('Trách nhiệm và tự chủ', 'Làm chủ hành vi, lời nói và lựa chọn.', []),
+             ('Đạo trong gia đình', 'Hiếu kính, yêu thương và sự thấu hiểu giữa các thế hệ.', []),
+             ('Đạo trong công việc', 'Chân thật, tận tâm và giữ chữ tín.', [])],
+         hoi='Tôi đang sống như thế nào với chính mình và những người xung quanh?',
+         noi=[('Đèn Minh Tâm · Biết ơn nhân duyên', 'tinh-thuc/den-minh-tam.html#biet-on-nhan-duyen', 'Thực hành thắp đèn mỗi ngày và gieo duyên tùy tâm.')]),
+    dict(khoa='van-hoa-phuong-dong', ten='Văn hóa phương Đông', bt='am-duong', nhan='MINH TRIẾT · ÂM DƯƠNG · THUẬN TỰ NHIÊN',
+         thong_diep='Hiểu quy luật tự nhiên để sống hài hòa với tự nhiên.',
+         trong_tam='Những minh triết cổ có thể giúp ta hiểu tự nhiên ra sao?',
+         mo=['Văn hóa phương Đông lưu giữ nhiều hệ thống tư tưởng, triết học và kinh nghiệm dưỡng sinh được hình thành qua hàng nghìn năm.',
+             'Thông qua việc tìm hiểu Âm Dương, Ngũ Hành, Kinh Dịch, dưỡng sinh và các tư tưởng triết học cổ phương Đông, chúng ta có thể tiếp cận những cách nhìn khác nhau về con người, tự nhiên và sự vận động của đời sống.',
+             'Đây là không gian tìm hiểu, đối chiếu và ứng dụng những giá trị phù hợp vào đời sống hiện đại, không tuyệt đối hóa cổ thư hay xem mọi quan niệm truyền thống là kết luận khoa học.'],
+         cd=[('Triết lý Âm Dương', 'Hai mặt đối lập và bổ sung trong tự nhiên.', [('Góc YHCT · Âm dương (3 bài)', _GYH + 'am-duong/')]),
+             ('Ngũ Hành', 'Mộc – Hỏa – Thổ – Kim – Thủy và hệ thống tư duy tương sinh, tương khắc.', [('Góc YHCT · Ngũ hành (3 bài)', _GYH + 'ngu-hanh/')]),
+             ('Kinh Dịch', 'Tư tưởng biến dịch và quy luật vận động.', []),
+             ('Đạo Đức Kinh', 'Tư tưởng vô vi, thuận tự nhiên và biết đủ.', []),
+             ('Văn hóa dưỡng sinh phương Đông', 'Quan niệm chăm sóc thân thể theo mùa và hoàn cảnh sống.', [('Đồng hồ sinh học tạng phủ', DH_TEN)]),
+             ('Thiên nhân hợp nhất', 'Mối liên hệ giữa con người và môi trường tự nhiên.', []),
+             ('Y học cổ truyền', 'Những nền tảng triết lý trong nhận thức về sức khỏe.', [('Góc YHCT (15 bài)', _GYH)]),
+             ('Tinh hoa văn hóa phương Đông', 'Những giá trị có thể ứng dụng vào cuộc sống hiện đại.', [])],
+         hoi='Tôi có đang sống hài hòa với những quy luật tự nhiên?',
+         noi=[('Sức khỏe · Góc YHCT', _GYH, 'Âm dương, ngũ hành, tạng phủ, kinh lạc dưới góc nhìn chăm sóc sức khỏe. Ở đây chỉ bàn phần minh triết và văn hóa, không lặp lại kiến thức YHCT.')]),
+    dict(khoa='thien-trong-doi-song', ten='Thiền trong đời sống', bt='thien', nhan='CHÁNH NIỆM · HIỆN TẠI · THỰC HÀNH',
+         thong_diep='Thiền không chỉ là ngồi yên, mà còn là cách ta sống trong từng khoảnh khắc.',
+         trong_tam='Làm thế nào để thực hành tỉnh thức mỗi ngày?',
+         mo=['Thiền trong đời sống hướng đến việc đưa sự tỉnh thức ra khỏi không gian thực hành và trở thành một phần tự nhiên của sinh hoạt hằng ngày.',
+             'Chúng ta có thể thực tập khi thở, ăn, đi, đứng, làm việc, giao tiếp và nghỉ ngơi. Mỗi hoạt động đều có thể trở thành cơ hội để quay về nhận biết chính mình.',
+             'Không cần đợi đến khi có một không gian thật yên tĩnh mới bắt đầu thực hành. Sự tỉnh thức có thể được nuôi dưỡng ngay giữa đời sống bình thường.'],
+         cd=[('Thiền hơi thở', 'Trở về với hơi thở tự nhiên.', [('Hơi thở – Điểm tựa gần gũi nhất của sự tỉnh thức', _GTT + 'thuc-hanh-hoi-tho/hoi-tho-diem-tua-gan-gui-nhat-cua-su-tinh-thuc/')]),
+             ('Thiền hành', 'Tỉnh thức trong từng bước chân.', [('Thiền trong khi đi – Mỗi bước chân là một cơ hội trở về', _GTT + 'chanh-niem-trong-doi-song/thien-trong-khi-di-moi-buoc-chan-la-mot-co-hoi-tro-ve/')]),
+             ('Thiền ăn', 'Ăn trong sự biết ơn và nhận biết.', []),
+             ('Thiền trong công việc', 'Làm một việc với sự có mặt trọn vẹn.', [('Thiền trong những việc bình thường', _GTT + 'chanh-niem-trong-doi-song/thien-trong-nhung-viec-binh-thuong-song-tinh-thuc-ngay-giua-cuoc-doi/')]),
+             ('Thiền trong giao tiếp', 'Lắng nghe sâu và nói lời có ý thức.', []),
+             ('Thiền trước khi ngủ', 'Thả lỏng thân tâm, nhìn lại một ngày.', [('Một bài thiền buổi tối – Nhẹ nhàng khép lại một ngày', _GTT + 'audio-huong-dan/mot-bai-thien-buoi-toi-nhe-nhang-khep-lai-mot-ngay/')]),
+             ('Thiền giữa cuộc sống bận rộn', 'Tìm sự tĩnh lặng ngay trong những hoạt động thường ngày.', [('Ba hơi thở tỉnh thức giữa một ngày bận rộn', _GTT + 'thuc-hanh-hoi-tho/ba-hoi-tho-tinh-thuc-giua-mot-ngay-ban-ron/')]),
+             ('Thực tập tỉnh thức', 'Những bài thực hành ngắn dành cho mọi người.', [('Thực hành · Một ngày tỉnh thức', 'thuc-hanh/mot-ngay-tinh-thuc/')])],
+         hoi='Trong những việc mình đang làm mỗi ngày, có bao nhiêu lần tôi thật sự có mặt?',
+         noi=[('Thực hành · Góc Thiền tập', _GTT, 'Nơi gốc của các bài thiền, hơi thở và Tứ oai nghi có hướng dẫn từng bước. Ở đây là phần suy ngẫm: vì sao thiền có mặt trong đời sống.')]),
+    dict(khoa='suy-ngam-nhan-sinh', ten='Suy ngẫm nhân sinh', bt='con-duong', nhan='CON NGƯỜI · CUỘC ĐỜI · LẼ SỐNG',
+         thong_diep='Hiểu cuộc đời để biết trân trọng hành trình mình đang đi.',
+         trong_tam='Cuộc đời có những giá trị và bài học gì?',
+         mo=['Cuộc đời là một hành trình có vui buồn, được mất, thành bại, gặp gỡ và chia ly. Mỗi trải nghiệm đều có thể trở thành một bài học nếu chúng ta biết dừng lại để nhìn sâu và suy ngẫm.',
+             'Suy ngẫm nhân sinh là nơi chia sẻ những câu chuyện, trải nghiệm và góc nhìn về con người, cuộc sống, thời gian, tuổi tác, hạnh phúc và sự vô thường.',
+             'Không nhằm đưa ra một đáp án đúng cho tất cả mọi người, mà mở ra những góc nhìn để mỗi người tự chiêm nghiệm và tìm thấy ý nghĩa sống của riêng mình.'],
+         cd=[('Hiểu về cuộc đời', 'Sinh – lão – bệnh – tử và những quy luật của kiếp người.', []),
+             ('Được và mất', 'Học cách nhìn nhận thành công, thất bại và sự thay đổi.', []),
+             ('Vô thường', 'Hiểu rằng mọi thứ đều đang vận động và đổi thay.', []),
+             ('Hạnh phúc và khổ đau', 'Hạnh phúc thực sự đến từ đâu?', []),
+             ('Tuổi tác và trưởng thành', 'Những bài học theo từng giai đoạn cuộc đời.', []),
+             ('Nhân duyên và gặp gỡ', 'Những mối quan hệ trong hành trình làm người.', []),
+             ('Cô đơn và tự tại', 'Học cách sống bình an với chính mình.', []),
+             ('Sống có ý nghĩa', 'Điều gì thật sự đáng để chúng ta dành thời gian?', []),
+             ('Những câu chuyện nhân sinh', 'Những câu chuyện nhỏ, bài học lớn.', []),
+             ('Suy ngẫm cuối ngày', 'Những lời nhắc nhở để mỗi người nhìn lại chính mình.', [])],
+         hoi='Nếu nhìn lại hành trình đã qua, điều gì là giá trị thật sự mà tôi muốn giữ lại?',
+         noi=[('Không gian · Chiêm nghiệm cuộc sống', 'thong-diep.html', 'Nhóm 6 của Hành trình tỉnh thức, có các chủ đề gần (vô thường, nhân duyên, buông bỏ, biết đủ). Đang chờ Thầy chọn: gộp về một nơi hay giữ hai góc nhìn.')]),
+]
+NNSN_BA_TANG = [('Tầng 1', 'Khai mở', 'Những bài viết ngắn giúp độc giả tiếp cận và hiểu chủ đề.', 'sach'),
+                ('Tầng 2', 'Chiêm nghiệm', 'Những bài phân tích sâu, kết nối triết lý và thực tiễn.', 'den'),
+                ('Tầng 3', 'Thực hành', 'Bài tập, hướng dẫn và phương pháp ứng dụng vào đời sống.', 'yoga')]
+NNSN_MAU = [('Tên chủ đề', 'Tiêu đề ngắn gọn, gợi mở suy nghĩ.'),
+            ('Mở đầu – Gợi vấn đề', 'Đưa ra một tình huống hoặc câu hỏi gần gũi với cuộc sống.'),
+            ('Chiêm nghiệm – Khai mở', 'Phân tích vấn đề qua góc nhìn triết lý, văn hóa, đạo sống hoặc trải nghiệm thực tế.'),
+            ('Liên hệ đời sống', 'Đưa tri thức vào hoàn cảnh thực tế để người đọc tự đối chiếu.'),
+            ('Thực hành – Ứng dụng', 'Một bài tập nhỏ hoặc một việc có thể thực hiện ngay.'),
+            ('Lời kết – Suy ngẫm', 'Một câu hỏi hoặc lời nhắn để người đọc tiếp tục chiêm nghiệm.')]
+NNSN_TUYEN_NGON = ['Đèn Minh Tâm không phải là nơi đưa ra những chân lý để mọi người tin theo, mà là không gian chia sẻ những góc nhìn, tri thức và trải nghiệm để mỗi người tự soi sáng hành trình của mình.',
+                   'Có những điều cần được học hỏi. Có những điều cần được thực hành. Và cũng có những điều chỉ khi tự mình trải nghiệm, chúng ta mới thật sự thấu hiểu.',
+                   'Mỗi bài viết là một ngọn đèn nhỏ.',
+                   'Không làm thay con đường của ai, không quyết định thay cuộc đời của ai, chỉ mong giúp mỗi người có thêm ánh sáng để nhìn rõ chính mình.']
+NNSN_GHI = 'Những bài viết ở đây là chiêm nghiệm và góc nhìn văn hóa, không phải kết luận khoa học, cũng không thay thế lời khuyên y khoa.'
+# Bài viết (mỗi bài một dict). Đang trống: chờ Thầy gửi hoặc duyệt. Khóa: nhom, cd, slug, ten, tang, mo_dau, chiem_nghiem, lien_he, thuc_hanh, loi_ket (mỗi phần là list đoạn văn).
+NNSN_BAI = []
+_NNSN_PHAN = [('mo_dau', 'Mở đầu'), ('chiem_nghiem', 'Chiêm nghiệm'), ('lien_he', 'Liên hệ đời sống'), ('thuc_hanh', 'Thực hành'), ('loi_ket', 'Lời kết')]
+
+
+def _nnsn_khoa(n):
+    return f'nnsn-{n["khoa"]}.html'
+
+
+def _nnsn_bai_khoa(b):
+    return f'nnsn/{b["nhom"]}/{b["slug"]}.html'
+
+
+def nnsn_bai_trang(b):
+    """Trang một bài theo mẫu 6 phần (tên chủ đề là H1, năm phần sau là H2)."""
+    n = next(x for x in NNSN if x['khoa'] == b['nhom'])
+    than = ''.join(f'<h2>{t}</h2>' + ''.join(f'<p>{p}</p>' for p in b[k]) for k, t in _NNSN_PHAN if b.get(k))
+    return f'''{chuong_dau('·', n['ten'], b['ten'], f'{b["cd"]} · {b["tang"]}', n['thong_diep'], goc='../../')}
+<section class="muc"><div class="khung bai">{than}
+  <p class="mo nnsn-ghi">{NNSN_GHI}</p>
+  <p class="kgh-ve"><a href="../../{_nnsn_khoa(n)}">← Trở lại nhóm {n['ten']}</a> · <a href="../../nnsn.html">Năm nhóm suy ngẫm</a></p>
+</div></section>'''
+
+
+def _nnsn_cd(n):
+    o = ''
+    for t, m, lq in n['cd']:
+        bai = [b for b in NNSN_BAI if b['nhom'] == n['khoa'] and b['cd'] == t]
+        if bai:
+            trang = ''.join(f'<a href="{_nnsn_bai_khoa(b)}">{b["ten"]} <small>· {b["tang"]}</small> →</a>' for b in bai)
+        else:
+            trang = '<em>Đang biên soạn</em>'
+        lien = ''.join(f'<a class="nnsn-cd__lq" href="{h}">Đọc trước: {x} →</a>' for x, h in lq)
+        o += f'<li class="hien-dan"><b>{t}</b><span>{m}</span><span class="nnsn-cd__bai">{trang}{lien}</span></li>'
+    return f'<ol class="nnsn-cd">{o}</ol>'
+
+
+def nnsn_nhom_trang(i):
+    n = NNSN[i]
+    truoc = NNSN[i - 1] if i > 0 else None
+    sau = NNSN[i + 1] if i + 1 < len(NNSN) else None
+    noi = ''.join(f'<li><a href="{h}">{t} →</a><span>{m}</span></li>' for t, h, m in n['noi'])
+    return f'''{chuong_dau(f'{i + 1:02d}', 'Năm nhóm suy ngẫm', n['ten'], n['nhan'], n['thong_diep'])}
+<section class="muc kgh-gioi"><div class="khung kgh-hep">
+  <p class="nnsn-nhan hien-dan"><span class="nhan tam-linh">Góc nhìn văn hóa · tâm linh</span></p>
+  {''.join(f'<p class="kgh-dan hien-dan">{p}</p>' for p in n['mo'])}
+  <p class="nnsn-trong-tam hien-dan"><small>Nhóm này trả lời</small>{n['trong_tam']}</p>
+</div></section>
+<section class="muc dai-phu" id="chu-de"><div class="khung kgh-hep">
+  {tieu_muc('·', 'Các chủ đề triển khai', 'Các chủ đề', 'Mỗi chủ đề sẽ có ba tầng bài: Khai mở · Chiêm nghiệm · Thực hành.', lop='chu-vua', sen=False)}
+  {_nnsn_cd(n)}
+  {f'<div class="kgh-doc hien-dan nnsn-noi"><b>Có ở nơi khác trên web</b><span>Để không lặp lại, phần này chỉ dẫn sang trang gốc</span><ul>{noi}</ul></div>' if noi else ''}
+</div></section>
+<section class="muc"><div class="khung kgh-hep">
+  <div class="cc-trich hien-dan"><p>{n['hoi']}</p><cite>CÂU HỎI SUY NGẪM</cite></div>
+  <nav class="kgh-tiep hien-dan" aria-label="Nhóm trước và sau">
+    {f'<a href="{_nnsn_khoa(truoc)}"><small>← Nhóm trước</small>{truoc["ten"]}</a>' if truoc else '<span></span>'}
+    {f'<a class="kgh-tiep__sau" href="{_nnsn_khoa(sau)}"><small>Nhóm tiếp →</small>{sau["ten"]}</a>' if sau else '<span></span>'}
+  </nav>
+  <p class="kgh-ve hien-dan"><a href="nnsn.html">← Năm nhóm suy ngẫm</a> · <a href="tinh-thuc/den-minh-tam.html">Đèn Minh Tâm</a></p>
+  <p class="mo nnsn-ghi hien-dan">{NNSN_GHI}</p>
+</div></section>'''
+
+
+def _nnsn_duong():
+    o = ''
+    for i, n in enumerate(NNSN, 1):
+        mau = ' · '.join(t for t, _, _ in n['cd'][:3])
+        o += (f'<li class="kgh-chang hien-dan"><a href="{_nnsn_khoa(n)}"><span class="kgh-chang__so">{i:02d}</span>'
+              f'<span class="kgh-chang__chu"><b>{n["ten"]}</b><span>{n["thong_diep"]}</span><small>{mau}…</small></span>'
+              f'<i>Bước vào →</i></a></li>')
+    return f'<ol class="kgh-duong">{o}</ol>'
+
+
+nnsn_trang = f'''{chuong_dau('·', 'Đèn Minh Tâm', 'Năm nhóm suy ngẫm', 'Đức Nghiêm Trí · Đèn Minh Tâm', NNSN_DAN)}
+<section class="muc kgh-gioi"><div class="khung kgh-hep">
+  <p class="nnsn-nhan hien-dan"><span class="nhan tam-linh">Góc nhìn văn hóa · tâm linh</span></p>
+  <p class="nnsn-tinh-than hien-dan">{NNSN_TINH_THAN}</p>
+  {so_do_vong('Năm nhóm suy ngẫm', [(_nnsn_khoa(n), n['bt'], n['ten'], f'{n["ten"]}: {n["thong_diep"]}') for n in NNSN], nhan='Chạm từng ô để bước vào nhóm')}
+  {_nnsn_duong()}
+</div></section>
+<section class="muc dai-phu" id="phan-biet"><div class="khung kgh-hep">
+  {tieu_muc('·', 'Ranh giới nội dung', 'Mỗi nhóm trả lời một câu hỏi', 'Để nội dung không lặp lại, và tạo thành một hành trình từ bên trong ra đời sống.', lop='chu-vua', sen=False)}
+  <dl class="nnsn-bang hien-dan">{''.join(f'<div><dt><a href="{_nnsn_khoa(n)}">{n["ten"]}</a></dt><dd>{n["trong_tam"]}</dd></div>' for n in NNSN)}</dl>
+</div></section>
+<section class="muc" id="ba-tang"><div class="khung">
+  {tieu_muc('·', 'Thư viện tri thức có chiều sâu', 'Ba tầng nội dung', 'Không chỉ cung cấp kiến thức mà còn giúp người đọc từng bước chuyển hóa nhận thức thành hành động.', lop='chu-vua', sen=False)}
+  <div class="luoi luoi-3 nnsn-tang">{''.join(f'<div class="the gm-hanh hien-dan">{bt(b, "bt gm-hanh__bt")}<small>{s}</small><h3>{t}</h3><p>{m}</p></div>' for s, t, m, b in NNSN_BA_TANG)}</div>
+</div></section>
+<section class="muc dai-phu" id="mau-bai"><div class="khung tt-doc">
+  {tieu_muc('·', 'Cấu trúc chuẩn', 'Một bài viết gồm sáu phần', lop='chu-vua', sen=False)}
+  <ol class="dmt-buoc hien-dan">{''.join(f'<li><span>{i}</span><p><b>{t}</b><br>{m}</p></li>' for i, (t, m) in enumerate(NNSN_MAU, 1))}</ol>
+</div></section>
+<section class="muc" id="tuyen-ngon"><div class="khung tt-doc">
+  {tieu_muc('·', 'Tuyên ngôn', 'Tuyên ngôn nội dung Đèn Minh Tâm', lop='chu-vua', sen=False)}
+  <div class="nnsn-tn hien-dan">{''.join(f'<p>{p}</p>' for p in NNSN_TUYEN_NGON)}
+    <p class="nnsn-tn__ky"><b>Đức Nghiêm Trí</b>Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</p></div>
+  <p class="mo nnsn-ghi hien-dan">{NNSN_GHI}</p>
+  <p class="kgh-ve hien-dan"><a href="tinh-thuc/den-minh-tam.html">← Trở lại Đèn Minh Tâm</a></p>
+</div></section>'''
+
+# Trang Đèn Minh Tâm: sơ đồ năm nhóm cũ (chủ đề tạm) nay dẫn vào chuyên mục mới
+_i0 = den_minh_tam_trang.index('<section class="muc" style="padding-top:clamp(50px,7vw,90px)"><div class="khung">')
+_i1 = den_minh_tam_trang.index('</section>', _i0) + len('</section>')
+den_minh_tam_trang = den_minh_tam_trang[:_i0] + f'''<section class="muc" style="padding-top:clamp(50px,7vw,90px)" id="nam-nhom-suy-ngam"><div class="khung">
+  {tieu_muc('·', 'Năm nhóm suy ngẫm', 'Soi lại bước chân mình', NNSN_DAN, lop='chu-vua', sen=False)}
+  {so_do_vong('Năm nhóm suy ngẫm', [('../' + _nnsn_khoa(n), n['bt'], n['ten'], f'{n["ten"]}: {n["thong_diep"]}') for n in NNSN], goc='../', nhan='Chạm từng ô để bước vào nhóm')}
+  <div class="nhom-nut hien-dan" style="justify-content:center;margin-top:18px"><a class="nut" href="../nnsn.html">Vào Năm nhóm suy ngẫm →</a></div>
+</div></section>''' + den_minh_tam_trang[_i1:]
+KG_HT[4]['cd'].insert(1, ('Năm nhóm suy ngẫm', 'nnsn.html'))
+
+DUONG.update({'nnsn.html': 'khong-gian/den-minh-tam/nam-nhom-suy-ngam/', **{_nnsn_khoa(n): f'khong-gian/den-minh-tam/{n["khoa"]}/' for n in NNSN},
+              **{_nnsn_bai_khoa(b): f'khong-gian/den-minh-tam/{b["nhom"]}/{b["slug"]}/' for b in NNSN_BAI}})
+TEN_DUONG.update({'khong-gian/den-minh-tam/nam-nhom-suy-ngam/': 'Năm nhóm suy ngẫm', **{f'khong-gian/den-minh-tam/{n["khoa"]}/': n['ten'] for n in NNSN},
+                  **{f'khong-gian/den-minh-tam/{b["nhom"]}/{b["slug"]}/': b['ten'] for b in NNSN_BAI}})
+for _n in NNSN:
+    CHA_RIENG[f'khong-gian/den-minh-tam/{_n["khoa"]}/'] = 'khong-gian/den-minh-tam/nam-nhom-suy-ngam/'
+NNSN_TRANG = [('nnsn.html', 'Năm nhóm suy ngẫm · Đèn Minh Tâm · Đức Nghiêm Trí',
+               'Năm nhóm suy ngẫm của Đèn Minh Tâm: Minh tâm, Đạo sống, Văn hóa phương Đông, Thiền trong đời sống, Suy ngẫm nhân sinh. Đọc để hiểu, suy ngẫm để nhận ra, thực hành để chuyển hóa.', nnsn_trang, '')] + [
+    (_nnsn_khoa(n), f'{n["ten"]} · Năm nhóm suy ngẫm · Đức Nghiêm Trí', f'{n["ten"]}: {n["thong_diep"]} {n["mo"][0]}'[:300], nnsn_nhom_trang(i), '') for i, n in enumerate(NNSN)] + [
+    (_nnsn_bai_khoa(b), f'{b["ten"]} · {b["cd"]} · Đức Nghiêm Trí', b['mo_dau'][0][:300], nnsn_bai_trang(b), '../../') for b in NNSN_BAI]
+
+
 # ---- Nhóm có trang gốc sẵn: thêm khối "Trong nhóm này" ở cuối trang ----
 thong_diep = chuong_dau('06', 'Hành trình tỉnh thức', 'Chiêm nghiệm cuộc sống', '', KG_HT[5]['mo']) + kg_nhom_khoi(KG_HT, 5).replace(
     f'<h2 class="hien-dan">Trong nhóm {KG_HT[5]["ten"]}</h2>\n  <p class="kgh-nhom__mo hien-dan">{KG_HT[5]["mo"]}</p>', '<h2 class="hien-dan">Các chủ đề</h2>', 1)
@@ -7728,7 +7956,7 @@ PAGES = [
     ('bieu-tuong.html', 'Biểu tượng và ý nghĩa · Đức Nghiêm Trí', 'Biểu tượng và ý nghĩa: giải mã biểu tượng của Đức Nghiêm Trí và ý nghĩa ba chữ Đức – Nghiêm – Trí.', bieu_tuong, ''),
     ('thong-diep.html', 'Chiêm nghiệm cuộc sống · Hành trình tỉnh thức · Đức Nghiêm Trí', 'Chiêm nghiệm cuộc sống: những góc nhìn giúp quan sát cuộc sống và nhận ra cách mình đang sống. Các chủ đề đang biên soạn.', thong_diep, ''),
     ('ve-nha.html', 'Về nhà – Hiểu mình · Đức Nghiêm Trí', 'Về nhà – Hiểu mình: nhận biết thân thể, hơi thở, tâm, cảm xúc, thói quen và tự soi chiếu. Năm câu tự soi và một phút tĩnh tâm.', ve_nha, ''),
-] + KG_TRANG_MOI + [
+] + KG_TRANG_MOI + NNSN_TRANG + [
     ('tinh-thuc.html', 'Không gian · Hiểu mình · Đức Nghiêm Trí', 'Không gian: hiểu mình, nhận biết thân, tâm và cảm xúc đang có mặt. Hai cánh cổng Hành trình tỉnh thức và Về nhà – Hiểu mình.', tinh_thuc, ''),
     ('kg-tam.html', 'Thư mục tạm · Không gian · Đức Nghiêm Trí', 'Các mục khác của Không gian đang chờ xem xét.', kg_tam, ''),
     ('tinh-thuc/triet-ly.html', 'Triết lý Sức khỏe Tỉnh thức Việt · Đức Nghiêm Trí', 'Ba lời nhắc Hiểu mình, Biết chăm sóc, Sống tỉnh thức và bốn trụ cột: tâm tỉnh thức, vận động dưỡng sinh, ăn uống cân bằng, chăm sóc Y học cổ truyền.', triet_ly, '../'),

@@ -3749,3 +3749,31 @@ a.th-the:hover{border-color:rgba(225,182,91,.75);transform:translateY(-2px)}
 .chan2__ten .chan2__an img{width:auto;height:88px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
 .chan2__ten small{margin-left:0}
 @media (max-width:760px){.chan2__ten .chan2__an img{width:auto;height:72px}}
+
+/* ===== Năm nhóm suy ngẫm (Đèn Minh Tâm, 12/12/2026) ===== */
+.nnsn-nhan{text-align:center;margin:0 0 18px}
+.nnsn-tinh-than{font:italic 500 clamp(21px,2.4vw,27px)/1.45 var(--serif);color:var(--vang-2);text-align:center;margin:0 auto 26px;max-width:640px}
+.nnsn-trong-tam{margin:26px 0 0;padding:16px 20px;border-left:2px solid var(--vang);font:500 clamp(19px,2vw,23px)/1.45 var(--serif)}
+.nnsn-trong-tam small{display:block;font:500 11.5px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--vang);margin-bottom:6px}
+.nnsn-cd{list-style:none;counter-reset:nn;margin:18px 0 0;padding:0}
+.nnsn-cd li{counter-increment:nn;position:relative;padding:14px 0 14px 46px;border-bottom:1px solid var(--soi);line-height:1.5}
+.nnsn-cd li::before{content:counter(nn,decimal-leading-zero);position:absolute;left:0;top:13px;font:500 20px/1 var(--serif);color:var(--vang)}
+.nnsn-cd b{display:block;font:500 19px/1.35 var(--serif)}
+.nnsn-cd li>span{display:block;color:var(--mo);font-size:15px}
+.nnsn-cd .nnsn-cd__bai{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px;color:inherit}
+.nnsn-cd em{font-style:normal;font-size:12px;letter-spacing:.05em;padding:2px 9px;border:1px dashed var(--soi-vang);border-radius:999px;color:var(--mo)}
+.nnsn-cd a{font-size:14px;text-decoration:none}
+.nnsn-cd__lq{color:var(--vang)}
+.nnsn-noi li span{display:block;color:var(--mo);font-size:14px;margin-top:2px}
+.nnsn-bang{margin:22px 0 0}
+.nnsn-bang div{display:grid;grid-template-columns:minmax(150px,1fr) 2fr;gap:6px 22px;padding:14px 0;border-bottom:1px solid var(--soi)}
+.nnsn-bang dt{font:500 19px/1.35 var(--serif)}
+.nnsn-bang dt a{text-decoration:none}
+.nnsn-bang dd{margin:0;font-style:italic}
+.nnsn-tang .the small{display:block;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--vang);margin-top:6px}
+.nnsn-tn{padding:26px clamp(18px,3vw,34px);border:1px solid var(--soi-vang);border-radius:16px}
+.nnsn-tn p{font:500 clamp(18px,1.9vw,21px)/1.6 var(--serif);margin:0 0 14px}
+.nnsn-tn__ky{text-align:right;font-style:italic!important;margin:20px 0 0!important}
+.nnsn-tn__ky b{display:block;font-style:normal;letter-spacing:.18em;text-transform:uppercase;font-size:15px;color:var(--vang)}
+.nnsn-ghi{font-size:13.5px;text-align:center;margin-top:24px}
+@media (max-width:600px){.nnsn-bang div{grid-template-columns:1fr}.nnsn-cd li{padding-left:38px}}
