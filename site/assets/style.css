@@ -3814,3 +3814,9 @@ a.vn__tam:hover b,a.vn__tam:focus-visible b{text-decoration:underline;text-under
 .bas-mt p{margin:8px 0;line-height:1.7}
 .bas-mt p:first-child{font:italic 500 clamp(19px,2vw,23px)/1.45 var(--serif);color:var(--vang-2)}
 .bas-len{margin-top:6px;font-size:14px}
+/* Tranh Ba ánh sáng (Thầy gửi 12/12/2026): tranh dọc, khung hẹp hơn, mép mờ vào nền theo khuôn bìa tranh chung */
+.bas-bia .bia-tranh__khung{max-width:720px;--mx:7%;--mt:5%;--md:8%}
+.bas-bia{background:radial-gradient(55% 45% at 50% 48%,rgba(240,200,96,.12),transparent 72%)}
+.bas-bia__dan{max-width:620px;margin:0 auto 6px;text-align:center;font:italic 500 clamp(18px,1.9vw,21px)/1.55 var(--serif);color:var(--chu)}
+.bas-bia .bia-tranh__them{padding-top:clamp(6px,1.5vw,16px)}
+@media (max-width:760px){.bas-bia:not(.bia-tranh--trong){padding-top:158px}}

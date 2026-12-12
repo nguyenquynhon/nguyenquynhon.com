@@ -2635,8 +2635,7 @@ def thap_den_mt():
   <div class="hien-dan"><p class="tom-chot">{TDMT_Y[2].split('. ')[0]}.</p>{doc_them(''.join(f'<p>{p}</p>' for p in TDMT_Y))}</div>
 </div></section>
 <section class="muc dai-phu" id="ba-anh-sang"><div class="khung">
-  {tieu_muc('·', 'Ba ánh sáng', 'Ba ánh sáng cần nuôi dưỡng', lop='chu-vua', sen=False)}
-  {venn3('Minh Tâm', [(t.split()[-1].capitalize(), t, '') for b, t, m in TDMT_BA], 'Thân · Tâm · Trí')}
+  <!--BAS_DMT-->
   {doc_them('<div class="luoi luoi-3">' + ''.join(f'<div class="the gm-hanh">{bt(b, "bt gm-hanh__bt")}<h3>{t}</h3><p>{m}</p></div>' for b, t, m in TDMT_BA) + '</div>', 'Đọc ba ánh sáng')}
 </div></section>
 <section class="muc" id="thuc-hanh-thap-den"><div class="khung tt-doc">
@@ -8123,13 +8122,22 @@ def bas_anh_sang(a):
 </div></section>'''
 
 
+# Tranh "Ba ánh sáng cần nuôi dưỡng" (Thầy gửi 12/12/2026) thay sơ đồ Venn vẽ bằng mã: ba vòng + Minh Tâm + nút trên tranh là ô bấm.
+# Gốc: anh-goc/bia/ba-anh-sang-goc-thay-gui.png (xuất bằng xuat.py). Tranh không có logo cũ, không mặt người.
+BAS_O = [('#sang-noi-than', 'Thân · Sáng nơi thân', 13.1, 25.4, 27.2, 25.4), ('#sang-noi-tam', 'Tâm · Sáng nơi tâm', 59.6, 25.4, 27.2, 25.4),
+         ('#sang-noi-tri', 'Trí · Sáng nơi trí', 28.9, 60.5, 42.1, 19.5), ('#khoi-nguon', 'Đọc ba ánh sáng', 28.9, 87.9, 42.1, 6.4),
+         ('tinh-thuc/den-minh-tam.html', 'Minh Tâm · Thân · Tâm · Trí, sang Đèn Minh Tâm', 39.4, 37.7, 21.1, 20.4)]
+BAS_ALT = 'Tranh Ba ánh sáng cần nuôi dưỡng: ba vòng sáng giao nhau giữa rừng tre và suối, Thân (cây non trên đá), Tâm (chén trà), Trí (cuốn sách), giữa là Minh Tâm với đóa sen trắng: Thân · Tâm · Trí'
+
+
+def bas_bia(goc='', the='h1', ma='h1-trang', o=None, nut_nhan='Chạm từng vòng để đọc từng ánh sáng · chạm Minh Tâm ở giữa để sang Đèn Minh Tâm', dan=True, lop='bas-bia'):
+    them = (f'<p class="bas-bia__dan">{BAS_DAN}</p>' if dan else '') + f'<p class="bia-tranh__nhan">{nut_nhan}</p>'
+    return bia_tranh('ba-anh-sang', BAS_ALT, 'Ba ánh sáng cần nuôi dưỡng', vung=o or BAS_O, them=them, goc=goc, w=1141, h=1378,
+                     the=the, ma=ma, lop=lop, ca_tranh=True)
+
+
 ba_anh_sang = f'''
-{chuong_dau('·', 'Triết lý nền', 'Ba ánh sáng cần nuôi dưỡng', 'Sáng nơi Thân · Sáng nơi Tâm · Sáng nơi Trí', BAS_DAN)}
-<section class="muc" style="padding-top:clamp(30px,4vw,60px)" id="so-do-ba-anh-sang"><div class="khung">
-  {venn3('Minh Tâm', [(a['chu'], a['ten'].split(' – ')[1], '') for a in BAS_BA], 'Thân · Tâm · Trí',
-         hrefs=['#' + a['id'] for a in BAS_BA], tam_href='tinh-thuc/den-minh-tam.html')}
-  <p class="bia-tranh__nhan hien-dan" style="text-align:center">Chạm từng vòng để đọc từng ánh sáng · chạm Minh Tâm ở giữa để sang Đèn Minh Tâm</p>
-</div></section>
+<div id="so-do-ba-anh-sang">{bas_bia()}</div>
 <section class="muc dai-phu" id="khoi-nguon"><div class="khung tt-doc">
   {tieu_muc('01', 'Khởi nguồn', 'Khởi nguồn từ sự hiểu biết chính mình', lop='chu-vua', sen=False)}
   <div class="hien-dan"><p class="tom-chot">{BAS_KHOI[3]}</p>{doc_them(''.join(f'<p>{p}</p>' for p in BAS_KHOI))}</div>
@@ -8165,12 +8173,11 @@ ba_anh_sang = f'''
 DUONG[BAS_TEN] = 'ba-anh-sang-can-nuoi-duong/'
 TEN_DUONG['ba-anh-sang-can-nuoi-duong/'] = 'Ba ánh sáng cần nuôi dưỡng'
 CHA_RIENG['ba-anh-sang-can-nuoi-duong/'] = 'khong-gian/triet-ly/'  # Không gian › Triết lý › Ba ánh sáng
-ANH_OG[BAS_TEN] = 'ba-anh-sang-720.jpg'
+ANH_OG[BAS_TEN] = 'bia/ba-anh-sang.jpg'
+# Đèn Minh Tâm: cùng tranh thay sơ đồ cũ; ô bấm dẫn vào từng phần của trang Ba ánh sáng
+den_minh_tam_trang = den_minh_tam_trang.replace('<!--BAS_DMT-->', bas_bia('../', 'h2', 'h2-ba-anh-sang', [('../ba-anh-sang.html' + (h if h.startswith('#') else '#minh-tam-giao-hoa'), t, *r) for h, t, *r in BAS_O], 'Chạm từng vòng hoặc nút trên tranh để đọc trọn Ba ánh sáng', dan=False, lop='bas-bia bia-tranh--trong'), 1)
 # Lối vào: chủ đề trong nhóm Triết lý (KG_HT), mục mới (KG_MOI), nút ở phần Ba ánh sáng của Đèn Minh Tâm (dưới đây)
-_i0 = den_minh_tam_trang.index('id="ba-anh-sang"')
-_i1 = den_minh_tam_trang.index('</div></section>', _i0)
-den_minh_tam_trang = (den_minh_tam_trang[:_i1] + '\n  <div class="nhom-nut hien-dan" style="justify-content:center;margin-top:18px"><a class="nut" href="../ba-anh-sang.html">Đọc trọn Ba ánh sáng cần nuôi dưỡng →</a></div>\n'
-                      + den_minh_tam_trang[_i1:])
+# (nút 'Đọc trọn' cũ bỏ: nút trên tranh đã dẫn sang trang)
 KG_TRANG_MOI.append((BAS_TEN, 'Ba ánh sáng cần nuôi dưỡng: Thân – Tâm – Trí | Đức Nghiêm Trí',
                      'Khám phá triết lý Thân – Tâm – Trí qua ba ánh sáng cần nuôi dưỡng: chăm sóc cơ thể, chuyển hóa nội tâm và phát triển trí tuệ để sống tỉnh thức.', ba_anh_sang, ''))
 
