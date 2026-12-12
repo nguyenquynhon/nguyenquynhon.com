@@ -4750,6 +4750,13 @@ PL_TAB = [('pl-phap.html', 'Pháp lành', 'Chín nhóm, mỗi pháp một trang'
 
 
 def pl_nav(goc, dang=''):
+    # Trang Hỗ trợ của Thực hành (đặc tả 12/12/2026): không tô tab thư viện nào, thanh dưới là bốn lối Thực hành
+    TH_HO_TRO = [('phap-lanh/tim.html', 'Hôm nay bạn cần gì?'), ('tinh-thuc/mot-ngay.html', 'Một ngày tỉnh thức'),
+                 ('phap-lanh/an-toan.html', 'An toàn thực hành'), ('phap-lanh/lo-trinh.html', 'Bản đồ thực hành')]
+    if dang in dict(TH_HO_TRO):
+        tabs = ''.join(f'<a class="pl-tab" href="{goc}{h}"><b>{t}</b><small>{m}</small></a>' for h, t, m in PL_TAB)
+        phu = '<div class="khung pl-nav__phu">' + ''.join(f'<a href="{goc}{h}"{" aria-current=page" if h == dang else ""}>{t}</a>' for h, t in TH_HO_TRO) + '</div>'
+        return f'<nav class="pl-nav" aria-label="Thực hành"><div class="khung pl-tabs">{tabs}</div>{phu}</nav>'
     tab = ('phap-lanh/108-loi-nguyen.html' if dang.startswith('phap-lanh/108-loi-nguyen') else
            'phap-lanh/108-huyet.html' if dang.startswith('phap-lanh/108-huyet') else 'pl-phap.html')
     tabs = ''.join(f'<a class="pl-tab" href="{goc}{h}"{" aria-current=page" if h == tab else ""}><b>{t}</b><small>{m}</small></a>' for h, t, m in PL_TAB)
@@ -5484,6 +5491,7 @@ def _mn_the(k, b, t, ds, viec, bai):
 
 mot_ngay = f'''
 {chuong_dau('·', 'Thực hành', 'Một ngày tỉnh thức', 'Những khoảng dừng nhỏ trong ngày.', 'Một hành trình thực hành đơn giản, giúp mỗi người dành những khoảng dừng nhỏ để nhận biết và chăm sóc bản thân trong ngày.', '../')}
+{pl_nav('../', 'tinh-thuc/mot-ngay.html')}
 <section class="muc"><div class="khung">
   <p class="mo tt-doc giua hien-dan">Không cần làm hết. Mỗi thời điểm, chọn một việc nhỏ mà bạn làm được hôm nay.</p>
   <div class="mn-bon">{''.join(_mn_the(*x) for x in MNTT)}</div>
@@ -5546,7 +5554,7 @@ pl_tim = f'''
 <div class="pl-dem"></div>
 {pl_nav('../', 'phap-lanh/tim.html')}
 <section class="pl-band"><div class="khung pl-hep">
-  <p class="so-muc"><b>·</b><i></i>Thực hành · Cánh cổng đầu tiên</p>
+  <p class="so-muc"><b>·</b><i></i>Cánh cổng đầu tiên</p>
   <h1 class="pl-h2">Hôm nay bạn cần gì?</h1>
   <p class="pl-dan">Chọn một nhóm nhu cầu bên dưới, hoặc gõ tự nhiên, có dấu hay không dấu đều được: "mỏi cổ", "mat ngu", "căng thẳng".</p>
   <p class="pl-ghi">Đây là công cụ tìm thực hành theo nhu cầu, không phải trang chẩn đoán bệnh. Lựa chọn của bạn không dùng để kết luận bệnh lý và không được lưu lại.</p>
