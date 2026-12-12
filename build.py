@@ -5,6 +5,7 @@ import json
 import pathlib
 import urllib.parse
 import re
+from ngat_dong import ngat_dong  # Thầy 12/12/2026: chữ không rớt dòng sai chỗ trên điện thoại
 
 SITE = pathlib.Path(__import__('os').environ.get('NQN_SITE') or pathlib.Path(__file__).parent / 'site')  # NQN_SITE: chỉ dùng khi xem thử bản nháp ngoài thư mục site/
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -8806,7 +8807,7 @@ if __name__ == '__main__':
     for ten, td, mt, than, goc in PAGES:
         p = file_ra(DUONG[ten])
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(th_html(trang(ten, td, mt, hat_nav(chen_phan_cach(ten, than), goc), goc)), encoding='utf-8')
+        p.write_text(ngat_dong(th_html(trang(ten, td, mt, hat_nav(chen_phan_cach(ten, than), goc), goc))), encoding='utf-8')  # ngat_dong: Thầy 12/12/2026, chữ không rớt dòng sai chỗ
         print('đã tạo', p.relative_to(SITE))
     # Khung Pháp Lành cho worker (tên nhóm, chữ mã, màu, tên lối): một nguồn duy nhất là build.py
     (pathlib.Path(__file__).parent / 'worker' / 'pl-khung.json').write_text(json.dumps({

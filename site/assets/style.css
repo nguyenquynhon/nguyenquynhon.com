@@ -3966,3 +3966,10 @@ body.night .bln__hoi summary,body.night .bln__di{color:var(--vang);border-color:
   .chan2__ten .chan2__chu small{font-size:12px}
 }
 @media (max-width:360px){.chan2__ten .chan2__chu b{font-size:19px}.chan2__ten .chan2__chu small{font-size:10.5px}}
+
+/* ===== NGẮT DÒNG (Thầy 12/12/2026: tiêu đề trên điện thoại rớt chữ sai chỗ) =====
+   Tiêu đề, tên thẻ, câu dẫn: chia dòng cân nhau (balance). Đoạn văn: tránh chữ lẻ ở dòng cuối (pretty).
+   build.py (ngat_dong.py) đã nối sẵn từ ghép bằng dấu cách không ngắt; overflow-wrap chỉ để phòng chữ quá dài tràn khung. */
+h1,h2,h3,h4,h5,h6,summary,label,figcaption,legend,dt,caption,blockquote,
+[class*="__ten"],[class*="-ten"],[class*="__tieu"],[class*="tieu-de"],[class*="__dan"],[class*="__h"],[class*="nghieng"],[class*="khau"],[class*="__cau"]{text-wrap:balance;overflow-wrap:break-word}
+p,li,dd,td{text-wrap:pretty}
