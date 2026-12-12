@@ -702,7 +702,7 @@ document.querySelectorAll('[data-thu-vien]').forEach((tv) => {
   const bai = [...tv.querySelectorAll('.tv-bai')];
   const tim = tv.querySelector('[data-tv-tim]');
   const trong = tv.querySelector('[data-tv-trong]');
-  const bo = (x) => x.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase();
+  const bo = (x) => x.replace(/\u00a0/g, ' ').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase();
   let goc = '';
   const loc = () => {
     const q = bo(tim.value.trim());
