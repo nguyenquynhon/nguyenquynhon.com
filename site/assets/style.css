@@ -3501,3 +3501,22 @@ body.ivory main .tt-trang-thai{color:#FBF8F1;background:#1F4A3A}
 .ghm-on li{font-size:15px;line-height:1.55;margin-bottom:5px}
 .ghm-on .nhan-bs{align-self:flex-start;margin-top:auto}
 .ghm-goc__ket{margin:clamp(40px,5vw,64px) auto 0}
+
+/* Bản đồ năng lượng nhân sinh (12/12/2026) */
+.bdn .ghm-than>section>h2{font-size:clamp(22px,2.2vw,28px);margin:clamp(34px,4.5vw,52px) 0 14px;color:var(--vang-2)}
+.bdn-o{list-style:none;padding:0;margin:18px 0 22px;display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:600px){.bdn-o{grid-template-columns:1fr 1fr}}
+.bdn-o li{background:var(--ngoc);border:1px solid var(--soi-vang);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px}
+.bdn-o .bt{width:38px;height:38px;color:#4F8F2E}
+.bdn-o b{line-height:1.35;font-family:var(--serif);font-size:clamp(19px,1.6vw,22px);color:var(--vang-2)}
+.bdn-o span{font-size:15.5px;line-height:1.6;color:var(--mo)}
+.bdn-o--chi-so li{border-top:3px solid #4F8F2E}
+.bdn-khong{border-left-color:var(--vang)}
+.bdn .ghm-than>section.bdn-khong>h2{margin-top:0}
+.bdn-sap{margin:22px 0 0;padding:18px 20px;border:1px dashed var(--soi-vang);border-radius:12px}
+.bdn-sap b{display:block;margin-bottom:8px;color:var(--vang-2)}
+.bdn-sap ul{margin:0;padding-left:1.2em}
+.bdn-sap li{margin-bottom:6px;line-height:1.6}
+.bdn-sap .nhan-bs{margin-left:6px;vertical-align:middle}
+.bdn-khau{text-align:center;font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);color:var(--vang-2);margin:clamp(36px,5vw,56px) 0 8px}
+.bdn-ky{text-align:center;color:var(--mo);font-size:15px;margin-top:18px}
