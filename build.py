@@ -405,14 +405,24 @@ def cua_tron(chu, trai, phai, phu=''):
     return f'<div class="ct hien-dan">{cot(*trai, "trai")}{cua}{cot(*phai, "phai")}</div>'
 
 
-def binh_phong(tam):
-    """Bình phong 4 tấm màu khác nhau (ma trận hành động). tam = [(id, khóa biểu tượng, tiêu đề, câu, [mục nhỏ], (chữ nút, link))]."""
+def binh_phong(tam, anh=None, goc='../'):
+    """Bốn tấm thẻ màu (ma trận hành động). tam = [(id, khóa biểu tượng, tiêu đề, câu, [mục nhỏ], (chữ nút, link))].
+    anh = {id: file trong assets/img/} thì thẻ có ảnh trên đầu, mờ dần vào nền màu (mẫu Thầy gửi 12/12/2026)."""
     o = []
     for i, (id_, ic, t, m, ds, (nut, link)) in enumerate(tam):
+        a = (anh or {}).get(id_)
+        dau = (f'<span class="bp__anh"><img src="{goc}assets/img/{a}" alt="" loading="lazy" width="576" height="300"></span>' if a
+               else bt(ic, "bt bp__bt"))
+        nut_a = f'<a class="bp__nut" href="{link}">{nut} →</a>'
+        if a:
+            muc = (f'<details class="bp__mo"><summary>{len(ds)} nội dung <b aria-hidden="true">→</b></summary><ul>{"".join(f"<li>{x}</li>" for x in ds)}</ul>{nut_a}</details>'
+                   if ds else nut_a)
+            o.append(f'<article class="bp__tam bp__tam--anh bp__tam--{i % 4}" id="{id_}">{dau}<div class="bp__chu"><h3>{t}</h3><i class="bp__vach" aria-hidden="true"></i><p>{m}</p>{muc}</div></article>')
+            continue
         muc = (f'<details class="bp__mo"><summary>{len(ds)} nội dung</summary><ul>{"".join(f"<li>{x}</li>" for x in ds)}</ul></details>' if ds else '')
-        o.append(f'<article class="bp__tam bp__tam--{i % 4}" id="{id_}">{bt(ic, "bt bp__bt")}<h3>{t}</h3><p>{m}</p>{muc}'
-                 f'<a class="bp__nut" href="{link}">{nut} →</a></article>')
-    return f'<div class="bp hien-dan"><div class="bp__khung">{"".join(o)}</div><span class="bp__chan" aria-hidden="true"></span></div>'
+        o.append(f'<article class="bp__tam bp__tam--{i % 4}" id="{id_}">{dau}<h3>{t}</h3><p>{m}</p>{muc}{nut_a}</article>')
+    lop = ' bp--anh' if anh else ''
+    return f'<div class="bp{lop} hien-dan"><div class="bp__khung">{"".join(o)}</div><span class="bp__chan" aria-hidden="true"></span></div>'
 
 
 def dai_lua(moc):
@@ -2476,6 +2486,8 @@ BON_TRU = [
      [], ('Tìm hiểu Nhân Y Đạo', 'nyd-gt.html')),
 ]
 
+# Ảnh 4 trụ cột: cắt từ ảnh ghép Thầy gửi 12/12/2026 (anh-goc/tru-cot/), không mặt người
+TRU_ANH = {k: f'tru-cot/{k}.webp' for k in ('tam', 'van-dong', 'an-uong', 'yhct')}
 TRU_BT = {'tam': 'thien', 'van-dong': 'yoga', 'an-uong': 'an-uong', 'yhct': 'xoa-bop'}
 # Bốn trụ cột dạng bình phong 4 tấm (08/12/2026): mỗi tấm biểu tượng + tên + câu + nội dung (bấm mở) + nút
 TRU_BP = [(id_, TRU_BT[id_], t, m, nd + [f'<a href="../{h}">{x}</a>' for x, h in bai], (nut, f'../{link}'))
@@ -2534,7 +2546,7 @@ triet_ly = f'''
 </div></section>
 <section class="muc"><div class="khung">
   {tieu_muc('·', 'Bốn trụ cột', 'Sức khỏe Tỉnh thức Việt', 'Đây là mô hình giáo dục và định hướng thực hành của Đức Nghiêm Trí, không phải bốn yếu tố duy nhất quyết định sức khỏe.', lop='chu-vua', sen=False)}
-  {binh_phong(TRU_BP)}
+  {binh_phong(TRU_BP, TRU_ANH)}
 </div></section>
 {buoc_tiep('02')}
 '''
