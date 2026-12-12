@@ -8945,6 +8945,7 @@ PE_SOAN_HTML = f'''
   <h1 id="h1-trang">Soạn bài thực hành</h1>
   <p class="pe-phu">Soạn hoặc sửa một bài, bật tắt từng công cụ, kiểm tra rồi tải file JSON. Không cần sửa mã giao diện.</p>
 </div></div></section>
+<div class="pe-trang"><div class="khung"><section class="pe-the pe-duyet-khung" data-pe-duyet aria-labelledby="pe-duyet-tde"><h2 id="pe-duyet-tde">Duyệt và xuất bản</h2><p>Đang tải…</p></section></div></div>
 <div class="pe-trang"><div class="khung" data-pe-soan></div></div>
 <script>window.PE_TAT_CA={json.dumps(PE_BAI, ensure_ascii=False)};</script>
 {PE_TAI}<script src="/assets/thuc-hanh/soan.js" defer></script>'''

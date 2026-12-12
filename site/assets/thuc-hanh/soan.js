@@ -159,6 +159,47 @@
     });
     goc.querySelector('[data-chep]').addEventListener('click', function () { lam(function (o) { navigator.clipboard.writeText(JSON.stringify(o, null, 2)).then(function () { goc.querySelector('.pe-soan__loi').textContent = 'Đã chép JSON.'; }); }); });
   }
+  // ---- Duyệt và xuất bản (chỉ tài khoản Quý Nhơn; lưu trên máy chủ, trang bài đổi ngay không cần dựng lại web) ----
+  var hop = document.querySelector('[data-pe-duyet]');
+  function veDuyet() {
+    if (!hop) return;
+    var tde = '<h2 id="pe-duyet-tde">Duyệt và xuất bản</h2>';
+    Promise.all([
+      fetch('/api/cong-dong/qt/toi', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+      fetch('/api/thuc-hanh/duyet', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    ]).then(function (kq) {
+      var nguoi = kq[0] && kq[0].nguoi, may = kq[1];
+      if (!may) { hop.innerHTML = tde + '<p>Máy chủ chưa trả lời, xin tải lại trang sau.</p>'; return; }
+      var laThay = !!(nguoi && (nguoi.quyen || []).indexOf('*') >= 0);
+      var ds = {}; (may.ds || []).forEach(function (x) { ds[x.practice_id] = x; });
+      var dong = TAT_CA.map(function (b) {
+        var d = ds[b.id], tt = d ? d.review_status : b.review_status;
+        var nhan = tt === 'da_duyet' ? 'Đã duyệt' + (d ? ' · ' + esc(d.reviewed_by) + ', ' + esc(new Date(d.reviewed_at).toLocaleString('vi-VN')) : '') : 'Chờ Quý Nhơn duyệt';
+        var nut = !laThay ? '' : tt === 'da_duyet'
+          ? '<button type="button" class="pe-nut pe-nut--vien" data-duyet="cho_duyet" data-id="' + esc(b.id) + '" data-slug="' + esc(b.slug) + '">Đưa về chờ duyệt</button>'
+          : '<button type="button" class="pe-nut" data-duyet="da_duyet" data-id="' + esc(b.id) + '" data-slug="' + esc(b.slug) + '">Duyệt và xuất bản</button>';
+        return '<li class="pe-duyet-dong"><span><b>' + esc(b.id) + ' · ' + esc(b.title) + '</b><br><small>' + nhan + '</small> · <a href="/thuc-hanh/bai-thuc-hanh/' + esc(b.slug) + '/" target="_blank" rel="noopener">Xem bài ↗</a></span>' + nut + '</li>';
+      }).join('');
+      var ghiChu = laThay ? '<p class="pe-duyet-gc">Đọc kỹ bài trước khi bấm. Duyệt xong, trang bài bỏ nhãn "Chờ duyệt" và Google được phép tìm thấy. Bấm "Đưa về chờ duyệt" để rút lại.</p>'
+        : nguoi ? '<p class="pe-duyet-gc">Tài khoản này chỉ xem. Chỉ Quý Nhơn được duyệt bài.</p>'
+        : '<p class="pe-duyet-gc">Xin <a href="/quan-tri/">đăng nhập ở trang Quản trị</a> bằng tài khoản Quý Nhơn, rồi quay lại trang này.</p>';
+      hop.innerHTML = tde + ghiChu + '<ul class="pe-duyet-ds">' + dong + '</ul><p class="pe-duyet-tb" role="status"></p>';
+    });
+  }
+  if (hop) {
+    hop.addEventListener('click', function (e) {
+      var n = e.target.closest('[data-duyet]'); if (!n) return;
+      var di = n.getAttribute('data-duyet') === 'da_duyet';
+      if (n.getAttribute('data-hoi') !== '1') { n.setAttribute('data-hoi', '1'); n.textContent = di ? 'Bấm lần nữa để xác nhận duyệt' : 'Bấm lần nữa để rút lại'; return; }
+      n.disabled = true;
+      fetch('/api/thuc-hanh/qt/duyet', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json', 'x-pe': '1' },
+        body: JSON.stringify({ practice_id: n.getAttribute('data-id'), slug: n.getAttribute('data-slug'), review_status: n.getAttribute('data-duyet') }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.loi || 'Không lưu được.'); return j; }); })
+        .then(function () { veDuyet(); })
+        .catch(function (er) { n.disabled = false; var t = hop.querySelector('.pe-duyet-tb'); if (t) t.textContent = er.message; });
+    });
+    veDuyet();
+  }
   window.PE_SOAN = { chuRaTd: chuRaTd, chuRaKt: chuRaKt, tdRaChu: tdRaChu, ktRaChu: ktRaChu, kiem: kiem };
   ve(TAT_CA[0] || {});
 })();
