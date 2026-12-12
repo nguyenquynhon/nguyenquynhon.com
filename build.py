@@ -3062,6 +3062,105 @@ GDS_LOI = (f'<section class="muc" style="padding:clamp(24px,3vw,40px) 0"><div cl
            f'<span>{GOC_DS[1]["mo"]}</span><i>Vào Góc Dưỡng sinh →</i></span></a></div></section>')
 
 
+# ================= BẢN ĐỒ NĂNG LƯỢNG NHÂN SINH (Thầy gửi 12/12/2026, nguyên văn) =================
+# Trang giới thiệu công trình, trong Tri thức sức khỏe · Công trình nghiên cứu. Nội dung chuyên sâu (chỉ số, ma trận 9 ô) chưa đăng: "Đang biên soạn".
+# BDN_BSN: câu nhắc BSN Method™ đang chờ Thầy quyết giữ hay bỏ (hồ sơ dặn không dùng tên BSN). Thầy đồng ý giữ thì điền vào đây.
+BDN_TEN = 'ban-do-nlns.html'  # địa chỉ thật /nhan-y-dao/tri-thuc/ban-do-nang-luong-nhan-sinh/
+DUONG[BDN_TEN] = 'nhan-y-dao/tri-thuc/ban-do-nang-luong-nhan-sinh/'
+TEN_DUONG[DUONG[BDN_TEN]] = 'Bản đồ năng lượng nhân sinh'
+IVORY_TRANG |= {BDN_TEN}
+ANH_OG[BDN_TEN] = 'ban-do-nlns/bia-720.jpg'
+BDN_BSN = ''
+BDN_DAN = ['Mỗi người sinh ra đều có một hành trình riêng. Nhưng liệu chúng ta đã thực sự hiểu mình, hiểu những khuynh hướng bên trong và biết cách chăm sóc bản thân phù hợp chưa?',
+           'Trong quá trình học tập, nghiên cứu và thực hành chăm sóc sức khỏe, tôi luôn quan tâm đến một câu hỏi: Vì sao cùng sống trong một môi trường, cùng trải qua những áp lực tương tự nhưng mỗi người lại có những phản ứng, cảm xúc và cách biểu hiện sức khỏe rất khác nhau?',
+           'Có người thường xuyên sống trong căng thẳng, có người dễ lo âu, có người luôn ôm đồm trách nhiệm, cũng có người thích tĩnh lặng và hướng nội.',
+           'Từ những quan sát đó, tôi bắt đầu tìm hiểu sâu hơn về mối liên hệ giữa con người, ngày tháng năm sinh, họ tên, các khuynh hướng tâm lý và cách mỗi người chăm sóc sức khỏe của mình.',
+           'Bản đồ Năng lượng Nhân sinh là công trình nghiên cứu và tổng hợp đang được tôi tiếp tục hoàn thiện' + (', ' + BDN_BSN if BDN_BSN else '') + '.']
+BDN_BON = [('la-ban', 'Số học', 'Khám phá các chỉ số hình thành từ ngày sinh và họ tên, giúp mỗi người có thêm góc nhìn về khuynh hướng cá nhân.'),
+           ('am-duong', 'Ngũ hành', 'Sử dụng học thuyết Âm dương – Ngũ hành để tìm hiểu những nguyên lý cân bằng và vận hành của sự sống.'),
+           ('thien', 'Hệ thống luân xa', 'Một góc nhìn về các trung tâm năng lượng trong truyền thống Yoga và phương Đông.'),
+           ('tim', 'Tạng phủ Y học cổ truyền', 'Tìm hiểu mối liên hệ giữa thân thể, khí huyết, cảm xúc và những nguyên lý chăm sóc sức khỏe theo YHCT.')]
+BDN_DAU_VAO = ['Trong hệ thống nghiên cứu này, ngày tháng năm sinh và họ tên được sử dụng như những dữ liệu đầu vào để xây dựng bản đồ cá nhân.',
+               'Từ ngày sinh, chúng ta có thể tính toán chỉ số Đường đời và xây dựng ma trận 9 ô năng lượng.',
+               'Từ họ tên, thông qua bảng quy đổi chữ cái Pythagoras, có thể tìm hiểu ba chỉ số: Linh hồn, Nhân cách và Định mệnh.',
+               'Mỗi chỉ số mang một ý nghĩa diễn giải riêng:']
+BDN_CHI_SO = [('Đường đời', 'Góc nhìn về khuynh hướng và hành trình phát triển cá nhân.'),
+              ('Linh hồn', 'Khám phá những mong muốn, nhu cầu và thế giới cảm xúc bên trong.'),
+              ('Nhân cách', 'Quan sát cách mỗi người thể hiện bản thân và phản ứng với môi trường.'),
+              ('Định mệnh', 'Chiêm nghiệm về định hướng, khả năng phát triển và những giá trị muốn xây dựng trong cuộc đời.')]
+BDN_CHI_SO_KET = 'Khi đặt những chỉ số này cạnh nhau, chúng ta có một bản đồ tham chiếu để nhìn nhận bản thân từ nhiều góc độ thay vì chỉ dựa vào một con số đơn lẻ.'
+BDN_CS_MO = ['Điều tôi quan tâm trong công trình này không chỉ là giải nghĩa các con số, mà còn là tìm cách đưa những nhận thức ấy trở về đời sống thực tế.',
+             'Thông qua lăng kính Thân – Tâm – Trí, mỗi người có thể tự đặt ra những câu hỏi:']
+BDN_HOI = ['Tôi thường phản ứng như thế nào khi gặp áp lực?', 'Những cảm xúc nào thường xuyên lặp lại trong cuộc sống?',
+           'Tôi có đang duy trì những thói quen sinh hoạt phù hợp không?', 'Tôi cần quan tâm hơn đến chế độ ăn uống, vận động, nghỉ ngơi hay đời sống tinh thần?',
+           'Tôi có đang dành đủ thời gian để lắng nghe và chăm sóc chính mình?']
+BDN_CS_KET = ['Từ đó, bản đồ hướng người thực hành đến những lựa chọn chăm sóc bản thân phù hợp hơn: ăn uống cân bằng, vận động điều độ, thực hành hơi thở, Yoga, thiền tập và nuôi dưỡng đời sống tinh thần.',
+              'Tôi mong muốn mỗi người khi tiếp cận công trình này không chỉ dừng lại ở việc biết mình mang con số nào, mà quan trọng hơn là hiểu thêm về bản thân và biết sống có ý thức hơn mỗi ngày.']
+BDN_KHONG = ['Tôi muốn nhấn mạnh rằng Bản đồ Năng lượng Nhân sinh không nhằm dự đoán tương lai hay đóng khung một con người trong những con số.',
+             'Các mối liên hệ giữa chỉ số số học, Ngũ hành, luân xa, tạng phủ và sức khỏe trong công trình là hệ thống diễn giải đang được nghiên cứu, không phải những mối quan hệ nhân quả đã được khoa học y học xác lập.',
+             'Bản đồ không thể xác định cơ quan nào đang mắc bệnh, không thay thế việc thăm khám, chẩn đoán và điều trị y khoa.',
+             'Mỗi người vẫn cần được nhìn nhận qua thể trạng thực tế, tiền sử sức khỏe, môi trường sống và nhiều yếu tố khác.']
+BDN_KHONG_CHOT = 'Con số không quyết định cuộc đời bạn. Điều quan trọng là cách bạn hiểu mình và lựa chọn sống như thế nào.'
+BDN_HANH = ['Bản đồ Năng lượng Nhân sinh là một công trình dài hạn, được tổng hợp từ quá trình học tập, nghiên cứu và thực hành của Nguyễn Quý Nhơn trong các lĩnh vực Số học, Y học cổ truyền, Yoga trị liệu, Naturopathy, Ayurveda và thiền tập.',
+            'Hiện nay, công trình đang tiếp tục được chuẩn hóa về hệ thống chỉ số, nguyên lý diễn giải, bản đồ liên kết và phương pháp ứng dụng thực tế.',
+            'Những nội dung chuyên sâu sẽ được giới thiệu thông qua tài liệu sách, cẩm nang thực hành và các chương trình đào tạo riêng.',
+            'Đây sẽ là hành trình dành cho những ai mong muốn tìm hiểu sâu hơn về bản thân, khám phá những góc nhìn mới và chủ động xây dựng một đời sống cân bằng.']
+BDN_SAP = ['Hệ thống chỉ số', 'Ma trận 9 ô năng lượng', 'Nguyên lý diễn giải', 'Bản đồ liên kết Số học – Ngũ hành – Luân xa – Tạng phủ', 'Phương pháp ứng dụng thực tế']
+_BDN_ANH = {'anh': 'ban-do-nlns/bia', 'alt': 'Góc bàn học tre bên cửa sổ, đèn lồng, sách mở và ấm trà'}
+
+ban_do_nlns = f'''
+<article class="muc ghm-bai bdn"><div class="khung tt-doc">
+  <header class="ghm-dau hien-dan">
+    <p class="so-muc"><b>·</b><i></i><a href="tinh-thuc/thu-vien.html">Tri thức sức khỏe</a> · <a href="tinh-thuc/thu-vien.html#nghien-cuu">Công trình nghiên cứu</a></p>
+    <h1 class="ghm-ten">Bản đồ năng lượng nhân sinh</h1>
+    <p class="nghieng">Giải mã bản đồ sức khỏe toàn diện – Từ con số đến sự thấu hiểu chính mình</p>
+    <p class="ghm-nhan"><span class="nhan tam-linh">Góc nhìn văn hóa · tâm linh</span><span>Đang hoàn thiện</span><span>Mô hình tổng hợp riêng</span></p>
+  </header>
+  <figure class="ghm-hinh"><picture><source type="image/webp" srcset="assets/img/ban-do-nlns/bia-480.webp 480w, assets/img/ban-do-nlns/bia-960.webp 756w" sizes="(min-width:760px) 688px, 92vw"><img src="assets/img/ban-do-nlns/bia-720.jpg" alt="{_BDN_ANH['alt']}" width="756" height="567" decoding="async"></picture></figure>
+  <div class="ghm-than">
+    <p class="ghm-dan">{BDN_DAN[0]}</p>
+    {doc_them(''.join(f'<p>{p}</p>' for p in BDN_DAN[1:]), 'Đọc tiếp')}
+
+    <section aria-labelledby="bdn-bon"><h2 id="bdn-bon">Bốn hệ thống tham chiếu</h2>
+      <p>Công trình tiếp cận con người qua sự kết hợp của bốn hệ thống tham chiếu:</p>
+      <ul class="bdn-o">{''.join(f'<li>{bt(ic, "bt")}<b>{t}</b><span>{m}</span></li>' for ic, t, m in BDN_BON)}</ul>
+    </section>
+
+    <section aria-labelledby="bdn-ten"><h2 id="bdn-ten">Họ tên và ngày tháng năm sinh nói lên điều gì?</h2>
+      <p>{BDN_DAU_VAO[0]}</p>
+      {doc_them(''.join(f'<p>{p}</p>' for p in BDN_DAU_VAO[1:3]), 'Đọc tiếp')}
+      <p>{BDN_DAU_VAO[3]}</p>
+      <ul class="bdn-o bdn-o--chi-so">{''.join(f'<li><b>{t}</b><span>{m}</span></li>' for t, m in BDN_CHI_SO)}</ul>
+      <p>{BDN_CHI_SO_KET}</p>
+    </section>
+
+    <section aria-labelledby="bdn-cs"><h2 id="bdn-cs">Từ hiểu mình đến biết chăm sóc sức khỏe</h2>
+      <p>{BDN_CS_MO[0]}</p>
+      {doc_them(f'<p>{BDN_CS_MO[1]}</p><ul>' + ''.join(f'<li>{x}</li>' for x in BDN_HOI) + '</ul>' + ''.join(f'<p>{p}</p>' for p in BDN_CS_KET), 'Đọc tiếp')}
+    </section>
+
+    <section class="ghm-th bdn-khong" id="khong-phai-dinh-menh" aria-labelledby="bdn-khong"><h2 id="bdn-khong">Đây không phải là một công cụ định mệnh</h2>
+      {''.join(f'<p>{p}</p>' for p in BDN_KHONG)}
+    </section>
+    <blockquote class="ghm-chot"><p>{BDN_KHONG_CHOT}</p></blockquote>
+
+    <section aria-labelledby="bdn-hanh"><h2 id="bdn-hanh">Hành trình nghiên cứu và thực hành</h2>
+      <p>{BDN_HANH[0]}</p>
+      {doc_them(''.join(f'<p>{p}</p>' for p in BDN_HANH[1:]), 'Đọc tiếp')}
+      <div class="bdn-sap"><b>Nội dung chuyên sâu</b><ul>{''.join(f'<li>{x} <span class="nhan-bs">Đang biên soạn</span></li>' for x in BDN_SAP)}</ul></div>
+    </section>
+
+    <p class="bdn-khau">Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</p>
+    <p class="giua nghieng">Bản đồ Năng lượng Nhân sinh – Một hành trình khám phá con người, bắt đầu từ sự thấu hiểu chính mình.</p>
+    <p class="bdn-ky">Biên soạn và nghiên cứu: Nguyễn Quý Nhơn<br>Đức Nghiêm Trí – Sức khỏe Tỉnh thức Việt</p>
+  </div>
+  <p class="giua nho ghm-ve"><a href="tinh-thuc/thu-vien.html">← Tri thức sức khỏe</a></p>
+</div></article>
+'''
+dang('Sức khỏe', '2026-12-12', 'Bản đồ năng lượng nhân sinh', 'Từ con số đến sự thấu hiểu chính mình. Công trình nghiên cứu đang hoàn thiện, góc nhìn văn hóa · tâm linh.',
+     BDN_TEN, 'ban-do-nlns/bia-480.webp', 'ban-do-nlns/bia-720.jpg')
+
+
 # ---------- 04 Thư viện tỉnh thức ----------
 GOC_TV = [('hieu-minh', 'Góc hiểu mình', ['Cơ thể', 'Tâm trí', 'Cảm xúc', 'Thói quen', 'Lối sống']),
           ('duong-sinh', 'Góc dưỡng sinh', ['Yoga trị liệu', 'Vận động', 'Hơi thở', 'Tự chăm sóc', 'Dưỡng sinh']),
@@ -3072,7 +3171,8 @@ GOC_TV = [('hieu-minh', 'Góc hiểu mình', ['Cơ thể', 'Tâm trí', 'Cảm x
 # Bài trong thư viện: (tiêu đề, góc, loại, link, mô tả). Thêm bài mới: thêm một dòng vào đây.
 BAI_TV = [('Đồng hồ sinh học cơ thể: hiểu giờ hoạt động tạng phủ', 'yhct', 'Bài viết', 'y-dao/dong-ho-sinh-hoc.html', '12 khung giờ theo Tý Ngọ lưu chú và cách dưỡng sinh thuận nhịp ngày đêm.'),
           ('Thở 4–6: một phút trở về với chính mình', 'thien-tap', 'Bài viết', 'bai-viet/tho-4-6.html', 'Một cách thở đơn giản ai cũng làm được, ở bất cứ đâu, để thân và tâm dịu lại.'),
-          ('Âm dương Yoga trị liệu ứng dụng', 'doc', 'Sách', 'hv-sach.html#sach', 'Tư duy âm dương của Y học cổ truyền gặp thực hành Yoga trị liệu.')] + [(b['ten'], 'hieu-minh', b['cd'], b['khoa'], b['than'][0]) for b in GHM_BAI] + [(b['ten'], 'duong-sinh', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-duong-sinh']] + [(b['ten'], 'yhct', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-yhct']] + [(b['ten'], 'thien-tap', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-thien-tap']] + [(b['ten'], 'doc', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-doc']]
+          ('Âm dương Yoga trị liệu ứng dụng', 'doc', 'Sách', 'hv-sach.html#sach', 'Tư duy âm dương của Y học cổ truyền gặp thực hành Yoga trị liệu.'),
+          ('Bản đồ năng lượng nhân sinh', 'nghien-cuu', 'Công trình nghiên cứu', BDN_TEN, 'Từ con số đến sự thấu hiểu chính mình. Đang hoàn thiện.')] + [(b['ten'], 'hieu-minh', b['cd'], b['khoa'], b['than'][0]) for b in GHM_BAI] + [(b['ten'], 'duong-sinh', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-duong-sinh']] + [(b['ten'], 'yhct', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-yhct']] + [(b['ten'], 'thien-tap', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-thien-tap']] + [(b['ten'], 'doc', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-doc']]
 TRANG_THAI = ['Đã chuẩn hóa', 'Đang nghiên cứu', 'Đang hoàn thiện', 'Chờ xác nhận']
 TEN_GOC = {k: t for k, t, _ in GOC_TV}
 
@@ -3096,6 +3196,7 @@ thu_vien = f'''
   <h2 class="chu-vua" style="font-size:clamp(28px,3vw,40px)">Bản đồ năng lượng nhân sinh</h2>
   <p><span class="tt-trang-thai">Đang hoàn thiện</span></p>
   <p class="mo">Mô hình tổng hợp riêng của Quý Nhơn, đang được hệ thống hóa về cơ sở lý luận, thuật ngữ và cách ứng dụng. Đây chưa phải một hệ thống khoa học đã được xác nhận.</p>
+  <p><a class="nut" href="../ban-do-nlns.html">Đọc giới thiệu công trình →</a></p>
   <div class="tt-an-toan"><b>Cách đọc nhãn trong thư viện</b><p>Mỗi tài liệu được ghi rõ là <i>kiến thức truyền thống</i>, <i>nghiên cứu khoa học hiện đại</i>, <i>mô hình tổng hợp riêng</i> hay <i>giả thuyết đang nghiên cứu</i>, cùng trạng thái: {' · '.join(TRANG_THAI)}.</p></div>
 </div></section>
 {buoc_tiep('05')}
@@ -3430,7 +3531,7 @@ NYD_GT = {
                     'Điều truyền thống nói gì, bằng chứng hiện có nói gì, chỗ nào còn chưa rõ.',
                     'Ghi chép kinh nghiệm thực hành, phân biệt rõ với bằng chứng khoa học.',
                     'Sách Âm dương Yoga trị liệu ứng dụng, giáo trình các khóa và tài liệu tham khảo.',
-                    'Bản đồ năng lượng nhân sinh. <span class="nhan">Đang hoàn thiện</span>']),
+                    '<a href="../ban-do-nlns.html">Bản đồ năng lượng nhân sinh</a>. <span class="nhan">Đang hoàn thiện</span>']),
 }
 MUOI_NT = [('Trung thực', 'Tôi nói đúng điều mình biết, nói rõ điều mình chưa biết, trong cả tư vấn lẫn thực hành.'),
            ('Tôn trọng', 'Người được chăm sóc là một con người trọn vẹn, không phải một ca bệnh hay một vùng đau.'),
@@ -6989,6 +7090,7 @@ PAGES = [
     (HT_TEN, 'Hơi thở tỉnh thức · Thở chánh niệm 1 phút · Đức Nghiêm Trí', 'Hơi thở tỉnh thức: ba bước Nhận biết, Quan sát, Hiện diện, bài thực hành 1–3 phút, lưu ý an toàn và cùng thở 1 phút.', hoi_tho_trang, ''),
     (YN_TEN, 'Giải mã hoa hướng dương · Đức Nghiêm Trí', 'Vì sao Đức Nghiêm Trí chọn hoa hướng dương vàng: hướng về ánh sáng, vươn lên từ sự sống, lan tỏa điều lành. Ba tầng ý nghĩa và lời nhắc mỗi ngày.', y_nghia_logo, ''),
     (DH_TEN, DH_TIEU_DE + ' · Đức Nghiêm Trí', 'Đồng hồ sinh học tạng phủ theo Tý Ngọ lưu chú của Y học cổ truyền: 12 khung giờ, vì sao giấc ngủ ban đêm quan trọng, sáu nguyên tắc dưỡng sinh và lịch sinh hoạt một ngày.', dong_ho_trang, '../'),
+    (BDN_TEN, 'Bản đồ năng lượng nhân sinh · Công trình nghiên cứu · Đức Nghiêm Trí', 'Bản đồ năng lượng nhân sinh của Nguyễn Quý Nhơn: kết hợp Số học, Ngũ hành, luân xa và tạng phủ YHCT để hiểu mình và biết chăm sóc. Không phải công cụ định mệnh, không thay thế y khoa.', ban_do_nlns, ''),
     (GM_TEN, 'Đức Nghiêm Trí · Đức – Nghiêm – Trí · Sức khỏe tỉnh thức Việt', 'Ý nghĩa pháp danh Đức Nghiêm Trí: Đức là gốc con người, Nghiêm là kỷ luật thanh tịnh, Trí là trí tuệ. Ba giá trị cần thực hành mỗi ngày.', giai_ma, ''),
     ('index.html', 'Đức Nghiêm Trí · Sức khỏe tỉnh thức Việt', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí): hơn 7 năm thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', home, ''),
     ('hv-tam.html', 'Thư mục tạm · Học viện · Đức Nghiêm Trí', 'Các chương trình khác của Học viện đang chờ xem xét.', hv_tam, ''),
