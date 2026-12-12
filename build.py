@@ -734,7 +734,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
     <p class="chan2__cau">Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</p>
     <div class="chan2__luoi">
       <div class="chan2__ten">
-        <b><img src="{goc}assets/logo-tre-96.png" alt="" width="34" height="34">Đức Nghiêm Trí</b>
+        <b><picture class="chan2__an"><source srcset="{goc}assets/an-trien-120.webp 1x, {goc}assets/an-trien-240.webp 2x" type="image/webp"><img src="{goc}assets/an-trien-120.png" srcset="{goc}assets/an-trien-240.png 2x" alt="Ấn triện 德嚴智 Đức Nghiêm Trí" width="62" height="120" loading="lazy"></picture>Đức Nghiêm Trí</b>
         <small>Sức khỏe Tỉnh thức Việt · Nguyễn Quý Nhơn</small>
       </div>
       <div>
