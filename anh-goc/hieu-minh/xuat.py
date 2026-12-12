@@ -10,7 +10,8 @@ BO = {'goc-hieu-minh': ['san-tap-05', 'san-tap-03', 'cong-tre-02', 'san-tap-06',
       'goc-yhct': ['ban-hoc-01', 'cong-tre-02', 'san-tap-03', 'ban-hoc-05', 'thao-duoc-01', 'cong-tre-06', 'ban-hoc-07', 'thao-duoc-anh-chup-01',
                    'san-tap-04', 'ban-hoc-08', 'ban-hoc-09', 'san-tap-05', 'thao-duoc-02', 'ban-hoc-10', 'cong-tre-01'],
       'goc-thien-tap': ['san-tap-05', 'san-tap-06', 'san-tap-01', 'ban-hoc-03', 'san-tap-02', 'san-tap-08', 'san-tap-07', 'san-tap-03',
-                        'cong-tre-03', 'cong-tre-04', 'cong-tre-05', 'ban-hoc-06']}
+                        'cong-tre-03', 'cong-tre-04', 'cong-tre-05', 'ban-hoc-06'],
+      'goc-doc': ['ban-hoc-02', 'ban-hoc-04', 'cong-tre-07', 'ban-hoc-08', 'thao-duoc-03', 'san-tap-02', 'san-tap-06', 'thao-duoc-04', 'cong-tre-01']}
 for goc, NGUON in BO.items():
   RA = pathlib.Path('site/assets/img') / goc
   RA.mkdir(parents=True, exist_ok=True)
