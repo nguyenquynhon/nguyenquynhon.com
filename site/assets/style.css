@@ -3740,3 +3740,6 @@ a.th-the:hover{border-color:rgba(225,182,91,.75);transform:translateY(-2px)}
 .bdn-pt li{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px dashed var(--soi-vang);border-radius:12px}
 .bdn-pt b{line-height:1.4;font-family:var(--serif);font-size:clamp(18px,1.5vw,21px);color:var(--vang-2)}
 .bdn-pt span:not(.nhan-bs){color:var(--mo);font-size:15.5px;line-height:1.6}
+/* Tranh "Mới trong Không gian" (Thầy 12/12/2026): tranh dọc, khung hẹp để không chiếm cả màn hình */
+.kgh-tranh{padding:clamp(34px,5vw,64px) 16px}
+.kgh-tranh .bia-tranh__khung{max-width:640px}

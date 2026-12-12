@@ -7514,6 +7514,29 @@ def kg_the_moi(ds, goc=''):
         f'<a class="kgh-moi__o hien-dan" href="{goc}{h}"><small>{_KG_CONG_TEN[c]}</small><b>{t}</b><span>{m}</span></a>' for _, c, t, m, h in ds) + '</div>'
 
 
+# Tranh "Mới trong Không gian" (Thầy gửi 12/12/2026, ảnh gốc + mã làm sạch ở anh-goc/bia/moi-khong-gian/).
+# Ba bản tranh cho ba trang, cùng ba mục mới; ba cánh cửa trên tranh là nút bấm. Mục nào mới hơn ba mục trong tranh
+# (thêm vào KG_MOI sau này) tự hiện thành thẻ chữ ngay trên tranh, nên tranh không cần vẽ lại mỗi lần có bài.
+KG_MOI_TRANH = ('tinh-thuc/triet-ly.html#tinh-than-duc-nghiem-tri', _GHM, 'tinh-thuc/den-minh-tam.html')
+KG_TRANH = {  # bản: (ảnh, rộng, cao, [ba cửa (trái%, trên%, rộng%, cao%)], nút thêm hoặc None)
+    'tong': ('moi-kg-nui-suong', 1194, 1317, [(10.9, 30.4, 23.5, 42.5), (39.4, 30.4, 22.6, 42.5), (68.7, 30.4, 23.5, 42.5)],
+             ('hanh-trinh-tt.html', 'Khám phá ngay: Hành trình tỉnh thức', 36.9, 85.8, 29.3, 6.1)),
+    'ht': ('moi-kg-an-do', 1199, 1312, [(5, 31.2, 30, 49.5), (36.7, 31.2, 30, 49.5), (70, 31.2, 28.4, 49.5)], None),
+    'vn': ('moi-kg-vuon-tre', 1218, 1292, [(3.3, 24.8, 30.4, 53.4), (34.9, 24.8, 30.4, 53.4), (66.5, 24.8, 28.7, 53.4)], None),
+}
+
+
+def kg_moi_tranh(ban, ma):
+    anh, w, h, cua, nut = KG_TRANH[ban]
+    ten = {x[4]: x for x in KG_MOI}
+    vung = [(hr, f'{_KG_CONG_TEN[ten[hr][1]]}: {ten[hr][2]}', *o) for hr, o in zip(KG_MOI_TRANH, cua)] + ([nut] if nut else [])
+    moc = max(ten[hr][0] for hr in KG_MOI_TRANH)
+    moi_hon = [x for x in sorted(KG_MOI, key=lambda x: x[0], reverse=True) if x[4] not in KG_MOI_TRANH and x[0] > moc][:3]
+    alt = 'Mới trong Không gian: ba cánh cửa gỗ mở vào Tinh thần Đức Nghiêm Trí, Góc Hiểu mình và Thắp đèn Minh Tâm'
+    return ((f'<div class="khung">{kg_the_moi(moi_hon)}</div>' if moi_hon else '')
+            + bia_tranh(anh, alt, 'Mới trong Không gian', vung, w=w, h=h, the='h2', ma=ma, lop='kgh-tranh', ca_tranh=True))
+
+
 def kg_duong(ds, goc='', so_dau=1):
     """Con đường các nhóm (dọc, đánh số chặng), mỗi chặng: tên + một dòng + vài chủ đề + Bước vào. Không xếp thành lưới thẻ ngang hàng (Thầy 12/12/2026)."""
     o = ''
@@ -7590,10 +7613,7 @@ tinh_thuc = f'''
   <p class="kgh-dung__hoi hien-dan">Hôm nay tôi có thật sự lắng nghe mình?</p>
   <div class="nhom-nut hien-dan" style="justify-content:center"><a class="nut" href="#" data-mo-tho>1 phút tĩnh tâm</a></div>
 </div></section>
-<section class="muc kgh-moi-muc"><div class="khung">
-  <p class="so-muc hien-dan kgh-giua"><b>·</b><i></i>Mới trong Không gian</p>
-  {kg_the_moi(kg_moi())}
-</div></section>
+<div class="kgh-moi-muc">{kg_moi_tranh('tong', 'moi-trong-khong-gian')}</div>
 {_KG_THUC_HANH}
 <p class="giua nho cong-trang__tam"><a href="kg-tam.html">Thư mục tạm →</a></p>
 '''
@@ -7612,9 +7632,8 @@ hanh_trinh_tt = f'''
 <section class="muc dai-phu"><div class="khung">
   <p class="so-muc hien-dan kgh-giua"><b>·</b><i></i>Bài tiêu biểu</p>
   <div class="kgh-moi">{''.join(f'<a class="kgh-moi__o hien-dan" href="{h}"><b>{t}</b><span>{m}</span></a>' for h, t, m in KG_HT_TIEU_BIEU)}</div>
-  <p class="so-muc hien-dan kgh-giua" style="margin-top:clamp(34px,4vw,50px)"><b>·</b><i></i>Mới cập nhật</p>
-  {kg_the_moi(kg_moi(3, 'ht'))}
 </div></section>
+{kg_moi_tranh('ht', 'moi-cap-nhat')}
 <section class="muc kgh-sang"><div class="khung kgh-hep giua">
   <p class="hien-dan">Hiểu con đường rồi, mời bạn quay về quan sát chính mình.</p>
   <div class="nhom-nut hien-dan" style="justify-content:center"><a class="nut" href="ve-nha.html">Về nhà – Hiểu mình →</a><a class="nut vien" href="phap-lanh.html">Sang Thực hành</a></div>
@@ -7646,6 +7665,7 @@ ve_nha = f'''
   <div class="kgh-moi">{''.join(f'<a class="kgh-moi__o hien-dan" href="{_GHM}{h}"><small>Góc Hiểu mình</small><b>{t}</b></a>' for t, h in (KG_VN[0]['doc'][0], KG_VN[2]['doc'][0], KG_VN[3]['doc'][0]))}</div>
   <p class="kgh-phu hien-dan"><a href="{_GHM}">Đọc cả mười lăm bài ở Góc Hiểu mình →</a></p>
 </div></section>
+{kg_moi_tranh('vn', 'moi-trong-khong-gian')}
 <section class="muc dai-phu" id="mot-phut"><div class="khung" style="max-width:760px">
   {tieu_muc('·', 'Một phút tĩnh tâm', 'Thở cùng tôi', lop='chu-vua', sen=False)}
   {khung_le(vong_tho())}
