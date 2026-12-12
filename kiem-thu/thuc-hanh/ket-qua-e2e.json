@@ -1,0 +1,137 @@
+{
+ "chay_luc": "2026-12-12T14:50:44.167Z",
+ "ket_qua": [
+  {
+   "so": "1a",
+   "ten": "Khách làm Tự đánh giá (trước thực hành)",
+   "ket_qua": "PASS",
+   "bang_chung": "kết quả “Đã có nền, cần đều đặn hơn”, đã lưu 1 bản ghi assessment chủ sở hữu guest"
+  },
+  {
+   "so": "1b",
+   "ten": "Khách dùng Đồng hồ 3 phút (bắt đầu, tạm dừng, tiếp tục, hoàn thành)",
+   "ket_qua": "PASS",
+   "bang_chung": "phiên ghi actual_sec=180, completed=true; tạm dừng giữ nguyên 02:00"
+  },
+  {
+   "so": "1c",
+   "ten": "Khách ghi nhật ký từ buổi đồng hồ",
+   "ket_qua": "PASS",
+   "bang_chung": "nhật ký có session_id, trước/sau, năng lượng 4/5"
+  },
+  {
+   "so": "1d",
+   "ten": "Khách làm Kiến thức (trắc nghiệm, đúng/sai, tình huống, ghép cặp)",
+   "ket_qua": "PASS",
+   "bang_chung": "Bạn hiểu đúng 5/5 câu. Mục tiêu là hiểu đúng, không phải điểm số."
+  },
+  {
+   "so": "1e",
+   "ten": "Khách tham gia Thử thách 7 ngày, xong ngày 1 và 2",
+   "ket_qua": "PASS",
+   "bang_chung": "2/7 ngày, ngày 4–7 khóa, ngày 3 mở"
+  },
+  {
+   "so": "2",
+   "ten": "Dữ liệu còn sau khi đóng và mở lại trình duyệt",
+   "ket_qua": "PASS",
+   "bang_chung": "5 bản ghi giữ nguyên; tiến trình 1 ngày · 3 phút · 1 buổi (đúng dữ liệu thật); thử thách 2/7"
+  },
+  {
+   "so": "6a",
+   "ten": "Xuất toàn bộ (JSON) và nhật ký (CSV)",
+   "ket_qua": "PASS",
+   "bang_chung": "JSON 5 bản ghi; CSV 1 dòng nhật ký + tiêu đề"
+  },
+  {
+   "so": "6b",
+   "ten": "Xóa toàn bộ trên máy rồi phục hồi từ file, phục hồi lần 2 không tạo trùng",
+   "ket_qua": "PASS",
+   "bang_chung": "xóa → 0; phục hồi → thêm 5; phục hồi lần 2 → giữ nguyên 5 (không trùng); file lạ bị từ chối"
+  },
+  {
+   "so": "7b",
+   "ten": "File phục hồi chứa mã độc (XSS) không chạy được trên trang",
+   "ket_qua": "PASS",
+   "bang_chung": "nạp bản ghi có <img onerror> ở mọi ô, mở Nhật ký, Tiến trình, Thử thách: không chạy, không chèn thẻ"
+  },
+  {
+   "so": "10a",
+   "ten": "Web hiện tại (máy chủ chưa bật): Tài khoản ghi rõ “chưa mở”, không giả vờ đăng ký",
+   "ket_qua": "PASS",
+   "bang_chung": "“Tài khoản thành viên đang được chuẩn bị, chưa mở.” — không có ô đăng ký"
+  },
+  {
+   "so": "10b",
+   "ten": "Nhắc nhở: lưu cài đặt + file lịch .ics đúng chuẩn, mặc định tắt",
+   "ket_qua": "PASS",
+   "bang_chung": "mặc định tắt; lưu T2, T4 lúc 06:30; .ics có RRULE WEEKLY MO,WE + VALARM"
+  },
+  {
+   "so": "3",
+   "ten": "Đăng ký tài khoản chuyển đúng dữ liệu khách (xem trước, xác nhận, đối chiếu)",
+   "ket_qua": "PASS",
+   "bang_chung": "xem trước 4 bản ghi → chờ xác nhận (máy chủ 0) → “Đã chuyển và kiểm tra 4/4 bản ghi trên máy chủ.”; bản trên máy giữ lại, trạng thái synced; mã khôi phục 19 ký tự"
+  },
+  {
+   "so": "4a",
+   "ten": "Đăng nhập thiết bị 2 và kéo dữ liệu về",
+   "ket_qua": "PASS",
+   "bang_chung": "thiết bị 2 (1280px) nhận đủ 4 bản ghi, thấy nhật ký “Đi bộ quanh vườn”"
+  },
+  {
+   "so": "4b",
+   "ten": "Sửa trên thiết bị 2 → thiết bị 1 nhận bản mới",
+   "ket_qua": "PASS",
+   "bang_chung": "thiết bị 1 thấy “Sửa từ máy tính”; bản cũ lưu trong sync_logs (ghi_de)"
+  },
+  {
+   "so": "4c",
+   "ten": "Mất mạng: lưu trên máy, có mạng lại tự gửi",
+   "ket_qua": "PASS",
+   "bang_chung": "mất mạng: 1 bản ghi pending, máy chủ chưa có; có mạng lại: tự gửi, máy chủ 2 nhật ký"
+  },
+  {
+   "so": "5",
+   "ten": "Không phát sinh dữ liệu trùng (đồng bộ nhiều lần, gửi lại, phục hồi trùng)",
+   "ket_qua": "PASS",
+   "bang_chung": "sau 6 lần đồng bộ + ép gửi lại toàn bộ: máy chủ {\"practice_journals\":2,\"practice_sessions\":0,\"assessment_results\":1,\"quiz_attempts\":1,\"challenge_participants\":1}, mỗi thiết bị 5 bản ghi"
+  },
+  {
+   "so": "4d",
+   "ten": "Xóa trên thiết bị 1 → thiết bị 2 cũng mất bản ghi đó",
+   "ket_qua": "PASS",
+   "bang_chung": "thiết bị 2 không còn bản ghi; máy chủ chỉ giữ dấu xóa, nội dung đã dọn"
+  },
+  {
+   "so": "7",
+   "ten": "Bảo mật và riêng tư: người khác không đọc được dữ liệu, không có mật khẩu gốc, cookie an toàn",
+   "ket_qua": "PASS",
+   "bang_chung": "người thứ 2 xuất ra 0 bản ghi, ghi đè bị từ chối; cookie HttpOnly+Secure+SameSite=Strict, JS không đọc được; thiếu x-pe → 403; CSDL chỉ có bản băm"
+  },
+  {
+   "so": "6c",
+   "ten": "Thành viên: tải dữ liệu từ máy chủ, xóa dữ liệu máy chủ, xóa tài khoản",
+   "ket_qua": "PASS",
+   "bang_chung": "xuất máy chủ 4 bản ghi; xóa tài khoản → máy chủ 0 tài khoản, 0 nhật ký; bản trên máy vẫn còn"
+  },
+  {
+   "so": "9",
+   "ten": "Quản trị soạn bài mới PL-002 trên trang Soạn bài → file JSON → build → trang mới chạy",
+   "ket_qua": "PASS",
+   "bang_chung": "trang Soạn bài tạo PL-002.json (tắt 3 công cụ); chỉ thêm file vào noi-dung/thuc-hanh/ + build.py → trang /thuc-hanh/bai-thuc-hanh/tho-cham-mot-phut/"
+  },
+  {
+   "so": "8",
+   "ten": "Hai bài dùng chung một Practice Engine, mỗi bài chỉ hiện công cụ được bật",
+   "ket_qua": "PASS",
+   "bang_chung": "cả hai bài chỉ nạp /assets/thuc-hanh/engine.js; PL-001: 8 phần; PL-002: gioi-thieu, huong-dan, dong-ho, nhat-ky, tien-trinh; nhật ký PL-002 gắn đúng practice_id"
+  },
+  {
+   "so": "16-17",
+   "ten": "Giao diện 390px và 1280px không tràn ngang, không lỗi JS",
+   "ket_qua": "PASS",
+   "bang_chung": "8 trang × 2 khổ + 7 tab, không tràn ngang; nút đồng hồ ≥ 44px; 0 lỗi JavaScript trong toàn bộ kiểm thử"
+  }
+ ]
+}
