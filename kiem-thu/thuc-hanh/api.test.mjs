@@ -21,10 +21,13 @@ const iso = (ms = 0) => new Date(Date.UTC(2026, 11, 12, 8) + ms).toISOString();
 const rec = (o = {}) => ({ id: crypto.randomUUID(), kind: 'journal', practice_id: 'PL-001', data: { ngay: '2026-12-12', phut: 5, hoan_thanh: 'tron' }, created_at: iso(), updated_at: iso(), deleted_at: null, schema_version: 1, ...o });
 
 test('migration .sql trùng với lược đồ trong mã', () => {
-  const f = fs.readFileSync(new URL('../../migrations/thuc-hanh/0001_practice_engine.sql', import.meta.url), 'utf8');
-  assert.equal(f.split('\n').slice(1).join('\n').trim(), SCHEMA_SQL.trim());
+  // các file migration nối theo thứ tự (0001, 0002…) phải đúng bằng lược đồ trong mã (bỏ qua dòng chú thích)
+  const thuMuc = new URL('../../migrations/thuc-hanh/', import.meta.url);
+  const boChu = (x) => x.split('\n').filter(d => !d.trim().startsWith('--')).join('\n').trim();
+  const f = fs.readdirSync(thuMuc).filter(x => x.endsWith('.sql')).sort().map(x => boChu(fs.readFileSync(new URL(x, thuMuc), 'utf8'))).join('\n');
+  assert.equal(f, boChu(SCHEMA_SQL));
   for (const b of ['users', 'guest_profiles', 'practice_contents', 'practice_categories', 'practice_steps', 'practice_media', 'assessment_questions', 'assessment_results', 'quiz_questions', 'quiz_attempts',
-    'practice_challenges', 'challenge_days', 'challenge_participants', 'practice_sessions', 'practice_journals', 'progress_records', 'achievements', 'user_settings', 'sync_logs'])
+    'practice_challenges', 'challenge_days', 'challenge_participants', 'practice_sessions', 'practice_journals', 'progress_records', 'achievements', 'user_settings', 'sync_logs', 'saved_articles'])
     assert.match(SCHEMA_SQL, new RegExp(`CREATE TABLE IF NOT EXISTS ${b} \\(`), `thiếu bảng ${b}`);
 });
 
