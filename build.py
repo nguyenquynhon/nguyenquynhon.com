@@ -7929,11 +7929,25 @@ def _nnsn_duong():
     return f'<ol class="kgh-duong">{o}</ol>'
 
 
+# Tranh "Năm nhóm suy ngẫm · Soi lại bước chân mình" (Thầy gửi 12/12/2026): 5 ô tròn là nút vào 5 nhóm, ô giữa vào chuyên mục. Gốc anh-goc/bia/nam-nhom-suy-ngam-goc-thay-gui.png.
+NNSN_O = [(0, 37.3, 18.5, 25.2, 18.1), (1, 66.7, 30.8, 24.6, 21.4), (2, 59.6, 55.8, 24.6, 22.8), (3, 15.4, 56.5, 25.4, 21.7), (4, 8.8, 30.4, 25, 22.1)]
+NNSN_ALT_TRANH = ('Tranh Năm nhóm suy ngẫm, Soi lại bước chân mình: năm ô tròn quanh vòng sáng giữa rừng tre: Minh tâm (ngọn đèn dầu), Đạo sống (hoa sen), '
+                  'Văn hóa phương Đông (mái ngói và chuông gió), Thiền trong đời sống (người ngồi thiền ngược sáng đón bình minh), Suy ngẫm nhân sinh (chồng đá và chồi non)')
+
+
+def nnsn_tranh(goc='', tam='nnsn.html', ma='h2-nnsn-tranh'):
+    vung = [(goc + _nnsn_khoa(NNSN[i]), NNSN[i]['ten'], x, y, w, h) for i, x, y, w, h in NNSN_O] + [(goc + tam, 'Năm nhóm suy ngẫm', 35, 38, 30, 25)]
+    return bia_tranh('nam-nhom-suy-ngam', NNSN_ALT_TRANH, 'Năm nhóm suy ngẫm · Soi lại bước chân mình', vung=vung, goc=goc, w=1140, h=1380, the='h2', ma=ma,
+                     lop='nnsn-tranh', ca_tranh=True, them='<p class="bia-tranh__nhan">Chạm từng ô tròn để bước vào nhóm</p>')
+
+
 nnsn_trang = f'''{chuong_dau('·', 'Đèn Minh Tâm', 'Năm nhóm suy ngẫm', 'Đức Nghiêm Trí · Đèn Minh Tâm', NNSN_DAN)}
 <section class="muc kgh-gioi"><div class="khung kgh-hep">
   <p class="nnsn-nhan hien-dan"><span class="nhan tam-linh">Góc nhìn văn hóa · tâm linh</span></p>
   <p class="nnsn-tinh-than hien-dan">{NNSN_TINH_THAN}</p>
-  {so_do_vong('Năm nhóm suy ngẫm', [(_nnsn_khoa(n), n['bt'], n['ten'], f'{n["ten"]}: {n["thong_diep"]}') for n in NNSN], nhan='Chạm từng ô để bước vào nhóm')}
+</div></section>
+{nnsn_tranh(tam='#phan-biet')}
+<section class="muc" style="padding-top:clamp(20px,3vw,40px)"><div class="khung kgh-hep">
   {_nnsn_duong()}
 </div></section>
 <section class="muc dai-phu" id="phan-biet"><div class="khung kgh-hep">
@@ -7960,8 +7974,10 @@ nnsn_trang = f'''{chuong_dau('·', 'Đèn Minh Tâm', 'Năm nhóm suy ngẫm', '
 _i0 = den_minh_tam_trang.index('<section class="muc" style="padding-top:clamp(50px,7vw,90px)"><div class="khung">')
 _i1 = den_minh_tam_trang.index('</section>', _i0) + len('</section>')
 den_minh_tam_trang = den_minh_tam_trang[:_i0] + f'''<section class="muc" style="padding-top:clamp(50px,7vw,90px)" id="nam-nhom-suy-ngam"><div class="khung">
-  {tieu_muc('·', 'Năm nhóm suy ngẫm', 'Soi lại bước chân mình', NNSN_DAN, lop='chu-vua', sen=False)}
-  {so_do_vong('Năm nhóm suy ngẫm', [('../' + _nnsn_khoa(n), n['bt'], n['ten'], f'{n["ten"]}: {n["thong_diep"]}') for n in NNSN], goc='../', nhan='Chạm từng ô để bước vào nhóm')}
+  <p class="nnsn-tinh-than hien-dan">{NNSN_DAN}</p>
+</div>
+{nnsn_tranh('../', ma='h2-nnsn-dmt')}
+<div class="khung">
   <div class="nhom-nut hien-dan" style="justify-content:center;margin-top:18px"><a class="nut" href="../nnsn.html">Vào Năm nhóm suy ngẫm →</a></div>
 </div></section>''' + den_minh_tam_trang[_i1:]
 KG_HT[4]['cd'].insert(1, ('Năm nhóm suy ngẫm', 'nnsn.html'))
