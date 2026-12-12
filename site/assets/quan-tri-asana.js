@@ -122,7 +122,7 @@
         h('div', {}, h('h2', {}, '84 Asana Yoga'), h('p', { class: 'mo' },
           `Nháp ${dem.draft} · Chờ thẩm định ${dem.pending_review} · Đã xác minh ${dem.verified} · Công khai ${dem.published}`)),
         h('span', { class: 'qt__nut' },
-          h('a', { class: 'nut vien', href: '/phap-lanh/84-asana-yoga/', target: '_blank' }, 'Xem thư viện ↗'),
+          h('a', { class: 'nut vien', href: '/thuc-hanh/84-asana-yoga/', target: '_blank' }, 'Xem thư viện ↗'),
           h('a', { class: 'nut', href: API + 'xuat', download: '' }, 'Xuất JSON'))),
       h('p', { class: 'asq__goi' }, 'Sửa ở đây được lưu trong kho quản trị. Trang công khai chỉ thay đổi khi file "Xuất JSON" được đưa vào noi-dung/84-asana/asana.json và web được build lại. Hồ sơ chỉ hiện tên, hướng dẫn khi đủ mọi điều kiện và ở trạng thái Công khai.'),
       h('div', { class: 'asq__loc' }, o,

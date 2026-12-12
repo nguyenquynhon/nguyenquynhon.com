@@ -207,7 +207,7 @@ export class PhapLanh {
   }
 }
 
-// ---------- Trang một pháp (worker điền nội dung vào khuôn /phap-lanh/phap/) ----------
+// ---------- Trang một pháp (worker điền nội dung vào khuôn /thuc-hanh/phap/) ----------
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Đoạn cách nhau một dòng trống; dòng bắt đầu bằng "- " thành danh sách
 export function doanVan(s) {
@@ -225,14 +225,14 @@ export function veTrangPhap(p) {
     ? doanVan(noi_dung) : '<p><span class="nhan-bs">Đang biên soạn</span></p>'}</section>`;
   const buoc = p.buoc.map((b, i) => `<li><span class="pl-ph__so">${i + 1}</span><div>${doanVan(b.noi_dung)}${b.giay
     ? `<small>${thoiGian(b.giay)}</small>` : ''}</div></li>`).join('');
-  const loi = p.loi.map(k => `<a class="pl-chip" href="/phap-lanh/loi/${k}/">${esc(LOI[k])}</a>`).join('');
-  const bo_tro = (p.nhom_bo_tro || []).map(k => `<a class="pl-chip" href="/phap-lanh/nhom/${k}/">${esc(NHOM[k].ten)}</a>`).join('');
+  const loi = p.loi.map(k => `<a class="pl-chip" href="/thuc-hanh/loi/${k}/">${esc(LOI[k])}</a>`).join('');
+  const bo_tro = (p.nhom_bo_tro || []).map(k => `<a class="pl-chip" href="/thuc-hanh/nhom/${k}/">${esc(NHOM[k].ten)}</a>`).join('');
   const du_lieu = { ma: p.ma, ten: p.ten, thoi_luong: p.thoi_luong, toi_thieu_giay: p.toi_thieu_giay,
     buoc: p.buoc.map(b => ({ noi_dung: b.noi_dung, giay: b.giay, bat_buoc: b.bat_buoc, toi_thieu_giay: b.toi_thieu_giay })) };
   return `
 <article class="pl-ph" style="--m:${n.mau}">
   <header class="pl-ph__dau">
-    <p class="pl-ph__nhom"><a href="/phap-lanh/nhom/${p.nhom}/">${esc(n.ten)}</a> · <span>${esc(p.ma)}</span></p>
+    <p class="pl-ph__nhom"><a href="/thuc-hanh/nhom/${p.nhom}/">${esc(n.ten)}</a> · <span>${esc(p.ma)}</span></p>
     <h1>${esc(p.ten)}</h1>
     ${p.phu_de ? `<p class="pl-ph__phu">${esc(p.phu_de)}</p>` : ''}
     <ul class="pl-ph__meta">
@@ -262,7 +262,7 @@ export function veTrangPhap(p) {
   ${p.lo_trinh ? phan('lo-trinh', 'Lộ trình liên quan', p.lo_trinh) : ''}
   ${loi || bo_tro ? `<section class="pl-ph__phan"><h2>Thuộc về</h2><div class="pl-chips">${loi}${bo_tro}</div></section>` : ''}
   ${p.nguon ? phan('nguon', 'Nguồn tham khảo', p.nguon, ' pl-ph__phan--nho') : ''}
-  <p class="pl-ph__chan">Pháp Lành hỗ trợ tự chăm sóc, không thay thế chẩn đoán và điều trị y khoa. Nếu đau tăng, chóng mặt, khó thở hay thấy bất thường, hãy dừng lại và hỏi thầy thuốc. <a href="/phap-lanh/an-toan/">An toàn khi thực hành →</a></p>
+  <p class="pl-ph__chan">Pháp Lành hỗ trợ tự chăm sóc, không thay thế chẩn đoán và điều trị y khoa. Nếu đau tăng, chóng mặt, khó thở hay thấy bất thường, hãy dừng lại và hỏi thầy thuốc. <a href="/thuc-hanh/an-toan/">An toàn khi thực hành →</a></p>
 </article>
 <script type="application/json" id="pl-phap-du-lieu">${JSON.stringify(du_lieu).replace(/</g, '\\u003c')}</script>`;
 }
