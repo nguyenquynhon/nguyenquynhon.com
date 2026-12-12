@@ -405,14 +405,24 @@ def cua_tron(chu, trai, phai, phu=''):
     return f'<div class="ct hien-dan">{cot(*trai, "trai")}{cua}{cot(*phai, "phai")}</div>'
 
 
-def binh_phong(tam):
-    """Bình phong 4 tấm màu khác nhau (ma trận hành động). tam = [(id, khóa biểu tượng, tiêu đề, câu, [mục nhỏ], (chữ nút, link))]."""
+def binh_phong(tam, anh=None, goc='../'):
+    """Bốn tấm thẻ màu (ma trận hành động). tam = [(id, khóa biểu tượng, tiêu đề, câu, [mục nhỏ], (chữ nút, link))].
+    anh = {id: file trong assets/img/} thì thẻ có ảnh trên đầu, mờ dần vào nền màu (mẫu Thầy gửi 12/12/2026)."""
     o = []
     for i, (id_, ic, t, m, ds, (nut, link)) in enumerate(tam):
+        a = (anh or {}).get(id_)
+        dau = (f'<span class="bp__anh"><img src="{goc}assets/img/{a}" alt="" loading="lazy" width="576" height="300"></span>' if a
+               else bt(ic, "bt bp__bt"))
+        nut_a = f'<a class="bp__nut" href="{link}">{nut} →</a>'
+        if a:
+            muc = (f'<details class="bp__mo"><summary>{len(ds)} nội dung <b aria-hidden="true">→</b></summary><ul>{"".join(f"<li>{x}</li>" for x in ds)}</ul>{nut_a}</details>'
+                   if ds else nut_a)
+            o.append(f'<article class="bp__tam bp__tam--anh bp__tam--{i % 4}" id="{id_}">{dau}<div class="bp__chu"><h3>{t}</h3><i class="bp__vach" aria-hidden="true"></i><p>{m}</p>{muc}</div></article>')
+            continue
         muc = (f'<details class="bp__mo"><summary>{len(ds)} nội dung</summary><ul>{"".join(f"<li>{x}</li>" for x in ds)}</ul></details>' if ds else '')
-        o.append(f'<article class="bp__tam bp__tam--{i % 4}" id="{id_}">{bt(ic, "bt bp__bt")}<h3>{t}</h3><p>{m}</p>{muc}'
-                 f'<a class="bp__nut" href="{link}">{nut} →</a></article>')
-    return f'<div class="bp hien-dan"><div class="bp__khung">{"".join(o)}</div><span class="bp__chan" aria-hidden="true"></span></div>'
+        o.append(f'<article class="bp__tam bp__tam--{i % 4}" id="{id_}">{dau}<h3>{t}</h3><p>{m}</p>{muc}{nut_a}</article>')
+    lop = ' bp--anh' if anh else ''
+    return f'<div class="bp{lop} hien-dan"><div class="bp__khung">{"".join(o)}</div><span class="bp__chan" aria-hidden="true"></span></div>'
 
 
 def dai_lua(moc):
@@ -2476,6 +2486,8 @@ BON_TRU = [
      [], ('Tìm hiểu Nhân Y Đạo', 'nyd-gt.html')),
 ]
 
+# Ảnh 4 trụ cột: cắt từ ảnh ghép Thầy gửi 12/12/2026 (anh-goc/tru-cot/), không mặt người
+TRU_ANH = {k: f'tru-cot/{k}.webp' for k in ('tam', 'van-dong', 'an-uong', 'yhct')}
 TRU_BT = {'tam': 'thien', 'van-dong': 'yoga', 'an-uong': 'an-uong', 'yhct': 'xoa-bop'}
 # Bốn trụ cột dạng bình phong 4 tấm (08/12/2026): mỗi tấm biểu tượng + tên + câu + nội dung (bấm mở) + nút
 TRU_BP = [(id_, TRU_BT[id_], t, m, nd + [f'<a href="../{h}">{x}</a>' for x, h in bai], (nut, f'../{link}'))
@@ -2534,7 +2546,7 @@ triet_ly = f'''
 </div></section>
 <section class="muc"><div class="khung">
   {tieu_muc('·', 'Bốn trụ cột', 'Sức khỏe Tỉnh thức Việt', 'Đây là mô hình giáo dục và định hướng thực hành của Đức Nghiêm Trí, không phải bốn yếu tố duy nhất quyết định sức khỏe.', lop='chu-vua', sen=False)}
-  {binh_phong(TRU_BP)}
+  {binh_phong(TRU_BP, TRU_ANH)}
 </div></section>
 {buoc_tiep('02')}
 '''
@@ -4558,16 +4570,16 @@ PL_LOI = [  # (địa chỉ, tên, mô tả, nhu cầu thường gặp, từ kh�
     ('tinh-thuc', 'Tâm trí và tỉnh thức', 'Tập trung, chánh niệm, sống có mặt.', ['Khó tập trung', 'Muốn sống tỉnh thức hơn'], 'tap trung thien tinh thuc chanh niem'),
     ('song-lanh', 'Sống lành và phát triển toàn diện', 'Xây thói quen tốt, sống hài hòa với thiên nhiên.', ['Chăm sóc sức khỏe chủ động', 'Thói quen sống lành'], 'song lanh thoi quen chu dong thien nhien'),
 ]
-PL_NHOM = [  # (địa chỉ, tên, mô tả) theo master prompt của Thầy
-    ('than-phap', 'Thân Pháp', 'Vận động, tư thế, cơ xương khớp, phục hồi.'),
-    ('khi-phap', 'Khí Pháp', 'Hơi thở, thư giãn, nhận biết hơi thở.'),
-    ('duong-phap', 'Dưỡng Pháp', 'Dinh dưỡng, dưỡng sinh, thảo mộc.'),
-    ('nghi-phap', 'Nghỉ Pháp', 'Giấc ngủ, nghỉ ngơi, phục hồi.'),
-    ('tam-phap', 'Tâm Pháp', 'Thiền, cảm xúc, an trú.'),
-    ('tri-phap', 'Trí Pháp', 'Nhận thức, tự quan sát, minh triết.'),
-    ('nhan-phap', 'Nhân Pháp', 'Tình thương, giao tiếp, kết nối.'),
-    ('sinh-phap', 'Sinh Pháp', 'Môi trường, thiên nhiên, nhịp sinh học.'),
-    ('dao-phap', 'Đạo Pháp', 'Đạo đức, từ ái, nghệ thuật sống tỉnh thức.'),
+PL_NHOM = [  # (mã nhóm, tên, mô tả). Tên và thứ tự theo đặc tả Thực hành (Thầy duyệt bảng ghép 12/12/2026); mã nhóm và chữ mã pháp giữ như cũ
+    ('tri-phap', 'Trở về với chính mình', 'Nhận thức, tự quan sát, minh triết.'),        # trước: Trí Pháp
+    ('khi-phap', 'Hơi thở tỉnh thức', 'Hơi thở, thư giãn, nhận biết hơi thở.'),         # Khí Pháp
+    ('than-phap', 'Thân thể tỉnh thức', 'Vận động, tư thế, cơ xương khớp, phục hồi.'),  # Thân Pháp
+    ('duong-phap', 'Ăn uống tỉnh thức', 'Dinh dưỡng, dưỡng sinh, thảo mộc.'),           # Dưỡng Pháp
+    ('nghi-phap', 'Nghỉ ngơi và tái tạo', 'Giấc ngủ, nghỉ ngơi, phục hồi.'),            # Nghỉ Pháp
+    ('tam-phap', 'Tâm thức và cảm xúc', 'Thiền, cảm xúc, an trú.'),                      # Tâm Pháp
+    ('nhan-phap', 'Lời nói và quan hệ', 'Tình thương, giao tiếp, kết nối.'),            # Nhân Pháp
+    ('sinh-phap', 'Sống tỉnh thức mỗi ngày', 'Môi trường, thiên nhiên, nhịp sinh học.'),  # Sinh Pháp
+    ('dao-phap', 'Biết ơn và phụng sự', 'Đạo đức, từ ái, nghệ thuật sống tỉnh thức.'),  # Đạo Pháp
 ]
 # Mã pháp = chữ cái của nhóm + 2 số (GĐ C, Thầy đồng ý 05/12/2026): T01, K01…
 PL_CHU = {'than-phap': 'T', 'khi-phap': 'K', 'duong-phap': 'D', 'nghi-phap': 'G', 'tam-phap': 'M', 'tri-phap': 'R', 'nhan-phap': 'N', 'sinh-phap': 'S', 'dao-phap': 'O'}
@@ -5649,7 +5661,7 @@ pl_lo_trinh = f'''
 
 
 # Trang An toàn (nháp con soạn, Thầy duyệt 4 ý 05/12/2026: phần hỏi bác sĩ là lời khuyên, không phải chỉ định;
-# giữ câu chờ 1–2 giờ sau ăn no; sấy, xông thuộc Khí Pháp; không thêm số đường dây hỗ trợ tâm lý)
+# giữ câu chờ 1–2 giờ sau ăn no; sấy, xông thuộc nhóm Hơi thở tỉnh thức (Khí Pháp cũ); không thêm số đường dây hỗ trợ tâm lý)
 PL_AN_TOAN_NHOM = [
     ('than-phap', 'Vận động chậm, khởi động trước. Có bệnh khớp, cột sống thì làm biên độ nhỏ.'),
     ('khi-phap', 'Thở nhẹ, không gắng. Chóng mặt thì trở về thở tự nhiên. Pháp sấy, xông nóng (sấy chân, sấy gáy): cẩn thận bỏng, nhất là người tê bì chân tay.'),

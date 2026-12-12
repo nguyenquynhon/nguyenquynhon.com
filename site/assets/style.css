@@ -2472,6 +2472,30 @@ details[open] .dx-mo{transform:rotate(45deg)}
 .bp__chan{display:block;height:14px;margin:0 4%;background:linear-gradient(90deg,#5A4325 0 6%,transparent 6% 94%,#5A4325 94%);border-radius:0 0 3px 3px}
 @media (max-width:900px){.bp__khung{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.bp__khung{gap:6px;padding:8px 6px 0}.bp__tam{padding:14px 8px 14px}.bp__tam>p{font-size:12.5px}.bp__tam h3{font-size:15.5px}.bp__nut{font-size:12px}.bp__mo summary{font-size:13.5px}}
+/* Bốn trụ cột có ảnh (mẫu Thầy gửi 12/12/2026): ảnh trên mờ dần vào nền màu, tiêu đề hoa, vạch vàng, nút viên thuốc "N nội dung +" */
+.bp--anh .bp__khung{grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.4vw,16px);padding:0;border:0;background:none}
+.bp--anh .bp__chan{display:none}
+body main .bp__tam--anh .bp__mo ul a{color:#F3D386}
+.bp__tam--anh{padding:0;gap:0;outline:0;border:1px solid rgba(243,211,134,.6);border-radius:16px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.bp__tam--anh.bp__tam--0{background:linear-gradient(180deg,#4F3A1C,#2B2010)}
+.bp__tam--anh.bp__tam--1{background:linear-gradient(180deg,#24492D,#10261A)}
+.bp__tam--anh.bp__tam--2{background:linear-gradient(180deg,#3E3B2A,#201F18)}
+.bp__tam--anh.bp__tam--3{background:linear-gradient(180deg,#5C2C1D,#2C140D)}
+.bp__anh{display:block;width:100%;aspect-ratio:576/300;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.bp__anh img{display:block;width:100%;height:100%;object-fit:cover}
+.bp__chu{position:relative;margin-top:-34px;flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 clamp(14px,2.4vw,30px) clamp(20px,2.6vw,30px)}
+.bp__tam--anh h3{font-size:clamp(20px,2.4vw,32px);color:#F4EDDF;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.bp__vach{display:block;width:110px;height:2px;background:linear-gradient(90deg,transparent,var(--vang-2),transparent)}
+.bp__tam--anh .bp__chu>p{margin:0;max-width:30em;font-size:clamp(14px,1.4vw,17px);line-height:1.6;color:var(--chu)}
+.bp__tam--anh .bp__mo{width:auto;margin-top:auto;padding-top:8px;border:0;background:none}
+.bp__tam--anh .bp__mo summary{display:inline-flex;align-items:center;gap:12px;padding:9px 26px;border:1px solid rgba(243,211,134,.7);border-radius:999px;background:rgba(0,0,0,.16);font-size:17px;color:var(--vang-2)}
+.bp__tam--anh .bp__mo summary::after{content:none}
+.bp__tam--anh .bp__mo summary b{font:400 18px/1 var(--sans);transition:transform .25s}
+.bp__tam--anh .bp__mo[open] summary b{transform:rotate(90deg)}
+.bp__tam--anh .bp__mo summary:hover{background:rgba(243,211,134,.12)}
+.bp__tam--anh .bp__mo ul{margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.2);font-size:14px}
+.bp__tam--anh .bp__mo .bp__nut{display:inline-block;margin-top:10px}
+@media (max-width:640px){.bp--anh .bp__khung{grid-template-columns:1fr}.bp__tam--anh h3{font-size:22px}.bp__tam--anh .bp__chu>p{font-size:14.5px}.bp__tam--anh .bp__mo summary{font-size:15.5px;padding:8px 22px}}
 
 /* Dải lụa dòng thời gian */
 .dl{position:relative;margin:clamp(20px,3vw,36px) auto 0;max-width:960px;padding:40px 0}
