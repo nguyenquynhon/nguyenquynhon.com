@@ -2749,22 +2749,8 @@ BUOI = [('Buổi sáng', 'Trở về với thân', '5–15 phút', ['Thức dậ
         ('Buổi tối', 'Lắng lại với tâm', '5–15 phút', ['Giảm tiếp xúc màn hình trước giờ ngủ', 'Thư giãn cơ thể', 'Thở nhẹ nhàng, không gắng sức', 'Nhìn lại một điều tốt đẹp trong ngày', 'Nhận diện điều cần điều chỉnh ngày mai'])]
 BO_TH = ['7 ngày lắng nghe cơ thể', '7 ngày chăm sóc cột sống', '7 ngày thực hành hơi thở', '21 ngày xây dựng thói quen sống tỉnh thức']
 
-mot_ngay = f'''
-{chuong_dau('03', 'Tỉnh Thức · Hành', 'Một ngày tỉnh thức', 'Bắt đầu bằng những việc nhỏ.', 'Không cần thay đổi cuộc sống quá lớn. Hãy bắt đầu bằng những việc nhỏ, có thể thực hiện ngay tại nhà.', '../')}
-{duong_tt('../', '03')}
-<section class="muc"><div class="khung">
-  <div class="tt-buoi">{''.join(f'<article class="the hien-dan"><span class="so">{b}</span><h2 class="chu-vua" style="font-size:clamp(26px,2.6vw,34px)">{t}</h2><ul class="ds">{"".join(f"<li>{x}</li>" for x in ds)}</ul><p class="tt-gio">Thời lượng tham khảo: <b>{g}</b></p></article>' for b, t, g, ds in BUOI)}</div>
-  <p class="mo tt-doc" style="margin-top:28px;text-align:center">Muốn thở cùng nhịp đếm, hay hỏi thăm mình bằng năm câu tự soi? Mời bạn ghé <a href="../ve-nha.html">Về Nhà</a>.</p>
-</div></section>
-<section class="muc dai-phu" style="padding-top:clamp(50px,7vw,90px)"><div class="khung">
-  {tieu_muc('·', 'Bộ thực hành', 'Từng bước, đều đặn', 'Mỗi bài sẽ có bốn phần: mục đích, hướng dẫn từng bước, thời lượng, lưu ý an toàn và đối tượng cần thận trọng. Các bài đang được soạn và chờ Quý Nhơn duyệt từng bài.', lop='chu-vua', sen=False)}
-  <div class="luoi luoi-4">{''.join(f'<div class="the hien-dan"><h3>{t}</h3>{DANG_BS}</div>' for t in BO_TH)}</div>
-</div></section>
-<section class="muc" style="padding-top:0"><div class="khung tt-doc hien-dan">
-  <div class="tt-an-toan"><b>Lưu ý an toàn</b><p>Các gợi ý trên dành cho người khỏe mạnh muốn chăm sóc mình mỗi ngày. Nếu bạn đang mang thai, có bệnh tim mạch, huyết áp, chấn thương hay đau kéo dài, hãy hỏi ý kiến người hành nghề y tế trước khi tập. Dừng lại khi thấy đau, chóng mặt hay khó thở.</p></div>
-</div></section>
-{buoc_tiep('04')}
-'''
+# (mot_ngay dời xuống sau khối THỰC HÀNH · GIAI ĐOẠN 1 vì dùng bài các Góc)
+
 
 # ---------- Các "Góc" bài đọc (Thầy gửi 11/12/2026): Góc Hiểu mình, Góc Dưỡng sinh, Góc YHCT ----------
 # Phần "Góc nhìn người thực hành": dòng đó + các đoạn ở CUỐI bài trong txt; chỉ hiện khi Thầy đã gửi câu chuyện thật.
@@ -4901,7 +4887,7 @@ HAT_NGAN.update({'108 Huyệt': ('_chu:穴', '108 Huyệt'), 'Chín đạo': ('c
 
 def hdd_nav(goc, dang=''):
     ds = [('phap-lanh/108-huyet.html', '108 Huyệt'), ('phap-lanh/108-huyet.html#chin-dao', 'Chín đạo'), ('phap-lanh/108-huyet/danh-sach.html', 'Danh sách huyệt'),
-          ('phap-lanh/108-huyet/the-nho.html', 'Thẻ nhớ'), ('phap-lanh/108-huyet/tien-do.html', 'Tiến độ'), ('phap-lanh/an-toan.html', 'An toàn huyệt')]
+          ('phap-lanh/108-huyet/the-nho.html', 'Thẻ nhớ'), ('phap-lanh/108-huyet/tien-do.html', 'Tiến độ'), ('phap-lanh/an-toan.html#huyet-vi', 'An toàn huyệt')]
     return pl_nav(goc, 'phap-lanh/108-huyet.html') + '<nav class="pl-nav" aria-label="108 Huyệt Đại Đạo"><div class="khung">' + ''.join(
         f'<a href="{goc}{h}"{" aria-current=page" if h == dang else ""}>{t}</a>' for h, t in ds) + '</div></nav>'
 
@@ -5330,7 +5316,191 @@ PL_CONG = [('phap-lanh/tim.html', 'phap-lanh/pl-tra-cuu', '', 'Hôm nay bạn c�
            ('phap-lanh/lo-trinh.html', 'phap-lanh/pl-bia', '', 'Bản đồ thực hành', 'Biết mình đang ở đâu, đi tiếp thế nào')]
 if _AS_CO_CONG():  # Thầy giao 11/12/2026: cổng 84 Asana, chỉ mở khi đã có tư thế được duyệt
     PL_CONG.append(('phap-lanh/84-asana.html', 'asana/cong', '', '84 Asana Yoga', 'Thư viện tư thế Yoga cổ điển · Thân – Tâm – Trí'))
-phap_lanh = cong_trang('Thực hành', 'Bảy cánh cổng thực hành', PL_CONG, 'pl-tam.html', mo='Biết chăm sóc · tự mình thực hành mỗi ngày, an toàn và vừa sức.')
+# (cũ, để dành) phap_lanh = cong_trang('Thực hành', 'Bảy cánh cổng thực hành', PL_CONG, 'pl-tam.html', mo=…) — thay bằng trang bốn cụm bên dưới (12/12/2026)
+# ===== THỰC HÀNH · GIAI ĐOẠN 1 (đặc tả Thầy gửi 12/12/2026) =====
+# Trang chính Thực hành theo bốn cụm Bắt đầu · Thư viện · Nuôi dưỡng · Hỗ trợ. Địa chỉ vẫn /phap-lanh/… (đổi sang /thuc-hanh/ chờ Thầy duyệt).
+# Chữ in hoa nguyên văn đặc tả; bài gợi ý chỉ lấy bài Thầy đã viết (Góc Dưỡng sinh, Thiền tập, Hiểu mình, YHCT) và Thở 4–6.
+TH_THONG_DIEP = 'Biết chăm sóc – Tự mình thực hành mỗi ngày, an toàn và vừa sức.'
+TH_GIOI_THIEU = ['Sức khỏe không chỉ được nuôi dưỡng bằng những điều chúng ta hiểu, mà còn bằng những việc nhỏ được thực hiện đều đặn mỗi ngày.',
+                 'Thực hành là nơi bạn tìm thấy những phương pháp chăm sóc thân thể, nuôi dưỡng tâm trí và xây dựng lối sống lành mạnh phù hợp với khả năng của mình.',
+                 'Không cần bắt đầu bằng những điều lớn lao. Hãy bắt đầu từ một việc nhỏ, vừa sức và có thể duy trì.']
+TH_TUYEN_NGON = ('Không cần bắt đầu bằng điều lớn lao.<br>Hãy bắt đầu bằng một việc nhỏ, hiểu điều mình đang làm và thực hành trong khả năng của mình.',
+                 'Một hành động lành mỗi ngày – Một hành trình chăm sóc chính mình.')
+TH_NAM_BUOC = [('Nhận biết nhu cầu', 'Hôm nay tôi đang cần điều gì?', 'phap-lanh/tim.html'),
+               ('Chọn thực hành', 'Tìm một pháp lành, tư thế, nội dung dưỡng sinh hoặc bài thực hành phù hợp.', 'pl-phap.html'),
+               ('Thực hành an toàn', 'Đọc hướng dẫn, kiểm tra điều kiện, điều chỉnh theo khả năng.', 'phap-lanh/an-toan.html'),
+               ('Duy trì mỗi ngày', 'Đưa một hành động lành vào nhịp sống sáng, trưa, chiều và tối.', 'tinh-thuc/mot-ngay.html'),
+               ('Nhìn lại hành trình', 'Nhận biết sự thay đổi trong thói quen, cảm nhận và khả năng chăm sóc bản thân.', 'phap-lanh/lo-trinh.html')]
+TH_KHAN = 'Đau ngực, khó thở nghiêm trọng, ngất, yếu liệt đột ngột, méo miệng hoặc nói khó cần được đánh giá y tế khẩn cấp.'
+
+
+def _th_bai_goc():
+    d = {}
+    for g in ('goc-hieu-minh', 'goc-duong-sinh', 'goc-thien-tap', 'goc-yhct'):
+        for b in GOC_BAI.get(g, []):
+            d[(g[4:], b['so'])] = (b['ten'], b['khoa'], b['cd'], 'Cơ bản')
+    return d
+
+
+_TH_BAI = _th_bai_goc()
+_TH_GOC_TEN = {'hieu-minh': 'Góc Hiểu mình', 'duong-sinh': 'Góc Dưỡng sinh', 'thien-tap': 'Góc Thiền tập', 'yhct': 'Góc YHCT'}
+# (mã, chữ, tên nhóm, ảnh lối, một dòng dẫn, nhu cầu nguyên văn đặc tả, bài gợi ý [(góc, số)], lối thêm [(href, tên)], neo An toàn, cần chuyên môn?)
+TH_NHU_CAU = [
+    ('dau-moi', 'A', 'Đau mỏi và vận động', 'loi-dau-moi', 'Vận động nhẹ, vừa sức cho cổ, vai, lưng và các khớp.',
+     ['Căng mỏi cổ vai gáy.', 'Mỏi lưng và vùng thắt lưng.', 'Cứng khớp, hạn chế vận động.', 'Cơ thể ít vận động.', 'Muốn cải thiện sự linh hoạt.', 'Muốn duy trì vận động nhẹ nhàng.'],
+     [('duong-sinh', '04'), ('duong-sinh', '05'), ('duong-sinh', '06'), ('duong-sinh', '12')], [], 'yoga', True),
+    ('hoi-tho', 'B', 'Hơi thở và thư giãn', 'loi-hoi-tho', 'Trở về với hơi thở tự nhiên, cho thân và tâm được nghỉ.',
+     ['Muốn học cách quan sát hơi thở.', 'Cảm thấy căng thẳng.', 'Muốn thư giãn sau một ngày làm việc.', 'Muốn có thời gian tĩnh lặng.', 'Muốn xây dựng thói quen nghỉ ngơi.'],
+     [('duong-sinh', '08'), ('thien-tap', '07'), ('thien-tap', '08'), ('thien-tap', '09')], [('bai-viet/tho-4-6.html', 'Thở 4–6: một phút trở về với chính mình')], 'hoi-tho', False),
+    ('giac-ngu', 'C', 'Giấc ngủ và nghỉ ngơi', 'loi-giac-ngu', 'Chậm lại cuối ngày, chuẩn bị cho một giấc nghỉ trọn vẹn.',
+     ['Khó thư giãn trước khi ngủ.', 'Thói quen ngủ chưa điều độ.', 'Muốn xây dựng nghi thức buổi tối.', 'Muốn cải thiện chất lượng nghỉ ngơi.'],
+     [('thien-tap', '06'), ('hieu-minh', '05'), ('yhct', '03')], [('tinh-thuc/mot-ngay.html#buoi-toi', 'Một ngày tỉnh thức · Buổi tối')], 'dung-ngay', False),
+    ('cam-xuc', 'D', 'Tâm và cảm xúc', 'loi-cam-xuc', 'Nhận biết cảm xúc, quan sát thay vì phản ứng.',
+     ['Muốn nhận biết cảm xúc.', 'Dễ phản ứng khi căng thẳng.', 'Muốn tập trung hơn.', 'Muốn nuôi dưỡng sự bình tĩnh.', 'Muốn thực hành biết ơn và tự soi chiếu.'],
+     [('hieu-minh', '06'), ('hieu-minh', '07'), ('hieu-minh', '08'), ('hieu-minh', '09')], [('phap-lanh/108-loi-nguyen.html', '108 Nguyện lành')], 'dung-ngay', False),
+    ('dinh-duong', 'E', 'Ăn uống và tiêu hóa', 'loi-dinh-duong', 'Ăn chậm, quan sát thói quen ăn uống của chính mình.',
+     ['Muốn xây dựng thói quen ăn uống lành mạnh.', 'Muốn thực hành ăn uống chánh niệm.', 'Muốn tìm hiểu nguyên tắc dinh dưỡng cân bằng.', 'Muốn quan sát thói quen ăn uống của bản thân.'],
+     [('duong-sinh', '14'), ('yhct', '08'), ('hieu-minh', '14'), ('thien-tap', '12')], [], 'benh-nen', False),
+    ('the-luc', 'F', 'Thể lực và dưỡng sinh', 'loi-the-luc', 'Bắt đầu vận động và duy trì sức bền theo nhịp của mình.',
+     ['Muốn bắt đầu vận động.', 'Muốn duy trì sức bền.', 'Muốn tập luyện nhẹ nhàng.', 'Muốn chăm sóc sức khỏe tuổi trung niên.', 'Muốn vận động phù hợp với tuổi cao.'],
+     [('duong-sinh', '04'), ('duong-sinh', '03'), ('duong-sinh', '13'), ('duong-sinh', '15')], [], 'cao-tuoi', True),
+    ('song-lanh', 'G', 'Thói quen sống lành', 'loi-song-lanh', 'Những điều nhỏ lặp lại mỗi ngày làm nên nếp sống.',
+     ['Muốn xây dựng nếp sinh hoạt điều độ.', 'Muốn giảm thời gian ngồi lâu.', 'Muốn dành thời gian chăm sóc bản thân.', 'Muốn cân bằng làm việc và nghỉ ngơi.', 'Muốn hình thành thói quen tốt mỗi ngày.'],
+     [('hieu-minh', '10'), ('hieu-minh', '11'), ('hieu-minh', '12'), ('hieu-minh', '13')], [('tinh-thuc/mot-ngay.html', 'Một ngày tỉnh thức')], 'nguyen-tac', False),
+    ('tinh-thuc', 'H', 'Tỉnh thức và tự quan sát', 'loi-tinh-thuc', 'Một phút tĩnh tâm, quan sát thân và tâm đang có mặt.',
+     ['Muốn bắt đầu hành trình tỉnh thức.', 'Muốn học cách quan sát thân và tâm.', 'Muốn có một phút tĩnh tâm.', 'Muốn thực hành mỗi ngày.', 'Muốn tìm hiểu các pháp lành.'],
+     [('thien-tap', '01'), ('thien-tap', '03'), ('thien-tap', '10'), ('hieu-minh', '15')], [('hoi-tho.html', 'Hơi thở tỉnh thức'), ('pl-phap.html', '108 Pháp lành')], 'nguyen-tac', False),
+]
+TH_AT_NEO = {'yoga': 'Lưu ý khi tập Yoga', 'hoi-tho': 'Lưu ý khi thực hành hơi thở', 'dung-ngay': 'Khi nào cần dừng ngay?',
+             'benh-nen': 'Phụ nữ mang thai và người có bệnh nền', 'cao-tuoi': 'Người cao tuổi và người hạn chế vận động', 'nguyen-tac': 'Nguyên tắc an toàn trước khi thực hành'}
+
+
+def th_nhu_cau_khoi(goc):
+    """Tám nhóm nhu cầu A–H (trang Hôm nay bạn cần gì?): bấm mở từng nhóm."""
+    o = ''
+    for k, c, t, anh, dan, ds, bai, them, neo, cm in TH_NHU_CAU:
+        b = ''.join(f'<li><a href="{goc}{_TH_BAI[x][1]}"><b>{_TH_BAI[x][0]}</b><small>{_TH_GOC_TEN[x[0]]} · {_TH_BAI[x][2]} · Cấp độ: {_TH_BAI[x][3] or "đang biên soạn"} · kèm thực hành hôm nay</small></a></li>'
+                    for x in bai if x in _TH_BAI)
+        b += ''.join(f'<li><a href="{goc}{h}"><b>{n}</b><small>Thực hành</small></a></li>' for h, n in them)
+        o += f'''<details class="th-nc" id="nhom-{k}"><summary>
+    <span class="th-nc__anh"><img src="{goc}assets/img/phap-lanh/{anh}.webp" alt="" width="560" height="249" loading="lazy"></span>
+    <span class="th-nc__chu"><small>Nhóm {c}</small><b>{t}</b><span>{dan}</span></span><i aria-hidden="true">+</i></summary>
+  <div class="th-nc__noi">
+    <h3>Bạn đang…</h3><ul class="th-nc__can">{''.join(f'<li>{x}</li>' for x in ds)}</ul>
+    <h3>Bài đọc và thực hành phù hợp</h3><ul class="th-nc__bai">{b}</ul>
+    <p class="th-nc__dong"><b>Thời lượng tham khảo:</b> theo từng bài; bộ thực hành có thời lượng riêng {DANG_BS}</p>
+    <p class="th-nc__dong"><b>Lưu ý an toàn:</b> làm nhẹ, vừa sức, dừng lại khi đau tăng hoặc chóng mặt. <a href="{goc}phap-lanh/an-toan.html#{neo}">{TH_AT_NEO[neo]} →</a></p>
+    {f'<p class="th-nc__dong"><b>Cần người có chuyên môn?</b> <a href="{goc}cham-soc.html">Chăm sóc sức khỏe</a> · <a href="{goc}dat-lich.html">Đặt lịch</a></p>' if cm else ''}
+  </div></details>'''
+    return f'<div class="th-nc-ds">{o}</div>'
+
+
+def th_the(h, anh, t, m, nhan='', goc=''):
+    """Thẻ cổng ngang (ảnh + tên + một dòng). h = '' → thẻ chưa mở, ghi nhãn."""
+    hinh = f'<span class="th-the__anh"><img src="{goc}assets/img/{anh}.webp" alt="" loading="lazy"></span>' if anh else ''
+    if not h:
+        return f'<div class="th-the th-the--cho">{hinh}<span class="th-the__chu"><b>{t}</b><span>{m}</span><em>{nhan or "Đang biên soạn"}</em></span></div>'
+    return f'<a class="th-the hien-dan" href="{goc}{h}">{hinh}<span class="th-the__chu"><b>{t}</b><span>{m}</span><i>Bước vào →</i></span></a>'
+
+
+_TH_ASANA = (('phap-lanh/84-asana.html', 'asana/cong', '84 Asana Yoga', 'Hệ thống tư thế Yoga cổ điển được tổ chức và hướng dẫn theo cấu trúc Thân – Tâm – Trí.')
+             if _AS_CO_CONG() else ('', 'asana/cong', '84 Asana Yoga', 'Hệ thống tư thế Yoga cổ điển được tổ chức và hướng dẫn theo cấu trúc Thân – Tâm – Trí.'))
+TH_CUM = [
+    ('thu-vien', 'Thư viện', 'Tra cứu và học từng bước', [
+        ('pl-phap.html', 'cong-kg/phap-lanh', '108 Pháp lành', 'Thư viện thực hành cộng đồng, miễn phí.'),
+        _TH_ASANA,
+        ('phap-lanh/108-huyet.html', 'cong-kg/huyet-lanh', '108 Huyệt lành', 'Thư viện tìm hiểu huyệt vị và chăm sóc theo YHCT.')]),
+    ('nuoi-duong', 'Nuôi dưỡng', 'Ý hướng sống và nhịp sống mỗi ngày', [
+        ('phap-lanh/108-loi-nguyen.html', 'cong-kg/nguyen-lanh', '108 Nguyện lành', 'Nuôi dưỡng ý hướng sống và thực hành điều lành.'),
+        ('tinh-thuc/mot-ngay.html', 'phap-lanh/loi-tinh-thuc', 'Một ngày tỉnh thức', 'Gợi ý cách đưa thực hành vào bốn thời điểm trong ngày.')]),
+    ('ho-tro', 'Hỗ trợ', 'Thực hành vừa sức, biết bước tiếp theo', [
+        ('phap-lanh/an-toan.html', 'phap-lanh/pl-bia', 'An toàn thực hành', 'Nền tảng an toàn trước khi áp dụng bất cứ phương pháp nào.'),
+        ('phap-lanh/lo-trinh.html', 'cong-kg/hanh-trinh', 'Bản đồ thực hành', 'Giúp người dùng nhìn lại và tiếp tục hành trình.')]),
+]
+
+
+def th_nam_buoc(goc=''):
+    return ('<ol class="th-buoc">' + ''.join(f'<li><a href="{goc}{h}"><span>{i}</span><b>{t}</b><small>{m}</small></a></li>' for i, (t, m, h) in enumerate(TH_NAM_BUOC, 1))
+            + '</ol><p class="th-buoc__ghi">Không bắt buộc đi theo thứ tự. Bạn có thể vào thẳng bất cứ nội dung nào phù hợp.</p>')
+
+
+def th_khan(goc=''):
+    return (f'<aside class="th-khan" role="note"><b>Khi cần cấp cứu</b><p>{TH_KHAN} Hãy gọi <a href="tel:115">115</a>, '
+            f'không thực hành lúc này. <a href="{goc}phap-lanh/an-toan.html#goi-115">Xem dấu hiệu cảnh báo →</a></p></aside>')
+
+
+phap_lanh = f'''
+<section class="muc cong-trang th-mo"><div class="khung">
+  <h1 class="cong-trang__nhan hien-dan">Thực hành</h1>
+  <p class="th-mo__dd hien-dan">{TH_THONG_DIEP}</p>
+  <div class="th-mo__gt hien-dan">{''.join(f'<p>{x}</p>' for x in TH_GIOI_THIEU)}</div>
+  {th_nam_buoc()}
+</div></section>
+<section class="muc th-cum th-cum--dau" id="bat-dau"><div class="khung">
+  <p class="th-cum__nhan"><b>Bắt đầu</b><i></i>Cánh cổng đầu tiên</p>
+  <div class="th-noi hien-dan">
+    <a class="th-noi__anh" href="phap-lanh/tim.html" tabindex="-1" aria-hidden="true"><img src="assets/img/phap-lanh/pl-tra-cuu.webp" alt="" width="320" height="409" loading="lazy"></a>
+    <div class="th-noi__chu">
+      <h2><a href="phap-lanh/tim.html">Hôm nay bạn cần gì?</a></h2>
+      <p>Tìm thực hành theo nhu cầu của bạn. Đây không phải trang chẩn đoán bệnh.</p>
+      <div class="th-noi__chip">{''.join(f'<a href="phap-lanh/tim.html#nhom-{k}"><span>{c}</span>{t}</a>' for k, c, t, *_ in TH_NHU_CAU)}</div>
+      <a class="pl-nut pl-nut--xanh" href="phap-lanh/tim.html">Bắt đầu từ đây <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div></section>
+{''.join(f"""<section class="muc th-cum" id="{ma}"><div class="khung">
+  <p class="th-cum__nhan"><b>{n}</b><i></i>{p}</p>
+  {th_khan() if n == 'Hỗ trợ' else ''}
+  <div class="th-cum__luoi th-cum__luoi--{len(ds)}">{''.join(th_the(h, a, t, m) for h, a, t, m in ds)}</div>
+</div></section>""" for ma, n, p, ds in TH_CUM)}
+<section class="muc th-ranh"><div class="khung">
+  <p class="th-cum__nhan"><b>Đi tiếp</b><i></i>Thực hành nối với các không gian khác</p>
+  <ul class="th-ranh__ds">
+    <li><a href="tinh-thuc.html"><b>Không gian</b><span>Muốn hiểu vì sao: hiểu mình, triết lý, thân – tâm – cảm xúc.</span></a></li>
+    <li><a href="y-dao.html"><b>Sức khỏe</b><span>Khi cần tìm hiểu sâu hơn hoặc cần người có chuyên môn hỗ trợ.</span></a></li>
+    <li><a href="thuc-hanh.html"><b>Học viện</b><span>Chương trình học và đào tạo chuyên sâu, có học phí.</span></a></li>
+    <li><a href="dong-hanh.html"><b>Cộng đồng</b><span>Kết nối, chia sẻ hành trình, tham gia hoạt động và phụng sự.</span></a></li>
+  </ul>
+  <p class="th-ranh__mien">Nội dung thực hành ở đây miễn phí cho cộng đồng. Không cần đăng ký thành viên, không cần mua khóa học.</p>
+  <blockquote class="th-tuyen"><p>{TH_TUYEN_NGON[0]}</p><footer>{TH_TUYEN_NGON[1]}</footer></blockquote>
+  <p class="giua nho cong-trang__tam"><a href="pl-tam.html">Thư mục tạm →</a></p>
+</div></section>
+'''
+
+# Một ngày tỉnh thức (đặc tả Thực hành, Thầy gửi 12/12/2026): bốn thời điểm, chữ nguyên văn; "một việc nhỏ" chọn từ chính danh sách, bài đọc kèm là bài Góc Thiền tập của Thầy.
+MNTT = [('buoi-sang', 'Buổi sáng', 'Khởi đầu tỉnh thức', ['Thức dậy và nhận biết cơ thể.', 'Một khoảng dừng quan sát hơi thở tự nhiên.', 'Vận động nhẹ phù hợp.', 'Uống nước và chuẩn bị ngày mới.', 'Khởi đầu bằng một ý hướng tốt lành.'], 1, ('thien-tap', '05')),
+        ('buoi-trua', 'Buổi trưa', 'Dừng lại và quan sát', ['Nhận biết tư thế và trạng thái cơ thể.', 'Nghỉ ngơi ngắn nếu có thể.', 'Ăn uống chánh niệm.', 'Nhận biết sự mệt mỏi.', 'Điều chỉnh nhịp làm việc.'], 2, ('thien-tap', '12')),
+        ('buoi-chieu', 'Buổi chiều', 'Vận động và tái tạo', ['Đi bộ hoặc vận động phù hợp.', 'Thư giãn sau công việc.', 'Quan sát hơi thở.', 'Dành thời gian cho thiên nhiên.', 'Kết nối với gia đình và người thân.'], 0, ('thien-tap', '11')),
+        ('buoi-toi', 'Buổi tối', 'Nhìn lại và biết ơn', ['Giảm kích thích trước giờ ngủ.', 'Nhận biết cảm xúc trong ngày.', 'Tự soi chiếu những việc đã làm.', 'Ghi nhận điều đáng biết ơn.', 'Chuẩn bị giấc ngủ.'], 3, ('thien-tap', '06'))]
+
+
+def _mn_the(k, b, t, ds, viec, bai):
+    x = _TH_BAI.get(bai)
+    doc = f'<p class="mn-the__doc">Đọc thêm: <a href="../{x[1]}">{x[0]}</a></p>' if x else ''
+    return (f'<article class="the mn-the hien-dan" id="{k}"><span class="so">{b}</span><h2 class="chu-vua">{t}</h2>'
+            f'<p class="mn-the__viec"><small>Một việc nhỏ gợi ý</small>{ds[viec]}</p><ul class="ds">{"".join(f"<li>{y}</li>" for i, y in enumerate(ds) if i != viec)}</ul>'
+            f'<p class="tt-gio">Thời lượng: <b>linh hoạt</b>, vài phút cũng đủ.</p>{doc}</article>')
+
+
+mot_ngay = f'''
+{chuong_dau('·', 'Thực hành', 'Một ngày tỉnh thức', 'Những khoảng dừng nhỏ trong ngày.', 'Một hành trình thực hành đơn giản, giúp mỗi người dành những khoảng dừng nhỏ để nhận biết và chăm sóc bản thân trong ngày.', '../')}
+<section class="muc"><div class="khung">
+  <p class="mo tt-doc giua hien-dan">Không cần làm hết. Mỗi thời điểm, chọn một việc nhỏ mà bạn làm được hôm nay.</p>
+  <div class="mn-bon">{''.join(_mn_the(*x) for x in MNTT)}</div>
+</div></section>
+<section class="muc" style="padding-top:0"><div class="khung tt-doc hien-dan">
+  <div class="tt-an-toan"><b>Điều chỉnh theo nhịp sống của bạn</b><p>Đây không phải lịch cứng cho mọi người. Người làm ca đêm, người cao tuổi, người bệnh hoặc người có lịch sinh hoạt khác hãy điều chỉnh thời điểm và mức độ cho phù hợp với mình.</p>
+  <p>Các gợi ý trên dành cho việc tự chăm sóc mỗi ngày. Nếu bạn đang mang thai, có bệnh tim mạch, huyết áp, chấn thương hay đau kéo dài, hãy hỏi ý kiến người hành nghề y tế trước khi tập. Dừng lại khi thấy đau, chóng mặt hay khó thở. <a href="../phap-lanh/an-toan.html">An toàn thực hành →</a></p></div>
+</div></section>
+<section class="muc dai-phu" style="padding-top:clamp(50px,7vw,90px)"><div class="khung">
+  {tieu_muc('·', 'Bộ thực hành', 'Từng bước, đều đặn', 'Mỗi bài sẽ có mục đích, hướng dẫn từng bước, thời lượng, lưu ý an toàn và đối tượng cần thận trọng. Các bài đang được soạn và chờ duyệt từng bài.', lop='chu-vua', sen=False)}
+  <div class="luoi luoi-4">{''.join(f'<div class="the hien-dan"><h3>{t}</h3>{DANG_BS}</div>' for t in BO_TH)}</div>
+</div></section>
+<section class="muc" style="padding-top:0"><div class="khung">
+  <div class="th-tiep"><a href="../phap-lanh/tim.html"><small>Bắt đầu</small><b>Hôm nay bạn cần gì? →</b></a><a href="../phap-lanh/lo-trinh.html"><small>Nhìn lại</small><b>Bản đồ thực hành →</b></a></div>
+  <p class="tt-cam-ket-nho">Nội dung mang tính chia sẻ, không thay thế chẩn đoán và điều trị y khoa.</p>
+</div></section>
+'''
 
 pl_tam = f'''
 {dau_tam('Thực hành')}
@@ -5376,13 +5546,21 @@ pl_tim = f'''
 <div class="pl-dem"></div>
 {pl_nav('../', 'phap-lanh/tim.html')}
 <section class="pl-band"><div class="khung pl-hep">
-  <p class="so-muc"><b>·</b><i></i>Tìm pháp theo nhu cầu</p>
-  <h1 class="pl-h2">Hôm nay, bạn muốn dành sự quan tâm cho điều gì nơi chính mình?</h1>
-  <p class="pl-dan">Gõ tự nhiên, có dấu hay không dấu đều được: "mỏi cổ", "mat ngu", "căng thẳng".</p>
+  <p class="so-muc"><b>·</b><i></i>Thực hành · Cánh cổng đầu tiên</p>
+  <h1 class="pl-h2">Hôm nay bạn cần gì?</h1>
+  <p class="pl-dan">Chọn một nhóm nhu cầu bên dưới, hoặc gõ tự nhiên, có dấu hay không dấu đều được: "mỏi cổ", "mat ngu", "căng thẳng".</p>
+  <p class="pl-ghi">Đây là công cụ tìm thực hành theo nhu cầu, không phải trang chẩn đoán bệnh. Lựa chọn của bạn không dùng để kết luận bệnh lý và không được lưu lại.</p>
   {pl_o_tim().replace('action="phap-lanh/tim.html"', 'action="tim.html"')}
   <div class="pl-chips">{''.join(pl_chip(t, '../') for t in ['Đau vai gáy', 'Mất ngủ', 'Căng thẳng', 'Mệt mỏi', 'Đau lưng', 'Thiền', 'Dinh dưỡng', 'Vận động'])}</div>
-  <div class="pl-kq" data-pl-kq aria-live="polite"><noscript><p class="pl-ghi">Trang tìm cần bật JavaScript. Bạn có thể xem <a href="../pl-tam.html#tam-loi">Tám lối chăm sóc</a>.</p></noscript></div>
+  <div class="pl-kq" data-pl-kq aria-live="polite"><noscript><p class="pl-ghi">Ô tìm cần bật JavaScript. Bạn có thể chọn một trong tám nhóm nhu cầu bên dưới.</p></noscript></div>
 </div></section>
+<section class="pl-band th-nc-band" id="tam-nhom"><div class="khung pl-hep">
+  <h2 class="pl-h3">Tám nhóm nhu cầu</h2>
+  <p class="pl-dan">Bấm vào một nhóm để xem bài đọc và thực hành phù hợp, lưu ý an toàn và nội dung liên quan.</p>
+  {th_nhu_cau_khoi('../')}
+  {th_khan('../')}
+</div></section>
+<script>(function(){{function m(){{var d=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.tagName==='DETAILS'){{d.open=true;}}}}m();addEventListener('hashchange',m);}})();</script>
 {''.join(f'<template data-pl-huy="{k}">{pl_huy(PL_ICON_LOI[k])}</template>' for k, *_ in PL_LOI)}
 <script>window.PL_DU_LIEU={json.dumps({"loi": [[k, t, m, n, tu] for k, t, m, n, tu in PL_LOI], "dong_nghia": PL_DONG_NGHIA, "co_do": PL_CO_DO, "phap": []}, ensure_ascii=False)};</script>
 <script src="../assets/phap-lanh.js" defer></script>
@@ -5433,24 +5611,33 @@ def pl_trang_nhom(i):
 '''
 
 
+# Bản đồ thực hành (đặc tả Thực hành 12/12/2026): năm phần A–E, chữ nguyên văn; trang hướng dẫn trực quan, không đăng nhập, không lưu dữ liệu sức khỏe.
+BD_PHAN = [('A', 'Bắt đầu', ['Tôi muốn chăm sóc điều gì?', 'Tôi đang ở mức độ nào?', 'Tôi có thể dành bao nhiêu thời gian?', 'Tôi có giới hạn sức khỏe nào cần lưu ý?'],
+            [('phap-lanh/tim.html', 'Hôm nay bạn cần gì?')]),
+           ('B', 'Lựa chọn', ['Chọn nhóm nhu cầu.', 'Chọn pháp lành hoặc phương pháp phù hợp.', 'Chọn thời lượng vừa sức.', 'Đọc lưu ý an toàn.'],
+            [('phap-lanh/tim.html#tam-nhom', 'Tám nhóm nhu cầu'), ('pl-phap.html', '108 Pháp lành'), ('phap-lanh/108-huyet.html', '108 Huyệt lành')]),
+           ('C', 'Thực hành', ['Thực hiện theo hướng dẫn.', 'Điều chỉnh theo khả năng.', 'Ghi nhận cảm nhận sau thực hành.'],
+            [('phap-lanh/an-toan.html', 'An toàn thực hành')]),
+           ('D', 'Duy trì', ['Chọn một thói quen nhỏ.', 'Lặp lại khi phù hợp.', 'Thay đổi khi cơ thể hoặc hoàn cảnh thay đổi.'],
+            [('tinh-thuc/mot-ngay.html', 'Một ngày tỉnh thức'), ('phap-lanh/108-loi-nguyen.html', '108 Nguyện lành')]),
+           ('E', 'Nhìn lại', ['Tôi có duy trì được không?', 'Điều gì phù hợp với mình?', 'Điều gì cần điều chỉnh?', 'Khi nào cần hỗ trợ chuyên môn?'],
+            [('y-dao.html', 'Sức khỏe'), ('dat-lich.html', 'Đặt lịch chăm sóc')])]
 pl_lo_trinh = f'''
 <div class="pl-dem"></div>
 {pl_nav('../', 'phap-lanh/lo-trinh.html')}
 <section class="pl-band"><div class="khung pl-hep" style="text-align:center">
-  <p class="so-muc" style="justify-content:center"><b>·</b><i></i>Hành trình thực hành</p>
+  <p class="so-muc" style="justify-content:center"><b>·</b><i></i>Thực hành · Hỗ trợ</p>
   <h1 class="pl-h2">Bản đồ thực hành</h1>
-  <p class="pl-dan">Từ một pháp đầu tiên, qua các lộ trình theo chủ đề, tới Hành trình Thân – Tâm – Trí. Đi theo nhịp của mình, không chạy theo thành tích.</p>
+  <p class="pl-dan">Giúp mỗi người biết mình đang bắt đầu từ đâu, đã lựa chọn điều gì và có thể tiếp tục như thế nào.</p>
 </div></section>
-<section class="pl-band pl-rung"><div class="khung">{pl_hanh_trinh('../')}
-  <div class="pl-ba" style="margin-top:40px">
-    <div class="the pl-the-cho"><span class="pl-nhan">Cấp 1</span><h3>Một pháp độc lập</h3><p>Chọn một pháp hợp với mình và thực hành.</p></div>
-    <div class="the pl-the-cho"><span class="pl-nhan">Cấp 2</span><h3>Lộ trình theo chủ đề</h3><p>Nhiều pháp liên hệ, xếp theo thứ tự, cho một nhu cầu chăm sóc.</p></div>
-    <div class="the pl-the-cho"><span class="pl-nhan">Cấp 3</span><h3>Hành trình Thân – Tâm – Trí</h3><p>Chương trình dài hạn kết nối nhiều nhóm pháp.</p></div>
-  </div>
-  <p class="pl-ghi giua" style="margin-top:20px">Theo dõi tiến độ cá nhân sẽ mở cùng tài khoản thành viên.</p>
+<section class="pl-band pl-rung"><div class="khung">
+  <ol class="bd-so-do">{''.join(f'<li class="bd-buoc hien-dan"><span class="bd-buoc__chu">{c}</span><h2>{t}</h2><ul>{"".join(f"<li>{x}</li>" for x in ds)}</ul><p class="bd-buoc__toi">{" · ".join(f'<a href="../{h}">{n} →</a>' for h, n in lk)}</p></li>' for c, t, ds, lk in BD_PHAN)}</ol>
+  <p class="pl-ghi giua" style="margin-top:24px">Đi theo nhịp của mình, không chạy theo thành tích. Bản đồ này không yêu cầu đăng nhập và không lưu dữ liệu sức khỏe của bạn.</p>
 </div></section>
+<section class="pl-band"><div class="khung pl-hep">{th_khan('../')}</div></section>
 <script src="../assets/phap-lanh.js" defer></script>
 '''
+
 
 
 # Trang An toàn (nháp con soạn, Thầy duyệt 4 ý 05/12/2026: phần hỏi bác sĩ là lời khuyên, không phải chỉ định;
@@ -5467,15 +5654,57 @@ PL_AN_TOAN_NHOM = [
     ('dao-phap', 'Pháp mang tính văn hóa, tâm linh được gắn nhãn "Góc nhìn văn hóa · tâm linh", hỗ trợ thư giãn, không phải cách chữa bệnh.'),
 ]
 _li = lambda ds: '<ul>' + ''.join(f'<li><b>{a}</b>{b}</li>' if b else f'<li>{a}</li>' for a, b in ds) + '</ul>'
+# An toàn thực hành (đặc tả Thực hành 12/12/2026): 12 nhóm nội dung. Câu chữ lấy từ trang An toàn Thầy đã duyệt (05/12/2026)
+# và nguyên tắc bắt buộc trong đặc tả; nhóm chưa có nội dung duyệt ghi "Đang biên soạn".
+AT_NHOM = [('nguyen-tac', 'Nguyên tắc an toàn trước khi thực hành'), ('danh-gia', 'Đánh giá khả năng vận động'), ('giam-cuong-do', 'Khi nào nên giảm cường độ?'),
+           ('dung-ngay', 'Khi nào cần dừng ngay?'), ('goi-115', 'Những dấu hiệu cảnh báo cần khám y tế'), ('yoga', 'Lưu ý khi tập Yoga'),
+           ('hoi-tho', 'Lưu ý khi thực hành hơi thở'), ('huyet-vi', 'Lưu ý khi tự chăm sóc bằng huyệt vị'), ('cao-tuoi', 'Người cao tuổi và người hạn chế vận động'),
+           ('benh-nen', 'Phụ nữ mang thai và người có bệnh nền'), ('tre-em', 'Trẻ em và nhóm cần giám sát phù hợp'), ('hieu-lam', 'Những hiểu lầm nguy hiểm trong tự chăm sóc sức khỏe')]
+AT_BAT_BUOC = ['Không cố tập khi đau tăng hoặc chóng mặt.', 'Không ép biên độ khớp.', 'Không nín thở hoặc ép thở sâu khi chưa có hướng dẫn phù hợp.',
+               'Không tự châm cứu hoặc tác động mạnh vào vùng nguy hiểm.', 'Không tự ý ngừng thuốc hoặc thay thế điều trị.',
+               'Đau ngực, khó thở nghiêm trọng, ngất, yếu liệt đột ngột, méo miệng hoặc nói khó cần được đánh giá y tế khẩn cấp.']
+
+
+def _at_h(i):
+    k, t = AT_NHOM[i - 1]
+    return f'<h2 class="pl-h3 at-h" id="{k}"><span>{i:02d}</span>{t}</h2>'
+
+
+_li = lambda ds: '<ul>' + ''.join(f'<li><b>{a}</b>{b}</li>' if b else f'<li>{a}</li>' for a, b in ds) + '</ul>'
 pl_an_toan = f"""
 <div class="pl-dem"></div>
-{pl_nav('../')}
+{pl_nav('../', 'phap-lanh/an-toan.html')}
 <section class="pl-band"><div class="khung pl-hep pl-at">
-  <p class="so-muc"><b>·</b><i></i>Thực hành an toàn</p>
-  <h1 class="pl-h2">An toàn khi thực hành Pháp Lành</h1>
-  <p class="pl-dan">Mỗi pháp lành là một cách tự chăm sóc nhẹ nhàng. Để thực hành được lâu và an toàn, mời bạn đọc trang này một lần trước khi bắt đầu.</p>
+  <p class="so-muc"><b>·</b><i></i>Thực hành · Hỗ trợ</p>
+  <h1 class="pl-h2">An toàn thực hành</h1>
+  <p class="pl-dan">Hiểu giới hạn của bản thân, thực hành vừa sức và biết khi nào cần dừng lại hoặc tìm kiếm sự hỗ trợ y tế. Mời bạn đọc trang này một lần trước khi bắt đầu.</p>
+  {th_khan('../').replace('phap-lanh/an-toan.html#goi-115', '#goi-115')}
+  <nav class="at-muc-luc" aria-label="Mười hai nhóm nội dung"><ol>{''.join(f'<li><a href="#{k}">{t}</a></li>' for k, t in AT_NHOM)}</ol></nav>
 
-  <div class="pl-canh-bao" id="goi-115"><h2>Gọi 115 ngay khi có một trong các dấu hiệu sau</h2>
+  <div class="at-bat-buoc"><h2>Nguyên tắc an toàn bắt buộc</h2><ul>{''.join(f'<li>{x}</li>' for x in AT_BAT_BUOC)}</ul></div>
+
+  {_at_h(1)}
+  {_li([('Lắng nghe cơ thể.', ' Pháp lành làm trong sự dịu dàng. Cơ thể báo gì, mình lắng nghe điều đó.'),
+        ('Chọn chỗ an toàn:', ' sàn không trơn, đủ chỗ xung quanh, không quá nóng, có nước uống.'),
+        ('Sau khi ăn no:', ' chờ khoảng 1 đến 2 giờ trước các pháp vận động.'),
+        ('Đang có bệnh hoặc đang điều trị:', ' đọc mục 10 và hỏi ý kiến bác sĩ đang theo dõi mình trước.')])}
+
+  {_at_h(2)}
+  <p class="pl-dan">{DANG_BS}</p>
+
+  {_at_h(3)}
+  {_li([('Không so sánh với hình mẫu.', ' Làm tới mức cơ thể mình cho phép hôm nay.'),
+        ('Vận động chậm, khởi động trước.', ' Có bệnh khớp, cột sống thì làm biên độ nhỏ.'),
+        ('Cảm giác căng nhẹ là bình thường; đau thì không.', '')])}
+
+  {_at_h(4)}
+  {_li([('Dừng ngay khi đau nhói, đau tăng dần hay khó chịu.', ''),
+        ('Không cố tập khi đau tăng hoặc chóng mặt.', ''),
+        ('Chóng mặt khi tập thở:', ' trở về thở tự nhiên, ngồi hoặc nằm nhắm mắt vài phút. Mở mắt, thấy ổn rồi mới từ từ đứng dậy.'),
+        ('Pháp khiến cảm xúc dâng mạnh:', ' dừng lại, trở về với hơi thở và bàn chân chạm đất. Nếu nỗi buồn, lo âu kéo dài, hãy tìm gặp bác sĩ hoặc chuyên gia tâm lý.')])}
+
+  {_at_h(5).replace('id="goi-115"', 'id="canh-bao"')}
+  <div class="pl-canh-bao" id="goi-115"><h3 class="at-h3">Gọi 115 ngay khi có một trong các dấu hiệu sau</h3>
   <p>Đây không phải lúc thực hành pháp lành. Hãy gọi <a href="tel:115">115</a> hoặc nhờ người đưa đến cơ sở y tế có cấp cứu gần nhất.</p>
   <p><b>Dấu hiệu đột quỵ (nhớ BE FAST):</b></p>
   {_li([('Thăng bằng: ', 'đột ngột chóng mặt, mất thăng bằng, đi đứng loạng choạng.'), ('Mắt: ', 'đột ngột mờ mắt, mất thị lực hoặc nhìn đôi.'),
@@ -5486,30 +5715,47 @@ pl_an_toan = f"""
         ('Môi hoặc da tái, xanh, xám.', ''), ('Ngất, lơ mơ, gọi không tỉnh hẳn; co giật.', ''), ('Đau đầu dữ dội đột ngột, khác hẳn mọi lần.', '')])}
   <p>Khi đau ngực, không tự lái xe đến bệnh viện.</p></div>
 
-  <h2 class="pl-h3" id="hoi-bac-si">Lời khuyên: nên hỏi ý kiến bác sĩ trước nếu bạn</h2>
-  <p>Đây là lời khuyên và hướng dẫn chung từ kinh nghiệm làm nghề, không phải chỉ định y khoa. Những trường hợp dưới đây vẫn có thể thực hành, nhưng nên hỏi bác sĩ đang theo dõi mình trước, và thường cần điều chỉnh cách làm. Mỗi trang pháp có mục "Khi nào cần thận trọng" ghi rõ hơn cho pháp đó.</p>
+  {_at_h(6)}
+  {_li([('Không ép biên độ khớp.', ''),
+        ('Người mới bắt đầu:', ' chưa làm các tư thế đứng bằng đầu, trồng chuối vai, ngồi kiết già khi chưa có người hướng dẫn trực tiếp.'),
+        ('Có bệnh khớp, cột sống:', ' làm biên độ nhỏ; cao huyết áp chưa ổn định, bệnh tim, tăng nhãn áp: một số tư thế cần thay đổi (xem mục 10).')])}
+
+  {_at_h(7)}
+  {_li([('Không nín thở hoặc ép thở sâu khi chưa có hướng dẫn phù hợp.', ''),
+        ('Thở nhẹ, không gắng.', ' Không thở mạnh và nhanh nếu bài không hướng dẫn như vậy. Chóng mặt thì trở về thở tự nhiên.'),
+        ('Bệnh hô hấp', ' (hen, phổi tắc nghẽn): hỏi bác sĩ trước các pháp thở.'),
+        ('Pháp sấy, xông nóng', ' (sấy chân, sấy gáy): cẩn thận bỏng, nhất là người tê bì chân tay.')])}
+
+  {_at_h(8)}
+  <p>108 Huyệt lành là thư viện kiến thức Y học cổ truyền, không phải công cụ hướng dẫn tự bấm huyệt để chữa bệnh.</p>
+  {_li([('Không khuyến khích người dùng tự châm cứu.', ''),
+        ('Không tác động sâu hoặc mạnh tại vùng nguy hiểm.', ''),
+        ('Không khẳng định một huyệt có thể chữa khỏi bệnh.', ''),
+        ('Phân biệt kiến thức huyệt vị truyền thống với bằng chứng nghiên cứu hiện đại.', ''),
+        ('Kỹ thuật tác động chuyên sâu', ' thuộc chương trình đào tạo phù hợp và phạm vi chuyên môn.'),
+        ('Đang dùng thuốc chống đông, có rối loạn đông máu, từng bị huyết khối:', ' hỏi bác sĩ trước các pháp xoa bóp, ấn huyệt.'),
+        ('Đang điều trị ung thư:', ' vùng bệnh và vùng xạ trị cần tránh ấn mạnh.')])}
+
+  {_at_h(9)}
+  {_li([('Hay chóng mặt, dễ mất thăng bằng', ', hoặc từ 65 tuổi trở lên: nên hỏi ý kiến bác sĩ trước và thường cần điều chỉnh cách làm.'),
+        ('Loãng xương', ' hoặc từng gãy xương do va chạm nhẹ.'),
+        ('Vừa chấn thương, vừa mổ, đang đau cột sống hoặc khớp', ' (gối, háng, lưng).')])}
+
+  {_at_h(10)}
+  <p>Đây là lời khuyên và hướng dẫn chung từ kinh nghiệm làm nghề, không phải chỉ định y khoa. Những trường hợp dưới đây vẫn có thể thực hành, nhưng nên hỏi bác sĩ đang theo dõi mình trước, và thường cần điều chỉnh cách làm.</p>
   {_li([('Đang mang thai', ' hoặc vừa sinh: tránh môi trường nóng, tránh nằm ngửa lâu.'),
         ('Cao huyết áp chưa ổn định, bệnh tim, tăng nhãn áp:', ' một số tư thế và cách thở cần thay đổi.'),
-        ('Vừa chấn thương, vừa mổ, đang đau cột sống hoặc khớp', ' (gối, háng, lưng).'),
-        ('Loãng xương', ' hoặc từng gãy xương do va chạm nhẹ.'),
-        ('Hay chóng mặt, dễ mất thăng bằng', ', hoặc từ 65 tuổi trở lên.'),
         ('Tiểu đường đang dùng thuốc hoặc tiêm insulin:', ' hỏi bác sĩ trước mọi pháp có nhịn ăn hay thay đổi bữa ăn, vì dễ bị hạ đường huyết.'),
-        ('Đang dùng thuốc chống đông, có rối loạn đông máu, từng bị huyết khối:', ' hỏi trước các pháp xoa bóp, ấn huyệt.'),
-        ('Đang điều trị ung thư:', ' vùng bệnh và vùng xạ trị cần tránh ấn mạnh.'),
-        ('Bệnh hô hấp', ' (hen, phổi tắc nghẽn): hỏi trước các pháp thở.'),
-        ('Đang dùng thuốc điều trị:', ' hỏi bác sĩ hoặc dược sĩ trước khi dùng thảo mộc, vì một số vị có thể tương tác với thuốc.')])}
-  <p>Không ngừng hay giảm thuốc bác sĩ đã kê vì đang thực hành pháp lành.</p>
+        ('Đang dùng thuốc điều trị:', ' hỏi bác sĩ hoặc dược sĩ trước khi dùng thảo mộc, vì một số vị có thể tương tác với thuốc.'),
+        ('Không tự ý ngừng thuốc hoặc thay thế điều trị.', ' Không ngừng hay giảm thuốc bác sĩ đã kê vì đang thực hành.')])}
 
-  <h2 class="pl-h3" id="trong-khi-tap">Trong khi thực hành</h2>
-  <p>Pháp lành làm trong sự dịu dàng. Cơ thể báo gì, mình lắng nghe điều đó.</p>
-  {_li([('Dừng ngay khi đau nhói, đau tăng dần hay khó chịu.', ' Cảm giác căng nhẹ là bình thường; đau thì không.'),
-        ('Chóng mặt khi tập thở:', ' trở về thở tự nhiên, ngồi hoặc nằm nhắm mắt vài phút. Mở mắt, thấy ổn rồi mới từ từ đứng dậy.'),
-        ('Không nín thở gắng sức, không thở mạnh và nhanh', ' nếu pháp không hướng dẫn như vậy.'),
-        ('Người mới bắt đầu:', ' chưa làm các tư thế đứng bằng đầu, trồng chuối vai, ngồi kiết già khi chưa có người hướng dẫn trực tiếp.'),
-        ('Không so sánh với hình mẫu.', ' Làm tới mức cơ thể mình cho phép hôm nay.'),
-        ('Chọn chỗ an toàn:', ' sàn không trơn, đủ chỗ xung quanh, không quá nóng, có nước uống.'),
-        ('Sau khi ăn no:', ' chờ khoảng 1 đến 2 giờ trước các pháp vận động.'),
-        ('Pháp khiến cảm xúc dâng mạnh:', ' dừng lại, trở về với hơi thở và bàn chân chạm đất. Nếu nỗi buồn, lo âu kéo dài, hãy tìm gặp bác sĩ hoặc chuyên gia tâm lý.')])}
+  {_at_h(11)}
+  <p class="pl-dan">{DANG_BS}</p>
+
+  {_at_h(12)}
+  {_li([('Thực hành không thay thế việc đi khám.', ' Đừng dùng pháp lành để trì hoãn việc đi khám khi cơ thể có dấu hiệu bất thường.'),
+        ('Ô tìm theo nhu cầu không chẩn đoán.', ' Nó chỉ gợi ý hướng chăm sóc, không cho biết bạn mắc bệnh gì.')])}
+  <p class="pl-dan">Phần đầy đủ {DANG_BS}</p>
 
   <h2 class="pl-h3" id="theo-nhom">Lưu ý theo nhóm pháp</h2>
   <div class="pl-at__bang">{''.join(f'<div style="--m:{PL_MAU[k]}">{pl_icon(PL_ICON_NHOM[k])}<b>{dict((x[0], x[1]) for x in PL_NHOM)[k]}</b><p>{v}</p></div>' for k, v in PL_AN_TOAN_NHOM)}</div>
@@ -5533,7 +5779,7 @@ pl_an_toan = f"""
 <script src="../assets/phap-lanh.js" defer></script>
 """
 DUONG['phap-lanh/an-toan.html'] = 'phap-lanh/an-toan/'
-TEN_DUONG['phap-lanh/an-toan/'] = 'An toàn khi thực hành'
+TEN_DUONG['phap-lanh/an-toan/'] = 'An toàn thực hành'
 
 # Khuôn trang một pháp: worker điền nội dung pháp đã đăng vào [data-pl-phap] (worker/phap-lanh.js veTrangPhap)
 pl_phap_khuon = f'''
@@ -5557,7 +5803,7 @@ for _x in PL_NHOM:
     DUONG[f'phap-lanh/nhom-{_x[0]}.html'] = f'phap-lanh/nhom/{_x[0]}/'
     TEN_DUONG[f'phap-lanh/nhom/{_x[0]}/'] = _x[1]
 TEN_DUONG['phap-lanh/tim/'] = 'Tìm theo nhu cầu'
-TEN_DUONG['phap-lanh/lo-trinh/'] = 'Bản đồ hành trình'
+TEN_DUONG['phap-lanh/lo-trinh/'] = 'Bản đồ thực hành'
 # Trang lối/nhóm chưa có pháp: không lập chỉ mục cho tới khi có pháp được duyệt
 _PL_CHO = {f'phap-lanh/loi-{x[0]}.html' for x in PL_LOI} | {f'phap-lanh/nhom-{x[0]}.html' for x in PL_NHOM}
 CHO_HOAN_THIEN |= _PL_CHO
@@ -7432,10 +7678,10 @@ PAGES = [
     ('tinh-thuc/loi-cam-ket.html', 'Lời cam kết của Quý Nhơn · Đức Nghiêm Trí', 'Năm nguyên tắc: trung thực, tôn trọng khoa học và y đạo, không tạo lệ thuộc, không thay thế y khoa, lấy con người làm gốc.', loi_cam_ket, '../'),
     ('phap-lanh.html', 'Thực hành · Pháp lành, Nguyện lành, Huyệt lành · Đức Nghiêm Trí', 'Ba cánh cổng thực hành: Pháp lành, Nguyện lành và Huyệt lành, mở miễn phí cho cộng đồng.', phap_lanh, ''),
     ('pl-phap.html', 'Pháp lành · Chín nhóm thực hành · Đức Nghiêm Trí', 'Pháp lành: chín nhóm thực hành nhỏ để chăm sóc thân, nuôi dưỡng tâm và phát triển trí tuệ mỗi ngày.', pl_phap, ''),
-    ('phap-lanh/tim.html', 'Tìm pháp theo nhu cầu · Pháp Lành · Đức Nghiêm Trí', 'Tìm Pháp Lành theo điều bạn đang cần: mỏi vai gáy, khó ngủ, căng thẳng, mệt mỏi.', pl_tim, '../'),
-    ('phap-lanh/an-toan.html', 'An toàn khi thực hành · Pháp Lành · Đức Nghiêm Trí', 'Khi nào gọi 115, khi nào nên hỏi bác sĩ trước, và những điều cần nhớ trong khi thực hành Pháp Lành. Pháp Lành không thay thế chẩn đoán và điều trị y khoa.', pl_an_toan, '../'),
+    ('phap-lanh/tim.html', 'Hôm nay bạn cần gì? · Thực hành · Đức Nghiêm Trí', 'Tìm thực hành theo nhu cầu: đau mỏi, hơi thở, giấc ngủ, cảm xúc, ăn uống, thể lực, thói quen sống lành, tỉnh thức. Không phải công cụ chẩn đoán.', pl_tim, '../'),
+    ('phap-lanh/an-toan.html', 'An toàn thực hành · Thực hành · Đức Nghiêm Trí', 'Hiểu giới hạn của bản thân, thực hành vừa sức, biết khi nào cần dừng lại và khi nào cần gọi 115 hoặc đi khám. Không thay thế chẩn đoán và điều trị y khoa.', pl_an_toan, '../'),
     ('phap-lanh/phap.html', 'Pháp Lành · Đức Nghiêm Trí', 'Một pháp trong 108 Pháp Lành.', pl_phap_khuon, '../'),
-    ('phap-lanh/lo-trinh.html', 'Bản đồ hành trình · Pháp Lành · Đức Nghiêm Trí', 'Bản đồ hành trình thực hành Pháp Lành: từ một pháp đầu tiên, qua lộ trình theo chủ đề, tới Hành trình Thân – Tâm – Trí.', pl_lo_trinh, '../'),
+    ('phap-lanh/lo-trinh.html', 'Bản đồ thực hành · Thực hành · Đức Nghiêm Trí', 'Bản đồ thực hành: bắt đầu từ đâu, lựa chọn thế nào, thực hành an toàn, duy trì mỗi ngày và nhìn lại hành trình chăm sóc chính mình.', pl_lo_trinh, '../'),
 ] + HDD_PAGES + [(f'phap-lanh/loi-{x[0]}.html', f'{x[1]} · Pháp Lành · Đức Nghiêm Trí', f'Lối chăm sóc {x[1].lower()}: {x[2]}', pl_trang_loi(i), '../') for i, x in enumerate(PL_LOI)
 ] + [(f'phap-lanh/nhom-{x[0]}.html', f'{x[1]} · 108 Pháp Lành · Đức Nghiêm Trí', f'{x[1]} trong 108 Pháp Lành: {x[2]}', pl_trang_nhom(i), '../') for i, x in enumerate(PL_NHOM)
 ] + [
@@ -7477,6 +7723,46 @@ def file_ra(d):
     return SITE / (d + '.html')
 
 
+# ===== ĐỊA CHỈ THỰC HÀNH: /phap-lanh/ → /thuc-hanh/ (Thầy duyệt 12/12/2026, đặc tả Thực hành) =====
+# Khóa trang (tên file cũ) giữ nguyên; chỉ đổi địa chỉ xuất bản. Địa chỉ cũ chuyển 301 (từng trang + quy tắc chung /phap-lanh/*).
+# /api/phap-lanh/ (máy chủ) giữ nguyên. /thuc-hanh trước đây chuyển sang /hoc-vien/: nay là trang Thực hành.
+TH_DOI = [('phap-lanh/phap-lanh-tu-tap/', 'thuc-hanh/108-phap-lanh/'), ('phap-lanh/108-loi-nguyen/', 'thuc-hanh/108-nguyen-lanh/'),
+          ('phap-lanh/108-huyet-dai-dao/', 'thuc-hanh/108-huyet-lanh/'), ('phap-lanh/moi-ngay/', 'thuc-hanh/mot-ngay-tinh-thuc/'),
+          ('phap-lanh/lo-trinh/', 'thuc-hanh/ban-do-thuc-hanh/'), ('phap-lanh/', 'thuc-hanh/')]
+
+
+def doi_th(u):
+    for a, b in TH_DOI:
+        if u == a[:-1]:
+            return b[:-1]
+        if u.startswith(a):
+            return b + u[len(a):]
+    return u
+
+
+_TH_CU = {}
+for _k, _v in list(DUONG.items()):
+    if doi_th(_v) != _v:
+        _TH_CU[_v] = doi_th(_v)
+        DUONG[_k] = doi_th(_v)
+for _k, _v in list(CHUYEN_THEM.items()):
+    CHUYEN_THEM[_k] = doi_th(_v)
+for _cu, _moi in _TH_CU.items():
+    CHUYEN_THEM.setdefault(_cu, _moi)
+for _dd in (TEN_DUONG, CHA_RIENG):
+    for _k in [k for k in _dd if doi_th(k) != k]:
+        _dd[doi_th(_k)] = _dd.pop(_k)
+for _k in list(CHA_RIENG):
+    CHA_RIENG[_k] = doi_th(CHA_RIENG[_k])
+_TH_RE = re.compile(r'(?<![\w/.-])/phap-lanh(/[^"\'\s<>)`]*)?(?=["\'\s<>)`]|$)')
+
+
+def th_html(h):
+    """Đổi mọi địa chỉ tuyệt đối /phap-lanh/… còn sót trong trang (liên kết viết sẵn, JSON nhúng) sang /thuc-hanh/…"""
+    h = re.sub(re.escape(WEB) + r'/phap-lanh(/[^"\'\s<>)`]*)?', lambda m: WEB + '/' + doi_th('phap-lanh' + (m.group(1) or '/')), h)
+    return _TH_RE.sub(lambda m: '/' + doi_th('phap-lanh' + (m.group(1) or '/')), h)
+
+
 def chi_muc_tim_kiem():
     """Chỉ mục cho trang Tìm kiếm: tên, địa chỉ, mô tả, các tiêu đề mục và chữ của từng trang."""
     ds = []
@@ -7497,7 +7783,7 @@ if __name__ == '__main__':
     for ten, td, mt, than, goc in PAGES:
         p = file_ra(DUONG[ten])
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(trang(ten, td, mt, hat_nav(chen_phan_cach(ten, than), goc), goc), encoding='utf-8')
+        p.write_text(th_html(trang(ten, td, mt, hat_nav(chen_phan_cach(ten, than), goc), goc)), encoding='utf-8')
         print('đã tạo', p.relative_to(SITE))
     # Khung Pháp Lành cho worker (tên nhóm, chữ mã, màu, tên lối): một nguồn duy nhất là build.py
     (pathlib.Path(__file__).parent / 'worker' / 'pl-khung.json').write_text(json.dumps({
@@ -7516,7 +7802,9 @@ if __name__ == '__main__':
                     dong.append(f'/{cu[:-1]} /{moi} 301')
             continue
         dong.append(f'/{cu} /{moi} 301')
-        dong.append(f'/{cu[:-5]} /{moi} 301')
+        if cu[:-5] != 'thuc-hanh':  # /thuc-hanh nay là trang Thực hành (12/12/2026)
+            dong.append(f'/{cu[:-5]} /{moi} 301')
+    dong += [f'/{a}* /{b}:splat 301' for a, b in TH_DOI]  # địa chỉ /phap-lanh/… cũ không có trong danh sách
     (SITE / '_redirects').write_text('\n'.join(dong) + '\n', encoding='utf-8')
     # Sơ đồ trang cho Google
     ds = [t for t, *_ in PAGES if t not in KHONG_CHI_MUC]
