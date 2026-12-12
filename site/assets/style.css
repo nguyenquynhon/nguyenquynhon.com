@@ -3501,6 +3501,8 @@ body.ivory main .tt-trang-thai{color:#FBF8F1;background:#1F4A3A}
 .ghm-on li{font-size:15px;line-height:1.55;margin-bottom:5px}
 .ghm-on .nhan-bs{align-self:flex-start;margin-top:auto}
 .ghm-goc__ket{margin:clamp(40px,5vw,64px) auto 0}
+/* GÓC ĐỌC VÀ SUY NGẪM (12/12/2026): tiêu đề nhỏ trong bài */
+.ghm-than .ghm-h3{font-family:var(--serif);font-size:clamp(20px,1.8vw,23px);color:var(--vang-2);margin:1.6em 0 .6em;line-height:1.4}
 
 /* Bản đồ năng lượng nhân sinh (12/12/2026) */
 .bdn .ghm-than>section>h2{font-size:clamp(22px,2.2vw,28px);margin:clamp(34px,4.5vw,52px) 0 14px;color:var(--vang-2)}
