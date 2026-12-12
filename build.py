@@ -4328,12 +4328,12 @@ _HOA = '<img src="assets/hoi-tho-tinh-thuc-96.png" alt="" width="44" height="44"
 # 10/12/2026 tối Thầy: Không gian còn 3 mục con. Hành trình tỉnh thức = Triết lý · Hành trình Yogi (8 nhánh Yoga) · Hành trình Y Đạo (Nhân Y Đạo).
 KG_CHINH = [('hanh-trinh-tt.html', bt('con-duong', 'bt'), 'Hành trình tỉnh thức', 'Triết lý, hành trình Yogi và hành trình Y Đạo.'),
             ('tinh-thuc/den-minh-tam.html', bt('den', 'bt'), 'Thắp đèn Minh Tâm', 'Ý nghĩa ngọn đèn và năm bước thắp đèn.'),
-            ('thong-diep.html', _HOA, 'Thông điệp nhân sinh', 'Hoa hướng dương và Đức Nghiêm Trí.')]
+            ('thong-diep.html', _HOA, 'Thông điệp nhân sinh', 'Logo tre tỉnh thức và Đức Nghiêm Trí.')]
 HT_TT = [('tinh-thuc/triet-ly.html', bt('la-ban', 'bt'), 'Triết lý', 'Sức khỏe Tỉnh thức Việt: ba lời nhắc, bốn trụ cột.'),
          ('ve-nha.html', bt('yoga', 'bt'), 'Hành trình Yogi', 'Tám nhánh Yoga, tám cánh cổng quay về ngôi nhà tỉnh thức.'),
          ('nyd-gt.html', bt('sen', 'bt'), 'Hành trình Y Đạo', 'Nhân Y Đạo: lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành.')]
 # 10/12/2026 tối Thầy: Thông điệp nhân sinh có 2 mục con; Hành trình của tôi để lối nhỏ cuối trang.
-TD_DEP = [('y-nghia-logo.html', _HOA, 'Giải mã hoa hướng dương', 'Hướng về ánh sáng, vươn lên từ sự sống, lan tỏa điều lành.'),
+TD_DEP = [('bieu-tuong/logo.html', '<img src="assets/logo-tre-96.png" alt="" width="44" height="44">', 'Logo tre tỉnh thức', 'Dấu hiệu nhận diện của hành trình trở về với sự hiểu biết và tỉnh thức.'),  # Thầy 12/12/2026: thay hoa hướng dương
           ('giai-ma.html', '<span class="kg-bt__chu" lang="zh">德嚴智</span>', 'Đức Nghiêm Trí', 'Đức làm gốc, Nghiêm để tự rèn, Trí để soi đường.'),
           ('hoi-tho.html', bt('tho', 'bt'), 'Hơi thở tỉnh thức', 'Một hơi thở, một lần trở về với sự sống đang hiện diện.')]  # Thầy 11/12/2026
 
@@ -7444,10 +7444,10 @@ KG_HT = [  # cánh cổng 01 · Hành trình tỉnh thức (khóa trang gốc, t
              ('Tâm an có phải là không còn cảm xúc?', ''), ('Biết ơn trong những điều bình dị', ''), ('Khi nào chúng ta thật sự lắng nghe chính mình?', '')]),
     dict(khoa='bieu-tuong.html', ten='Biểu tượng và ý nghĩa', mo='Hệ thống nhận diện và các biểu tượng của Đức Nghiêm Trí.',
          ghi='Ý nghĩa được giải thích theo định hướng và cách diễn giải của thương hiệu, không gán nguồn gốc lịch sử hay giáo lý chưa được xác minh.',
-         cd=[('Ý nghĩa biểu tượng logo Đức Nghiêm Trí', ''), ('Hình tượng cây tre – sức sống và sự bền bỉ', ''),
-             ('Vòng tròn hơi thở – sự trở về và tính liên tục', ''), ('Hoa sen – sự thanh khiết và trưởng dưỡng', ''),
-             ('Ánh sáng – biểu tượng của nhận biết', ''), ('Màu sắc và tinh thần nhận diện thương hiệu', ''),
-             ('Ý nghĩa pháp danh Đức Nghiêm Trí', 'giai-ma.html')]),
+         cd=[('Ý nghĩa biểu tượng logo Đức Nghiêm Trí', 'bieu-tuong/logo.html'), ('Hình tượng cây tre – Sức sống và sự bền bỉ', 'bieu-tuong/cay-tre.html'),
+             ('Vòng tròn hơi thở – Sự trở về và tính liên tục', 'bieu-tuong/vong-tron-hoi-tho.html'), ('Hoa sen – Sự thanh khiết và trưởng dưỡng', 'bieu-tuong/hoa-sen.html'),
+             ('Ánh sáng – Biểu tượng của nhận biết', 'bieu-tuong/anh-sang.html'), ('Màu sắc và tinh thần nhận diện thương hiệu', 'bieu-tuong/mau-sac.html'),
+             ('Ý nghĩa pháp danh Đức Nghiêm Trí', 'giai-ma.html')]),  # Thầy gửi 7 bài 12/12/2026 (BT_BAI)
     dict(khoa='hanh-trinh.html', ten='Người khởi xướng', mo='Vừa đủ để hiểu nguồn gốc và trách nhiệm của người khởi xướng không gian này.', ghi='',
          cd=[('Đức Nghiêm Trí – Người khởi xướng Sức khỏe Tỉnh thức Việt', '#cau-chuyen'), ('Hành trình từ kỹ sư đến con đường chăm sóc sức khỏe tự nhiên', '#ky-su'),
              ('Những trải nghiệm sức khỏe đã làm thay đổi nhận thức', '#dau-benh'), ('Hành trình học hỏi và thực hành YHCT, Yoga trị liệu và chăm sóc tự nhiên', 'chung-nhan.html'),
@@ -7509,12 +7509,12 @@ KHONG_CHI_MUC |= _KG_TRONG
 
 # Sổ "Mới trong Không gian" (trang tổng hiện 3 mục mới nhất, xen kẽ hai cổng). Có bài mới: thêm một dòng (ngày, 'ht'|'vn', tên, một dòng, href).
 KG_MOI = [
+    ('2026-12-12', 'ht', 'Ý nghĩa biểu tượng Đức Nghiêm Trí', 'Cây tre, hoa sen, vòng tròn hơi thở, ánh sáng, màu sắc và pháp danh.', 'bieu-tuong.html'),
     ('2026-12-12', 'ht', 'Ba ánh sáng cần nuôi dưỡng', 'Sáng nơi Thân · Sáng nơi Tâm · Sáng nơi Trí. Minh Tâm là nơi ba ánh sáng giao hòa.', 'ba-anh-sang.html'),
     ('2026-12-11', 'ht', 'Tinh thần Đức Nghiêm Trí', 'Cùng nhau hiểu mình, biết chăm sóc, sống tỉnh thức.', 'tinh-thuc/triet-ly.html#tinh-than-duc-nghiem-tri'),
     ('2026-12-11', 'vn', 'Góc Hiểu mình', 'Mười lăm bài nền tảng về cơ thể, tâm trí, cảm xúc, thói quen và lối sống.', _GHM),
     ('2026-12-10', 'ht', 'Thắp đèn Minh Tâm', 'Ý nghĩa ngọn đèn, phút tĩnh tâm và biết ơn nhân duyên.', 'tinh-thuc/den-minh-tam.html'),
     ('2026-12-06', 'ht', 'Hơi thở tỉnh thức', 'Một hơi thở, một lần trở về với sự sống đang hiện diện.', 'hoi-tho.html'),
-    ('2026-12-06', 'ht', 'Đức Nghiêm Trí', 'Ý nghĩa ba chữ Đức – Nghiêm – Trí.', 'giai-ma.html'),
     ('2026-12-02', 'vn', 'Năm câu tự soi', 'Hôm nay bạn thế nào? Mở từng câu, đọc chậm, trả lời trong lòng.', 've-nha.html#tu-soi'),
 ]
 _KG_CONG_TEN = {'ht': 'Hành trình tỉnh thức', 'vn': 'Về nhà – Hiểu mình'}
@@ -8219,19 +8219,285 @@ KG_TRANG_MOI.append((BAS_TEN, 'Ba ánh sáng cần nuôi dưỡng: Thân – Tâ
                      'Khám phá triết lý Thân – Tâm – Trí qua ba ánh sáng cần nuôi dưỡng: chăm sóc cơ thể, chuyển hóa nội tâm và phát triển trí tuệ để sống tỉnh thức.', ba_anh_sang, ''))
 
 
+
+# ===== Ý NGHĨA BIỂU TƯỢNG VÀ TINH THẦN THƯƠNG HIỆU ĐỨC NGHIÊM TRÍ (Thầy gửi 12/12/2026, nguyên văn) =====
+# Trang chuyên mục = bieu-tuong.html (/khong-gian/bieu-tuong-y-nghia/): lời dẫn, ba lớp (BT_LOP), thẻ gọn 7 bài, lời kết.
+# Bảy bài riêng (BT_BAI): 6 bài mới /khong-gian/bieu-tuong-y-nghia/<slug>/, bài 7 pháp danh giữ địa chỉ cũ giai-ma.html (/khong-gian/giai-ma-duc-nghiem-tri/).
+# Nội dung bài: chuỗi = đoạn văn; ('h', x) = tiêu đề nhỏ; ('ul', [..]) = danh sách chấm; ('mau', mã màu, tên) = ô màu.
+# Thầy dặn: không thần bí hóa, không gán nguồn gốc lịch sử/giáo lý chưa có căn cứ; hạn chế lấy cá nhân làm trung tâm.
+BT_TEN_CM = 'Ý nghĩa biểu tượng và tinh thần thương hiệu Đức Nghiêm Trí'
+BT_PHU = 'Triết lý nhận diện – Giá trị cốt lõi – Con đường thực hành'
+BT_DAN = ['Đức Nghiêm Trí không hướng đến việc xây dựng một hình ảnh thương hiệu hào nhoáng hay tôn vinh một cá nhân. Những biểu tượng được lựa chọn đều mang ý nghĩa nhắc nhớ về một con đường: trở về với chính mình, hiểu cơ thể, nuôi dưỡng tâm thức và sống có ý thức hơn trong từng hành động.',
+          'Các diễn giải dưới đây thể hiện tinh thần và định hướng riêng của thương hiệu Đức Nghiêm Trí.']
+BT_GHI = 'Ý nghĩa được giải thích theo định hướng và cách diễn giải của thương hiệu, không gán nguồn gốc lịch sử hay giáo lý chưa được xác minh.'
+BT_DO_TRIEN = '#A00000'  # màu đỏ đo trên ảnh ấn triện chân trang (assets/an-trien-240.png)
+_MAU = '<span class="btym-o" style="--o:{0}"></span>'
+
+BT_BAI = [
+    dict(so=1, khoa='bieu-tuong/logo.html', slug='y-nghia-bieu-tuong-logo', anh='logo',
+         ten='Ý nghĩa biểu tượng logo Đức Nghiêm Trí', phu='Từ biểu tượng nhận diện đến tinh thần tỉnh thức',
+         mo='Logo là dấu hiệu nhận diện của hành trình trở về với sự hiểu biết, tỉnh thức và nuôi dưỡng đời sống lành mạnh.',
+         than=['Một biểu tượng có giá trị không chỉ nằm ở hình dáng đẹp mắt, mà còn ở những giá trị mà nó gợi nhắc cho người nhìn.',
+               'Logo Đức Nghiêm Trí được định hướng như một dấu hiệu nhận diện của hành trình trở về với sự hiểu biết, tỉnh thức và nuôi dưỡng đời sống lành mạnh.',
+               'Mỗi đường nét, hình khối và chi tiết trong biểu tượng cần hướng đến ba giá trị nền tảng:',
+               ('ul', ['<b>Thân:</b> Biết lắng nghe, chăm sóc và tôn trọng cơ thể.', '<b>Tâm:</b> Biết quan sát cảm xúc, nuôi dưỡng sự bình an.',
+                       '<b>Trí:</b> Biết học hỏi, phân biệt và ứng dụng hiểu biết đúng đắn vào cuộc sống.']),
+               'Biểu tượng không đại diện cho một phương pháp chữa lành duy nhất, cũng không hàm ý rằng chỉ cần nhìn vào logo là có thể đạt được sự chuyển hóa.',
+               'Nó là lời nhắc về một nguyên tắc giản dị: Sức khỏe cần được xây dựng bằng sự hiểu biết và thực hành mỗi ngày.'],
+         cot='Hiểu mình – Biết chăm sóc – Sống tỉnh thức.'),
+    dict(so=2, khoa='bieu-tuong/cay-tre.html', slug='hinh-tuong-cay-tre', anh='tre',
+         ten='Hình tượng cây tre – Sức sống và sự bền bỉ', phu='Bài học từ một loài cây gần gũi với đời sống Việt Nam',
+         mo='Năm phẩm chất của tre: gốc rễ vững vàng, thân rỗng khiêm nhường, dẻo dai, sống thành cộng đồng, không quên cội rễ.',
+         than=['Tre là hình ảnh quen thuộc trong văn hóa và đời sống người Việt. Tre có thể vươn lên trong điều kiện đất đai không phải lúc nào cũng thuận lợi, có thân rỗng nhưng không vì thế mà yếu đuối, có sự dẻo dai để thích nghi trước gió.',
+               'Trong tinh thần thương hiệu Đức Nghiêm Trí, cây tre được lựa chọn như một hình ảnh gợi nhắc về năm phẩm chất:',
+               ('h', 'Thứ nhất – Gốc rễ vững vàng.'),
+               'Một con người muốn sống khỏe cần có nền tảng. Cơ thể cần được chăm sóc đúng cách, tâm trí cần được nuôi dưỡng và nhận thức cần được xây dựng trên hiểu biết.',
+               ('h', 'Thứ hai – Thân rỗng, lòng khiêm nhường.'),
+               'Hình ảnh thân tre rỗng có thể gợi nhắc về thái độ không ngừng học hỏi. Khi biết mình còn thiếu hiểu biết, con người mới có không gian để tiếp nhận điều mới.',
+               ('h', 'Thứ ba – Dẻo dai nhưng không buông xuôi.'),
+               'Sức khỏe không phải là trạng thái bất biến. Cơ thể luôn thay đổi theo tuổi tác, môi trường và hoàn cảnh. Biết thích nghi, điều chỉnh và phục hồi là một năng lực quan trọng.',
+               ('h', 'Thứ tư – Mọc thành bụi, sống cùng cộng đồng.'),
+               'Tre không chỉ đứng riêng lẻ mà còn tạo thành lũy, thành bụi. Hình ảnh ấy gợi nhắc tinh thần cộng đồng, cùng học hỏi, cùng thực hành và cùng nâng đỡ nhau.',
+               ('h', 'Thứ năm – Vươn lên nhưng không quên cội rễ.'),
+               'Phát triển không có nghĩa là chạy theo những điều mới lạ. Cần biết tiếp thu tinh hoa, đồng thời giữ gìn những giá trị tốt đẹp và phù hợp với đời sống.'],
+         cot='Sống có gốc rễ – Tâm có khoảng trống – Thân có sức sống – Trí biết khiêm nhường.'),
+    dict(so=3, khoa='bieu-tuong/vong-tron-hoi-tho.html', slug='vong-tron-hoi-tho', anh='tho',
+         ten='Vòng tròn hơi thở – Sự trở về và tính liên tục', phu='Hơi thở là chiếc cầu nối giữa thân thể và sự nhận biết',
+         mo='Ba ý nghĩa: sự trở về, tính liên tục, sự kết nối. Kèm một thực hành đơn giản 3–5 phút.',
+         than=['Trong đời sống thường ngày, chúng ta thực hiện hàng nghìn nhịp thở mà ít khi thực sự chú ý đến chúng.',
+               'Hơi thở vẫn diễn ra dù ta có nhận biết hay không. Nhưng khi chủ động quan sát hơi thở, ta có thêm một cơ hội để nhận ra trạng thái của cơ thể và tâm trí trong hiện tại.',
+               'Vòng tròn hơi thở trong tinh thần Đức Nghiêm Trí gợi nhắc ba ý nghĩa:',
+               ('h', 'Sự trở về.'),
+               'Khi tâm trí bị cuốn theo công việc, lo lắng và những biến động bên ngoài, việc dừng lại quan sát một vài nhịp thở giúp ta có cơ hội quay về với những gì đang diễn ra trong cơ thể.',
+               ('h', 'Tính liên tục.'),
+               'Hơi thở có nhịp vào và nhịp ra. Sự sống cũng có những chu kỳ tiếp nhận, chuyển hóa, nghỉ ngơi và tái tạo. Chúng ta cần học cách tôn trọng những nhịp điệu tự nhiên ấy.',
+               ('h', 'Sự kết nối.'),
+               'Hơi thở liên quan trực tiếp đến hoạt động sinh lý của cơ thể, đồng thời có thể được sử dụng như một điểm tựa trong thực hành chú tâm.',
+               ('th', 'Một thực hành đơn giản:', ['Ngồi hoặc nằm ở tư thế thoải mái.', 'Nhẹ nhàng nhận biết hơi thở đang đi vào.', 'Nhận biết hơi thở đang đi ra.',
+                                                 'Không cố kéo dài hoặc ép hơi thở.', 'Duy trì khoảng 3–5 phút, tùy khả năng.']),
+               'Mục tiêu không phải là tạo ra một trạng thái đặc biệt, mà là học cách nhận biết chính mình.'],
+         cot='Hơi thở là điểm tựa. Sự nhận biết là con đường trở về.'),
+    dict(so=4, khoa='bieu-tuong/hoa-sen.html', slug='hoa-sen', anh='sen',
+         ten='Hoa sen – Sự thanh khiết và trưởng dưỡng', phu='Nuôi dưỡng những giá trị tốt đẹp từ bên trong',
+         mo='Thanh khiết trong nhận thức, nuôi dưỡng sự bình an, trưởng dưỡng bằng thực hành.',
+         than=['Hoa sen là hình ảnh quen thuộc trong văn hóa Á Đông và đời sống tinh thần của người Việt. Trong nhiều bối cảnh, hoa sen gợi nhắc đến sự thanh khiết, sự vươn lên và khả năng giữ gìn vẻ đẹp giữa môi trường không hoàn hảo.',
+               'Trong tinh thần thương hiệu Đức Nghiêm Trí, hoa sen được diễn giải như biểu tượng của quá trình trưởng dưỡng con người.',
+               ('h', 'Thanh khiết trong nhận thức.'),
+               'Biết quan sát những suy nghĩ, định kiến và thói quen của mình. Không vội vàng tin vào mọi điều nghe thấy, cũng không dễ dàng phủ nhận những điều chưa hiểu.',
+               ('h', 'Nuôi dưỡng sự bình an.'),
+               'Bình an không có nghĩa là cuộc sống không còn khó khăn. Đó là khả năng nhận biết và ứng xử có ý thức trước những biến động.',
+               ('h', 'Trưởng dưỡng bằng thực hành.'),
+               'Không ai có thể trở nên hiểu biết chỉ bằng việc đọc thật nhiều. Sự chuyển hóa cần được nuôi dưỡng qua những hành động cụ thể: ăn uống điều độ, vận động phù hợp, nghỉ ngơi đầy đủ, quan sát tâm và sống có trách nhiệm.',
+               'Hoa sen cũng nhắc chúng ta rằng sự trưởng thành không phải là cuộc đua để trở nên tốt hơn người khác, mà là hành trình nhận ra và điều chỉnh những điều chưa phù hợp nơi chính mình.'],
+         cot='Sống giữa cuộc đời nhưng không ngừng nuôi dưỡng những giá trị tốt đẹp bên trong.'),
+    dict(so=5, khoa='bieu-tuong/anh-sang.html', slug='anh-sang', anh='sang',
+         ten='Ánh sáng – Biểu tượng của nhận biết', phu='Từ thiếu hiểu biết đến hiểu mình và biết chăm sóc',
+         mo='Ba tầng ý nghĩa: nhìn thấy cơ thể, nhìn thấy tâm mình, nhìn thấy con đường phù hợp.',
+         than=['Ánh sáng giúp con người nhìn thấy những gì trước đó chưa được nhận ra.',
+               'Trong tinh thần Đức Nghiêm Trí, ánh sáng không được xem như một quyền năng huyền bí hay một năng lượng có khả năng chữa bệnh, mà là hình ảnh tượng trưng cho sự hiểu biết và nhận thức.',
+               'Có ba tầng ý nghĩa:',
+               ('h', 'Nhìn thấy cơ thể.'),
+               'Biết nhận ra những thay đổi về sức khỏe, dấu hiệu bất thường, giới hạn vận động và nhu cầu nghỉ ngơi của bản thân.',
+               ('h', 'Nhìn thấy tâm mình.'),
+               'Biết nhận diện cảm xúc, căng thẳng, lo âu và những phản ứng thường ngày. Thay vì phản ứng ngay lập tức, ta có thể học cách dừng lại và quan sát.',
+               ('h', 'Nhìn thấy con đường phù hợp.'),
+               'Khi hiểu biết hơn, chúng ta có khả năng lựa chọn phương pháp chăm sóc sức khỏe phù hợp, biết khi nào có thể tự chăm sóc và khi nào cần tìm đến sự hỗ trợ của người có chuyên môn.',
+               'Ánh sáng không làm thay con người bước đi. Nó chỉ giúp con người nhìn rõ hơn con đường mình đang đi.'],
+         cot='Hiểu biết soi sáng nhận thức. Thực hành chuyển hóa đời sống.'),
+    dict(so=6, khoa='bieu-tuong/mau-sac.html', slug='mau-sac-nhan-dien-thuong-hieu', anh='mau',
+         ten='Màu sắc và tinh thần nhận diện thương hiệu', phu='Sự giản dị, trầm tĩnh và gần gũi với tự nhiên',
+         mo='Xanh trầm, vàng kim, đỏ triện: tự nhiên, điềm tĩnh, bền vững và không phô trương.',
+         than=['Màu sắc là một phần của ngôn ngữ thị giác. Việc lựa chọn màu sắc cho thương hiệu Đức Nghiêm Trí hướng đến cảm giác tự nhiên, điềm tĩnh, bền vững và không phô trương.',
+               ('h', 'Màu xanh trầm – Sự tĩnh tại và chiều sâu.', ['#0F3D1F', '#4F8F2E']),
+               'Gợi liên tưởng đến thiên nhiên, rừng cây và không gian tĩnh lặng. Đây là màu nền giúp tạo cảm giác nhẹ nhàng, hạn chế sự rực rỡ không cần thiết.',
+               ('h', 'Màu vàng kim – Ánh sáng và giá trị nhận thức.', ['#F7C744']),
+               'Được sử dụng như điểm nhấn, gợi liên tưởng đến ánh sáng, sự sáng rõ và những giá trị được chắt lọc qua thời gian.',
+               ('h', 'Màu đỏ triện – Dấu ấn và sự xác tín.', [BT_DO_TRIEN]),
+               'Hình ảnh con dấu đỏ mang tinh thần của một dấu ấn nhận diện truyền thống. Nó tạo điểm nhấn thị giác, gợi sự trang trọng và tính nhất quán.',
+               ('h', 'Tinh thần chung của bảng màu:'),
+               'Không phô trương để gây chú ý. Không cầu kỳ để chứng tỏ giá trị. Mỗi màu sắc đều cần phục vụ cho sự hài hòa và khả năng nhận diện lâu dài.'],
+         cot='Mộc mạc trong hình thức – Sâu sắc trong nội dung – Nhất quán trong thực hành.'),
+    dict(so=7, khoa='giai-ma.html', slug='', anh='trien',
+         ten='Ý nghĩa pháp danh Đức Nghiêm Trí', phu='Nghiêm túc trong thực hành – Sáng rõ trong nhận thức',
+         mo='Lấy Đức làm nền, lấy Nghiêm làm phương thức và lấy Trí làm ánh sáng soi đường.',
+         than=['Đức Nghiêm Trí (<span lang="zh">德嚴智</span>) là pháp danh được sử dụng làm tên gọi cho định hướng thương hiệu và không gian chia sẻ tri thức này.',
+               'Trong cách diễn giải của thương hiệu, ba chữ Đức – Nghiêm – Trí được xem như ba giá trị cần được nuôi dưỡng trong quá trình học tập và thực hành.',
+               ('h', 'Đức (<span lang="zh">德</span>) – Nền tảng của đời sống có trách nhiệm.'),
+               'Đức gợi nhắc đến phẩm chất, đạo đức và cách con người đối xử với chính mình, với người khác và với cộng đồng.',
+               'Trong chăm sóc sức khỏe, điều này thể hiện qua sự chân thành, tôn trọng người được chăm sóc, không lợi dụng niềm tin và không đưa ra những lời hứa vượt quá khả năng chuyên môn.',
+               ('h', 'Nghiêm (<span lang="zh">嚴</span>) – Sự nghiêm túc và kỷ luật.'),
+               'Nghiêm không có nghĩa là cứng nhắc hay khắt khe với người khác.',
+               'Đó là sự nghiêm túc với chính mình: nghiêm túc trong học tập, cẩn trọng trong thực hành, tôn trọng nguyên tắc chuyên môn và kiên trì với những điều đúng đắn.',
+               'Trong hành trình chăm sóc sức khỏe, sự tùy tiện có thể gây ra những hậu quả không đáng có. Vì vậy, lòng tốt cần đi cùng hiểu biết và trách nhiệm.',
+               ('h', 'Trí (<span lang="zh">智</span>) – Sự hiểu biết và khả năng phân biệt.'),
+               'Trí không chỉ là tích lũy kiến thức, mà còn là khả năng nhận biết điều gì phù hợp, điều gì chưa có căn cứ và điều gì cần tiếp tục học hỏi.',
+               'Trong lĩnh vực sức khỏe, trí tuệ còn thể hiện ở việc biết giới hạn của phương pháp mình sử dụng, không tuyệt đối hóa một trường phái và biết phối hợp với y học hiện đại khi cần thiết.',
+               ('h', 'Đức – Nghiêm – Trí là ba giá trị cần được thực hành song hành.'),
+               ('ul', ['Có lòng tốt nhưng thiếu hiểu biết có thể dẫn đến giúp đỡ sai cách.',
+                       'Có kiến thức nhưng thiếu đạo đức có thể dẫn đến việc sử dụng tri thức vì lợi ích cá nhân.',
+                       'Có kỷ luật nhưng thiếu trí tuệ có thể trở thành sự cứng nhắc.']),
+               'Vì vậy, thương hiệu Đức Nghiêm Trí lựa chọn tinh thần: lấy Đức làm nền, lấy Nghiêm làm phương thức và lấy Trí làm ánh sáng soi đường.',
+               ('ghi', 'Đây là cách diễn giải giá trị theo định hướng thương hiệu, không phải khẳng định về nguyên nghĩa lịch sử hay nguồn gốc giáo lý của pháp danh.')],
+         cot='Có Đức để phụng sự. Có Nghiêm để thực hành. Có Trí để soi sáng con đường.'),
+]
+# Ba lớp nội dung (Thầy đề xuất): nhóm, vai trò, số bài
+BT_LOP = [('Biểu tượng tự nhiên', 'Triết lý sống', [2, 4]),
+          ('Biểu tượng nhận thức', 'Tinh thần tỉnh thức', [1, 3, 5]),
+          ('Nhận diện thương hiệu', 'Bản sắc và giá trị', [6, 7])]
+BT_KET_TIEU = 'Biểu tượng chỉ có giá trị khi được sống bằng hành động'
+BT_KET = ['Một logo đẹp có thể tạo nên sự nhận diện. Một biểu tượng có ý nghĩa có thể gợi mở những suy ngẫm. Nhưng điều làm nên giá trị lâu dài của một thương hiệu không nằm ở hình ảnh bên ngoài, mà nằm ở những việc được thực hiện mỗi ngày.',
+          'Đức Nghiêm Trí hướng đến một không gian chia sẻ và thực hành sức khỏe tỉnh thức, nơi tri thức được chuyển thành hành động, sự hiểu biết được nuôi dưỡng bằng trải nghiệm và lòng phụng sự được thể hiện qua những việc làm thiết thực.',
+          'Không cần bắt đầu bằng những điều lớn lao.',
+          'Có thể bắt đầu bằng một hơi thở được nhận biết, một bữa ăn có ý thức, một động tác vận động phù hợp, một lần biết lắng nghe cơ thể hay một hành động tử tế với người bên cạnh.']
+BT_KET_CAU = 'Bởi sức khỏe không chỉ là điều chúng ta mong cầu, mà còn là điều chúng ta cần học cách chăm sóc mỗi ngày.'
+# Ảnh hòa nền (không mặt người). Gợi ý ảnh của Thầy: Cây tre · Hoa sen · Vòng tròn hơi thở · Ánh sáng (kèm câu ngắn).
+BT_ANH = {'logo': ('logo-tre-mau-420', 'Logo Đức Nghiêm Trí: cây tre xanh, vòng tròn nét bút, ngọn lửa vàng trên đóa sen', 'Logo · Đức Nghiêm Trí'),
+          'tre': ('img/nt/ngay-suong-tre-480', 'Cành tre xanh đọng sương trong nắng sớm', 'Gốc rễ và sức sống.'),
+          'tho': ('img/nt/ngay-hoi-tho-480', 'Đôi bàn tay đặt nhẹ lên bụng, nhận biết hơi thở', 'Trở về và nhận biết.'),
+          'sen': ('img/nt/ngay-sen-480', 'Đóa sen hồng nở trên mặt hồ lúc bình minh', 'Thanh khiết và trưởng dưỡng.'),
+          'sang': ('img/den-minh-tam/bai-01-720', 'Đèn lồng sen tỏa sáng bên cánh cửa gỗ', 'Hiểu biết và nhận thức.'),
+          'trien': ('an-trien-240', 'Ấn triện đỏ ba chữ 德嚴智 Đức Nghiêm Trí', 'Đức · Nghiêm · Trí'),
+          'mau': ('', '', 'Xanh trầm · Vàng kim · Đỏ triện')}
+
+
+def _bt_bai(so):
+    return BT_BAI[so - 1]
+
+
+def bt_anh(b, goc='', lop='bty-anh', toi=False):
+    """Ảnh hòa nền: mép mờ dần vào trang, không khung. Bài màu sắc dùng ba ô màu thay ảnh."""
+    a, alt, _ = BT_ANH[b['anh']]
+    if b['anh'] == 'mau':
+        return (f'<div class="{lop} bty-anh--mau" role="img" aria-label="Bảng màu Đức Nghiêm Trí: xanh trầm, xanh lá, vàng kim, đỏ triện">'
+                + ''.join(_MAU.format(m) for m in ('#0F3D1F', '#4F8F2E', '#F7C744', BT_DO_TRIEN)) + '</div>')
+    if b['anh'] == 'logo' and toi:  # nền tối: tre + vòng trắng, lửa + sen vàng (bản web)
+        return (f'<picture class="{lop} bty-anh--logo"><source srcset="{goc}assets/logo-tre-420.webp" type="image/webp">'
+                f'<img src="{goc}assets/logo-tre-160.png" alt="{alt}" width="420" height="420" loading="lazy"></picture>')
+    if b['anh'] in ('logo', 'trien'):
+        w, h = (420, 420) if b['anh'] == 'logo' else (124, 240)
+        return (f'<picture class="{lop} bty-anh--{b["anh"]}"><source srcset="{goc}assets/{a}.webp" type="image/webp">'
+                f'<img src="{goc}assets/{a}.png" alt="{alt}" width="{w}" height="{h}" loading="lazy"></picture>')
+    w, h = (720, 480) if a.endswith('720') else (480, 480)
+    return (f'<picture class="{lop}"><source srcset="{goc}assets/{a}.webp" type="image/webp">'
+            f'<img src="{goc}assets/{a}.jpg" alt="{alt}" width="{w}" height="{h}" loading="lazy"></picture>')
+
+
+def bt_lk(b, goc=''):
+    return goc + b['khoa']
+
+
+def bt_the(b, goc=''):
+    """Cánh cổng vòm (Thầy 12/12/2026: cổng đẹp, sinh động hơn): tranh trong vòm + số + tên + một dòng + Bước vào."""
+    return (f'<a class="bty-the hien-dan" href="{bt_lk(b, goc)}"><span class="bty-the__vom">{bt_anh(b, goc, "bty-the__anh", toi=True)}'
+            f'<span class="bty-the__so">{b["so"]:02d}</span></span>'
+            f'<span class="bty-the__chu"><b>{b["ten"]}</b><span>{b["mo"]}</span><i>Bước vào →</i></span></a>')
+
+
+def _bt_than(ds):
+    o = ''
+    for x in ds:
+        if isinstance(x, str):
+            o += f'<p>{x}</p>'
+        elif x[0] == 'h':
+            mau = ''.join(_MAU.format(m) + f'<code>{m}</code>' for m in (x[2] if len(x) > 2 else []))
+            o += f'<h2 class="bty-bai__h">{x[1]}</h2>' + (f'<p class="btym-hang">{mau}</p>' if mau else '')
+        elif x[0] == 'ul':
+            o += '<ul class="bty-bai__ds">' + ''.join(f'<li>{y}</li>' for y in x[1]) + '</ul>'
+        elif x[0] == 'th':
+            o += f'<div class="tt-an-toan bty-bai__th"><b>{x[1]}</b><ul class="bty-bai__ds">' + ''.join(f'<li>{y}</li>' for y in x[2]) + '</ul></div>'
+        elif x[0] == 'ghi':
+            o += f'<p class="bty-bai__ghi">{x[1]}</p>'
+    return o
+
+
+# Bài logo: đối chiếu đúng logo đang dùng, chỉ mô tả hình có thật, không suy diễn thêm nghĩa từng nét.
+_BT_LOGO_DOI = '''<div class="bty-doi">
+  <p class="bty-doi__nhan">Logo đang dùng trên website</p>
+  <ul>
+    <li><b>Biểu tượng hình</b>Cây tre xanh, vòng tròn nét bút ôm quanh, ngọn lửa vàng trên đóa sen vàng. Dùng ở đầu trang, biểu tượng trang và ảnh chia sẻ.</li>
+    <li><b>Ấn triện</b>Con dấu đỏ ba chữ <span lang="zh">德嚴智</span>. Dùng ở chân trang.</li>
+  </ul>
+  <p class="bty-doi__di">Các hình ảnh có trong logo được nói riêng ở từng bài: <a href="cay-tre.html">Cây tre</a> · <a href="vong-tron-hoi-tho.html">Vòng tròn hơi thở</a> · <a href="hoa-sen.html">Hoa sen</a> · <a href="anh-sang.html">Ánh sáng</a> · <a href="mau-sac.html">Màu sắc</a> · <a href="../giai-ma.html">Pháp danh</a></p>
+</div>'''
+
+
+def bt_bai_trang(b):
+    goc = '' if '/' not in b['khoa'] else '../'
+    i = b['so'] - 1
+    truoc = BT_BAI[i - 1] if i > 0 else None
+    sau = BT_BAI[i + 1] if i + 1 < len(BT_BAI) else None
+    lop = next(t for t, _, ds in BT_LOP if b['so'] in ds)
+    them = _BT_LOGO_DOI if b['anh'] == 'logo' else ''
+    return f'''{chuong_dau(f'{b["so"]:02d}', lop, b['ten'], 'Ý nghĩa biểu tượng · Đức Nghiêm Trí', b['phu'], goc=goc)}
+<section class="muc" style="padding-top:clamp(26px,4vw,56px)"><div class="khung bai bty-bai">
+  <figure class="bty-bai__hinh">{bt_anh(b, goc)}<figcaption>{BT_ANH[b['anh']][2]}</figcaption></figure>
+  {them}
+  {_bt_than(b['than'])}
+  <div class="cc-trich"><p>{b['cot']}</p><cite>THÔNG ĐIỆP CỐT LÕI</cite></div>
+  <p class="bty-bai__ghi">{BT_GHI}</p>
+</div></section>
+<section class="muc dai-phu"><div class="khung kgh-hep">
+  <nav class="kgh-tiep" aria-label="Bài trước và sau">
+    {f'<a href="{bt_lk(truoc, goc)}"><small>← Bài trước</small>{truoc["ten"]}</a>' if truoc else '<span></span>'}
+    {f'<a class="kgh-tiep__sau" href="{bt_lk(sau, goc)}"><small>Bài tiếp →</small>{sau["ten"]}</a>' if sau else '<span></span>'}
+  </nav>
+  <p class="kgh-ve"><a href="{goc}bieu-tuong.html">← {BT_TEN_CM}</a></p>
+</div></section>'''
+
+
+# Trang chuyên mục: thay trang Biểu tượng và ý nghĩa cũ (hai thẻ giải mã)
+_bt_nhom = kg_nhom_khoi(KG_HT, 6)
+_bt_nhom = re.sub(r'\s*<ol class="kgh-cd">.*?</ol>', '', _bt_nhom, count=1, flags=re.S)  # bảy bài đã có thẻ ở trên, không lặp danh sách
+_bt_nhom = re.sub(r'\s*<p class="kgh-ghi hien-dan">.*?</p>', '', _bt_nhom, count=1, flags=re.S)
+bieu_tuong = f'''
+{chuong_dau('07', 'Hành trình tỉnh thức', BT_TEN_CM, 'Biểu tượng và ý nghĩa', BT_PHU)}
+<section class="muc kgh-gioi" style="padding-top:clamp(26px,4vw,56px)"><div class="khung kgh-hep">
+  <p class="tom-chot hien-dan">{BT_DAN[0]}</p>
+  <p class="hien-dan bty-dan2">{BT_DAN[1]}</p>
+  <p class="kgh-ghi hien-dan">{BT_GHI}</p>
+</div></section>
+''' + ''.join(f'''<section class="muc bty-lop{' dai-phu' if k % 2 else ''}" id="lop-{k + 1}"><div class="khung">
+  <p class="so-muc kgh-giua hien-dan"><b>{k + 1:02d}</b><i></i>{v}</p>
+  <h2 class="bty-lop__ten hien-dan">{t}</h2>
+  <div class="bty-luoi bty-luoi--{len(ds)}">{''.join(bt_the(_bt_bai(s)) for s in ds)}</div>
+</div></section>
+''' for k, (t, v, ds) in enumerate(BT_LOP)) + f'''<section class="muc" id="loi-ket"><div class="khung kgh-hep">
+  <p class="so-muc kgh-giua hien-dan"><b>·</b><i></i>Lời kết</p>
+  <h2 class="bty-lop__ten hien-dan">{BT_KET_TIEU}</h2>
+  <div class="hien-dan bty-ket">{''.join(f'<p>{p}</p>' for p in BT_KET)}</div>
+  {trang_ket(BT_KET_CAU, 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', 'ĐỨC NGHIÊM TRÍ')}
+</div></section>
+{_bt_nhom}'''
+giai_ma = bt_bai_trang(_bt_bai(7))  # bản mới thay bài pháp danh cũ (GM_* để dành)
+CHEN_PC.pop('giai-ma.html', None)
+# Thầy 12/12/2026: thay bài hoa hướng dương bằng logo tre. Trang cũ bỏ, địa chỉ cũ chuyển 301 sang bài logo mới.
+DUONG[YN_TEN] = DUONG['bieu-tuong/logo.html'] = 'khong-gian/bieu-tuong-y-nghia/y-nghia-bieu-tuong-logo/'
+CHUYEN_THEM['khong-gian/y-nghia-logo-thuc-tinh/'] = DUONG[YN_TEN]
+BO_TRANG_V2.add(YN_TEN)
+for _b in BT_BAI[:6]:
+    DUONG[_b['khoa']] = f'khong-gian/bieu-tuong-y-nghia/{_b["slug"]}/'
+    TEN_DUONG[DUONG[_b['khoa']]] = _b['ten']
+    CHA_RIENG[DUONG[_b['khoa']]] = 'khong-gian/bieu-tuong-y-nghia/'
+    IVORY_TRANG.add(_b['khoa'])
+TEN_DUONG[DUONG['giai-ma.html']] = BT_BAI[6]['ten']
+ANH_OG.update({'bieu-tuong/cay-tre.html': 'nt/ngay-suong-tre-480.jpg', 'bieu-tuong/vong-tron-hoi-tho.html': 'nt/ngay-hoi-tho-480.jpg',
+               'bieu-tuong/hoa-sen.html': 'nt/ngay-sen-480.jpg', 'bieu-tuong/anh-sang.html': 'den-minh-tam/bai-01-720.jpg'})
+KG_TRANG_MOI += [(b['khoa'], f'{b["ten"]} · Ý nghĩa biểu tượng · Đức Nghiêm Trí', f'{b["ten"]}: {b["mo"]}', bt_bai_trang(b), '../') for b in BT_BAI[:6]]
+
+
 PAGES = [
     (CC_TEN, CC_TIEU_DE, CC_MO_TA, cau_chuyen, ''),
     (HT_TEN, 'Hơi thở tỉnh thức · Thở chánh niệm 1 phút · Đức Nghiêm Trí', 'Hơi thở tỉnh thức: ba bước Nhận biết, Quan sát, Hiện diện, bài thực hành 1–3 phút, lưu ý an toàn và cùng thở 1 phút.', hoi_tho_trang, ''),
     (YN_TEN, 'Giải mã hoa hướng dương · Đức Nghiêm Trí', 'Vì sao Đức Nghiêm Trí chọn hoa hướng dương vàng: hướng về ánh sáng, vươn lên từ sự sống, lan tỏa điều lành. Ba tầng ý nghĩa và lời nhắc mỗi ngày.', y_nghia_logo, ''),
     (DH_TEN, DH_TIEU_DE + ' · Đức Nghiêm Trí', 'Đồng hồ sinh học tạng phủ theo Tý Ngọ lưu chú của Y học cổ truyền: 12 khung giờ, vì sao giấc ngủ ban đêm quan trọng, sáu nguyên tắc dưỡng sinh và lịch sinh hoạt một ngày.', dong_ho_trang, '../'),
     (BDN_TEN, 'Bản đồ năng lượng nhân sinh · Công trình nghiên cứu · Đức Nghiêm Trí', 'Bản đồ năng lượng nhân sinh của Nguyễn Quý Nhơn: kết hợp Số học, Ngũ hành, luân xa và tạng phủ YHCT để hiểu mình và biết chăm sóc. Không phải công cụ định mệnh, không thay thế y khoa.', ban_do_nlns, ''),
-    (GM_TEN, 'Đức Nghiêm Trí · Đức – Nghiêm – Trí · Sức khỏe tỉnh thức Việt', 'Ý nghĩa pháp danh Đức Nghiêm Trí: Đức là gốc con người, Nghiêm là kỷ luật thanh tịnh, Trí là trí tuệ. Ba giá trị cần thực hành mỗi ngày.', giai_ma, ''),
+    (GM_TEN, 'Ý nghĩa pháp danh Đức Nghiêm Trí · Đức – Nghiêm – Trí', 'Ý nghĩa pháp danh Đức Nghiêm Trí: lấy Đức làm nền, lấy Nghiêm làm phương thức, lấy Trí làm ánh sáng soi đường. Cách diễn giải giá trị theo định hướng thương hiệu.', giai_ma, ''),
     ('index.html', 'Đức Nghiêm Trí · Sức khỏe tỉnh thức Việt', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí): hơn 7 năm thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', home, ''),
     ('hv-tam.html', 'Thư mục tạm · Học viện · Đức Nghiêm Trí', 'Các chương trình khác của Học viện đang chờ xem xét.', hv_tam, ''),
     ('pl-tam.html', 'Thư mục tạm · Thực hành · Đức Nghiêm Trí', 'Các mục khác của Thực hành đang chờ xem xét.', pl_tam, ''),
     ('cd-tam.html', 'Thư mục tạm · Cộng đồng · Đức Nghiêm Trí', 'Thông báo và hoạt động sắp diễn ra của Cộng đồng.', cd_tam, ''),
     ('hanh-trinh-tt.html', 'Hành trình tỉnh thức · Không gian · Đức Nghiêm Trí', 'Hành trình tỉnh thức: tỉnh thức là gì, triết lý Sức khỏe Tỉnh thức Việt, hơi thở, tám nhánh Yoga, Đèn Minh Tâm, chiêm nghiệm cuộc sống và biểu tượng.', hanh_trinh_tt, ''),
-    ('bieu-tuong.html', 'Biểu tượng và ý nghĩa · Đức Nghiêm Trí', 'Biểu tượng và ý nghĩa: giải mã biểu tượng của Đức Nghiêm Trí và ý nghĩa ba chữ Đức – Nghiêm – Trí.', bieu_tuong, ''),
+    ('bieu-tuong.html', 'Ý nghĩa biểu tượng và tinh thần thương hiệu Đức Nghiêm Trí', 'Ý nghĩa biểu tượng Đức Nghiêm Trí: cây tre, hoa sen, logo, vòng tròn hơi thở, ánh sáng, màu sắc và pháp danh. Triết lý nhận diện, giá trị cốt lõi, con đường thực hành.', bieu_tuong, ''),
     ('thong-diep.html', 'Chiêm nghiệm cuộc sống · Hành trình tỉnh thức · Đức Nghiêm Trí', 'Chiêm nghiệm cuộc sống: những góc nhìn giúp quan sát cuộc sống và nhận ra cách mình đang sống. Các chủ đề đang biên soạn.', thong_diep, ''),
     ('ve-nha.html', 'Về nhà – Hiểu mình · Đức Nghiêm Trí', 'Về nhà – Hiểu mình: nhận biết thân thể, hơi thở, tâm, cảm xúc, thói quen và tự soi chiếu. Năm câu tự soi và một phút tĩnh tâm.', ve_nha, ''),
 ] + KG_TRANG_MOI + NNSN_TRANG + [
