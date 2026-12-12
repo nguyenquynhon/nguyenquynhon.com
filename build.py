@@ -7782,27 +7782,90 @@ NNSN_TUYEN_NGON = ['Đèn Minh Tâm không phải là nơi đưa ra những châ
                    'Mỗi bài viết là một ngọn đèn nhỏ.',
                    'Không làm thay con đường của ai, không quyết định thay cuộc đời của ai, chỉ mong giúp mỗi người có thêm ánh sáng để nhìn rõ chính mình.']
 NNSN_GHI = 'Những bài viết ở đây là chiêm nghiệm và góc nhìn văn hóa, không phải kết luận khoa học, cũng không thay thế lời khuyên y khoa.'
-# Bài viết (mỗi bài một dict). Đang trống: chờ Thầy gửi hoặc duyệt. Khóa: nhom, cd, slug, ten, tang, mo_dau, chiem_nghiem, lien_he, thuc_hanh, loi_ket (mỗi phần là list đoạn văn).
-NNSN_BAI = []
-_NNSN_PHAN = [('mo_dau', 'Mở đầu'), ('chiem_nghiem', 'Chiêm nghiệm'), ('lien_he', 'Liên hệ đời sống'), ('thuc_hanh', 'Thực hành'), ('loi_ket', 'Lời kết')]
-
-
-def _nnsn_khoa(n):
-    return f'nnsn-{n["khoa"]}.html'
+# 50 bài nền tảng (Thầy gửi 12/12/2026, file Word "Thư viện Đèn Minh Tâm · 50 bài viết nền tảng"): nguyên văn ở noi-dung/den-minh-tam-50-bai.json
+# (tách từ noi-dung/den-minh-tam-50-bai-goc.docx). Mỗi bài: tiêu đề, mô tả ngắn, nội dung, thực hành gợi ý, câu hỏi suy ngẫm, SEO (tiêu đề, từ khóa, slug).
+# Thêm bài: thêm bản ghi vào JSON (nhom = khóa nhóm, seo.slug). Gắn bài vào chủ đề: NNSN_GAN (số bài → tên chủ đề đúng như trong NNSN).
+NNSN_BAI = json.loads((pathlib.Path(__file__).resolve().parent / 'noi-dung' / 'den-minh-tam-50-bai.json').read_text(encoding='utf-8'))
+NNSN_GAN = {1: 'Hiểu về tâm', 3: 'Tham – Sân – Si', 4: 'Chánh niệm và tỉnh thức', 5: 'Cái tôi và bản ngã', 6: 'Buông bỏ và chấp nhận', 7: 'Tâm an và trí sáng', 8: 'Tự nhận thức',
+            11: 'Đạo làm người', 12: 'Đạo làm người', 13: 'Lòng biết ơn', 14: 'Khiêm nhường', 15: 'Từ bi và bao dung', 16: 'Nhân quả trong đời sống', 17: 'Trách nhiệm và tự chủ', 18: 'Đạo trong gia đình', 19: 'Đạo trong công việc',
+            21: 'Triết lý Âm Dương', 22: 'Ngũ Hành', 23: 'Kinh Dịch', 24: 'Đạo Đức Kinh', 25: 'Thiên nhân hợp nhất', 26: 'Văn hóa dưỡng sinh phương Đông', 27: 'Y học cổ truyền', 28: 'Văn hóa dưỡng sinh phương Đông', 29: 'Tinh hoa văn hóa phương Đông',
+            31: 'Thiền hơi thở', 32: 'Thiền hành', 33: 'Thiền ăn', 34: 'Thiền trong công việc', 35: 'Thiền trong giao tiếp', 36: 'Thiền trước khi ngủ', 37: 'Thiền giữa cuộc sống bận rộn', 40: 'Thực tập tỉnh thức',
+            41: 'Hiểu về cuộc đời', 42: 'Được và mất', 43: 'Vô thường', 44: 'Hạnh phúc và khổ đau', 45: 'Tuổi tác và trưởng thành', 46: 'Nhân duyên và gặp gỡ', 47: 'Cô đơn và tự tại', 50: 'Sống có ý nghĩa'}
+for _b in NNSN_BAI:
+    _b['slug'] = _b['seo']['slug']
+    _b['cd'] = NNSN_GAN.get(_b['so'], '')
 
 
 def _nnsn_bai_khoa(b):
     return f'nnsn/{b["nhom"]}/{b["slug"]}.html'
 
 
+def _nnsn_khoa(n):
+    return f'nnsn-{n["khoa"]}.html'
+
+
+# Ảnh đại diện từng bài: assets/img/den-minh-tam/bai-NN-{480,720}.webp/.jpg, cắt từ kho ảnh (anh-goc/den-minh-tam/tao_anh.py), không mặt người.
+NNSN_ALT = (['Đèn lồng sen tỏa sáng bên cánh cửa gỗ'] + ['Bàn học gỗ bên cửa sổ rừng tre, sách mở, đèn và chén trà'] * 9 +
+            ['Cổng gỗ mái ngói giữa rừng tre, lối đá nhỏ dẫn vào'] * 10 +
+            ['Mẹt tre đựng gừng, sả và lá thảo dược'] * 7 + ['Lá thảo dược, gừng và sả bó trên mẹt tre', 'Góc bàn học gỗ có sách mở bên ghế mây', 'Sách mở và sổ tay trên bàn gỗ'] +
+            ['Hiên gỗ giữa vườn cây, tấm thảm tập trải dưới nắng'] * 8 + ['Người ngồi thiền quay lưng trên tảng đá, đón bình minh trên núi sương', 'Tấm thảm tập trên sàn gỗ giữa vườn xanh'] +
+            ['Lối đá giữa cỏ hoa trong nắng sớm', 'Bàn trà nhỏ, sách và gối ngồi sau cánh cửa gỗ', 'Hoa hồng nhạt bên lối đá', 'Ấm trà và chén trà trên bàn đá',
+             'Dòng nước từ ống tre chảy xuống hồ đá', 'Đèn lồng sen tỏa sáng bên cánh cửa gỗ', 'Người khách đeo ba lô đi trên con đường núi lúc bình minh',
+             'Đèn lồng tre tỏa sáng trong vòm cửa gỗ', 'Ống tre dẫn nước xuống chậu đá giữa lối đi', 'Đóa sen hồng nở trên mặt hồ'])
+# Bài cần bổ sung nguồn tham khảo trước khi xuất bản chính thức (Thầy dặn 12/12/2026: Phật học, Đạo Đức Kinh, Kinh Dịch, YHCT)
+NNSN_NGUON = {3, 6, 16, 21, 22, 23, 24, 25, 27, 28, 41, 43, 46}
+
+
+def nnsn_anh(b, goc, lop='', w=720):
+    n = f'{goc}assets/img/den-minh-tam/bai-{b["so"]:02d}'
+    return (f'<picture class="{lop}"><source srcset="{n}-480.webp 480w, {n}-720.webp 720w" sizes="(max-width:600px) 100vw, {w}px" type="image/webp">'
+            f'<img src="{n}-720.jpg" alt="{NNSN_ALT[b["so"] - 1]}" width="720" height="480" loading="lazy"></picture>')
+
+
+def nnsn_the(ds, goc=''):
+    """Thẻ gọn: ảnh + tên + mô tả ngắn."""
+    return '<div class="nnsn-the-luoi">' + ''.join(
+        f'<a class="nnsn-the hien-dan" href="{goc}{_nnsn_bai_khoa(b)}">{nnsn_anh(b, goc, "nnsn-the__anh", 360)}'
+        f'<span class="nnsn-the__chu"><b>{b["ten"]}</b><span>{b["mo_ta"]}</span></span></a>' for b in ds) + '</div>'
+
+
 def nnsn_bai_trang(b):
-    """Trang một bài theo mẫu 6 phần (tên chủ đề là H1, năm phần sau là H2)."""
-    n = next(x for x in NNSN if x['khoa'] == b['nhom'])
-    than = ''.join(f'<h2>{t}</h2>' + ''.join(f'<p>{p}</p>' for p in b[k]) for k, t in _NNSN_PHAN if b.get(k))
-    return f'''{chuong_dau('·', n['ten'], b['ten'], f'{b["cd"]} · {b["tang"]}', n['thong_diep'], goc='../../')}
-<section class="muc"><div class="khung bai">{than}
+    """Trang một bài: tên là H1, mô tả ngắn làm lời dẫn, ảnh, nội dung, thực hành gợi ý, câu hỏi suy ngẫm (nguyên văn) + ô ghi riêng, bài liên quan."""
+    i = next(k for k, x in enumerate(NNSN) if x['khoa'] == b['nhom'])
+    n = NNSN[i]
+    cung = [x for x in NNSN_BAI if x['nhom'] == b['nhom']]
+    j = cung.index(b)
+    truoc = cung[j - 1] if j > 0 else None
+    sau = cung[j + 1] if j + 1 < len(cung) else None
+    lien = [cung[(j + k) % len(cung)] for k in (1, 2, 3)]
+    lq = next((x[2] for x in n['cd'] if x[0] == b['cd']), [])
+    g = '../../'
+    nguon = ('<div class="kgh-doc nnsn-nguon"><b>Nguồn tham khảo</b><span>Đang bổ sung. Bài thuộc bản nội dung nền tảng 1.0; nguồn kinh điển và tài liệu tham khảo sẽ được ghi rõ ở đây.</span></div>'
+             if b['so'] in NNSN_NGUON else '')
+    return f'''{chuong_dau(f'{i + 1:02d}', n['ten'], b['ten'], 'Đèn Minh Tâm · Năm nhóm suy ngẫm', b['mo_ta'], goc=g)}
+<section class="muc" style="padding-top:clamp(30px,4vw,60px)"><div class="khung bai nnsn-bai">
+  {nnsn_anh(b, g, 'nnsn-bai__anh')}
+  {''.join(f'<p>{p}</p>' for p in b['noi_dung'])}
+  <div class="tt-an-toan nnsn-bai__th"><b>Thực hành gợi ý</b>{''.join(f'<p>{p}</p>' for p in b['thuc_hanh'])}</div>
+  <div class="cc-trich"><p>{' '.join(b['hoi'])}</p><cite>CÂU HỎI SUY NGẪM</cite></div>
+  <div class="nnsn-ghi-rieng" data-ghi-rieng="nnsn-{b['so']:02d}">
+    <label for="ghi-{b['so']:02d}">Dừng lại một chút, viết vài dòng cho riêng mình</label>
+    <textarea id="ghi-{b['so']:02d}" rows="4" placeholder="Điều mình nhận ra hôm nay…"></textarea>
+    <small>Chỉ lưu trên máy của bạn, không gửi đi đâu. <button type="button" data-ghi-xoa>Xóa ghi chép</button></small>
+  </div>
+  {nguon}
+  {''.join(f'<p class="nnsn-lq"><a href="{g}{h}">Đọc thêm trên web: {x} →</a></p>' for x, h in lq)}
   <p class="mo nnsn-ghi">{NNSN_GHI}</p>
-  <p class="kgh-ve"><a href="../../{_nnsn_khoa(n)}">← Trở lại nhóm {n['ten']}</a> · <a href="../../nnsn.html">Năm nhóm suy ngẫm</a></p>
+</div></section>
+<section class="muc dai-phu"><div class="khung">
+  <p class="so-muc kgh-giua"><b>·</b><i></i>Bài liên quan</p>
+  {nnsn_the(lien, g)}
+  <div class="kgh-hep" style="margin:0 auto">
+  <nav class="kgh-tiep" aria-label="Bài trước và sau">
+    {f'<a href="{g}{_nnsn_bai_khoa(truoc)}"><small>← Bài trước</small>{truoc["ten"]}</a>' if truoc else '<span></span>'}
+    {f'<a class="kgh-tiep__sau" href="{g}{_nnsn_bai_khoa(sau)}"><small>Bài tiếp →</small>{sau["ten"]}</a>' if sau else '<span></span>'}
+  </nav>
+  <p class="kgh-ve"><a href="{g}{_nnsn_khoa(n)}">← Nhóm {n['ten']}</a> · <a href="{g}nnsn.html">Năm nhóm suy ngẫm</a></p></div>
 </div></section>'''
 
 
@@ -7811,7 +7874,7 @@ def _nnsn_cd(n):
     for t, m, lq in n['cd']:
         bai = [b for b in NNSN_BAI if b['nhom'] == n['khoa'] and b['cd'] == t]
         if bai:
-            trang = ''.join(f'<a href="{_nnsn_bai_khoa(b)}">{b["ten"]} <small>· {b["tang"]}</small> →</a>' for b in bai)
+            trang = ''.join(f'<a class="nnsn-cd__doc" href="{_nnsn_bai_khoa(b)}">Đọc bài: {b["ten"]} →</a>' for b in bai)
         else:
             trang = '<em>Đang biên soạn</em>'
         lien = ''.join(f'<a class="nnsn-cd__lq" href="{h}">Đọc trước: {x} →</a>' for x, h in lq)
@@ -7830,9 +7893,14 @@ def nnsn_nhom_trang(i):
   {''.join(f'<p class="kgh-dan hien-dan">{p}</p>' for p in n['mo'])}
   <p class="nnsn-trong-tam hien-dan"><small>Nhóm này trả lời</small>{n['trong_tam']}</p>
 </div></section>
+<section class="muc" id="bai-viet"><div class="khung">
+  {tieu_muc('·', 'Bài nền tảng', 'Bài viết', lop='chu-vua', sen=False)}
+  {nnsn_the([b for b in NNSN_BAI if b['nhom'] == n['khoa']])}
+</div></section>
 <section class="muc dai-phu" id="chu-de"><div class="khung kgh-hep">
-  {tieu_muc('·', 'Các chủ đề triển khai', 'Các chủ đề', 'Mỗi chủ đề sẽ có ba tầng bài: Khai mở · Chiêm nghiệm · Thực hành.', lop='chu-vua', sen=False)}
+  {tieu_muc('·', 'Các chủ đề triển khai', 'Các chủ đề', f'{sum(1 for b in NNSN_BAI if b["nhom"] == n["khoa"])} bài nền tảng. Mỗi bài đọc độc lập và có một gợi ý thực hành.', lop='chu-vua', sen=False)}
   {_nnsn_cd(n)}
+  {f'<div class="kgh-doc hien-dan nnsn-them"><b>Bài khác trong nhóm</b><ul>' + ''.join(f'<li><a href="{_nnsn_bai_khoa(b)}">{b["ten"]} →</a><span>{b["mo_ta"]}</span></li>' for b in NNSN_BAI if b['nhom'] == n['khoa'] and not b['cd']) + '</ul></div>' if any(b['nhom'] == n['khoa'] and not b['cd'] for b in NNSN_BAI) else ''}
   {f'<div class="kgh-doc hien-dan nnsn-noi"><b>Có ở nơi khác trên web</b><span>Để không lặp lại, phần này chỉ dẫn sang trang gốc</span><ul>{noi}</ul></div>' if noi else ''}
 </div></section>
 <section class="muc"><div class="khung kgh-hep">
@@ -7897,12 +7965,14 @@ DUONG.update({'nnsn.html': 'khong-gian/den-minh-tam/nam-nhom-suy-ngam/', **{_nns
               **{_nnsn_bai_khoa(b): f'khong-gian/den-minh-tam/{b["nhom"]}/{b["slug"]}/' for b in NNSN_BAI}})
 TEN_DUONG.update({'khong-gian/den-minh-tam/nam-nhom-suy-ngam/': 'Năm nhóm suy ngẫm', **{f'khong-gian/den-minh-tam/{n["khoa"]}/': n['ten'] for n in NNSN},
                   **{f'khong-gian/den-minh-tam/{b["nhom"]}/{b["slug"]}/': b['ten'] for b in NNSN_BAI}})
+for _b in NNSN_BAI:
+    ANH_OG[_nnsn_bai_khoa(_b)] = f'den-minh-tam/bai-{_b["so"]:02d}-720.jpg'
 for _n in NNSN:
     CHA_RIENG[f'khong-gian/den-minh-tam/{_n["khoa"]}/'] = 'khong-gian/den-minh-tam/nam-nhom-suy-ngam/'
 NNSN_TRANG = [('nnsn.html', 'Năm nhóm suy ngẫm · Đèn Minh Tâm · Đức Nghiêm Trí',
                'Năm nhóm suy ngẫm của Đèn Minh Tâm: Minh tâm, Đạo sống, Văn hóa phương Đông, Thiền trong đời sống, Suy ngẫm nhân sinh. Đọc để hiểu, suy ngẫm để nhận ra, thực hành để chuyển hóa.', nnsn_trang, '')] + [
     (_nnsn_khoa(n), f'{n["ten"]} · Năm nhóm suy ngẫm · Đức Nghiêm Trí', f'{n["ten"]}: {n["thong_diep"]} {n["mo"][0]}'[:300], nnsn_nhom_trang(i), '') for i, n in enumerate(NNSN)] + [
-    (_nnsn_bai_khoa(b), f'{b["ten"]} · {b["cd"]} · Đức Nghiêm Trí', b['mo_dau'][0][:300], nnsn_bai_trang(b), '../../') for b in NNSN_BAI]
+    (_nnsn_bai_khoa(b), b['seo']['tieu_de'].replace(' | ', ' · '), b['mo_ta'], nnsn_bai_trang(b), '../../') for b in NNSN_BAI]
 
 
 # ---- Nhóm có trang gốc sẵn: thêm khối "Trong nhóm này" ở cuối trang ----
