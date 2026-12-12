@@ -22,7 +22,7 @@
   }
   const tenNhom = k => (K.nhom.find(x => x[0] === k) || [, k])[1];
   const ngayGio = s => s ? new Date(s).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' }) : '';
-  const tenTk = tk => ({ thay: 'Quý Nhơn', 'tro-ly-1': 'Trợ lý 1', 'tro-ly-2': 'Trợ lý 2' }[tk] || tk);
+  const tenTk = tk => ({ thay: 'Admin', 'tro-ly-1': 'Assistant 1', 'tro-ly-2': 'Assistant 2' }[tk] || tk);
 
   document.addEventListener('qt:pl', () => {
     if (K) return veDS();

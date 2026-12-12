@@ -16,12 +16,12 @@
   const BUOC = [['b1_ten_goc', '1. Kiểm tra tên gốc'], ['b2_mo_ta_van_ban', '2. Tìm mô tả trong Jogapradīpikā'],
     ['b3_doi_chieu_tranh', '3. Đối chiếu tranh British Library Add. 24099'], ['b4_hinh_thai', '4. Xác định hình thái thực tế'],
     ['b5_yeu_cau_van_dong', '5. Xác định yêu cầu vận động'], ['b6_cap_do', '6. Đánh giá cơ bản / nâng cao'],
-    ['b7_than_tam_tri', '7. Xác định mục tiêu Thân / Tâm / Trí'], ['b8_an_toan', '8. Thẩm định an toàn'], ['b9_bien_tap_duyet', '9. Biên tập và phê duyệt (chỉ Quý Nhơn)']];
+    ['b7_than_tam_tri', '7. Xác định mục tiêu Thân / Tâm / Trí'], ['b8_an_toan', '8. Thẩm định an toàn'], ['b9_bien_tap_duyet', '9. Biên tập và phê duyệt (chỉ Admin)']];
 
   // Khung biểu mẫu: [đường dẫn, nhãn, kiểu, lựa chọn/gợi ý]. ds = mỗi dòng một ý.
   const PHAN = [
     ['01 · Nhận diện', [
-      ['source_name', 'Tên trong danh mục nguồn (chỉ Quý Nhơn sửa)', 'chu'], ['name_on_painting', 'Tên ghi trên tranh', 'chu'],
+      ['source_name', 'Tên trong danh mục nguồn (chỉ Admin sửa)', 'chu'], ['name_on_painting', 'Tên ghi trên tranh', 'chu'],
       ['name_in_text', 'Tên trong văn bản', 'chu'], ['sanskrit_name', 'Tên Sanskrit chuẩn hóa', 'chu'],
       ['transliteration', 'Phiên âm IAST', 'chu'], ['vietnamese_name', 'Tên tiếng Việt', 'chu'], ['english_name', 'Tên tiếng Anh', 'chu'],
       ['alternate_names', 'Tên biến thể, dị bản', 'ds'], ['slug', 'Slug (địa chỉ trang, chữ thường không dấu)', 'chu'], ['source_note', 'Ghi chú danh mục', 'doan']]],
@@ -61,7 +61,7 @@
     ['10 · Thẩm định và công khai', [
       ['verification', '', 'buoc'], ['verification.ghi_chu', 'Ghi chú thẩm định', 'doan'], ['research_notes', 'Ghi chú nghiên cứu', 'doan'],
       ['publication_status', 'Trạng thái hồ sơ (Cộng đồng)', 'chon', TT_DANG], ['professional_status', 'Trạng thái nội dung Chuyên môn', 'chon', TT_DANG],
-      ['review.reviewer', 'Người duyệt (chỉ Quý Nhơn)', 'chu'], ['review.date', 'Ngày duyệt', 'chu']]],
+      ['review.reviewer', 'Người duyệt (chỉ Admin)', 'chu'], ['review.date', 'Ngày duyệt', 'chu']]],
   ];
 
   const h = (...a) => window.QT.h(...a);

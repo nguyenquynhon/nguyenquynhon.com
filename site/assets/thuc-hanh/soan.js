@@ -181,8 +181,8 @@
         return '<li class="pe-duyet-dong"><span><b>' + esc(b.id) + ' · ' + esc(b.title) + '</b><br><small>' + nhan + '</small> · <a href="/thuc-hanh/bai-thuc-hanh/' + esc(b.slug) + '/" target="_blank" rel="noopener">Xem bài ↗</a></span>' + nut + '</li>';
       }).join('');
       var ghiChu = laThay ? '<p class="pe-duyet-gc">Đọc kỹ bài trước khi bấm. Duyệt xong, trang bài bỏ nhãn "Chờ duyệt" và Google được phép tìm thấy. Bấm "Đưa về chờ duyệt" để rút lại.</p>'
-        : nguoi ? '<p class="pe-duyet-gc">Tài khoản này chỉ xem. Chỉ Quý Nhơn được duyệt bài.</p>'
-        : '<p class="pe-duyet-gc">Xin <a href="/quan-tri/">đăng nhập ở trang Quản trị</a> bằng tài khoản Quý Nhơn, rồi quay lại trang này.</p>';
+        : nguoi ? '<p class="pe-duyet-gc">Tài khoản này chỉ xem. Chỉ tài khoản Admin được duyệt bài.</p>'
+        : '<p class="pe-duyet-gc">Xin <a href="/quan-tri/">đăng nhập ở trang Quản trị</a> bằng tài khoản Admin, rồi quay lại trang này.</p>';
       hop.innerHTML = tde + ghiChu + '<ul class="pe-duyet-ds">' + dong + '</ul><p class="pe-duyet-tb" role="status"></p>';
     });
   }
