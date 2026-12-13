@@ -4069,3 +4069,39 @@ p,li,dd,td{text-wrap:pretty}
 .tc-nguoi__tranh img{display:block;width:100%;height:auto}
 .tc-nguoi__ten{margin:18px 0 6px;font-size:17px;line-height:1.6}
 .tc-nguoi__ten small{font-size:14px;color:var(--mo-dem)}
+
+/* =========================================================
+   HÀNH TRÌNH TỰ CHĂM SÓC · trang trung tâm /thuc-hanh/ (PR 1, 13/12/2026)
+   ========================================================= */
+.ht-bia{padding-top:110px}
+@media(min-width:900px){.ht-bia{padding-top:140px}}
+
+.ht-bia .nt-hero__nut{margin-top:28px}
+.ht-h3{font:500 clamp(24px,3.6vw,32px)/1.2 var(--serif);color:var(--chu);margin:0 0 10px}
+.ht-buoc{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:none}
+.ht-buoc li{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--dem-vien)}
+.ht-buoc span{grid-row:span 2;width:40px;height:40px;border-radius:50%;border:1px solid var(--dong);color:var(--dong);display:grid;place-items:center;font:500 18px/1 var(--serif)}
+.ht-buoc b{font:600 18px/1.35 var(--sans);color:var(--chu)}
+.ht-buoc small{font-size:15.5px;color:var(--mo-dem)}
+@media(min-width:900px){.ht-buoc{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}.ht-buoc li{grid-template-columns:1fr;border-bottom:0;border-top:1px solid var(--dem-vien);padding-top:18px}.ht-buoc span{grid-row:auto;margin-bottom:12px}}
+.ht-phu{border-top:1px solid var(--dem-vien)}
+.ht-lv{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.ht-lv a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--dem-vien);color:var(--chu);text-decoration:none;font-size:15px}
+.ht-lv a span{font:600 11.5px/1 var(--sans);letter-spacing:.08em;color:var(--dong)}
+.ht-lv a:hover{border-color:var(--dong)}
+.ht-hai{display:grid;gap:16px}
+@media(min-width:760px){.ht-hai{grid-template-columns:1fr 1fr;gap:22px}}
+.ht-o{background:var(--dem-2);border:1px solid var(--dem-vien);border-radius:16px;padding:22px 20px}
+.ht-o .nt-mo{margin-bottom:16px}
+.ht-dung{margin:0 0 16px;padding-left:1.1em;color:var(--mo-dem)}
+.ht-dung li{margin:4px 0}
+.ht-dh{display:grid;gap:14px}
+@media(min-width:900px){.ht-dh{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+.ht-dh .ht-dung{color:inherit;opacity:.85}
+.ht .th-khan{margin-top:28px}
+.ht-so{display:grid;place-items:center;aspect-ratio:1;border-radius:12px;background:var(--dem-2);color:var(--dong);font:500 34px/1 var(--serif)}
+.th-nc__neo{display:block;position:relative;top:-90px}
+.ht a.nt-nut--chinh,.ht a.nt-nut--chinh:hover{color:#1A1810}
+.ht a.nt-chip{color:var(--muc)}
+.ht a.nt-chip:active{color:#FBF8F1}
+.ht .tc-cap__o{color:var(--muc)}
