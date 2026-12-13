@@ -21,23 +21,33 @@
 <body style="background:#F3EDE1;color:#1D2620">
 <main class="mo">
   <div class="bia-nho"><img src="img/rung-tre-sang-ngang-1280.webp" alt="Rừng tre có nắng xuyên qua"></div>
-  <h1>Phác thảo giao diện Thực hành Dưỡng sinh Toàn diện</h1>
-  <p>Bản để Thầy duyệt bố cục trước khi lập trình. Nhãn đỏ ghi tên từng phần; chữ trong bài mẫu là ví dụ, chưa phải nội dung đã duyệt. Logo tre, Enso, đèn Minh Tâm giữ nguyên.</p>
+  <h1>Giai đoạn A · Wireframe trang chủ và trang Thực hành</h1>
+  <p>Bản để Thầy duyệt bố cục trước khi lập trình. Nhãn xanh ghi tên từng khu; chữ trong bài mẫu là ví dụ, chưa phải nội dung đã duyệt. Logo tre, Enso, đèn Minh Tâm giữ nguyên.</p>
   <div class="ba">
-    <a href="trang-chu.html"><b>Trang chủ · 10 phần</b>Từ bìa rừng tre tới chân trang, theo đúng thứ tự Thầy giao.</a>
-    <a href="chi-tiet.html"><b>Trang chi tiết bài thực hành</b>Bài mẫu "Thở 4–6 thư giãn", khối A–M chứa đủ 20 trường.</a>
-    <a href="che-do.html"><b>Chế độ từng bước</b>Bấm "Bắt đầu thực hành" là vào thẳng bước 1, có đồng hồ.</a>
+    <a href="trang-chu.html"><b>Trang chủ · 11 khu</b>Cổng vào: hiểu con đường sức khỏe tỉnh thức, dẫn vào Thực hành.</a>
+    <a href="thuc-hanh.html"><b>Trang bìa Thực hành · 8 khu</b>Khu vườn trung tâm: chọn nơi bắt đầu, năm lối đi, thư viện.</a>
+    <a href="chi-tiet.html"><b>Trang bài thực hành</b>Điểm dừng: Học – Xem – Thực hành – Tự đánh giá, đủ 20 trường.</a>
+    <a href="che-do.html"><b>Chế độ từng bước</b>Bấm "Bắt đầu thực hành" là vào thẳng bước 1.</a>
   </div>
+  <h2>Danh sách file dự kiến thay đổi (khi Thầy duyệt)</h2>
+  <ul>
+    <li><b>build.py</b>: khối trang chủ (biến <code>home</code>) viết lại theo 11 khu; trang bìa Thực hành (biến <code>phap_lanh</code>, khối "THỰC HÀNH · GIAI ĐOẠN 1") viết lại theo 8 khu; MENU còn 4 mục + nút Thực hành (menu C Thầy đã chọn); chân trang thêm Quyền riêng tư, Điều khoản.</li>
+    <li><b>site/assets/style.css</b>: thêm một khối CSS mới "DƯỠNG SINH TOÀN DIỆN", màu đỏ triện chỉ dùng cho số thứ tự và nhãn nhỏ.</li>
+    <li><b>site/assets/img/</b>: thêm ảnh đã thu nhỏ cho 5 lĩnh vực và 3 giá trị (từ kho ảnh, hoặc bộ ảnh mới Thầy gửi).</li>
+    <li>Tự sinh lại: site/index.html, site/thuc-hanh/index.html, sitemap.xml, chi-muc.json.</li>
+    <li><b>Không đổi:</b> địa chỉ trang, menu Sức khỏe, logo, dữ liệu bài và tài khoản Thực hành, Cloudflare, tên miền. Trang lĩnh vực, thư viện, trang bài là Giai đoạn B, C (bản thử 3 bài đang làm ở luồng kiến trúc).</li>
+  </ul>
   <h2>Điểm chính cần Thầy duyệt</h2>
   <ul>
     <li>Nút chính "Bắt đầu thực hành" ở bìa và ở mỗi bài, bấm 2 lần là đang thực hành.</li>
     <li>Không cần đăng nhập để đọc, thực hành, ghi nhật ký; dữ liệu lưu trên máy, đăng nhập thì đồng bộ vào Sổ tay.</li>
     <li>Lưu ý an toàn luôn nằm trước các bước; dấu hiệu dừng và số 115 ở cuối bài.</li>
     <li>Ba cấp đồng hành ghi rõ: kiến thức và bài cơ bản không bao giờ bị khóa.</li>
-    <li>Điện thoại có thanh dưới: Hôm nay · Thư viện · Sổ tay · Đặt lịch. Không có cửa sổ bật lên.</li>
+    <li>Điện thoại có thanh dưới: Hôm nay · Thực hành · Sổ tay · Đặt lịch. Không có cửa sổ bật lên.</li>
+    <li>Đỏ triện chỉ dùng tiết chế: số 01–05, nhãn cấp độ, ấn triện chân trang.</li>
     <li>Ảnh: rừng tre, ánh sáng tự nhiên, không ảnh phòng gym hay spa; màu giữ Nhịp Tre (xanh trúc, giấy, đất).</li>
   </ul>
-  <p><a href="trang-chu.html?an-gc">Xem trang chủ không có nhãn đỏ</a> · <a href="chi-tiet.html?an-gc">Trang chi tiết không có nhãn</a></p>
+  <p><a href="trang-chu.html?an-gc">Trang chủ không nhãn</a> · <a href="thuc-hanh.html?an-gc">Trang Thực hành không nhãn</a> · <a href="chi-tiet.html?an-gc">Trang bài không nhãn</a></p>
 </main>
 </body>
 </html>
