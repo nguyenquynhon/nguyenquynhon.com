@@ -814,7 +814,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
     </div>
     <!-- Lệnh tinh giản 13/12/2026: bỏ bộ đếm lượt truy cập khỏi chân trang (máy chủ LuotXem và số liệu vẫn giữ) -->
     <p class="chan2__cuoi"><a class="chan2__qt" href="{goc}quan-tri.html" rel="nofollow" aria-label="Quản trị">©</a> <span data-nam></span> Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt · Giấy phép hành nghề YHCT số {GPHN}</p>
-    <p class="chan2__cuoi">Nội dung trên trang mang tính chia sẻ, không thay thế chẩn đoán và điều trị y khoa.</p>
+    <p class="chan2__cuoi">Nội dung trên trang mang tính chia sẻ, không thay thế chẩn đoán và điều trị y khoa. · <a href="{goc}quyen-rieng-tu.html">Quyền riêng tư</a></p>
   </div>
 </footer>
 <div class="noi" aria-label="Liên hệ nhanh">
@@ -9224,6 +9224,101 @@ PE_PAGES = [('pe/index.html', 'Chương trình thực hành · Tự đánh giá,
      f"{b.get('subtitle', '')} {b.get('duration_label', '')}: tự đánh giá, hướng dẫn an toàn, đồng hồ, nhật ký, thử thách và tiến trình.".strip(), pe_trang(b), '../') for b in PE_HIEN]
 
 
+
+# ===== QUYỀN RIÊNG TƯ (Thầy giao 13/12/2026: "Làm trang Quyền riêng tư xong báo tôi ktra") =====
+# Bám đúng dữ liệu web đang thu thật: Durable Object ThucHanh (tài khoản, nhật ký, bài lưu), TuongTac (mã thiết bị),
+# CongDong (đăng ký tham gia hoạt động, quản trị), LuotXem (chỉ đếm số). Đặt lịch và Đăng ký gửi qua Zalo/email, web không lưu.
+# Đổi cách thu dữ liệu ở đâu thì sửa QRT_MUC và QRT_CAP_NHAT ở đây.
+QRT_TEN = 'quyen-rieng-tu.html'
+QRT_CAP_NHAT = '13/12/2026'
+QRT_TOM = [
+    ('Đọc và thực hành không cần cho thông tin', 'Bạn đọc bài, làm bài thực hành, ghi nhật ký mà không cần tạo tài khoản. Khi chưa đăng nhập, nhật ký nằm trên chính máy của bạn.'),
+    ('Chỉ thu điều thật sự cần', 'Web không hỏi bệnh lý, không hỏi số căn cước, không thu ảnh cơ thể.'),
+    ('Không bán, không quảng cáo', 'Không có cookie quảng cáo, không công cụ theo dõi, không chia sẻ dữ liệu để kinh doanh.'),
+    ('Bạn làm chủ dữ liệu của mình', 'Bạn tự tải về, tự xóa ngay trên web, hoặc nhắn tôi để được hỗ trợ.'),
+]
+# (tiêu đề, [đoạn hoặc ('ul', [..])])
+QRT_MUC = [
+    ('Ai chịu trách nhiệm dữ liệu', [
+        'Web nguyenquynhon.com do tôi, Nguyễn Quý Nhơn (Đức Nghiêm Trí), Y sĩ Y học cổ truyền, giấy phép hành nghề số 802/QNG-GPHN, trực tiếp quản lý.',
+        ('ul', ['Địa chỉ: 5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi',
+                'Điện thoại / Zalo: <a href="tel:0915472315">0915.472.315</a>',
+                'Email: <a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a>']),
+        'Mọi câu hỏi hay yêu cầu về dữ liệu cá nhân, bạn gửi về một trong ba địa chỉ trên.']),
+    ('Khi bạn chỉ đọc và thực hành', [
+        'Bạn không cần cho tôi biết bạn là ai. Một số thông tin được lưu ngay trong trình duyệt trên máy của bạn để web dùng tiện hơn, và không gửi về máy chủ:',
+        ('ul', ['Nhật ký thực hành, các lần đánh dấu "Đã thực hành", thử thách, kết quả tự đánh giá (bộ nhớ IndexedDB của trình duyệt).',
+                'Bài đã lưu, chuỗi ngày thực hành, cài đặt nhạc nền bật hay tắt (bộ nhớ localStorage).',
+                'Những dấu nhỏ trong một lần xem, ví dụ đã thắp đèn hay chưa (sessionStorage, tự mất khi đóng trình duyệt).']),
+        'Bạn xóa được tất cả bằng cách xóa dữ liệu trang web trong cài đặt trình duyệt, hoặc dùng nút "Xóa dữ liệu trên máy này" ở <a href="pe/so-tay.html">Sổ tay thực hành</a>.']),
+    ('Ba nút Yêu thích · Chia sẻ · Lưu và số lượt truy cập', [
+        'Để đếm "số người" bấm ba nút cuối bài, trình duyệt của bạn tự tạo một mã ngẫu nhiên. Mã này không gắn với tên, số điện thoại hay email. Máy chủ chỉ ghi mã đó đã bấm nút nào ở bài nào.',
+        'Để chặn bấm hàng loạt, máy chủ giữ một bản băm (đã biến đổi, không đọc ngược được) của địa chỉ IP theo từng giờ, và xóa sau 2 giờ.',
+        'Bộ đếm lượt truy cập chỉ cộng thêm một con số cho mỗi lần xem web, không lưu bất cứ điều gì về bạn.']),
+    ('Khi bạn tạo tài khoản Thực hành', [
+        'Tài khoản giúp bạn giữ nhật ký lâu dài và dùng trên nhiều máy. Tạo tài khoản là tự nguyện. Khi tạo, bạn đánh dấu đồng ý lưu dữ liệu, và web ghi lại thời điểm đồng ý đó.',
+        ('ul', ['Thông tin tài khoản: tên đăng nhập (email hoặc số điện thoại), tên hiển thị nếu bạn ghi.',
+                'Mật khẩu và mã khôi phục: chỉ lưu bản băm. Không ai, kể cả tôi, đọc được mật khẩu của bạn.',
+                'Dữ liệu bạn đồng bộ: nhật ký, phiên thực hành, thử thách, kết quả tự đánh giá, bài đã lưu, cài đặt.',
+                'Cookie đăng nhập (tên <code>pe_tk</code>), hạn 60 ngày, trình duyệt không cho mã trên trang đọc được.',
+                'Số lần đăng nhập sai, kèm tên đăng nhập và địa chỉ IP, để khóa 15 phút khi sai quá 6 lần và chặn tạo tài khoản hàng loạt.']),
+        'Trang quản trị của web không có chức năng xem nhật ký hay kết quả tự đánh giá của thành viên. Những dữ liệu này để bạn tự theo dõi chính mình.']),
+    ('Khi bạn đăng ký tham gia hoạt động Cộng đồng', [
+        'Với hoạt động có nút đăng ký trên trang <a href="dong-hanh.html">Cộng đồng</a>, web lưu họ tên, số điện thoại, số người đi cùng, ghi chú và thời điểm đăng ký, để tôi và hai trợ lý (Support1, Support2) liên hệ, sắp xếp chỗ.',
+        'Địa chỉ IP được dùng tạm để giới hạn số lần gửi, chống gửi rác. Xin đừng ghi bệnh lý vào ô ghi chú. Khi hoạt động đã xong, bạn có thể nhắn để tôi xóa đăng ký của mình.']),
+    ('Khi bạn đặt lịch hoặc đăng ký học', [
+        'Trang <a href="dat-lich.html">Đặt lịch</a>, trang Đăng ký thành viên và các biểu mẫu đăng ký học hiện chỉ soạn sẵn tin nhắn. Bạn tự gửi qua Zalo hoặc email của mình; web không lưu nội dung đó trên máy chủ.',
+        'Tin nhắn qua Zalo và email đi theo chính sách của Zalo và Google. Tôi chỉ dùng những gì bạn gửi để trả lời, sắp lịch và chăm sóc, không dùng vào việc khác.']),
+    ('Thông tin sức khỏe', [
+        'Thông tin về tình trạng sức khỏe là dữ liệu cá nhân nhạy cảm. Vì vậy web không có ô nào bắt buộc bạn khai bệnh lý.',
+        'Khi bạn chủ động kể về sức khỏe trong lúc trao đổi hay khi đến chăm sóc trực tiếp, tôi chỉ dùng để chăm sóc bạn, giữ kín, không chia sẻ cho ai khi bạn chưa đồng ý, trừ khi pháp luật buộc phải cung cấp.',
+        'Nếu sau này có chương trình đồng hành cần phiếu khai báo sức khỏe, phiếu đó sẽ có ô đồng ý riêng, nói rõ ai được xem và khi nào tự xóa, và trang này sẽ được cập nhật trước.']),
+    ('Ai được xem và nơi lưu dữ liệu', [
+        ('ul', ['Tôi (tài khoản Admin) và hai trợ lý theo quyền được giao. Mỗi người có đăng nhập riêng; không ai dùng chung mật khẩu.',
+                'Cloudflare: nơi đặt web và lưu dữ liệu máy chủ. Máy chủ của Cloudflare có thể đặt ngoài Việt Nam.',
+                'Google Fonts: phông chữ của web tải từ máy chủ Google, nên Google nhận địa chỉ IP của bạn khi tải phông.',
+                'Zalo, Gmail: chỉ khi bạn bấm nút mở Zalo hoặc email.']),
+        'Ngoài những trường hợp trên, tôi không bán, không cho thuê, không trao dữ liệu của bạn cho ai.']),
+    ('Quyền của bạn và cách thực hiện', [
+        'Theo Luật Bảo vệ dữ liệu cá nhân, bạn có quyền được biết, xem, sửa, tải về, xóa dữ liệu, hạn chế xử lý và rút lại sự đồng ý. Cách làm:',
+        ('ul', ['<b>Tải về:</b> trong <a href="pe/so-tay.html">Sổ tay thực hành</a>, dùng "Xuất toàn bộ (JSON)" hoặc "Xuất nhật ký (CSV)"; khi đã đăng nhập, dùng "Tải dữ liệu trên máy chủ".',
+                '<b>Xóa:</b> "Xóa dữ liệu trên máy này", "Xóa dữ liệu trên máy chủ" hoặc "Xóa tài khoản" ngay trong Sổ tay. Xóa tài khoản là xóa luôn dữ liệu thực hành trên máy chủ.',
+                '<b>Rút đồng ý:</b> xóa tài khoản, hoặc nhắn tôi.',
+                '<b>Những việc khác</b> (xóa đăng ký hoạt động, hỏi tôi đang giữ gì về bạn, khiếu nại): nhắn Zalo 0915.472.315 hoặc email ducnghiemtri@gmail.com. Tôi sẽ trả lời sớm nhất có thể, trong thời hạn pháp luật quy định.']),
+        'Tôi có thể hỏi thêm vài điều để chắc chắn đúng là bạn trước khi xóa hay gửi dữ liệu, nhưng sẽ không bao giờ hỏi mật khẩu của bạn.']),
+    ('Cookie', [
+        'Web chỉ dùng hai cookie cần thiết: <code>pe_tk</code> giữ đăng nhập tài khoản Thực hành, <code>qt</code> giữ đăng nhập của người quản trị. Không có cookie quảng cáo, không có công cụ phân tích hay theo dõi của bên thứ ba.']),
+    ('Người dưới 16 tuổi', [
+        'Nếu bạn dưới 16 tuổi, xin có cha mẹ hoặc người giám hộ cùng đọc trang này và đồng ý trước khi tạo tài khoản hay gửi đăng ký.']),
+    ('Bảo vệ dữ liệu và khi có sự cố', [
+        'Web chạy qua kết nối mã hóa (HTTPS). Mật khẩu được băm nhiều vòng, cookie đăng nhập chỉ máy chủ đọc được, đăng nhập sai nhiều lần thì bị khóa tạm.',
+        'Không có hệ thống nào an toàn tuyệt đối. Nếu xảy ra sự cố lộ dữ liệu, tôi sẽ khắc phục, báo cho người bị ảnh hưởng và báo cơ quan có thẩm quyền theo quy định.']),
+    ('Căn cứ và thay đổi', [
+        'Trang này được viết theo Luật Bảo vệ dữ liệu cá nhân năm 2025 và Nghị định 356/2025/NĐ-CP hướng dẫn luật này.',
+        f'Khi web thu thêm hay thu khác đi, tôi sẽ sửa trang này trước và ghi ngày cập nhật. Cập nhật lần gần nhất: {QRT_CAP_NHAT}.']),
+]
+
+def _qrt_khoi(x):
+    if isinstance(x, tuple) and x[0] == 'ul':
+        return '<ul>' + ''.join(f'<li>{i}</li>' for i in x[1]) + '</ul>'
+    return f'<p>{x}</p>'
+
+quyen_rieng_tu = f'''
+{chuong_dau('·', 'Đức Nghiêm Trí', 'Quyền riêng tư', 'Dữ liệu của bạn, được giữ gìn như lòng tin.', f'Web thu gì, để làm gì, ai được xem, và bạn tự quyết thế nào. Cập nhật {QRT_CAP_NHAT}.')}
+<section class="muc"><div class="khung tt-doc qrt">
+  <div class="luoi luoi-2 qrt-tom">{''.join(f'<div class="the hien-dan"><h2 class="qrt-tom__t">{t}</h2><p>{m}</p></div>' for t, m in QRT_TOM)}</div>
+  <nav class="qrt-muc-luc hien-dan" aria-label="Mục lục"><b>Trong trang này</b><ol>{''.join(f'<li><a href="#qrt-{i}">{t}</a></li>' for i, (t, _) in enumerate(QRT_MUC, 1))}</ol></nav>
+  {''.join(f'<section class="qrt-phan hien-dan" id="qrt-{i}"><h2>{i}. {t}</h2>{"".join(_qrt_khoi(x) for x in ds)}</section>' for i, (t, ds) in enumerate(QRT_MUC, 1))}
+  <p class="qrt-ghi hien-dan">Nội dung trên trang mang tính chia sẻ, không thay thế chẩn đoán và điều trị y khoa.</p>
+</div></section>
+'''
+QRT_PAGES = [(QRT_TEN, 'Quyền riêng tư · Bảo vệ dữ liệu cá nhân · Đức Nghiêm Trí',
+              'Web Đức Nghiêm Trí thu dữ liệu gì, để làm gì, ai được xem, lưu ở đâu, và cách bạn tự tải về hay xóa dữ liệu của mình theo Luật Bảo vệ dữ liệu cá nhân 2025.',
+              quyen_rieng_tu, '')]
+DUONG[QRT_TEN] = 'quyen-rieng-tu/'
+TEN_DUONG['quyen-rieng-tu/'] = 'Quyền riêng tư'
+
+
 PAGES = [
     (CC_TEN, CC_TIEU_DE, CC_MO_TA, cau_chuyen, ''),
     (HT_TEN, 'Hơi thở tỉnh thức · Thở chánh niệm 1 phút · Đức Nghiêm Trí', 'Hơi thở tỉnh thức: ba bước Nhận biết, Quan sát, Hiện diện, bài thực hành 1–3 phút, lưu ý an toàn và cùng thở 1 phút.', hoi_tho_trang, ''),
@@ -9283,7 +9378,7 @@ PAGES = [
     ('quan-tri.html', 'Quản trị · Đức Nghiêm Trí', 'Trang quản trị chung của web: Cộng đồng, Pháp Lành.', quan_tri, ''),
     ('dang-ky.html', 'Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Đăng ký thành viên Học viện Sức khỏe Tỉnh thức của Nguyễn Quý Nhơn (Đức Nghiêm Trí): cùng học Yoga trị liệu, dưỡng sinh, thiền và hơi thở, tự chăm sóc sức khỏe tại nhà.', dang_ky, ''),
     ('bai-viet/tho-4-6.html', 'Thở 4–6: một phút trở về · Đức Nghiêm Trí', 'Cách thở 4–6 đơn giản giúp thân và tâm dịu lại trong một phút.', bai_mau, '../'),
-] + LN_PAGES + AS_PAGES + GOC_PAGES + PE_PAGES
+] + LN_PAGES + AS_PAGES + GOC_PAGES + PE_PAGES + QRT_PAGES
 PAGES = [(t, TIEU_DE_V2.get(t, td), mt, than, goc) for t, td, mt, than, goc in PAGES if t not in BO_TRANG_V2]  # Cấu trúc V2
 # ===== LỆNH TINH GIẢN 13/12/2026 (Thầy duyệt GĐ C) =====
 # 108 Huyệt lành và 84 Asana: ẩn chờ rà soát (noindex, không vào sitemap và tìm kiếm, bỏ lối vào ở trang Thực hành).
