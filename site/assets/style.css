@@ -4040,3 +4040,32 @@ p,li,dd,td{text-wrap:pretty}
 @media (max-width:480px){.dau .thuonghieu span{display:none}}
 @media (max-width:480px){.dau-ve{font-size:11px!important;letter-spacing:.08em!important;gap:6px}}
 @media (max-width:370px){.dau-ve{font-size:0!important}.dau-ve span{font-size:16px}}
+
+/* ===== TRANG CHỦ · ĐẠI TÁI KIẾN TẠO (Giai đoạn 2, 13/12/2026) ===== */
+.tc-mo{max-width:34ch;margin:6px 0 22px;font-size:17px;line-height:1.6;color:rgba(244,237,223,.86)}
+.tc-mien{margin-top:12px;font-size:13.5px;color:rgba(244,237,223,.66)}
+.tc-nut-chinh{font-weight:600}
+.tc-lv{display:grid;gap:12px}
+.tc-lv__o{display:grid;grid-template-columns:52px 1fr;column-gap:14px;align-items:start;padding:16px 18px;border-radius:16px;background:var(--dem-2);border:1px solid var(--dem-vien);color:var(--chu);text-decoration:none}
+.tc-lv__o:hover{border-color:var(--dong)}
+.tc-lv__ma{grid-row:span 2;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid var(--dong);color:var(--dong);font:600 15px/1 var(--sans);letter-spacing:.06em}
+.tc-lv__o b{font:600 18px/1.35 var(--serif)}
+.tc-lv__o small{margin-top:4px;font-size:14.5px;line-height:1.55;color:var(--mo-dem)}
+@media(min-width:900px){.tc-lv{grid-template-columns:repeat(5,minmax(0,1fr))}.tc-lv__o{grid-template-columns:1fr;text-align:center;padding:22px 16px}.tc-lv__ma{grid-row:auto;margin:0 auto 12px}}
+.tc-cap{display:grid;gap:12px}
+@media(min-width:760px){.tc-cap{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tc-cap__o{padding:20px;border-radius:16px;background:var(--ivory);color:var(--muc)}
+.tc-cap__o small{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muc-mo)}
+.tc-cap__o b{display:block;margin:6px 0 8px;font:600 21px/1.3 var(--serif)}
+.tc-cap__o p{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.tc-cap__o .nt-lien{color:#5A4520}
+.tc-cap__ghi{text-align:center;margin-top:14px}
+.tc-bai-luoi{display:grid;gap:12px}
+@media(min-width:760px){.tc-bai-luoi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tc-bai{display:block;padding:18px;border-radius:16px;background:var(--dem-2);border:1px solid var(--dem-vien);color:var(--chu);text-decoration:none}
+.tc-bai small{color:var(--dong);font-size:13px}.tc-bai b{display:block;margin:6px 0;font:600 18px/1.35 var(--serif)}.tc-bai span{font-size:14.5px;color:var(--mo-dem)}
+.tc-nguoi{text-align:center}
+.tc-nguoi__tranh{display:block;max-width:640px;margin:0 auto;border-radius:18px;overflow:hidden}
+.tc-nguoi__tranh img{display:block;width:100%;height:auto}
+.tc-nguoi__ten{margin:18px 0 6px;font-size:17px;line-height:1.6}
+.tc-nguoi__ten small{font-size:14px;color:var(--mo-dem)}
