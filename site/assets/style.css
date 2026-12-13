@@ -4025,3 +4025,18 @@ p,li,dd,td{text-wrap:pretty}
 /* ===== LỐI SANG THỰC HÀNH (Thầy 12/12/2026: bài tập thở, luyện tập có một bản gốc ở Thực hành) ===== */
 .ghm-th__lien{margin-top:18px;padding-top:12px;border-top:1px solid rgba(225,182,91,.25);font-size:.95em}
 .ghm-th__lien a{white-space:nowrap}
+
+/* ===== LỆNH TINH GIẢN 13/12/2026: nút "Bắt đầu hành trình" (thay nút Đặt lịch ở đầu trang) ===== */
+.nut-hanh-trinh{background:var(--vang);border-color:var(--vang);color:#0F2A16;font-weight:600;letter-spacing:.05em}
+.nut-hanh-trinh:hover,.nut-hanh-trinh[aria-current]{background:var(--vang-2);border-color:var(--vang-2);color:#0F2A16}
+@media (max-width:560px){
+  .nut-hanh-trinh{background:var(--vang);color:#0F2A16;padding:6px 11px;font-size:12px;letter-spacing:.02em}
+}
+@media (max-width:360px){.nut-hanh-trinh{font-size:11px;padding:5px 9px}}
+/* Tinh giản 13/12/2026: thẻ/ô "chờ" không hiện cho khách */
+.th-the--cho,.pl-o-trong,.kgh-cd--cho{display:none!important}
+.mt-chiem{margin-top:22px;font-size:15px}
+.mt-chiem a{color:var(--vang-2);text-decoration:none;border-bottom:1px solid rgba(225,182,91,.4)}
+@media (max-width:480px){.dau .thuonghieu span{display:none}}
+@media (max-width:480px){.dau-ve{font-size:11px!important;letter-spacing:.08em!important;gap:6px}}
+@media (max-width:370px){.dau-ve{font-size:0!important}.dau-ve span{font-size:16px}}

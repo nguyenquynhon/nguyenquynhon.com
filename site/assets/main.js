@@ -324,15 +324,14 @@ document.querySelectorAll('[data-sach]').forEach((sach) => {
 }
 
 /* ===== Âm thanh nền (assets/am-thanh/nen.mp3) =====
-   Mặc định mở. Người xem tắt một lần thì các trang sau vẫn tắt cho tới khi họ mở lại
-   (ghi nhớ trong localStorage 'am-nen-tat'). Đang mở thì sang trang khác nhạc phát tiếp từ chỗ đang nghe.
-   Trình duyệt chặn tự phát nhạc trước khi người xem chạm vào trang, nên nhạc bắt đầu ở lần chạm đầu tiên. */
+   Lệnh tinh giản 13/12/2026: mặc định TẮT, không tự phát. Chỉ phát khi người xem bấm nút loa
+   (ghi nhớ trong localStorage 'am-nen-bat'). Đã bật thì sang trang khác nhạc phát tiếp từ chỗ đang nghe. */
 {
   const nuts = [...document.querySelectorAll('.nut-am')];
   const AM_TOI_DA = 0.28;
   const doc = (kho, k) => { try { return kho.getItem(k); } catch { return null; } };
   const ghi = (kho, k, v) => { try { kho.setItem(k, v); } catch {} };
-  const daTat = () => doc(localStorage, 'am-nen-tat') === '1';
+  const daTat = () => doc(localStorage, 'am-nen-bat') !== '1';
   let am = null, dangCho = false;
   // Nhạc riêng: Thầy gửi file thì chép vào assets/am-thanh/ và ghi đường dẫn ở đây, ví dụ tho: '/assets/am-thanh/tho.mp3'.
   // Để trống: chỉ tạm dừng nhạc nền. 'nghe' (Audio Postcard, video) không chèn nhạc vì đã có giọng.
@@ -366,8 +365,8 @@ document.querySelectorAll('[data-sach]').forEach((sach) => {
   }
   nuts.forEach((nut) => nut.addEventListener('click', async (e) => {
     e.stopPropagation();
-    if ((am && !am.paused) || dangCho) { boCho(); if (am) am.pause(); hien(false); ghi(localStorage, 'am-nen-tat', '1'); return; }
-    ghi(localStorage, 'am-nen-tat', '0'); boCho();
+    if ((am && !am.paused) || dangCho) { boCho(); if (am) am.pause(); hien(false); ghi(localStorage, 'am-nen-bat', '0'); return; }
+    ghi(localStorage, 'am-nen-bat', '1'); boCho();
     try { await phat(); } catch { hien(false); nhan('Chưa mở được âm thanh, bạn chạm lại nút loa nhé.'); }
   }));
   addEventListener('pagehide', () => { if (am && !am.paused) ghi(sessionStorage, 'am-nen-t', String(am.currentTime)); });
@@ -391,13 +390,9 @@ document.querySelectorAll('[data-sach]').forEach((sach) => {
   ['pause', 'ended'].forEach((k) => document.addEventListener(k, (e) => { if (laMedia(e.target) && !e.target.seeking) amRieng(null); }, true));
   if (nuts.length) {
     hien(!daTat());
-    // Chỉ tải nhạc (2 MB) khi cần: đang nghe dở từ trang trước thì phát tiếp ngay,
-    // còn lần đầu vào web thì chờ lần chạm đầu tiên rồi mới tải (04/12/2026, để trang mở nhanh trên điện thoại).
+    // Chỉ phát tiếp khi chính người xem đã bật nhạc và đang nghe dở từ trang trước (13/12/2026: không tự phát lần đầu).
     const choCham = () => { dangCho = true; SU_KIEN.forEach((k) => addEventListener(k, cho, true)); };
-    if (!daTat()) {
-      if (parseFloat(doc(sessionStorage, 'am-nen-t') || '0') > 0) phat().catch(choCham);
-      else choCham();
-    }
+    if (!daTat() && parseFloat(doc(sessionStorage, 'am-nen-t') || '0') > 0) phat().catch(choCham);
   }
 }
 
