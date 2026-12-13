@@ -4105,3 +4105,20 @@ p,li,dd,td{text-wrap:pretty}
 .ht a.nt-chip{color:var(--muc)}
 .ht a.nt-chip:active{color:#FBF8F1}
 .ht .tc-cap__o{color:var(--muc)}
+
+/* ===== QUYỀN RIÊNG TƯ (13/12/2026) ===== */
+.qrt-tom{gap:14px;margin-bottom:28px}
+.qrt-tom .the{padding:18px 20px}
+.qrt-tom__t{font-size:1.05rem;margin:0 0 6px;color:var(--vang)}
+.qrt-tom p{margin:0;font-size:.95rem}
+.qrt-muc-luc{border:1px solid rgba(225,182,91,.35);border-radius:12px;padding:16px 20px;margin:0 0 30px}
+.qrt-muc-luc b{display:block;margin-bottom:8px;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:var(--vang)}
+.qrt-muc-luc ol{margin:0;padding-left:1.3em;columns:2;column-gap:28px}
+.qrt-muc-luc li{margin:2px 0;break-inside:avoid}
+.qrt-phan{margin:0 0 30px;scroll-margin-top:90px}
+.qrt-phan h2{font-size:clamp(1.25rem,2.4vw,1.6rem);margin:0 0 10px}
+.qrt-phan ul{margin:8px 0 12px;padding-left:1.2em}
+.qrt-phan li{margin:5px 0}
+.qrt-phan code{font-size:.9em;padding:1px 5px;border-radius:4px;background:rgba(127,127,127,.15)}
+.qrt-ghi{font-size:.9rem;opacity:.8;text-align:center;margin-top:10px}
+@media (max-width:640px){.qrt-muc-luc ol{columns:1}}
