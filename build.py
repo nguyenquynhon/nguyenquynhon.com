@@ -208,14 +208,17 @@ KHOA_SOL = ('<svg class="khoa-sol" width="22" height="22" viewBox="0 0 24 24" fi
             '<path d="M12.5 22.2c-.9.6-2.3.2-2.4-.9-.1-1 1.1-1.5 1.8-.9"/>'
             '<path d="M12 21.5 11 3.5c-.1-1.6 1.4-2.6 2.3-1.4.9 1.3-.4 3.6-2.6 5.6-2.4 2.2-4 4-3.7 6.6.3 2.4 2.6 3.6 4.8 3.3 2.3-.3 3.6-2.2 3.2-4.1-.4-1.9-2.4-2.8-4-2.1-1.5.6-1.8 2.5-.7 3.4"/></svg>')
 # 09/12/2026: Thầy chọn phương án A (phản biện menu): tên menu theo nhu cầu khách, tên cũ thành dòng phụ (MENU_PHU).
-MENU = [('tinh-thuc.html', 'Không gian'), ('phap-lanh.html', 'Thực hành'), ('y-dao.html', 'Sức khỏe'),
+# Lệnh tinh giản 13/12/2026 (Thầy duyệt GĐ C): menu ngang còn 4 mục; Thực hành ra khỏi menu,
+# thành nút nổi bật "Bắt đầu hành trình" ở đầu trang (NUT_HANH_TRINH) dẫn /thuc-hanh/.
+MENU = [('tinh-thuc.html', 'Không gian'), ('y-dao.html', 'Sức khỏe'),
         ('thuc-hanh.html', 'Học viện'), ('dong-hanh.html', 'Cộng đồng')]
+NUT_HANH_TRINH = ('phap-lanh.html', 'Bắt đầu hành trình')
 MENU_PHU = {'tinh-thuc.html': 'Hiểu mình', 'phap-lanh.html': 'Biết chăm sóc · tự thực hành',
             'y-dao.html': 'Biết chăm sóc · được chăm sóc', 'thuc-hanh.html': 'Sống tỉnh thức · học sâu', 'dong-hanh.html': 'Sống tỉnh thức · đồng hành'}  # Cấu trúc V2 (11/12/2026)
 # Chân trang: lối vào các trang chính
 KHAM_PHA = [('phap-lanh/tim.html', 'Hôm nay bạn cần gì?'), ('tinh-thuc/mot-ngay.html', 'Một ngày tỉnh thức'),
             ('cham-soc.html', 'Chăm sóc sức khỏe'), ('dat-lich.html', 'Đặt lịch chăm sóc'),
-            ('dang-ky.html', 'Thành viên'), ('tim-kiem.html', 'Tìm kiếm')]  # Cấu trúc V2 (11/12/2026)
+            ('dang-ky.html', 'Thành viên'), ('sk-san-pham.html', 'Sản phẩm dưỡng sinh'), ('tim-kiem.html', 'Tìm kiếm')]  # Cấu trúc V2 (11/12/2026); 13/12 Sản phẩm chỉ còn lối nhỏ ở đây
 
 # Địa chỉ dạng thư mục (Thầy đồng ý 04/12/2026). Khóa = tên file cũ, giá trị = địa chỉ mới (không có "/" đầu).
 # Địa chỉ cũ tự chuyển sang địa chỉ mới nhờ site/_redirects (sinh ở cuối file này).
@@ -584,7 +587,7 @@ def nut_tuong_tac(dan='Bài viết có ích cho bạn?'):
   <div class="tt-nut__hang">
     {nut('yeu', 'Yêu thích', ' aria-pressed="false"')}
     <div class="tt-nut__chia-boc">
-      {nut('chia', 'Chia sẻ', ' aria-expanded="false" aria-haspopup="true"')}
+      {nut('chia', 'Chia sẻ', ' aria-expanded="false" aria-haspopup="true"').replace('<b class="tt-nut__so" data-tt-so="chia" hidden></b>', '')}
       <div class="tt-nut__bang" data-tt-bang hidden>
         <button type="button" data-chia="facebook">Facebook</button>
         <button type="button" data-chia="zalo">Zalo</button>
@@ -595,7 +598,7 @@ def nut_tuong_tac(dan='Bài viết có ích cho bạn?'):
     {nut('luu', 'Lưu bài', ' aria-pressed="false"')}
   </div>
   <p class="tt-nut__bao" data-tt-bao role="status" aria-live="polite"></p>
-  <p class="tt-nut__ghi">Con số là số người đã bấm. Số chia sẻ là số người bấm nút chia sẻ trên web, không phải số lượt chia sẻ trên Facebook hay Zalo. <a href="/thuc-hanh/so-tay/#bai-da-luu">Xem bài đã lưu →</a></p>
+  <p class="tt-nut__ghi">Con số là số người đã bấm Yêu thích hoặc Lưu bài. <a href="/thuc-hanh/so-tay/#bai-da-luu">Xem bài đã lưu →</a></p>
 </aside>
 <script src="/assets/tuong-tac.js" defer></script>'''
 
@@ -616,7 +619,7 @@ def dien_alt(html):
     return re.sub(r'(src="[^"]*assets/img/([^"/]+)"[^>]*?)alt=""', lambda m: m.group(1) + f'alt="{ALT_ANH[m.group(2)]}"' if m.group(2) in ALT_ANH else m.group(0), html)
 
 
-TRANG_MENU = {h for h, _ in MENU}
+TRANG_MENU = {h for h, _ in MENU} | {NUT_HANH_TRINH[0]}
 
 
 def nut_ve_lai(ten, goc):
@@ -718,7 +721,17 @@ def trang(*a, **k):
     html = logo_theo_nen(_trang(*a, **k), a[0])
     if '<!--TIN_MOI-->' in html:
         html = html.replace('<!--TIN_MOI-->', doi_link(tin_moi(), a[0]))
+    html = an_nhan_noi_bo(html, a[0])
     return html if a[0] in GIU_ANH_THAY else an_anh_thay(html)
+
+
+# Lệnh tinh giản 13/12/2026: không hiện trạng thái nội bộ cho khách. Nhãn "Đang biên soạn" (nhan-bs) bị gỡ khi xuất trang
+# (trừ trang quản trị); thẻ chờ (th-the--cho, pl-o-trong) ẩn bằng CSS. Nội dung trong build.py vẫn giữ nguyên.
+_NHAN_NOI_BO = re.compile(r'<span class="nhan-bs">[^<]*Đang biên soạn[^<]*</span>|<span class="nnsn-cd__bai"><em>Đang biên soạn</em></span>')
+
+
+def an_nhan_noi_bo(html, ten):
+    return html if ten.startswith('quan-tri') else _NHAN_NOI_BO.sub('', html)
 
 
 def _trang(ten, tieu_de, mo_ta, than, goc=''):
@@ -760,9 +773,9 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
       <span><b>Đức Nghiêm Trí</b></span>
     </a>'''}
     <nav aria-label="Menu chính" class="phai">
-      <ul class="menu">{menu}<li class="menu__phu"><a href="{goc}tim-kiem.html">Tìm kiếm</a></li><li class="menu__dn"><a href="{goc}dat-lich.html">Đặt lịch sức khỏe</a></li></ul>
+      <ul class="menu">{menu}<li class="menu__phu"><a href="{goc}tim-kiem.html">Tìm kiếm</a></li><li class="menu__phu"><a href="{goc}dat-lich.html">Đặt lịch sức khỏe</a></li><li class="menu__dn"><a href="{goc}{NUT_HANH_TRINH[0]}">{NUT_HANH_TRINH[1]}</a></li></ul>
       <a class="nut-tron nut-tien" href="{goc}tim-kiem.html" aria-label="Tìm kiếm" title="Tìm kiếm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
-      <a class="nut-cong-dong" href="{goc}dat-lich.html" title="Đặt lịch sức khỏe">Đặt lịch</a>
+      <a class="nut-cong-dong nut-hanh-trinh" href="{goc}{NUT_HANH_TRINH[0]}"{' aria-current="page"' if ten == NUT_HANH_TRINH[0] else ''}>{NUT_HANH_TRINH[1]}</a>
       <button class="nut-tron nut-am" type="button" aria-pressed="false" aria-label="Bật âm thanh nền" data-am="{goc}assets/am-thanh/nen.mp3">{KHOA_SOL}</button>
       <button class="nut-tron nut-menu" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </nav>
@@ -795,7 +808,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
         <ul>{kham_pha}</ul>
       </div>
     </div>
-    <p class="chan2__dem" data-luot-xem hidden><span>Lượt truy cập</span> <b></b></p>
+    <!-- Lệnh tinh giản 13/12/2026: bỏ bộ đếm lượt truy cập khỏi chân trang (máy chủ LuotXem và số liệu vẫn giữ) -->
     <p class="chan2__cuoi"><a class="chan2__qt" href="{goc}quan-tri.html" rel="nofollow" aria-label="Quản trị">©</a> <span data-nam></span> Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt · Giấy phép hành nghề YHCT số {GPHN}</p>
     <p class="chan2__cuoi">Nội dung trên trang mang tính chia sẻ, không thay thế chẩn đoán và điều trị y khoa.</p>
   </div>
@@ -815,7 +828,8 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
     <a class="hop__tiep" href="{goc}tinh-thuc/den-minh-tam.html#tu-soi-tam" data-tiep-soi hidden>Tiếp tục: Tự soi tâm →</a>
   </div>
 </div>
-{BANG_TIN if ten == 'index.html' else ''}
+{''  # Lệnh tinh giản 13/12/2026: bỏ bảng tin tự bật (BANG_TIN để dành, không dùng)
+}
 <p class="loi-nhan" role="status" aria-live="polite"></p>
 <script src="{goc}assets/main.js"></script>
 </body>
@@ -2768,7 +2782,8 @@ def cong_trang(nhan, ten, ds, tam, dan='Chọn một cánh cổng để bước 
   <h1 class="cong-trang__nhan hien-dan">{nhan}</h1>
   {f'<p class="cong-trang__mo hien-dan">{mo}</p>' if mo else ''}
   {cong_vao(ds)}
-  {them}<p class="giua nho cong-trang__tam"><a href="{tam}">Thư mục tạm →</a></p>
+  {them}{''  # Lệnh tinh giản 13/12/2026: bỏ lối "Thư mục tạm →" khỏi trang cổng (trang tạm vẫn giữ, noindex, cho quản trị)
+}
 </div></section>
 '''
 
@@ -2798,7 +2813,8 @@ def _mt_dau(so, ten, phu, ma):
 _MT = thap_den_mt()
 den_minh_tam_trang = f'''
 {chuong_dau('·', 'Không gian', 'Thắp đèn Minh Tâm', 'Góc nhìn văn hóa · tâm linh', 'Một ngọn đèn không làm thay con đường của người đi, nhưng có thể giúp người ấy nhìn rõ bước chân mình.', '../')}
-<section class="muc kg-cua mt-ba" style="padding-top:clamp(24px,3vw,40px)"><div class="khung">{cong_vao([(h, a, den_minh_tam() if not a else ic, t, m) for (h, ic, t, m), a in zip(MT_BA, MT_ANH)], goc='../')}</div></section>
+<section class="muc kg-cua mt-ba" style="padding-top:clamp(24px,3vw,40px)"><div class="khung">{cong_vao([(h, a, den_minh_tam() if not a else ic, t, m) for (h, ic, t, m), a in zip(MT_BA, MT_ANH)], goc='../')}
+  <p class="giua mt-chiem"><a href="../phap-lanh/108-loi-nguyen.html">Lời chiêm nghiệm · mỗi ngày một lời nguyện lành →</a></p></div></section>
 {_mt_dau('01', 'Ý nghĩa', 'Ý nghĩa của ngọn đèn Minh Tâm', 'y-nghia')}
 <section class="muc" style="padding-top:20px"><div class="khung tt-doc hien-dan">
   <span class="nhan tam-linh">Góc nhìn văn hóa · tâm linh</span>
@@ -3150,6 +3166,10 @@ DUONG[BDN_TEN] = 'nhan-y-dao/tri-thuc/ban-do-nang-luong-nhan-sinh/'
 TEN_DUONG[DUONG[BDN_TEN]] = 'Bản đồ năng lượng nhân sinh'
 IVORY_TRANG |= {BDN_TEN}
 ANH_OG[BDN_TEN] = 'ban-do-nlns/bia-720.jpg'
+# Lệnh tinh giản 13/12/2026 (Thầy duyệt): tạm ẩn Bản đồ năng lượng khỏi tri thức sức khỏe và trang chủ.
+# Trang vẫn giữ địa chỉ, chỉ noindex, không vào sitemap, tìm kiếm; mở lại khi Thầy duyệt.
+CHO_HOAN_THIEN.add(BDN_TEN)
+KHONG_CHI_MUC.add(BDN_TEN)
 BDN_BSN = ''
 BDN_DAN = ['Mỗi người sinh ra đều có một hành trình riêng. Nhưng liệu chúng ta đã thực sự hiểu mình, hiểu những khuynh hướng bên trong và biết cách chăm sóc bản thân phù hợp chưa?',
            'Trong quá trình học tập, nghiên cứu và thực hành chăm sóc sức khỏe, tôi luôn quan tâm đến một câu hỏi: Vì sao cùng sống trong một môi trường, cùng trải qua những áp lực tương tự nhưng mỗi người lại có những phản ứng, cảm xúc và cách biểu hiện sức khỏe rất khác nhau?',
@@ -3258,8 +3278,8 @@ ban_do_nlns = f'''
   <p class="giua nho ghm-ve"><a href="tinh-thuc/thu-vien.html">← Tri thức sức khỏe</a></p>
 </div></article>
 '''
-dang('Sức khỏe', '2026-12-12', 'Bản đồ năng lượng nhân sinh', 'Từ con số đến sự thấu hiểu chính mình. Công trình nghiên cứu đang hoàn thiện, góc nhìn văn hóa · tâm linh.',
-     BDN_TEN, 'ban-do-nlns/bia-480.webp', 'ban-do-nlns/bia-720.jpg')
+BDN_TIN = ('Sức khỏe', '2026-12-12', 'Bản đồ năng lượng nhân sinh', 'Từ con số đến sự thấu hiểu chính mình. Công trình nghiên cứu đang hoàn thiện, góc nhìn văn hóa · tâm linh.',
+     BDN_TEN, 'ban-do-nlns/bia-480.webp', 'ban-do-nlns/bia-720.jpg')  # 13/12/2026: tạm không dang() lên "mới cập nhật"
 
 
 # ---------- 04 Thư viện tỉnh thức ----------
@@ -3268,12 +3288,13 @@ GOC_TV = [('hieu-minh', 'Góc hiểu mình', ['Cơ thể', 'Tâm trí', 'Cảm x
           ('yhct', 'Góc YHCT', ['Âm dương', 'Ngũ hành', 'Tạng phủ', 'Kinh lạc', 'Chăm sóc sức khỏe theo YHCT']),
           ('thien-tap', 'Góc thiền tập', ['Bài thiền', 'Audio hướng dẫn', 'Thực hành hơi thở', 'Chánh niệm trong đời sống']),
           ('doc', 'Góc đọc và suy ngẫm', ['Sách', 'Bài viết', 'Câu chuyện', 'Ghi chép', 'Tài liệu học tập']),
-          ('nghien-cuu', 'Công trình nghiên cứu', ['Bản đồ năng lượng nhân sinh', 'Các công trình tổng hợp và nghiên cứu riêng của Quý Nhơn'])]
+          ]  # 13/12/2026: tạm ẩn góc Công trình nghiên cứu (chỉ có Bản đồ năng lượng)
 # Bài trong thư viện: (tiêu đề, góc, loại, link, mô tả). Thêm bài mới: thêm một dòng vào đây.
 BAI_TV = [('Đồng hồ sinh học cơ thể: hiểu giờ hoạt động tạng phủ', 'yhct', 'Bài viết', 'y-dao/dong-ho-sinh-hoc.html', '12 khung giờ theo Tý Ngọ lưu chú và cách dưỡng sinh thuận nhịp ngày đêm.'),
           ('Thở 4–6: một phút trở về với chính mình', 'thien-tap', 'Bài viết', 'bai-viet/tho-4-6.html', 'Một cách thở đơn giản ai cũng làm được, ở bất cứ đâu, để thân và tâm dịu lại.'),
           ('Âm dương Yoga trị liệu ứng dụng', 'doc', 'Sách', 'hv-sach.html#sach', 'Tư duy âm dương của Y học cổ truyền gặp thực hành Yoga trị liệu.'),
-          ('Bản đồ năng lượng nhân sinh', 'nghien-cuu', 'Công trình nghiên cứu', BDN_TEN, 'Từ con số đến sự thấu hiểu chính mình. Đang hoàn thiện.')] + [(b['ten'], 'hieu-minh', b['cd'], b['khoa'], b['than'][0]) for b in GHM_BAI] + [(b['ten'], 'duong-sinh', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-duong-sinh']] + [(b['ten'], 'yhct', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-yhct']] + [(b['ten'], 'thien-tap', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-thien-tap']] + [(b['ten'], 'doc', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-doc']]
+          ] + [  # 13/12/2026: tạm bỏ Bản đồ năng lượng nhân sinh khỏi thư viện
+          (b['ten'], 'hieu-minh', b['cd'], b['khoa'], b['than'][0]) for b in GHM_BAI] + [(b['ten'], 'duong-sinh', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-duong-sinh']] + [(b['ten'], 'yhct', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-yhct']] + [(b['ten'], 'thien-tap', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-thien-tap']] + [(b['ten'], 'doc', b['cd'], b['khoa'], b['than'][0]) for b in GOC_BAI['goc-doc']]
 TRANG_THAI = ['Đã chuẩn hóa', 'Đang nghiên cứu', 'Đang hoàn thiện', 'Chờ xác nhận']
 TEN_GOC = {k: t for k, t, _ in GOC_TV}
 
@@ -3289,15 +3310,10 @@ thu_vien = f'''
   <p class="mo" data-tv-trong hidden style="text-align:center">Chưa có bài trong mục này. Các bài mới đang được biên soạn.</p>
 </div></section>
 <section class="muc dai-phu" style="padding-top:clamp(50px,7vw,90px)"><div class="khung">
-  {tieu_muc('·', 'Sáu góc', 'Các góc của thư viện', lop='chu-vua', sen=False)}
+  {tieu_muc('·', 'Năm góc', 'Các góc của thư viện', lop='chu-vua', sen=False)}
   <div class="tt-nhom">{''.join(f'<div class="the hien-dan" id="{k}">{bt(GOC_BT.get(k, "sach"), "bt bt-the")}<h3>{t}</h3><ul class="ds">{"".join(f"<li>{x}</li>" for x in ds)}</ul>' + (f'<span class="nhan-bs">{sum(1 for b in BAI_TV if b[1] == k)} bài</span>' if any(b[1] == k for b in BAI_TV) else DANG_BS) + (('<p><a href="../goc-hieu-minh.html">Vào Góc Hiểu mình →</a></p>' if k == 'hieu-minh' else '<p><a href="../goc-duong-sinh.html">Vào Góc Dưỡng sinh →</a></p>' if k == 'duong-sinh' else '<p><a href="../goc-yhct.html">Vào Góc YHCT →</a></p>' if k == 'yhct' else '<p><a href="../goc-thien-tap.html">Vào Góc Thiền tập →</a></p>' if k == 'thien-tap' else '<p><a href="../goc-doc.html">Vào Góc Đọc và suy ngẫm →</a></p>' if k == 'doc' else '')) + '</div>' for k, t, ds in GOC_TV)}</div>
 </div></section>
 <section class="muc" style="padding-top:0"><div class="khung tt-doc hien-dan">
-  <p class="so-muc"><b>·</b><i></i>Công trình nghiên cứu</p>
-  <h2 class="chu-vua" style="font-size:clamp(28px,3vw,40px)">Bản đồ năng lượng nhân sinh</h2>
-  <p><span class="tt-trang-thai">Đang hoàn thiện</span></p>
-  <p class="mo">Mô hình tổng hợp riêng của Quý Nhơn, đang được hệ thống hóa về cơ sở lý luận, thuật ngữ và cách ứng dụng. Đây chưa phải một hệ thống khoa học đã được xác nhận.</p>
-  <p><a class="nut" href="../ban-do-nlns.html">Đọc giới thiệu công trình →</a></p>
   <div class="tt-an-toan"><b>Cách đọc nhãn trong thư viện</b><p>Mỗi tài liệu được ghi rõ là <i>kiến thức truyền thống</i>, <i>nghiên cứu khoa học hiện đại</i>, <i>mô hình tổng hợp riêng</i> hay <i>giả thuyết đang nghiên cứu</i>, cùng trạng thái: {' · '.join(TRANG_THAI)}.</p></div>
 </div></section>
 {buoc_tiep('05')}
@@ -3632,7 +3648,7 @@ NYD_GT = {
                     'Điều truyền thống nói gì, bằng chứng hiện có nói gì, chỗ nào còn chưa rõ.',
                     'Ghi chép kinh nghiệm thực hành, phân biệt rõ với bằng chứng khoa học.',
                     'Sách Âm dương Yoga trị liệu ứng dụng, giáo trình các khóa và tài liệu tham khảo.',
-                    '<a href="../ban-do-nlns.html">Bản đồ năng lượng nhân sinh</a>. <span class="nhan">Đang hoàn thiện</span>']),
+                    'Các công trình tổng hợp riêng chỉ công bố khi đã hoàn thiện và được rà soát.']),  # 13/12/2026: tạm bỏ liên kết Bản đồ năng lượng
 }
 MUOI_NT = [('Trung thực', 'Tôi nói đúng điều mình biết, nói rõ điều mình chưa biết, trong cả tư vấn lẫn thực hành.'),
            ('Tôn trọng', 'Người được chăm sóc là một con người trọn vẹn, không phải một ca bệnh hay một vùng đau.'),
@@ -3903,12 +3919,15 @@ def dau_tam(khu):
 # Nhân Y Đạo (nyd-gt.html) không còn là cổng, vẫn mở từ "Hành trình Y Đạo" ở Không gian và từ Thư mục tạm.
 # Cấu trúc V2 (Thầy duyệt 11/12/2026): Sức khỏe = trụ Biết chăm sóc (được chăm sóc). Hai trang Chăm sóc gộp làm một
 # (cham-soc.html là gốc, sk-cham-soc chuyển 301); Thải độc nằm trong Chăm sóc sức khỏe; Thư viện bài thuốc gộp vào Tri thức sức khỏe.
-SK_CONG = [('cham-soc.html', 'cong-kg/cham-soc', '', 'Chăm sóc sức khỏe', 'Xoa bóp bấm huyệt · Yoga trị liệu · Thải độc'),
-           ('sk-duong-sinh.html', 'cong-kg/sach-san-pham', '', 'Dưỡng sinh', 'Đường mía · Hà thủ ô · Atiso đỏ'),
-           ('sk-san-pham.html', 'cong-kg/san-pham', '', 'Thảo dược và sản phẩm', 'Rượu xoa bóp Cốt Lạc'),
-           ('tinh-thuc/thu-vien.html', 'cong-kg/thu-vien', '', 'Tri thức sức khỏe', 'Bài viết, tài liệu sức khỏe'),
-           ('dat-lich.html', 'cong-kg/yhct', '', 'Đặt lịch chăm sóc', 'Gửi nhu cầu qua Zalo, hẹn giờ trước khi đến')]
-y_dao = cong_trang('Sức khỏe', 'Năm cánh cổng sức khỏe', SK_CONG, 'nyd-tam.html', mo='Biết chăm sóc · khi cần người đồng hành chăm sóc trực tiếp.')
+# Lệnh tinh giản 13/12/2026 (Thầy duyệt GĐ C): Sản phẩm và Thải độc rời cổng Sức khỏe (trang vẫn giữ, Sản phẩm có lối nhỏ ở chân trang,
+# Thải độc là dịch vụ có điều kiện bên trong Chăm sóc sức khỏe). Bốn cổng theo chỉ đạo Đại tái kiến tạo: Kiến thức · Nhân Y Đạo · Chăm sóc trực tiếp · Đặt lịch.
+# Dưỡng sinh (kệ đường mía, atiso…) cũng rời cổng; các bài dưỡng sinh sẽ vào Thư viện thực hành ở giai đoạn di chuyển nội dung.
+SK_CONG = [('tinh-thuc/thu-vien.html', 'cong-kg/thu-vien', '', 'Kiến thức sức khỏe', 'Bài viết, tài liệu sức khỏe'),
+           ('nyd-gt.html', 'cong-kg/hanh-trinh', '', 'Nhân Y Đạo', 'Triết lý và đạo đức nghề chăm sóc'),
+           ('cham-soc.html', 'cong-kg/cham-soc', '', 'Chăm sóc trực tiếp', 'Xoa bóp bấm huyệt · Yoga trị liệu'),
+           ('dat-lich.html', 'cong-kg/yhct', '', 'Đặt lịch', 'Gửi nhu cầu qua Zalo, hẹn giờ trước khi đến')]
+SK_CONG_CU = []  # (để dành) Dưỡng sinh sk-duong-sinh.html, Thảo dược và sản phẩm sk-san-pham.html
+y_dao = cong_trang('Sức khỏe', 'Bốn cánh cổng sức khỏe', SK_CONG, 'nyd-tam.html', mo='Biết chăm sóc · hiểu đúng và được chăm sóc khi cần.')
 
 
 def sk_muc(ds):
@@ -4860,12 +4879,14 @@ def pl_luoi_nhom(goc):
 
 
 # Ba mục con của Thực hành (Thầy dặn 10/12/2026 tối, không ghi "108"): Pháp lành · Nguyện lành · Huyệt lành (108 huyệt đạo; Thầy chốt tên "Huyệt lành" 10/12 tối).
-PL_TAB = [('pl-phap.html', 'Pháp lành', 'Chín nhóm, mỗi pháp một trang'),
+PL_TAB_GOC = [('pl-phap.html', 'Pháp lành', 'Chín nhóm, mỗi pháp một trang'),
           ('phap-lanh/108-loi-nguyen.html', 'Nguyện lành', 'Mỗi ngày một lời nguyện'),
           ('phap-lanh/108-huyet.html', 'Huyệt lành', 'Huyệt đạo, mỗi huyệt một trang')]
 
 
 def pl_nav(goc, dang=''):
+    # Lệnh tinh giản 13/12/2026: Huyệt lành ẩn chờ rà soát, chỉ hiện tab khi đang ở chính phân hệ đó
+    PL_TAB = [x for x in PL_TAB_GOC if x[0] != 'phap-lanh/108-huyet.html' or dang.startswith('phap-lanh/108-huyet')]
     # Trang Hỗ trợ của Thực hành (đặc tả 12/12/2026): không tô tab thư viện nào, thanh dưới là bốn lối Thực hành
     TH_HO_TRO = [('phap-lanh/tim.html', 'Hôm nay bạn cần gì?'), ('tinh-thuc/mot-ngay.html', 'Một ngày tỉnh thức'),
                  ('phap-lanh/an-toan.html', 'An toàn thực hành'), ('phap-lanh/lo-trinh.html', 'Bản đồ thực hành')]
@@ -4878,7 +4899,7 @@ def pl_nav(goc, dang=''):
     tabs = ''.join(f'<a class="pl-tab" href="{goc}{h}"{" aria-current=page" if h == tab else ""}><b>{t}</b><small>{m}</small></a>' for h, t, m in PL_TAB)
     phu = ''
     if tab == 'pl-phap.html':  # hai tab kia có thanh riêng của phân hệ
-        ds = [('pl-phap.html#chin-nhom', 'Chín nhóm'), ('phap-lanh/an-toan.html', 'An toàn'), ('pl-tam.html', 'Thư mục tạm')]  # Thầy 10/12/2026: mục khác vào Thư mục tạm
+        ds = [('pl-phap.html#chin-nhom', 'Chín nhóm'), ('phap-lanh/an-toan.html', 'An toàn')]  # 13/12/2026: bỏ lối Thư mục tạm  # Thầy 10/12/2026: mục khác vào Thư mục tạm
         phu = '<div class="khung pl-nav__phu">' + ''.join(f'<a href="{goc}{h}"{" aria-current=page" if h == dang else ""}>{t}</a>' for h, t in ds) + '</div>'
     return f'<nav class="pl-nav" aria-label="Thế giới Pháp Lành"><div class="khung pl-tabs">{tabs}</div>{phu}</nav>'
 
@@ -5424,7 +5445,7 @@ pl_phap = f'''
   <span class="nhan-bs">Đang biên soạn</span></div>
   <a class="pl-o pl-cho-tho" href="bai-viet/tho-4-6.html"><small>Trong lúc chờ, mời bạn thực hành</small><b>Thở 4–6: một phút trở về với chính mình →</b></a>
 </div></section>
-<section class="pl-band" style="padding-top:0"><div class="khung"><p class="giua"><a href="pl-tam.html">Thư mục tạm · các mục khác của Thực hành →</a></p></div></section>
+<!-- 13/12/2026 tinh giản: bỏ lối Thư mục tạm -->
 <script src="assets/phap-lanh.js" defer></script>
 '''
 
@@ -5531,10 +5552,10 @@ _TH_ASANA = (('phap-lanh/84-asana.html', 'asana/cong', '84 Asana Yoga', 'Hệ th
 TH_CUM = [
     ('thu-vien', 'Thư viện', 'Tra cứu và học từng bước', [
         ('pl-phap.html', 'cong-kg/phap-lanh', '108 Pháp lành', 'Thư viện thực hành cộng đồng, miễn phí.'),
-        _TH_ASANA,
-        ('phap-lanh/108-huyet.html', 'cong-kg/huyet-lanh', '108 Huyệt lành', 'Thư viện tìm hiểu huyệt vị và chăm sóc theo YHCT.')]),
+        # 13/12/2026 lệnh tinh giản: 84 Asana và 108 Huyệt lành ẩn chờ rà soát (trang vẫn giữ, noindex)
+        ]),
     ('nuoi-duong', 'Nuôi dưỡng', 'Ý hướng sống và nhịp sống mỗi ngày', [
-        ('phap-lanh/108-loi-nguyen.html', 'cong-kg/nguyen-lanh', '108 Nguyện lành', 'Nuôi dưỡng ý hướng sống và thực hành điều lành.'),
+        # 13/12/2026: 108 Nguyện lành chuyển sang Minh Tâm thành "Lời chiêm nghiệm" (giữ địa chỉ)
         ('tinh-thuc/mot-ngay.html', 'phap-lanh/loi-tinh-thuc', 'Một ngày tỉnh thức', 'Gợi ý cách đưa thực hành vào bốn thời điểm trong ngày.'),
         ('pe/index.html', 'thuc-hanh/cong', 'Chương trình thực hành', 'Thử thách 7 ngày, nhật ký, đồng hồ và tiến trình của riêng bạn.')]),
     ('ho-tro', 'Hỗ trợ', 'Thực hành vừa sức, biết bước tiếp theo', [
@@ -5587,9 +5608,8 @@ phap_lanh = f'''
   </ul>
   <p class="th-ranh__mien">Nội dung thực hành ở đây miễn phí cho cộng đồng. Không cần đăng ký thành viên, không cần mua khóa học.</p>
   <blockquote class="th-tuyen"><p>{TH_TUYEN_NGON[0]}</p><footer>{TH_TUYEN_NGON[1]}</footer></blockquote>
-  <p class="giua nho cong-trang__tam"><a href="pl-tam.html">Thư mục tạm →</a></p>
 </div></section>
-'''
+'''  # 13/12/2026: bỏ lối Thư mục tạm
 
 # Một ngày tỉnh thức (đặc tả Thực hành, Thầy gửi 12/12/2026): bốn thời điểm, chữ nguyên văn; "một việc nhỏ" chọn từ chính danh sách, bài đọc kèm là bài Góc Thiền tập của Thầy.
 MNTT = [('buoi-sang', 'Buổi sáng', 'Khởi đầu tỉnh thức', ['Thức dậy và nhận biết cơ thể.', 'Một khoảng dừng quan sát hơi thở tự nhiên.', 'Vận động nhẹ phù hợp.', 'Uống nước và chuẩn bị ngày mới.', 'Khởi đầu bằng một ý hướng tốt lành.'], 1, ('thien-tap', '05')),
@@ -5740,7 +5760,7 @@ def pl_trang_nhom(i):
 BD_PHAN = [('A', 'Bắt đầu', ['Tôi muốn chăm sóc điều gì?', 'Tôi đang ở mức độ nào?', 'Tôi có thể dành bao nhiêu thời gian?', 'Tôi có giới hạn sức khỏe nào cần lưu ý?'],
             [('phap-lanh/tim.html', 'Hôm nay bạn cần gì?')]),
            ('B', 'Lựa chọn', ['Chọn nhóm nhu cầu.', 'Chọn pháp lành hoặc phương pháp phù hợp.', 'Chọn thời lượng vừa sức.', 'Đọc lưu ý an toàn.'],
-            [('phap-lanh/tim.html#tam-nhom', 'Tám nhóm nhu cầu'), ('pl-phap.html', '108 Pháp lành'), ('phap-lanh/108-huyet.html', '108 Huyệt lành')]),
+            [('phap-lanh/tim.html#tam-nhom', 'Tám nhóm nhu cầu'), ('pl-phap.html', '108 Pháp lành')]),  # 13/12/2026: Huyệt lành ẩn chờ rà soát
            ('C', 'Thực hành', ['Thực hiện theo hướng dẫn.', 'Điều chỉnh theo khả năng.', 'Ghi nhận cảm nhận sau thực hành.'],
             [('phap-lanh/an-toan.html', 'An toàn thực hành')]),
            ('D', 'Duy trì', ['Chọn một thói quen nhỏ.', 'Lặp lại khi phù hợp.', 'Thay đổi khi cơ thể hoặc hoàn cảnh thay đổi.'],
@@ -7707,7 +7727,7 @@ tinh_thuc = f'''
 </div></section>
 <div class="kgh-moi-muc">{kg_moi_tranh('tong', 'moi-trong-khong-gian')}</div>
 {_KG_THUC_HANH}
-<p class="giua nho cong-trang__tam"><a href="kg-tam.html">Thư mục tạm →</a></p>
+<!-- 13/12/2026 tinh giản: bỏ lối Thư mục tạm -->
 '''
 
 # ---- Cánh cổng 01 · Hành trình tỉnh thức (/khong-gian/hanh-trinh-tinh-thuc/) ----
@@ -8684,8 +8704,8 @@ HTT_KET_SAU = ['Đức Nghiêm Trí hướng đến việc chia sẻ những hi�
 HTT_BAN_DO = [('01', 'Hành trình tỉnh thức', 'Hiểu tỉnh thức và khả năng nhận biết chính mình.', ''),
               ('02', 'Triết lý Sức khỏe Tỉnh thức Việt', 'Nguyên lý chăm sóc Thân – Tâm – Trí.', 'tinh-thuc/triet-ly.html'),
               ('03', '108 Pháp lành', 'Thực hành hằng ngày trong đời sống.', 'pl-phap.html'),
-              ('04', '84 Asana Yoga', 'Vận động, nhận biết và chăm sóc cơ thể.', 'phap-lanh/84-asana.html'),
-              ('05', 'Hơi thở và thiền', 'Rèn luyện sự chú tâm và quan sát.', 'goc-thien-tap.html')]
+              # 13/12/2026 tinh giản: 84 Asana ẩn chờ rà soát
+              ('04', 'Hơi thở và thiền', 'Rèn luyện sự chú tâm và quan sát.', 'goc-thien-tap.html')]
 
 
 def htt_ban_do(goc=''):
@@ -9109,6 +9129,12 @@ PAGES = [
     ('bai-viet/tho-4-6.html', 'Thở 4–6: một phút trở về · Đức Nghiêm Trí', 'Cách thở 4–6 đơn giản giúp thân và tâm dịu lại trong một phút.', bai_mau, '../'),
 ] + LN_PAGES + AS_PAGES + GOC_PAGES + PE_PAGES
 PAGES = [(t, TIEU_DE_V2.get(t, td), mt, than, goc) for t, td, mt, than, goc in PAGES if t not in BO_TRANG_V2]  # Cấu trúc V2
+# ===== LỆNH TINH GIẢN 13/12/2026 (Thầy duyệt GĐ C) =====
+# 108 Huyệt lành và 84 Asana: ẩn chờ rà soát (noindex, không vào sitemap và tìm kiếm, bỏ lối vào ở trang Thực hành).
+# Trang và dữ liệu vẫn giữ nguyên địa chỉ; bài nào được duyệt sẽ vào Thư viện thực hành theo 5 lĩnh vực.
+TG_AN = {t for t, *_ in PAGES if t.startswith(('phap-lanh/108-huyet', 'phap-lanh/84-asana'))}
+CHO_HOAN_THIEN |= TG_AN
+KHONG_CHI_MUC |= TG_AN
 
 def file_ra(d):
     """Địa chỉ mới → file trong site/: '' → index.html, 'x/' → x/index.html, 'cong-dong/bai' → cong-dong/bai.html."""
