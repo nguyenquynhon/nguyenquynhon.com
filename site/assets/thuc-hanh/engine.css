@@ -221,3 +221,26 @@ html:not(.pe-js) .pe-tab{position:static}
 .pe-duyet-tb{color:#9a3b2a;min-height:1.2em}
 .pe-duyet-gc{font-size:16px;line-height:1.6;margin:6px 0 0;color:inherit;text-transform:none;letter-spacing:0}
 .pe-duyet-dong .pe-nut--vien{color:var(--pe-xanh)!important;background:transparent!important}
+
+/* Mẫu bài v2 · Thực hành Dưỡng sinh Toàn diện (13/12/2026): lĩnh vực liên quan, chiêm nghiệm, thông tin bài, nút Đã thực hành */
+.pe-lv-phu{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 12px;font-size:14px}
+.pe-lv-phu li{border:1px solid var(--pe-vang-nhat);color:var(--pe-vang);border-radius:999px;padding:3px 12px}
+.pe-lv-phu li:first-child{border:0;padding-left:0;color:var(--pe-xam)}
+.pe-h4{font-size:17px;color:var(--pe-xanh);margin:18px 0 4px}
+.pe-dung--dau{margin:4px 0 26px}
+.pe-dung--bs{background:#FFF6E2;border-color:var(--pe-vang-nhat)}
+.pe-dung--bs h3{color:var(--pe-vang)}
+.pe-chiem{margin:22px 0;padding:16px 20px;border-left:3px solid var(--pe-vang);background:var(--pe-giay);border-radius:0 14px 14px 0}
+.pe-chiem__nhan{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--pe-vang);margin:0 0 6px}
+.pe-chiem__loi{font-style:italic;font-family:var(--serif, 'Noto Serif DNT', Georgia, serif);font-size:19px;color:var(--pe-xanh);margin:0 0 6px}
+.pe-ds--nguon{font-size:15px;color:var(--pe-xam)}
+.pe-thong-tin{display:grid;gap:0;margin:22px 0;border:1px solid var(--pe-vien);border-radius:14px;overflow:hidden;background:var(--pe-giay)}
+.pe-thong-tin div{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:12px;padding:10px 16px;border-bottom:1px solid var(--pe-vien)}
+.pe-thong-tin div:last-child{border-bottom:0}
+.pe-thong-tin dt{color:var(--pe-xam);font-size:15px}
+.pe-thong-tin dd{margin:0}
+.pe-thong-tin dd .pe-ds{margin:0}
+.pe-da-tap{margin:18px 0 8px;padding:18px;border:1px solid var(--pe-la);background:var(--pe-la-nhat);border-radius:14px;text-align:center}
+.pe-da-tap .pe-ghi{margin:8px 0 0}
+.pe-da-tap__xong:not(:empty){margin-top:12px}
+@media (max-width:520px){.pe-thong-tin div{grid-template-columns:1fr;gap:2px}}

@@ -8,6 +8,11 @@
   'use strict';
   var SCHEMA = 1, DB_TEN = 'dnt-thuc-hanh', API = '/api/thuc-hanh/', LS = 'pe-cai-dat';
   var BAI = window.PE_BAI || null, DS = window.PE_DS || [];
+  // Mẫu bài v2 (13/12/2026): bài đổi mã (PL-001 → TH-001) vẫn nhận dữ liệu cũ đã ghi theo mã cũ.
+  var MA_CU = {};
+  DS.forEach(function (d) { (d.legacy || []).forEach(function (m) { MA_CU[m] = d.id; }); });
+  if (BAI && BAI.legacy && BAI.legacy.ids) BAI.legacy.ids.forEach(function (m) { MA_CU[m] = BAI.id; });
+  function maGoc(id) { return MA_CU[id] || id; }
   var PE = window.PE = { phien_ban: '1.0' };
 
   /* ---------- tiện ích ---------- */
@@ -27,8 +32,8 @@
     return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
   }
   function phut(giay) { var p = Math.round((giay || 0) / 60); return p + ' phút'; }
-  function tenBai(id) { for (var i = 0; i < DS.length; i++) if (DS[i].id === id) return DS[i].title; return id || ''; }
-  function baiDs(id) { for (var i = 0; i < DS.length; i++) if (DS[i].id === id) return DS[i]; return null; }
+  function tenBai(id) { id = maGoc(id); for (var i = 0; i < DS.length; i++) if (DS[i].id === id) return DS[i].title; return id || ''; }
+  function baiDs(id) { id = maGoc(id); for (var i = 0; i < DS.length; i++) if (DS[i].id === id) return DS[i]; return null; }
   function bao(el, chu, loai) { if (!el) return; el.textContent = chu; el.className = 'pe-bao' + (loai ? ' pe-bao--' + loai : ''); }
   function phat() { try { document.dispatchEvent(new CustomEvent('pe:doi')); } catch (e) { /* trình duyệt cũ */ } }
   function taiFile(ten, noi_dung, kieu) {
@@ -93,7 +98,7 @@
   }
   function docLoai(kind, practice) {
     return Kho.tatCa().then(function (ds) {
-      return ds.filter(function (r) { return r.kind === kind && !r.deleted_at && (!practice || r.practice_id === practice); })
+      return ds.filter(function (r) { return r.kind === kind && !r.deleted_at && (!practice || maGoc(r.practice_id) === practice); })
         .sort(function (a, b) { return a.created_at < b.created_at ? 1 : -1; });
     });
   }
@@ -101,7 +106,7 @@
 
   /* ---------- tính tiến trình (chỉ từ dữ liệu thật) ---------- */
   function tongHop(ds, practice) {
-    ds = ds.filter(function (r) { return !r.deleted_at && (!practice || r.practice_id === practice); });
+    ds = ds.filter(function (r) { return !r.deleted_at && (!practice || maGoc(r.practice_id) === practice); });
     var ngay = {}, giay = 0, buoi = 0, nk = 0, ngayTT = 0, xongTT = [], tdTruoc = null, tdSau = null, kt = 0, camNhan = [];
     ds.forEach(function (r) {
       var d = r.data || {};
@@ -271,6 +276,26 @@
   /* ---------- MODULE 04 · Nhật ký ---------- */
   var CAM = ['Căng', 'Mệt', 'Uể oải', 'Bình thường', 'Nhẹ nhõm', 'Thư thái'];
   var HT = [['tron', 'Trọn vẹn'], ['mot-phan', 'Một phần'], ['chua', 'Chưa làm được']];
+  var MUOI = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (x) { return [String(x), String(x)]; });
+
+  /* ---------- Nút "Tôi đã thực hành" (mẫu bài v2): ghi một buổi không cần đồng hồ ---------- */
+  function moduleDaTap(el, bai) {
+    var phutBai = Math.max(1, Math.min(120, bai.duration_min || 5));
+    el.innerHTML = '<div class="pe-da-tap"><button class="pe-nut pe-nut--lon" type="button" data-da-tap>Tôi đã thực hành xong</button>'
+      + '<p class="pe-ghi">Ghi nhận ' + phutBai + ' phút vào tiến trình trên máy của bạn. Không cần đăng ký.</p><div class="pe-da-tap__xong" role="status" aria-live="polite"></div></div>';
+    var nut = $('[data-da-tap]', el), xong = $('.pe-da-tap__xong', el);
+    nut.addEventListener('click', function () {
+      nut.disabled = true;
+      var t = bayGio();
+      luu('session', { practice_id: bai.id, ngay: ngayCuaMay(), started_at: t, ended_at: t, planned_sec: phutBai * 60, actual_sec: phutBai * 60, completed: true, manual: true }).then(function (rec) {
+        xong.innerHTML = '<p>Đã ghi nhận một buổi thực hành hôm nay. Cảm ơn bạn đã dành thời gian cho chính mình.</p>'
+          + (bai.tools.journal ? '<button class="pe-nut pe-nut--vien" type="button" data-ghi>Ghi cảm nhận trước và sau</button>' : '');
+        var g = $('[data-ghi]', xong);
+        if (g) g.addEventListener('click', function () { PE.ghiTu = { session_id: rec.id, phut: phutBai, hoan_thanh: 'tron' }; phat(); if (PE.moTab) PE.moTab('nhat-ky'); });
+        setTimeout(function () { nut.disabled = false; }, 4000);
+      });
+    });
+  }
   function chips(ten, ds, gt) { return '<div class="pe-chon pe-chon--nho">' + ds.map(function (x) { return '<label><input type="radio" name="' + ten + '" value="' + esc(x[0]) + '"' + (gt === x[0] ? ' checked' : '') + '><span>' + esc(x[1]) + '</span></label>'; }).join('') + '</div>'; }
   function moduleNhatKy(el, bai) {
     var tatCa = !bai, dangSua = null;
@@ -284,6 +309,8 @@
         + '<fieldset><legend>Mức độ hoàn thành</legend>' + chips('hoan_thanh', HT, d.hoan_thanh || 'tron') + '</fieldset>'
         + '<fieldset><legend>Cảm nhận trước</legend>' + chips('truoc', CAM.map(function (x) { return [x, x]; }), d.truoc) + '</fieldset>'
         + '<fieldset><legend>Cảm nhận sau</legend>' + chips('sau', CAM.map(function (x) { return [x, x]; }), d.sau) + '</fieldset>'
+        + (bai && bai.check ? '<fieldset><legend>' + esc(bai.check.before) + ' <small>(trước khi tập, 0–10)</small></legend>' + chips('diem_truoc', MUOI, d.diem_truoc == null ? '' : String(d.diem_truoc)) + '</fieldset>'
+          + '<fieldset><legend>' + esc(bai.check.after) + ' <small>(sau khi tập, 0–10)</small></legend>' + chips('diem_sau', MUOI, d.diem_sau == null ? '' : String(d.diem_sau)) + '</fieldset>' : '')
         + '<fieldset><legend>Mức năng lượng tự đánh giá (1 thấp, 5 cao)</legend>' + chips('nang_luong', [1, 2, 3, 4, 5].map(function (x) { return [String(x), String(x)]; }), d.nang_luong ? String(d.nang_luong) : '') + '</fieldset>'
         + '<label>Ghi chú riêng <small>(chỉ bạn thấy; xin đừng ghi thông tin bệnh án)</small><textarea name="ghi_chu" rows="3" maxlength="1000">' + esc(d.ghi_chu || '') + '</textarea></label>'
         + '<div class="pe-nhom-nut"><button class="pe-nut" type="submit">Lưu nhật ký</button>' + (r ? '<button class="pe-nut pe-nut--vien" type="button" data-huy>Hủy</button>' : '') + '</div>'
@@ -295,6 +322,7 @@
         + (d.phut ? ' · ' + esc(d.phut) + ' phút' : '') + (ht ? ' · <span class="pe-nk__ht pe-nk__ht--' + ht[0] + '">' + ht[1] + '</span>' : '') + '</p>'
         + (d.noi_dung ? '<p>' + esc(d.noi_dung) + '</p>' : '')
         + ((d.truoc || d.sau) ? '<p class="pe-nk__cam">' + esc(d.truoc || '…') + ' → ' + esc(d.sau || '…') + (d.nang_luong ? ' · năng lượng ' + esc(d.nang_luong) + '/5' : '') + '</p>' : (d.nang_luong ? '<p class="pe-nk__cam">Năng lượng ' + esc(d.nang_luong) + '/5</p>' : ''))
+        + ((d.diem_truoc != null || d.diem_sau != null) ? '<p class="pe-nk__cam">Tự chấm: ' + esc(d.diem_truoc == null ? '…' : d.diem_truoc) + ' → ' + esc(d.diem_sau == null ? '…' : d.diem_sau) + ' /10</p>' : '')
         + (d.ghi_chu ? '<p class="pe-nk__ghi">' + esc(d.ghi_chu) + '</p>' : '')
         + '<p class="pe-nk__nut"><button type="button" data-sua>Sửa</button><button type="button" data-xoa>Xóa</button></p></li>';
     }
@@ -316,6 +344,8 @@
             var data = { practice_id: dangSua ? dangSua.practice_id : (bai ? bai.id : null), session_id: cu.session_id || null, ngay: v('ngay'),
               chu_de: v('chu_de').trim().slice(0, 120), noi_dung: v('noi_dung').trim().slice(0, 300), phut: v('phut') === '' ? null : Math.min(600, Math.max(0, parseInt(v('phut'), 10) || 0)),
               hoan_thanh: v('hoan_thanh') || 'tron', truoc: v('truoc'), sau: v('sau'), nang_luong: v('nang_luong') ? +v('nang_luong') : null, ghi_chu: v('ghi_chu').trim().slice(0, 1000) };
+            if (v('diem_truoc') !== '') data.diem_truoc = +v('diem_truoc');
+            if (v('diem_sau') !== '') data.diem_sau = +v('diem_sau');
             luu('journal', data, dangSua).then(function () {
               var lan_dau = !dangSua && !nhom.length;
               dangSua = null; PE.ghiTu = null; ve();
@@ -786,11 +816,11 @@
     caiDat();
     tabs();
     var M = { assessment: moduleTuDanhGia, timer: moduleDongHo, journal: moduleNhatKy, quiz: moduleKienThuc, challenge: moduleThuThach, progress: moduleTienTrinh,
-      challenges: moduleCacThuThach, reminder: moduleNhacNho, data: moduleDuLieu, account: moduleTaiKhoan };
+      challenges: moduleCacThuThach, reminder: moduleNhacNho, done: moduleDaTap, data: moduleDuLieu, account: moduleTaiKhoan };
     $$('[data-pe]').forEach(function (el) {
       var k = el.getAttribute('data-pe'), b = el.hasAttribute('data-pe-tat-ca') ? null : BAI;
       if (!M[k]) return;
-      if (['assessment', 'timer', 'quiz', 'challenge'].indexOf(k) >= 0 && !b) return;
+      if (['assessment', 'timer', 'quiz', 'challenge', 'done'].indexOf(k) >= 0 && !b) return;
       try { M[k](el, b); } catch (e) { el.innerHTML = '<p class="pe-bao pe-bao--loi">Công cụ này chưa chạy được trên trình duyệt của bạn.</p>'; if (window.console) console.error(e); }
     });
     tienDoThe();

@@ -309,7 +309,7 @@ async function tran(p) { return p.evaluate(() => document.documentElement.scroll
     await c.close();
     const bai = JSON.parse(fs.readFileSync(f, 'utf8'));
     dung(bai.id === 'PL-002' && !bai.tools.quiz && bai.tools.timer, 'JSON sai');
-    fs.mkdirSync(path.join(tam, 'nd')); fs.copyFileSync(path.join(KHO, 'noi-dung/thuc-hanh/PL-001.json'), path.join(tam, 'nd/PL-001.json')); fs.copyFileSync(f, path.join(tam, 'nd/PL-002.json'));
+    fs.mkdirSync(path.join(tam, 'nd')); fs.copyFileSync(path.join(KHO, 'noi-dung/thuc-hanh/TH-001.json'), path.join(tam, 'nd/TH-001.json')); fs.copyFileSync(f, path.join(tam, 'nd/PL-002.json'));
     fs.cpSync(path.join(KHO, 'site'), path.join(tam, 'site'), { recursive: true });
     execFileSync('python3', ['build.py'], { cwd: KHO, env: { ...process.env, NQN_PE_DIR: path.join(tam, 'nd'), NQN_SITE: path.join(tam, 'site') }, stdio: 'ignore' });
     dung(fs.existsSync(path.join(tam, 'site/thuc-hanh/bai-thuc-hanh/tho-cham-mot-phut/index.html')), 'không sinh trang');
