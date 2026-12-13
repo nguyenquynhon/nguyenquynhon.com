@@ -721,6 +721,8 @@ def trang(*a, **k):
     html = logo_theo_nen(_trang(*a, **k), a[0])
     if '<!--TC_BAI-->' in html:  # khối bài thực hành đã duyệt (PE_BAI sinh sau trang chủ nên điền lúc xuất trang)
         html = html.replace('<!--TC_BAI-->', doi_link(tc_bai_noi_bat(), a[0]))
+    if '<!--HT_NOI_BAT-->' in html:  # hành trình đã duyệt (trang trung tâm Thực hành)
+        html = html.replace('<!--HT_NOI_BAT-->', doi_link(ht_noi_bat(), a[0]))
     if '<!--TIN_MOI-->' in html:
         html = html.replace('<!--TIN_MOI-->', doi_link(tin_moi(), a[0]))
     html = an_nhan_noi_bo(html, a[0])
@@ -2248,7 +2250,7 @@ TC_LINH_VUC = [('TH', 'Dưỡng Thân', 'Vận động, tư thế, thư giãn, c
                ('TT', 'Dưỡng Tâm – Trí', 'Nhận biết cảm xúc, chú tâm, thiền, tự quan sát.', 'cảm xúc'),
                ('NS', 'Dưỡng Nếp sống', 'Ngủ nghỉ, sinh hoạt, lao động, môi trường, thói quen.', 'ngủ')]
 TC_BA_CAP = [('Miễn phí', 'Cho mọi người', 'Kiến thức nền tảng, bài thực hành, sổ tay tự theo dõi. Không cần đăng nhập.', 'phap-lanh.html', 'Bắt đầu thực hành'),
-             ('Đồng hành nhóm', 'Khi muốn có người cùng đi', 'Lịch thực hành chung, hướng dẫn, phản hồi và theo dõi tiến trình theo nhóm.', 'dong-hanh.html', 'Xem Cộng đồng'),
+             ('Đồng hành nhóm', 'Khi muốn có người cùng đi', 'Lịch thực hành chung, hướng dẫn, phản hồi và theo dõi tiến trình theo nhóm.', 'phap-lanh/dong-hanh.html', 'Xem các hình thức'),
              ('Hướng dẫn 1:1', 'Khi cần riêng cho mình', 'Trao đổi ban đầu, bài tập phù hợp thể trạng, theo dõi sát hơn.', 'dat-lich.html', 'Gửi nhu cầu')]
 
 
@@ -2291,7 +2293,7 @@ home = f"""
   <div class="nt-hop-can">
     <div><p class="nt-mat">Bắt đầu từ điều bạn cần</p><h2 id="nt-can-gi" class="nt-h2">Hôm nay bạn cần gì?</h2>
       <p class="nt-mo">Chọn một điều nhỏ để chăm sóc bản thân. Mỗi lựa chọn dẫn tới những thực hành ngắn, có ghi rõ khi nào không nên làm. Đây không phải trang chẩn đoán bệnh.</p></div>
-    <div><div class="nt-chips">{''.join(f'<a class="nt-chip" href="/phap-lanh/tim/?q={q}" data-nhu-cau="{k}">{_nt_ic(ic)}{t}</a>' for k, ic, t, q in TC_NHU_CAU)}</div>
+    <div><div class="nt-chips">{''.join(f'<a class="nt-chip" href="phap-lanh/tim.html#{k}" data-nhu-cau="{k}">{_nt_ic(ic)}{t}</a>' for k, ic, t, q in TC_NHU_CAU)}</div>
       <p class="nt-mo nt-nho">Cần người chăm sóc trực tiếp? <a class="nt-lien" href="y-dao.html">Xem Sức khỏe</a></p></div>
   </div>
 </div></section>
@@ -5577,6 +5579,38 @@ def th_nhu_cau_khoi(goc):
     return f'<div class="th-nc-ds">{o}</div>'
 
 
+# 7 nhu cầu dùng chung (Thầy chốt 13/12/2026, khóa = TC_NHU_CAU/PE_NHU_CAU) gom từ 8 nhóm A–H cũ; trang /thuc-hanh/loi/ vẫn dùng TH_NHU_CAU.
+TH_BAY = [('cham-soc-co-the', ['dau-moi']), ('giam-cang-thang', ['cam-xuc']), ('ngu-nghi', ['giac-ngu']), ('van-dong', ['the-luc']),
+          ('an-uong', ['dinh-duong']), ('hoi-tho', ['hoi-tho']), ('loi-song-lanh-manh', ['song-lanh', 'tinh-thuc'])]
+
+
+def th_bay_khoi(goc):
+    """Bảy nhu cầu (trang Hôm nay bạn cần gì?): bấm mở từng nhu cầu; giữ neo #nhom-<cũ> cho liên kết cũ."""
+    nc = {x[0]: x for x in TH_NHU_CAU}
+    ten = {k: t for k, ic, t, q in TC_NHU_CAU}
+    o = ''
+    for k7, cu in TH_BAY:
+        ds_nc = [nc[c] for c in cu]
+        anh, dan = ds_nc[0][3], ds_nc[0][4]
+        can, bai, neo = [], '', []
+        for k, c, t, a, d, ds, bs, them, n, cm in ds_nc:
+            can += ds
+            bai += ''.join(f'<li><a href="{goc}{_TH_BAI[x][1]}"><b>{_TH_BAI[x][0]}</b><small>{_TH_GOC_TEN[x[0]]} · {_TH_BAI[x][2]}</small></a></li>' for x in bs if x in _TH_BAI)
+            bai += ''.join(f'<li><a href="{goc}{h}"><b>{m}</b><small>Thực hành</small></a></li>' for h, m in them if 'pl-phap' not in h)
+            neo.append(n)
+        cm = any(x[9] for x in ds_nc)
+        moc = ''.join(f'<span id="nhom-{c}" class="th-nc__neo"></span>' for c in cu)
+        o += f'''<details class="th-nc" id="{k7}">{moc}<summary>
+    <span class="th-nc__anh"><img src="{goc}assets/img/phap-lanh/{anh}.webp" alt="" width="560" height="249" loading="lazy"></span>
+    <span class="th-nc__chu"><b>{ten[k7]}</b><span>{dan}</span></span><i aria-hidden="true">+</i></summary>
+  <div class="th-nc__noi">
+    <h3>Bạn đang…</h3><ul class="th-nc__can">{''.join(f'<li>{x}</li>' for x in can)}</ul>
+    <h3>Bài đọc và thực hành phù hợp</h3><ul class="th-nc__bai">{bai}</ul>
+    <p class="th-nc__dong"><b>Lưu ý an toàn:</b> làm nhẹ, vừa sức, dừng lại khi đau tăng hoặc chóng mặt. <a href="{goc}phap-lanh/an-toan.html#{neo[0]}">{TH_AT_NEO[neo[0]]} →</a></p>
+    {f'<p class="th-nc__dong"><b>Cần người có chuyên môn?</b> <a href="{goc}cham-soc.html">Chăm sóc sức khỏe</a> · <a href="{goc}dat-lich.html">Đặt lịch</a></p>' if cm else ''}
+  </div></details>'''
+    return f'<div class="th-nc-ds">{o}</div>'
+
 def th_the(h, anh, t, m, nhan='', goc=''):
     """Thẻ cổng ngang (ảnh + tên + một dòng). h = '' → thẻ chưa mở, ghi nhãn."""
     hinh = f'<span class="th-the__anh"><img src="{goc}assets/img/{anh}.webp" alt="" loading="lazy"></span>' if anh else ''
@@ -5612,42 +5646,118 @@ def th_khan(goc=''):
             f'không thực hành lúc này. <a href="{goc}phap-lanh/an-toan.html#goi-115">Xem dấu hiệu cảnh báo →</a></p></aside>')
 
 
+# (cũ) trang Thực hành 4 cụm (PR 112) thay bằng trang trung tâm Hành trình tự chăm sóc bên dưới (13/12/2026); bản cũ còn trong git.
+# ===== HÀNH TRÌNH TỰ CHĂM SÓC · PR 1 (Thầy duyệt bản thiết kế 13/12/2026) =====
+# /thuc-hanh/ là trang trung tâm, 8 khu theo thứ tự Thầy chốt: giới thiệu + BẮT ĐẦU HÀNH TRÌNH → khám phá nhu cầu
+# → hành trình nổi bật (chỉ hành trình đã duyệt, chưa có thì ẩn) → phương pháp năm bước → lối phụ thực hành đơn lẻ
+# → Sổ tay → an toàn → hình thức đồng hành. Thiết kế: https://claude.ai/artifact/3tsdXzHnnKeZcaoZ1U2LYr
+# Nút BẮT ĐẦU HÀNH TRÌNH tạm dẫn tới /thuc-hanh/tim/ cho tới khi có luồng /thuc-hanh/bat-dau/ (PR 3).
+HT_BAT_DAU = 'phap-lanh/tim.html'
+HT_DA_DUYET = []  # (khóa trang, tên, lĩnh vực, phút/ngày, mức độ, một dòng mục đích) — chỉ hành trình Thầy đã duyệt
+HT_NAM_BUOC = [('Nhận biết', 'Hôm nay thân và tâm mình đang cần điều gì?'),
+               ('Hiểu đúng', 'Thực hành này giúp được gì, và giới hạn của nó ở đâu.'),
+               ('Chọn phù hợp', 'Chọn việc vừa sức, vừa thời gian, đọc lưu ý an toàn trước.'),
+               ('Thực hành', 'Làm từng bước, nhẹ nhàng, dừng lại khi thấy không ổn.'),
+               ('Quan sát và điều chỉnh', 'Ghi lại cảm nhận, giữ điều hợp, đổi điều chưa hợp.')]
+HT_DUNG = ['Đau tăng lên, đau nhói hoặc tê lan.', 'Chóng mặt, khó thở, tim đập dồn.', 'Thấy bất an, hoảng sợ hay mệt lả.']
+HT_DONG_HANH = [('Tự thực hành', 'Miễn phí', 'Kiến thức nền tảng, bài thực hành, hành trình 7 ngày và sổ tay. Không cần đăng nhập.'),
+                ('Đồng hành nhóm', 'Có phí', 'Thực hành theo nhóm có lịch chung, người hướng dẫn và phản hồi.'),
+                ('Hướng dẫn 1:1', 'Riêng cho bạn', 'Trao đổi ban đầu, bài tập phù hợp thể trạng, theo dõi sát hơn.')]
+
+
+def ht_noi_bat(goc=''):
+    if not HT_DA_DUYET:
+        return ''
+    the = ''.join(f'<a class="nt-hang" href="{goc}{h}"><span class="ht-so">7</span><span><b>{t}</b>'
+                  f'<small>{lv} · 7 ngày · {p} phút/ngày · {md}</small><small>{mt}</small></span></a>' for h, t, lv, p, md, mt in HT_DA_DUYET)
+    return f'''<section class="nt-khoi" style="padding-top:0" aria-labelledby="ht-noi-bat"><div class="khung">
+  <p class="nt-mat">Hành trình 7 ngày</p><h2 id="ht-noi-bat" class="nt-h2 nt-h2--vua">Hành trình nổi bật</h2>{the}
+</div></section>'''
+
+
 phap_lanh = f'''
-<section class="muc cong-trang th-mo"><div class="khung">
-  <h1 class="cong-trang__nhan hien-dan">Thực hành</h1>
-  <p class="th-mo__dd hien-dan">{TH_THONG_DIEP}</p>
-  <div class="th-mo__gt hien-dan">{''.join(f'<p>{x}</p>' for x in TH_GIOI_THIEU)}</div>
-  {th_nam_buoc()}
+<div class="nt ht">
+<section class="nt-khoi ht-bia" aria-labelledby="ht-tieu-de"><div class="khung">
+  <p class="nt-mat">Thực hành Dưỡng sinh Toàn diện</p>
+  <h1 id="ht-tieu-de">Hành trình tự chăm sóc</h1>
+  <p class="nt-dan">Mỗi ngày một việc nhỏ, vừa sức và an toàn. Bạn chọn điều mình cần, thực hành, rồi tự quan sát sự thay đổi của chính mình.</p>
+  <div class="nt-hero__nut"><a class="nt-nut nt-nut--chinh" href="{HT_BAT_DAU}" data-ht-bat-dau>Bắt đầu hành trình</a><a class="nt-nut nt-nut--phu" href="#nhu-cau">Hôm nay bạn cần gì?</a></div>
+  <p class="tc-mien">Miễn phí, không cần đăng nhập.</p>
 </div></section>
-<section class="muc th-cum th-cum--dau" id="bat-dau"><div class="khung">
-  <p class="th-cum__nhan"><b>Bắt đầu</b><i></i>Cánh cổng đầu tiên</p>
-  <div class="th-noi hien-dan">
-    <a class="th-noi__anh" href="phap-lanh/tim.html" tabindex="-1" aria-hidden="true"><img src="assets/img/phap-lanh/pl-tra-cuu.webp" alt="" width="320" height="409" loading="lazy"></a>
-    <div class="th-noi__chu">
-      <h2><a href="phap-lanh/tim.html">Hôm nay bạn cần gì?</a></h2>
-      <p>Tìm thực hành theo nhu cầu của bạn. Đây không phải trang chẩn đoán bệnh.</p>
-      <div class="th-noi__chip">{''.join(f'<a href="phap-lanh/tim.html#nhom-{k}"><span>{c}</span>{t}</a>' for k, c, t, *_ in TH_NHU_CAU)}</div>
-      <a class="pl-nut pl-nut--xanh" href="phap-lanh/tim.html">Bắt đầu từ đây <span aria-hidden="true">→</span></a>
-    </div>
+
+<section class="nt-khoi" style="padding-top:0" id="nhu-cau" aria-labelledby="ht-nhu-cau"><div class="khung">
+  <div class="nt-hop-can">
+    <div><p class="nt-mat">Khám phá nhu cầu</p><h2 id="ht-nhu-cau" class="nt-h2">Bạn muốn chăm sóc điều gì?</h2>
+      <p class="nt-mo">Chọn một điều. Mỗi lựa chọn dẫn tới bài đọc và thực hành phù hợp, có ghi rõ khi nào không nên làm. Đây không phải trang chẩn đoán bệnh.</p></div>
+    <div class="nt-chips">{''.join(f'<a class="nt-chip" href="{HT_BAT_DAU}#{k}" data-nhu-cau="{k}">{_nt_ic(ic)}{t}</a>' for k, ic, t, q in TC_NHU_CAU)}</div>
   </div>
 </div></section>
-{''.join(f"""<section class="muc th-cum" id="{ma}"><div class="khung">
-  <p class="th-cum__nhan"><b>{n}</b><i></i>{p}</p>
-  {th_khan() if n == 'Hỗ trợ' else ''}
-  <div class="th-cum__luoi th-cum__luoi--{len(ds)}">{''.join(th_the(h, a, t, m) for h, a, t, m in ds)}</div>
-</div></section>""" for ma, n, p, ds in TH_CUM)}
-<section class="muc th-ranh"><div class="khung">
-  <p class="th-cum__nhan"><b>Đi tiếp</b><i></i>Thực hành nối với các không gian khác</p>
-  <ul class="th-ranh__ds">
-    <li><a href="tinh-thuc.html"><b>Không gian</b><span>Muốn hiểu vì sao: hiểu mình, triết lý, thân – tâm – cảm xúc.</span></a></li>
-    <li><a href="y-dao.html"><b>Sức khỏe</b><span>Khi cần tìm hiểu sâu hơn hoặc cần người có chuyên môn hỗ trợ.</span></a></li>
-    <li><a href="thuc-hanh.html"><b>Học viện</b><span>Chương trình học và đào tạo chuyên sâu, có học phí.</span></a></li>
-    <li><a href="dong-hanh.html"><b>Cộng đồng</b><span>Kết nối, chia sẻ hành trình, tham gia hoạt động và phụng sự.</span></a></li>
-  </ul>
-  <p class="th-ranh__mien">Nội dung thực hành ở đây miễn phí cho cộng đồng. Không cần đăng ký thành viên, không cần mua khóa học.</p>
-  <blockquote class="th-tuyen"><p>{TH_TUYEN_NGON[0]}</p><footer>{TH_TUYEN_NGON[1]}</footer></blockquote>
+
+<!--HT_NOI_BAT-->
+
+<section class="nt-khoi" style="padding-top:0" aria-labelledby="ht-phuong-phap"><div class="khung">
+  <p class="nt-mat">Phương pháp</p><h2 id="ht-phuong-phap" class="nt-h2 nt-h2--vua">Năm bước tự chăm sóc</h2>
+  <ol class="ht-buoc">{''.join(f'<li><span>{i}</span><b>{t}</b><small>{m}</small></li>' for i, (t, m) in enumerate(HT_NAM_BUOC, 1))}</ol>
 </div></section>
-'''  # 13/12/2026: bỏ lối Thư mục tạm
+
+<section class="nt-khoi nt-khoi--gon ht-phu" aria-labelledby="ht-don-le"><div class="khung">
+  <h2 id="ht-don-le" class="ht-h3">Đã biết mình muốn tập gì?</h2>
+  <p class="nt-mo">Tìm một bài thực hành đơn lẻ theo năm lĩnh vực.</p>
+  <div class="ht-lv">{''.join(f'<a href="/phap-lanh/tim/?q={q}"><span>{ma}</span>{t}</a>' for ma, t, m, q in TC_LINH_VUC)}</div>
+  <p class="nt-mo nt-nho"><a class="nt-lien" href="{HT_BAT_DAU}">Tìm bài thực hành</a> · <a class="nt-lien" href="tinh-thuc/mot-ngay.html">Một ngày tỉnh thức</a> · <a class="nt-lien" href="goc-thien-tap.html">Góc Thiền tập</a></p>
+</div></section>
+
+<section class="nt-khoi nt-khoi--gon" aria-labelledby="ht-so-tay"><div class="khung ht-hai">
+  <div class="ht-o">
+    <p class="nt-mat">Sổ tay cá nhân</p><h2 id="ht-so-tay" class="ht-h3">Ghi lại hành trình của bạn</h2>
+    <p class="nt-mo">Bài đã lưu, những buổi đã thực hành, thời lượng và cảm nhận. Sổ tay lưu ngay trên máy của bạn; muốn dùng trên nhiều máy thì đăng nhập.</p>
+    <a class="nt-lien" href="pe/so-tay.html">Mở sổ tay</a>
+  </div>
+  <div class="ht-o" id="an-toan">
+    <p class="nt-mat">Hướng dẫn an toàn</p><h2 class="ht-h3">Dừng lại khi</h2>
+    <ul class="ht-dung">{''.join(f'<li>{x}</li>' for x in HT_DUNG)}</ul>
+    <a class="nt-lien" href="phap-lanh/an-toan.html">Đọc an toàn thực hành</a>
+  </div>
+</div></section>
+
+<section class="nt-khoi" aria-labelledby="ht-dong-hanh"><div class="khung">
+  <p class="nt-mat">Hình thức đồng hành</p><h2 id="ht-dong-hanh" class="nt-h2 nt-h2--vua">Đi một mình hay có người cùng đi</h2>
+  <div class="tc-cap">{''.join(f'<div class="tc-cap__o"><small>{p}</small><b>{t}</b><p>{m}</p></div>' for t, p, m in HT_DONG_HANH)}</div>
+  <p class="nt-mo nt-nho"><a class="nt-lien" href="phap-lanh/dong-hanh.html">Xem ba hình thức đồng hành</a></p>
+  {th_khan()}
+</div></section>
+</div>
+'''
+
+ht_dong_hanh = f'''
+<div class="nt ht">
+<section class="nt-khoi ht-bia" aria-labelledby="dh-tieu-de"><div class="khung">
+  <p class="nt-mat">Hành trình tự chăm sóc</p>
+  <h1 id="dh-tieu-de">Ba hình thức đồng hành</h1>
+  <p class="nt-dan">Kiến thức nền tảng và thực hành phổ cập luôn mở cho mọi người. Đồng hành có phí là có thêm người cùng đi, không phải mua kiến thức.</p>
+</div></section>
+<section class="nt-khoi" style="padding-top:0"><div class="khung">
+  <div class="ht-dh">
+    <article class="tc-cap__o" id="tu-thuc-hanh"><small>Miễn phí</small><b>Tự thực hành</b>
+      <p>Dành cho mọi người muốn tự chăm sóc mỗi ngày.</p>
+      <ul class="ht-dung"><li>Bài thực hành có hướng dẫn từng bước và lưu ý an toàn.</li><li>Hành trình 7 ngày theo nhu cầu.</li><li>Sổ tay ghi buổi tập và cảm nhận, lưu trên máy của bạn.</li><li>Không cần đăng nhập.</li></ul>
+      <a class="nt-lien" href="../phap-lanh.html">Bắt đầu hành trình</a></article>
+    <article class="tc-cap__o" id="dong-hanh-nhom"><small>Có phí</small><b>Đồng hành nhóm</b>
+      <p>Dành cho người muốn có lịch chung và người cùng đi.</p>
+      <ul class="ht-dung"><li>Thực hành theo nhóm, có người hướng dẫn.</li><li>Phản hồi và theo dõi tiến trình theo nhóm.</li><li>Lịch và học phí từng nhóm được thông báo ở Cộng đồng.</li></ul>
+      <a class="nt-lien" href="../dong-hanh.html">Xem Cộng đồng</a></article>
+    <article class="tc-cap__o" id="huong-dan-1-1"><small>Riêng cho bạn</small><b>Hướng dẫn 1:1</b>
+      <p>Dành cho người cần bài tập riêng theo thể trạng.</p>
+      <ul class="ht-dung"><li>Trao đổi ban đầu về nhu cầu và sức khỏe hiện tại.</li><li>Bài tập phù hợp thể trạng, điều chỉnh theo từng buổi.</li><li>Chăm sóc theo phương pháp Y học cổ truyền và dưỡng sinh.</li></ul>
+      <a class="nt-lien" href="../dat-lich.html">Gửi nhu cầu</a></article>
+  </div>
+  <p class="nt-mo nt-nho">Cần hỏi thêm? Nhắn Zalo <a class="nt-lien" href="{ZALO}">0915.472.315</a>. Các hình thức đồng hành hỗ trợ tự chăm sóc, không thay thế chẩn đoán và điều trị y khoa.</p>
+</div></section>
+</div>
+'''
+DUONG['phap-lanh/dong-hanh.html'] = 'phap-lanh/dong-hanh/'
+TEN_DUONG['phap-lanh/dong-hanh/'] = 'Ba hình thức đồng hành'
+
 
 # Một ngày tỉnh thức (đặc tả Thực hành, Thầy gửi 12/12/2026): bốn thời điểm, chữ nguyên văn; "một việc nhỏ" chọn từ chính danh sách, bài đọc kèm là bài Góc Thiền tập của Thầy.
 MNTT = [('buoi-sang', 'Buổi sáng', 'Khởi đầu tỉnh thức', ['Thức dậy và nhận biết cơ thể.', 'Một khoảng dừng quan sát hơi thở tự nhiên.', 'Vận động nhẹ phù hợp.', 'Uống nước và chuẩn bị ngày mới.', 'Khởi đầu bằng một ý hướng tốt lành.'], 1, ('thien-tap', '05')),
@@ -5731,19 +5841,19 @@ pl_tim = f'''
 <section class="pl-band"><div class="khung pl-hep">
   <p class="so-muc"><b>·</b><i></i>Cánh cổng đầu tiên</p>
   <h1 class="pl-h2">Hôm nay bạn cần gì?</h1>
-  <p class="pl-dan">Chọn một nhóm nhu cầu bên dưới, hoặc gõ tự nhiên, có dấu hay không dấu đều được: "mỏi cổ", "mat ngu", "căng thẳng".</p>
+  <p class="pl-dan">Chọn một nhu cầu bên dưới, hoặc gõ tự nhiên, có dấu hay không dấu đều được: "mỏi cổ", "mat ngu", "căng thẳng".</p>
   <p class="pl-ghi">Đây là công cụ tìm thực hành theo nhu cầu, không phải trang chẩn đoán bệnh. Lựa chọn của bạn không dùng để kết luận bệnh lý và không được lưu lại.</p>
   {pl_o_tim().replace('action="phap-lanh/tim.html"', 'action="tim.html"')}
   <div class="pl-chips">{''.join(pl_chip(t, '../') for t in ['Đau vai gáy', 'Mất ngủ', 'Căng thẳng', 'Mệt mỏi', 'Đau lưng', 'Thiền', 'Dinh dưỡng', 'Vận động'])}</div>
-  <div class="pl-kq" data-pl-kq aria-live="polite"><noscript><p class="pl-ghi">Ô tìm cần bật JavaScript. Bạn có thể chọn một trong tám nhóm nhu cầu bên dưới.</p></noscript></div>
+  <div class="pl-kq" data-pl-kq aria-live="polite"><noscript><p class="pl-ghi">Ô tìm cần bật JavaScript. Bạn có thể chọn một trong bảy nhu cầu bên dưới.</p></noscript></div>
 </div></section>
-<section class="pl-band th-nc-band" id="tam-nhom"><div class="khung pl-hep">
-  <h2 class="pl-h3">Tám nhóm nhu cầu</h2>
-  <p class="pl-dan">Bấm vào một nhóm để xem bài đọc và thực hành phù hợp, lưu ý an toàn và nội dung liên quan.</p>
-  {th_nhu_cau_khoi('../')}
+<section class="pl-band th-nc-band" id="bay-nhu-cau"><span id="tam-nhom"></span><div class="khung pl-hep">
+  <h2 class="pl-h3">Bảy nhu cầu chăm sóc</h2>
+  <p class="pl-dan">Bấm vào một nhu cầu để xem bài đọc và thực hành phù hợp, lưu ý an toàn và nội dung liên quan.</p>
+  {th_bay_khoi('../')}
   {th_khan('../')}
 </div></section>
-<script>(function(){{function m(){{var d=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.tagName==='DETAILS'){{d.open=true;}}}}m();addEventListener('hashchange',m);}})();</script>
+<script>(function(){{function m(){{var d=document.getElementById(decodeURIComponent(location.hash.slice(1)));d=d&&d.closest('details');if(d){{d.open=true;d.scrollIntoView({{block:'start'}});}}}}m();addEventListener('hashchange',m);}})();</script>
 {''.join(f'<template data-pl-huy="{k}">{pl_huy(PL_ICON_LOI[k])}</template>' for k, *_ in PL_LOI)}
 <script>window.PL_DU_LIEU={json.dumps({"loi": [[k, t, m, n, tu] for k, t, m, n, tu in PL_LOI], "dong_nghia": PL_DONG_NGHIA, "co_do": PL_CO_DO, "phap": []}, ensure_ascii=False)};</script>
 <script src="../assets/phap-lanh.js" defer></script>
@@ -9137,9 +9247,10 @@ PAGES = [
     ('tinh-thuc/mot-ngay.html', 'Một ngày tỉnh thức · Tự chăm sóc tại nhà · Đức Nghiêm Trí', 'Những việc nhỏ buổi sáng, trưa, tối để chủ động chăm sóc sức khỏe tại nhà: hơi thở, vận động nhẹ, ăn chậm, nghỉ ngơi.', mot_ngay, '../'),
     ('tinh-thuc/thu-vien.html', 'Thư viện tỉnh thức · Sức khỏe tự nhiên · Đức Nghiêm Trí', 'Bài viết, bài thiền, sách và tài liệu về sức khỏe tự nhiên, Yoga trị liệu, dưỡng sinh, Y học cổ truyền, thiền và hơi thở. Học dần, đọc lâu.', thu_vien, '../'),
     ('tinh-thuc/loi-cam-ket.html', 'Lời cam kết của Quý Nhơn · Đức Nghiêm Trí', 'Năm nguyên tắc: trung thực, tôn trọng khoa học và y đạo, không tạo lệ thuộc, không thay thế y khoa, lấy con người làm gốc.', loi_cam_ket, '../'),
-    ('phap-lanh.html', 'Thực hành · Pháp lành, Nguyện lành, Huyệt lành · Đức Nghiêm Trí', 'Ba cánh cổng thực hành: Pháp lành, Nguyện lành và Huyệt lành, mở miễn phí cho cộng đồng.', phap_lanh, ''),
+    ('phap-lanh.html', 'Hành trình tự chăm sóc · Thực hành Dưỡng sinh Toàn diện · Đức Nghiêm Trí', 'Mỗi ngày một việc nhỏ, vừa sức và an toàn: chọn điều bạn cần, thực hành theo năm lĩnh vực Dưỡng Thân, Dưỡng Khí, Dưỡng Thực, Dưỡng Tâm – Trí, Dưỡng Nếp sống. Miễn phí, không cần đăng nhập.', phap_lanh, ''),
+    ('phap-lanh/dong-hanh.html', 'Ba hình thức đồng hành · Hành trình tự chăm sóc · Đức Nghiêm Trí', 'Tự thực hành miễn phí, đồng hành nhóm có phí, hoặc hướng dẫn 1:1 theo thể trạng. Kiến thức nền tảng luôn mở cho mọi người.', ht_dong_hanh, '../'),
     ('pl-phap.html', 'Pháp lành · Chín nhóm thực hành · Đức Nghiêm Trí', 'Pháp lành: chín nhóm thực hành nhỏ để chăm sóc thân, nuôi dưỡng tâm và phát triển trí tuệ mỗi ngày.', pl_phap, ''),
-    ('phap-lanh/tim.html', 'Hôm nay bạn cần gì? · Thực hành · Đức Nghiêm Trí', 'Tìm thực hành theo nhu cầu: đau mỏi, hơi thở, giấc ngủ, cảm xúc, ăn uống, thể lực, thói quen sống lành, tỉnh thức. Không phải công cụ chẩn đoán.', pl_tim, '../'),
+    ('phap-lanh/tim.html', 'Hôm nay bạn cần gì? · Thực hành · Đức Nghiêm Trí', 'Tìm thực hành theo 7 nhu cầu: chăm sóc cơ thể, giảm căng thẳng, ngủ nghỉ, vận động, ăn uống, hơi thở, lối sống lành mạnh. Không phải công cụ chẩn đoán.', pl_tim, '../'),
     ('phap-lanh/an-toan.html', 'An toàn thực hành · Thực hành · Đức Nghiêm Trí', 'Hiểu giới hạn của bản thân, thực hành vừa sức, biết khi nào cần dừng lại và khi nào cần gọi 115 hoặc đi khám. Không thay thế chẩn đoán và điều trị y khoa.', pl_an_toan, '../'),
     ('phap-lanh/phap.html', 'Pháp Lành · Đức Nghiêm Trí', 'Một pháp trong 108 Pháp Lành.', pl_phap_khuon, '../'),
     ('phap-lanh/lo-trinh.html', 'Bản đồ thực hành · Thực hành · Đức Nghiêm Trí', 'Bản đồ thực hành: bắt đầu từ đâu, lựa chọn thế nào, thực hành an toàn, duy trì mỗi ngày và nhìn lại hành trình chăm sóc chính mình.', pl_lo_trinh, '../'),
