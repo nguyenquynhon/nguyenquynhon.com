@@ -8758,6 +8758,14 @@ PE_CONG_CU = [('gioi-thieu', 'Giới thiệu', 'guide'), ('tu-danh-gia', 'Tự �
 PE_DUYET = {'nhap': 'Bản nháp', 'cho_duyet': 'Chờ Quý Nhơn duyệt', 'da_duyet': 'Đã duyệt'}
 PE_CAU_HOI_TD = ('single', 'truefalse', 'scale', 'habit', 'body')
 PE_CAU_HOI_KT = ('single', 'truefalse', 'situation', 'match')
+# Mẫu bài v2 · Thực hành Dưỡng sinh Toàn diện (Thầy duyệt kiến trúc 13/12/2026): 20 trường, 5 lĩnh vực, 7 nhu cầu.
+# Mã bài theo lĩnh vực chính: TH Dưỡng Thân · KH Dưỡng Khí · TU Dưỡng Thực · TT Dưỡng Tâm – Trí · NS Dưỡng Nếp sống.
+PE_LINH_VUC = {'than': ('TH', 'Dưỡng Thân'), 'khi': ('KH', 'Dưỡng Khí – Hơi thở'), 'thuc': ('TU', 'Dưỡng Thực – Dinh dưỡng'),
+               'tam_tri': ('TT', 'Dưỡng Tâm – Trí'), 'nep_song': ('NS', 'Dưỡng Nếp sống')}
+PE_NHU_CAU = {'cham-soc-co-the': 'Tôi muốn chăm sóc cơ thể', 'giam-cang-thang': 'Giảm căng thẳng và thư giãn',
+              'ngu-nghi': 'Cải thiện thói quen ngủ nghỉ', 'van-dong': 'Vận động thường xuyên', 'an-uong': 'Ăn uống hợp lý',
+              'hoi-tho': 'Rèn luyện hơi thở', 'loi-song-lanh-manh': 'Xây dựng lối sống lành mạnh'}
+PE_V2_BAT_BUOC = ('domain', 'summary', 'goal', 'audience', 'not_for', 'steps', 'closing', 'see_doctor', 'author', 'updated_at')
 
 
 def _pe_e(s):
@@ -8767,7 +8775,18 @@ def _pe_e(s):
 def pe_kiem(b, ten_file):
     """Kiểm một bài khi build: sai thì dừng, không đưa dữ liệu hỏng lên web."""
     loi = lambda m: f'Practice Engine · {ten_file}: {m}'
-    assert b.get('schema_version') == 1, loi('schema_version phải là 1')
+    assert b.get('schema_version') in (1, 2), loi('schema_version phải là 1 hoặc 2')
+    if b['schema_version'] == 2:
+        for k in PE_V2_BAT_BUOC:
+            assert b.get(k), loi(f'mẫu v2 thiếu trường {k}')
+        assert b['domain'] in PE_LINH_VUC, loi(f'domain phải là một trong {list(PE_LINH_VUC)}')
+        assert set(b.get('domains_related') or []) <= set(PE_LINH_VUC) - {b['domain']}, loi('domains_related có lĩnh vực lạ hoặc trùng lĩnh vực chính')
+        assert set(b.get('needs') or []) <= set(PE_NHU_CAU), loi(f'needs phải thuộc {list(PE_NHU_CAU)}')
+        assert b['id'].startswith(PE_LINH_VUC[b['domain']][0] + '-'), loi(f"mã bài lĩnh vực {b['domain']} phải bắt đầu bằng {PE_LINH_VUC[b['domain']][0]}-")
+        assert b.get('references') or b.get('verify_note'), loi('cần references (nguồn) hoặc verify_note (ghi chú kiểm chứng)')
+        assert b.get('access', 'mo') in ('mo', 'chi_trong_chuong_trinh'), loi('access là mo hoặc chi_trong_chuong_trinh')
+        c = b.get('check')
+        assert not c or (c.get('before') and c.get('after')), loi('check cần before và after')
     assert re.fullmatch(r'[A-Z]{2,4}-[A-Za-z0-9-]{1,60}', b.get('id', '')), loi('id dạng PL-001, PL-T01, AS-JP001')
     assert re.fullmatch(r'[a-z0-9-]+', b.get('slug', '')), loi('slug chỉ gồm a-z, 0-9, -')
     assert b.get('title'), loi('thiếu title')
@@ -8820,7 +8839,8 @@ PE_TAI = '<link rel="stylesheet" href="/assets/thuc-hanh/engine.css">'
 def pe_js(du_lieu=None):
     nhung = f'<script>window.PE_BAI={json.dumps(du_lieu, ensure_ascii=False)};</script>' if du_lieu else ''
     ds = [{'id': b['id'], 'slug': b['slug'], 'title': b['title'], 'url': f"/{PE_GOC}{b['slug']}/",
-           'days': len((b.get('challenge') or {}).get('days') or []), 'challenge': (b.get('challenge') or {}).get('id', '')} for b in PE_HIEN]
+           'days': len((b.get('challenge') or {}).get('days') or []), 'challenge': (b.get('challenge') or {}).get('id', ''),
+           'legacy': (b.get('legacy') or {}).get('ids') or []} for b in PE_HIEN]
     return (f'{PE_TAI}{nhung}<script>window.PE_DS={json.dumps(ds, ensure_ascii=False)};</script>'
             '<script src="/assets/thuc-hanh/engine.js" defer></script>')
 
@@ -8870,14 +8890,20 @@ def pe_trang(b):
         'nhat-ky': '<div data-pe="journal"></div>',
         'tien-trinh': '<div data-pe="progress"></div>',
     }
+    if b['schema_version'] == 2:
+        bang.update(_pe_v2_bang(b, video, audio, lien))
     tieu = dict((m, n) for m, n, _ in PE_CONG_CU)
+    nhan = (f"{PE_LINH_VUC[b['domain']][1]} · <span>{_pe_e(b['id'])}</span>" if b['schema_version'] == 2 else
+            f"{_pe_e(b.get('collection_label'))} · {_pe_e(b.get('category_label'))} · <span>{_pe_e(b['id'])}</span>")
+    lv_phu = ''.join(f'<li>{PE_LINH_VUC[x][1]}</li>' for x in b.get('domains_related') or [])
+    lv_phu = f'<ul class="pe-lv-phu" aria-label="Lĩnh vực liên quan"><li><b>Liên quan:</b></li>{lv_phu}</ul>' if lv_phu else ''
     return f'''
 <section class="pe-trang pe-dau"><div class="khung">
   {_pe_anh(b)}
   <div class="pe-dau__chu">
-    <p class="pe-nhan">{_pe_e(b.get('collection_label'))} · {_pe_e(b.get('category_label'))} · <span>{_pe_e(b['id'])}</span></p>
+    <p class="pe-nhan">{nhan}</p>
     <h1 id="h1-trang">{_pe_e(b['title'])}</h1>
-    <p class="pe-phu">{_pe_e(b.get('subtitle'))}</p>
+    <p class="pe-phu">{_pe_e(b.get('subtitle'))}</p>{lv_phu}
     <ul class="pe-the-nho"><li>Cấp độ: <b>{_pe_e(b.get('level_label'))}</b></li><li><b>{_pe_e(b.get('duration_label'))}</b></li><li>Miễn phí · không cần đăng ký</li></ul>
     {duyet}
   </div>
@@ -8890,9 +8916,74 @@ def pe_trang(b):
 {pe_js(b)}'''
 
 
+def _pe_v2_bang(b, video, audio, lien):
+    """Mẫu bài v2 (20 trường Thầy giao 13/12/2026). Thứ tự: an toàn đứng TRƯỚC các bước; cuối bài là kết thúc, tự quan sát, duy trì, nguồn, người duyệt."""
+    ds, e = _pe_ds, _pe_e
+    by_id = {x['id']: x for x in PE_HIEN}
+    for x in PE_HIEN:
+        for m in (x.get('legacy') or {}).get('ids') or []:
+            by_id.setdefault(m, x)
+    lq = ''.join(f'<li><a href="/{PE_GOC}{by_id[m]["slug"]}/">{e(by_id[m]["title"])} · {e(by_id[m]["id"])} →</a></li>'
+                 for m in b.get('related_practices') or [] if m in by_id)
+    ct = b.get('programs') or []
+    cn = b.get('contemplation') or {}
+    chiem = ''
+    if cn.get('text'):
+        lk = f'<p><a href="{e(cn["href"])}">{e(cn.get("link_label") or "Đọc trọn lời nguyện")} →</a></p>' if cn.get('href') else ''
+        chiem = (f'<aside class="pe-chiem" aria-label="Lời chiêm nghiệm"><p class="pe-chiem__nhan">Lời chiêm nghiệm · {e(cn.get("label"))}</p>'
+                 f'<p class="pe-chiem__loi">{e(cn["text"])}</p>{lk}</aside>')
+    nc = ''.join(f'<li>{PE_NHU_CAU[x]}</li>' for x in b.get('needs') or [])
+    ng = ''.join(f'<li>{e(r["label"])}' + (f' · <span>{e(r["note"])}</span>' if r.get('note') else '') + '</li>' for r in b.get('references') or [])
+    ra = b.get('reviewer') or (PE_DUYET[b['review_status']] if b['review_status'] != 'da_duyet' else '')
+    cu = (b.get('legacy') or {}).get('note')
+    p = lambda xs: ''.join(f'<p>{e(x)}</p>' for x in xs or [])
+    lv_lq = ' · '.join(PE_LINH_VUC[x][1] for x in b.get('domains_related') or [])
+    gt = (f'<div class="pe-doc">{p(b.get("intro") or [b["summary"]])}'
+          f'<h3>Mục tiêu</h3><p>{e(b["goal"])}</p>{chiem}'
+          f'<h3>Phù hợp với</h3>{ds(b["audience"])}'
+          f'<h3>Cần thận trọng · không nên tự tập</h3>{ds(b["not_for"], "pe-ds pe-ds--luu-y")}'
+          f'<h3>Kiến thức nền</h3>{p(b.get("background"))}'
+          + (f'<p class="pe-ghi">{e(b["benefits_note"])}</p>' if b.get('benefits_note') else '')
+          + '<h4 class="pe-h4">Nguồn tham khảo</h4>'
+          + (f'<ul class="pe-ds pe-ds--nguon">{ng}</ul>' if ng else '')
+          + (f'<p class="pe-ghi">{e(b["verify_note"])}</p>' if b.get('verify_note') else '')
+          + '<dl class="pe-thong-tin">'
+          + f'<div><dt>Lĩnh vực chính</dt><dd>{PE_LINH_VUC[b["domain"]][1]}</dd></div>'
+          + (f'<div><dt>Lĩnh vực liên quan</dt><dd>{lv_lq}</dd></div>' if lv_lq else '')
+          + (f'<div><dt>Dành cho nhu cầu</dt><dd><ul class="pe-ds">{nc}</ul></dd></div>' if nc else '')
+          + f'<div><dt>Cấp độ · thời lượng</dt><dd>{e(b.get("level_label"))} · {e(b.get("duration_label"))}</dd></div>'
+          + f'<div><dt>Người soạn</dt><dd>{e(b["author"])}</dd></div>'
+          + f'<div><dt>Người duyệt</dt><dd>{e(ra)}</dd></div>'
+          + f'<div><dt>Cập nhật</dt><dd>{e(b["updated_at"])}</dd></div>'
+          + (f'<div><dt>Ghi chú chuyển đổi</dt><dd>{e(cu)}</dd></div>' if cu else '')
+          + '</dl>'
+          + (f'<h3>Bài thực hành liên quan</h3><ul class="pe-lien">{lq}</ul>' if lq else '')
+          + '<h3>Chương trình có dùng bài này</h3>'
+          + (ds([x['label'] for x in ct]) if ct else '<p class="pe-cho">Chưa có chương trình nào. <span class="nhan-bs">Đang biên soạn</span></p>')
+          + (f'<h3>Đọc thêm</h3><ul class="pe-lien">{lien}</ul>' if lien else '') + '</div>')
+    ck = b.get('check')
+    hd = ('<div class="pe-doc"><div class="pe-dung pe-dung--dau" id="dau-hieu-dung"><h3>Trước khi bắt đầu: an toàn</h3>' + ds(b.get('safety'))
+          + '<h4 class="pe-h4">Dừng ngay khi có một trong các dấu hiệu</h4>' + ds(b['stop_signs'])
+          + (f'<p class="pe-khan"><b>Khẩn cấp:</b> {e(b["emergency"])} <a href="tel:115">Gọi 115</a></p>' if b.get('emergency') else '') + '</div>'
+          + '<h3>Chuẩn bị</h3>' + ds(b.get('prepare'))
+          + f'<p><b>Dụng cụ:</b> {e(", ".join(b["equipment"])) if b.get("equipment") else "không cần."}</p>'
+          + f'<p><b>Thời lượng:</b> {e(b.get("duration_label"))}</p>'
+          + '<h3>Các bước</h3><ol class="pe-buoc">' + ''.join(f'<li><b>{e(s["title"])}</b><span>{e(s["text"])}</span></li>' for s in b['steps']) + '</ol>'
+          + '<div data-pe="done"></div>'
+          + (f'<h3>Những lỗi thường gặp</h3>{ds(b["common_mistakes"], "pe-ds pe-ds--luu-y")}' if b.get('common_mistakes') else '')
+          + f'<h3>Kết thúc và tự quan sát</h3>{p(b["closing"])}'
+          + (f'<h4 class="pe-h4">Câu hỏi tự quan sát</h4>{ds(b["self_observe"])}' if b.get('self_observe') else '')
+          + (f'<p class="pe-ghi">Tự chấm trước và sau, thang 0–10: “{e(ck["before"])}” và “{e(ck["after"])}”. Ghi ở phần <a href="#nhat-ky">Nhật ký</a>.</p>' if ck else '')
+          + (f'<h3>Tần suất và duy trì</h3><p>{e(b["frequency"])}</p>{ds(b.get("maintain"))}' if b.get('frequency') else '')
+          + f'<h3>Hình ảnh, âm thanh và video</h3>{video}{audio}'
+          + f'<div class="pe-dung pe-dung--bs"><h3>Khi nào cần gặp bác sĩ</h3>{ds(b["see_doctor"])}'
+          + '<p><a href="/thuc-hanh/an-toan/">An toàn thực hành →</a></p></div></div>')
+    return {'gioi-thieu': gt, 'huong-dan': hd}
+
+
 def pe_hub():
     the = ''.join(f'''<a class="pe-bai-the" href="/{PE_GOC}{b['slug']}/">{_pe_anh(b, 'pe-bai-the__anh')}
-  <span class="pe-bai-the__chu"><small>{_pe_e(b.get('collection_label'))} · {_pe_e(b['id'])}</small><b>{_pe_e(b['title'])}</b>
+  <span class="pe-bai-the__chu"><small>{PE_LINH_VUC[b['domain']][1] if b['schema_version'] == 2 else _pe_e(b.get('collection_label'))} · {_pe_e(b['id'])}</small><b>{_pe_e(b['title'])}</b>
   <span>{_pe_e(b.get('duration_label'))} · {_pe_e(b.get('level_label'))}</span>
   {'' if b['review_status'] == 'da_duyet' else f'<em>{PE_DUYET[b["review_status"]]}</em>'}<i data-pe-tien-do="{_pe_e(b['id'])}"></i></span></a>''' for b in PE_HIEN)
     return f'''
