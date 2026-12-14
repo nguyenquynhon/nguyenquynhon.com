@@ -4136,3 +4136,4 @@ p,li,dd,td{text-wrap:pretty}
 .hop__mo-ta-nhan{color:var(--chu);font-weight:600;margin-top:14px!important}
 .hop__mo-ta-ket{font-style:italic;color:var(--chu);text-align:center;margin-top:16px!important}
 .hop__mo-ta-ket span{font-style:normal;font-size:13px;color:var(--vang-2);letter-spacing:.05em}
+.hop__video{display:block;width:min(360px,86vw,calc((100vh - 170px) * .5625));aspect-ratio:9/16;height:auto;margin:6px auto 0;border-radius:14px;border:1px solid var(--soi-vang);background:#06100b;box-shadow:0 18px 48px rgba(0,0,0,.45)}

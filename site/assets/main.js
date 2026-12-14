@@ -80,21 +80,25 @@ function chayVongTho(khung) {
 }
 document.querySelectorAll('[data-vong-tho]').forEach((k) => chayVongTho(k));
 
-/* Hộp thoại "Thở cùng tôi 1 phút" */
+/* Hộp thoại "1 phút tĩnh tâm": video thở 1 phút (Thầy 14/12/2026 bỏ hoa sáng).
+   Nhạc nền trang tự tạm dừng khi video phát (bắt sự kiện play ở khối Âm thanh nền). */
 const hop = document.getElementById('hop-tho');
 if (hop) {
-  const dung = chayVongTho(hop);
+  const vid = hop.querySelector('video');
+  const tiepSoi = hop.querySelector('[data-tiep-soi]');
   document.querySelectorAll('[data-mo-tho]').forEach((n) => n.addEventListener('click', (e) => {
-    e.preventDefault(); hop.classList.add('mo-ra'); hop.querySelector('[data-bat-dau]').click();
+    e.preventDefault(); hop.classList.add('mo-ra');
+    if (tiepSoi) tiepSoi.hidden = true;
+    if (vid) { try { vid.currentTime = 0; } catch {} const p = vid.play(); if (p && p.catch) p.catch(() => {}); }
   }));
-  const dong = () => { dung(); hop.classList.remove('mo-ra'); const n = hop.querySelector('[data-bat-dau]'); n.hidden = false; n.textContent = 'Bắt đầu'; };
+  if (vid && tiepSoi) vid.addEventListener('ended', () => { tiepSoi.hidden = false; });
+  const dong = () => { if (vid) vid.pause(); hop.classList.remove('mo-ra'); };
   hop.querySelector('.dong').addEventListener('click', dong);
   /* "Tiếp tục: Tự soi tâm": đang ở trang Đèn Minh Tâm thì chỉ đóng hộp và cuộn tới thẻ */
-  const tiepSoi = hop.querySelector('[data-tiep-soi]');
   if (tiepSoi) tiepSoi.addEventListener('click', (e) => {
     if (document.getElementById('tu-soi-tam')) { e.preventDefault(); dong(); document.getElementById('tu-soi-tam').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') dong(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && hop.classList.contains('mo-ra')) dong(); });
 }
 
 /* Tự soi tâm: 5 thẻ câu hỏi + lời nhắn cuối, hiện lần lượt. Không lưu gì, không nhập liệu. */
