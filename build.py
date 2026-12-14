@@ -830,6 +830,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
     <p class="dem">Hít vào 4 giây, thở ra 6 giây, 6 nhịp.</p>
     <button class="nut" data-bat-dau>Bắt đầu</button>
     <a class="hop__tiep" href="{goc}tinh-thuc/den-minh-tam.html#tu-soi-tam" data-tiep-soi hidden>Tiếp tục: Tự soi tâm →</a>
+    {HOP_THO_MO_TA}
   </div>
 </div>
 {''  # Lệnh tinh giản 13/12/2026: bỏ bảng tin tự bật (BANG_TIN để dành, không dùng)
@@ -839,6 +840,26 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
 </body>
 </html>
 ''', ten)
+
+
+# Mô tả hộp "1 phút tĩnh tâm" (Thầy 14/12/2026: viết mô tả theo kiểu phần chú thích một reel Facebook Thầy gửi).
+# Thẻ gọn: một câu dẫn, bấm mở mới thấy cách thở, lúc nên thở và lưu ý an toàn.
+HOP_THO_MO_TA = '''<details class="hop__mo-ta">
+      <summary>Về một phút này</summary>
+      <p>Một phút để dừng lại, trở về với hơi thở và thân mình. Sáu nhịp thở chậm: hít vào 4 giây, thở ra 6 giây. Hơi thở ra dài hơn hơi hít vào, nhiều người thấy thân dịu xuống và tâm lắng lại.</p>
+      <p class="hop__mo-ta-nhan">Cách thở</p>
+      <ol>
+        <li>Ngồi thẳng lưng, thả lỏng vai, có thể đặt một tay lên bụng.</li>
+        <li>Hít vào nhẹ bằng mũi khi ánh sáng bừng lên.</li>
+        <li>Thở ra chậm, dài khi ánh sáng dịu xuống.</li>
+        <li>Hết sáu nhịp, ngồi yên vài giây, nhận biết thân mình lúc này.</li>
+      </ol>
+      <p class="hop__mo-ta-nhan">Lúc nên thở</p>
+      <p>Sáng vừa thức dậy, giữa giờ làm việc, trước khi ngủ, hoặc lúc thấy lòng mình căng lên.</p>
+      <p class="hop__mo-ta-nhan">Lưu ý</p>
+      <p>Thở nhẹ nhàng, không gắng sức, không nín thở. Nếu thấy chóng mặt hay khó chịu, hãy dừng lại và thở bình thường. Bài thở hỗ trợ thư giãn, không thay thế chẩn đoán và điều trị y khoa.</p>
+      <p class="hop__mo-ta-ket">Một phút nhỏ thôi. Đều đặn mỗi ngày, mình sẽ quen dần với việc quay về.<br><span>Nguyễn Quý Nhơn</span></p>
+    </details>'''
 
 
 # Vòng thở "hoa hướng dương" (Thầy chọn phương án 3+1+4, 06/12/2026): hít vào cánh hoa xòe nở, thở ra khép lại;
