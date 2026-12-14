@@ -1,11 +1,12 @@
 """Video "1 phút tĩnh tâm" (Thầy 14/12/2026, học bố cục video thở mẫu Thầy gửi, tự vẽ lại):
+Bản đang dùng trên web (Thầy 14/12/2026): --nhip 4-2-6 --lan 5 (12 giây × 5 = 60 giây).
 nền đêm xanh rêu, mặt trời ở giữa đầy dần ánh vàng khi hít vào 4 giây, cạn dần khi thở ra 6 giây,
 một đốm sáng đi quanh vòng tròn (nửa trái = hít vào, nửa phải = thở ra), chữ pha + số đếm, 6 nhịp = 60 giây.
 Không nhạc, không nín thở. Khổ dọc 9:16 để đăng được cả reel.
 KHUÔN DÙNG LẠI: Thầy cho số giây nào thì đổi tham số, không sửa mã.
   --nhip 4-6      hít 4, thở ra 6 (2 số)      --nhip 4-7-8   hít 4, giữ 7, thở ra 8 (3 số)
   --nhip 4-4-4-4  hít, giữ, thở ra, nghỉ (4 số)  --lan 6  số nhịp   --ten "1 phút tĩnh tâm"   --ra tho-1-phut
-Chạy: python3 -I anh-goc/video/tao_video_tho.py <thư mục phông> [--nhip 4-6] [--lan 6] [--ten ...] [--ra ...] [--thu]
+Chạy: python3 -I anh-goc/video/tao_video_tho.py <thư mục phông> [--nhip 4-2-6] [--lan 5] [--ten ...] [--ra ...] [--thu]
 Phông (Google Fonts): CormorantGaramond[wght].ttf, CormorantGaramond-Italic[wght].ttf, BeVietnamPro-Light.ttf, BeVietnamPro-Regular.ttf.
 Ra: site/assets/video/tho-1-phut.mp4 + tho-1-phut.jpg (ảnh bìa)."""
 import math, os, random, subprocess, sys
@@ -25,8 +26,8 @@ TEN = tham('--ten', '1 phút tĩnh tâm')
 RA = tham('--ra', 'tho-1-phut')
 CHU_KY = sum(SO_GIAY)
 TONG = NHIP * CHU_KY
-NHAN = {'hit': 'Hít vào', 'giu': 'Giữ hơi', 'tho': 'Thở ra', 'nghi': 'Nghỉ'}
-LOI = {'hit': 'đón hơi thở mới vào thân', 'giu': 'để sự tĩnh lặng thấm vào', 'tho': 'buông nhẹ mọi căng thẳng', 'nghi': 'nghỉ trong khoảng lặng'}
+NHAN = {'hit': 'Hít vào', 'giu': 'Giữ nhẹ' if len(SO_GIAY) > 2 and SO_GIAY[1] <= 3 else 'Giữ hơi', 'tho': 'Thở ra', 'nghi': 'Nghỉ'}
+LOI = {'hit': 'đón hơi thở mới vào thân', 'giu': 'lắng yên, không gắng sức', 'tho': 'buông nhẹ mọi căng thẳng', 'nghi': 'nghỉ trong khoảng lặng'}
 def gs(x): return f'{x:g}'
 
 VANG, VANG_NHAT, NGA, MO = (232, 184, 92), (255, 226, 150), (244, 237, 223), (170, 176, 168)
