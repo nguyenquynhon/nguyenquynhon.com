@@ -4122,3 +4122,17 @@ p,li,dd,td{text-wrap:pretty}
 .qrt-phan code{font-size:.9em;padding:1px 5px;border-radius:4px;background:rgba(127,127,127,.15)}
 .qrt-ghi{font-size:.9rem;opacity:.8;text-align:center;margin-top:10px}
 @media (max-width:640px){.qrt-muc-luc ol{columns:1}}
+
+/* Hộp 1 phút tĩnh tâm · phần mô tả gọn (Thầy 14/12/2026) */
+.hop{overflow-y:auto;padding:64px 18px 28px}
+.hop__mo-ta{max-width:440px;width:100%;margin-top:20px;text-align:left;border-top:1px solid var(--soi-vang);padding-top:12px;font-size:14.5px;line-height:1.65;color:var(--mo)}
+.hop__mo-ta summary{cursor:pointer;text-align:center;color:var(--vang-2);font-size:14px;letter-spacing:.04em;list-style:none}
+.hop__mo-ta summary::-webkit-details-marker{display:none}
+.hop__mo-ta summary::after{content:" ▾"}
+.hop__mo-ta[open] summary::after{content:" ▴"}
+.hop__mo-ta p{margin:10px 0 0}
+.hop__mo-ta ol{margin:6px 0 0;padding-left:20px}
+.hop__mo-ta li{margin:3px 0}
+.hop__mo-ta-nhan{color:var(--chu);font-weight:600;margin-top:14px!important}
+.hop__mo-ta-ket{font-style:italic;color:var(--chu);text-align:center;margin-top:16px!important}
+.hop__mo-ta-ket span{font-style:normal;font-size:13px;color:var(--vang-2);letter-spacing:.05em}
