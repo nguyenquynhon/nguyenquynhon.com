@@ -823,12 +823,10 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
 </div>
 <div class="hop" id="hop-tho" role="dialog" aria-modal="true" aria-label="Thở cùng tôi một phút">
   <button class="dong">Đóng ✕</button>
-  <div class="tho" data-vong-tho>
+  <div class="tho tho--video">
     <p class="nho">MỘT PHÚT TRỞ VỀ</p>
-    {VONG_THO_HOA}
-    <p class="loi-tho">Ngồi thẳng, thả lỏng vai.</p>
-    <p class="dem">Hít vào 4 giây, thở ra 6 giây, 6 nhịp.</p>
-    <button class="nut" data-bat-dau>Bắt đầu</button>
+    <!-- Thầy 14/12/2026: bỏ hoa sáng, thay bằng video thở 1 phút theo kiểu video mẫu Thầy gửi (khuôn anh-goc/video/tao_video_tho.py, đổi số giây bằng --nhip) -->
+    <video class="hop__video" src="{goc}assets/video/tho-1-phut.mp4" poster="{goc}assets/video/tho-1-phut.jpg" controls playsinline preload="none" aria-label="Video thở tĩnh tâm 1 phút: hít vào 4 giây, thở ra 6 giây, 6 nhịp"></video>
     <a class="hop__tiep" href="{goc}tinh-thuc/den-minh-tam.html#tu-soi-tam" data-tiep-soi hidden>Tiếp tục: Tự soi tâm →</a>
     {HOP_THO_MO_TA}
   </div>
@@ -850,8 +848,8 @@ HOP_THO_MO_TA = '''<details class="hop__mo-ta">
       <p class="hop__mo-ta-nhan">Cách thở</p>
       <ol>
         <li>Ngồi thẳng lưng, thả lỏng vai, có thể đặt một tay lên bụng.</li>
-        <li>Hít vào nhẹ bằng mũi khi ánh sáng bừng lên.</li>
-        <li>Thở ra chậm, dài khi ánh sáng dịu xuống.</li>
+        <li>Hít vào nhẹ bằng mũi khi mặt trời đầy dần ánh vàng.</li>
+        <li>Thở ra chậm, dài khi ánh vàng cạn dần.</li>
         <li>Hết sáu nhịp, ngồi yên vài giây, nhận biết thân mình lúc này.</li>
       </ol>
       <p class="hop__mo-ta-nhan">Lúc nên thở</p>
