@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "id": "TH-002",
+  "slug": "dau-vai-gay-gian-co-nhe",
+  "title": "Thả lỏng vai gáy & kéo giãn nhẹ trong 5 phút",
+  "subtitle": "Bài thực hành cho cảm giác căng mỏi cổ vai do ngồi lâu hoặc căng thẳng",
+  "summary": "Bài thực hành cho cảm giác căng mỏi cổ vai do ngồi lâu hoặc căng thẳng",
+  "domain": "than",
+  "needs": [
+    "cham-soc-co-the"
+  ],
+  "tags": [
+    "Đau vai gáy",
+    "Cổ vai",
+    "Ngồi lâu",
+    "Chăm sóc cơ thể"
+  ],
+  "keywords": [
+    "dau vai gay",
+    "đau vai gáy",
+    "moi co",
+    "mỏi cổ",
+    "cang vai",
+    "căng vai",
+    "cung co",
+    "cứng cổ",
+    "ngoi may tinh",
+    "ngồi máy tính",
+    "van phong",
+    "văn phòng"
+  ],
+  "level_label": "Rất nhẹ",
+  "duration_min": 5,
+  "duration_label": "5 phút",
+  "best_time": "Giữa buổi làm việc hoặc trước khi nghỉ trưa",
+  "evidence_label": "Có căn cứ vận động trị liệu & kinh nghiệm dưỡng sinh",
+  "review_status": "da_duyet",
+  "reviewer": "Nguyễn Quý Nhơn",
+  "reviewed_at": "17/12/2026",
+  "visible": true,
+  "image": {
+    "file": "thuc-hanh/th-th-002",
+    "alt": "Sàn gỗ hiên nhà bên rừng tre, tấm thảm tập và gối nhỏ dưới nắng sớm",
+    "w": 700,
+    "h": 525
+  },
+  "tools": {
+    "guide": true,
+    "timer": true,
+    "journal": true
+  },
+  "timer": {
+    "presets": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "default": 5
+  },
+  "five_steps": {
+    "nhan_biet": "Dừng lại 10 giây, nhận ra hai vai đang vô thức nhún lên và hàm đang cắn chặt.",
+    "hieu_dung": "Căng mỏi vai gáy thường gặp khi cơ nâng vai và cổ bị giữ tĩnh lâu, giảm tuần hoàn tại chỗ.",
+    "chon_phu_hop": "Chỉ thực hiện động tác chậm, biên độ nhỏ, không bẻ cổ phát ra tiếng kêu.",
+    "thuc_hanh": [
+      "Ngồi thẳng lưng trên ghế, hai chân đặt phẳng trên sàn, thả mềm hai tay trên đùi.",
+      "Hít vào chậm, nhẹ nhàng nâng hai vai lên sát tai (2 giây). Thở ra dài, thả rơi vai xuống hoàn toàn (4 giây). Lặp lại 5 lần.",
+      "Nghiêng đầu sang phải (tai hướng về vai, không nhún vai phải lên), giữ 15–20 giây trong khi thở đều. Đổi bên trái. Lặp lại 2 lượt mỗi bên.",
+      "Khẽ thu cằm về sau (tạo nọng cằm nhẹ) trong 5 giây để trả cổ về trục tự nhiên, lặp lại 5 lần.",
+      "Xoa nóng hai lòng bàn tay, áp nhẹ lên vùng gáy và cơ vai 20 giây để cảm nhận sự ấm dịu."
+    ],
+    "quan_sat": "Sau bài tập, thấy cổ nhẹ hơn và hơi thở thoáng hơn. Nếu cảm thấy dễ chịu, duy trì mỗi 90 phút ngồi làm việc."
+  },
+  "stop_signs": [
+    "Đau nhói, tê buốt hoặc yếu lực lan xuống cánh tay/bàn tay",
+    "Chóng mặt, buồn nôn, đau đầu dữ dội hoặc ù tai khi xoay cổ",
+    "Đau vai gáy sau chấn thương, té ngã hoặc kèm sốt cao"
+  ],
+  "emergency": "Nếu đau cổ đột ngột dữ dội kèm sốt, cứng gáy, yếu liệt tay chân hoặc khó thở, hãy gọi 115 hoặc đến cơ sở y tế ngay.",
+  "disclaimer": "Nội dung nhằm hướng dẫn tự chăm sóc sức khỏe hằng ngày, không thay thế chẩn đoán hay điều trị y khoa. Dừng ngay nếu đau tăng, chóng mặt, tê yếu lan rộng. Gọi 115 khi có dấu hiệu cấp cứu.",
+  "author": "Nguyễn Quý Nhơn",
+  "updated_at": "17/12/2026",
+  "source": {
+    "file": "bài mẫu Thầy gửi 17/12/2026 (status approved)",
+    "id": "th-01-dau-vai-gay",
+    "slug_goc": "dau-vai-gay-gian-co-nhe"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "id": "NS-001",
+  "slug": "danh-thuc-khop-cot-song",
+  "title": "Đánh thức khớp & cột sống nhẹ nhàng (8 phút)",
+  "subtitle": "Chuỗi vận động dưỡng sinh tại chỗ giúp cơ thể linh hoạt cho người mới bắt đầu",
+  "summary": "Chuỗi vận động dưỡng sinh tại chỗ giúp cơ thể linh hoạt cho người mới bắt đầu",
+  "domain": "nep_song",
+  "needs": [
+    "van-dong",
+    "cham-soc-co-the"
+  ],
+  "tags": [
+    "Vận động nhẹ",
+    "Vận động đều",
+    "Khởi động",
+    "Chăm sóc cơ thể"
+  ],
+  "keywords": [
+    "van dong nhe",
+    "vận động nhẹ",
+    "van dong deu",
+    "vận động đều",
+    "khoi dong",
+    "khởi động",
+    "cung khop",
+    "cứng khớp",
+    "tap the duc buoi sang",
+    "tập thể dục buổi sáng",
+    "duong sinh",
+    "dưỡng sinh"
+  ],
+  "level_label": "Nhẹ",
+  "duration_min": 8,
+  "duration_label": "8 phút",
+  "best_time": "Buổi sáng sau khi uống một ngụm nước ấm hoặc sau giờ ngồi dài",
+  "evidence_label": "Có căn cứ khoa học vận động & kinh nghiệm dưỡng sinh cổ truyền",
+  "review_status": "da_duyet",
+  "reviewer": "Nguyễn Quý Nhơn",
+  "reviewed_at": "17/12/2026",
+  "visible": true,
+  "image": {
+    "file": "thuc-hanh/th-ns-001",
+    "alt": "Hiên gỗ rộng giữa rừng tre buổi sáng, thảm tập và chậu cây bên lan can",
+    "w": 700,
+    "h": 525
+  },
+  "tools": {
+    "guide": true,
+    "timer": true,
+    "journal": true
+  },
+  "timer": {
+    "presets": [
+      1,
+      3,
+      5,
+      8,
+      10
+    ],
+    "default": 8
+  },
+  "five_steps": {
+    "nhan_biet": "Đứng yên cảm nhận bàn chân tiếp sàn và kiểm tra xem khớp nào sáng nay còn cứng hoặc nặng.",
+    "hieu_dung": "Vận động khớp chậm rãi kèm hơi thở đều giúp tiết dịch khớp, lưu thông khí huyết và đánh thức sự tỉnh táo không cần gắng sức.",
+    "chon_phu_hop": "Người lớn tuổi, đau gối hoặc thăng bằng kém nên đứng cạnh tường hoặc thực hiện ở tư thế ngồi trên ghế vững.",
+    "thuc_hanh": [
+      "Xoay chậm hai cổ tay và cổ chân (mỗi chiều 8 vòng), giữ nhịp thở đều.",
+      "Xoay vai thành vòng tròn lớn ra sau 8 vòng để mở lồng ngực, sau đó đổi chiều 5 vòng.",
+      "Đặt hai tay lên hông, xoay hông tròn chậm và êm theo biên độ không đau (6 vòng mỗi chiều).",
+      "Vươn tay qua đầu khi hít vào, gập nhẹ đầu gối và hạ tay mềm khi thở ra để thả lỏng cột sống (6 lần).",
+      "Chùng nhẹ gối, vung hai tay qua lại trước – sau thật tự nhiên quanh eo trong 1 phút để cơ thể ấm dần."
+    ],
+    "quan_sat": "Đứng tĩnh 15 giây cuối bài, cảm nhận cơ thể ấm lên vừa phải, không thở dốc, tâm trí sáng hơn."
+  },
+  "stop_signs": [
+    "Đau nhói tại khớp gối, hông, vai hoặc cột sống thắt lưng",
+    "Chóng mặt, xây xẩm hoặc nhịp tim tăng quá nhanh"
+  ],
+  "emergency": "Nếu có bệnh tim mạch chưa ổn định, vừa phẫu thuật hoặc vừa chấn thương, hãy hỏi ý kiến bác sĩ trước khi tập. Gọi 115 khi đau ngực hoặc khó thở bất thường.",
+  "disclaimer": "Nội dung nhằm hướng dẫn tự chăm sóc sức khỏe hằng ngày, không thay thế chẩn đoán hay điều trị y khoa. Dừng ngay nếu đau tăng, chóng mặt, tê yếu lan rộng. Gọi 115 khi có dấu hiệu cấp cứu.",
+  "author": "Nguyễn Quý Nhơn",
+  "updated_at": "17/12/2026",
+  "source": {
+    "file": "bài mẫu Thầy gửi 17/12/2026 (status approved)",
+    "id": "th-05-van-dong-nhe",
+    "slug_goc": "khoi-dong-khop-10-phut"
+  }
+}

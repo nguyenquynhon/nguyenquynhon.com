@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "id": "TT-002",
+  "slug": "ha-nhip-truoc-khi-ngu",
+  "title": "Hạ nhịp thân tâm trước giờ ngủ (7 phút)",
+  "subtitle": "Chuẩn bị hệ thần kinh vào trạng thái nghỉ ngơi sâu, không ép mình ngủ ngay",
+  "summary": "Chuẩn bị hệ thần kinh vào trạng thái nghỉ ngơi sâu, không ép mình ngủ ngay",
+  "domain": "tam_tri",
+  "needs": [
+    "ngu-nghi",
+    "giam-cang-thang"
+  ],
+  "tags": [
+    "Mất ngủ",
+    "Khó ngủ",
+    "Ngủ nghỉ tốt hơn",
+    "Giảm căng thẳng"
+  ],
+  "keywords": [
+    "mat ngu",
+    "mất ngủ",
+    "kho ngu",
+    "khó ngủ",
+    "thuc giac",
+    "thức giấc",
+    "tran troc",
+    "trằn trọc",
+    "ngu khong sau",
+    "ngủ không sâu",
+    "sleep"
+  ],
+  "level_label": "Rất nhẹ",
+  "duration_min": 7,
+  "duration_label": "7 phút",
+  "best_time": "20–30 phút trước giờ đi ngủ",
+  "evidence_label": "Có căn cứ vệ sinh giấc ngủ & thực hành thư giãn sâu",
+  "review_status": "da_duyet",
+  "reviewer": "Nguyễn Quý Nhơn",
+  "reviewed_at": "17/12/2026",
+  "visible": true,
+  "image": {
+    "file": "thuc-hanh/th-tt-002",
+    "alt": "Góc hiên yên tĩnh với gối thiền tròn trên thảm, ánh sáng dịu cuối ngày",
+    "w": 700,
+    "h": 525
+  },
+  "tools": {
+    "guide": true,
+    "timer": true,
+    "journal": true
+  },
+  "timer": {
+    "presets": [
+      1,
+      3,
+      5,
+      7,
+      10
+    ],
+    "default": 7
+  },
+  "five_steps": {
+    "nhan_biet": "Ghi nhận xem cơ thể đang mệt nhưng đầu vẫn quay cuồng với công việc, lo nghĩ hay màn hình điện thoại.",
+    "hieu_dung": "Thở ra dài hơn hít vào và giảm kích thích ánh sáng giúp cơ thể chuyển dần từ trạng thái căng sang nghỉ.",
+    "chon_phu_hop": "Tắt bớt ánh sáng xanh, đặt điện thoại xa tầm tay; nếu nằm trên giường quá 20 phút vẫn tỉnh, có thể ngồi dậy đọc vài trang sách giấy.",
+    "thuc_hanh": [
+      "Nằm ngửa thoải mái, đầu gối có thể kê một chiếc gối mỏng nếu hay mỏi thắt lưng.",
+      "Đặt một bàn tay lên ngực, một bàn tay lên bụng. Hít nhẹ bằng mũi 4 giây để tay trên bụng nâng lên trước.",
+      "Thở ra chậm qua mũi hoặc môi khép hờ 6 giây, để bụng xẹp xuống tự nhiên. Lặp lại 8 nhịp.",
+      "Quét cảm giác cơ thể từ trên xuống: thả lỏng vầng trán, hốc mắt, hàm dưới, hai vai, bàn tay, hông, bắp chân và gót chân.",
+      "Khi suy nghĩ xuất hiện, chỉ nhẹ nhàng gọi tên 'đang nghĩ' rồi đưa sự chú ý trở về cảm giác hơi thở mát ở đầu mũi."
+    ],
+    "quan_sat": "Đánh dấu vào Sổ tay sáng hôm sau: thời gian vào giấc, số lần tỉnh giấc và cảm giác tỉnh táo khi thức dậy."
+  },
+  "stop_signs": [
+    "Cảm giác ngộp thở hoặc khó chịu khi nằm ngửa",
+    "Lo lắng tăng lên khi cố đếm nhịp thở (chuyển sang thở tự nhiên, không đếm)"
+  ],
+  "emergency": "Mất ngủ kéo dài trên 3 tuần, ngáy to kèm ngưng thở khi ngủ hoặc mất ngủ gây kiệt sức ban ngày nên được bác sĩ thăm khám chuyên khoa.",
+  "disclaimer": "Nội dung nhằm hướng dẫn tự chăm sóc sức khỏe hằng ngày, không thay thế chẩn đoán hay điều trị y khoa. Dừng ngay nếu đau tăng, chóng mặt, tê yếu lan rộng. Gọi 115 khi có dấu hiệu cấp cứu.",
+  "author": "Nguyễn Quý Nhơn",
+  "updated_at": "17/12/2026",
+  "source": {
+    "file": "bài mẫu Thầy gửi 17/12/2026 (status approved)",
+    "id": "th-02-mat-ngu",
+    "slug_goc": "ha-nhip-truoc-khi-ngu"
+  }
+}

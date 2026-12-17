@@ -1376,6 +1376,13 @@ body.pl-trang .pl-nut--xanh:hover{color:#fff}
 .pl-tim-the__hoi{display:flex;align-items:center;justify-content:center;gap:10px;font:500 clamp(20px,2.4vw,27px)/1.25 var(--serif);color:#F4EDDF;margin:0 0 14px}
 body.pl-trang .pl-tim{max-width:660px;margin:0 auto;background:#10221E;border:1px solid rgba(244,237,223,.22);border-radius:999px}
 body.pl-trang .pl-tim .nut{background:#1E5A45;color:#fff;border:0;box-shadow:none}
+/* 17/12/2026: ô tìm nền xanh đậm → chữ nhập màu kem, con trỏ vàng, viền sáng khi chọn (tương phản > 7:1) */
+body.pl-trang .pl-tim input{color:#F4EDDF;caret-color:#E1B65B}
+body.pl-trang .pl-tim input::placeholder{color:rgba(244,237,223,.72);opacity:1}
+body.pl-trang .pl-tim input::-webkit-search-cancel-button{filter:invert(1)}
+body.pl-trang .pl-tim:focus-within{border-color:#E1B65B;box-shadow:0 0 0 3px rgba(225,182,91,.35)}
+.pl-tim input:focus-visible{outline:none}
+.pl-tim .nut:focus-visible{outline:3px solid #E1B65B;outline-offset:2px}
 .pl-tim-the .pl-chips{justify-content:center;align-items:center}
 .pl-goi-y{font-size:14px;color:rgba(244,237,223,.75);margin-right:4px}
 body.pl-trang .pl-chip{background:rgba(225,182,91,.08);border-color:rgba(150,112,40,.28);color:#F4EDDF;min-height:34px;font-size:14px}
@@ -4053,7 +4060,7 @@ p,li,dd,td{text-wrap:pretty}
 .tc-lv__o small{margin-top:4px;font-size:14.5px;line-height:1.55;color:var(--mo-dem)}
 @media(min-width:900px){.tc-lv{grid-template-columns:repeat(5,minmax(0,1fr))}.tc-lv__o{grid-template-columns:1fr;text-align:center;padding:22px 16px}.tc-lv__ma{grid-row:auto;margin:0 auto 12px}}
 .tc-cap{display:grid;gap:12px}
-@media(min-width:760px){.tc-cap{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:760px){.tc-cap{grid-template-columns:repeat(2,minmax(0,1fr))}}  /* 17/12/2026: còn 2 thẻ, chia đôi cho cân */
 .tc-cap__o{padding:20px;border-radius:16px;background:var(--ivory);color:var(--muc)}
 .tc-cap__o small{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muc-mo)}
 .tc-cap__o b{display:block;margin:6px 0 8px;font:600 21px/1.3 var(--serif)}
@@ -4152,3 +4159,11 @@ p,li,dd,td{text-wrap:pretty}
   .noi:not(.mo) a{display:none}
   .noi.mo .noi__mo{order:3}
 }
+
+/* ===== Cộng đồng: khung chờ thay chữ "Đang tải…" (17/12/2026) ===== */
+.cd-cho{display:grid;gap:10px;padding:6px 0}
+.cd-cho i{display:block;height:64px;border-radius:14px;background:linear-gradient(90deg,rgba(244,237,223,.06) 0%,rgba(244,237,223,.14) 50%,rgba(244,237,223,.06) 100%);background-size:200% 100%;animation:cd-cho 1.4s ease-in-out infinite}
+.cd-cho i:nth-child(2){width:86%}.cd-cho i:nth-child(3){width:64%}
+body.ivory .cd-cho i{background-image:linear-gradient(90deg,rgba(15,61,31,.05) 0%,rgba(15,61,31,.11) 50%,rgba(15,61,31,.05) 100%)}
+@keyframes cd-cho{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.cd-cho i{animation:none}}

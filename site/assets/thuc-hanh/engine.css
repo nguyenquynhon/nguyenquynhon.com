@@ -244,3 +244,24 @@ html:not(.pe-js) .pe-tab{position:static}
 .pe-da-tap .pe-ghi{margin:8px 0 0}
 .pe-da-tap__xong:not(:empty){margin-top:12px}
 @media (max-width:520px){.pe-thong-tin div{grid-template-columns:1fr;gap:2px}}
+
+/* ===== Mẫu 5 bước gọn (Thầy gửi 17/12/2026): Nhận biết → Hiểu đúng → Chọn phù hợp → Thực hành → Quan sát ===== */
+.pe5{list-style:none;padding:0;margin:6px 0 18px;display:grid;gap:12px}
+.pe5__buoc{border:1px solid var(--pe-vien);border-radius:14px;padding:14px 18px;background:#fff}
+.pe5__nhan{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-weight:600;color:var(--pe-xanh);font-size:17px}
+.pe5__nhan span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pe-xanh);color:#fff;display:grid;place-items:center;font-size:15px}
+.pe5__buoc > p{margin:0}
+.pe5__buoc .pe-buoc{margin:0}
+.pe5__buoc .pe-buoc li{padding-left:46px}
+.pe5__buoc .pe-buoc li::before{width:30px;height:30px;background:var(--pe-vang-nhat, #F3E3B5);color:#1D2620}
+.pe5__bang{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--pe-vien);border-radius:999px;padding:6px 14px;font-size:15px}
+.pe5__bang b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--pe-xanh)}
+.pe5-luu{display:grid;gap:8px;margin:18px 0;padding:16px 18px;border:1px dashed var(--pe-vien);border-radius:14px}
+.pe5-luu label{font-weight:600}
+.pe5-luu input{font:16px var(--sans, sans-serif);padding:10px 12px;border:1px solid var(--pe-vien);border-radius:10px;background:#fff;color:#1D2620}
+.pe5-luu .pe-nut{justify-self:start}
+.stn-ds{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.stn-ds li{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:baseline;border-bottom:1px solid var(--pe-vien);padding:10px 0}
+.stn-ds li > span:not(.stn-ngay){grid-column:2;color:#4a5550}
+.stn-ngay{font-size:14px;color:#5c665f}
+.stn-xoa{grid-column:3;grid-row:1;background:none;border:1px solid var(--pe-vien);border-radius:999px;padding:3px 12px;font-size:14px;cursor:pointer;color:inherit}
