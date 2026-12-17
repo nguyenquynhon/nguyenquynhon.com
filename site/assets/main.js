@@ -705,15 +705,17 @@ document.querySelectorAll('[data-thu-vien]').forEach((tv) => {
   let goc = '';
   const loc = () => {
     const q = bo(tim.value.trim());
+    const gon = tv.hasAttribute('data-tv-gon') && !q && !goc;  // Thư viện chung: chưa tìm, chưa chọn góc thì không hiện danh sách
     let con = 0;
     bai.forEach((b) => {
-      const hien = (!goc || b.dataset.goc === goc) && (!q || bo(b.textContent).includes(q));
+      const hien = !gon && (!goc || b.dataset.goc === goc) && (!q || bo(b.textContent).includes(q));
       b.hidden = !hien; if (hien) { con++; b.classList.add('da-hien'); }
     });
-    trong.hidden = con > 0;
+    trong.hidden = gon || con > 0;
   };
   tv.querySelectorAll('[data-tv-goc]').forEach((n) => n.addEventListener('click', () => {
-    goc = n.dataset.tvGoc;
+    goc = tv.hasAttribute('data-tv-gon') && goc === n.dataset.tvGoc ? '' : n.dataset.tvGoc;  // bấm lại thì bỏ chọn
+    if (!goc) { tv.querySelectorAll('[data-tv-goc]').forEach((m) => m.setAttribute('aria-pressed', 'false')); loc(); return; }
     tv.querySelectorAll('[data-tv-goc]').forEach((m) => m.setAttribute('aria-pressed', String(m === n)));
     loc();
   }));
@@ -912,3 +914,10 @@ document.querySelectorAll('.hat-nav').forEach((nav) => {
     if (xoa) xoa.addEventListener('click', () => { o.value = ''; try { localStorage.removeItem(khoa); } catch (e) {} });
   });
 })();
+
+// Nút nổi "Liên hệ" trên điện thoại (17/12/2026): bấm để hiện Zalo và Gọi, bấm chỗ khác thì thu lại
+document.querySelectorAll('.noi__mo').forEach((b) => {
+  const noi = b.closest('.noi');
+  b.addEventListener('click', (e) => { e.stopPropagation(); const mo = noi.classList.toggle('mo'); b.setAttribute('aria-expanded', String(mo)); });
+  document.addEventListener('click', (e) => { if (!noi.contains(e.target)) { noi.classList.remove('mo'); b.setAttribute('aria-expanded', 'false'); } });
+});
