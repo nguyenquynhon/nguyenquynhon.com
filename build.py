@@ -15,7 +15,7 @@ CONNECTY = 'https://connecty.vn/com/459/discussion'
 CONNECTY_HOC = 'https://connecty.vn/com/459/learning'
 ZALO = 'https://zalo.me/0915472315'
 # Địa chỉ web: đang dùng tên miền tạm của Cloudflare. Khi gắn nguyenquynhon.com chỉ cần đổi dòng này rồi chạy lại build.py.
-WEB = 'https://nguyenquynhon-com.nguyenquynhon.workers.dev'
+WEB = 'https://nguyenquynhon.com'  # Tên miền thật chạy từ 17/12/2026 (trước: nguyenquynhon-com.nguyenquynhon.workers.dev)
 # Mô tả ảnh (alt) cho máy đọc và Google; ảnh nào có trong đây sẽ tự được điền alt.
 ALT_ANH = {
     'chap-tay.jpg': 'Quý Nhơn áo trắng ngồi thiền, hai tay đặt trên gối, bên bình hoa ly trắng',
@@ -734,8 +734,16 @@ def trang(*a, **k):
 _NHAN_NOI_BO = re.compile(r'<span class="nhan-bs">[^<]*Đang biên soạn[^<]*</span>|<span class="nnsn-cd__bai"><em>Đang biên soạn</em></span>')
 
 
+_CHU_DE_CHO = re.compile(r'<li class="kgh-cd--cho"><span>[^<]*</span><em>Đang biên soạn</em></li>')
+_CHU_DE_RONG = re.compile(r'(?:<h2 class="hien-dan">Các chủ đề</h2>\s*)?<ol class="kgh-cd"></ol>')
+
+
 def an_nhan_noi_bo(html, ten):
-    return html if ten.startswith('quan-tri') else _NHAN_NOI_BO.sub('', html)
+    # Thầy 17/12/2026: chủ đề chưa có bài thì gỡ hẳn khỏi trang (trước chỉ ẩn bằng CSS); danh sách rỗng thì bỏ cả tiêu đề
+    if ten.startswith('quan-tri'):
+        return html
+    html = _CHU_DE_RONG.sub('', _CHU_DE_CHO.sub('', html))
+    return _NHAN_NOI_BO.sub('', html)
 
 
 def _trang(ten, tieu_de, mo_ta, than, goc=''):
@@ -2133,6 +2141,7 @@ TRUC = [
 TRUC_KHOA = ['index.html'] + [x[0] for x in TRUC]
 TRUC_TEN = {'index.html': 'Trang chủ', **{x[0]: x[1] for x in TRUC}}
 TRUC_TEN.update(dict(MENU))  # tên menu mới (09/12/2026)
+TRUC_TEN['phap-lanh.html'] = 'Thực hành'  # Thầy 17/12/2026: bỏ tên cũ Pháp Lành ở nút Trang trước/Tiếp theo
 
 
 def truc_dx():
@@ -2269,6 +2278,7 @@ TC_LINH_VUC = [('TH', 'Dưỡng Thân', 'Vận động, tư thế, thư giãn, c
                ('TU', 'Dưỡng Thực – Dinh dưỡng', 'Ăn uống cân bằng, thói quen ăn, hiểu thực phẩm.', 'ăn'),
                ('TT', 'Dưỡng Tâm – Trí', 'Nhận biết cảm xúc, chú tâm, thiền, tự quan sát.', 'cảm xúc'),
                ('NS', 'Dưỡng Nếp sống', 'Ngủ nghỉ, sinh hoạt, lao động, môi trường, thói quen.', 'ngủ')]
+_LV_IC = {'TH': 'van', 'KH': 'tho', 'TU': 'an', 'TT': 'tam', 'NS': 'ngu'}  # Thầy 17/12/2026: biểu tượng thay mã nội bộ TH/KH/TU/TT/NS
 TC_BA_CAP = [('Miễn phí', 'Cho mọi người', 'Kiến thức nền tảng, bài thực hành, sổ tay tự theo dõi. Không cần đăng nhập.', 'phap-lanh.html', 'Bắt đầu thực hành'),
              ('Đồng hành nhóm', 'Khi muốn có người cùng đi', 'Lịch thực hành chung, hướng dẫn, phản hồi và theo dõi tiến trình theo nhóm.', 'phap-lanh/dong-hanh.html', 'Xem các hình thức'),
              ('Hướng dẫn 1:1', 'Khi cần riêng cho mình', 'Trao đổi ban đầu, bài tập phù hợp thể trạng, theo dõi sát hơn.', 'dat-lich.html', 'Gửi nhu cầu')]
@@ -2320,7 +2330,7 @@ home = f"""
 
 <section class="nt-khoi" style="padding-top:0" aria-labelledby="tc-lv"><div class="khung">
   <p class="nt-mat">Thực hành Dưỡng sinh Toàn diện</p><h2 id="tc-lv" class="nt-h2">Năm lĩnh vực chăm sóc</h2>
-  <div class="tc-lv">{''.join(f'<a class="tc-lv__o" href="/phap-lanh/tim/?q={q}"><span class="tc-lv__ma">{ma}</span><b>{t}</b><small>{m}</small></a>' for ma, t, m, q in TC_LINH_VUC)}</div>
+  <div class="tc-lv">{''.join(f'<a class="tc-lv__o" href="/phap-lanh/tim/?q={q}"><span class="tc-lv__ma">{_nt_ic(_LV_IC[ma])}</span><b>{t}</b><small>{m}</small></a>' for ma, t, m, q in TC_LINH_VUC)}</div>
 </div></section>
 
 <!--TC_BAI-->
@@ -3106,7 +3116,7 @@ def _goc_bai(g, ds, i):
     tep = SITE / 'assets' / 'am-thanh' / 'thien' / f"{b['slug']}.mp3"  # bản thu giọng Thầy: có file thì hiện nút nghe
     am = ((f'<div class="ghm-am"><p class="ghm-am__nhan">Lời hướng dẫn</p>'
            + (f'<audio controls preload="none" src="../../assets/am-thanh/thien/{b["slug"]}.mp3"></audio>' if tep.exists()
-              else '<p class="ghm-am__cho">Bản thu âm giọng đọc đang được chuẩn bị.</p>')
+              else '')  # Thầy 17/12/2026: không báo trạng thái nội bộ
            + ''.join(f'<p>{x}</p>' for x in b['am']) + '</div>') if b['am'] else '')
     noi = (f'<a class="ghm-noi__o" href="../{truoc["ma_cd"]}/{truoc["slug"]}.html"><small>← Bài trước · {truoc["cd"]}</small><b>{truoc["ten"]}</b></a>' if truoc
            else f'<a class="ghm-noi__o" href="../../{k}.html"><small>← Trở về</small><b>{g["ten"]}</b></a>')
@@ -3651,7 +3661,7 @@ nyd_gt = f'''
   {venn3('Nhân Y Đạo', [(c, v, td) for c, v, td, tt in NYD_BA], 'Ấn nhân · Hành y · Dưỡng đạo')}
 </div></section>
 <section class="muc" id="chuyen-muc"><div class="khung">
-  {tieu_muc('03', 'Sáu chuyên mục', 'Không gian Nhân Y Đạo', 'Các chuyên mục đang được biên soạn, bài viết sẽ được đăng dần sau khi Quý Nhơn duyệt.', lop='chu-vua', sen=False)}
+  {tieu_muc('03', 'Sáu chuyên mục', 'Không gian Nhân Y Đạo', '', lop='chu-vua', sen=False)}
   {so_do_vong('Nhân Y Đạo', [(h, NYD_BT[s], t, p) for s, t, p, h, con in NYD_CM], 'so-do--luc', nhan='Sáu chuyên mục · đang biên soạn')}
 </div></section>
 <section class="muc dai-phu" id="loi-cam-ket"><div class="khung hai-cot" style="align-items:start">
@@ -3747,7 +3757,6 @@ def nyd_trang_con(i):
         mo = f'''<section class="muc"><div class="khung tt-doc hien-dan">
   <p>{gt[0]}</p>
   <div class="tt-an-toan"><b>Phạm vi và giới hạn</b><p>{gt[1]}</p></div>
-  <p class="mo" style="text-align:center">Bài viết sẽ được đăng dần sau khi Quý Nhơn duyệt.</p>
 </div></section>'''
     else:
         mo = f'''<section class="muc"><div class="khung tt-doc hien-dan" style="text-align:center">
@@ -3911,13 +3920,13 @@ HV_PHAP_LY = 'Chương trình giáo dục sức khỏe của Đức Nghiêm Trí
 # Cấu trúc V2 (Thầy duyệt 11/12/2026): Học viện = trụ Sống tỉnh thức (học sâu). Giới thiệu là đoạn mở đầu trang;
 # Chương trình = hai khóa đào tạo; Nền tảng nghề = Nhân Y Đạo (giữ địa chỉ /nhan-y-dao/…); Giảng viên dẫn tới bằng cấp, chứng nhận.
 # "Lộ trình học" chưa có nội dung Thầy duyệt nên chưa hiện cổng (không để trang rỗng công khai).
-HV_CONG = [('yoga-tri-lieu-100h.html', 'cong-kg/yoga-tri-lieu', '', 'Chương trình · Yoga trị liệu 100H', 'Huấn luyện viên Yoga trị liệu'),
-           ('xoa-bop-bam-huyet.html', 'cong-kg/yhct', '', 'Chương trình · Xoa bóp bấm huyệt', 'Chăm sóc sức khỏe theo Y học cổ truyền'),
-           ('hv-online.html', 'cong-kg/online', '', 'Khóa học', 'Học trực tuyến mọi lúc, ở bất cứ đâu'),
+HV_CONG = [('yoga-tri-lieu-100h.html', 'cong-kg/yoga-tri-lieu', '', 'Yoga trị liệu 100H', 'Đào tạo huấn luyện viên Yoga trị liệu'),
+           ('xoa-bop-bam-huyet.html', 'cong-kg/yhct', '', 'Xoa bóp bấm huyệt', 'Đào tạo kỹ thuật viên theo Y học cổ truyền'),
+           # ('hv-online.html', ...) Khóa học online: ẩn tới khi có lớp thật (Thầy 17/12/2026)
            ('nyd-gt.html', 'bia/nhan-y-dao', '', 'Nền tảng nghề', 'Nhân Y Đạo · Y Đức · Mười nguyên tắc'),
            ('chung-nhan.html', '', bt('sach', 'bt'), 'Giảng viên', 'Học tập, chứng chỉ, giấy phép hành nghề'),
            ('hv-sach.html', 'cong-kg/thu-vien', '', 'Tài liệu học tập', 'Sách, giáo trình, tài liệu đồng hành'),
-           ('hv-dang-ky.html', '', bt('nguoi', 'bt'), 'Đăng ký khóa học', 'Giữ chỗ cho khóa học bạn quan tâm')]
+           ('hv-dang-ky.html', 'cong-kg/online', '', 'Đăng ký khóa học', 'Giữ chỗ cho khóa học bạn quan tâm')]
 if _AS_CO_CONG():  # Thầy giao 11/12/2026: lối vào 84 Asana, chỉ mở khi đã có tư thế được duyệt
     HV_CONG.insert(6, ('phap-lanh/84-asana.html', 'asana/cong', '', 'Nền tảng 84 Asana', 'Góc nghiên cứu tư thế cổ điển cho HLV'))
 thuc_hanh = cong_trang('Học viện Sức khỏe Tỉnh thức', 'Học viện', HV_CONG, 'hv-tam.html',
@@ -5723,7 +5732,7 @@ phap_lanh = f'''
 <section class="nt-khoi nt-khoi--gon ht-phu" aria-labelledby="ht-don-le"><div class="khung">
   <h2 id="ht-don-le" class="ht-h3">Đã biết mình muốn tập gì?</h2>
   <p class="nt-mo">Tìm một bài thực hành đơn lẻ theo năm lĩnh vực.</p>
-  <div class="ht-lv">{''.join(f'<a href="/phap-lanh/tim/?q={q}"><span>{ma}</span>{t}</a>' for ma, t, m, q in TC_LINH_VUC)}</div>
+  <div class="ht-lv">{''.join(f'<a href="/phap-lanh/tim/?q={q}"><span>{_nt_ic(_LV_IC[ma])}</span>{t}</a>' for ma, t, m, q in TC_LINH_VUC)}</div>
   <p class="nt-mo nt-nho"><a class="nt-lien" href="{HT_BAT_DAU}">Tìm bài thực hành</a> · <a class="nt-lien" href="tinh-thuc/mot-ngay.html">Một ngày tỉnh thức</a> · <a class="nt-lien" href="goc-thien-tap.html">Góc Thiền tập</a></p>
 </div></section>
 
@@ -5806,7 +5815,7 @@ mot_ngay = f'''
   <p>Các gợi ý trên dành cho việc tự chăm sóc mỗi ngày. Nếu bạn đang mang thai, có bệnh tim mạch, huyết áp, chấn thương hay đau kéo dài, hãy hỏi ý kiến người hành nghề y tế trước khi tập. Dừng lại khi thấy đau, chóng mặt hay khó thở. <a href="../phap-lanh/an-toan.html">An toàn thực hành →</a></p></div>
 </div></section>
 <section class="muc dai-phu" style="padding-top:clamp(50px,7vw,90px)"><div class="khung">
-  {tieu_muc('·', 'Bộ thực hành', 'Từng bước, đều đặn', 'Mỗi bài sẽ có mục đích, hướng dẫn từng bước, thời lượng, lưu ý an toàn và đối tượng cần thận trọng. Các bài đang được soạn và chờ duyệt từng bài.', lop='chu-vua', sen=False)}
+  {tieu_muc('·', 'Bộ thực hành', 'Từng bước, đều đặn', 'Mỗi bài có mục đích, hướng dẫn từng bước, thời lượng, lưu ý an toàn và đối tượng cần thận trọng.', lop='chu-vua', sen=False)}
   <div class="luoi luoi-4">{''.join(f'<div class="the hien-dan"><h3>{t}</h3>{DANG_BS}</div>' for t in BO_TH)}</div>
 </div></section>
 <section class="muc" style="padding-top:0"><div class="khung">
@@ -7012,7 +7021,7 @@ def ln_loi_ket():
 
 def ln_hc_khoi(lien_ket=True):
     if not LN_HC_HIEN:
-        return '<p class="pl-ghi giua">Nhãn hoàn cảnh cho 108 lời nguyện đang chờ duyệt. Trong lúc chờ, bạn tìm bằng ô tìm kiếm trong Thư viện 108.</p>'
+        return '<p class="pl-ghi giua">Bạn tìm lời nguyện mình cần bằng ô tìm kiếm trong Thư viện 108.</p>'
     dem = {h: sum(1 for r in LN_HIEN if h in ln_hc_cua(r)) for h in LN_HC}
     return '<div class="ln-hc">' + ''.join(
         f'<a class="pl-chip" href="/phap-lanh/108-loi-nguyen/thu-vien/?hc={h}">{ln_e(t)} <small>{dem[h]}</small></a>' for h, t in LN_HC.items() if dem[h]) + '</div>'
@@ -9026,8 +9035,8 @@ for _b in PE_HIEN:
 IVORY_TRANG |= {'pe/index.html', 'pe/so-tay.html', 'pe/soan.html'} | {pe_khoa(b) for b in PE_HIEN}
 # Bài chưa được Thầy duyệt: vẫn dùng được nhưng không lập chỉ mục, không vào sitemap. Sổ tay và trang soạn là công cụ riêng.
 CHO_HOAN_THIEN.update(pe_khoa(b) for b in PE_HIEN if b['review_status'] != 'da_duyet')
-NOINDEX_THEM |= {'pe/so-tay.html', 'pe/soan.html'}
-KHONG_CHI_MUC |= CHO_HOAN_THIEN | {'pe/so-tay.html', 'pe/soan.html'}
+NOINDEX_THEM |= {'pe/so-tay.html', 'pe/soan.html', 'hv-online.html'}  # hv-online: ẩn 17/12/2026
+KHONG_CHI_MUC |= CHO_HOAN_THIEN | {'pe/so-tay.html', 'pe/soan.html', 'hv-online.html'}
 PE_TAI = '<link rel="stylesheet" href="/assets/thuc-hanh/engine.css">'
 
 
@@ -9180,7 +9189,8 @@ def pe_hub():
     the = ''.join(f'''<a class="pe-bai-the" href="/{PE_GOC}{b['slug']}/">{_pe_anh(b, 'pe-bai-the__anh')}
   <span class="pe-bai-the__chu"><small>{PE_LINH_VUC[b['domain']][1] if b['schema_version'] == 2 else _pe_e(b.get('collection_label'))} · {_pe_e(b['id'])}</small><b>{_pe_e(b['title'])}</b>
   <span>{_pe_e(b.get('duration_label'))} · {_pe_e(b.get('level_label'))}</span>
-  {'' if b['review_status'] == 'da_duyet' else f'<em>{PE_DUYET[b["review_status"]]}</em>'}<i data-pe-tien-do="{_pe_e(b['id'])}"></i></span></a>''' for b in PE_HIEN)
+  {'' if b['review_status'] == 'da_duyet' else f'<em>{PE_DUYET[b["review_status"]]}</em>'}<i data-pe-tien-do="{_pe_e(b['id'])}"></i></span></a>''' for b in PE_HIEN if b['review_status'] == 'da_duyet')  # Thầy 17/12/2026: chỉ hiện bài đã duyệt
+    ds_bai = f'<h2 class="pe-h2">Các bài đang mở</h2>\n  <div class="pe-bai-luoi">{the}</div>' if the else ''
     return f'''
 <section class="pe-trang pe-dau pe-dau--hub"><div class="khung">
   <div class="pe-dau__chu">
@@ -9191,8 +9201,7 @@ def pe_hub():
   </div>
 </div></section>
 <section class="pe-trang"><div class="khung">
-  <h2 class="pe-h2">Các bài đang mở</h2>
-  <div class="pe-bai-luoi">{the}</div>
+  {ds_bai}
   <div class="pe-hop">
     <h2 class="pe-h2">Sổ tay thực hành của tôi</h2>
     <p>Nhật ký, thử thách đang làm, tiến trình theo tuần và tháng, nhắc nhở và xuất dữ liệu. Mọi thứ nằm trên thiết bị của bạn.</p>
