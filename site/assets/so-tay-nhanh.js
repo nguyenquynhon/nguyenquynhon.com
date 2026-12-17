@@ -69,11 +69,12 @@
         w.querySelectorAll('[data-thn-cam]').forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
         if (f) { f.setAttribute('data-title', 'Thực hành hôm nay · ' + chon); }
         sang(2); clearTimeout(hen);
-        tho(+(w.getAttribute('data-thn-nhip') || 6), function () { chu.textContent = 'Xong'; dem.textContent = 'Một phút cho chính mình'; sang(3); });
+        w.querySelectorAll('[data-thn-cho]').forEach(function (g) { g.hidden = g.getAttribute('data-thn-cho') !== chon; });
+        tho(+(w.getAttribute('data-thn-nhip') || 6), function () { chu.textContent = 'Xong'; dem.textContent = 'Đủ 1 phút'; if (vong) vong.style.transform = 'scale(.62)'; sang(3); });
         return;
       }
-      if (e.target.closest('[data-thn-bo]')) { clearTimeout(hen); chu.textContent = 'Xong'; sang(3); }
-      if (e.target.closest('[data-thn-lai]')) { clearTimeout(hen); sang(1); }
+      if (e.target.closest('[data-thn-bo]')) { clearTimeout(hen); chu.textContent = 'Xong'; if (vong) vong.style.transform = 'scale(.62)'; sang(3); }
+      if (e.target.closest('[data-thn-lai]')) { clearTimeout(hen); chu.textContent = 'Sẵn sàng'; dem.textContent = 'Hít 4 · thở 6'; sang(1); }
     });
   });
 })();

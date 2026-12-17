@@ -148,7 +148,7 @@
     if (!q.trim()) { kq.innerHTML = ''; return; }
     var qb = bo(q), h = '';
     if (D.co_do.some(function (c) { return co(qb.replace(/[^a-z0-9 ]/g, ' '), c); })) {
-      h += '<div class="pl-canh-bao" role="alert"><b>Điều bạn mô tả có thể cần bác sĩ khám ngay.</b> Nếu đang đau ngực, khó thở dữ dội, yếu liệt, méo miệng, sốt cao hay ngất, hãy gọi <a href="tel:115">115</a> hoặc đến cơ sở y tế gần nhất. Pháp Lành không thay thế chẩn đoán và điều trị y khoa.</div>';
+      h += '<div class="pl-canh-bao" role="alert"><b>Điều bạn mô tả có thể cần bác sĩ khám ngay.</b> Nếu đang đau ngực, khó thở dữ dội, yếu liệt, méo miệng, sốt cao hay ngất, hãy gọi <a href="tel:115">115</a> hoặc đến cơ sở y tế gần nhất. Các bài thực hành không thay thế chẩn đoán và điều trị y khoa.</div>';
     }
     var loi = tim(q);
     var phan = q.split(/[,;.]+/).map(function (x) { return x.trim(); }).filter(Boolean);
@@ -171,7 +171,7 @@
     if (bai.length) h += '<h2 class="pl-h3" style="margin-top:22px">Bài thực hành phù hợp</h2><div class="pl-luoi-phap">' + bai.map(function (x) {
       return '<a class="pl-o pl-the-phap" href="' + esc(x.url) + '"><small>' + esc(x.lv) + (x.phut ? ' · ' + x.phut + ' phút' : '') + '</small><b>' + esc(x.ten) + '</b><span>' + esc(x.phu) + '</span></a>';
     }).join('') + '</div>';
-    if (phap.length) h += '<h2 class="pl-h3" style="margin-top:22px">Pháp lành phù hợp</h2><div class="pl-luoi-phap">' + phap.map(theP).join('') + '</div>';
+    if (phap.length) h += '<h2 class="pl-h3" style="margin-top:22px">Thực hành gợi ý · Pháp lành</h2><div class="pl-luoi-phap">' + phap.map(theP).join('') + '</div>';
     if (!bai.length && !phap.length) h += '<p class="pl-dan" style="margin-top:18px">Chưa có bài thực hành riêng cho điều này. Bạn xem <a href="/thuc-hanh/bai-thuc-hanh/">các bài thực hành đang mở</a>, hoặc thử một gợi ý bên trên.</p>';
     if (loi.length) {
       h += '<h2 class="pl-h3" style="margin-top:22px">Lối chăm sóc gần với điều bạn cần</h2><div class="pl-loi-luoi">' + loi.map(function (l) {

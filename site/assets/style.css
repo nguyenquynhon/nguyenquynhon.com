@@ -4179,3 +4179,35 @@ body.ivory .cd-cho i{background-image:linear-gradient(90deg,rgba(15,61,31,.05) 0
 .nut-am:hover,.nut-am:focus-visible{opacity:1}
 .nut-am:focus-visible{outline:2px solid var(--vang);outline-offset:2px}
 @media (max-width:859px){.nut-am{margin-left:4px;width:32px;height:32px}}
+
+/* ===== Ba tầng phương pháp (17/12/2026, bảng P2) ===== */
+.pp-tang{list-style:none;padding:0;margin:26px auto 10px;max-width:760px;display:grid;gap:10px}
+.pp-tang li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:10px 14px;border:1px solid rgba(225,182,91,.28);border-radius:12px}
+.pp-tang__nhan{font-size:13px;letter-spacing:.04em;padding:3px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.pp-tang__nhan--gp{color:#E1B65B}
+.pp-tang__nhan--bt{color:#9FC79A}
+.pp-tang__nhan--tam-linh{color:#C9B8E0}
+body.ivory .pp-tang li{border-color:rgba(15,61,31,.18)}
+body.ivory .pp-tang__nhan--gp{color:#7A5212}
+body.ivory .pp-tang__nhan--bt{color:#2F6B2A}
+body.ivory .pp-tang__nhan--tam-linh{color:#5B4A7A}
+
+/* ===== Thực hành hôm nay · 1 phút (trang chủ, 17/12/2026, bảng P2) ===== */
+.thn__hop{display:grid;gap:22px;align-items:center;border:1px solid rgba(225,182,91,.3);border-radius:22px;padding:clamp(20px,4vw,36px);background:rgba(244,237,223,.03)}
+@media (min-width:760px){.thn__hop{grid-template-columns:1fr 240px}}
+.thn__vong{position:relative;justify-self:center;width:200px;height:200px;color:#E1B65B}
+.thn__vong svg{display:block}
+.thn__tron{fill:rgba(225,182,91,.22);stroke:#E1B65B;stroke-width:1.5;transform-origin:100px 100px;transform:scale(.62);transition:transform 4s cubic-bezier(.45,.05,.55,.95)}
+.thn__nhip{position:absolute;inset:0;display:grid;place-content:center;text-align:center;margin:0;gap:2px}
+.thn__nhip b{font:500 22px/1.2 var(--serif);color:#F4EDDF}
+.thn__nhip small{font-size:13px;color:rgba(244,237,223,.75)}
+.thn-cam[aria-pressed=true]{background:#E1B65B;color:#1D2620;border-color:#E1B65B}
+.thn__nut{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0 0}
+.thn__ghi{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.thn__ghi input{flex:1 1 220px;min-height:46px;padding:10px 14px;border-radius:999px;border:1px solid rgba(244,237,223,.3);background:#10221E;color:#F4EDDF;font:16px var(--sans);caret-color:#E1B65B}
+.thn__ghi input::placeholder{color:rgba(244,237,223,.65)}
+.thn__ghi input:focus-visible{outline:2px solid #E1B65B;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.thn__tron{transition:none}}
+.thn button.nt-nut,.thn .nt-chip{font:inherit;cursor:pointer}
+.thn button.nt-nut--phu{background:transparent;color:#F4EDDF;border:1px solid rgba(244,237,223,.45)}
+.thn button.nt-chip{background:transparent;color:inherit}

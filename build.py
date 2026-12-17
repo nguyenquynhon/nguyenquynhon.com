@@ -719,6 +719,8 @@ def logo_theo_nen(html, ten):
 
 def trang(*a, **k):
     html = logo_theo_nen(_trang(*a, **k), a[0])
+    if '<!--TC_HOM_NAY-->' in html:  # widget Thực hành hôm nay (bài gợi ý lấy từ PE_BAI đã duyệt)
+        html = html.replace('<!--TC_HOM_NAY-->', doi_link(tc_hom_nay(), a[0]))
     if '<!--TC_BAI-->' in html:  # khối bài thực hành đã duyệt (PE_BAI sinh sau trang chủ nên điền lúc xuất trang)
         html = html.replace('<!--TC_BAI-->', doi_link(tc_bai_noi_bat(), a[0]))
     if '<!--HT_NOI_BAT-->' in html:  # hành trình đã duyệt (trang trung tâm Thực hành)
@@ -2286,6 +2288,39 @@ TC_BA_CAP = [('Miễn phí', 'Cho mọi người', 'Kiến thức nền tảng, 
              ('Hướng dẫn 1:1', 'Khi cần riêng cho mình', 'Trao đổi ban đầu, bài tập phù hợp thể trạng, theo dõi sát hơn.', 'dat-lich.html', 'Gửi nhu cầu')]
 
 
+# Thực hành hôm nay (Thầy 17/12/2026, bảng P2): chọn cảm giác → thở theo vòng 1 phút (4 giây hít, 6 giây thở, 6 nhịp)
+# → ghi một dòng vào Sổ tay (localStorage, assets/so-tay-nhanh.js) → gợi ý một bài đã duyệt hợp cảm giác.
+TC_CAM = [('Đang căng thẳng', 'TT-003'), ('Mỏi vai gáy', 'TH-002'), ('Khó ngủ', 'TT-002'), ('Người uể oải', 'NS-001'), ('Chỉ muốn tĩnh lại', 'KH-002')]
+
+
+def tc_hom_nay():
+    try:
+        duyet = {b['id']: b for b in PE_BAI if b.get('review_status') == 'da_duyet'}
+    except NameError:
+        return ''
+    cam = [(t, duyet.get(m)) for t, m in TC_CAM]
+    nut = ''.join(f'<button type="button" class="nt-chip thn-cam" data-thn-cam="{t}" aria-pressed="false">{t}</button>' for t, _ in cam)
+    goi_y = ''.join(f'<a class="nt-lien thn-goi-y" data-thn-cho="{t}" href="/thuc-hanh/bai-thuc-hanh/{b["slug"]}/" hidden>Bài gợi ý: {_pe_e(b["title"])}</a>' for t, b in cam if b)
+    return f'''<section class="nt-khoi thn" id="thuc-hanh-hom-nay" aria-labelledby="thn-tde"><div class="khung">
+  <div class="thn__hop" data-th-hom-nay data-thn-nhip="6">
+    <div class="thn__chu"><p class="nt-mat">Đồng hành mỗi ngày</p><h2 id="thn-tde" class="nt-h2">Thực hành hôm nay · 1 phút</h2>
+      <div data-thn-buoc="1"><p class="nt-mo">Lúc này bạn thấy thế nào? Chọn một điều, rồi cùng thở chậm một phút.</p><div class="nt-chips">{nut}</div></div>
+      <div data-thn-buoc="2" hidden><p class="nt-mo">Hít vào theo vòng nở ra, thở ra theo vòng thu lại. Không cần cố, thở vừa sức.</p>
+        <p class="thn__nut"><button type="button" class="nt-nut nt-nut--phu" data-thn-bo>Dừng</button></p></div>
+      <div data-thn-buoc="3" hidden><p class="nt-mo">Cảm ơn bạn đã dành một phút cho chính mình. Ghi một dòng cảm nhận nếu muốn.</p>
+        <form class="thn__ghi" data-luu-nhanh data-id="thuc-hanh-hom-nay" data-title="Thực hành hôm nay"><label class="an-chu" for="thn-ghi">Một dòng cảm nhận</label>
+          <input id="thn-ghi" name="note" maxlength="200" autocomplete="off" placeholder="Ví dụ: vai nhẹ hơn, đầu bớt căng">
+          <button class="nt-nut nt-nut--chinh" type="submit">Lưu vào Sổ tay</button><p class="nt-nho" role="status" aria-live="polite" data-luu-bao></p></form>
+        <p class="thn__nut">{goi_y}<button type="button" class="nt-nut nt-nut--phu" data-thn-lai>Thở lại</button></p></div>
+      <p class="nt-nho">Dừng ngay nếu chóng mặt, khó thở hay tức ngực. Ghi chép chỉ lưu trên máy của bạn.</p>
+    </div>
+    <div class="thn__vong" aria-hidden="true"><svg viewBox="0 0 200 200" width="200" height="200"><circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-opacity=".25"/>
+      <circle class="thn__tron" data-thn-vong cx="100" cy="100" r="80"/></svg><p class="thn__nhip" role="status" aria-live="polite"><b data-thn-chu>Sẵn sàng</b><small data-thn-dem>Hít 4 · thở 6</small></p></div>
+  </div>
+</div></section>
+<script src="/assets/so-tay-nhanh.js" defer></script>'''
+
+
 def tc_bai_noi_bat():
     """Khối 5: chỉ bài thực hành Thầy đã duyệt (review_status da_duyet). Chưa có bài nào thì không hiện khối."""
     try:
@@ -2321,6 +2356,8 @@ home = f"""
   <a class="nt-bia__xuong" href="#can-gi">Khám phá <span aria-hidden="true">↓</span></a>
 </section>
 
+<!--TC_HOM_NAY-->
+
 <section class="nt-khoi" id="can-gi" aria-labelledby="nt-can-gi"><div class="khung">
   <div class="nt-hop-can">
     <div><p class="nt-mat">Bắt đầu từ điều bạn cần</p><h2 id="nt-can-gi" class="nt-h2">Hôm nay bạn cần gì?</h2>
@@ -2332,7 +2369,7 @@ home = f"""
 
 <section class="nt-khoi" style="padding-top:0" aria-labelledby="tc-lv"><div class="khung">
   <p class="nt-mat">Thực hành Dưỡng sinh Toàn diện</p><h2 id="tc-lv" class="nt-h2">Năm lĩnh vực chăm sóc</h2>
-  <div class="tc-lv">{''.join(f'<a class="tc-lv__o" href="/phap-lanh/tim/?q={q}"><span class="tc-lv__ma">{_nt_ic(_LV_IC[ma])}</span><b>{t}</b><small>{m}</small></a>' for ma, t, m, q in TC_LINH_VUC)}</div>
+  <div class="tc-lv">{''.join(f'<a class="tc-lv__o" href="/thuc-hanh/tim/?q={urllib.parse.quote(q)}"><span class="tc-lv__ma">{_nt_ic(_LV_IC[ma])}</span><b>{t}</b><small>{m}</small></a>' for ma, t, m, q in TC_LINH_VUC)}</div>
 </div></section>
 
 <!--TC_BAI-->
@@ -2474,13 +2511,16 @@ ve_nha = f'''
 '''
 
 # ================= Y ĐẠO =================
-PP = [('Y học cổ truyền Việt Nam', 'Âm dương, ngũ hành, tạng phủ, kinh lạc. Xoa bóp, bấm huyệt, châm cứu trong phạm vi chuyên môn, tác động cột sống.', ''),
-      ('Yoga trị liệu', 'Bài tập điều chỉnh theo thể trạng: cổ vai gáy, lưng, cơ xương khớp, tư thế. Hơi thở và thư giãn.', ''),
-      ('Naturopathy', 'Dinh dưỡng, lối sống, vận động và nghỉ ngơi, hỗ trợ khả năng tự điều hòa của cơ thể.', ''),
-      ('Kinesiology', 'Quan sát và đánh giá vận động, mối liên hệ giữa cơ, khớp, tư thế và chức năng.', ''),
-      ('Ayurveda', 'Dosha, dinh dưỡng và lối sống theo Ayurveda, Marma và chăm sóc cơ thể.', ''),
-      ('Khí công · Thiền · Hơi thở', 'Nền tảng để thân tâm lắng dịu, nghe được tín hiệu của cơ thể.', ''),
+PP = [('Y học cổ truyền Việt Nam', 'Âm dương, ngũ hành, tạng phủ, kinh lạc. Xoa bóp, bấm huyệt, châm cứu trong phạm vi chuyên môn, tác động cột sống.', 'gp'),
+      ('Yoga trị liệu', 'Bài tập điều chỉnh theo thể trạng: cổ vai gáy, lưng, cơ xương khớp, tư thế. Hơi thở và thư giãn.', 'bt'),
+      ('Naturopathy', 'Dinh dưỡng, lối sống, vận động và nghỉ ngơi, hỗ trợ khả năng tự điều hòa của cơ thể.', 'bt'),
+      ('Kinesiology', 'Quan sát và đánh giá vận động, mối liên hệ giữa cơ, khớp, tư thế và chức năng.', 'bt'),
+      ('Ayurveda', 'Dosha, dinh dưỡng và lối sống theo Ayurveda, Marma và chăm sóc cơ thể.', 'bt'),
+      ('Khí công · Thiền · Hơi thở', 'Nền tảng để thân tâm lắng dịu, nghe được tín hiệu của cơ thể.', 'bt'),
       ('Reiki · Năng lượng bàn tay', 'Thực hành nhẹ nhàng để thư giãn. Hỗ trợ thư giãn, không thay thế điều trị.', 'tam-linh')]
+# Ba tầng minh bạch (Thầy 17/12/2026, bảng P2): chỉ YHCT là chuyên môn hành nghề có giấy phép; các phương pháp học qua khóa/chứng nhận là thực hành bổ trợ;
+# phương pháp năng lượng giữ nhãn "Góc nhìn văn hóa · tâm linh" (quy tắc 10 trong CLAUDE.md).
+PP_TANG = {'gp': f'Chuyên môn YHCT được cấp phép · {GPHN}', 'bt': 'Thực hành bổ trợ', 'tam-linh': 'Góc nhìn văn hóa · tâm linh'}
 BANG = [f'Giấy phép hành nghề khám bệnh, chữa bệnh số {GPHN}, Sở Y tế Quảng Ngãi, chức danh Y sỹ, phạm vi Y học cổ truyền',
         'Chứng chỉ đào tạo Chăm sóc sức khỏe cộng đồng bằng Tác động cột sống, Trường Trung cấp Y Dược Tuệ Tĩnh Hà Nội (6 tháng, 2022)',
         'Hội viên Hội Đông y thành phố Quảng Ngãi',
@@ -3464,7 +3504,9 @@ DICH_VU_KHOI = f'''<section class="muc" id="dich-vu"><div class="khung">
 </div></section>
 <section class="muc" id="phuong-phap"><div class="khung">
   {tieu_muc('DV', 'Phương pháp', 'Những phương tiện tôi sử dụng', lop='chu-vua', sen=False)}
-  {so_do_vong('Phương pháp', [('', ic, ngan, f'{t}: {m}', *(['Góc nhìn văn hóa · tâm linh'] if k else [])) for (t, m, k), ic, ngan in zip(PP, PP_BT, PP_NGAN)], 'so-do--luc', nhan='Chạm từng phương pháp để xem')}
+  {so_do_vong('Phương pháp', [('', ic, ngan, f'{t} ({PP_TANG[k].split(" · ")[0]}): {m}', *(['Góc nhìn văn hóa · tâm linh'] if k == 'tam-linh' else [])) for (t, m, k), ic, ngan in zip(PP, PP_BT, PP_NGAN)], 'so-do--luc', nhan='Chạm từng phương pháp để xem')}
+  <ul class="pp-tang hien-dan" aria-label="Phân tầng các phương pháp">{''.join(f'<li><span class="pp-tang__nhan pp-tang__nhan--{k}">{PP_TANG[k]}</span>{", ".join(t for t, _, kk in PP if kk == k)}</li>' for k in PP_TANG)}</ul>
+  <p class="nho giua" style="text-transform:none;letter-spacing:.02em">Chứng nhận Naturopathy, Kinesiology, Ayurveda là chứng nhận học trực tuyến, không phải giấy phép hành nghề. Mọi phương pháp đều không thay thế chẩn đoán và điều trị y khoa.</p>
 </div></section>
 <section class="muc dai-phu" id="chuyen-mon"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan"><p class="so-muc"><b>DV</b><i></i>Học tập và giấy phép</p><h2>Nền tảng chuyên môn</h2><p class="mo">Hành nghề có giấy phép, học tập liên tục và thực hành mỗi ngày.</p></div>
@@ -4945,7 +4987,7 @@ PL_CONG_TU_BIA = bia_tranh('cong-tu', 'Tranh Pháp Lành Cộng Tu: Cùng nhau t
 
 
 def pl_o_tim(q_mau=True):
-    return ('<form class="pl-tim" role="search" action="phap-lanh/tim.html" data-pl-tim><label class="an" for="pl-q">Tìm Pháp Lành</label>'
+    return ('<form class="pl-tim" role="search" action="phap-lanh/tim.html" data-pl-tim><label class="an" for="pl-q">Tìm bài thực hành</label>'
             '<input id="pl-q" name="q" type="search" placeholder="Ví dụ: mỏi vai gáy, khó ngủ" autocomplete="off" enterkeyhint="search">'
             '<button class="nut" type="submit">Tìm</button></form>')
 
