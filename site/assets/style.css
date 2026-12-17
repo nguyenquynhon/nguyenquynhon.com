@@ -4167,3 +4167,15 @@ p,li,dd,td{text-wrap:pretty}
 body.ivory .cd-cho i{background-image:linear-gradient(90deg,rgba(15,61,31,.05) 0%,rgba(15,61,31,.11) 50%,rgba(15,61,31,.05) 100%)}
 @keyframes cd-cho{0%{background-position:100% 0}100%{background-position:-100% 0}}
 @media (prefers-reduced-motion:reduce){.cd-cho i{animation:none}}
+
+/* ===== Đặt lịch 3 bước (17/12/2026): ô phụ gom vào mục mở thêm ===== */
+.dl-them-tt{margin:6px 0 18px;border:1px solid rgba(225,182,91,.35);border-radius:14px;padding:4px 16px}
+.dl-them-tt summary{cursor:pointer;padding:12px 0;font-weight:500;color:var(--vang);min-height:44px;list-style-position:inside}
+.dl-them-tt[open]{padding-bottom:10px}
+
+/* ===== Nút âm thanh nền (17/12/2026, bảng P1): lùi xa nút chính, nhỏ và mờ khi đang tắt ===== */
+.nut-am{margin-left:8px;width:34px;height:34px}
+.nut-am[aria-pressed=false]{opacity:.7}
+.nut-am:hover,.nut-am:focus-visible{opacity:1}
+.nut-am:focus-visible{outline:2px solid var(--vang);outline-offset:2px}
+@media (max-width:859px){.nut-am{margin-left:4px;width:32px;height:32px}}

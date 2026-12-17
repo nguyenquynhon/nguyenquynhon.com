@@ -52,7 +52,7 @@
   const dtHopLe = (v) => /^(0\d{9}|(\+?84)\d{9})$/.test(soDT(v));
 
   const kiemBuoc = (n) => {
-    if (n === 1) {
+    if (n === 2) {  // bước 2 có họ tên + điện thoại (17/12/2026: 3 bước)
       const ten = f.elements.ho_ten, dt = f.elements.dien_thoai;
       if (!ten.value.trim()) return baoLoi('Xin ghi họ và tên.', ten), false;
       if (!dt.value.trim()) return baoLoi('Xin ghi số điện thoại để Quý Nhơn nhắn lại.', dt), false;
@@ -65,7 +65,7 @@
   lui.addEventListener('click', () => den(nay - 1));
   moc.forEach((m) => m.addEventListener('click', () => {
     const i = +m.dataset.dlMoc;
-    if (i <= xaNhat || (i === nay + 1 && kiemBuoc(nay))) { if (i > 1 && !kiemBuoc(1)) return den(1); den(i); }
+    if (i <= xaNhat || (i === nay + 1 && kiemBuoc(nay))) { if (i > 2 && !kiemBuoc(2)) return den(2); den(i); }
   }));
   /* Enter trong ô nhập = Tiếp tục (không gửi form giữa chừng) */
   f.addEventListener('keydown', (e) => {
@@ -166,7 +166,7 @@
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     if (nay !== TONG) { if (kiemBuoc(nay)) den(nay + 1); return; }
-    if (!kiemBuoc(1)) return den(1);
+    if (!kiemBuoc(2)) return den(2);
     const dy = f.elements.dong_y;
     if (!dy.checked) return baoLoi('Xin đánh dấu ô đồng ý trước khi gửi.', dy);
     baoLoi('');
