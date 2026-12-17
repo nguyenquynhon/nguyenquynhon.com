@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /quan-tri
 Disallow: /api/
-Sitemap: https://nguyenquynhon-com.nguyenquynhon.workers.dev/sitemap.xml
+Sitemap: https://nguyenquynhon.com/sitemap.xml
