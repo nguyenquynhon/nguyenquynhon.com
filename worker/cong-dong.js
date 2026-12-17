@@ -295,7 +295,7 @@ export class CongDong {
         const tk = TAI_KHOAN[d.tai_khoan];
         const mk = tk && this.env[tk.bien];
         if (!tk) return loi('Sai tài khoản hoặc mật khẩu.', 401);
-        if (!mk) return loi('Tài khoản này chưa được đặt mật khẩu trong Cloudflare.', 401);
+        if (!mk) return loi('Sai tài khoản hoặc mật khẩu.', 401);  // 17/12/2026: không cho biết tài khoản nào chưa đặt mật khẩu
         if (!(await giongNhau(String(d.mat_khau || ''), mk))) return loi('Sai tài khoản hoặc mật khẩu.', 401);
         const token = ngauNhien(32);
         this.sql.exec('DELETE FROM phien WHERE het_han < ?', Date.now());

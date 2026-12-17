@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "id": "TT-003",
+  "slug": "dieu-hoa-cang-thang-3-phut",
+  "title": "Dừng lại 3 phút khi căng thẳng hoặc quá tải",
+  "subtitle": "Bài tiếp đất (grounding) đơn giản giúp tâm trí hạ nhiệt giữa ngày bận rộn",
+  "summary": "Bài tiếp đất (grounding) đơn giản giúp tâm trí hạ nhiệt giữa ngày bận rộn",
+  "domain": "tam_tri",
+  "needs": [
+    "giam-cang-thang"
+  ],
+  "tags": [
+    "Căng thẳng",
+    "Lo âu",
+    "Quá tải",
+    "Giảm căng thẳng"
+  ],
+  "keywords": [
+    "cang thang",
+    "căng thẳng",
+    "stress",
+    "lo au",
+    "lo âu",
+    "met moi tinh than",
+    "mệt mỏi tinh thần",
+    "nong gian",
+    "nóng giận",
+    "hoi hop",
+    "hồi hộp",
+    "qua tai",
+    "quá tải"
+  ],
+  "level_label": "Rất nhẹ",
+  "duration_min": 3,
+  "duration_label": "3 phút",
+  "best_time": "Bất cứ khi nào thấy tim đập nhanh, đầu căng hoặc dễ cáu gắt",
+  "evidence_label": "Có căn cứ tâm lý thực hành & thiền tỉnh thức",
+  "review_status": "da_duyet",
+  "reviewer": "Nguyễn Quý Nhơn",
+  "reviewed_at": "17/12/2026",
+  "visible": true,
+  "image": {
+    "file": "thuc-hanh/th-tt-003",
+    "alt": "Lối đá nhỏ dẫn qua rừng tre tới cánh cổng gỗ, không gian tĩnh lặng",
+    "w": 700,
+    "h": 525
+  },
+  "tools": {
+    "guide": true,
+    "timer": true,
+    "journal": true
+  },
+  "timer": {
+    "presets": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "default": 3
+  },
+  "five_steps": {
+    "nhan_biet": "Nhận diện ngay dấu hiệu trên cơ thể: hơi thở nông, ngực tức nhẹ, giọng nói gấp gáp hoặc lòng bàn tay đổ mồ hôi.",
+    "hieu_dung": "Đưa sự chú ý về các giác quan vật lý giúp cắt vòng lặp suy nghĩ lo xa và trả lại sự vững vàng tại hiện tại.",
+    "chon_phu_hop": "Có thể làm kín đáo ngay tại bàn làm việc, trên ghế chờ hoặc trong phòng yên tĩnh.",
+    "thuc_hanh": [
+      "Đặt hai bàn chân chạm chắc xuống sàn, cảm nhận lực nâng đỡ của mặt đất dưới gót và mũi chân.",
+      "Thực hiện quy tắc Neo Giác Quan (5–3–1): nhìn chậm 5 đồ vật xung quanh và nhận biết màu sắc; lắng nghe 3 âm thanh có thật; chạm và cảm nhận 1 kết cấu (mặt bàn, vải áo, ly nước ấm).",
+      "Thở ra dài một hơi như thở phào nhẹ nhõm, lặp lại 3 lần liên tiếp.",
+      "Tự hỏi một câu ngắn: 'Ngay lúc này, việc nhỏ và thiết thực nhất mình cần làm là gì?'"
+    ],
+    "quan_sat": "Ghi nhận mức căng thẳng trước và sau 3 phút (ví dụ: từ 8/10 giảm xuống 5/10)."
+  },
+  "stop_signs": [
+    "Cơn hồi hộp, choáng váng hoặc sợ hãi dữ dội không giảm sau khi ngồi nghỉ"
+  ],
+  "emergency": "Nếu kèm đau thắt ngực, khó thở, tê tay trái hoặc vã mồ hôi lạnh, gọi 115 ngay. Nếu căng thẳng/buồn bã kéo dài ảnh hưởng sinh hoạt, hãy tìm gặp bác sĩ hoặc chuyên gia tâm lý.",
+  "disclaimer": "Nội dung nhằm hướng dẫn tự chăm sóc sức khỏe hằng ngày, không thay thế chẩn đoán hay điều trị y khoa. Dừng ngay nếu đau tăng, chóng mặt, tê yếu lan rộng. Gọi 115 khi có dấu hiệu cấp cứu.",
+  "author": "Nguyễn Quý Nhơn",
+  "updated_at": "17/12/2026",
+  "source": {
+    "file": "bài mẫu Thầy gửi 17/12/2026 (status approved)",
+    "id": "th-03-cang-thang",
+    "slug_goc": "dieu-hoa-cang-thang-3-phut"
+  }
+}

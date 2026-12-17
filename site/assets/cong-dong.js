@@ -1,6 +1,8 @@
 // Trang Cộng đồng và trang một bài. Bài lấy từ /api/cong-dong (worker/cong-dong.js).
 // Mọi chữ đưa vào trang bằng textContent, không chèn HTML từ dữ liệu.
 (function () {
+  // Tải có hạn 10 giây (17/12/2026): mạng chậm thì báo, không để khung chờ quay mãi
+  const layHan = (u) => { const c = window.AbortController ? new AbortController() : null; if (c) setTimeout(() => c.abort(), 10000); return fetch(u, c ? { signal: c.signal } : {}); };
   const goc = (document.querySelector('[data-cong-dong]') || {}).dataset?.goc || '';
   const API = '/api/cong-dong/';
   const THU = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
@@ -50,7 +52,7 @@
       if (nutThem) nutThem.hidden = ds.length <= soHien;
     }
 
-    fetch(API + 'bai').then(r => r.json()).then(d => {
+    layHan(API + 'bai').then(r => r.json()).then(d => {
       tatCa = d.bai || []; homNay = d.hom_nay;
       const tb = tatCa.filter(b => b.ghim);
       if (oTB) oTB.replaceChildren(...(tb.length ? tb.map(b =>
@@ -91,7 +93,7 @@
     const id = new URLSearchParams(location.search).get('id');
     const veCD = h('p', { class: 'nho' }, h('a', { href: `${goc}cong-dong/`, style: 'text-decoration:none;color:inherit' }, '← Cộng đồng'));
     if (!id) { oBai.replaceChildren(veCD, h('p', { class: 'cd-trong' }, 'Không tìm thấy bài.')); return; }
-    fetch(API + 'bai/' + encodeURIComponent(id)).then(r => r.json()).then(d => {
+    layHan(API + 'bai/' + encodeURIComponent(id)).then(r => r.json()).then(d => {
       const b = d.bai;
       if (!b) { oBai.replaceChildren(veCD, h('p', { class: 'cd-trong' }, 'Không tìm thấy bài.')); return; }
       document.title = `${b.tieu_de} · Cộng đồng · Đức Nghiêm Trí`;

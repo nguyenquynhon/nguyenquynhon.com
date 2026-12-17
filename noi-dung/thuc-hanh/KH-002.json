@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "id": "KH-002",
+  "slug": "tho-bung-cham-deu",
+  "title": "Hơi thở bụng chậm đều (4–2–6)",
+  "subtitle": "Làm quen lại với nhịp thở tự nhiên, êm sâu bằng cơ hoành",
+  "summary": "Làm quen lại với nhịp thở tự nhiên, êm sâu bằng cơ hoành",
+  "domain": "khi",
+  "needs": [
+    "hoi-tho",
+    "giam-cang-thang"
+  ],
+  "tags": [
+    "Thở sâu",
+    "Rèn luyện hơi thở",
+    "Hơi thở",
+    "Giảm căng thẳng"
+  ],
+  "keywords": [
+    "tho sau",
+    "thở sâu",
+    "hoi tho",
+    "hơi thở",
+    "luyen tho",
+    "luyện thở",
+    "tho bung",
+    "thở bụng",
+    "co hoanh",
+    "cơ hoành",
+    "huong dan tho",
+    "hướng dẫn thở"
+  ],
+  "level_label": "Cơ bản",
+  "duration_min": 4,
+  "duration_label": "4 phút",
+  "best_time": "Buổi sáng khi mới dậy hoặc đầu giờ chiều",
+  "evidence_label": "Có căn cứ sinh lý hô hấp & kinh nghiệm khí công dưỡng sinh",
+  "review_status": "da_duyet",
+  "reviewer": "Nguyễn Quý Nhơn",
+  "reviewed_at": "17/12/2026",
+  "visible": true,
+  "image": {
+    "file": "thuc-hanh/th-kh-002",
+    "alt": "Thảm tập trải trên sàn gỗ, phía ngoài là vườn cây xanh và lan can tre",
+    "w": 700,
+    "h": 525
+  },
+  "tools": {
+    "guide": true,
+    "timer": true,
+    "journal": true
+  },
+  "timer": {
+    "presets": [
+      1,
+      3,
+      4,
+      5,
+      10
+    ],
+    "default": 4
+  },
+  "five_steps": {
+    "nhan_biet": "Quan sát 3 hơi thở bình thường của mình: hơi thở đang ở ngực trên hay xuống được bụng? Gấp hay êm?",
+    "hieu_dung": "Thở cơ hoành êm và chậm giúp tối ưu trao đổi khí và kích thích phản xạ thư giãn tự nhiên của cơ thể.",
+    "chon_phu_hop": "Không cố hít thật sâu đến căng ngực hay nín thở quá sức. Nếu thấy nhịp 4–2–6 hơi dài, rút xuống 3–1–4.",
+    "thuc_hanh": [
+      "Ngồi thẳng lưng thoải mái (không gồng thắt lưng) hoặc nằm ngửa trên mặt phẳng.",
+      "Đặt hai tay nhẹ ở vùng bụng dưới rốn để làm mốc cảm nhận chuyển động.",
+      "Hít vào êm bằng mũi trong 4 giây, cảm nhận bụng phồng nhẹ ra trước và hai bên sườn mở rộng.",
+      "Ngừng tự nhiên 2 giây (không khóa cổ họng, không gồng mặt).",
+      "Thở ra chậm qua mũi trong 6 giây, bụng thu nhẹ vào trong. Thực hiện 6–10 nhịp rồi trở về thở tự nhiên."
+    ],
+    "quan_sat": "Lắng nghe cảm giác ấm áp và tĩnh lắng ở vùng ngực bụng trong 20 giây sau khi kết thúc."
+  },
+  "stop_signs": [
+    "Hoa mắt, chóng mặt, tê đầu ngón tay hoặc cảm giác hụt hơi khi tập",
+    "Tức ngực hoặc ho liên tục khi hít sâu"
+  ],
+  "emergency": "Người đang có bệnh lý tim phổi cấp tính, hen phế quản đang lên cơn hoặc khó thở đột ngột cần nghỉ ngơi và gọi hỗ trợ y tế/115 thay vì cố luyện thở.",
+  "disclaimer": "Nội dung nhằm hướng dẫn tự chăm sóc sức khỏe hằng ngày, không thay thế chẩn đoán hay điều trị y khoa. Dừng ngay nếu đau tăng, chóng mặt, tê yếu lan rộng. Gọi 115 khi có dấu hiệu cấp cứu.",
+  "author": "Nguyễn Quý Nhơn",
+  "updated_at": "17/12/2026",
+  "source": {
+    "file": "bài mẫu Thầy gửi 17/12/2026 (status approved)",
+    "id": "th-04-tho-sau",
+    "slug_goc": "tho-bung-cham-deu"
+  }
+}

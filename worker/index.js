@@ -197,6 +197,11 @@ async function apiTuongTac(req, env, url) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    // Luôn dùng HTTPS (17/12/2026): GET chuyển sang https, gửi dữ liệu qua http thì từ chối (trừ máy thử localhost)
+    if (url.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(url.hostname)) {
+      if (req.method === 'GET' || req.method === 'HEAD') { url.protocol = 'https:'; return Response.redirect(url.toString(), 301); }
+      return new Response('Cần kết nối HTTPS.', { status: 403 });
+    }
     if (url.pathname === '/api/luot-xem') {
       if (req.method !== 'GET' && req.method !== 'POST') return new Response('', { status: 405 });
       const dt = env.LUOT_XEM.get(env.LUOT_XEM.idFromName('toan-trang'));

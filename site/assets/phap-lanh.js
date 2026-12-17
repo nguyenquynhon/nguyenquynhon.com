@@ -151,14 +151,28 @@
       h += '<div class="pl-canh-bao" role="alert"><b>Điều bạn mô tả có thể cần bác sĩ khám ngay.</b> Nếu đang đau ngực, khó thở dữ dội, yếu liệt, méo miệng, sốt cao hay ngất, hãy gọi <a href="tel:115">115</a> hoặc đến cơ sở y tế gần nhất. Pháp Lành không thay thế chẩn đoán và điều trị y khoa.</div>';
     }
     var loi = tim(q);
+    var phan = q.split(/[,;.]+/).map(function (x) { return x.trim(); }).filter(Boolean);
     var qp = bo(q).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
     var maLoi = loi.map(function (l) { return l[0]; });
     var phap = (D.phap || []).filter(function (p) {
       var van = bo([p.ma, p.ten, p.phu_de, p.tu_khoa].join(' ')).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ');
       return (qp && du(van, qp)) || p.loi.some(function (k) { return maLoi.indexOf(k) >= 0; });
     });
-    h += phap.length ? '<h2 class="pl-h3" style="margin-top:22px">Pháp phù hợp</h2><div class="pl-luoi-phap">' + phap.map(theP).join('') + '</div>'
-      : '<p class="pl-ghi">Pháp phù hợp: chưa có pháp đã duyệt cho điều này. Các pháp đang được biên soạn và sẽ được duyệt trước khi đăng.</p>';
+    // Bài thực hành đã duyệt (17/12/2026): so không dấu trên tên, nhãn và từ khóa
+    var bai = (D.bai || []).filter(function (x) {
+      var van = ' ' + x.tu + ' ';
+      return phan.some(function (p) {
+        var pb = bo(p).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!pb) return false;
+        if (pb.split(' ').every(function (w) { return van.indexOf(' ' + w + ' ') >= 0; })) return true;
+        return Object.keys(D.dong_nghia).some(function (k) { return co(pb, k) && van.indexOf(' ' + D.dong_nghia[k] + ' ') >= 0; });
+      });
+    });
+    if (bai.length) h += '<h2 class="pl-h3" style="margin-top:22px">Bài thực hành phù hợp</h2><div class="pl-luoi-phap">' + bai.map(function (x) {
+      return '<a class="pl-o pl-the-phap" href="' + esc(x.url) + '"><small>' + esc(x.lv) + (x.phut ? ' · ' + x.phut + ' phút' : '') + '</small><b>' + esc(x.ten) + '</b><span>' + esc(x.phu) + '</span></a>';
+    }).join('') + '</div>';
+    if (phap.length) h += '<h2 class="pl-h3" style="margin-top:22px">Pháp lành phù hợp</h2><div class="pl-luoi-phap">' + phap.map(theP).join('') + '</div>';
+    if (!bai.length && !phap.length) h += '<p class="pl-dan" style="margin-top:18px">Chưa có bài thực hành riêng cho điều này. Bạn xem <a href="/thuc-hanh/bai-thuc-hanh/">các bài thực hành đang mở</a>, hoặc thử một gợi ý bên trên.</p>';
     if (loi.length) {
       h += '<h2 class="pl-h3" style="margin-top:22px">Lối chăm sóc gần với điều bạn cần</h2><div class="pl-loi-luoi">' + loi.map(function (l) {
         var huy = document.querySelector('[data-pl-huy="' + l[0] + '"]');
