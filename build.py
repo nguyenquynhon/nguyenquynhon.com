@@ -2064,6 +2064,61 @@ LM_THE = [('ve-nha.html', 'hieu-minh', 'Hiểu mình', 'Hiểu cơ thể, cảm 
           ('phap-lanh.html', 'cham-soc', 'Biết chăm sóc', 'Có kiến thức và phương pháp phù hợp để chủ động chăm sóc sức khỏe.', 'Thế giới Pháp Lành'),
           ('tinh-thuc/mot-ngay.html', 'tinh-thuc', 'Sống tỉnh thức', 'Biết sống chậm lại, lắng nghe, cân bằng và có trách nhiệm với sức khỏe, cuộc sống.', 'Một ngày tỉnh thức')]
 
+# ===== TRANH NỀN KHÔNG CHỮ + CHỮ HTML (Thầy gửi 18/12/2026) =====
+# Tranh nền không chữ (anh-goc/bia/nen-khong-chu/, xuất bằng xuat.py). Chữ viết bằng HTML đặt lên tranh theo % (máy tính);
+# điện thoại: dải đầu tranh (-dt) + các khối xếp dọc cho dễ đọc. Vị trí khối: (trái%, trên%, rộng%, cao%) theo tranh 1200×1310.
+def _tnc_vt(x, y, w, h):
+    return f'style="--x:{x};--y:{y};--w:{w};--h:{h}"'
+
+
+def _tnc_nen(anh, goc, sizes):
+    p = f'{goc}assets/img/bia/{anh}-nen'
+    return (f'<picture class="tnc__nen"><source type="image/webp" srcset="{p}-900.webp 900w, {p}.webp 1200w" sizes="{sizes}">'
+            f'<img src="{p}.jpg" alt="" width="1200" height="1310" loading="lazy" decoding="async"></picture>')
+
+
+def _tnc_dt(anh, goc, h):
+    p = f'{goc}assets/img/bia/{anh}-nen-dt'
+    return (f'<picture class="tnc__dt"><source type="image/webp" srcset="{p}.webp">'
+            f'<img src="{p}.jpg" alt="" width="800" height="{h}" loading="lazy" decoding="async"></picture>')
+
+
+HM_CAU = 'Sức khỏe bền vững bắt đầu từ sự hiểu biết và ý thức chăm sóc chính mình.'
+HM_THE_VT = [(4.0, 46.5, 29.7, 29.4), (35.2, 46.5, 29.2, 29.4), (66.2, 46.5, 29.7, 29.4)]
+
+
+def tnc_hieu_minh(goc=''):
+    the = ''.join(
+        f'<li class="tnc__o" {_tnc_vt(*vt)}><a class="tnc__the" href="{href}">'
+        f'<picture class="tnc__tron"><source type="image/webp" srcset="{goc}assets/img/loi-mo/hm-tron-{i}.webp"><img src="{goc}assets/img/loi-mo/hm-tron-{i}.jpg" alt="" width="160" height="160" loading="lazy" decoding="async"></picture>'
+        f'<span class="tnc__chu"><strong>{ten}</strong><span>{mo}</span><em>{nhan} →</em></span></a></li>'
+        for i, ((href, _a, ten, mo, nhan), vt) in enumerate(zip(LM_THE, HM_THE_VT), 1))
+    return f'''<div class="tnc tnc--hm">
+  {_tnc_nen('hieu-minh', goc, '(min-width:761px) 820px, 100vw')}
+  <div class="tnc__dau" {_tnc_vt(6, 8, 88, 22)}>{_tnc_dt('hieu-minh', goc, 260)}<h3 class="tnc__ten"><span>Hiểu mình <i>·</i> Biết chăm sóc</span><em>Sống tỉnh thức</em></h3></div>
+  <ul class="tnc__ds">{the}</ul>
+  <p class="tnc__cau" {_tnc_vt(4.2, 78.6, 91.3, 11.1)}><span>{HM_CAU}</span></p>
+</div>'''
+
+
+NYD_DAN = 'Con đường kết hợp giữa lòng nhân, tri thức y học và đạo sống tỉnh thức, hướng đến chăm sóc sức khỏe toàn diện, tự nhiên và bền vững.'
+NYD_GIA_TRI = ['Lấy con người làm trung tâm.', 'Kết hợp y học cổ truyền và phương pháp tự nhiên.', 'Nuôi dưỡng thân – tâm – trí hài hòa, sống khỏe và có ý nghĩa.']
+NYD_O_VT = [(3.3, 59.7, 23.9, 10.2), (27.2, 59.7, 23.0, 10.2), (50.2, 59.7, 23.1, 10.2), (73.3, 59.7, 23.4, 10.2)]
+
+
+def tnc_nhan_y_dao(goc=''):
+    o = ''.join(f'<li class="tnc__o" {_tnc_vt(*vt)}><a class="tnc__o4" href="{h}">{t.replace(" & ", "<br>&amp; ").replace("Triết lý ", "Triết lý<br>")}</a></li>'
+                for (h, t), vt in zip(NYD_O, NYD_O_VT))
+    return f'''<section class="tnc-bia" aria-labelledby="h1-trang"><div class="tnc tnc--nyd">
+  {_tnc_nen('nhan-y-dao', goc, '(min-width:761px) 960px, 100vw')}
+  <div class="tnc__dau" {_tnc_vt(22, 3, 56, 21)}>{_tnc_dt('nhan-y-dao', goc, 520)}<p class="tnc__mat">Ấn nhân · Hành y · Dưỡng đạo</p><h1 class="tnc__ten" id="h1-trang"><em>Nhân Y Đạo</em></h1></div>
+  <p class="tnc__dan" {_tnc_vt(22, 23.5, 52, 10)}>{NYD_DAN}</p>
+  <ul class="tnc__ds tnc__ds--4">{o}</ul>
+  <div class="tnc__gt" {_tnc_vt(27.5, 72.6, 67.5, 22.6)}><picture class="tnc__gt-anh"><source type="image/webp" srcset="{goc}assets/img/loi-mo/nyd-thien.webp"><img src="{goc}assets/img/loi-mo/nyd-thien.jpg" alt="" width="240" height="257" loading="lazy" decoding="async"></picture>
+    <div><h2>Giá trị của Nhân Y Đạo</h2><ul>{''.join(f'<li>{x}</li>' for x in NYD_GIA_TRI)}</ul></div></div>
+</div></section>'''
+
+
 
 def _lm_anh(ten, alt, lop, w, h):
     return (f'<picture><source type="image/webp" srcset="assets/img/loi-mo/{ten}.webp">'
@@ -2390,9 +2445,13 @@ home = f"""
 
 <section class="nt-khoi tc-nguoi" aria-labelledby="tc-nguoi"><div class="khung">
   <h2 id="tc-nguoi" class="an-chu">Người khởi xướng</h2>
-  <a class="tc-nguoi__tranh" href="hanh-trinh.html"><picture><source type="image/webp" srcset="assets/img/bia/hieu-minh-900.webp 900w, assets/img/bia/hieu-minh.webp 1199w" sizes="(min-width:760px) 640px, 92vw"><img src="assets/img/bia/hieu-minh.jpg" alt="Tranh Hiểu mình · Biết chăm sóc · Sống tỉnh thức, có ảnh Nguyễn Quý Nhơn và lời giới thiệu ngắn" width="1199" height="1312" loading="lazy" decoding="async"></picture></a>
+  {tnc_hieu_minh()}
+  <div class="tc-nguoi__gt">
+    <picture class="tc-nguoi__anh"><source type="image/webp" srcset="assets/img/loi-mo/quy-nhon-hieu-minh.webp"><img src="assets/img/loi-mo/quy-nhon-hieu-minh.jpg" alt="Nguyễn Quý Nhơn, pháp danh Đức Nghiêm Trí, áo blouse trắng" width="390" height="400" loading="lazy" decoding="async"></picture>
+    <div class="tc-nguoi__loi"><p>Tôi là <b>Nguyễn Quý Nhơn</b>, pháp danh <b>Đức Nghiêm Trí</b>. Qua hơn bảy năm học tập và thực hành <b>Y học cổ truyền</b>, <b>Yoga trị liệu</b> cùng các phương pháp <b>chăm sóc sức khỏe</b> tự nhiên, đồng hành cùng hơn 1.000 người, tôi nhận ra rằng: <em>sức khỏe bền vững bắt đầu từ sự hiểu biết và ý thức chăm sóc chính mình.</em></p>
   <p class="tc-nguoi__ten"><b>Nguyễn Quý Nhơn</b> · Đức Nghiêm Trí<br><small>Y sĩ Y học cổ truyền · Giấy phép hành nghề số {GPHN}</small></p>
   <p class="tc-nguoi__lien"><a class="nt-lien" href="hanh-trinh.html">Đọc hành trình của tôi</a></p>
+  </div></div>
 </div></section>
 
 <section class="nt-khoi nt-ket" aria-labelledby="nt-ket"><div class="khung">
@@ -3700,11 +3759,7 @@ NYD_O = [('#ba-nen-tang', 'Triết lý Nhân Y Đạo'), ('y-dao/y-thuat.html', 
 
 # 11/12/2026: Chăm sóc dạng trang cổng; nội dung Nhân Y Đạo cũ sang trang con nyd-gt.html, khối lối nhanh vào Thư mục tạm.
 nyd_gt = f'''
-{bia_tranh('nhan-y-dao', 'Tranh Nhân Y Đạo: cối đá thuốc nam, dược liệu, sách Y học cổ truyền và hoa sen trên tảng đá giữa núi rừng lúc bình minh', 'Nhân Y Đạo',
-    vung=[(h, t, x, 58.8, w, 12.4) for (h, t), x, w in zip(NYD_O, (7.5, 28.8, 50.5, 73.8), (17.5, 20.4, 21.3, 19.6))],
-    them='<p class="bia-tranh__dan">Ấn nhân · Hành y · Dưỡng đạo. Con đường kết hợp giữa lòng nhân, tri thức y học và đạo sống tỉnh thức, hướng đến chăm sóc sức khỏe toàn diện, tự nhiên và bền vững.</p>'
-         + '<ul class="bia-tranh__o4">' + ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NYD_O) + '</ul>'
-         + '<div class="bia-tranh__ghi"><b>Giá trị của Nhân Y Đạo</b><ul class="bia-tranh__gt"><li>Lấy con người làm trung tâm.</li><li>Kết hợp y học cổ truyền và phương pháp tự nhiên.</li><li>Nuôi dưỡng thân – tâm – trí hài hòa, sống khỏe và có ý nghĩa.</li></ul></div>')}
+{tnc_nhan_y_dao()}
 {nyd_nav('', 'tq')}
 <section class="muc" id="gioi-thieu"><div class="khung">
   <div class="hien-dan tt-doc" style="margin:0 auto">
