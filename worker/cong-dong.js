@@ -123,6 +123,11 @@ const SUA_BAI = [
 const DOI_ANH = [
   { khoa: 'son-chau-2026-08-poster', cu: ['/assets/img/cong-dong/son-chau-2026-08-tieu-de.webp'],
     moi: ['/assets/img/cong-dong/son-chau-2026-08-poster.webp'] },
+  // Thầy gửi thêm 2 video 19/12/2026: ảnh cắt từ video cho bài 4 (Di Lặc) và bài 5 (không gian thờ Trần Nhân Tông).
+  { khoa: 'nui-ba-den-2026-12-di-lac-anh', cu: [], tieu_de: 'Nhật ký núi Bà Đen (4/7) – Nụ cười Đức Bồ Tát Di Lặc',
+    moi: ['/assets/img/cong-dong/nui-ba-den-2026-12-di-lac.webp'] },
+  { khoa: 'nui-ba-den-2026-12-tran-nhan-tong-anh', cu: [], tieu_de: 'Nhật ký núi Bà Đen (5/7) – Lễ nguyện trước Phật hoàng Trần Nhân Tông',
+    moi: ['/assets/img/cong-dong/nui-ba-den-2026-12-tran-nhan-tong.webp'] },
 ];
 // Đổi loại bài đã gieo (một lần mỗi khóa; Thầy đã sửa tay thì để yên).
 const DOI_LOAI = [
@@ -223,7 +228,9 @@ export class CongDong {
     for (const d of DOI_ANH) {
       const k = 'doi-anh:' + d.khoa;
       if (this.sql.exec('SELECT v FROM cai_dat WHERE k=?', k).toArray().length) continue;
-      this.sql.exec('UPDATE bai SET anh=? WHERE anh=?', JSON.stringify(d.moi), JSON.stringify(d.cu));
+      // Có tieu_de thì chỉ đổi đúng bài đó (cu: [] khớp mọi bài chưa có ảnh).
+      if (d.tieu_de) this.sql.exec('UPDATE bai SET anh=? WHERE anh=? AND tieu_de=?', JSON.stringify(d.moi), JSON.stringify(d.cu), d.tieu_de);
+      else this.sql.exec('UPDATE bai SET anh=? WHERE anh=?', JSON.stringify(d.moi), JSON.stringify(d.cu));
       this.sql.exec('INSERT INTO cai_dat (k, v) VALUES (?, ?)', k, '1');
     }
   }
