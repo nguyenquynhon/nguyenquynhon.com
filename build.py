@@ -33,6 +33,54 @@ TEN_SEO = {'tinh-thuc.html': 'Tỉnh Thức', 'tinh-thuc/triet-ly.html': 'Triế
             'tinh-thuc/mot-ngay.html': 'Một ngày tỉnh thức', 'tinh-thuc/thu-vien.html': 'Thư viện tỉnh thức', 'tinh-thuc/loi-cam-ket.html': 'Lời cam kết'}
 GPHN = '802/QNG-GPHN'  # Thầy chốt 10/12/2026 ghi 802/QNG-GPHN trên toàn web (ảnh giấy phép gốc giữ nguyên)
 
+# ===== SEO ĐỊA PHƯƠNG · đồng bộ web – Google – Facebook (Thầy giao 19/12/2026) =====
+# Mọi nơi (Trang doanh nghiệp Google, Facebook, web) phải ghi CÙNG tên, địa chỉ, số điện thoại (NAP).
+# Thầy gửi link thì điền vào đây rồi chạy build.py: link tự vào dữ liệu cấu trúc (sameAs/hasMap), bản đồ đặt lịch và chân trang.
+TEN_GBP = 'Thầy Nhơn Trị Liệu'      # tên đang hiện trên Trang doanh nghiệp Google (ảnh Thầy gửi 19/12/2026)
+LINK_GOOGLE_MAPS = ''               # link "Chia sẻ" của Trang doanh nghiệp trên Google Maps (https://maps.app.goo.gl/...)
+LINK_FACEBOOK = ''                  # link trang Facebook của Thầy
+LIEN_KET_KHAC = []                  # YouTube, TikTok... nếu có
+DIA_CHI_SEO = {'@type': 'PostalAddress', 'streetAddress': '5/5/3 Lê Lợi, Phường Cẩm Thành', 'addressLocality': 'Quảng Ngãi',
+               'addressRegion': 'Quảng Ngãi', 'addressCountry': 'VN'}
+BAN_DO_NHUNG = 'https://www.google.com/maps?q=' + __import__('urllib.parse').parse.quote(f'{TEN_GBP}, 5/5/3 Lê Lợi, Quảng Ngãi') + '&output=embed'
+
+
+def ld_nhan_dien():
+    """JSON-LD chung: Website + Người (Nguyễn Quý Nhơn · Thầy Nhơn) + Cơ sở (Trang doanh nghiệp Google). Cùng @id để Google nối lại."""
+    lien = [u for u in [LINK_FACEBOOK, LINK_GOOGLE_MAPS, *LIEN_KET_KHAC] if u]
+    nguoi = {'@type': 'Person', '@id': WEB + '/#nguoi', 'name': 'Nguyễn Quý Nhơn',
+             'alternateName': ['Thầy Nhơn', 'Đức Nghiêm Trí', 'Thầy Nhơn Trị Liệu'],
+             'jobTitle': 'Y sĩ Y học cổ truyền', 'url': WEB + '/khong-gian/hanh-trinh/',
+             'description': 'Người thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.',
+             'knowsAbout': ['Y học cổ truyền', 'Xoa bóp bấm huyệt', 'Yoga trị liệu', 'Dưỡng sinh', 'Hơi thở và thiền'],
+             'telephone': '+84915472315', 'email': 'ducnghiemtri@gmail.com', 'address': DIA_CHI_SEO,
+             'worksFor': {'@id': WEB + '/#co-so'}}
+    co_so = {'@type': ['MedicalBusiness', 'LocalBusiness'], '@id': WEB + '/#co-so', 'name': TEN_GBP,
+             'alternateName': ['Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt', 'Thầy Nhơn', 'Nguyễn Quý Nhơn'],
+             'description': 'Chăm sóc sức khỏe theo Y học cổ truyền: xoa bóp, bấm huyệt, Yoga trị liệu, dưỡng sinh tại Quảng Ngãi. Giấy phép hành nghề ' + GPHN + '.',
+             'url': WEB + '/', 'telephone': '+84915472315', 'email': 'ducnghiemtri@gmail.com', 'address': DIA_CHI_SEO,
+             'image': WEB + '/assets/img/og-duc-nghiem-tri.jpg', 'logo': WEB + '/assets/icon-512.png',
+             'areaServed': 'Quảng Ngãi', 'founder': {'@id': WEB + '/#nguoi'},
+             'potentialAction': {'@type': 'ReserveAction', 'target': WEB + '/dat-lich/'}}
+    if lien:
+        nguoi['sameAs'] = lien
+        co_so['sameAs'] = lien
+    if LINK_GOOGLE_MAPS:
+        co_so['hasMap'] = LINK_GOOGLE_MAPS
+    web = {'@type': 'WebSite', '@id': WEB + '/#web', 'url': WEB + '/', 'name': 'Đức Nghiêm Trí',
+           'alternateName': ['Nguyễn Quý Nhơn', 'Thầy Nhơn', 'nguyenquynhon.com'], 'inLanguage': 'vi',
+           'publisher': {'@id': WEB + '/#nguoi'}}
+    return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': [web, nguoi, co_so]}, ensure_ascii=False) + '</script>'
+
+
+def gon_tieu_de(t, toi_da=65):
+    """Google chỉ hiện khoảng 60 ký tự: bỏ bớt nhãn chuyên mục ở giữa (giữ tên bài đầu và tên thương hiệu cuối)."""
+    phan = t.split(' · ')
+    while len(' · '.join(phan)) > toi_da and len(phan) >= 3 and len(phan[-2]) < max(len(x) for x in phan[:-1]):
+        del phan[-2]
+    return ' · '.join(phan)
+
+
 # Bộ biểu tượng chung Đức Nghiêm Trí (06/12/2026): lưới 64, nét vàng mảnh, mảng nhạt _A.
 _BA = 'fill="rgba(225,182,91,.18)"'
 BT = {
@@ -760,7 +808,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{tieu_de}</title>
+<title>{gon_tieu_de(tieu_de)}</title>
 <meta name="description" content="{mo_ta}">
 {'<meta name="robots" content="noindex, nofollow">' if ten in ('quan-tri.html', 'tim-kiem.html') or ten in CHO_HOAN_THIEN or ten in NOINDEX_THEM else ''}
 <link rel="canonical" href="{url}">
@@ -772,7 +820,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
 <meta property="og:description" content="{mo_ta}">
 <meta property="og:image" content="{WEB}/assets/img/{ANH_OG.get(ten, 'og-duc-nghiem-tri.jpg')}">
 <meta name="twitter:card" content="summary_large_image">
-{schema_trang(ten, tieu_de, mo_ta, url)}
+{schema_trang(ten, tieu_de, mo_ta, url)}{ld_nhan_dien() if ten in ('index.html', 'dat-lich.html', 'cham-soc.html') else ''}
 <meta name="theme-color" content="#0F3D1F">
 <link rel="icon" href="{goc}assets/favicon.png">
 <link rel="apple-touch-icon" href="{goc}assets/apple-touch-icon.png">
@@ -812,9 +860,9 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
       <div>
         <h4>Liên hệ</h4>
         <dl>
-          <dt>Địa chỉ</dt><dd>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi · <a href="{goc}dat-lich.html">Xem bản đồ <i>↗</i></a></dd>
+          <dt>Địa chỉ</dt><dd>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi · <a href="{LINK_GOOGLE_MAPS or goc + 'dat-lich.html'}"{' target="_blank" rel="noopener"' if LINK_GOOGLE_MAPS else ''}>Xem bản đồ <i>↗</i></a></dd>
           <dt>Điện thoại</dt><dd><a href="tel:0915472315">0915.472.315</a></dd>
-          <dt>Email</dt><dd><a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></dd>
+          <dt>Email</dt><dd><a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></dd>{f'<dt>Facebook</dt><dd><a href="{LINK_FACEBOOK}" target="_blank" rel="noopener me">Trang Facebook <i>↗</i></a></dd>' if LINK_FACEBOOK else ''}{f'<dt>Google</dt><dd><a href="{LINK_GOOGLE_MAPS}" target="_blank" rel="noopener">{TEN_GBP} trên Google Maps <i>↗</i></a></dd>' if LINK_GOOGLE_MAPS else ''}
         </dl>
       </div>
       <div>
@@ -2459,7 +2507,6 @@ home = f"""
   <p class="nt-mo">Sinh hoạt, sự kiện và nhật ký đồng hành của cộng đồng. Học viện dành cho người muốn học có lộ trình.</p>
   <div class="nt-hero__nut" style="justify-content:center"><a class="nt-nut nt-nut--chinh" href="dong-hanh.html">Đến Cộng đồng</a><a class="nt-nut nt-nut--phu" href="thuc-hanh.html">Xem Học viện</a></div>
 </div></section>
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Nguyễn Quý Nhơn","alternateName":"Đức Nghiêm Trí","description":"Người thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.","knowsAbout":["Y học cổ truyền","Yoga trị liệu","Chăm sóc sức khỏe tự nhiên","Dưỡng sinh","Thiền"],"telephone":"+84915472315","address":{{"@type":"PostalAddress","streetAddress":"5/5/3 Lê Lợi, P. Cẩm Thành","addressLocality":"Quảng Ngãi","addressCountry":"VN"}}}}</script>
 </div>
 """
 
@@ -3559,7 +3606,7 @@ DICH_VU_KHOI = f'''<section class="muc" id="dich-vu"><div class="khung">
     <ul class="ds"><li>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi</li><li>Điện thoại: <a href="tel:0915472315">0915.472.315</a> · <a href="{ZALO}" target="_blank" rel="noopener">Nhắn Zalo</a></li><li>Email: <a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></li><li>Giờ hẹn và chi phí: xin hỏi qua Zalo trước khi đến</li></ul>
     <div class="nhom-nut"><a class="nut" href="{ZALO}" target="_blank" rel="noopener">Đặt lịch qua Zalo</a><a class="nut vien" href="tel:0915472315">Gọi 0915.472.315</a></div>
   </div>
-  <iframe class="ban-do hien-dan" title="Bản đồ đến phòng chăm sóc sức khỏe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=5%2F5%2F3%20L%C3%AA%20L%E1%BB%A3i%2C%20Qu%E1%BA%A3ng%20Ng%C3%A3i&output=embed"></iframe>
+  <iframe class="ban-do hien-dan" title="Bản đồ đến phòng chăm sóc sức khỏe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{BAN_DO_NHUNG}"></iframe>
 </div></section>
 <section class="muc" id="phuong-phap"><div class="khung">
   {tieu_muc('DV', 'Phương pháp', 'Những phương tiện tôi sử dụng', lop='chu-vua', sen=False)}
@@ -3677,7 +3724,7 @@ dat_lich = f'''
   <aside class="dl__ben hien-dan">
     <p class="so-muc"><b>·</b><i></i>Phòng chăm sóc sức khỏe</p>
     <ul class="ds"><li>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi</li><li>Vội thì <a href="{ZALO}" target="_blank" rel="noopener">nhắn Zalo</a> hoặc <a href="tel:0915472315">gọi 0915.472.315</a></li><li>Lịch hẹn chỉ chính thức khi Quý Nhơn nhắn xác nhận</li></ul>
-    <iframe class="ban-do" title="Bản đồ đến phòng chăm sóc sức khỏe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=5%2F5%2F3%20L%C3%AA%20L%E1%BB%A3i%2C%20Qu%E1%BA%A3ng%20Ng%C3%A3i&output=embed"></iframe>
+    <iframe class="ban-do" title="Bản đồ đến phòng chăm sóc sức khỏe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{BAN_DO_NHUNG}"></iframe>
     <div class="tt-an-toan"><b>Trước khi đến</b><p>Tôi không hứa chữa khỏi mọi bệnh. Với những bệnh cần can thiệp y khoa, tôi luôn khuyên bạn gặp bác sĩ chuyên khoa. Nếu bạn đang mang thai, có bệnh tim mạch, huyết áp hay vừa chấn thương, xin báo trước để tôi cân nhắc cách chăm sóc an toàn.</p></div>
   </aside>
 </div></section>
@@ -9590,7 +9637,7 @@ PAGES = [
     (DH_TEN, DH_TIEU_DE + ' · Đức Nghiêm Trí', 'Đồng hồ sinh học tạng phủ theo Tý Ngọ lưu chú của Y học cổ truyền: 12 khung giờ, vì sao giấc ngủ ban đêm quan trọng, sáu nguyên tắc dưỡng sinh và lịch sinh hoạt một ngày.', dong_ho_trang, '../'),
     (BDN_TEN, 'Bản đồ năng lượng nhân sinh · Công trình nghiên cứu · Đức Nghiêm Trí', 'Bản đồ năng lượng nhân sinh của Nguyễn Quý Nhơn: kết hợp Số học, Ngũ hành, luân xa và tạng phủ YHCT để hiểu mình và biết chăm sóc. Không phải công cụ định mệnh, không thay thế y khoa.', ban_do_nlns, ''),
     (GM_TEN, 'Ý nghĩa pháp danh Đức Nghiêm Trí · Đức – Nghiêm – Trí', 'Ý nghĩa pháp danh Đức Nghiêm Trí: lấy Đức làm nền, lấy Nghiêm làm phương thức, lấy Trí làm ánh sáng soi đường. Cách diễn giải giá trị theo định hướng thương hiệu.', giai_ma, ''),
-    ('index.html', 'Đức Nghiêm Trí · Sức khỏe tỉnh thức Việt', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí): hơn 7 năm thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', home, ''),
+    ('index.html', 'Nguyễn Quý Nhơn (Thầy Nhơn) · Y học cổ truyền, Yoga trị liệu Quảng Ngãi', 'Nguyễn Quý Nhơn (Thầy Nhơn, Đức Nghiêm Trí): hơn 7 năm thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.', home, ''),
     ('hv-tam.html', 'Thư mục tạm · Học viện · Đức Nghiêm Trí', 'Các chương trình khác của Học viện đang chờ xem xét.', hv_tam, ''),
     ('pl-tam.html', 'Thư mục tạm · Thực hành · Đức Nghiêm Trí', 'Các mục khác của Thực hành đang chờ xem xét.', pl_tam, ''),
     ('cd-tam.html', 'Thư mục tạm · Cộng đồng · Đức Nghiêm Trí', 'Thông báo và hoạt động sắp diễn ra của Cộng đồng.', cd_tam, ''),
@@ -9634,7 +9681,7 @@ PAGES = [
     (YT_TEN, 'Huấn luyện viên Yoga trị liệu 100H · Tích hợp Y học cổ truyền và Y học tự nhiên · Học viện Sức khỏe Tỉnh thức', 'Chương trình đào tạo Huấn luyện viên Yoga trị liệu 100 giờ dành cho người đã tốt nghiệp HLV Yoga 200H: Yoga trị liệu, Y học cổ truyền ứng dụng, Naturopathy, giải phẫu chức năng. Khóa K1 khai giảng 16/07/2026 tại Đà Nẵng.', yoga_tri_lieu, ''),
     ('cham-soc.html', 'Chăm sóc sức khỏe · Xoa bóp bấm huyệt, Yoga trị liệu tại Quảng Ngãi · Đức Nghiêm Trí', 'Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi: xoa bóp bấm huyệt, châm cứu, tác động cột sống, massage trị liệu, Yoga trị liệu, hướng dẫn lối sống. Phương pháp và nền tảng chuyên môn của Nguyễn Quý Nhơn.', cham_soc, ''),
     ('chung-nhan.html', 'Bằng cấp và chứng nhận của Nguyễn Quý Nhơn · Y sỹ Y học cổ truyền · Đức Nghiêm Trí', 'Giấy phép hành nghề Y học cổ truyền số 802/QNG-GPHN, chứng chỉ Tác động cột sống, chứng nhận Yoga, Naturopathy, Kinesiology, Ayurveda và bằng kỹ sư của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', chung_nhan, ''),
-    ('dat-lich.html', 'Đặt lịch sức khỏe · Đức Nghiêm Trí', 'Đặt lịch chăm sóc sức khỏe tại 5/5/3 Lê Lợi, Quảng Ngãi: ba bước ngắn, gửi qua Zalo 0915.472.315, Quý Nhơn nhắn lại xác nhận.', dat_lich, ''),
+    ('dat-lich.html', 'Đặt lịch xoa bóp bấm huyệt, Yoga trị liệu Quảng Ngãi · Thầy Nhơn', 'Đặt lịch chăm sóc sức khỏe tại 5/5/3 Lê Lợi, Quảng Ngãi: ba bước ngắn, gửi qua Zalo 0915.472.315, Quý Nhơn nhắn lại xác nhận.', dat_lich, ''),
     ('tim-kiem.html', 'Tìm kiếm · Đức Nghiêm Trí', 'Tìm bài viết, thực hành, chương trình và hoạt động trên web Đức Nghiêm Trí.', tim_kiem, ''),
     ('dong-hanh.html', 'Cộng đồng · Hoạt động của Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Thông báo, hoạt động sắp diễn ra và nhật ký học tập, giao lưu, tu tập, ngoại khóa, thiện nguyện, hành pháp của Quý Nhơn và học viên.', dong_hanh, ''),
     ('cd-nhat-ky.html', 'Nhật ký hoạt động · Cộng đồng · Đức Nghiêm Trí', 'Nhật ký học tập, tu tập, thiện nguyện và phụng sự Tam Bảo của Quý Nhơn và học viên.', cd_nhat_ky, ''),
