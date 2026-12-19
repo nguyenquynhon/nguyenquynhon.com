@@ -74,6 +74,15 @@ def ld_nhan_dien():
     return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': [web, nguoi, co_so]}, ensure_ascii=False) + '</script>'
 
 
+
+def mxh_bieu_tuong():
+    """Chân trang: một hàng biểu tượng Facebook · TikTok · Google Maps (Thầy 19/12/2026: cho tinh gọn)."""
+    o = [(LINK_FACEBOOK, 'Facebook Thầy Nhơn Trị Liệu', '<path d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.3h-2.6C11.6 2.3 10.5 4 10.5 6.4v2.1H8v3.2h2.5V22H14V11.7h2.7l.4-3.2z" fill="currentColor"/>'),
+         (LINK_TIKTOK, 'TikTok @thaynhonduongsinh', '<path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4z" fill="currentColor"/>'),
+         (LINK_GOOGLE_MAPS, f'{TEN_GBP} trên Google Maps', '<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z" fill="currentColor"/>')]
+    nut = ''.join(f'<a class="mxh__nut" href="{u}" target="_blank" rel="noopener me" aria-label="{t}" title="{t}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">{d}</svg></a>' for u, t, d in o if u)
+    return f'<dt>Kết nối</dt><dd class="mxh">{nut}</dd>' if nut else ''
+
 def gon_tieu_de(t, toi_da=65):
     """Google chỉ hiện khoảng 60 ký tự: bỏ bớt nhãn chuyên mục ở giữa (giữ tên bài đầu và tên thương hiệu cuối)."""
     phan = t.split(' · ')
@@ -863,7 +872,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
         <dl>
           <dt>Địa chỉ</dt><dd>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi · <a href="{LINK_GOOGLE_MAPS or goc + 'dat-lich.html'}"{' target="_blank" rel="noopener"' if LINK_GOOGLE_MAPS else ''}>Xem bản đồ <i>↗</i></a></dd>
           <dt>Điện thoại</dt><dd><a href="tel:0915472315">0915.472.315</a></dd>
-          <dt>Email</dt><dd><a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></dd>{f'<dt>Facebook</dt><dd><a href="{LINK_FACEBOOK}" target="_blank" rel="noopener me">Thầy Nhơn trên Facebook <i>↗</i></a></dd>' if LINK_FACEBOOK else ''}{f'<dt>TikTok</dt><dd><a href="{LINK_TIKTOK}" target="_blank" rel="noopener me">@thaynhonduongsinh <i>↗</i></a></dd>' if LINK_TIKTOK else ''}{f'<dt>Google</dt><dd><a href="{LINK_GOOGLE_MAPS}" target="_blank" rel="noopener">{TEN_GBP} trên Google Maps <i>↗</i></a></dd>' if LINK_GOOGLE_MAPS else ''}
+          <dt>Email</dt><dd><a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></dd>{mxh_bieu_tuong()}
         </dl>
       </div>
       <div>
