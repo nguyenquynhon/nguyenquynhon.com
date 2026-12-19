@@ -99,6 +99,13 @@
       document.title = `${b.tieu_de} · Cộng đồng · Đức Nghiêm Trí`;
       const sap = sapToi(b, d.hom_nay);
       const meta = [b.ngay ? `${thu(b.ngay)}, ${ngayVN(b.ngay)}` : '', b.gio, b.dia_diem].filter(Boolean).join(' · ');
+      // Kiểu "Nhật ký nguyện" (Thầy 19/12/2026): nền giấy sáng, tiêu đề chữ có chân xanh đậm, dòng phụ đỏ son,
+      // lời nguyện chữ đỏ căn giữa, hoa văn chim Lạc. Bật bằng dòng "[Nhật ký nguyện]" trong ô Nội dung.
+      const MOC_NGUYEN = /^\s*\[Nhật ký nguyện\]\s*$/m;
+      if (MOC_NGUYEN.test(b.noi_dung || '') || /^Nhật ký núi Bà Đen/.test(b.tieu_de)) {
+        oBai.replaceChildren(...nhatKyNguyen(b, d.hom_nay, veCD, (b.noi_dung || '').replace(MOC_NGUYEN, '')));
+        return;
+      }
       const doan = veNoiDung(b.noi_dung || '');
       const hinh = b.anh.length ? h('div', { class: 'cd-hinh' + (b.anh.length === 1 ? ' cd-hinh--mot' : '') },
         b.anh.map((a, i) => h('a', { href: anh(a), target: '_blank', rel: 'noopener' }, h('img', { src: anh(a), alt: `${b.tieu_de} · ảnh ${i + 1}`, loading: i ? 'lazy' : 'eager' })))) : '';
@@ -110,6 +117,45 @@
       ds.push(h('p', { class: 'cd-bai__cuoi' }, h('a', { class: 'nut vien', href: `${goc}cong-dong/nhat-ky/#nhat-ky` }, '← Các hoạt động khác')));
       oBai.replaceChildren(...ds);
     }).catch(() => oBai.replaceChildren(veCD, h('p', { class: 'cd-trong' }, 'Chưa tải được bài. Xin tải lại trang sau ít phút.')));
+  }
+
+  function nhatKyNguyen(b, homNay, veCD, nd) {
+    document.body.classList.add('ndn-trang');
+    oBai.classList.add('ndn');
+    const tach = b.tieu_de.split(/\s+[–-]\s+/);
+    const chuoi = tach.length > 1 ? tach[0] : '', ten = tach.length > 1 ? tach.slice(1).join(' – ') : b.tieu_de;
+    const nho = [chuoi.replace(/\s*\(\d+\/\d+\)\s*$/, ''), b.ngay ? ngayVN(b.ngay) : ''].filter(Boolean).join(' · ');
+    const so = (chuoi.match(/\((\d+)\/(\d+)\)/) || []);
+    const phu = [so[1] ? `Bài ${so[1]}/${so[2]}` : '', b.dia_diem].filter(Boolean).join(' · ');
+    const hinh = b.anh.length ? h('figure', { class: 'ndn__hinh' }, ...b.anh.map((a, i) =>
+      h('a', { href: anh(a), target: '_blank', rel: 'noopener' }, h('img', { src: anh(a), alt: `${b.tieu_de} · ảnh ${i + 1}`, loading: i ? 'lazy' : 'eager' })))) : '';
+    const doan = nd.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+    const ky = doan.length && /^Phật tử\s/.test(doan[doan.length - 1]) ? doan.pop() : '';
+    const than = doan.map(t => {
+      if (/^>\s+\S/.test(t)) return h('p', { class: 'ndn__trich' }, ...noiDong(t.replace(/^>\s+/, '')));
+      if (/hồi hướng/i.test(t)) return h('p', { class: 'ndn__nguyen' }, ...noiDong(t));
+      return doanVan(t);
+    });
+    const chim = h('p', { class: 'ndn__chim', 'aria-hidden': 'true' }, h('img', { src: `${goc}assets/chim-lac.svg`, alt: '', width: 260, height: 60 }));
+    const tiep = h('nav', { class: 'ndn__tiep', 'aria-label': 'Bài tiếp' });
+    if (so[1] && chuoi) {
+      const sau = +so[1] + 1, goc_chuoi = chuoi.replace(/\s*\(\d+\/\d+\)\s*$/, '');
+      layHan(API + 'bai').then(r => r.json()).then(dd => {
+        const ds = dd.bai || [];
+        const k = ds.find(x => x.tieu_de.startsWith(`${goc_chuoi} (${sau}/`));
+        const t = ds.find(x => x.tieu_de.startsWith(`${goc_chuoi} (${+so[1] - 1}/`));
+        const ten2 = x => x.tieu_de.split(/\s+[–-]\s+/).slice(1).join(' – ') || x.tieu_de;
+        tiep.replaceChildren(
+          k ? h('a', { href: linkBai(k) }, h('small', {}, 'Đọc tiếp'), h('b', {}, ten2(k))) : h('a', { href: `${goc}cong-dong/nhat-ky/#nhat-ky` }, h('small', {}, 'Hết chuỗi bài'), h('b', {}, 'Về Nhật ký cộng đồng')),
+          t ? h('a', { class: 'ndn__truoc', href: linkBai(t) }, h('small', {}, '← Bài trước'), h('span', {}, ten2(t))) : '');
+      }).catch(() => {});
+    }
+    return [veCD, hinh,
+      nho ? h('p', { class: 'ndn__nho' }, nho) : '',
+      h('h1', { class: 'ndn__tieu' }, ten),
+      phu ? h('p', { class: 'ndn__phu' }, phu) : '',
+      ...than, chim,
+      ky ? h('p', { class: 'ndn__ky' }, ky) : '', tiep];
   }
 
   // Bài có dòng "[Đọc toàn văn]": phần trên là tóm lược (danh sách "* Nhãn: lời" thành sơ đồ biểu tượng),
