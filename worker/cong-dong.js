@@ -132,6 +132,14 @@ const DOI_ANH = [
     moi: ['/assets/img/cong-dong/nui-ba-den-2026-12-di-lac.webp'] },
   { khoa: 'nui-ba-den-2026-12-tran-nhan-tong-anh', cu: [], tieu_de: 'Nhật ký núi Bà Đen (5/7) – Lễ nguyện trước Phật hoàng Trần Nhân Tông',
     moi: ['/assets/img/cong-dong/nui-ba-den-2026-12-tran-nhan-tong.webp'] },
+  // Thư mời Lễ tốt nghiệp K01 (Thầy gửi 19/12/2026): thư mời của Thầy làm ảnh chính, sau là thư mời 5 HLV K01.
+  { khoa: 'tot-nghiep-yoga-tri-lieu-k01-2026-thu-moi', cu: [], tieu_de: 'Gieo hạt yêu thương – Nở hoa an lạc: Lễ tốt nghiệp K01 Huấn luyện viên Yoga Trị liệu 100H tại Đà Nẵng',
+    moi: ['/assets/img/cong-dong/tot-nghiep-k01-2026-thay-nhon.webp',
+      '/assets/img/cong-dong/tot-nghiep-k01-2026-bich-phuong.webp',
+      '/assets/img/cong-dong/tot-nghiep-k01-2026-pham-yen.webp',
+      '/assets/img/cong-dong/tot-nghiep-k01-2026-thu-thuy.webp',
+      '/assets/img/cong-dong/tot-nghiep-k01-2026-my-hanh.webp',
+      '/assets/img/cong-dong/tot-nghiep-k01-2026-thu-huyen.webp'] },
 ];
 // Đổi loại bài đã gieo (một lần mỗi khóa; Thầy đã sửa tay thì để yên).
 const DOI_LOAI = [
