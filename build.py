@@ -38,7 +38,8 @@ GPHN = '802/QNG-GPHN'  # Thầy chốt 10/12/2026 ghi 802/QNG-GPHN trên toàn w
 # Thầy gửi link thì điền vào đây rồi chạy build.py: link tự vào dữ liệu cấu trúc (sameAs/hasMap), bản đồ đặt lịch và chân trang.
 TEN_GBP = 'Thầy Nhơn Trị Liệu'      # tên đang hiện trên Trang doanh nghiệp Google (ảnh Thầy gửi 19/12/2026)
 LINK_GOOGLE_MAPS = ''               # link "Chia sẻ" của Trang doanh nghiệp trên Google Maps (https://maps.app.goo.gl/...)
-LINK_FACEBOOK = ''                  # link trang Facebook của Thầy
+LINK_FACEBOOK = 'https://www.facebook.com/share/1GGtxyKJxS/'  # trang Facebook của Thầy (Thầy gửi 19/12/2026, link chia sẻ)
+LINK_TIKTOK = 'https://www.tiktok.com/@thaynhonduongsinh'      # kênh TikTok (Thầy gửi 19/12/2026)
 LIEN_KET_KHAC = []                  # YouTube, TikTok... nếu có
 DIA_CHI_SEO = {'@type': 'PostalAddress', 'streetAddress': '5/5/3 Lê Lợi, Phường Cẩm Thành', 'addressLocality': 'Quảng Ngãi',
                'addressRegion': 'Quảng Ngãi', 'addressCountry': 'VN'}
@@ -47,7 +48,7 @@ BAN_DO_NHUNG = 'https://www.google.com/maps?q=' + __import__('urllib.parse').par
 
 def ld_nhan_dien():
     """JSON-LD chung: Website + Người (Nguyễn Quý Nhơn · Thầy Nhơn) + Cơ sở (Trang doanh nghiệp Google). Cùng @id để Google nối lại."""
-    lien = [u for u in [LINK_FACEBOOK, LINK_GOOGLE_MAPS, *LIEN_KET_KHAC] if u]
+    lien = [u for u in [LINK_FACEBOOK, LINK_TIKTOK, LINK_GOOGLE_MAPS, *LIEN_KET_KHAC] if u]
     nguoi = {'@type': 'Person', '@id': WEB + '/#nguoi', 'name': 'Nguyễn Quý Nhơn',
              'alternateName': ['Thầy Nhơn', 'Đức Nghiêm Trí', 'Thầy Nhơn Trị Liệu'],
              'jobTitle': 'Y sĩ Y học cổ truyền', 'url': WEB + '/khong-gian/hanh-trinh/',
@@ -862,7 +863,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
         <dl>
           <dt>Địa chỉ</dt><dd>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi · <a href="{LINK_GOOGLE_MAPS or goc + 'dat-lich.html'}"{' target="_blank" rel="noopener"' if LINK_GOOGLE_MAPS else ''}>Xem bản đồ <i>↗</i></a></dd>
           <dt>Điện thoại</dt><dd><a href="tel:0915472315">0915.472.315</a></dd>
-          <dt>Email</dt><dd><a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></dd>{f'<dt>Facebook</dt><dd><a href="{LINK_FACEBOOK}" target="_blank" rel="noopener me">Trang Facebook <i>↗</i></a></dd>' if LINK_FACEBOOK else ''}{f'<dt>Google</dt><dd><a href="{LINK_GOOGLE_MAPS}" target="_blank" rel="noopener">{TEN_GBP} trên Google Maps <i>↗</i></a></dd>' if LINK_GOOGLE_MAPS else ''}
+          <dt>Email</dt><dd><a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></dd>{f'<dt>Facebook</dt><dd><a href="{LINK_FACEBOOK}" target="_blank" rel="noopener me">Thầy Nhơn trên Facebook <i>↗</i></a></dd>' if LINK_FACEBOOK else ''}{f'<dt>TikTok</dt><dd><a href="{LINK_TIKTOK}" target="_blank" rel="noopener me">@thaynhonduongsinh <i>↗</i></a></dd>' if LINK_TIKTOK else ''}{f'<dt>Google</dt><dd><a href="{LINK_GOOGLE_MAPS}" target="_blank" rel="noopener">{TEN_GBP} trên Google Maps <i>↗</i></a></dd>' if LINK_GOOGLE_MAPS else ''}
         </dl>
       </div>
       <div>
