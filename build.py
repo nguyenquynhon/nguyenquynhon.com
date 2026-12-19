@@ -4297,7 +4297,7 @@ YT_NANG_LUC = ['Hiểu và vận dụng kiến thức giải phẫu chức năng
 YT_LUU_Y = 'Những năng lực này là định hướng đào tạo; phạm vi hành nghề thực tế phụ thuộc vào trình độ, chứng chỉ, quy định chuyên môn và điều kiện pháp lý tương ứng. Yoga trị liệu không thay thế chẩn đoán hoặc điều trị y khoa.'
 YT_THONG_TIN = [('Tên chương trình', 'Huấn luyện viên Yoga trị liệu 100H.'), ('Định hướng', 'Tích hợp Y học cổ truyền và Y học tự nhiên.'),
                 ('Đơn vị đào tạo', 'Học viện Sức khỏe Tỉnh Thức.'), ('Giảng dạy và hướng dẫn', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí).'),
-                ('Thời gian khai giảng', '16/07/2026.'), ('Địa điểm', 'Đà Nẵng.'), ('Đối tượng', 'Học viên đã tốt nghiệp HLV Yoga 200H nền tảng.'),
+                ('Thời gian khai giảng', 'K01: 16/07/2026 · K02: tháng 01/2027.'), ('Lịch học K02', 'Lý thuyết online buổi tối, thực hành ngày Chủ nhật.'), ('Học phí K02', 'Chỉ từ 14 triệu đồng/học viên · tối đa 7 học viên.'), ('Địa điểm', 'Đà Nẵng.'), ('Đối tượng', 'Học viên đã tốt nghiệp HLV Yoga 200H nền tảng.'),
                 ('Định hướng chứng nhận', 'Chương trình gắn với hệ thống đào tạo Yoga Alliance 100H; phạm vi và loại chứng nhận cụ thể thực hiện theo hồ sơ đăng ký và quy định của đơn vị cấp chứng nhận.')]
 YT_CON_DUONG = ['Đào tạo Yoga trị liệu không nên được hiểu đơn giản là học thêm một số kỹ thuật để có thể gọi mình là chuyên gia trị liệu.',
                 'Giá trị thực sự nằm ở quá trình học tập nghiêm túc, hiểu biết cơ thể, khả năng quan sát, tư duy phản biện và trách nhiệm đối với sức khỏe của người được hướng dẫn.',
@@ -4317,7 +4317,7 @@ yoga_tri_lieu = f"""
     <h1>{YT_CT}</h1>
     <p class="yt-dau__phu">Tích hợp Y học cổ truyền và Y học tự nhiên</p>
     <p class="mo">{YT_DAN[0]}</p>
-    <ul class="yt-the">{''.join(f'<li><small>{a}</small><b>{b}</b></li>' for a, b in [('Khai giảng K1', '16/07/2026'), ('Địa điểm', 'Đà Nẵng'), ('Thời lượng', '100 giờ'), ('Dành cho', 'HLV Yoga 200H')])}</ul>
+    <ul class="yt-the">{''.join(f'<li><small>{a}</small><b>{b}</b></li>' for a, b in [('Khai giảng K02', 'Tháng 01/2027'), ('Địa điểm', 'Đà Nẵng'), ('Thời lượng', '100 giờ'), ('Dành cho', 'HLV Yoga 200H')])}</ul>
     <div class="nhom-nut"><a class="nut" href="hv-dang-ky.html#dang-ky">Đăng ký quan tâm khóa tiếp theo</a><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div>
   </div>
   <picture class="yt-dau__anh"><source type="image/webp" srcset="assets/img/hoc-vien/yoga-tri-lieu-100h-poster.webp"><img src="assets/img/hoc-vien/yoga-tri-lieu-100h-poster.jpg" alt="Poster chương trình đào tạo Huấn luyện viên Yoga trị liệu quốc tế, tích hợp Y học cổ truyền và Y học tự nhiên: Thầy Nhơn giảng dạy và hướng dẫn, khai giảng 16/07/2026 tại Đà Nẵng, dành cho các bạn đã tốt nghiệp HLV Yoga 200H, kèm hình lớp học" width="1199" height="1312" fetchpriority="high"></picture>
