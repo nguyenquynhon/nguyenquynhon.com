@@ -37,7 +37,7 @@ GPHN = '802/QNG-GPHN'  # Thầy chốt 10/12/2026 ghi 802/QNG-GPHN trên toàn w
 # Mọi nơi (Trang doanh nghiệp Google, Facebook, web) phải ghi CÙNG tên, địa chỉ, số điện thoại (NAP).
 # Thầy gửi link thì điền vào đây rồi chạy build.py: link tự vào dữ liệu cấu trúc (sameAs/hasMap), bản đồ đặt lịch và chân trang.
 TEN_GBP = 'Thầy Nhơn Trị Liệu'      # tên đang hiện trên Trang doanh nghiệp Google (ảnh Thầy gửi 19/12/2026)
-LINK_GOOGLE_MAPS = ''               # link "Chia sẻ" của Trang doanh nghiệp trên Google Maps (https://maps.app.goo.gl/...)
+LINK_GOOGLE_MAPS = 'https://maps.app.goo.gl/vi99T5A6BSpu5reK9'  # Thầy gửi 19/12/2026;             # link "Chia sẻ" của Trang doanh nghiệp trên Google Maps (https://maps.app.goo.gl/...)
 LINK_FACEBOOK = 'https://www.facebook.com/share/1GGtxyKJxS/'  # trang Facebook của Thầy (Thầy gửi 19/12/2026, link chia sẻ)
 LINK_TIKTOK = 'https://www.tiktok.com/@thaynhonduongsinh'      # kênh TikTok (Thầy gửi 19/12/2026)
 LIEN_KET_KHAC = []                  # YouTube, TikTok... nếu có
