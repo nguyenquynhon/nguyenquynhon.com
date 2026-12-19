@@ -4310,3 +4310,42 @@ body.ivory .pp-tang__nhan--tam-linh{color:#5B4A7A}
 /* Trang một bài Cộng đồng: chừa chỗ cho dòng breadcrumb (19/12/2026), .muc trên điện thoại từng đè mất khoảng trống */
 .muc.cd-bai{padding-top:130px}
 @media (max-width:640px){.muc.cd-bai{padding-top:112px}}
+
+/* ===== KIỂU "NHẬT KÝ NGUYỆN" (Thầy 19/12/2026): nền giấy sáng, tiêu đề Playfair xanh đậm, dòng phụ đỏ son,
+   lời nguyện chữ đỏ căn giữa, hoa văn chim Lạc, chữ thân căn đều. Bật trong cong-dong.js (nhatKyNguyen). ===== */
+body.ndn-trang{background:#FBF6EC}
+body.ndn-trang .dau{background:rgba(14,26,20,.94)}
+body.ndn-trang .vet ol{color:rgba(31,70,54,.6)}
+body.ndn-trang .vet [aria-current]{color:#1F4636}
+.cd-bai .ndn{max-width:720px;margin:0 auto;color:#1F4636}
+.cd-bai .ndn .nho a{color:#A8372B!important}
+.ndn__hinh{margin:8px 0 28px}
+.ndn__hinh img{display:block;width:100%;height:auto;border-radius:22px}
+.ndn__hinh a+a img{margin-top:12px}
+.ndn__nho,.ndn__phu{font:600 clamp(15px,1.8vw,18px)/1.55 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:#A8372B;text-align:center;margin:0 0 10px}
+.ndn__tieu{font:700 clamp(32px,6vw,52px)/1.15 "Playfair DNT",var(--serif);color:#1F4636;text-align:center;margin:0 0 12px;letter-spacing:0}
+.ndn__phu{margin-bottom:34px}
+.cd-bai .ndn p{font:400 clamp(17px,2vw,19px)/1.85 var(--sans);color:#1F4636;text-align:justify;hyphens:auto;margin:0 0 20px}
+.cd-bai .ndn p b{color:#1F4636}
+.cd-bai .ndn p.ndn__nho,.cd-bai .ndn p.ndn__phu{text-align:center}
+.cd-bai .ndn p.ndn__trich,.cd-bai .ndn p.ndn__nguyen,.cd-bai .ndn p.ndn__ky{font-family:"Playfair DNT",var(--serif);font-weight:600;color:#A8372B;text-align:center;hyphens:manual}
+.cd-bai .ndn p.ndn__trich{font-size:clamp(23px,3.4vw,30px);line-height:1.35;margin:38px 0}
+.cd-bai .ndn p.ndn__nguyen{font-size:clamp(19px,2.4vw,22px);line-height:1.6;margin:34px 0}
+.cd-bai .ndn p.ndn__chim{text-align:center;margin:40px 0 14px}
+.ndn__chim img{width:min(260px,70%);height:auto}
+.cd-bai .ndn p.ndn__ky{font-size:clamp(24px,3.4vw,30px);line-height:1.3;margin:0 0 40px}
+.ndn__tiep{border-top:1px solid rgba(31,70,54,.15);padding-top:22px;margin-top:10px;display:grid;gap:18px}
+.ndn__tiep a{text-decoration:none;display:block}
+.ndn__tiep small{display:block;font:400 16px/1.4 var(--sans);color:rgba(31,70,54,.7)}
+.ndn__tiep b{display:block;font:700 clamp(20px,2.6vw,24px)/1.35 var(--sans);color:#A8372B}
+.ndn__tiep .ndn__truoc span{font:500 16px/1.4 var(--sans);color:#1F4636}
+.cd-bai .ndn p.nho{font:500 13px/1.6 var(--sans);letter-spacing:.28em;text-transform:uppercase;text-align:left;margin:0 0 18px}
+.cd-bai .ndn .ndn__chim img{border:0;border-radius:0;box-shadow:none;background:none;padding:0}
+body.ndn-trang .tt-nut{color:#1F4636}
+body.ndn-trang .tt-nut__dan,body.ndn-trang .tt-nut__ghi{color:rgba(31,70,54,.75)}
+body.ndn-trang .tt-nut__o{color:#1F4636;border-color:rgba(168,55,43,.35);background:#fff}
+body.ndn-trang .tt-nut__o *{color:inherit}
+body.ndn-trang .tt-nut__bt{color:#A8372B}
+.cd-bai .ndn p.ndn__nho,.cd-bai .ndn p.ndn__phu{font:600 clamp(15px,1.8vw,18px)/1.55 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:#A8372B;text-align:center;margin:0 0 10px}
+.cd-bai .ndn p.ndn__phu{margin-bottom:34px}
+.cd-bai .ndn .ndn__chim img{display:block;margin:0 auto;width:min(300px,78%)}
