@@ -4306,3 +4306,7 @@ body.ivory .pp-tang__nhan--tam-linh{color:#5B4A7A}
 .chan2 .mxh{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .mxh__nut{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(225,182,91,.45);color:var(--vang,#E1B65B);transition:background .2s,color .2s}
 .mxh__nut:hover,.mxh__nut:focus-visible{background:var(--vang,#E1B65B);color:#0F3D1F}
+
+/* Trang một bài Cộng đồng: chừa chỗ cho dòng breadcrumb (19/12/2026), .muc trên điện thoại từng đè mất khoảng trống */
+.muc.cd-bai{padding-top:130px}
+@media (max-width:640px){.muc.cd-bai{padding-top:112px}}
