@@ -1771,7 +1771,7 @@ SP_DUONG_MIA = sp_gon('duong-mia', '', '''<figure class="sp-bai__anh"><picture>
     <p>Trong văn hóa ẩm thực phương Đông, mía và gừng là những nguyên liệu quen thuộc. Khi kết hợp cùng các thành phần thảo dược, chúng tạo nên một sản phẩm có hương vị riêng, gợi nhớ cách chế biến thực phẩm truyền thống.</p>
     <p>Tại Đức Nghiêm Trí, chúng tôi quan tâm không chỉ đến thành phần của một sản phẩm mà còn đến nguồn gốc, cách chế biến, chất lượng và sự phù hợp với người sử dụng.</p>''' + _sp_toan([x for x in DM_PHAN if not x[0].startswith('4.')]),
     '<p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Hiểu mình · Biết chăm sóc · Sống tỉnh thức.</span></p>')
-dang('Sức khỏe', '2026-12-08', 'Đường mía thảo dược dưỡng sinh Nhà Trúc', 'Vị ngọt tự nhiên theo hướng thực dưỡng truyền thống. 185.000 đ/kg.', 'sk-duong-sinh.html#duong-mia', 'duong-mia-thao-duoc-800.webp', 'duong-mia-thao-duoc.jpg')
+dang('Sức khỏe', '2026-12-08', 'Đường mía thảo dược dưỡng sinh Nhà Trúc', 'Vị ngọt tự nhiên theo hướng thực dưỡng truyền thống. 185.000 đ/kg.', 'sk-san-pham.html#duong-mia', 'duong-mia-thao-duoc-800.webp', 'duong-mia-thao-duoc.jpg')
 
 
 # Siro Atiso đỏ dưỡng sinh Nhà Trúc: bài + poster Thầy gửi 11/12/2026 (nguyên văn, chỉ sắp trình bày).
@@ -1837,7 +1837,7 @@ SP_ATISO = sp_gon('atiso-do', 'sp-bai--doc', '''<figure class="sp-bai__anh"><pic
     <p>Qua quá trình chế biến tỉ mỉ, những nguyên liệu mộc mạc được kết hợp để tạo nên một sản phẩm siro có màu đỏ ruby tự nhiên, vị chua thanh đặc trưng của Atiso đỏ, hòa quyện cùng vị ngọt dịu của đường mía.</p>
     <p>Đây không đơn thuần là một thức uống giải khát, mà còn là một lựa chọn nhỏ trong lối sống hướng đến thực phẩm tự nhiên và sự chăm sóc sức khỏe có ý thức.</p>''' + _sp_toan([x for x in AT_PHAN if not x[0].startswith('5.')]),
     '<p class="sp-bai__ky"><b>ĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT</b><span>Sản phẩm dưỡng sinh trong hệ sinh thái Đức Nghiêm Trí.</span></p>')
-dang('Sức khỏe', '2026-12-11', 'Siro Atiso đỏ dưỡng sinh Nhà Trúc', 'Siro thủ công vị chua thanh, màu đỏ ruby tự nhiên. 550.000 đ/hũ 500 g.', 'sk-duong-sinh.html#atiso-do', 'siro-atiso-do-600.webp', 'siro-atiso-do.jpg')
+dang('Sức khỏe', '2026-12-11', 'Siro Atiso đỏ dưỡng sinh Nhà Trúc', 'Siro thủ công vị chua thanh, màu đỏ ruby tự nhiên. 550.000 đ/hũ 500 g.', 'sk-san-pham.html#atiso-do', 'siro-atiso-do-600.webp', 'siro-atiso-do.jpg')
 
 
 # Thanh lọc toàn diện: bài + poster Thầy gửi 11/12/2026 (nguyên văn, chỉ sắp trình bày). Poster có ảnh Thầy, Thầy tự gửi.
@@ -4203,7 +4203,10 @@ sk_duong_sinh = f'''
 '''
 sk_san_pham = f'''
 {chuong_dau('·', 'Sức khỏe', 'Thảo dược và sản phẩm', 'Từ thảo dược quen thuộc', 'dùng trong chăm sóc hằng ngày, không phải thuốc chữa bệnh.')}
+{sk_muc([('ruou-xoa-bop', 'Rượu xoa bóp'), ('duong-mia', 'Đường mía'), ('atiso-do', 'Siro Atiso đỏ')])}
 {sk_sp(SP_RUOU, '01')}
+{sk_sp(SP_DUONG_MIA, '02')}
+{sk_sp(SP_ATISO, '03')}
 {SK_AN_TOAN}
 '''
 sk_thu_vien = f'''
@@ -4222,7 +4225,7 @@ sk_thai_doc = f'''
 '''
 SK_SP_DS = f'''<section class="muc" id="san-pham"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan"><p class="so-muc"><b>·</b><i></i>Sản phẩm dưỡng sinh</p><h2>Từ thảo dược quen thuộc</h2><p class="mo">Sản phẩm dùng trong chăm sóc hằng ngày, không phải thuốc chữa bệnh. Xin hỏi trực tiếp về thành phần và cách dùng.</p></div>
-  <div class="hien-dan"><ul class="ds">{''.join(f'<li><a href="sk-san-pham.html#ruou-xoa-bop">{t} · xem chi tiết ↓</a></li>' if t.startswith('Cốt Lạc') else f'<li><a href="sk-duong-sinh.html#duong-mia">{t} · xem chi tiết ↓</a></li>' if t.startswith('Đường mía') else f'<li><a href="sk-duong-sinh.html#atiso-do">{t} · xem chi tiết ↓</a></li>' if t.startswith('Siro Atiso') else f'<li>{t}</li>' for t in SAN_PHAM)}</ul><div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div></div>
+  <div class="hien-dan"><ul class="ds">{''.join(f'<li><a href="sk-san-pham.html#ruou-xoa-bop">{t} · xem chi tiết ↓</a></li>' if t.startswith('Cốt Lạc') else f'<li><a href="sk-san-pham.html#duong-mia">{t} · xem chi tiết ↓</a></li>' if t.startswith('Đường mía') else f'<li><a href="sk-san-pham.html#atiso-do">{t} · xem chi tiết ↓</a></li>' if t.startswith('Siro Atiso') else f'<li>{t}</li>' for t in SAN_PHAM)}</ul><div class="nhom-nut"><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div></div>
 </div>
 </section>
 '''
@@ -7443,7 +7446,7 @@ TIEU_DE_V2 = {
     'phap-lanh/tim.html': 'Hôm nay bạn cần gì? · Thực hành · Đức Nghiêm Trí',
     'pl-phap.html': '108 Pháp lành · Chín nhóm thực hành · Đức Nghiêm Trí',
     'phap-lanh/lo-trinh.html': 'Bản đồ thực hành · Đức Nghiêm Trí',
-    'sk-san-pham.html': 'Thảo dược và sản phẩm · Rượu xoa bóp Cốt Lạc · Đức Nghiêm Trí',
+    'sk-san-pham.html': 'Sản phẩm dưỡng sinh · Rượu xoa bóp, Đường mía, Siro Atiso đỏ',
     'tinh-thuc/thu-vien.html': 'Thư viện · Bài đọc hiểu mình và tự chăm sóc · Đức Nghiêm Trí',
     'hv-sach.html': 'Tài liệu học tập · Học viện · Đức Nghiêm Trí',
     'hv-dang-ky.html': 'Đăng ký khóa học · Học viện · Đức Nghiêm Trí',
@@ -9667,7 +9670,7 @@ PAGES = [
     ('y-dao.html', 'Sức khỏe · Thư viện, Nhân Y Đạo, chăm sóc trực tiếp và đặt lịch · Đức Nghiêm Trí', 'Sức khỏe: thư viện bài đọc, triết lý Nhân Y Đạo, chăm sóc trực tiếp bằng xoa bóp bấm huyệt và Yoga trị liệu, đặt lịch qua Zalo.', y_dao, ''),
     ('sk-cham-soc.html', 'Chăm sóc · Đả thông kinh lạc, xoa bóp bấm huyệt · Đức Nghiêm Trí', 'Chăm sóc trực tiếp tại Quảng Ngãi: đả thông kinh lạc, xoa bóp bấm huyệt theo Y học cổ truyền.', sk_cham_soc, ''),
     ('sk-duong-sinh.html', 'Dưỡng sinh · Đường mía, Hà thủ ô, Siro Atiso đỏ · Đức Nghiêm Trí', 'Dưỡng sinh: đường mía thảo dược, Hà thủ ô, Siro Atiso đỏ dưỡng sinh Nhà Trúc.', sk_duong_sinh, ''),
-    ('sk-san-pham.html', 'Sản phẩm · Rượu xoa bóp Cốt Lạc Dưỡng Sinh · Đức Nghiêm Trí', 'Cốt Lạc Dưỡng Sinh, rượu xoa bóp thảo dược dùng ngoài da, kết hợp thao tác xoa bóp.', sk_san_pham, ''),
+    ('sk-san-pham.html', 'Sản phẩm dưỡng sinh · Rượu xoa bóp, Đường mía, Siro Atiso đỏ · Đức Nghiêm Trí', 'Rượu xoa bóp Cốt Lạc, Đường mía thảo dược dưỡng sinh và Siro Atiso đỏ dưỡng sinh Nhà Trúc.', sk_san_pham, ''),
     ('sk-thu-vien.html', 'Thư viện bài thuốc · Đức Nghiêm Trí', 'Thư viện bài thuốc Y học cổ truyền để tham khảo.', sk_thu_vien, ''),
     ('sk-thai-doc.html', 'Thải độc · Thanh lọc cơ thể · Đức Nghiêm Trí', 'Hai gói thanh lọc: Thanh lọc toàn diện 7–30 ngày (chuyên sâu) và Thanh lọc Gan – Đường ruột 1–14 ngày (linh hoạt, không cần nghỉ làm).', sk_thai_doc, ''),
     ('nyd-gt.html', 'Nhân Y Đạo · Y thuật, y đức và tu dưỡng · Đức Nghiêm Trí', 'Nhân Y Đạo: lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành. Tri thức Y học cổ truyền, thực hành chăm sóc an toàn, y đức và tu dưỡng.', nyd_gt, ''),
