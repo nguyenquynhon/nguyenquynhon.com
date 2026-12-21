@@ -4396,3 +4396,14 @@ body.ndn-trang .tt-nut__bt{color:#A8372B}
 .cn-loi li{padding:10px 18px;border-radius:999px;border:1px solid rgba(225,182,91,.4);color:var(--chu);font-size:15px}
 @media(min-width:760px){.cn-viec{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1100px){.cn-viec{grid-template-columns:repeat(3,1fr)}}
+/* Bìa trang chủ · ảnh Thầy (21/12/2026): máy tính ảnh ngang phủ cả bìa, chữ bên trái; điện thoại ảnh dọc trên, chữ dưới */
+.cn-bia--anh .nt-bia__nen,.cn-bia--anh .nt-bia__doc{display:none}
+@media(min-width:900px){
+  .cn-bia--anh .nt-bia__tranh{inset:0;right:0;width:100%;max-width:none;aspect-ratio:auto;-webkit-mask-image:none;mask-image:none}
+  .cn-bia--anh .nt-bia__mo{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+  .cn-bia--anh .nt-bia__mo img{object-position:72% 30%}
+  .cn-bia--anh .nt-bia__tranh::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,16,.86) 0,rgba(10,22,16,.62) 32%,rgba(10,22,16,.12) 58%,rgba(10,22,16,0) 70%)}
+  .cn-bia--anh .nt-bia__chu{max-width:min(48vw,620px);margin-left:max(24px,calc((100vw - 1200px)/2))}}
+@media(max-width:899px){
+  .cn-bia--anh .nt-bia__mo{-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
+  .cn-bia--anh .nt-bia__chu{margin-top:-5%}}
