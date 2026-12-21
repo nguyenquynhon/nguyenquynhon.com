@@ -9813,7 +9813,7 @@ def _cn_bai(k):
 
 
 # ---- Trang chủ 9 khối (Đặc tả bản 3 + khối Điều tôi theo đuổi) ----
-CN_ANH_BIA = ''  # Thầy sẽ gửi chân dung áo thường ngày: chép ảnh vào assets/img/, ghi tên (không đuôi) vào đây. Trống thì dùng tranh rừng trúc.
+CN_ANH_BIA = 'thay-nhon-bia'  # Thầy gửi 21/12/2026: -dt (dọc, điện thoại) + -mt (ngang, máy tính) trong assets/img/; gốc ở anh-goc/bia/thay-nhon/. Trống thì dùng tranh rừng trúc.
 CN_CAN = [('dau', 'Mỏi vai gáy, đau lưng sau những giờ ngồi làm việc', 'Chăm sóc bằng đôi tay theo Y học cổ truyền, và chỉ bạn bài tập tự làm.', 'pe/dau-vai-gay-gian-co-nhe.html'),
           ('ngu', 'Ngủ không sâu, sáng dậy vẫn mệt', 'Hơi thở chậm, nếp sinh hoạt và thói quen trước giờ ngủ.', 'pe/ha-nhip-truoc-khi-ngu.html'),
           ('tam', 'Căng thẳng, lo âu, đầu óc không lúc nào nghỉ', 'Thực hành tĩnh tâm, quan sát cảm xúc, cho tâm một chỗ để nghỉ.', 'pe/dieu-hoa-cang-thang-3-phut.html'),
@@ -9837,14 +9837,21 @@ CN_VONG = [('Thân', 'Chăm bằng Y học cổ truyền, Yoga, kinh nghiệm d�
 
 def _cn_anh_bia():
     if CN_ANH_BIA:
-        return f'<img src="assets/img/{CN_ANH_BIA}.jpg" alt="Nguyễn Quý Nhơn" width="960" height="1200" fetchpriority="high" decoding="async">'
+        a = f'assets/img/{CN_ANH_BIA}'
+        return (f'<picture>'
+                f'<source media="(min-width:900px)" type="image/webp" srcset="{a}-mt-1280.webp 1280w, {a}-mt-1912.webp 1912w" sizes="100vw">'
+                f'<source media="(min-width:900px)" srcset="{a}-mt-1280.jpg 1280w, {a}-mt-1912.jpg 1912w" sizes="100vw">'
+                f'<source type="image/webp" srcset="{a}-dt-640.webp 640w, {a}-dt-1080.webp 1080w" sizes="100vw">'
+                f'<img src="{a}-dt-1080.jpg" srcset="{a}-dt-640.jpg 640w, {a}-dt-1080.jpg 1080w" sizes="100vw" '
+                f'alt="Nguyễn Quý Nhơn trong áo blouse trắng, khoanh tay mỉm cười, phía sau là núi rừng trong sương sớm" '
+                f'width="1080" height="1350" fetchpriority="high" decoding="async"></picture>')
     return ('<picture><source type="image/webp" srcset="assets/img/rung-tre-sang-640.webp 640w, assets/img/rung-tre-sang-960.webp 960w, assets/img/rung-tre-sang-1200.webp 1200w" sizes="(min-width:900px) 80svh, 100vw">'
             '<img src="assets/img/rung-tre-sang-960.jpg" alt="Rừng trúc trong sương sớm, nắng xuyên qua tán lá, lối đất dẫn vào sâu" width="960" height="1200" fetchpriority="high" decoding="async"></picture>')
 
 
 home = f"""
 <div class="nt cn">
-<section class="nt-bia cn-bia" aria-labelledby="nt-tieu-de">
+<section class="nt-bia cn-bia{" cn-bia--anh" if CN_ANH_BIA else ""}" aria-labelledby="nt-tieu-de">
   <div class="nt-bia__nen" aria-hidden="true"></div>
   <div class="nt-bia__tranh"><div class="nt-bia__mo">{_cn_anh_bia()}</div></div>
   <div class="nt-bia__doc" aria-hidden="true"><i></i><b><span>德</span><span>嚴</span><span>智</span></b><small>Đức Nghiêm Trí</small><i></i></div>
