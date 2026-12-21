@@ -42,7 +42,7 @@
       h('span', { class: 'cd-the__chu' },
         h('span', { class: 'cd-the__meta' }, h('span', { class: 'nhan' }, b.loai), b.ngay ? ngayVN(b.ngay) : '', b.dia_diem ? ' · ' + b.dia_diem : ''),
         h('b', {}, b.tieu_de), b.tom_tat ? h('span', { class: 'cd-the__tom' }, b.tom_tat) : '', h('span', { class: 'kham-pha' }, 'Xem →')));
-    let tatCa = [], homNay = '', loc = '', soHien = 9;
+    let tatCa = [], homNay = '', loc = '', soHien = +(oNK && oNK.dataset.so) || 9;
 
     function veNhatKy() {
       if (!oNK) return;
@@ -70,7 +70,7 @@
             h('b', {}, b.tieu_de), b.tom_tat ? h('span', { class: 'cd-the__tom' }, b.tom_tat) : ''),
           h('span', { class: 'nut' + (b.dang_ky ? '' : ' vien') }, b.dang_ky ? 'Đăng ký tham gia' : 'Xem chi tiết'));
       }) : [h('p', { class: 'cd-trong' }, 'Chưa có lịch hoạt động mới. ',
-        h('a', { href: `${goc}dang-ky/` }, 'Đăng ký thành viên'), ' để được báo khi có lịch.')]));
+        h('a', { href: 'https://zalo.me/0915472315', target: '_blank', rel: 'noopener' }, 'Nhắn Zalo 0915.472.315'), ' để được báo khi có lịch.')]));
       veNhatKy();
       if (oTB3) {
         const tb3 = tatCa.filter(b => !b.ghim && !sapToi(b, homNay) && b.loai === TAM_BAO);
@@ -82,7 +82,7 @@
 
     document.querySelectorAll('.chip-loc').forEach(n => n.addEventListener('click', () => {
       document.querySelectorAll('.chip-loc').forEach(x => x.setAttribute('aria-pressed', x === n ? 'true' : 'false'));
-      loc = n.dataset.loai; soHien = 9; veNhatKy();
+      loc = n.dataset.loai; soHien = +(oNK && oNK.dataset.so) || 9; veNhatKy();
     }));
     if (nutThem) nutThem.addEventListener('click', () => { soHien += 9; veNhatKy(); });
   }
