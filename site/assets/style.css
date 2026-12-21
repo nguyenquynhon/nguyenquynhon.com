@@ -4407,3 +4407,22 @@ body.ndn-trang .tt-nut__bt{color:#A8372B}
 @media(max-width:899px){
   .cn-bia--anh .nt-bia__mo{-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
   .cn-bia--anh .nt-bia__chu{margin-top:-5%}}
+/* Điện thoại (Thầy 22/12/2026): chữ đặt lên ảnh bìa, ảnh phủ cả màn */
+@media(max-width:899px){
+  .cn-bia--anh{display:flex;flex-direction:column;justify-content:flex-end;min-height:100svh;padding:0 0 64px}
+  .cn-bia--anh .nt-bia__tranh{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+  .cn-bia--anh .nt-bia__mo{height:100%;-webkit-mask-image:none;mask-image:none}
+  .cn-bia--anh .nt-bia__mo img{object-position:72% 0}
+  .cn-bia--anh .nt-bia__tranh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,16,0) 30%,rgba(10,22,16,.55) 48%,rgba(10,22,16,.9) 66%,#0E1A14 100%)}
+  .cn-bia--anh .nt-bia__chu{margin-top:0}}
+@media(max-width:899px){
+  .cn-bia--anh .nt-bia__tranh{bottom:auto;height:78svh}
+  .cn-bia--anh .nt-bia__mo img{object-position:70% 8%}
+  .cn-bia--anh .nt-bia__tranh::after{background:linear-gradient(180deg,rgba(10,22,16,0) 46%,rgba(10,22,16,.6) 64%,rgba(10,22,16,.92) 84%,#0E1A14 100%)}
+  .cn-bia--anh{padding-bottom:56px}
+  .cn-bia--anh .cn-bia__nho{font-size:11px;letter-spacing:.18em}
+  .cn-bia--anh .cn-bia__ten{font-size:38px}
+  .cn-bia--anh .nt-bia__phu{margin-top:6px;font-size:12px}
+  .cn-bia--anh .nt-bia__dan{margin-top:14px;font-size:16.5px}
+  .cn-bia--anh .cn-bia__uy-tin{font-size:12.5px;margin-top:8px}
+  .cn-bia--anh .nt-hero__nut{margin-top:14px}}
