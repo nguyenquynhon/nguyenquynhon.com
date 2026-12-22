@@ -52,10 +52,13 @@
   const dtHopLe = (v) => /^(0\d{9}|(\+?84)\d{9})$/.test(soDT(v));
 
   const kiemBuoc = (n) => {
+    if (n === 1 && !f.querySelector('[name="nhu_cau"]:checked')) {
+      return baoLoi('Xin chọn ít nhất một nhu cầu. Chưa rõ thì chọn “Chưa rõ, cần tư vấn”.', f.querySelector('[name="nhu_cau"]')), false;
+    }
     if (n === 2) {  // bước 2 có họ tên + điện thoại (17/12/2026: 3 bước)
       const ten = f.elements.ho_ten, dt = f.elements.dien_thoai;
       if (!ten.value.trim()) return baoLoi('Xin ghi họ và tên.', ten), false;
-      if (!dt.value.trim()) return baoLoi('Xin ghi số điện thoại để Quý Nhơn nhắn lại.', dt), false;
+      if (!dt.value.trim()) return baoLoi('Xin ghi số điện thoại để tôi nhắn lại.', dt), false;
       if (!dtHopLe(dt.value)) return baoLoi('Số điện thoại chưa đúng. Ví dụ: 0915 472 315.', dt), false;
     }
     return true;
@@ -65,7 +68,7 @@
   lui.addEventListener('click', () => den(nay - 1));
   moc.forEach((m) => m.addEventListener('click', () => {
     const i = +m.dataset.dlMoc;
-    if (i <= xaNhat || (i === nay + 1 && kiemBuoc(nay))) { if (i > 2 && !kiemBuoc(2)) return den(2); den(i); }
+    if (i <= xaNhat || (i === nay + 1 && kiemBuoc(nay))) { if (i > 1 && !kiemBuoc(1)) return; if (i > 2 && !kiemBuoc(2)) return den(2); den(i); }
   }));
   /* Enter trong ô nhập = Tiếp tục (không gửi form giữa chừng) */
   f.addEventListener('keydown', (e) => {
@@ -146,15 +149,16 @@
   const huongDan = (daChep) => {
     const zalo = `<a class="nut dl-gui dl-gui--nho" href="${CH.zalo}" target="_blank" rel="noopener"><span class="dl-zalo" aria-hidden="true">Zalo</span>Mở Zalo ${CH.so_hien_thi}</a>`;
     sau.innerHTML = `
-      <p class="dl-sau__dau">${daChep ? 'Nội dung đã được chép.' : 'Máy chưa cho chép tự động.'} Còn một bước nữa:</p>
+      <p class="dl-sau__dau">${daChep ? 'Nội dung đã được chép.' : 'Máy chưa cho chép tự động.'} </p>
+      <p class="dl-sau__dan"><b>Đăng ký chưa được gửi.</b> Bạn cần <b>dán vào Zalo rồi bấm Gửi</b>.</p>
       <ol class="dl-sau__ds">
-        <li>Zalo đang mở ở thẻ mới hoặc ứng dụng Zalo (không thấy thì bấm nút Mở Zalo bên dưới). Vào khung chat với Quý Nhơn (${CH.so_hien_thi}).</li>
+        <li>Zalo đang mở ở thẻ mới hoặc ứng dụng Zalo (không thấy thì bấm nút Mở Zalo bên dưới). Vào khung chat với tôi (${CH.so_hien_thi}).</li>
         <li>${daChep ? '<b>Dán</b> nội dung: nhấn giữ vào ô nhập tin (điện thoại) hoặc bấm Ctrl + V (máy tính).' : 'Chép nội dung trong khung bên dưới (nhấn giữ → Chọn tất cả → Sao chép), rồi dán vào Zalo.'}</li>
         <li>Bấm <b>Gửi</b> trong Zalo.</li>
       </ol>
       ${daChep ? '' : `<textarea class="dl-sau__chep" readonly rows="8">${noiDung().replace(/</g, '&lt;')}</textarea>`}
       <div class="dl-sau__nut">${zalo}<button type="button" class="nut vien" data-dl-chep-lai>Chép lại nội dung</button></div>
-      <p class="dl-sau__luu">Lịch hẹn <b>chưa được xác nhận</b> cho tới khi Quý Nhơn nhắn lại qua Zalo. Nếu Zalo không mở, bạn có thể tìm số ${CH.so_hien_thi} trong Zalo và gửi nội dung trên.</p>`;
+      <p class="dl-sau__luu">Lịch hẹn <b>chưa được xác nhận</b> cho tới khi tôi nhắn lại qua Zalo. Nếu Zalo không mở, bạn có thể tìm số ${CH.so_hien_thi} trong Zalo và gửi nội dung trên.</p>`;
     sau.hidden = false;
     sau.focus({ preventScroll: true });
     sau.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -166,6 +170,7 @@
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     if (nay !== TONG) { if (kiemBuoc(nay)) den(nay + 1); return; }
+    if (!f.querySelector('[name="nhu_cau"]:checked')) { den(1); kiemBuoc(1); return; }
     if (!kiemBuoc(2)) return den(2);
     const dy = f.elements.dong_y;
     if (!dy.checked) return baoLoi('Xin đánh dấu ô đồng ý trước khi gửi.', dy);

@@ -73,8 +73,22 @@
   }
 
   // ---------- Danh sách bài ----------
+  // Đơn đăng ký học gửi từ trang Công việc → Đăng ký học
+  function taiHoc() {
+    const o = $('[data-qt-hoc]');
+    goi('hoc').then(({ dk }) => {
+      const moi = dk.filter(x => !x.da_lien_he).length;
+      o.hidden = false;
+      o.replaceChildren(h('h2', {}, `Đơn đăng ký học: ${moi} đơn mới`), dk.length ? h('ol', { class: 'qt__dk-ds' }, dk.map(x => h('li', {},
+        h('b', {}, x.ho_ten), ' · ', h('a', { href: 'https://zalo.me/' + x.dien_thoai.replace(/\D/g, '').replace(/^84/, '0'), target: '_blank', rel: 'noopener' }, x.dien_thoai),
+        ' · ', x.chuong_trinh, x.da_lien_he ? ' · Đã liên hệ ✓' : '', x.ghi_chu ? h('small', {}, x.ghi_chu) : '',
+        h('small', {}, new Date(x.luc).toLocaleString('vi-VN')),
+        h('button', { type: 'button', class: 'qt__xoa-dk', onclick: () => goi('hoc/' + x.id, { method: 'PUT', json: { da_lien_he: !x.da_lien_he } }).then(taiHoc) }, x.da_lien_he ? 'Đánh dấu chưa liên hệ' : 'Đánh dấu đã liên hệ'),
+        h('button', { type: 'button', class: 'qt__xoa-dk', onclick: () => { if (confirm(`Xóa đơn của ${x.ho_ten}?`)) goi('hoc/' + x.id, { method: 'DELETE' }).then(taiHoc); } }, 'Xóa đơn')))) : h('p', { class: 'mo' }, 'Chưa có đơn nào.'));
+    }).catch(() => { o.hidden = true; });
+  }
   function taiDS() {
-    hien('ds');
+    hien('ds'); taiHoc();
     oDS.replaceChildren(h('p', { class: 'mo' }, 'Đang tải…'));
     goi('bai').then(d => {
       if (!d.bai.length) return oDS.replaceChildren(h('p', { class: 'mo' }, 'Chưa có bài nào. Bấm "+ Bài mới" để đăng bài đầu tiên.'));

@@ -53,7 +53,7 @@
     }
 
     layHan(API + 'bai').then(r => r.json()).then(d => {
-      tatCa = d.bai || []; homNay = d.hom_nay;
+      tatCa = (d.bai || []).filter((b) => b.tieu_de !== 'Trang Cộng đồng đã mở'); /* bài mở đầu cũ, tên mục đã đổi 22/12/2026 */ homNay = d.hom_nay;
       const tb = tatCa.filter(b => b.ghim);
       if (oTB) oTB.replaceChildren(...(tb.length ? tb.map(b =>
         h('a', { class: 'cd-tb', href: linkBai(b) },
