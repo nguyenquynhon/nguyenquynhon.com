@@ -186,6 +186,31 @@ document.querySelectorAll('form[data-dang-ky]').forEach((f) => {
   });
 });
 
+/* Đăng ký học (22/12/2026): gửi thẳng về trang quản trị, không cần mở email */
+document.querySelectorAll('form[data-dang-ky-hoc]').forEach((f) => {
+  const bao = f.querySelector('.thong-bao'), nut = f.querySelector('[type=submit]');
+  const noi = (t, loi) => { bao.textContent = t; bao.classList.add('hien'); bao.classList.toggle('thong-bao--loi', !!loi); };
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    const du = Object.fromEntries(new FormData(f)); du.dong_y = f.elements.dong_y.checked;
+    nut.disabled = true; noi('Đang gửi…');
+    try {
+      const r = await fetch('/api/cong-dong/dang-ky-hoc', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(du) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.ok) throw new Error(d.loi || '');
+      const xong = document.createElement('div');
+      xong.className = 'dk-xong'; xong.tabIndex = -1; xong.setAttribute('role', 'status');
+      xong.innerHTML = `<b>Tôi đã nhận được đăng ký của bạn.</b>Tôi sẽ liên hệ lại qua số điện thoại bạn để lại. Muốn trao đổi sớm hơn, bạn nhắn Zalo cho tôi.
+        <div class="nhom-nut"><a class="nut" href="https://zalo.me/${CAI_DAT.zalo}" target="_blank" rel="noopener">Nhắn Zalo</a></div>`;
+      f.replaceChildren(xong); xong.focus({ preventScroll: true }); xong.scrollIntoView({ block: 'center' });
+    } catch (err) {
+      noi((err instanceof TypeError || !err.message ? 'Chưa gửi được, có thể do mạng.' : err.message) + ' Bạn thử lại, hoặc gọi, nhắn Zalo 0915.472.315.', true);
+      nut.disabled = false;
+    }
+  });
+});
+
 /* Năm ở chân trang */
 document.querySelectorAll('[data-nam]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 

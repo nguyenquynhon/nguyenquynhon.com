@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Đăng ký khóa học · Học viện · Thầy Nhơn</title>
+<title>Đăng ký khóa học · Thầy Nhơn</title>
 <meta name="description" content="Đăng ký chương trình học của Học viện Sức khỏe Tỉnh thức.">
 
 <link rel="canonical" href="https://nguyenquynhon.com/cong-viec/dang-ky-hoc/">
@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="Nguyễn Quý Nhơn · Thầy Nhơn">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://nguyenquynhon.com/cong-viec/dang-ky-hoc/">
-<meta property="og:title" content="Đăng ký khóa học · Học viện · Thầy Nhơn">
+<meta property="og:title" content="Đăng ký khóa học · Thầy Nhơn">
 <meta property="og:description" content="Đăng ký chương trình học của Học viện Sức khỏe Tỉnh thức.">
 <meta property="og:image" content="https://nguyenquynhon.com/assets/img/og-duc-nghiem-tri.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -46,26 +46,25 @@
   <div class="chuong__giua">
     <p class="so-muc"><b>·</b><i></i>Công việc · Đào tạo</p>
     <h1 class="chuong__ten" id="h1-trang">Đăng ký khóa học</h1>
-    <p class="chuong__phu">điền vài dòng, tôi sẽ liên hệ lại.</p>
+    <p class="chuong__phu">Điền vài dòng, tôi sẽ liên hệ lại.</p>
   </div>
   <span class="chuong__day" aria-hidden="true"></span>
 </section>
 <section class="muc dai-phu" id="dang-ky"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan">
-    <p class="so-muc"><b>04</b><i></i>Đăng ký</p><h2>Giữ chỗ cho bạn</h2>
+    <p class="so-muc"><b>·</b><i></i>Đăng ký</p><h2>Để lại số điện thoại, tôi gọi lại</h2>
     <p class="mo">Điền vài dòng, tôi sẽ liên hệ lại để trao đổi về chương trình phù hợp với thể trạng và thời gian của bạn.</p>
-    <figure class="anh-thay "><div class="anh-thay__khung"><img src="/assets/img/bia/nhan-y-dao.jpg" alt="Tranh Nhân Y Đạo: cối đá thuốc nam, dược liệu, sách Y học cổ truyền và hoa sen lúc bình minh" loading="lazy"></div><figcaption><small>Lớp thực hành</small><b>Nguyễn Quý Nhơn</b><span>Mỗi học viên được chỉnh tay, sửa tư thế trực tiếp</span></figcaption></figure>
   </div>
-  <form class="form the hien-dan" data-dang-ky="Đăng ký chương trình · nguyenquynhon.com">
-    <label>Họ và tên<input name="Họ tên" required autocomplete="name"></label>
-    <div class="hai">
-      <label>Số điện thoại / Zalo<input name="Điện thoại" type="tel" required autocomplete="tel"></label>
-      <label>Email (không bắt buộc)<input name="Email" type="email" autocomplete="email"></label>
-    </div>
-    <label>Chương trình quan tâm<select name="Chương trình" required><option value="">Chọn chương trình</option><option>Huấn luyện viên Yoga trị liệu 100 giờ</option><option>Kỹ thuật viên xoa bóp ấn huyệt tinh hoa thực chiến</option><option>Workshop Tự chăm sóc bệnh cơ xương khớp tại nhà</option><option>Workshop Sức khỏe Tự nhiên</option><option>Sức khỏe Tỉnh thức An cư cho Quý Tăng Ni</option><option>Sức khỏe Tự nhiên Đạo tràng cho cư sĩ</option><option>Hơi thở và Trị liệu</option><option>Chưa biết, cần tư vấn</option></select></label>
-    <label>Điều bạn mong muốn (không bắt buộc)<textarea name="Mong muốn" rows="4"></textarea></label>
-    <div class="nhom-nut" style="margin-top:4px"><button class="nut" type="submit">Gửi đăng ký</button><button class="nut vien" type="button" data-gui-zalo>Gửi qua Zalo</button></div>
+  <form class="form the hien-dan" data-dang-ky-hoc>
+    <label>Họ và tên<input name="ho_ten" required maxlength="80" autocomplete="name"></label>
+    <label>Số điện thoại / Zalo<input name="dien_thoai" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel"></label>
+    <label>Chương trình quan tâm<select name="chuong_trinh" required><option value="">Chọn chương trình</option><option>Huấn luyện viên Yoga trị liệu 100 giờ</option><option>Kỹ thuật viên xoa bóp ấn huyệt tinh hoa thực chiến</option><option>Workshop Tự chăm sóc bệnh cơ xương khớp tại nhà</option><option>Workshop Sức khỏe Tự nhiên</option><option>Sức khỏe Tỉnh thức An cư cho Quý Tăng Ni</option><option>Sức khỏe Tự nhiên Đạo tràng cho cư sĩ</option><option>Hơi thở và Trị liệu</option><option>Chưa biết, cần tư vấn</option></select></label>
+    <label>Lời nhắn (không bắt buộc)<textarea name="ghi_chu" rows="3" maxlength="300" placeholder="Xin không ghi bệnh lý ở đây"></textarea></label>
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+    <label class="dk__dong-y"><input type="checkbox" name="dong_y" required><span>Tôi đồng ý để Nguyễn Quý Nhơn lưu các thông tin trên và liên hệ lại với tôi. <a href="/quyen-rieng-tu/">Quyền riêng tư</a></span></label>
+    <button class="nut" type="submit">Gửi đăng ký</button>
     <p class="thong-bao" role="status"></p>
+    <p>Hoặc <a href="https://zalo.me/0915472315" target="_blank" rel="noopener">nhắn Zalo</a> · <a href="tel:0915472315">gọi 0915.472.315</a></p>
   </form>
 </div></section>
 <section class="muc" style="padding-top:0"><div class="khung tt-doc" style="text-align:center">

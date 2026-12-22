@@ -163,7 +163,7 @@ async function trangBai(req, env, url) {
     if (r.ok) bai = (await r.json()).bai;
   } catch (e) { bai = null; }
   if (!bai) return trang;
-  const tieuDe = `${bai.tieu_de} · Cộng đồng · Đức Nghiêm Trí`;
+  const tieuDe = `${bai.tieu_de} · Nhật ký đồng hành · Thầy Nhơn`;
   const moTa = (bai.tom_tat || bai.noi_dung || '').slice(0, 180);
   const dauUrl = `${url.origin}/cong-dong/bai?id=${id}`;
   let rw = new HTMLRewriter()

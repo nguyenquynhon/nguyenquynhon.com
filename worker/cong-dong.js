@@ -202,6 +202,9 @@ export class CongDong {
     this.sql.exec('CREATE TABLE IF NOT EXISTS anh (id TEXT PRIMARY KEY, kieu TEXT, du_lieu BLOB, luc TEXT)');
     this.sql.exec(`CREATE TABLE IF NOT EXISTS dk (id INTEGER PRIMARY KEY AUTOINCREMENT, bai_id INTEGER, ho_ten TEXT,
       dien_thoai TEXT, so_nguoi INTEGER, ghi_chu TEXT, luc TEXT)`);
+    // Đơn đăng ký học (22/12/2026), xem ở đầu thẻ Cộng đồng trong trang quản trị
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS dk_hoc (id INTEGER PRIMARY KEY AUTOINCREMENT, ho_ten TEXT, dien_thoai TEXT,
+      chuong_trinh TEXT, ghi_chu TEXT, da_lien_he INTEGER DEFAULT 0, luc TEXT)`);
     this.sql.exec('CREATE TABLE IF NOT EXISTS phien (token TEXT PRIMARY KEY, tk TEXT, het_han INTEGER, dau TEXT)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS gioi_han (khoa TEXT PRIMARY KEY, so INTEGER, tu INTEGER)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS cai_dat (k TEXT PRIMARY KEY, v TEXT)');
@@ -338,6 +341,19 @@ export class CongDong {
         return json({ ok: true });
       }
 
+      if (duong[0] === 'dang-ky-hoc' && m === 'POST') {
+        const d = await req.json().catch(() => ({}));
+        if (d.website) return json({ ok: true });
+        const ho_ten = chu(d.ho_ten, 80), dt = chu(d.dien_thoai, 20), ct = chu(d.chuong_trinh, 160);
+        if (!ho_ten || !/^(0|\+?84)\d{9}$/.test(dt.replace(/[\s.()-]/g, ''))) return loi('Xin ghi họ tên và số điện thoại đúng, ví dụ 0915 472 315.');
+        if (!ct) return loi('Xin chọn chương trình.');
+        if (d.dong_y !== true) return loi('Xin đánh dấu ô đồng ý.');
+        if (this.vuotGioiHan('dkh:' + ip, 10, 3600)) return loi('Bạn gửi nhiều quá, xin thử lại sau.', 429);
+        this.sql.exec('INSERT INTO dk_hoc (ho_ten, dien_thoai, chuong_trinh, ghi_chu, luc) VALUES (?,?,?,?,?)',
+          ho_ten, dt, ct, chu(d.ghi_chu, 300), new Date().toISOString());
+        return json({ ok: true });
+      }
+
       // ---------- Quản trị ----------
       if (duong[0] !== 'qt') return loi('Không có đường này.', 404);
       if (m !== 'GET' && req.headers.get('x-qt') !== '1') return loi('Yêu cầu không hợp lệ.', 403);
@@ -420,6 +436,18 @@ export class CongDong {
       }
       if (duong[1] === 'dang-ky' && duong[2] && m === 'DELETE') {
         this.sql.exec('DELETE FROM dk WHERE id=?', parseInt(duong[2], 10));
+        return json({ ok: true });
+      }
+      if (duong[1] === 'hoc' && !duong[2] && m === 'GET') {
+        return json({ dk: this.sql.exec('SELECT * FROM dk_hoc ORDER BY da_lien_he, id DESC').toArray() });
+      }
+      if (duong[1] === 'hoc' && duong[2] && m === 'PUT') {
+        const d = await req.json().catch(() => ({}));
+        this.sql.exec('UPDATE dk_hoc SET da_lien_he=? WHERE id=?', d.da_lien_he ? 1 : 0, parseInt(duong[2], 10));
+        return json({ ok: true });
+      }
+      if (duong[1] === 'hoc' && duong[2] && m === 'DELETE') {
+        this.sql.exec('DELETE FROM dk_hoc WHERE id=?', parseInt(duong[2], 10));
         return json({ ok: true });
       }
       return loi('Không có đường này.', 404);

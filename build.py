@@ -56,11 +56,12 @@ def ld_nhan_dien():
              'knowsAbout': ['Y học cổ truyền', 'Xoa bóp bấm huyệt', 'Yoga trị liệu', 'Dưỡng sinh', 'Hơi thở và thiền'],
              'telephone': '+84915472315', 'email': 'ducnghiemtri@gmail.com', 'address': DIA_CHI_SEO,
              'worksFor': {'@id': WEB + '/#co-so'}}
-    co_so = {'@type': ['MedicalBusiness', 'LocalBusiness'], '@id': WEB + '/#co-so', 'name': TEN_GBP,
+    co_so = {'@type': ['HealthAndBeautyBusiness', 'LocalBusiness'], '@id': WEB + '/#co-so', 'name': TEN_GBP,
              'alternateName': ['Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt', 'Thầy Nhơn', 'Nguyễn Quý Nhơn'],
              'description': 'Chăm sóc sức khỏe theo Y học cổ truyền: xoa bóp, bấm huyệt, Yoga trị liệu, dưỡng sinh tại Quảng Ngãi. Giấy phép hành nghề ' + GPHN + '.',
              'url': WEB + '/', 'telephone': '+84915472315', 'email': 'ducnghiemtri@gmail.com', 'address': DIA_CHI_SEO,
              'image': WEB + '/assets/img/og-duc-nghiem-tri.jpg', 'logo': WEB + '/assets/icon-512.png',
+             'openingHours': 'Mo-Su 08:00-19:00', 'priceRange': '400.000đ – 750.000đ',
              'areaServed': 'Quảng Ngãi', 'founder': {'@id': WEB + '/#nguoi'},
              'potentialAction': {'@type': 'ReserveAction', 'target': WEB + '/dat-lich/'}}
     if lien:
@@ -96,6 +97,8 @@ _BA = 'fill="rgba(225,182,91,.18)"'
 BT = {
  # Thân · vận động · chăm sóc
  'xoa-bop': f'<path d="M22 6h20v16c0 6-4 10-10 10s-10-4-10-10z" {_BA}/><path d="M27 6v10M32 6v12M37 6v10"/><path d="M6 52c8-12 44-12 52 0" {_BA}/><circle cx="24" cy="44" r="1.8" fill="currentColor"/><circle cx="32" cy="42.5" r="1.8" fill="currentColor"/><circle cx="40" cy="44" r="1.8" fill="currentColor"/><path d="M18 34l-3 3M46 34l3 3" stroke-dasharray="2 3"/>',
+ 'ngam-chan': f'<path d="M8 34h48l-5 20H13z" {_BA}/><path d="M8 34h48M16 42c4-3 7 3 11 0s7 3 11 0 7 3 10 0"/><path d="M26 34V10M36 34V10"/>',
+ 'xong-hoi': f'<path d="M12 44h40l-4 12H16z" {_BA}/><path d="M12 44h40M22 36c-5-6 5-9 0-16M32 36c-5-6 5-9 0-16M42 36c-5-6 5-9 0-16"/>',
  'cham-cuu': f'<path d="M20 12l20 32"/><path d="M14 8l8 4-2 4-8-4z" {_BA}/><path d="M6 50c10-8 42-8 52 0" {_BA}/><path d="M44 36l4-4M48 42h5M42 30l1-5" stroke-dasharray="2 3"/>',
  'cot-song': f'<rect x="25" y="6" width="14" height="7" rx="3" {_BA}/><rect x="24" y="16" width="16" height="7" rx="3" {_BA}/><rect x="23" y="26" width="18" height="7" rx="3" {_BA}/><rect x="23" y="36" width="18" height="7" rx="3" {_BA}/><path d="M22 46h20l-4 12H26z" {_BA}/><path d="M20 19h-4M44 19h4M19 29h-5M45 29h5"/>',
  'ban-tay': f'<path d="M20 58V30l-4-10a3 3 0 0 1 5-3l5 9V10a3 3 0 0 1 6 0v14V8a3 3 0 0 1 6 0v16V12a3 3 0 0 1 6 0v22c0 13-6 24-16 24z" {_BA}/>',
@@ -148,7 +151,7 @@ def bt(k, lop='bt'):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{BT[k]}</svg>')
 
 # Gắn biểu tượng cho từng khối (Thầy 06/12/2026: web ưu tiên biểu tượng, ít chữ)
-DV_BT = ['xoa-bop', 'cham-cuu', 'cot-song', 'ban-tay', 'yoga', 'song-lanh']
+DV_BT = ['xoa-bop', 'cot-song', 'ngam-chan', 'xong-hoi', 'yoga', 'song-lanh']
 PP_BT = ['am-duong', 'yoga', 'la', 'van-dong', 'coi-chay', 'tho', 'ban-tay-sang']
 DMT_BT = ['den', 'sen', 'am-duong', 'thien', 'con-duong']
 GOC_BT = {'hieu-minh': 'mat', 'duong-sinh': 'song-lanh', 'yhct': 'am-duong', 'thien': 'thien', 'doc': 'sach', 'nghien-cuu': 'kinh-lup'}
@@ -546,7 +549,7 @@ CHA_RIENG = {
     'khong-gian/chung-nhan/': 'khong-gian/hanh-trinh/', 'khong-gian/loi-cam-ket/': 'khong-gian/hanh-trinh/',
     'khong-gian/hoi-tho-tinh-thuc/': 'khong-gian/thong-diep-nhan-sinh/',
     'khong-gian/y-nghia-logo-thuc-tinh/': 'khong-gian/bieu-tuong-y-nghia/', 'khong-gian/giai-ma-duc-nghiem-tri/': 'khong-gian/bieu-tuong-y-nghia/',
-    'dang-ky/': 'cong-dong/', 'dat-lich/': 'nhan-y-dao/',
+    'dang-ky/': 'cong-dong/', 'dat-lich/': 'cham-soc/', 'cong-dong/bai': 'cong-viec/nhat-ky/',
 }
 
 
@@ -2642,7 +2645,7 @@ ve_nha = f'''
 '''
 
 # ================= Y ĐẠO =================
-PP = [('Y học cổ truyền Việt Nam', 'Âm dương, ngũ hành, tạng phủ, kinh lạc. Xoa bóp, bấm huyệt, châm cứu trong phạm vi chuyên môn, tác động cột sống.', 'gp'),
+PP = [('Y học cổ truyền Việt Nam', 'Âm dương, ngũ hành, tạng phủ, kinh lạc. Xoa bóp, bấm huyệt, tác động cột sống.', 'gp'),
       ('Yoga trị liệu', 'Bài tập điều chỉnh theo thể trạng: cổ vai gáy, lưng, cơ xương khớp, tư thế. Hơi thở và thư giãn.', 'bt'),
       ('Naturopathy', 'Dinh dưỡng, lối sống, vận động và nghỉ ngơi, hỗ trợ khả năng tự điều hòa của cơ thể.', 'bt'),
       ('Kinesiology', 'Quan sát và đánh giá vận động, mối liên hệ giữa cơ, khớp, tư thế và chức năng.', 'bt'),
@@ -3610,37 +3613,69 @@ bai_viet = '''
 '''
 
 
-DV_NGAN = ['Bấm huyệt', 'Châm cứu', 'Cột sống', 'Massage', 'Yoga trị liệu', 'Lối sống']
+DV_NGAN = ['Bấm huyệt', 'Kinh lạc', 'Ngâm chân', 'Xông hơi', 'Yoga trị liệu', 'Lối sống']
 PP_NGAN = ['YHCT', 'Yoga trị liệu', 'Naturopathy', 'Kinesiology', 'Ayurveda', 'Khí công · Thiền', 'Reiki']
 DICH_VU = [('Xoa bóp · bấm huyệt', 'Thư giãn cơ, giảm mỏi theo nguyên lý kinh lạc của Y học cổ truyền.'),
-           ('Châm cứu', 'Thực hiện trong phạm vi chuyên môn được cấp phép.'),
-           ('Tác động cột sống', 'Theo phương pháp Tác động cột sống Việt Nam.'),
-           ('Massage trị liệu', 'Chăm sóc vùng cổ vai gáy, lưng và các nhóm cơ hay căng mỏi.'),
+           ('Đả thông kinh lạc', 'Chăm sóc toàn thân bằng đôi tay, theo đường kinh lạc của Y học cổ truyền.'),
+           ('Ngâm chân', 'Ngâm chân ấm để thả lỏng và thư giãn.'),
+           ('Xông hơi', 'Làm ấm người, thư giãn. Đang mang thai, có bệnh tim mạch hay huyết áp, xin báo trước.'),
            ('Yoga trị liệu', 'Bài tập điều chỉnh theo thể trạng, hướng dẫn để tự tập tại nhà.'),
            ('Hướng dẫn lối sống', 'Ăn uống, vận động, nghỉ ngơi và hơi thở, phù hợp với hoàn cảnh mỗi người.')]
 
+# Giá và giờ làm việc: Thầy chốt 22/12/2026. Đổi giá thì chỉ sửa ở đây.
+GIO_LAM = '8:00 – 19:00 hằng ngày'
+KHACH_NGAY = 3
+GIA_DV = [('Chăm sóc một vùng', '400.000đ', '45–55 phút', 'Chọn vùng bạn đang mỏi nhất.'),
+          ('Chăm sóc toàn thân', '750.000đ', '75–90 phút', 'Đả thông kinh lạc toàn diện.')]
+GIA_KHOI = f'''<section class="muc gia" id="gia"><div class="khung">
+  <h2 class="gia__ten">Giá và giờ làm việc</h2>
+  <p class="gia__dan"><b>Tư vấn và kiểm tra sức khỏe miễn phí.</b> Bạn đồng ý làm thì mới tính phí.</p>
+  <ul class="gia__ds">{''.join(f'<li><b>{t}</b><strong>{g}</strong><span>{tg}</span><small>{m}</small></li>' for t, g, tg, m in GIA_DV)}</ul>
+  <p class="gia__gio"><b>{GIO_LAM}</b><br>Mỗi ngày tôi chỉ nhận tối đa {KHACH_NGAY} khách, xin đặt lịch trước để không phải chờ.</p>
+  <div class="nhom-nut" style="justify-content:center"><a class="nut" href="dat-lich.html">Đặt lịch</a><a class="nut vien" href="#huong-dan">Xem hướng dẫn trước và sau</a></div>
+</div></section>'''
+# Hướng dẫn trước và sau buổi chăm sóc (Thầy yêu cầu 22/12/2026; chữ soạn mới, chờ Thầy xem lại).
+HD_TRUOC = ['Đặt lịch trước và đến sớm vài phút để ngồi nghỉ.',
+            'Không đến lúc quá no hoặc quá đói. Nên ăn cách buổi hẹn khoảng một giờ.',
+            'Mặc đồ rộng, thoải mái.',
+            'Báo cho tôi nếu bạn đang mang thai, có bệnh tim mạch, huyết áp, tiểu đường, loãng xương, đang dùng thuốc (nhất là thuốc chống đông máu), mới mổ hoặc mới chấn thương.',
+            'Xin dời lịch và đi khám nếu bạn đang sốt, có vết thương hở, có chỗ sưng nóng đỏ, hoặc một bên chân sưng đau bất thường.']
+HD_SAU = ['Ngồi nghỉ vài phút, đứng dậy từ từ.',
+          'Uống nước ấm khi thấy khát, giữ ấm cơ thể.',
+          'Trong ngày hôm đó, tránh tắm nước lạnh, việc nặng và tập quá sức.',
+          'Bạn có thể hơi ê mỏi một, hai ngày. Nếu đau tăng, tê hoặc bầm lan rộng, nhắn tôi và đi khám.',
+          'Không tự ngưng thuốc bác sĩ đã kê.']
+HUONG_DAN_KHOI = f'''<section class="muc dai-phu" id="huong-dan"><div class="khung">
+  <h2 class="gia__ten" style="text-align:center">Hướng dẫn trước và sau buổi chăm sóc</h2>
+  <div class="luoi luoi-2 hd-luoi">
+    <div class="the"><h3>Trước khi đến</h3><ul class="ds">{''.join(f'<li>{x}</li>' for x in HD_TRUOC)}</ul></div>
+    <div class="the"><h3>Sau khi chăm sóc</h3><ul class="ds">{''.join(f'<li>{x}</li>' for x in HD_SAU)}</ul></div>
+  </div>
+  <p class="gia__dan" style="text-align:center;margin-top:22px">Đau ngực, khó thở, yếu liệt hoặc méo miệng đột ngột: gọi <a href="tel:115">115</a> ngay, không chờ đến buổi hẹn.</p>
+</div></section>'''
+
 # Dịch vụ chăm sóc (chuyển từ trang Y Đạo cũ sang Đào tạo & Dịch vụ, 04/12/2026, nội dung giữ nguyên)
 DICH_VU_KHOI = f'''<section class="muc" id="dich-vu"><div class="khung">
-  {tieu_muc('DV', 'Dịch vụ', 'Chăm sóc trực tiếp', 'Tại phòng chăm sóc sức khỏe 5/5/3 Lê Lợi, Quảng Ngãi. Lắng nghe trước, rồi mới chọn cách chăm sóc phù hợp.', lop='chu-vua', sen=False)}
+  {tieu_muc('01', 'Dịch vụ', 'Chăm sóc trực tiếp', 'Tại phòng chăm sóc sức khỏe 5/5/3 Lê Lợi, Quảng Ngãi. Lắng nghe trước, rồi mới chọn cách chăm sóc phù hợp.', lop='chu-vua', sen=False)}
   {so_do_vong('Chăm sóc', [('', ic, ngan, f'{t}: {m}') for (t, m), ic, ngan in zip(DICH_VU, DV_BT, DV_NGAN)], 'so-do--canh', nhan='Chạm từng cách chăm sóc để xem')}
   <div class="tt-doc hien-dan"><div class="tt-an-toan"><b>Trước khi đến</b><p>Tôi không hứa chữa khỏi mọi bệnh. Với những bệnh cần can thiệp y khoa, tôi luôn khuyên bạn gặp bác sĩ chuyên khoa. Nếu bạn đang mang thai, có bệnh tim mạch, huyết áp hay vừa chấn thương, xin báo trước để tôi cân nhắc cách chăm sóc an toàn.</p></div></div>
 </div></section>
 <section class="muc dai-phu" id="dat-lich"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan">
-    <p class="so-muc"><b>DV</b><i></i>Đặt lịch</p><h2>Phòng chăm sóc sức khỏe</h2>
-    <ul class="ds"><li>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi</li><li>Điện thoại: <a href="tel:0915472315">0915.472.315</a> · <a href="{ZALO}" target="_blank" rel="noopener">Nhắn Zalo</a></li><li>Email: <a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></li><li>Giờ hẹn và chi phí: xin hỏi qua Zalo trước khi đến</li></ul>
+    <p class="so-muc"><b>·</b><i></i>Đặt lịch</p><h2>Phòng chăm sóc sức khỏe</h2>
+    <ul class="ds"><li>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi</li><li>Điện thoại: <a href="tel:0915472315">0915.472.315</a> · <a href="{ZALO}" target="_blank" rel="noopener">Nhắn Zalo</a></li><li>Email: <a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></li><li>Giờ làm việc: {GIO_LAM}, xin đặt lịch trước</li></ul>
     <div class="nhom-nut"><a class="nut" href="{ZALO}" target="_blank" rel="noopener">Đặt lịch qua Zalo</a><a class="nut vien" href="tel:0915472315">Gọi 0915.472.315</a></div>
   </div>
   <iframe class="ban-do hien-dan" title="Bản đồ đến phòng chăm sóc sức khỏe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{BAN_DO_NHUNG}"></iframe>
 </div></section>
 <section class="muc" id="phuong-phap"><div class="khung">
-  {tieu_muc('DV', 'Phương pháp', 'Những phương tiện tôi sử dụng', lop='chu-vua', sen=False)}
+  {tieu_muc('02', 'Phương pháp', 'Những phương tiện tôi sử dụng', lop='chu-vua', sen=False)}
   {so_do_vong('Phương pháp', [('', ic, ngan, f'{t} ({PP_TANG[k].split(" · ")[0]}): {m}', *(['Góc nhìn văn hóa · tâm linh'] if k == 'tam-linh' else [])) for (t, m, k), ic, ngan in zip(PP, PP_BT, PP_NGAN)], 'so-do--luc', nhan='Chạm từng phương pháp để xem')}
   <ul class="pp-tang hien-dan" aria-label="Phân tầng các phương pháp">{''.join(f'<li><span class="pp-tang__nhan pp-tang__nhan--{k}">{PP_TANG[k]}</span>{", ".join(t for t, _, kk in PP if kk == k)}</li>' for k in PP_TANG)}</ul>
   <p class="nho giua" style="text-transform:none;letter-spacing:.02em">Chứng nhận Naturopathy, Kinesiology, Ayurveda là chứng nhận học trực tuyến, không phải giấy phép hành nghề. Mọi phương pháp đều không thay thế chẩn đoán và điều trị y khoa.</p>
 </div></section>
 <section class="muc dai-phu" id="chuyen-mon"><div class="khung hai-cot" style="align-items:start">
-  <div class="hien-dan"><p class="so-muc"><b>DV</b><i></i>Học tập và giấy phép</p><h2>Nền tảng chuyên môn</h2><p class="mo">Hành nghề có giấy phép, học tập liên tục và thực hành mỗi ngày.</p></div>
+  <div class="hien-dan"><p class="so-muc"><b>03</b><i></i>Học tập và giấy phép</p><h2>Nền tảng chuyên môn</h2><p class="mo">Hành nghề có giấy phép, học tập liên tục và thực hành mỗi ngày.</p></div>
   <ul class="ds hien-dan">{''.join(f'<li>{b}</li>' for b in BANG)}</ul>
 </div></section>
 '''
@@ -3670,11 +3705,11 @@ cham_soc = f'''
 # không localStorage, không công cụ phân tích). Đường dẫn Zalo đặt riêng ở site/assets/dat-lich-cau-hinh.json
 # (sửa file này là đổi, không cần sửa mã). Mã chạy: site/assets/dat-lich.js. CSS: khối .dl cuối style.css.
 DL_NHU_CAU = ['Đau cổ vai gáy', 'Đau lưng, cột sống, thần kinh tọa', 'Đau nhức cơ xương khớp', 'Mất ngủ, căng thẳng, mệt mỏi',
-              'Rối loạn tiêu hóa', 'Phục hồi vận động', 'Chăm sóc sức khỏe tổng thể', 'Dưỡng sinh, phòng bệnh', 'Khác']
-DL_PHUONG_PHAP = ['Xoa bóp, massage trị liệu', 'Bấm huyệt YHCT', 'Yoga trị liệu', 'Dưỡng sinh và điều hòa hơi thở',
+              'Rối loạn tiêu hóa', 'Phục hồi vận động', 'Chăm sóc sức khỏe tổng thể', 'Dưỡng sinh, phòng bệnh', 'Chưa rõ, cần tư vấn', 'Khác']
+DL_PHUONG_PHAP = ['Xoa bóp, bấm huyệt', 'Đả thông kinh lạc', 'Ngâm chân', 'Xông hơi', 'Yoga trị liệu', 'Dưỡng sinh và điều hòa hơi thở',
                   'Chăm sóc sức khỏe thuận tự nhiên', 'Tư vấn chế độ ăn uống và sinh hoạt', 'Chưa rõ phương pháp, mong muốn được tư vấn']
 DL_BAO_LAU = ['Dưới 1 tuần', '1–4 tuần', '1–6 tháng', 'Trên 6 tháng', 'Không nhớ rõ']
-DL_GIO = ['Sáng', 'Chiều', 'Tối', 'Giờ nào cũng được']
+DL_GIO = ['Sáng (8:00–12:00)', 'Chiều (12:00–17:00)', 'Chiều tối (17:00–19:00)', 'Giờ nào cũng được']
 DL_HINH_THUC = ['Trực tiếp tại phòng', 'Trực tuyến', 'Cần tư vấn thêm']
 DL_CAP_CUU = ('<div class="dl-cap-cuu" role="note"><b>Khi có dấu hiệu nguy hiểm, đừng chờ đặt lịch</b>'
               '<p>Đau ngực, khó thở, yếu hoặc tê nửa người, méo miệng, nói khó, ngất, sốt cao co giật, chấn thương nặng, đau bụng dữ dội: '
@@ -3707,17 +3742,17 @@ _DL_NAM = '<select name="sinh_nam" aria-label="Năm sinh"><option value="">Năm<
 DL_FORM = f'''<form class="dl-form the hien-dan" data-dat-lich novalidate>
   <div class="dl-tien" aria-hidden="true"><ol>{''.join(f'<li data-dl-moc="{i}"><b>{i}</b><span>{t}</span></li>' for i, t in enumerate(DL_BUOC, 1))}</ol><div class="dl-tien__thanh"><i data-dl-thanh></i></div></div>
   <p class="dl-tien__chu" data-dl-chu aria-live="polite">Bước 1 / {len(DL_BUOC)}</p>
-  {_dl_trang(1, 'Bạn cần chăm sóc điều gì?', 'Chọn một hoặc nhiều điều, và cách bạn muốn được chăm sóc.',
+  {_dl_trang(1, 'Bạn cần chăm sóc điều gì?', 'Chọn ít nhất một điều. Chưa rõ thì chọn “Chưa rõ, cần tư vấn”.',
              _dl_nhom('Nhu cầu', _dl_chon('nhu_cau', DL_NHU_CAU))
              + _dl_nhom('Hình thức', _dl_chon('hinh_thuc', DL_HINH_THUC, 'radio'))
              + _dl_o('Vài dòng về tình trạng hiện tại', '<textarea name="mo_ta" rows="3" maxlength="800" placeholder="Ví dụ: mỏi cổ vai gáy khi ngồi máy tính lâu, tê tay phải về đêm…"></textarea>', 'không bắt buộc')
              + DL_CAP_CUU)}
-  {_dl_trang(2, 'Giờ hẹn và cách liên lạc', 'Chỉ họ tên và số điện thoại là bắt buộc. Quý Nhơn sẽ nhắn lại để chốt giờ.',
+  {_dl_trang(2, 'Giờ hẹn và cách liên lạc', 'Chỉ họ tên và số điện thoại là bắt buộc. Tôi sẽ nhắn lại để chốt giờ.',
              '<div class="dl-hai">' + _dl_o('Họ và tên <em>*</em>', '<input name="ho_ten" required autocomplete="name" maxlength="80">')
              + _dl_o('Số điện thoại (Zalo) <em>*</em>', '<input name="dien_thoai" type="tel" required autocomplete="tel" inputmode="tel" maxlength="15" pattern="(\\+?84|0)[0-9 .]{8,12}">') + '</div>'
              + _dl_o('Ngày mong muốn', '<input type="date" name="ngay" data-dl-ngay>')
              + _dl_nhom('Khung giờ', _dl_chon('khung_gio', DL_GIO, 'radio'))
-             + '<details class="dl-them-tt"><summary>Thêm thông tin để Quý Nhơn chuẩn bị tốt hơn <small>(không bắt buộc)</small></summary>'
+             + '<details class="dl-them-tt"><summary>Thêm thông tin để tôi chuẩn bị tốt hơn <small>(không bắt buộc)</small></summary>'
              + _dl_nhom('Ngày tháng năm sinh', f'<div class="dl-ba">{_DL_NGAY}{_DL_THANG}{_DL_NAM}</div>')
              + _dl_nhom('Giới tính', _dl_chon('gioi_tinh', ['Nam', 'Nữ', 'Không muốn nêu'], 'radio'))
              + _dl_o('Địa chỉ hiện tại', '<input name="dia_chi" autocomplete="street-address" maxlength="160" placeholder="Phường/xã, tỉnh/thành">')
@@ -3743,12 +3778,13 @@ DL_FORM = f'''<form class="dl-form the hien-dan" data-dat-lich novalidate>
 <noscript><p class="dl-luu">Trình duyệt đang tắt JavaScript. Xin nhắn Zalo trực tiếp: <a href="{ZALO}">0915.472.315</a>.</p></noscript>'''
 
 dat_lich = f'''
-{chuong_dau('·', 'Đặt lịch', 'Đặt lịch sức khỏe', '', 'Ba bước ngắn, gửi qua Zalo. Quý Nhơn nhắn lại để xác nhận lịch hẹn.')}
+{chuong_dau('·', 'Đặt lịch', 'Đặt lịch sức khỏe', '', 'Ba bước ngắn, gửi qua Zalo. Tôi nhắn lại để xác nhận lịch hẹn.')}
 <section class="muc dl" id="dat-lich"><div class="khung dl__luoi">
   {DL_FORM}
   <aside class="dl__ben hien-dan">
     <p class="so-muc"><b>·</b><i></i>Phòng chăm sóc sức khỏe</p>
-    <ul class="ds"><li>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi</li><li>Vội thì <a href="{ZALO}" target="_blank" rel="noopener">nhắn Zalo</a> hoặc <a href="tel:0915472315">gọi 0915.472.315</a></li><li>Lịch hẹn chỉ chính thức khi Quý Nhơn nhắn xác nhận</li></ul>
+    <ul class="ds"><li>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi</li><li>Vội thì <a href="{ZALO}" target="_blank" rel="noopener">nhắn Zalo</a> hoặc <a href="tel:0915472315">gọi 0915.472.315</a></li><li>{GIO_LAM}. Mỗi ngày tối đa {KHACH_NGAY} khách, xin đặt lịch trước</li><li><a href="cham-soc.html#huong-dan">Hướng dẫn trước và sau buổi chăm sóc</a></li><li>Lịch hẹn chỉ chính thức khi tôi nhắn xác nhận</li></ul>
+    <div class="tt-an-toan gia-gon"><b>Chi phí</b><p>Tư vấn và kiểm tra sức khỏe miễn phí. Bạn đồng ý làm thì mới tính phí.</p><ul>{''.join(f'<li>{t}: <b>{g}</b> · {tg}</li>' for t, g, tg, m in GIA_DV)}</ul></div>
     <iframe class="ban-do" title="Bản đồ đến phòng chăm sóc sức khỏe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{BAN_DO_NHUNG}"></iframe>
     <div class="tt-an-toan"><b>Trước khi đến</b><p>Tôi không hứa chữa khỏi mọi bệnh. Với những bệnh cần can thiệp y khoa, tôi luôn khuyên bạn gặp bác sĩ chuyên khoa. Nếu bạn đang mang thai, có bệnh tim mạch, huyết áp hay vừa chấn thương, xin báo trước để tôi cân nhắc cách chăm sóc an toàn.</p></div>
   </aside>
@@ -4138,23 +4174,22 @@ hv_sach = f'''
 </div></section>
 '''
 hv_dang_ky = f'''
-{chuong_dau('·', 'Học viện', 'Đăng ký khóa học', 'Giữ chỗ cho bạn', 'điền vài dòng, tôi sẽ liên hệ lại.')}
+{chuong_dau('·', 'Học viện', 'Đăng ký khóa học', 'Giữ chỗ cho bạn', 'Điền vài dòng, tôi sẽ liên hệ lại.')}
 <section class="muc dai-phu" id="dang-ky"><div class="khung hai-cot" style="align-items:start">
   <div class="hien-dan">
-    <p class="so-muc"><b>04</b><i></i>Đăng ký</p><h2>Giữ chỗ cho bạn</h2>
+    <p class="so-muc"><b>·</b><i></i>Đăng ký</p><h2>Để lại số điện thoại, tôi gọi lại</h2>
     <p class="mo">Điền vài dòng, tôi sẽ liên hệ lại để trao đổi về chương trình phù hợp với thể trạng và thời gian của bạn.</p>
-    {anh_thay('cham-soc-vai.jpg', 'Lớp thực hành', 'Mỗi học viên được chỉnh tay, sửa tư thế trực tiếp')}
   </div>
-  <form class="form the hien-dan" data-dang-ky="Đăng ký chương trình · nguyenquynhon.com">
-    <label>Họ và tên<input name="Họ tên" required autocomplete="name"></label>
-    <div class="hai">
-      <label>Số điện thoại / Zalo<input name="Điện thoại" type="tel" required autocomplete="tel"></label>
-      <label>Email (không bắt buộc)<input name="Email" type="email" autocomplete="email"></label>
-    </div>
-    <label>Chương trình quan tâm<select name="Chương trình" required><option value="">Chọn chương trình</option>{''.join(f'<option>{t}</option>' for n, t, noi, m in CHUONG_TRINH)}<option>Chưa biết, cần tư vấn</option></select></label>
-    <label>Điều bạn mong muốn (không bắt buộc)<textarea name="Mong muốn" rows="4"></textarea></label>
-    <div class="nhom-nut" style="margin-top:4px"><button class="nut" type="submit">Gửi đăng ký</button><button class="nut vien" type="button" data-gui-zalo>Gửi qua Zalo</button></div>
+  <form class="form the hien-dan" data-dang-ky-hoc>
+    <label>Họ và tên<input name="ho_ten" required maxlength="80" autocomplete="name"></label>
+    <label>Số điện thoại / Zalo<input name="dien_thoai" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel"></label>
+    <label>Chương trình quan tâm<select name="chuong_trinh" required><option value="">Chọn chương trình</option>{''.join(f'<option>{t}</option>' for n, t, noi, m in CHUONG_TRINH)}<option>Chưa biết, cần tư vấn</option></select></label>
+    <label>Lời nhắn (không bắt buộc)<textarea name="ghi_chu" rows="3" maxlength="300" placeholder="Xin không ghi bệnh lý ở đây"></textarea></label>
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+    <label class="dk__dong-y"><input type="checkbox" name="dong_y" required><span>Tôi đồng ý để Nguyễn Quý Nhơn lưu các thông tin trên và liên hệ lại với tôi. <a href="quyen-rieng-tu.html">Quyền riêng tư</a></span></label>
+    <button class="nut" type="submit">Gửi đăng ký</button>
     <p class="thong-bao" role="status"></p>
+    <p>Hoặc <a href="{ZALO}" target="_blank" rel="noopener">nhắn Zalo</a> · <a href="tel:0915472315">gọi 0915.472.315</a></p>
   </form>
 </div></section>
 <section class="muc" style="padding-top:0"><div class="khung tt-doc" style="text-align:center">
@@ -4212,7 +4247,7 @@ sk_cham_soc = f'''
 {sk_cho('xoa-bop-bam-huyet', '02', 'Xoa bóp bấm huyệt', DICH_VU[0][1])}
 <section class="muc"><div class="khung"><div class="luoi luoi-2">
   <a class="buoc-tiep hien-dan" href="dat-lich.html"><small>Phòng chăm sóc sức khỏe · Quảng Ngãi</small><b>Đặt lịch sức khỏe →</b><span>Hỏi giờ hẹn và chi phí qua Zalo trước khi đến.</span></a>
-  <a class="buoc-tiep hien-dan" href="cham-soc.html"><small>Dịch vụ</small><b>Các cách chăm sóc khác →</b><span>Châm cứu, tác động cột sống, massage, Yoga trị liệu, hướng dẫn lối sống.</span></a>
+  <a class="buoc-tiep hien-dan" href="cham-soc.html"><small>Dịch vụ</small><b>Các cách chăm sóc khác →</b><span>Đả thông kinh lạc, ngâm chân, xông hơi, Yoga trị liệu, hướng dẫn lối sống.</span></a>
 </div></div></section>
 {SK_AN_TOAN}
 '''
@@ -4311,12 +4346,12 @@ YT_NANG_LUC = ['Hiểu và vận dụng kiến thức giải phẫu chức năng
                'Xây dựng chương trình thực hành cá nhân hóa.', 'Nhận biết giới hạn chuyên môn và phối hợp với nhân viên y tế khi cần thiết.']
 YT_LUU_Y = 'Những năng lực này là định hướng đào tạo; phạm vi hành nghề thực tế phụ thuộc vào trình độ, chứng chỉ, quy định chuyên môn và điều kiện pháp lý tương ứng. Yoga trị liệu không thay thế chẩn đoán hoặc điều trị y khoa.'
 YT_THONG_TIN = [('Tên chương trình', 'Huấn luyện viên Yoga trị liệu 100H.'), ('Định hướng', 'Tích hợp Y học cổ truyền và Y học tự nhiên.'),
-                ('Đơn vị đào tạo', 'Học viện Sức khỏe Tỉnh Thức.'), ('Giảng dạy và hướng dẫn', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí).'),
+                ('Giảng dạy và hướng dẫn', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí).'),
                 ('Thời gian khai giảng', 'K01: 16/07/2026 · K02: tháng 01/2027.'), ('Lịch học K02', 'Lý thuyết online buổi tối, thực hành ngày Chủ nhật.'), ('Học phí K02', 'Chỉ từ 14 triệu đồng/học viên · tối đa 7 học viên.'), ('Địa điểm', 'Đà Nẵng.'), ('Đối tượng', 'Học viên đã tốt nghiệp HLV Yoga 200H nền tảng.'),
                 ('Định hướng chứng nhận', 'Chương trình gắn với hệ thống đào tạo Yoga Alliance 100H; phạm vi và loại chứng nhận cụ thể thực hiện theo hồ sơ đăng ký và quy định của đơn vị cấp chứng nhận.')]
 YT_CON_DUONG = ['Đào tạo Yoga trị liệu không nên được hiểu đơn giản là học thêm một số kỹ thuật để có thể gọi mình là chuyên gia trị liệu.',
                 'Giá trị thực sự nằm ở quá trình học tập nghiêm túc, hiểu biết cơ thể, khả năng quan sát, tư duy phản biện và trách nhiệm đối với sức khỏe của người được hướng dẫn.',
-                'Tại Học viện Sức khỏe Tỉnh Thức, chúng tôi hướng đến việc phát triển những người hướng dẫn không chỉ có khả năng truyền đạt kỹ thuật Yoga, mà còn biết lắng nghe, thấu hiểu thể trạng và đồng hành cùng cộng đồng trên hành trình chăm sóc sức khỏe chủ động.']
+                'Tôi hướng đến việc phát triển những người hướng dẫn không chỉ có khả năng truyền đạt kỹ thuật Yoga, mà còn biết lắng nghe, thấu hiểu thể trạng và đồng hành cùng cộng đồng trên hành trình chăm sóc sức khỏe chủ động.']
 YT_MUC = [('vi-sao', 'Vì sao'), ('dinh-huong', 'Định hướng'), ('khac-biet', 'Điểm khác biệt'), ('doi-tuong', 'Đối tượng'),
           ('nang-luc', 'Năng lực'), ('thong-tin', 'Thông tin'), ('con-duong', 'Con đường')]
 
@@ -4398,7 +4433,7 @@ yoga_tri_lieu = f"""
 </div></section>
 <section class="muc" style="padding-top:0"><div class="khung">
   <div class="luoi luoi-2">
-    <a class="buoc-tiep hien-dan" href="cd-nhat-ky.html#nhat-ky"><small>Cộng đồng · Nhật ký</small><b>Nhật ký đào tạo khóa K1 →</b><span>Hình ảnh và ghi chép của khóa K1 tại Đà Nẵng.</span></a>
+    <a class="buoc-tiep hien-dan" href="cd-nhat-ky.html#nhat-ky"><small>Nhật ký đồng hành</small><b>Nhật ký đào tạo khóa K1 →</b><span>Hình ảnh và ghi chép của khóa K1 tại Đà Nẵng.</span></a>
     <a class="buoc-tiep hien-dan" href="thuc-hanh.html"><small>Học viện</small><b>Các chương trình đào tạo khác →</b><span>Kỹ thuật viên xoa bóp ấn huyệt, workshop, đạo tràng, học trực tuyến.</span></a>
   </div>
 </div></section>
@@ -4487,8 +4522,8 @@ xoa_bop = f"""
 </div></section>
 <section class="muc" style="padding-top:0"><div class="khung">
   <div class="luoi luoi-3">
-    <a class="buoc-tiep hien-dan" href="dong-hanh.html"><small>Cộng đồng · Thông báo</small><b>Thông báo chiêu sinh →</b><span>Đăng ký tham gia ngay trong bài thông báo.</span></a>
-    <a class="buoc-tiep hien-dan" href="cd-nhat-ky.html#nhat-ky"><small>Cộng đồng · Nhật ký</small><b>Nhật ký đào tạo khóa K12 →</b><span>Hình ảnh và ghi chép khóa K12 tại Quảng Ngãi, khai giảng tháng 3/2026.</span></a>
+    <a class="buoc-tiep hien-dan" href="dong-hanh.html"><small>Thông báo</small><b>Thông báo chiêu sinh →</b><span>Đăng ký tham gia ngay trong bài thông báo.</span></a>
+    <a class="buoc-tiep hien-dan" href="cd-nhat-ky.html#nhat-ky"><small>Nhật ký đồng hành</small><b>Nhật ký đào tạo khóa K12 →</b><span>Hình ảnh và ghi chép khóa K12 tại Quảng Ngãi, khai giảng tháng 3/2026.</span></a>
     <a class="buoc-tiep hien-dan" href="thuc-hanh.html"><small>Học viện</small><b>Các chương trình đào tạo khác →</b><span>Yoga trị liệu 100H, workshop, đạo tràng, học trực tuyến.</span></a>
   </div>
 </div></section>
@@ -4604,6 +4639,7 @@ quan_tri = f'''
     <span class="qt__tab" role="tablist"><button type="button" role="tab" data-qt-tab="cd">Cộng đồng</button><button type="button" role="tab" data-qt-tab="pl">Pháp Lành</button><button type="button" role="tab" data-qt-tab="as" hidden>84 Asana</button></span>
     <button class="nut vien" type="button" data-qt-thoat>Đăng xuất</button></div>
   <div data-qt-chinh hidden>
+    <section class="the qt__hoc" data-qt-hoc hidden></section>
     <div class="qt__thanh"><span class="qt__nut"><a class="nut vien" href="dong-hanh.html" target="_blank">Xem trang Cộng đồng ↗</a><button class="nut" type="button" data-qt-moi>+ Bài mới</button></span></div>
     <div data-qt-ds></div>
   </div>
@@ -7473,7 +7509,7 @@ TIEU_DE_V2 = {
     'sk-san-pham.html': 'Sản phẩm dưỡng sinh · Rượu xoa bóp, Đường mía, Siro Atiso đỏ',
     'tinh-thuc/thu-vien.html': 'Thư viện · Bài đọc hiểu mình và tự chăm sóc · Đức Nghiêm Trí',
     'hv-sach.html': 'Tài liệu học tập · Học viện · Đức Nghiêm Trí',
-    'hv-dang-ky.html': 'Đăng ký khóa học · Học viện · Đức Nghiêm Trí',
+    'hv-dang-ky.html': 'Đăng ký khóa học · Đức Nghiêm Trí',
     'dang-ky.html': 'Thành viên · Cộng đồng Sức khỏe Tỉnh thức · Đức Nghiêm Trí',
 }
 
@@ -9311,7 +9347,7 @@ def pe_trang(b):
         bang['huong-dan'] = v3['gioi-thieu'].replace('</dl></div>', '</dl>', 1) + v3['huong-dan'].replace('<div class="pe-doc">', '', 1)
         cong = [x for x in cong if x[0] != 'gioi-thieu']
     tieu = dict((m, n) for m, n, _ in PE_CONG_CU)
-    nhan = (f"{PE_LINH_VUC[b['domain']][1]} · <span>{_pe_e(b['id'])}</span>" if b['schema_version'] >= 2 else
+    nhan = (f"{PE_LINH_VUC[b['domain']][1]}" if b['schema_version'] >= 2 else
             f"{_pe_e(b.get('collection_label'))} · {_pe_e(b.get('category_label'))} · <span>{_pe_e(b['id'])}</span>")
     lv_phu = ''.join(f'<li>{PE_LINH_VUC[x][1]}</li>' for x in b.get('domains_related') or [])
     lv_phu = f'<ul class="pe-lv-phu" aria-label="Lĩnh vực liên quan"><li><b>Liên quan:</b></li>{lv_phu}</ul>' if lv_phu else ''
@@ -9407,7 +9443,7 @@ def _pe_v3_bang(b):
         v = fs[k]
         noi = ('<ol class="pe-buoc">' + ''.join(f'<li><span>{e(x)}</span></li>' for x in v) + '</ol>') if isinstance(v, list) else f'<p>{e(v)}</p>'
         buoc += f'<li class="pe5__buoc" id="buoc-{k.replace("_", "-")}"><p class="pe5__nhan"><span>{i}</span>{nhan}</p>{noi}</li>'
-    gt = (f'<div class="pe-doc"><p class="pe5__bang"><b>Mức căn cứ</b> {e(b["evidence_label"])}</p>'
+    gt = (f'<div class="pe-doc"><p class="pe5__bang"><b>Dựa trên</b> {e(b["evidence_label"].removeprefix("Có căn cứ ").capitalize())}</p>'
           f'<p>{e(b["summary"])}</p>'
           '<dl class="pe-thong-tin">'
           f'<div><dt>Lĩnh vực</dt><dd>{PE_LINH_VUC[b["domain"]][1]}</dd></div>'
@@ -9541,7 +9577,8 @@ QRT_MUC = [
         'Với hoạt động có nút đăng ký trên trang <a href="dong-hanh.html">Cộng đồng</a>, web lưu họ tên, số điện thoại, số người đi cùng, ghi chú và thời điểm đăng ký, để tôi và hai trợ lý (Support1, Support2) liên hệ, sắp xếp chỗ.',
         'Địa chỉ IP được dùng tạm để giới hạn số lần gửi, chống gửi rác. Xin đừng ghi bệnh lý vào ô ghi chú. Khi hoạt động đã xong, bạn có thể nhắn để tôi xóa đăng ký của mình.']),
     ('Khi bạn đặt lịch hoặc đăng ký học', [
-        'Trang <a href="dat-lich.html">Đặt lịch</a>, trang Đăng ký thành viên và các biểu mẫu đăng ký học hiện chỉ soạn sẵn tin nhắn. Bạn tự gửi qua Zalo hoặc email của mình; web không lưu nội dung đó trên máy chủ.',
+        'Trang <a href="dat-lich.html">Đặt lịch</a> chỉ soạn sẵn tin nhắn. Bạn tự gửi qua Zalo của mình; web không lưu nội dung đó trên máy chủ.',
+        'Trang <a href="hv-dang-ky.html">Đăng ký học</a> lưu họ tên, số điện thoại, chương trình bạn chọn, lời nhắn và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ lại. Bạn nhắn tôi thì đơn được xóa.',
         'Tin nhắn qua Zalo và email đi theo chính sách của Zalo và Google. Tôi chỉ dùng những gì bạn gửi để trả lời, sắp lịch và chăm sóc, không dùng vào việc khác.']),
     ('Thông tin sức khỏe', [
         'Thông tin về tình trạng sức khỏe là dữ liệu cá nhân nhạy cảm. Vì vậy web không có ô nào bắt buộc bạn khai bệnh lý.',
@@ -9707,13 +9744,13 @@ PAGES = [
     ('hv-dang-ky.html', 'Đăng ký học · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Đăng ký chương trình học của Học viện Sức khỏe Tỉnh thức.', hv_dang_ky, ''),
     (XB_TEN, 'Chiêu sinh lớp Xoa bóp bấm huyệt, Massage trị liệu theo Y học cổ truyền tại Quảng Ngãi · Học viện Sức khỏe Tỉnh thức', 'Lớp đào tạo thực hành Chăm sóc sức khỏe theo Y học cổ truyền tại 5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi: xoa bóp, bấm huyệt, massage, dưỡng sinh. Học 1–3 tháng, lịch linh hoạt, kèm cặp trực tiếp bởi Y sĩ YHCT Nguyễn Quý Nhơn. Đăng ký 0915 472 315.', xoa_bop, ''),
     (YT_TEN, 'Huấn luyện viên Yoga trị liệu 100H · Tích hợp Y học cổ truyền và Y học tự nhiên · Học viện Sức khỏe Tỉnh thức', 'Chương trình đào tạo Huấn luyện viên Yoga trị liệu 100 giờ dành cho người đã tốt nghiệp HLV Yoga 200H: Yoga trị liệu, Y học cổ truyền ứng dụng, Naturopathy, giải phẫu chức năng. Khóa K1 khai giảng 16/07/2026 tại Đà Nẵng.', yoga_tri_lieu, ''),
-    ('cham-soc.html', 'Chăm sóc sức khỏe · Xoa bóp bấm huyệt, Yoga trị liệu tại Quảng Ngãi · Đức Nghiêm Trí', 'Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi: xoa bóp bấm huyệt, châm cứu, tác động cột sống, massage trị liệu, Yoga trị liệu, hướng dẫn lối sống. Phương pháp và nền tảng chuyên môn của Nguyễn Quý Nhơn.', cham_soc, ''),
+    ('cham-soc.html', 'Chăm sóc sức khỏe · Xoa bóp bấm huyệt, Yoga trị liệu tại Quảng Ngãi · Đức Nghiêm Trí', 'Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi: xoa bóp bấm huyệt, đả thông kinh lạc, ngâm chân, xông hơi, Yoga trị liệu, hướng dẫn lối sống. Phương pháp và nền tảng chuyên môn của Nguyễn Quý Nhơn.', cham_soc, ''),
     ('chung-nhan.html', 'Bằng cấp và chứng nhận của Nguyễn Quý Nhơn · Y sỹ Y học cổ truyền · Đức Nghiêm Trí', 'Giấy phép hành nghề Y học cổ truyền số 802/QNG-GPHN, chứng chỉ Tác động cột sống, chứng nhận Yoga, Naturopathy, Kinesiology, Ayurveda và bằng kỹ sư của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', chung_nhan, ''),
     ('dat-lich.html', 'Đặt lịch xoa bóp bấm huyệt, Yoga trị liệu Quảng Ngãi · Thầy Nhơn', 'Đặt lịch chăm sóc sức khỏe tại 5/5/3 Lê Lợi, Quảng Ngãi: ba bước ngắn, gửi qua Zalo 0915.472.315, Quý Nhơn nhắn lại xác nhận.', dat_lich, ''),
     ('tim-kiem.html', 'Tìm kiếm · Đức Nghiêm Trí', 'Tìm bài viết, thực hành, chương trình và hoạt động trên web Đức Nghiêm Trí.', tim_kiem, ''),
     ('dong-hanh.html', 'Cộng đồng · Hoạt động của Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Thông báo, hoạt động sắp diễn ra và nhật ký học tập, giao lưu, tu tập, ngoại khóa, thiện nguyện, hành pháp của Quý Nhơn và học viên.', dong_hanh, ''),
-    ('cd-nhat-ky.html', 'Nhật ký hoạt động · Cộng đồng · Đức Nghiêm Trí', 'Nhật ký học tập, tu tập, thiện nguyện và phụng sự Tam Bảo của Quý Nhơn và học viên.', cd_nhat_ky, ''),
-    ('cong-dong/bai.html', 'Hoạt động · Cộng đồng · Đức Nghiêm Trí', 'Hoạt động của Quý Nhơn và học viên Học viện Sức khỏe Tỉnh thức.', cd_bai, '../'),
+    ('cd-nhat-ky.html', 'Nhật ký đồng hành · Đức Nghiêm Trí', 'Nhật ký học tập, tu tập, thiện nguyện và phụng sự Tam Bảo của Quý Nhơn và học viên.', cd_nhat_ky, ''),
+    ('cong-dong/bai.html', 'Nhật ký đồng hành · Đức Nghiêm Trí', 'Hoạt động của Nguyễn Quý Nhơn và học viên.', cd_bai, '../'),
     ('quan-tri.html', 'Quản trị · Đức Nghiêm Trí', 'Trang quản trị chung của web: Cộng đồng, Pháp Lành.', quan_tri, ''),
     ('dang-ky.html', 'Đăng ký thành viên · Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Đăng ký thành viên Học viện Sức khỏe Tỉnh thức của Nguyễn Quý Nhơn (Đức Nghiêm Trí): cùng học Yoga trị liệu, dưỡng sinh, thiền và hơi thở, tự chăm sóc sức khỏe tại nhà.', dang_ky, ''),
     ('bai-viet/tho-4-6.html', 'Thở 4–6: một phút trở về · Đức Nghiêm Trí', 'Cách thở 4–6 đơn giản giúp thân và tâm dịu lại trong một phút.', bai_mau, '../'),
@@ -9808,7 +9845,7 @@ for _k, _v in list(CHUYEN_THEM.items()):
 TEN_DUONG.update({'ve-toi/': 'Về tôi', 've-toi/chung-nhan/': 'Chứng nhận và giấy phép', 've-toi/phap-danh/': 'Pháp danh Đức Nghiêm Trí',
                   'cham-soc/': 'Chăm sóc', 'san-pham/': 'Sản phẩm & Sách', 'cong-viec/': 'Công việc', 'cong-viec/nhat-ky/': 'Nhật ký đồng hành',
                   'cong-viec/yoga-tri-lieu-100h/': 'HLV Yoga trị liệu 100H', 'cong-viec/xoa-bop-bam-huyet/': 'Xoa bóp bấm huyệt YHCT',
-                  'cong-viec/dang-ky-hoc/': 'Đăng ký học', 'thuc-hanh/': 'Thực hành', 'dat-lich/': 'Đặt lịch gặp'})
+                  'cong-viec/dang-ky-hoc/': 'Đăng ký học', 'cong-dong/': 'Nhật ký đồng hành', 'thuc-hanh/': 'Thực hành', 'dat-lich/': 'Đặt lịch gặp'})
 for _b in CN_BAI:  # bài thực hành nằm ngay dưới Thực hành (trang tổng "Chương trình thực hành" đã ẩn)
     CHA_RIENG[DUONG[_b]] = 'thuc-hanh/'
 
@@ -9834,12 +9871,12 @@ CN_CAN = [('dau', 'Mỏi vai gáy, đau lưng sau những giờ ngồi làm vi�
           ('van', 'Muốn sống khỏe ngay khi còn khỏe', 'Yoga, vận động dưỡng sinh, ăn ngủ thuận tự nhiên.', 'pe/danh-thuc-khop-cot-song.html')]
 CN_VIEC = [('tay', 'Chăm sóc sức khỏe tự nhiên', 'Gặp riêng tại Quảng Ngãi: xoa bóp, bấm huyệt theo Y học cổ truyền.', 'cham-soc.html'),
            ('van', 'Yoga và vận động dưỡng sinh', 'Bài tập nhẹ, hợp thể trạng, tự tập được ở nhà.', 'pe/danh-thuc-khop-cot-song.html'),
-           ('tho', 'Hơi thở và tĩnh tâm', 'Lớp trực tiếp và trực tuyến.', 'pe/tho-bung-cham-deu.html'),
+           ('tho', 'Hơi thở và tĩnh tâm', 'Bài thở bụng chậm, làm theo ngay tại nhà.', 'pe/tho-bung-cham-deu.html'),
            ('hoc', 'Đào tạo người làm nghề chăm sóc', 'Huấn luyện viên Yoga trị liệu 100 giờ, kỹ thuật viên xoa bóp ấn huyệt.', 'dong-hanh.html#dao-tao'),
            ('nhom', 'Workshop và chia sẻ cộng đồng', 'Tại doanh nghiệp, trường học, chùa và đạo tràng.', 'cd-nhat-ky.html'),
            ('la', 'Sản phẩm dưỡng sinh và sách', 'Thảo mộc dưỡng sinh, sách Âm dương Yoga trị liệu ứng dụng.', 'sk-san-pham.html')]
-CN_BUOC = [('1', 'Lắng nghe', 'Một buổi gặp miễn phí. Bạn kể, tôi nghe, không vội.'),
-           ('2', 'Chăm sóc và hướng dẫn', 'Tôi chăm sóc cùng bạn và chỉ cách hợp với cơ thể bạn.'),
+CN_BUOC = [('1', 'Lắng nghe', 'Tư vấn và kiểm tra sức khỏe miễn phí. Bạn kể, tôi nghe, không vội.'),
+           ('2', 'Chăm sóc và hướng dẫn', 'Bạn đồng ý thì tôi mới làm và mới tính phí. Tôi chỉ thêm cách hợp với cơ thể bạn.'),
            ('3', 'Bạn tự chăm sóc', 'Bạn mang về vài việc nhỏ làm mỗi ngày, ngày càng ít phải nhờ người khác.')]
 CN_SO = [('7+', 'năm thực hành'), ('GPHN', 'Y sĩ YHCT, giấy phép số 802/QNG-GPHN'), ('3', 'khóa đào tạo nghề'),
          ('4', 'workshop tự chăm sóc'), ('4', 'cộng đồng tu học đã đồng hành')]
@@ -9951,7 +9988,8 @@ home = f"""
     <div class="cn-ket__chu">
       <p class="nt-mat">Lời mời</p>
       <h2 id="nt-ket" class="nt-h2">Bạn không cần đợi đến khi đau mới bắt đầu.</h2>
-      <p class="nt-mo">Hãy bắt đầu từ một buổi gặp. Bạn kể, tôi lắng nghe.</p>
+      <p class="nt-mo">Tư vấn và kiểm tra sức khỏe miễn phí. {'. '.join(f'{t} {g}' for t, g, *_ in GIA_DV)}. {GIO_LAM}, mỗi ngày tối đa {KHACH_NGAY} khách, xin hẹn trước.</p>
+      <p><a class="nt-lien" href="cham-soc.html#gia">Xem giá và thời gian</a></p>
       <a class="nt-nut nt-nut--chinh cn-ket__nut" href="dat-lich.html">{_nt_ic("lich")}Đặt lịch gặp miễn phí</a>
       <div class="cn-ket__loi">
         <a href="{ZALO}" target="_blank" rel="noopener"><span>{_nt_ic("nhom")}</span><b>Nhắn Zalo</b><small>Hỏi nhanh</small></a>
@@ -10012,7 +10050,7 @@ dong_hanh = cong_trang('Công việc', 'Công việc', CV_CONG, '',
 
 # ---- Sản phẩm & Sách (có giá, Thầy chốt 21/12/2026) ----
 sk_san_pham = f'''
-{chuong_dau('·', 'Sản phẩm & Sách', 'Sản phẩm dưỡng sinh và sách', 'Từ thảo dược quen thuộc', 'tôi bào chế để dùng trong chăm sóc hằng ngày, không phải thuốc chữa bệnh.')}
+{chuong_dau('·', 'Sản phẩm & Sách', 'Sản phẩm dưỡng sinh và sách', 'Từ thảo dược quen thuộc', 'Tôi bào chế để dùng trong chăm sóc hằng ngày, không phải thuốc chữa bệnh.')}
 {sk_muc([('ruou-xoa-bop', 'Rượu xoa bóp'), ('duong-mia', 'Đường mía'), ('atiso-do', 'Siro Atiso đỏ'), ('sach', 'Sách')])}
 {sk_sp(SP_RUOU, '01')}
 {sk_sp(SP_DUONG_MIA, '02')}
@@ -10027,7 +10065,8 @@ sk_san_pham = f'''
 # ---- Chăm sóc: bỏ lối sang Thải độc, Một ngày tỉnh thức, Lời cam kết (đã ẩn) ----
 cham_soc = f'''
 {chuong_dau('·', 'Chăm sóc', 'Chăm sóc sức khỏe', 'Lắng nghe trước, rồi mới chọn cách chăm sóc phù hợp.', 'Gặp riêng tại Quảng Ngãi, những phương pháp tôi sử dụng và nền tảng chuyên môn.')}
-{CHAM_SOC_KHOI}
+{GIA_KHOI}
+{CHAM_SOC_KHOI.replace('<b>Trước khi đến</b>', '<b>Xin lưu ý</b>').replace('<section class="muc" id="phuong-phap">', HUONG_DAN_KHOI + '<section class="muc" id="phuong-phap">')}
 <section class="muc"><div class="khung"><div class="luoi luoi-2">
   <a class="buoc-tiep hien-dan" href="dat-lich.html"><small>5/5/3 Lê Lợi · Quảng Ngãi</small><b>Đặt lịch gặp miễn phí →</b><span>Bạn kể, tôi lắng nghe. Hẹn giờ qua Zalo trước khi đến.</span></a>
   <a class="buoc-tiep hien-dan" href="phap-lanh.html"><small>Thực hành</small><b>Tự chăm sóc tại nhà →</b><span>Năm bài ngắn, miễn phí, tự làm được.</span></a>
@@ -10076,6 +10115,20 @@ def _cn_doi(t, td, mt, than, goc):
     td = CN_TIEU_DE.get(t, td.replace(' · Đức Nghiêm Trí', ' · Thầy Nhơn').replace('Học viện Sức khỏe Tỉnh thức', 'Thầy Nhơn'))
     return (t, td, CN_MO_TA.get(t, mt), than, goc)
 
+
+# Trang gõ sai địa chỉ (22/12/2026): Cloudflare trả site/404.html kèm mã 404 (wrangler.jsonc: not_found_handling)
+lac_duong = f'''<section class="muc"><div class="khung lac">
+  <h1>Trang này không còn ở đây</h1>
+  <p>Có thể địa chỉ gõ nhầm, hoặc trang đã chuyển chỗ. Bạn đi tiếp từ một trong các lối này nhé.</p>
+  <ul class="lac__loi"><li><a href="index.html">Về trang chủ</a></li><li><a href="dat-lich.html">Đặt lịch gặp miễn phí</a></li><li><a href="phap-lanh.html">Bài thực hành tại nhà</a></li></ul>
+  <p>Cần hỏi ngay: <a href="{ZALO}" target="_blank" rel="noopener">nhắn Zalo</a> · <a href="tel:0915472315">gọi 0915.472.315</a></p>
+</div></section>'''
+DUONG['404.html'] = '404'
+TEN_DUONG['404'] = 'Không tìm thấy trang'
+KHONG_CHI_MUC.add('404.html')
+CHO_HOAN_THIEN.add('404.html')
+CN_GIU.add('404.html')
+PAGES.append(('404.html', 'Không tìm thấy trang · Đức Nghiêm Trí', 'Trang bạn tìm không còn ở địa chỉ này.', lac_duong, ''))
 
 PAGES = [_cn_doi(*p) for p in PAGES if p[0] not in CN_GOP]
 CN_AN = {t for t, *_ in PAGES if t not in CN_GIU and not DUONG[t].startswith('quan-tri')}
@@ -10138,7 +10191,7 @@ if __name__ == '__main__':
     for cu, moi in list(DUONG.items()) + list(CHUYEN_THEM.items()):
         if cu in LN_TEN or cu.startswith('pe/'):  # 108 Lời nguyện, Practice Engine chưa từng có địa chỉ .html cũ, không cần chuyển hướng
             continue
-        if cu in ('index.html', 'cong-dong/bai.html') or cu.endswith('/'):
+        if cu in ('index.html', '404.html', 'cong-dong/bai.html') or cu.endswith('/'):
             if cu.endswith('/'):
                 dong.append(f'/{cu} /{moi} 301')
                 if f'/{cu[:-1]}' not in {x.split()[0] for x in dong[1:]} and f'{cu[:-1]}.html' not in DUONG and f'{cu[:-1]}.html' not in CHUYEN_THEM:
