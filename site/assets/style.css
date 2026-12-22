@@ -4711,3 +4711,11 @@ body.ndn-trang .tt-nut__bt{color:#A8372B}
 .so-muc{line-height:1.45}
 .chan2__ten .chan2__chu small,.chan2__ten .chan2__chu{white-space:normal;min-width:0;max-width:100%}
 @media (max-width:899px){.cn-bia .nt-bia__xuong{display:none}}
+.buoi{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.buoi li{display:grid;justify-items:center;gap:10px;padding:20px 10px;border:1px solid var(--soi-vang);border-radius:16px;text-align:center;font-size:18px}
+.buoi .bt{width:44px;height:44px;color:var(--vang)}
+.buoi-nl{padding:18px;border:1px dashed rgba(201,184,224,.55);border-radius:16px;text-align:center;font-size:18px}
+.buoi-nl small{display:block;font-size:15px;color:#C9B8E0;margin-bottom:4px}
+.buoi-nl p{margin:4px 0 0;font-size:16px;color:var(--mo)}
+@media (min-width:700px){.buoi{grid-template-columns:repeat(3,1fr)}}
+.buoi b{text-wrap:balance}

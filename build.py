@@ -3634,24 +3634,42 @@ GIA_KHOI = f'''<section class="muc gia" id="gia"><div class="khung">
   <p class="gia__gio"><b>{GIO_LAM}</b><br>Mỗi ngày tôi chỉ nhận tối đa {KHACH_NGAY} khách, xin đặt lịch trước để không phải chờ.</p>
   <div class="nhom-nut" style="justify-content:center"><a class="nut" href="dat-lich.html">Đặt lịch</a><a class="nut vien" href="#huong-dan">Xem hướng dẫn trước và sau</a></div>
 </div></section>'''
-# Hướng dẫn trước và sau buổi chăm sóc (Thầy yêu cầu 22/12/2026; chữ soạn mới, chờ Thầy xem lại).
-HD_TRUOC = ['Đặt lịch trước và đến sớm vài phút để ngồi nghỉ.',
-            'Không đến lúc quá no hoặc quá đói. Nên ăn cách buổi hẹn khoảng một giờ.',
-            'Mặc đồ rộng, thoải mái.',
+# Một buổi gồm gì + hướng dẫn trước và sau: nội dung hai hình Thầy gửi 22/12/2026, viết lại bằng chữ cho dễ đọc trên điện thoại.
+# Con thêm: dòng báo trước bệnh nền, dời lịch, gọi 115, lưu ý nhiệt. "Kiêng nước 8 giờ" trên hình = kiêng tắm, ngâm nước (vẫn uống nước).
+BUOI_GOM = [('ban-tay', 'Massage thư giãn'), ('van-dong', 'Trải cơ, giải cơ'), ('cot-song', 'Tác động cột sống'),
+            ('con-duong', 'Đả thông kinh lạc'), ('xoa-bop', 'Bấm huyệt đồng ứng'), ('nguoi', 'Diện chẩn')]
+BUOI_NANG_LUONG = ['Truyền năng lượng thanh tẩy', 'Gia hộ từ trường Tâm pháp']  # quy tắc 10 trong CLAUDE.md: phải gắn nhãn
+HD_TRUOC = ['Tắm rửa trước ở nhà.',
+            'Mang áo khoác ấm có cổ, có mũ trùm đầu để tránh gió khi về.',
+            'Sắp xếp công việc để có thời gian thư giãn, tĩnh tâm.',
             'Báo cho tôi nếu bạn đang mang thai, có bệnh tim mạch, huyết áp, tiểu đường, loãng xương, đang dùng thuốc (nhất là thuốc chống đông máu), mới mổ hoặc mới chấn thương.',
             'Xin dời lịch và đi khám nếu bạn đang sốt, có vết thương hở, có chỗ sưng nóng đỏ, hoặc một bên chân sưng đau bất thường.']
-HD_SAU = ['Ngồi nghỉ vài phút, đứng dậy từ từ.',
-          'Uống nước ấm khi thấy khát, giữ ấm cơ thể.',
-          'Trong ngày hôm đó, tránh tắm nước lạnh, việc nặng và tập quá sức.',
-          'Bạn có thể hơi ê mỏi một, hai ngày. Nếu đau tăng, tê hoặc bầm lan rộng, nhắn tôi và đi khám.',
+HD_SAU = ['Nghỉ ngơi hoàn toàn khoảng 1 giờ.',
+          'Kiêng tắm và ngâm nước trong 8 giờ. Bạn vẫn uống nước ấm bình thường.',
+          'Tập đều các bài tập và ăn uống theo hướng dẫn.',
+          'Nếu đau tăng, tê hoặc bầm lan rộng, nhắn tôi và đi khám.',
           'Không tự ngưng thuốc bác sĩ đã kê.']
+HD_NEN = ['Ăn món ấm, nấu chín.', 'Ăn nhiều hơn vào buổi sáng và trưa.', 'Buổi tối ăn nhẹ, trước 19:00.']
+HD_TRANH = ['Nước đá, đồ uống lạnh', 'Nước ngọt công nghiệp', 'Nước dừa', 'Măng tre', 'Cà pháo, cà tím', 'Rau muống', 'Cà phê, sữa']
+HD_NGAY = ['Giữ ấm cổ, vai, gáy, cột sống và chân khi ra ngoài.',
+           'Ngủ ấm, nhất là vùng lưng và chân.',
+           'Mỗi tối sưởi ấm cột sống, thắt lưng, bàn chân. Để ấm vừa, tránh bỏng. Có tiểu đường hoặc chân tay tê, xin hỏi tôi trước.',
+           'Không tắm sau 18:00. Cần thì lau rửa nhanh bằng nước ấm.',
+           'Không tự ý sờ nắn, xoa bóp vùng đang đau.']
+_hd = lambda t, ds: f'<div class="the"><h3>{t}</h3><ul class="ds">{"".join(f"<li>{x}</li>" for x in ds)}</ul></div>'
+BUOI_KHOI = f'''<section class="muc" id="mot-buoi"><div class="khung" style="max-width:900px">
+  <h2 class="gia__ten" style="text-align:center">Một buổi chăm sóc toàn thân gồm những gì</h2>
+  <p class="gia__dan" style="text-align:center">Tôi xem cơ địa của bạn trước, rồi chọn cách làm phù hợp với riêng bạn.</p>
+  <ul class="buoi">{''.join(f'<li>{bt(ic, "bt")}<b>{t}</b></li>' for ic, t in BUOI_GOM)}</ul>
+  <div class="buoi-nl"><small>Góc nhìn văn hóa · tâm linh</small><b>{' · '.join(BUOI_NANG_LUONG)}</b><p>Để thư giãn, tĩnh tâm. Không thay thế điều trị.</p></div>
+  <p class="gia__dan" style="text-align:center;margin-top:22px">Cuối buổi, tôi chỉ bạn cách <b>ăn uống</b>, <b>vận động</b> và <b>hít thở</b> để tự chăm sóc ở nhà.</p>
+</div></section>'''
 HUONG_DAN_KHOI = f'''<section class="muc dai-phu" id="huong-dan"><div class="khung">
   <h2 class="gia__ten" style="text-align:center">Hướng dẫn trước và sau buổi chăm sóc</h2>
-  <div class="luoi luoi-2 hd-luoi">
-    <div class="the"><h3>Trước khi đến</h3><ul class="ds">{''.join(f'<li>{x}</li>' for x in HD_TRUOC)}</ul></div>
-    <div class="the"><h3>Sau khi chăm sóc</h3><ul class="ds">{''.join(f'<li>{x}</li>' for x in HD_SAU)}</ul></div>
-  </div>
-  <p class="gia__dan" style="text-align:center;margin-top:22px">Đau ngực, khó thở, yếu liệt hoặc méo miệng đột ngột: gọi <a href="tel:115">115</a> ngay, không chờ đến buổi hẹn.</p>
+  <div class="luoi luoi-2 hd-luoi">{_hd('Trước khi đến', HD_TRUOC)}{_hd('Sau khi chăm sóc', HD_SAU)}{_hd('Nên ăn', HD_NEN)}{_hd('Hạn chế', HD_TRANH)}</div>
+  <div class="hd-luoi" style="margin-top:22px">{_hd('Giữ gìn mỗi ngày', HD_NGAY)}</div>
+  <p class="gia__dan" style="text-align:center;margin-top:22px">Lời dặn ăn uống, giữ ấm theo kinh nghiệm Y học cổ truyền. Bạn đang ăn theo chỉ định của bác sĩ thì giữ chỉ định đó.</p>
+  <p class="gia__dan" style="text-align:center"><b>Đau ngực, khó thở, yếu liệt hoặc méo miệng đột ngột:</b> gọi <a href="tel:115">115</a> ngay, không chờ đến buổi hẹn.</p>
 </div></section>'''
 
 # Dịch vụ chăm sóc (chuyển từ trang Y Đạo cũ sang Đào tạo & Dịch vụ, 04/12/2026, nội dung giữ nguyên)
@@ -10066,6 +10084,7 @@ sk_san_pham = f'''
 cham_soc = f'''
 {chuong_dau('·', 'Chăm sóc', 'Chăm sóc sức khỏe', 'Lắng nghe trước, rồi mới chọn cách chăm sóc phù hợp.', 'Gặp riêng tại Quảng Ngãi, những phương pháp tôi sử dụng và nền tảng chuyên môn.')}
 {GIA_KHOI}
+{BUOI_KHOI}
 {CHAM_SOC_KHOI.replace('<b>Trước khi đến</b>', '<b>Xin lưu ý</b>').replace('<section class="muc" id="phuong-phap">', HUONG_DAN_KHOI + '<section class="muc" id="phuong-phap">')}
 <section class="muc"><div class="khung"><div class="luoi luoi-2">
   <a class="buoc-tiep hien-dan" href="dat-lich.html"><small>5/5/3 Lê Lợi · Quảng Ngãi</small><b>Đặt lịch gặp miễn phí →</b><span>Bạn kể, tôi lắng nghe. Hẹn giờ qua Zalo trước khi đến.</span></a>
