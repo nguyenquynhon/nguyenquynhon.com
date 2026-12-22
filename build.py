@@ -2365,7 +2365,9 @@ def _nt_ic(k):
          'giay': '<circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/>',
          'khien': '<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6Z"/><path d="m9 12 2 2 4-4"/>',
          'troi': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-         'nguoi': '<circle cx="12" cy="4.5" r="2"/><path d="M12 7v7M7 10l5-1 5 1M9 21l3-7 3 7"/>'}[k]
+         'nguoi': '<circle cx="12" cy="4.5" r="2"/><path d="M12 7v7M7 10l5-1 5 1M9 21l3-7 3 7"/>',
+         'yte': '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+         'nhat-ky': '<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M8 8h6M8 12h6M8 16h3"/>'}[k]
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 
 NT_CAN = [('dau', 'Đau mỏi', 'đau mỏi'), ('ngu', 'Giấc ngủ', 'ngủ'), ('tho', 'Hơi thở', 'thở'),
@@ -9916,14 +9918,23 @@ home = f"""
 
 <section class="nt-khoi" aria-labelledby="cn-buoc"><div class="khung">
   <p class="nt-mat">Cách tôi đồng hành</p><h2 id="cn-buoc" class="nt-h2">Ba bước, bắt đầu từ lắng nghe</h2>
-  <ol class="tc-cap cn-buoc">{''.join(f'<li class="tc-cap__o"><span class="cn-buoc__so" aria-hidden="true">0{s}</span><span class="cn-huy">{_nt_ic(ic)}</span><small>Bước {s}</small><b>{t}</b><p>{m}</p></li>' for ic, (s, t, m) in zip(('nghe', 'tay', 'nha'), CN_BUOC))}</ol>
+  <div class="cn-duong3">
+    <svg class="cn-duong3__ve cn-duong3__ve--doc" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0 C20 40 80 50 80 100 S20 160 20 200 S80 260 80 300"/><path class="cn-duong3__chay" d="M20 0 C20 40 80 50 80 100 S20 160 20 200 S80 260 80 300"/></svg>
+    <svg class="cn-duong3__ve cn-duong3__ve--ngang" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 C120 150 100 60 170 60 S330 150 500 150 S700 60 830 60 S940 150 1000 150"/><path class="cn-duong3__chay" d="M0 150 C120 150 100 60 170 60 S330 150 500 150 S700 60 830 60 S940 150 1000 150"/></svg>
+    <p class="cn-duong3__dau"><i></i>Hôm nay</p>
+    <ol>{''.join(f'<li class="cn-duong3__tram cn-duong3__tram--{s}"><span class="cn-duong3__moc">{_nt_ic(ic)}<em>{s}</em></span><div><small>Chặng {s}</small><b>{t}</b><p>{m}</p></div></li>' for ic, (s, t, m) in zip(('nghe', 'tay', 'nha'), CN_BUOC))}</ol>
+    <p class="cn-duong3__cuoi">{_nt_ic('troi')}<span>Khỏe từ bên trong, mỗi ngày</span></p>
+  </div>
 </div></section>
 
 <section class="nt-khoi cn-tin" aria-labelledby="cn-tin"><div class="khung">
   <p class="nt-mat">Vì sao bạn có thể tin</p><h2 id="cn-tin" class="nt-h2">Những điều có thật</h2>
-  <ul class="cn-so">{''.join(f'<li><span class="cn-so__ic">{_nt_ic(ic)}</span><b>{s}</b><span>{t}</span></li>' for ic, (s, t) in zip(('lich', 'giay', 'hoc', 'nhom', 'la'), CN_SO))}</ul>
-  <div class="cn-loi"><p class="nt-mat">Ba lời tôi giữ</p><ul>{''.join(f'<li><span class="cn-loi__ic">{_nt_ic("khien")}</span>{x}</li>' for x in CN_BA_LOI)}</ul></div>
-  <p class="cn-giua"><a class="nt-lien" href="chung-nhan.html">Xem chứng nhận</a> <a class="nt-lien" href="cd-nhat-ky.html">Xem nhật ký đồng hành</a></p>
+  <div class="cn-so2" role="list">
+    <div class="cn-so2__tam" role="listitem"><span class="cn-so2__vong" aria-hidden="true"></span><span class="cn-huy">{_nt_ic('giay')}</span><b>GPHN</b><span>Y sĩ Y học cổ truyền</span><small>Giấy phép số {GPHN}</small></div>
+    {''.join(f'<div class="cn-so2__o cn-so2__o--{i}" role="listitem"><span class="cn-so2__ic">{_nt_ic(ic)}</span><b>{so}</b><span class="cn-so2__hat" aria-hidden="true">{"<i></i>" * n}{"<em>+</em>" if them else ""}</span><span>{t}</span></div>' for i, (ic, so, n, them, t) in enumerate((('lich', '7+', 7, True, 'năm thực hành'), ('hoc', '3', 3, False, 'khóa đào tạo nghề'), ('nhom', '4', 4, False, 'workshop tự chăm sóc'), ('la', '4', 4, False, 'cộng đồng tu học đã đồng hành')), 1))}
+  </div>
+  <div class="cn-loi2"><p class="nt-mat">Ba lời tôi giữ</p><ol>{''.join(f'<li><span class="cn-loi2__an">{_nt_ic(ic)}<em>{i}</em></span><small>Lời giữ {i}</small><b>{x}</b></li>' for i, (ic, x) in enumerate(zip(('khien', 'nguoi', 'yte'), CN_BA_LOI), 1))}</ol></div>
+  <div class="cn-xem"><a href="chung-nhan.html"><span>{_nt_ic('giay')}</span><b>Xem chứng nhận</b><small>Giấy phép, chứng chỉ đào tạo</small><i aria-hidden="true">→</i></a><a href="cd-nhat-ky.html"><span>{_nt_ic('nhat-ky')}</span><b>Xem nhật ký đồng hành</b><small>Lớp học, workshop đã tổ chức</small><i aria-hidden="true">→</i></a></div>
 </div></section>
 
 <section class="nt-khoi" aria-labelledby="cn-nk"><div class="khung" data-cong-dong data-goc="/">
@@ -9933,13 +9944,23 @@ home = f"""
 </div></section>
 <script src="assets/cong-dong.js" defer></script>
 
-<section class="nt-khoi nt-ket cn-ket" aria-labelledby="nt-ket"><div class="khung">
-  <span class="cn-huy cn-ket__ic">{_nt_ic("la")}</span>
-  <h2 id="nt-ket" class="nt-h2">Bạn không cần đợi đến khi đau mới bắt đầu.</h2>
-  <p class="nt-mo">Hãy bắt đầu từ một buổi gặp. Bạn kể, tôi lắng nghe.</p>
-  <div class="nt-hero__nut" style="justify-content:center"><a class="nt-nut nt-nut--chinh" href="dat-lich.html">Đặt lịch gặp miễn phí</a></div>
-  <p class="nt-mo nt-nho"><a href="tel:0915472315">0915.472.315</a> (Zalo) · 5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi</p>
-</div></section>
+<section class="nt-khoi nt-ket cn-ket" aria-labelledby="nt-ket">
+  <div class="cn-ket__la" aria-hidden="true">{''.join(f'<i style="--x:{x}%;--d:{d}s;--t:{t}s;--s:{z}">{_nt_ic("la")}</i>' for x, d, t, z in ((8, 0, 14, 1), (22, 5, 18, .7), (48, 2, 16, .9), (70, 8, 20, .6), (88, 3, 15, 1.1)))}</div>
+  <div class="khung cn-ket__luoi">
+    <div class="cn-ket__anh"><picture><source type="image/webp" srcset="assets/img/thay-nhon-bia-dt-640.webp"><img src="assets/img/thay-nhon-bia-dt-640.jpg" alt="Nguyễn Quý Nhơn mỉm cười, sẵn sàng lắng nghe" width="640" height="800" loading="lazy" decoding="async"></picture><span class="cn-ket__nhan"><i></i>Buổi gặp đầu tiên miễn phí</span></div>
+    <div class="cn-ket__chu">
+      <p class="nt-mat">Lời mời</p>
+      <h2 id="nt-ket" class="nt-h2">Bạn không cần đợi đến khi đau mới bắt đầu.</h2>
+      <p class="nt-mo">Hãy bắt đầu từ một buổi gặp. Bạn kể, tôi lắng nghe.</p>
+      <a class="nt-nut nt-nut--chinh cn-ket__nut" href="dat-lich.html">{_nt_ic("lich")}Đặt lịch gặp miễn phí</a>
+      <div class="cn-ket__loi">
+        <a href="{ZALO}" target="_blank" rel="noopener"><span>{_nt_ic("nhom")}</span><b>Nhắn Zalo</b><small>Hỏi nhanh</small></a>
+        <a href="tel:0915472315"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><b>Gọi điện</b><small>0915.472.315</small></a>
+        <a href="{LINK_GOOGLE_MAPS}" target="_blank" rel="noopener"><span>{_nt_ic("nha")}</span><b>Chỉ đường</b><small>Lê Lợi, Quảng Ngãi</small></a>
+      </div>
+    </div>
+  </div>
+</section>
 </div>
 """
 
