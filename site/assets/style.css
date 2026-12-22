@@ -4426,3 +4426,100 @@ body.ndn-trang .tt-nut__bt{color:#A8372B}
   .cn-bia--anh .nt-bia__dan{margin-top:14px;font-size:16.5px}
   .cn-bia--anh .cn-bia__uy-tin{font-size:12.5px;margin-top:8px}
   .cn-bia--anh .nt-hero__nut{margin-top:14px}}
+/* ===== TRANG CHỦ CÓ CHIỀU SÂU (Thầy 22/12/2026): bìa phủ xanh chìm, biểu tượng + họa tiết cho các khối ===== */
+.cn{--xanh-chim:#0A1F17;--xanh-chim-2:#0F2C20;--anh-vang:linear-gradient(180deg,#F6E3B0 0%,#E1B65B 55%,#B98B35 100%)}
+/* Bìa: phủ tông xanh chìm lên ảnh, ánh sáng sau lưng Thầy, khung vàng mảnh */
+.cn-bia--anh{background:var(--xanh-chim)}
+.cn-bia--anh .nt-bia__mo img{filter:saturate(.9) contrast(1.06) brightness(.92)}
+.cn-bia--anh .nt-bia__mo{position:relative}
+.cn-bia--anh .nt-bia__mo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,61,38,.55),rgba(8,30,20,.6));mix-blend-mode:multiply;pointer-events:none}
+.cn-bia__sang{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34% 52% at 78% 36%,rgba(240,214,150,.20),transparent 70%),radial-gradient(ellipse 120% 90% at 50% 45%,transparent 55%,rgba(4,14,10,.6) 100%)}
+.cn-bia__khung{position:absolute;inset:88px 22px 22px;border:1px solid rgba(225,182,91,.22);border-radius:22px;pointer-events:none;z-index:0}
+.cn-bia__khung::before,.cn-bia__khung::after{content:"";position:absolute;width:26px;height:26px;border:solid #C9AE7C;opacity:.7}
+.cn-bia__khung::before{top:-1px;left:-1px;border-width:1.5px 0 0 1.5px;border-radius:22px 0 0 0}
+.cn-bia__khung::after{bottom:-1px;right:-1px;border-width:0 1.5px 1.5px 0;border-radius:0 0 22px 0}
+.cn-bia--anh .cn-bia__ten span{background:var(--anh-vang);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 18px rgba(0,0,0,.55))}
+.cn-bia--anh .nt-bia__phu{color:#E8C878}
+.cn-bia--anh .nt-nut--chinh{background:var(--anh-vang);color:#1A1406;box-shadow:0 10px 30px -10px rgba(225,182,91,.6)}
+.cn-bia--anh .nt-nut--phu{background:rgba(10,31,23,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-color:rgba(225,182,91,.5)}
+@media(min-width:900px){.cn-bia--anh .nt-bia__tranh::after{background:linear-gradient(90deg,rgba(8,26,18,.92) 0,rgba(8,26,18,.7) 30%,rgba(8,26,18,.15) 58%,rgba(8,26,18,0) 70%),linear-gradient(180deg,transparent 78%,var(--xanh-chim) 100%)}}
+@media(max-width:899px){
+  .cn-bia__khung{inset:76px 12px 12px;border-radius:16px}
+  .cn-bia__sang{background:radial-gradient(ellipse 60% 34% at 68% 26%,rgba(240,214,150,.18),transparent 70%)}
+  .cn-bia--anh .nt-bia__tranh::after{background:linear-gradient(180deg,rgba(8,26,18,0) 42%,rgba(8,26,18,.65) 60%,rgba(8,26,18,.95) 80%,var(--xanh-chim) 100%)}}
+
+/* Nền các khối: xanh chìm xen kẽ, quầng sáng, họa tiết lá tre vẽ nét */
+.cn>.nt-khoi:not(.nt-bia){position:relative;isolation:isolate;padding-block:clamp(56px,7vw,96px)}
+.cn>.nt-khoi:not(.nt-bia):nth-of-type(odd){background:radial-gradient(ellipse 70% 60% at 12% 0%,rgba(79,143,46,.10),transparent 70%),var(--xanh-chim)}
+.cn>.nt-khoi:not(.nt-bia):nth-of-type(even){background:radial-gradient(ellipse 60% 70% at 92% 100%,rgba(225,182,91,.07),transparent 70%),var(--xanh-chim-2)}
+.cn>#can-gi::after,.cn>.cn-tin::after{content:"";position:absolute;z-index:-1;top:30px;right:-10px;width:clamp(120px,16vw,220px);aspect-ratio:220/420;background:url(hoa-tiet-tre.svg) no-repeat center/contain;opacity:.13;pointer-events:none}
+.cn>.cn-tin::after{right:auto;left:-20px;transform:scaleX(-1)}
+/* Dải phân cách giữa khối: vạch vàng + hạt thoi */
+.cn>.nt-khoi:not(.nt-bia)+.nt-khoi::before{content:"";position:absolute;top:0;left:50%;transform:translate(-50%,-50%);width:min(300px,60vw);height:14px;background:linear-gradient(90deg,transparent,rgba(201,174,124,.7) 40%,transparent 40%,transparent 60%,rgba(201,174,124,.7) 60%,transparent) center/100% 1px no-repeat}
+.cn>.nt-khoi:not(.nt-bia)+.nt-khoi>.khung::before{content:"";position:absolute;top:-6px;left:50%;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);border:1px solid #C9AE7C;background:var(--xanh-chim)}
+.cn>.nt-khoi>.khung{position:relative}
+.cn>.nt-khoi:not(.nt-bia)+.nt-khoi>.khung::before{top:calc(-1 * clamp(56px,7vw,96px) - 5px)}
+/* Nhãn khối có số thứ tự */
+.cn{counter-reset:khoi}
+.cn>.nt-khoi:not(.nt-bia):not(.nt-ket) .khung>.nt-mat:first-child,.cn>.cn-ai .nt-mat{counter-increment:khoi}
+.cn>.nt-khoi:not(.nt-bia):not(.nt-ket) .khung>.nt-mat:first-child::before,.cn>.cn-ai .nt-mat::before{content:counter(khoi,decimal-leading-zero);font:500 15px/1 var(--serif);letter-spacing:.06em;color:var(--vang);padding-right:12px;border-right:1px solid rgba(225,182,91,.4);width:auto;height:auto;background:none}
+.cn .nt-h2{text-wrap:balance}
+
+/* Huy hiệu biểu tượng dùng chung */
+.cn-huy{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;color:var(--vang);background:radial-gradient(circle at 35% 30%,rgba(225,182,91,.22),rgba(225,182,91,.04) 70%);border:1px solid rgba(225,182,91,.45);box-shadow:0 0 0 6px rgba(225,182,91,.05),0 10px 26px -12px rgba(0,0,0,.8)}
+.cn-huy svg,.cn-ic svg,.cn-so__ic svg,.cn-loi__ic svg{width:26px;height:26px}
+
+/* Thẻ "Bạn đang cần gì" */
+.cn-can__o{position:relative;overflow:hidden;background:linear-gradient(165deg,rgba(225,182,91,.07),rgba(255,255,255,.015) 45%),var(--dem-2);transition:transform .3s,border-color .3s,box-shadow .3s}
+.cn-can__o::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#E1B65B,transparent);opacity:.8}
+.cn-can__o:hover{transform:translateY(-4px);border-color:rgba(225,182,91,.45);box-shadow:0 22px 40px -24px rgba(0,0,0,.9)}
+.cn-can__o .cn-ic{width:52px;height:52px;border:1px solid rgba(225,182,91,.4);box-shadow:0 0 0 5px rgba(225,182,91,.05)}
+.cn-can__nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto!important}
+.cn-can__nut .nt-lien{border:1px solid rgba(225,182,91,.4);border-radius:999px;padding:7px 14px;font-size:14px}
+.cn-can__nut .nt-lien:first-child{background:rgba(225,182,91,.12)}
+.cn-can__nut .nt-lien::after{content:" →"}
+/* Ảnh Tôi là ai */
+.cn-ai__anh img{box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 1px rgba(225,182,91,.3),0 0 0 10px rgba(225,182,91,.05)}
+/* Thân · Tâm · Nếp sống: ba huy hiệu nối bằng sợi vàng */
+.cn-vong{position:relative}
+@media(min-width:760px){.cn-vong::before{content:"";position:absolute;top:29px;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,rgba(225,182,91,.6),transparent)}}
+.cn-vong__o{border-radius:20px;border:1px solid rgba(225,182,91,.22);background:linear-gradient(180deg,rgba(225,182,91,.06),transparent 60%);align-items:center;padding:0 20px 24px;position:relative}
+.cn-vong__o .cn-huy{margin:-1px auto 6px;position:relative;z-index:1;background-color:var(--xanh-chim)}
+.cn-vong{margin-top:44px}
+.cn-vong__o{padding-top:0;margin-top:29px}.cn-vong__o .cn-huy{margin-top:-29px}
+.cn-diem{display:inline-block;margin-top:28px!important;padding:12px 26px!important;border:1px solid rgba(225,182,91,.45);background:linear-gradient(90deg,rgba(225,182,91,.04),rgba(225,182,91,.14),rgba(225,182,91,.04))!important}
+/* Sáu việc */
+.cn-viec .tc-lv__o{background:linear-gradient(165deg,rgba(225,182,91,.06),transparent 50%),var(--dem-2);transition:transform .3s,border-color .3s}
+.cn-viec .tc-lv__o:hover{transform:translateY(-4px);border-color:rgba(225,182,91,.45)}
+.cn-viec .tc-lv__ma{background:radial-gradient(circle at 35% 30%,rgba(225,182,91,.2),transparent 70%);box-shadow:0 0 0 6px rgba(225,182,91,.05)}
+.cn-viec .tc-lv__ma svg{width:24px;height:24px}
+/* Ba bước: thẻ tối, số lớn ánh vàng, đường nối */
+.cn-buoc{position:relative;counter-reset:none}
+@media(min-width:760px){.cn-buoc{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px}
+  .cn-buoc::before{content:"";position:absolute;top:58px;left:12%;right:12%;border-top:1px dashed rgba(225,182,91,.45);z-index:0}}
+.cn-buoc .tc-cap__o{position:relative;z-index:1;background:linear-gradient(170deg,rgba(225,182,91,.09),rgba(255,255,255,.01) 55%),var(--dem-2);color:var(--chu);border:1px solid rgba(225,182,91,.25);padding:28px 24px 26px;overflow:hidden}
+.cn-buoc .tc-cap__o small{display:block;margin-top:16px;color:var(--dong);letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.cn-buoc .tc-cap__o b{display:block;font:500 24px/1.25 var(--serif);color:var(--chu);margin:6px 0 8px}
+.cn-buoc .tc-cap__o p{color:var(--mo-dem);margin:0}
+.cn-buoc .cn-huy{background-color:var(--xanh-chim)}
+.cn-buoc__so{position:absolute;top:6px;right:16px;font:600 88px/1 var(--serif);background:var(--anh-vang);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.22}
+/* Những điều có thật */
+.cn-so li{background:linear-gradient(180deg,rgba(225,182,91,.06),transparent 70%);border-color:rgba(225,182,91,.22);padding:22px 14px}
+.cn-so__ic{display:grid;place-items:center;color:var(--dong);margin-bottom:4px}
+.cn-so b{background:var(--anh-vang);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cn-loi ul{display:grid!important;gap:12px}
+@media(min-width:760px){.cn-loi ul{grid-template-columns:repeat(3,1fr)}}
+.cn-loi li{display:flex;align-items:center;gap:12px;text-align:left;border-radius:14px!important;padding:14px 18px!important;background:rgba(255,255,255,.02)}
+.cn-loi__ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--vang);background:rgba(225,182,91,.1)}
+.cn-loi__ic svg{width:22px;height:22px}
+.cn-loi>.nt-mat{justify-content:center}
+/* Lời mời cuối: nền ảnh mờ + khung vàng */
+.cn>.cn-ket{background:linear-gradient(180deg,rgba(8,26,18,.82),rgba(8,26,18,.92)),url(img/rung-tre-sang-nhoe.webp) center/cover!important;border-top:0}
+.cn-ket>.khung{border:1px solid rgba(225,182,91,.3);border-radius:24px;padding:clamp(32px,5vw,56px) 20px;background:radial-gradient(ellipse 60% 80% at 50% 0,rgba(225,182,91,.1),transparent 70%)}
+.cn-ket__ic{margin:0 auto 18px}
+.cn-ket .nt-nut--chinh{background:var(--anh-vang);color:#1A1406}
+@media(prefers-reduced-motion:reduce){.cn-can__o,.cn-viec .tc-lv__o{transition:none}}
+.cn>.cn-tin::after{display:none}
+.cn-bia--anh .nt-bia__mo::after{background:radial-gradient(ellipse 24% 46% at 79% 42%,rgba(15,61,38,.08),rgba(15,61,38,.5) 100%);mix-blend-mode:multiply}
+.cn-bia--anh .nt-bia__mo img{filter:saturate(.95) contrast(1.05)}
+@media(max-width:899px){.cn-bia--anh .nt-bia__mo::after{background:radial-gradient(ellipse 40% 26% at 66% 30%,rgba(15,61,38,.05),rgba(15,61,38,.5) 100%)}}
