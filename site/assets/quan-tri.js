@@ -28,12 +28,12 @@
         return d;
       });
   }
-  const oThanh = $('[data-qt-thanh]'), oPL = $('[data-pl-qt]'), oAS = $('[data-as-qt]');
+  const oThanh = $('[data-qt-thanh]'), oPL = $('[data-pl-qt]'), oAS = $('[data-as-qt]'), oDL = $('[data-dl-qt]');
   let nguoi = null;
   function hien(man) {
     fDN.hidden = man !== 'dn'; oChinh.hidden = man !== 'ds'; fSua.hidden = man !== 'sua'; oDK.hidden = man !== 'dk';
-    oPL.hidden = man !== 'pl'; oAS.hidden = man !== 'as'; oThanh.hidden = man === 'dn';
-    const tab = man === 'pl' || man === 'as' ? man : 'cd';
+    oPL.hidden = man !== 'pl'; oAS.hidden = man !== 'as'; oDL.hidden = man !== 'dl'; oThanh.hidden = man === 'dn';
+    const tab = man === 'pl' || man === 'as' || man === 'dl' ? man : 'cd';
     document.querySelectorAll('[data-qt-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.qtTab === tab)));
     window.scrollTo(0, 0);
   }
@@ -41,7 +41,8 @@
   window.QT = { hien, h, coQuyen, nguoi: () => nguoi };
   document.querySelectorAll('[data-qt-tab]').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.qtTab === 'pl') { hien('pl'); document.dispatchEvent(new Event('qt:pl')); }
-    else if (b.dataset.qtTab === 'as') { hien('as'); document.dispatchEvent(new Event('qt:as')); } else taiDS();
+    else if (b.dataset.qtTab === 'as') { hien('as'); document.dispatchEvent(new Event('qt:as')); }
+    else if (b.dataset.qtTab === 'dl') { hien('dl'); document.dispatchEvent(new Event('qt:dl')); } else taiDS();
   }));
   const ngayVN = s => s ? s.split('-').reverse().join('/') : '';
 
@@ -66,7 +67,10 @@
       $('[data-qt-tab="as"]').hidden = !coQuyen('asana_soan');
       const sel = fSua.elements.loai;
       sel.replaceChildren(h('option', { value: '' }, 'Chọn loại'), ...loai.map(x => h('option', {}, x)));
-      if (location.hash === '#84-asana' && coQuyen('asana_soan')) { hien('as'); document.dispatchEvent(new Event('qt:as')); }
+      $('[data-qt-tab="dl"]').hidden = !coQuyen('*');
+      if (coQuyen('*')) document.dispatchEvent(new Event('qt:dl-dem'));
+      if (location.hash === '#dat-lich' && coQuyen('*')) { hien('dl'); document.dispatchEvent(new Event('qt:dl')); }
+      else if (location.hash === '#84-asana' && coQuyen('asana_soan')) { hien('as'); document.dispatchEvent(new Event('qt:as')); }
       else if (location.hash === '#phap-lanh' || !coQuyen('cong_dong')) { hien('pl'); document.dispatchEvent(new Event('qt:pl')); }
       else taiDS();
     }).catch(() => hien('dn'));

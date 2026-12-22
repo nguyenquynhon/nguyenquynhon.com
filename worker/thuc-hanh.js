@@ -9,6 +9,7 @@
 // mọi truy vấn dữ liệu cá nhân đều lọc theo user_id của phiên: không có đường nào đọc nhật ký người khác.
 // Sai mật khẩu 6 lần → khóa 15 phút (theo tên đăng nhập và theo IP).
 import { SCHEMA_SQL } from './thuc-hanh-schema.js';
+import { datLich, qtDatLich, xuatDatLich, xoaDatLich } from './dat-lich.js';
 
 const BANG = { session: 'practice_sessions', journal: 'practice_journals', assessment: 'assessment_results', quiz: 'quiz_attempts', challenge: 'challenge_participants' };
 const PHIEN_NGAY = 60, SAI_TOI_DA = 6, KHOA_PHUT = 15, VONG = 100000, LO_TOI_DA = 200, DU_LIEU_TOI_DA = 16000;
@@ -77,10 +78,22 @@ export async function xuLy(req, kho, { ip = '' } = {}) {
       await kho.run('INSERT INTO content_reviews(practice_id,slug,review_status,reviewed_by,reviewed_at) VALUES(?,?,?,?,?) ON CONFLICT(practice_id) DO UPDATE SET slug=excluded.slug, review_status=excluded.review_status, reviewed_by=excluded.reviewed_by, reviewed_at=excluded.reviewed_at', id, slug, tt, ai, luc);
       return json({ ok: true, practice_id: id, review_status: tt, reviewed_by: ai, reviewed_at: luc });
     }
+    // Đơn đặt lịch có thông tin sức khỏe: chỉ tài khoản Admin (quyền '*') xem và sửa
+    if (duong === 'qt/dat-lich' || duong.startsWith('qt/dat-lich/')) {
+      if (!(req.headers.get('x-quyen') || '').split(',').includes('*')) return loi('Chỉ tài khoản Admin xem được đơn đặt lịch.', 403);
+      return await qtDatLich(kho, duong.slice('qt/dat-lich/'.length), req.method, than);
+    }
     if (duong === 'dang-ky' && req.method === 'POST') return await dangKy(kho, than, ip);
     if (duong === 'dang-nhap' && req.method === 'POST') return await dangNhap(kho, than, ip);
     if (duong === 'khoi-phuc' && req.method === 'POST') return await khoiPhuc(kho, than, ip);
     const nguoi = await nguoiDung(kho, req);
+    if (duong.startsWith('dat-lich/')) {
+      const chan = async () => { if (!ip) return false; if (await biKhoa(kho, 'dl:' + ip)) return true; await ghiSai(kho, 'dl:' + ip); return false; }; // 6 đơn mỗi lượt từ một IP
+      const r = await datLich(kho, nguoi, duong.slice(9), req.method, than, chan);
+      // "Đăng nhập một lần": mỗi lần mở trang Đặt lịch thì gia hạn phiên thêm 60 ngày
+      if (nguoi && duong === 'dat-lich/ho-so') r.headers.set('set-cookie', await giaHan(kho, req, nguoi));
+      return r;
+    }
     if (!nguoi && duong === 'bai-luu' && req.method === 'GET') return json({ dang_nhap: false, ds: [] });  // khách: không báo lỗi đỏ
     if (!nguoi) return loi('Xin đăng nhập.', 401);
     if (duong === 'toi' && req.method === 'GET') return json({ nguoi: congKhai(nguoi) });
@@ -124,6 +137,10 @@ async function nguoiDung(kho, req) {
   const r = (await kho.all('SELECT u.*, s.expires_at FROM auth_sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?', h))[0];
   if (!r || r.expires_at < bayGio()) return null;
   r._phien = h; return r;
+}
+async function giaHan(kho, req, u) {
+  await kho.run('UPDATE auth_sessions SET expires_at=? WHERE token_hash=?', new Date(Date.now() + PHIEN_NGAY * 864e5).toISOString(), u._phien);
+  return cookie(req.headers.get('cookie').match(/(?:^|;\s*)pe_tk=([0-9a-f]{64})/)[1], PHIEN_NGAY * 86400);
 }
 async function biKhoa(kho, khoa) { const r = (await kho.all('SELECT so,khoa_den FROM login_attempts WHERE khoa=?', khoa))[0]; return r && r.khoa_den > Date.now(); }
 async function ghiSai(kho, khoa) {
@@ -261,12 +278,13 @@ async function xuat(kho, u) {
   for (const [kind, bang] of Object.entries(BANG)) for (const r of await kho.all(`SELECT * FROM ${bang} WHERE user_id=? AND deleted_at IS NULL ORDER BY created_at`, u.id)) ban_ghi.push(raNgoai(kind, r));
   const cd = (await kho.all('SELECT data FROM user_settings WHERE user_id=?', u.id))[0];
   const bai_da_luu = await kho.all('SELECT url, title, saved_at FROM saved_articles WHERE user_id=? ORDER BY saved_at DESC', u.id);
-  return json({ dinh_dang: 'duc-nghiem-tri-thuc-hanh', schema_version: 1, xuat_luc: bayGio(), nguoi: congKhai(u), cai_dat: cd ? JSON.parse(cd.data) : {}, ban_ghi, bai_da_luu });
+  return json({ dinh_dang: 'duc-nghiem-tri-thuc-hanh', schema_version: 1, xuat_luc: bayGio(), nguoi: congKhai(u), cai_dat: cd ? JSON.parse(cd.data) : {}, ban_ghi, bai_da_luu, ...await xuatDatLich(kho, u.id) });
 }
 async function xoaDuLieu(kho, uid) {
   let n = 0;
   for (const bang of Object.values(BANG)) { n += (await kho.all(`SELECT COUNT(*) AS n FROM ${bang} WHERE user_id=?`, uid))[0].n; await kho.run(`DELETE FROM ${bang} WHERE user_id=?`, uid); }
   for (const b of ['progress_records', 'achievements', 'sync_logs', 'saved_articles']) await kho.run(`DELETE FROM ${b} WHERE user_id=?`, uid);
+  await xoaDatLich(kho, uid);
   return n;
 }
 

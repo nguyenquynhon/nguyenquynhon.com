@@ -3718,7 +3718,10 @@ cham_soc = f'''
 '''
 
 # ================= MODULE ĐẶT LỊCH SỨC KHỎE (Thầy gửi đặc tả 11/12/2026) =================
-# Một kênh duy nhất: Zalo. Form 6 bước A–E + Xem lại. Bấm "GỬI ĐĂNG KÝ QUA ZALO": kiểm tra ô bắt buộc,
+# TỪ 22/12/2026 (Thầy giao): đơn LƯU trên máy chủ (worker/dat-lich.js, Durable Object ThucHanh), khách đăng nhập một lần thì
+# tên + tình trạng sức khỏe tự điền sẵn lần sau; tối đa 3 khách mỗi ngày (KHACH_MOI_NGAY trong worker, KHACH_NGAY ở đây);
+# Thầy xem đơn ở /quan-tri/#dat-lich (chỉ Admin). Cách Zalo dưới đây chỉ còn là đường dự phòng khi máy chủ lỗi.
+# (Cũ) Một kênh duy nhất: Zalo. Form 6 bước A–E + Xem lại. Bấm "GỬI ĐĂNG KÝ QUA ZALO": kiểm tra ô bắt buộc,
 # soạn tin nhắn theo mẫu của Thầy, chép vào bộ nhớ tạm, mở Zalo. Web KHÔNG lưu dữ liệu (không máy chủ,
 # không localStorage, không công cụ phân tích). Đường dẫn Zalo đặt riêng ở site/assets/dat-lich-cau-hinh.json
 # (sửa file này là đổi, không cần sửa mã). Mã chạy: site/assets/dat-lich.js. CSS: khối .dl cuối style.css.
@@ -3732,7 +3735,7 @@ DL_HINH_THUC = ['Trực tiếp tại phòng', 'Trực tuyến', 'Cần tư vấn
 DL_CAP_CUU = ('<div class="dl-cap-cuu" role="note"><b>Khi có dấu hiệu nguy hiểm, đừng chờ đặt lịch</b>'
               '<p>Đau ngực, khó thở, yếu hoặc tê nửa người, méo miệng, nói khó, ngất, sốt cao co giật, chấn thương nặng, đau bụng dữ dội: '
               'xin gọi ngay <a href="tel:115">115</a> hoặc đến cơ sở y tế gần nhất.</p></div>')
-DL_BUOC = ['Nhu cầu', 'Giờ hẹn', 'Gửi Zalo']  # 17/12/2026: rút từ 6 bước còn 3 (bảng P1), các ô phụ gom vào mục mở thêm
+DL_BUOC = ['Nhu cầu', 'Giờ hẹn', 'Gửi đơn']  # 17/12/2026: rút từ 6 bước còn 3 (bảng P1), các ô phụ gom vào mục mở thêm
 
 
 def _dl_chon(ten, ds, kieu='checkbox'):
@@ -3758,6 +3761,7 @@ _DL_THANG = '<select name="sinh_thang" aria-label="Tháng sinh"><option value=""
 _DL_NAM = '<select name="sinh_nam" aria-label="Năm sinh"><option value="">Năm</option>' + ''.join(f'<option>{i}</option>' for i in range(2026, 1919, -1)) + '</select>'
 
 DL_FORM = f'''<form class="dl-form the hien-dan" data-dat-lich novalidate>
+  <div class="dl-tk" data-dl-tk hidden></div>
   <div class="dl-tien" aria-hidden="true"><ol>{''.join(f'<li data-dl-moc="{i}"><b>{i}</b><span>{t}</span></li>' for i, t in enumerate(DL_BUOC, 1))}</ol><div class="dl-tien__thanh"><i data-dl-thanh></i></div></div>
   <p class="dl-tien__chu" data-dl-chu aria-live="polite">Bước 1 / {len(DL_BUOC)}</p>
   {_dl_trang(1, 'Bạn cần chăm sóc điều gì?', 'Chọn ít nhất một điều. Chưa rõ thì chọn “Chưa rõ, cần tư vấn”.',
@@ -3768,7 +3772,7 @@ DL_FORM = f'''<form class="dl-form the hien-dan" data-dat-lich novalidate>
   {_dl_trang(2, 'Giờ hẹn và cách liên lạc', 'Chỉ họ tên và số điện thoại là bắt buộc. Tôi sẽ nhắn lại để chốt giờ.',
              '<div class="dl-hai">' + _dl_o('Họ và tên <em>*</em>', '<input name="ho_ten" required autocomplete="name" maxlength="80">')
              + _dl_o('Số điện thoại (Zalo) <em>*</em>', '<input name="dien_thoai" type="tel" required autocomplete="tel" inputmode="tel" maxlength="15" pattern="(\\+?84|0)[0-9 .]{8,12}">') + '</div>'
-             + _dl_o('Ngày mong muốn', '<input type="date" name="ngay" data-dl-ngay>')
+             + _dl_nhom('Ngày mong muốn', '<div class="dl-ngay" data-dl-ngay-ds hidden></div><label><span class="dl-o__nhan"><small>Hoặc chọn ngày khác</small></span><input type="date" name="ngay" data-dl-ngay></label><p class="dl-ngay__bao" data-dl-ngay-bao role="status"></p>', f'mỗi ngày tối đa {KHACH_NGAY} khách')
              + _dl_nhom('Khung giờ', _dl_chon('khung_gio', DL_GIO, 'radio'))
              + '<details class="dl-them-tt"><summary>Thêm thông tin để tôi chuẩn bị tốt hơn <small>(không bắt buộc)</small></summary>'
              + _dl_nhom('Ngày tháng năm sinh', f'<div class="dl-ba">{_DL_NGAY}{_DL_THANG}{_DL_NAM}</div>')
@@ -3784,11 +3788,14 @@ DL_FORM = f'''<form class="dl-form the hien-dan" data-dat-lich novalidate>
              + _dl_nhom('Phương pháp bạn mong muốn', _dl_chon('phuong_phap', DL_PHUONG_PHAP))
              + _dl_o('Mong muốn và kỳ vọng', '<textarea name="ky_vong" rows="2" maxlength="500" placeholder="Ví dụ: ngủ sâu hơn, bớt đau lưng để đi bộ được…"></textarea>')
              + '</details>')}
-  {_dl_trang(3, 'Xem lại và gửi qua Zalo', 'Đọc lại nội dung. Muốn sửa, bấm Quay lại.',
+  {_dl_trang(3, 'Xem lại và gửi đơn', 'Đọc lại nội dung. Muốn sửa, bấm Quay lại.',
              '<div class="dl-xem"><pre data-dl-xem></pre></div>'
-             '<label class="dl-dong-y"><input type="checkbox" name="dong_y" required><span>Tôi đồng ý gửi các thông tin trên, gồm thông tin sức khỏe, cho Quý Nhơn qua Zalo để được tư vấn và sắp xếp lịch chăm sóc. <em>*</em></span></label>'
-             '<p class="dl-luu">Website không lưu thông tin của bạn. Nội dung chỉ đi qua Zalo giữa bạn và Quý Nhơn. Đây là đăng ký nhu cầu chăm sóc, không thay thế chẩn đoán và điều trị y khoa.</p>'
-             '<button class="nut dl-gui" type="submit"><span class="dl-zalo" aria-hidden="true">Zalo</span>GỬI ĐĂNG KÝ QUA ZALO</button>'
+             '<label class="dl-dong-y"><input type="checkbox" name="dong_y" required><span>Tôi đồng ý gửi và lưu các thông tin trên, gồm thông tin sức khỏe, để Thầy Nhơn tư vấn và sắp xếp lịch chăm sóc. <em>*</em></span></label>'
+             '<div class="dl-nho" data-dl-nho><label class="dl-dong-y"><input type="checkbox" name="nho"><span><b>Nhớ thông tin cho lần sau.</b> Tôi đồng ý lưu tên và tình trạng sức khỏe vào tài khoản của tôi, lần sau đặt lịch khỏi điền lại.</span></label>'
+             '<div class="dl-nho__mk" data-dl-mk hidden><label><span class="dl-o__nhan">Đặt một mật khẩu <small>(ít nhất 8 ký tự)</small></span><input type="password" name="mat_khau_moi" autocomplete="new-password" maxlength="200"></label><p>Tên đăng nhập là số điện thoại của bạn. Trên máy này bạn chỉ cần làm một lần.</p></div></div>'
+             '<input class="dl-bay" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
+             '<p class="dl-luu">Chỉ tài khoản quản trị của tôi mở được đơn này, trợ lý không xem được. Bạn có thể nhắn tôi để xóa bất cứ lúc nào. <a href="quyen-rieng-tu.html">Quyền riêng tư</a>. Đây là đăng ký nhu cầu chăm sóc, không thay thế chẩn đoán và điều trị y khoa.</p>'
+             '<button class="nut dl-gui" type="submit">GỬI ĐƠN ĐẶT LỊCH</button>'
              '<div class="dl-sau" data-dl-sau hidden role="status" tabindex="-1"></div>')}
   <div class="dl-dieu-huong"><button type="button" class="nut vien" data-dl-lui>← Quay lại</button><button type="button" class="nut" data-dl-toi>Tiếp tục →</button></div>
   <p class="dl-loi" data-dl-loi role="alert" hidden></p>
@@ -3796,7 +3803,7 @@ DL_FORM = f'''<form class="dl-form the hien-dan" data-dat-lich novalidate>
 <noscript><p class="dl-luu">Trình duyệt đang tắt JavaScript. Xin nhắn Zalo trực tiếp: <a href="{ZALO}">0915.472.315</a>.</p></noscript>'''
 
 dat_lich = f'''
-{chuong_dau('·', 'Đặt lịch', 'Đặt lịch sức khỏe', '', 'Ba bước ngắn, gửi qua Zalo. Tôi nhắn lại để xác nhận lịch hẹn.')}
+{chuong_dau('·', 'Đặt lịch', 'Đặt lịch sức khỏe', '', 'Ba bước ngắn. Tôi nhắn lại để xác nhận lịch hẹn.')}
 <section class="muc dl" id="dat-lich"><div class="khung dl__luoi">
   {DL_FORM}
   <aside class="dl__ben hien-dan">
@@ -3876,7 +3883,7 @@ PL_BAT_DAU = loi_nhanh('', 'Thực hành', 'Bắt đầu từ việc nhỏ', 'Ch
     ('phap-lanh/an-toan.html', 'An toàn khi thực hành', 'Khi nào nên dừng, khi nào cần gặp thầy thuốc.', '')], id_='bat-dau')
 NYD_CHAM_SOC = loi_nhanh('', 'Chăm sóc', 'Chăm sóc sức khỏe', 'Dịch vụ trực tiếp tại Quảng Ngãi và kiến thức Y học cổ truyền.', [
     ('cham-soc.html', 'Dịch vụ chăm sóc', 'Xoa bóp, bấm huyệt, Yoga trị liệu, tư vấn.', ''),
-    ('dat-lich.html', 'Đặt lịch', 'Chọn dịch vụ, gửi qua Zalo, Quý Nhơn gọi lại.', ''),
+    ('dat-lich.html', 'Đặt lịch', 'Chọn dịch vụ, chọn ngày còn chỗ, Thầy Nhơn gọi lại.', ''),
     ('sk-san-pham.html', 'Sản phẩm dưỡng sinh', 'Thảo dược quen thuộc, làm thủ công.', ''),
     ('tinh-thuc/thu-vien.html', 'Tri thức sức khỏe', 'Bài viết, tài liệu, học dần.', ''),
     ('y-dao/dong-ho-sinh-hoc.html', 'Đồng hồ sinh học', 'Mười hai canh giờ của tạng phủ.', '')], id_='cham-soc-nhanh')
@@ -4654,7 +4661,7 @@ quan_tri = f'''
     <p class="thong-bao" role="status"></p>
   </form>
   <div class="qt__thanh" data-qt-thanh hidden><span>Xin chào <b data-qt-ten></b></span>
-    <span class="qt__tab" role="tablist"><button type="button" role="tab" data-qt-tab="cd">Cộng đồng</button><button type="button" role="tab" data-qt-tab="pl">Pháp Lành</button><button type="button" role="tab" data-qt-tab="as" hidden>84 Asana</button></span>
+    <span class="qt__tab" role="tablist"><button type="button" role="tab" data-qt-tab="dl" hidden>Đặt lịch</button><button type="button" role="tab" data-qt-tab="cd">Cộng đồng</button><button type="button" role="tab" data-qt-tab="pl">Pháp Lành</button><button type="button" role="tab" data-qt-tab="as" hidden>84 Asana</button></span>
     <button class="nut vien" type="button" data-qt-thoat>Đăng xuất</button></div>
   <div data-qt-chinh hidden>
     <section class="the qt__hoc" data-qt-hoc hidden></section>
@@ -4663,6 +4670,7 @@ quan_tri = f'''
   </div>
   <div data-pl-qt hidden></div>
   <div data-as-qt hidden></div>
+  <div data-dl-qt hidden></div>
   <form class="form the qt__sua" data-qt-sua hidden>
     <h2 data-qt-sua-tieu-de>Bài mới</h2>
     <div class="hai">
@@ -4693,6 +4701,7 @@ quan_tri = f'''
 <script src="assets/quan-tri.js" defer></script>
 <script src="assets/quan-tri-pl.js" defer></script>
 <script src="assets/quan-tri-asana.js" defer></script>
+<script src="assets/quan-tri-dl.js" defer></script>
 <p class="giua nho"><a href="pe/soan.html">Soạn bài thực hành (Practice Engine) →</a></p>
 '''
 
@@ -9555,13 +9564,13 @@ PE_PAGES = [('pe/index.html', 'Chương trình thực hành · Tự đánh giá,
 
 # ===== QUYỀN RIÊNG TƯ (Thầy giao 13/12/2026: "Làm trang Quyền riêng tư xong báo tôi ktra") =====
 # Bám đúng dữ liệu web đang thu thật: Durable Object ThucHanh (tài khoản, nhật ký, bài lưu), TuongTac (mã thiết bị),
-# CongDong (đăng ký tham gia hoạt động, quản trị), LuotXem (chỉ đếm số). Đặt lịch và Đăng ký gửi qua Zalo/email, web không lưu.
+# CongDong (đăng ký tham gia hoạt động, quản trị), LuotXem (chỉ đếm số). Đặt lịch lưu ở ThucHanh (worker/dat-lich.js).
 # Đổi cách thu dữ liệu ở đâu thì sửa QRT_MUC và QRT_CAP_NHAT ở đây.
 QRT_TEN = 'quyen-rieng-tu.html'
-QRT_CAP_NHAT = '13/12/2026'
+QRT_CAP_NHAT = '22/12/2026'
 QRT_TOM = [
     ('Đọc và thực hành không cần cho thông tin', 'Bạn đọc bài, làm bài thực hành, ghi nhật ký mà không cần tạo tài khoản. Khi chưa đăng nhập, nhật ký nằm trên chính máy của bạn.'),
-    ('Chỉ thu điều thật sự cần', 'Web không hỏi bệnh lý, không hỏi số căn cước, không thu ảnh cơ thể.'),
+    ('Chỉ thu điều thật sự cần', 'Tình trạng sức khỏe chỉ được hỏi khi bạn đặt lịch chăm sóc. Web không hỏi số căn cước, không thu ảnh cơ thể.'),
     ('Không bán, không quảng cáo', 'Không có cookie quảng cáo, không công cụ theo dõi, không chia sẻ dữ liệu để kinh doanh.'),
     ('Bạn làm chủ dữ liệu của mình', 'Bạn tự tải về, tự xóa ngay trên web, hoặc nhắn tôi để được hỗ trợ.'),
 ]
@@ -9583,24 +9592,27 @@ QRT_MUC = [
         'Để đếm "số người" bấm ba nút cuối bài, trình duyệt của bạn tự tạo một mã ngẫu nhiên. Mã này không gắn với tên, số điện thoại hay email. Máy chủ chỉ ghi mã đó đã bấm nút nào ở bài nào.',
         'Để chặn bấm hàng loạt, máy chủ giữ một bản băm (đã biến đổi, không đọc ngược được) của địa chỉ IP theo từng giờ, và xóa sau 2 giờ.',
         'Bộ đếm lượt truy cập chỉ cộng thêm một con số cho mỗi lần xem web, không lưu bất cứ điều gì về bạn.']),
-    ('Khi bạn tạo tài khoản Thực hành', [
+    ('Khi bạn tạo tài khoản', [
         'Tài khoản giúp bạn giữ nhật ký lâu dài và dùng trên nhiều máy. Tạo tài khoản là tự nguyện. Khi tạo, bạn đánh dấu đồng ý lưu dữ liệu, và web ghi lại thời điểm đồng ý đó.',
         ('ul', ['Thông tin tài khoản: tên đăng nhập (email hoặc số điện thoại), tên hiển thị nếu bạn ghi.',
                 'Mật khẩu và mã khôi phục: chỉ lưu bản băm. Không ai, kể cả tôi, đọc được mật khẩu của bạn.',
                 'Dữ liệu bạn đồng bộ: nhật ký, phiên thực hành, thử thách, kết quả tự đánh giá, bài đã lưu, cài đặt.',
-                'Cookie đăng nhập (tên <code>pe_tk</code>), hạn 60 ngày, trình duyệt không cho mã trên trang đọc được.',
+                'Cookie đăng nhập (tên <code>pe_tk</code>), hạn 60 ngày và tự gia hạn khi bạn mở trang Đặt lịch, trình duyệt không cho mã trên trang đọc được.',
                 'Số lần đăng nhập sai, kèm tên đăng nhập và địa chỉ IP, để khóa 15 phút khi sai quá 6 lần và chặn tạo tài khoản hàng loạt.']),
         'Trang quản trị của web không có chức năng xem nhật ký hay kết quả tự đánh giá của thành viên. Những dữ liệu này để bạn tự theo dõi chính mình.']),
     ('Khi bạn đăng ký tham gia hoạt động Cộng đồng', [
         'Với hoạt động có nút đăng ký trên trang <a href="dong-hanh.html">Cộng đồng</a>, web lưu họ tên, số điện thoại, số người đi cùng, ghi chú và thời điểm đăng ký, để tôi và hai trợ lý (Support1, Support2) liên hệ, sắp xếp chỗ.',
         'Địa chỉ IP được dùng tạm để giới hạn số lần gửi, chống gửi rác. Xin đừng ghi bệnh lý vào ô ghi chú. Khi hoạt động đã xong, bạn có thể nhắn để tôi xóa đăng ký của mình.']),
     ('Khi bạn đặt lịch hoặc đăng ký học', [
-        'Trang <a href="dat-lich.html">Đặt lịch</a> chỉ soạn sẵn tin nhắn. Bạn tự gửi qua Zalo của mình; web không lưu nội dung đó trên máy chủ.',
+        'Trang <a href="dat-lich.html">Đặt lịch</a> lưu những gì bạn điền trong đơn: họ tên, số điện thoại, ngày giờ mong muốn, nhu cầu, tình trạng sức khỏe và các ô không bắt buộc nếu bạn có ghi. Tôi dùng để liên hệ, sắp lịch và chuẩn bị buổi chăm sóc. Chỉ tài khoản quản trị của tôi (Admin) xem được; hai trợ lý không xem được.',
+        'Nếu bạn chọn "Nhớ thông tin cho lần sau", web tạo tài khoản bằng số điện thoại và lưu tên cùng tình trạng sức khỏe vào tài khoản đó để tự điền sẵn khi bạn đặt lịch lần sau. Bạn xóa được ngay ở trang Đặt lịch bằng nút "Xóa thông tin đã nhớ". Muốn xóa cả đơn đã gửi, bạn nhắn tôi.',
+        'Khách khác chỉ thấy mỗi ngày còn mấy chỗ, không thấy ai đã đặt. Địa chỉ IP được dùng để giới hạn số lần gửi, chống gửi rác.',
         'Trang <a href="hv-dang-ky.html">Đăng ký học</a> lưu họ tên, số điện thoại, chương trình bạn chọn, lời nhắn và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ lại. Bạn nhắn tôi thì đơn được xóa.',
         'Tin nhắn qua Zalo và email đi theo chính sách của Zalo và Google. Tôi chỉ dùng những gì bạn gửi để trả lời, sắp lịch và chăm sóc, không dùng vào việc khác.']),
     ('Thông tin sức khỏe', [
         'Thông tin về tình trạng sức khỏe là dữ liệu cá nhân nhạy cảm. Vì vậy web không có ô nào bắt buộc bạn khai bệnh lý.',
         'Khi bạn chủ động kể về sức khỏe trong lúc trao đổi hay khi đến chăm sóc trực tiếp, tôi chỉ dùng để chăm sóc bạn, giữ kín, không chia sẻ cho ai khi bạn chưa đồng ý, trừ khi pháp luật buộc phải cung cấp.',
+        'Trong đơn đặt lịch có ô đồng ý riêng cho việc gửi thông tin sức khỏe, và một ô riêng nữa nếu bạn muốn web nhớ cho lần sau. Không chọn ô thứ hai, bạn vẫn đặt lịch bình thường.',
         'Nếu sau này có chương trình đồng hành cần phiếu khai báo sức khỏe, phiếu đó sẽ có ô đồng ý riêng, nói rõ ai được xem và khi nào tự xóa, và trang này sẽ được cập nhật trước.']),
     ('Ai được xem và nơi lưu dữ liệu', [
         ('ul', ['Tôi (tài khoản Admin) và hai trợ lý theo quyền được giao. Mỗi người có đăng nhập riêng; không ai dùng chung mật khẩu.',
@@ -9611,12 +9623,12 @@ QRT_MUC = [
     ('Quyền của bạn và cách thực hiện', [
         'Theo Luật Bảo vệ dữ liệu cá nhân, bạn có quyền được biết, xem, sửa, tải về, xóa dữ liệu, hạn chế xử lý và rút lại sự đồng ý. Cách làm:',
         ('ul', ['<b>Tải về:</b> trong <a href="pe/so-tay.html">Sổ tay thực hành</a>, dùng "Xuất toàn bộ (JSON)" hoặc "Xuất nhật ký (CSV)"; khi đã đăng nhập, dùng "Tải dữ liệu trên máy chủ".',
-                '<b>Xóa:</b> "Xóa dữ liệu trên máy này", "Xóa dữ liệu trên máy chủ" hoặc "Xóa tài khoản" ngay trong Sổ tay. Xóa tài khoản là xóa luôn dữ liệu thực hành trên máy chủ.',
+                '<b>Xóa:</b> "Xóa dữ liệu trên máy này", "Xóa dữ liệu trên máy chủ" hoặc "Xóa tài khoản" ngay trong Sổ tay. Xóa tài khoản là xóa luôn dữ liệu thực hành và thông tin sức khỏe đã lưu. Nếu bạn còn lịch hẹn sắp tới, web chỉ giữ tên, số điện thoại và ngày giờ của buổi hẹn đó.',
                 '<b>Rút đồng ý:</b> xóa tài khoản, hoặc nhắn tôi.',
                 '<b>Những việc khác</b> (xóa đăng ký hoạt động, hỏi tôi đang giữ gì về bạn, khiếu nại): nhắn Zalo 0915.472.315 hoặc email ducnghiemtri@gmail.com. Tôi sẽ trả lời sớm nhất có thể, trong thời hạn pháp luật quy định.']),
         'Tôi có thể hỏi thêm vài điều để chắc chắn đúng là bạn trước khi xóa hay gửi dữ liệu, nhưng sẽ không bao giờ hỏi mật khẩu của bạn.']),
     ('Cookie', [
-        'Web chỉ dùng hai cookie cần thiết: <code>pe_tk</code> giữ đăng nhập tài khoản Thực hành, <code>qt</code> giữ đăng nhập của người quản trị. Không có cookie quảng cáo, không có công cụ phân tích hay theo dõi của bên thứ ba.']),
+        'Web chỉ dùng hai cookie cần thiết: <code>pe_tk</code> giữ đăng nhập tài khoản của bạn (Thực hành và Đặt lịch), <code>qt</code> giữ đăng nhập của người quản trị. Không có cookie quảng cáo, không có công cụ phân tích hay theo dõi của bên thứ ba.']),
     ('Người dưới 16 tuổi', [
         'Nếu bạn dưới 16 tuổi, xin có cha mẹ hoặc người giám hộ cùng đọc trang này và đồng ý trước khi tạo tài khoản hay gửi đăng ký.']),
     ('Bảo vệ dữ liệu và khi có sự cố', [
@@ -9764,7 +9776,7 @@ PAGES = [
     (YT_TEN, 'Huấn luyện viên Yoga trị liệu 100H · Tích hợp Y học cổ truyền và Y học tự nhiên · Học viện Sức khỏe Tỉnh thức', 'Chương trình đào tạo Huấn luyện viên Yoga trị liệu 100 giờ dành cho người đã tốt nghiệp HLV Yoga 200H: Yoga trị liệu, Y học cổ truyền ứng dụng, Naturopathy, giải phẫu chức năng. Khóa K1 khai giảng 16/07/2026 tại Đà Nẵng.', yoga_tri_lieu, ''),
     ('cham-soc.html', 'Chăm sóc sức khỏe · Xoa bóp bấm huyệt, Yoga trị liệu tại Quảng Ngãi · Đức Nghiêm Trí', 'Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi: xoa bóp bấm huyệt, đả thông kinh lạc, ngâm chân, xông hơi, Yoga trị liệu, hướng dẫn lối sống. Phương pháp và nền tảng chuyên môn của Nguyễn Quý Nhơn.', cham_soc, ''),
     ('chung-nhan.html', 'Bằng cấp và chứng nhận của Nguyễn Quý Nhơn · Y sỹ Y học cổ truyền · Đức Nghiêm Trí', 'Giấy phép hành nghề Y học cổ truyền số 802/QNG-GPHN, chứng chỉ Tác động cột sống, chứng nhận Yoga, Naturopathy, Kinesiology, Ayurveda và bằng kỹ sư của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', chung_nhan, ''),
-    ('dat-lich.html', 'Đặt lịch xoa bóp bấm huyệt, Yoga trị liệu Quảng Ngãi · Thầy Nhơn', 'Đặt lịch chăm sóc sức khỏe tại 5/5/3 Lê Lợi, Quảng Ngãi: ba bước ngắn, gửi qua Zalo 0915.472.315, Quý Nhơn nhắn lại xác nhận.', dat_lich, ''),
+    ('dat-lich.html', 'Đặt lịch xoa bóp bấm huyệt, Yoga trị liệu Quảng Ngãi · Thầy Nhơn', 'Đặt lịch chăm sóc sức khỏe tại 5/5/3 Lê Lợi, Quảng Ngãi: ba bước ngắn, xem ngày còn chỗ, Thầy Nhơn nhắn lại xác nhận.', dat_lich, ''),
     ('tim-kiem.html', 'Tìm kiếm · Đức Nghiêm Trí', 'Tìm bài viết, thực hành, chương trình và hoạt động trên web Đức Nghiêm Trí.', tim_kiem, ''),
     ('dong-hanh.html', 'Cộng đồng · Hoạt động của Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Thông báo, hoạt động sắp diễn ra và nhật ký học tập, giao lưu, tu tập, ngoại khóa, thiện nguyện, hành pháp của Quý Nhơn và học viên.', dong_hanh, ''),
     ('cd-nhat-ky.html', 'Nhật ký đồng hành · Đức Nghiêm Trí', 'Nhật ký học tập, tu tập, thiện nguyện và phụng sự Tam Bảo của Quý Nhơn và học viên.', cd_nhat_ky, ''),
