@@ -2353,7 +2353,19 @@ def _nt_ic(k):
          'tho': '<path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h6"/>',
          'tam': '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
          'an': '<path d="M5 11h14a7 7 0 0 1-14 0ZM12 4v4M8.5 5.5l1 2M15.5 5.5l-1 2"/>',
-         'van': '<circle cx="13" cy="4.5" r="2"/><path d="m7 21 3-7 3 2v5M10 14l1-5 4 3 3-1M8 10l3-1"/>'}[k]
+         'van': '<circle cx="13" cy="4.5" r="2"/><path d="m7 21 3-7 3 2v5M10 14l1-5 4 3 3-1M8 10l3-1"/>',
+         # Bộ thêm cho web cá nhân (22/12/2026), tự vẽ nét 24×24
+         'tay': '<path d="M3 14l4 4h8l5-5"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5Zm0 0c0-3 2-5 5-5 0 3-2 5-5 5Z"/>',
+         'la': '<path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15Z"/><path d="M5 19 14 10"/>',
+         'hoc': '<path d="M3 6c3-1 6-1 9 1v13c-3-2-6-2-9-1Z"/><path d="M21 6c-3-1-6-1-9 1v13c3-2 6-2 9-1Z"/>',
+         'nhom': '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5"/>',
+         'nghe': '<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 9a2 2 0 0 1 4 0c0 1.5-2 2-2 3.5"/>',
+         'nha': '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+         'lich': '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+         'giay': '<circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/>',
+         'khien': '<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6Z"/><path d="m9 12 2 2 4-4"/>',
+         'troi': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+         'nguoi': '<circle cx="12" cy="4.5" r="2"/><path d="M12 7v7M7 10l5-1 5 1M9 21l3-7 3 7"/>'}[k]
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 
 NT_CAN = [('dau', 'Đau mỏi', 'đau mỏi'), ('ngu', 'Giấc ngủ', 'ngủ'), ('tho', 'Hơi thở', 'thở'),
@@ -9818,12 +9830,12 @@ CN_CAN = [('dau', 'Mỏi vai gáy, đau lưng sau những giờ ngồi làm vi�
           ('ngu', 'Ngủ không sâu, sáng dậy vẫn mệt', 'Hơi thở chậm, nếp sinh hoạt và thói quen trước giờ ngủ.', 'pe/ha-nhip-truoc-khi-ngu.html'),
           ('tam', 'Căng thẳng, lo âu, đầu óc không lúc nào nghỉ', 'Thực hành tĩnh tâm, quan sát cảm xúc, cho tâm một chỗ để nghỉ.', 'pe/dieu-hoa-cang-thang-3-phut.html'),
           ('van', 'Muốn sống khỏe ngay khi còn khỏe', 'Yoga, vận động dưỡng sinh, ăn ngủ thuận tự nhiên.', 'pe/danh-thuc-khop-cot-song.html')]
-CN_VIEC = [('dau', 'Chăm sóc sức khỏe tự nhiên', 'Gặp riêng tại Quảng Ngãi: xoa bóp, bấm huyệt theo Y học cổ truyền.', 'cham-soc.html'),
+CN_VIEC = [('tay', 'Chăm sóc sức khỏe tự nhiên', 'Gặp riêng tại Quảng Ngãi: xoa bóp, bấm huyệt theo Y học cổ truyền.', 'cham-soc.html'),
            ('van', 'Yoga và vận động dưỡng sinh', 'Bài tập nhẹ, hợp thể trạng, tự tập được ở nhà.', 'pe/danh-thuc-khop-cot-song.html'),
            ('tho', 'Hơi thở và tĩnh tâm', 'Lớp trực tiếp và trực tuyến.', 'pe/tho-bung-cham-deu.html'),
-           ('tam', 'Đào tạo người làm nghề chăm sóc', 'Huấn luyện viên Yoga trị liệu 100 giờ, kỹ thuật viên xoa bóp ấn huyệt.', 'dong-hanh.html#dao-tao'),
-           ('ngu', 'Workshop và chia sẻ cộng đồng', 'Tại doanh nghiệp, trường học, chùa và đạo tràng.', 'cd-nhat-ky.html'),
-           ('an', 'Sản phẩm dưỡng sinh và sách', 'Thảo mộc dưỡng sinh, sách Âm dương Yoga trị liệu ứng dụng.', 'sk-san-pham.html')]
+           ('hoc', 'Đào tạo người làm nghề chăm sóc', 'Huấn luyện viên Yoga trị liệu 100 giờ, kỹ thuật viên xoa bóp ấn huyệt.', 'dong-hanh.html#dao-tao'),
+           ('nhom', 'Workshop và chia sẻ cộng đồng', 'Tại doanh nghiệp, trường học, chùa và đạo tràng.', 'cd-nhat-ky.html'),
+           ('la', 'Sản phẩm dưỡng sinh và sách', 'Thảo mộc dưỡng sinh, sách Âm dương Yoga trị liệu ứng dụng.', 'sk-san-pham.html')]
 CN_BUOC = [('1', 'Lắng nghe', 'Một buổi gặp miễn phí. Bạn kể, tôi nghe, không vội.'),
            ('2', 'Chăm sóc và hướng dẫn', 'Tôi chăm sóc cùng bạn và chỉ cách hợp với cơ thể bạn.'),
            ('3', 'Bạn tự chăm sóc', 'Bạn mang về vài việc nhỏ làm mỗi ngày, ngày càng ít phải nhờ người khác.')]
@@ -9853,7 +9865,8 @@ home = f"""
 <div class="nt cn">
 <section class="nt-bia cn-bia{" cn-bia--anh" if CN_ANH_BIA else ""}" aria-labelledby="nt-tieu-de">
   <div class="nt-bia__nen" aria-hidden="true"></div>
-  <div class="nt-bia__tranh"><div class="nt-bia__mo">{_cn_anh_bia()}</div></div>
+  <div class="nt-bia__tranh"><div class="nt-bia__mo">{_cn_anh_bia()}</div><i class="cn-bia__sang" aria-hidden="true"></i></div>
+  <i class="cn-bia__khung" aria-hidden="true"></i>
   <div class="nt-bia__doc" aria-hidden="true"><i></i><b><span>德</span><span>嚴</span><span>智</span></b><small>Đức Nghiêm Trí</small><i></i></div>
   <div class="khung nt-bia__chu">
     <div class="nt-bia__khoi">
@@ -9892,7 +9905,7 @@ home = f"""
 <section class="nt-khoi nt-tuyen cn-theo-duoi" aria-labelledby="cn-td"><div class="khung">
   <p class="nt-mat">Điều tôi theo đuổi</p>
   <h2 id="cn-td" class="nt-tuyen__cau">“Tôi không muốn ai phải phụ thuộc vào tôi. Tôi mong mỗi người hiểu cơ thể mình và tự chăm sóc được.”</h2>
-  <div class="cn-vong">{''.join(f'<div class="cn-vong__o"><b>{t}</b><span>{m}</span></div>' for t, m in CN_VONG)}</div>
+  <div class="cn-vong">{''.join(f'<div class="cn-vong__o"><span class="cn-huy">{_nt_ic(ic)}</span><b>{t}</b><span>{m}</span></div>' for ic, (t, m) in zip(('nguoi', 'tam', 'troi'), CN_VONG))}</div>
   <p class="cn-diem">Bác sĩ tốt nhất, trước hết, là chính mình.</p>
 </div></section>
 
@@ -9901,26 +9914,27 @@ home = f"""
   <div class="tc-lv cn-viec">{''.join(f'<a class="tc-lv__o" href="{h}"><span class="tc-lv__ma">{_nt_ic(ic)}</span><b>{t}</b><small>{m}</small></a>' for ic, t, m, h in CN_VIEC)}</div>
 </div></section>
 
-<section class="nt-khoi" style="padding-top:0" aria-labelledby="cn-buoc"><div class="khung">
+<section class="nt-khoi" aria-labelledby="cn-buoc"><div class="khung">
   <p class="nt-mat">Cách tôi đồng hành</p><h2 id="cn-buoc" class="nt-h2">Ba bước, bắt đầu từ lắng nghe</h2>
-  <ol class="tc-cap cn-buoc">{''.join(f'<li class="tc-cap__o"><small>Bước {s}</small><b>{t}</b><p>{m}</p></li>' for s, t, m in CN_BUOC)}</ol>
+  <ol class="tc-cap cn-buoc">{''.join(f'<li class="tc-cap__o"><span class="cn-buoc__so" aria-hidden="true">0{s}</span><span class="cn-huy">{_nt_ic(ic)}</span><small>Bước {s}</small><b>{t}</b><p>{m}</p></li>' for ic, (s, t, m) in zip(('nghe', 'tay', 'nha'), CN_BUOC))}</ol>
 </div></section>
 
 <section class="nt-khoi cn-tin" aria-labelledby="cn-tin"><div class="khung">
   <p class="nt-mat">Vì sao bạn có thể tin</p><h2 id="cn-tin" class="nt-h2">Những điều có thật</h2>
-  <ul class="cn-so">{''.join(f'<li><b>{s}</b><span>{t}</span></li>' for s, t in CN_SO)}</ul>
-  <div class="cn-loi"><p class="nt-mat">Ba lời tôi giữ</p><ul>{''.join(f'<li>{x}</li>' for x in CN_BA_LOI)}</ul></div>
+  <ul class="cn-so">{''.join(f'<li><span class="cn-so__ic">{_nt_ic(ic)}</span><b>{s}</b><span>{t}</span></li>' for ic, (s, t) in zip(('lich', 'giay', 'hoc', 'nhom', 'la'), CN_SO))}</ul>
+  <div class="cn-loi"><p class="nt-mat">Ba lời tôi giữ</p><ul>{''.join(f'<li><span class="cn-loi__ic">{_nt_ic("khien")}</span>{x}</li>' for x in CN_BA_LOI)}</ul></div>
   <p class="cn-giua"><a class="nt-lien" href="chung-nhan.html">Xem chứng nhận</a> <a class="nt-lien" href="cd-nhat-ky.html">Xem nhật ký đồng hành</a></p>
 </div></section>
 
-<section class="nt-khoi" style="padding-top:0" aria-labelledby="cn-nk"><div class="khung" data-cong-dong data-goc="/">
+<section class="nt-khoi" aria-labelledby="cn-nk"><div class="khung" data-cong-dong data-goc="/">
   <p class="nt-mat">Nhật ký đồng hành</p><h2 id="cn-nk" class="nt-h2">Những việc gần đây</h2>
   <div class="cd-luoi" data-cd-nhat-ky data-so="3">{CD_CHO}</div>
   <p class="cn-giua"><a class="nt-lien" href="cd-nhat-ky.html">Xem thêm</a></p>
 </div></section>
 <script src="assets/cong-dong.js" defer></script>
 
-<section class="nt-khoi nt-ket" aria-labelledby="nt-ket"><div class="khung">
+<section class="nt-khoi nt-ket cn-ket" aria-labelledby="nt-ket"><div class="khung">
+  <span class="cn-huy cn-ket__ic">{_nt_ic("la")}</span>
   <h2 id="nt-ket" class="nt-h2">Bạn không cần đợi đến khi đau mới bắt đầu.</h2>
   <p class="nt-mo">Hãy bắt đầu từ một buổi gặp. Bạn kể, tôi lắng nghe.</p>
   <div class="nt-hero__nut" style="justify-content:center"><a class="nt-nut nt-nut--chinh" href="dat-lich.html">Đặt lịch gặp miễn phí</a></div>
