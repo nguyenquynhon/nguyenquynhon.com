@@ -9913,7 +9913,7 @@ home = f"""
 
 <section class="nt-khoi" aria-labelledby="cn-viec"><div class="khung">
   <p class="nt-mat">Những việc tôi đang làm</p><h2 id="cn-viec" class="nt-h2">Sáu cách tôi đồng hành cùng mọi người</h2>
-  <div class="tc-lv cn-viec">{''.join(f'<a class="tc-lv__o" href="{h}"><span class="tc-lv__ma">{_nt_ic(ic)}</span><b>{t}</b><small>{m}</small></a>' for ic, t, m, h in CN_VIEC)}</div>
+  <div class="cn-viec2">{''.join(f'<a class="cn-viec2__o" href="{h}"><span class="cn-viec2__anh"><img src="assets/img/cong-kg/{a}.webp" alt="" width="480" height="360" loading="lazy" decoding="async"></span><span class="cn-viec2__so">0{i}</span><span class="cn-viec2__ic">{_nt_ic(ic)}</span><b>{t}</b><small>{m}</small><i aria-hidden="true">Xem →</i></a>' for i, (a, (ic, t, m, h)) in enumerate(zip(('cham-soc', 'yoga-tri-lieu', 'mt-tinh-tam', 'giang-vien', 'hoat-dong', 'sach-san-pham'), CN_VIEC), 1))}</div>
 </div></section>
 
 <section class="nt-khoi" aria-labelledby="cn-buoc"><div class="khung">
