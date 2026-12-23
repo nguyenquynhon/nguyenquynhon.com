@@ -4758,3 +4758,9 @@ body.ndn-trang .tt-nut__bt{color:#A8372B}
 @media(max-width:380px){ul.chip-luoi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Hoàn cảnh khó khăn, quý Tăng Ni (Thầy chốt 23/12/2026) */
 .gia__ps li{align-content:start}.gia__ps p{margin:0;font-size:17px;line-height:1.6}
+/* Gói chăm sóc định kỳ (Thầy chốt 23/12/2026) */
+.gia__goi{max-width:760px;margin:0 auto 24px;padding:24px 20px;display:grid;gap:6px;text-align:center;border:1px solid var(--vang);border-radius:18px;background:rgba(225,182,91,.07)}
+.gia__goi small{font-size:15px;color:var(--vang-2)}.gia__goi b{font-size:21px}
+.gia__goi strong{font:600 38px/1.2 var(--serif);color:var(--vang-2)}.gia__goi span{font-size:18px}
+.gia__goi p{margin:8px auto 0;max-width:600px;font-size:17px;line-height:1.6;text-wrap:pretty}
+.gia__dong b{font-size:inherit!important;color:var(--vang-2)}

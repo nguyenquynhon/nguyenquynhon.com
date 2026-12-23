@@ -3627,6 +3627,12 @@ GIO_LAM = '8:00 – 19:00 hằng ngày'
 KHACH_NGAY = 3
 GIA_DV = [('Chăm sóc một vùng', '400.000đ', '45–55 phút', 'Chọn vùng bạn đang mỏi nhất.'),
           ('Chăm sóc toàn thân', '750.000đ', '75–90 phút', 'Đả thông kinh lạc toàn diện.')]
+# Gói định kỳ: Thầy chốt 23/12/2026. Đổi giá thì sửa cả GOI_DK_DONG.
+GOI_DK = ('Gói chăm sóc định kỳ', '500.000đ', 'mỗi buổi toàn thân · mỗi tháng 1 buổi, 12 buổi trong 1 năm')
+GOI_DK_DONG = 'Đóng một lần 12 buổi: <b>6.000.000đ</b>. Hoặc chia hai lần, mỗi lần 6 buổi: <b>3.000.000đ</b>.'
+GOI_DK_KHOI = f'''<div class="gia__goi"><small>Ưu đãi cho người chăm sóc đều đặn</small><b>{GOI_DK[0]}</b><strong>{GOI_DK[1]}</strong><span>{GOI_DK[2]}</span>
+    <p class="gia__dong">{GOI_DK_DONG}</p>
+    <p>Phòng bệnh hơn chữa bệnh. Mấy buổi đầu theo giá từng buổi ở trên. Khi cơ thể đã nhẹ hơn, tôi khuyên bạn giữ nhịp mỗi tháng một buổi. Chỗ nào mới mỏi, mới đau vặt thì tôi chăm sóc luôn trong buổi đó.</p></div>'''
 # Thầy chốt 23/12/2026: ngâm chân, xông hơi tính riêng. Có mức giá thì thêm vào GIA_DV và sửa câu này.
 GIA_RIENG = '<b>Ngâm chân, xông hơi tính giá riêng</b>, không nằm trong buổi đả thông kinh lạc. Tôi báo giá trước khi làm.'
 # Thầy chốt 23/12/2026: người khó khăn miễn phí, quý Tăng Ni tùy hỷ.
@@ -3636,6 +3642,7 @@ GIA_KHOI = f'''<section class="muc gia" id="gia"><div class="khung">
   <h2 class="gia__ten">Giá và giờ làm việc</h2>
   <p class="gia__dan"><b>Tư vấn và kiểm tra sức khỏe miễn phí.</b> Bạn đồng ý làm thì mới tính phí.</p>
   <ul class="gia__ds">{''.join(f'<li><b>{t}</b><strong>{g}</strong><span>{tg}</span><small>{m}</small></li>' for t, g, tg, m in GIA_DV)}</ul>
+  {GOI_DK_KHOI}
   <p class="gia__dan" style="margin-top:18px">{GIA_RIENG}</p>
   <ul class="gia__ds gia__ps">{''.join(f'<li><b>{t}</b><p>{m}</p></li>' for t, m in GIA_PHUNG_SU)}</ul>
   <p class="gia__gio"><b>{GIO_LAM}</b><br>Mỗi ngày tôi chỉ nhận tối đa {KHACH_NGAY} khách, xin đặt lịch trước để không phải chờ.</p>
@@ -3816,7 +3823,7 @@ dat_lich = f'''
   <aside class="dl__ben hien-dan">
     <p class="so-muc"><b>·</b><i></i>Phòng chăm sóc sức khỏe</p>
     <ul class="ds"><li>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi</li><li>Vội thì <a href="{ZALO}" target="_blank" rel="noopener">nhắn Zalo</a> hoặc <a href="tel:0915472315">gọi 0915.472.315</a></li><li>{GIO_LAM}. Mỗi ngày tối đa {KHACH_NGAY} khách, xin đặt lịch trước</li><li><a href="cham-soc.html#huong-dan">Hướng dẫn trước và sau buổi chăm sóc</a></li><li>Lịch hẹn chỉ chính thức khi tôi nhắn xác nhận</li></ul>
-    <div class="tt-an-toan gia-gon"><b>Chi phí</b><p>Tư vấn và kiểm tra sức khỏe miễn phí. Bạn đồng ý làm thì mới tính phí.</p><ul>{''.join(f'<li>{t}: <b>{g}</b> · {tg}</li>' for t, g, tg, m in GIA_DV)}</ul><p>{GIA_RIENG}</p>{''.join(f'<p><b>{t}:</b> {m}</p>' for t, m in GIA_PHUNG_SU)}</div>
+    <div class="tt-an-toan gia-gon"><b>Chi phí</b><p>Tư vấn và kiểm tra sức khỏe miễn phí. Bạn đồng ý làm thì mới tính phí.</p><ul>{''.join(f'<li>{t}: <b>{g}</b> · {tg}</li>' for t, g, tg, m in GIA_DV)}<li>{GOI_DK[0]}: <b>{GOI_DK[1]}</b> {GOI_DK[2]}. {GOI_DK_DONG}</li></ul><p>{GIA_RIENG}</p>{''.join(f'<p><b>{t}:</b> {m}</p>' for t, m in GIA_PHUNG_SU)}</div>
     <iframe class="ban-do" title="Bản đồ đến phòng chăm sóc sức khỏe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{BAN_DO_NHUNG}"></iframe>
     <div class="tt-an-toan"><b>Trước khi đến</b><p>Tôi không hứa chữa khỏi mọi bệnh. Với những bệnh cần can thiệp y khoa, tôi luôn khuyên bạn gặp bác sĩ chuyên khoa. Nếu bạn đang mang thai, có bệnh tim mạch, huyết áp hay vừa chấn thương, xin báo trước để tôi cân nhắc cách chăm sóc an toàn.</p></div>
   </aside>
