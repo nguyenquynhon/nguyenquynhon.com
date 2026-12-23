@@ -946,3 +946,13 @@ document.querySelectorAll('.noi__mo').forEach((b) => {
   b.addEventListener('click', (e) => { e.stopPropagation(); const mo = noi.classList.toggle('mo'); b.setAttribute('aria-expanded', String(mo)); });
   document.addEventListener('click', (e) => { if (!noi.contains(e.target)) { noi.classList.remove('mo'); b.setAttribute('aria-expanded', 'false'); } });
 });
+
+// Trang chủ tổng quan (23/12/2026): bấm một hình thì hiện chi tiết ngay dưới, bấm lại thì đóng
+document.querySelectorAll('[data-tg]').forEach((khoi) => {
+  const nut = [...khoi.querySelectorAll('[aria-controls]')];
+  nut.forEach((b) => b.addEventListener('click', () => {
+    const mo = b.getAttribute('aria-expanded') !== 'true';
+    nut.forEach((x) => { const bat = x === b && mo; x.setAttribute('aria-expanded', String(bat)); document.getElementById(x.getAttribute('aria-controls')).hidden = !bat; });
+    if (mo) document.getElementById(b.getAttribute('aria-controls')).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }));
+});

@@ -4853,8 +4853,9 @@ tinh_thuc = cong_trang('Không gian', 'Bảy cánh cổng trở về', KG_CONG, 
 
 # Dấu ấn hành trình (Thầy gửi infographic 05/12/2026). Con số và mốc theo lời Thầy.
 # Mốc có giấy tờ đã đăng thì trỏ tới mục tương ứng (#cn-xx); mốc chưa có ảnh giấy tờ thì ghi "Giấy tờ đang bổ sung".
+CAP_CN = 'Tất cả khóa học và workshop của tôi đều cấp giấy chứng nhận cho người học.'  # Thầy chốt 23/12/2026, thay số "8 khóa học có cấp chứng nhận"
 DAU_SO = [('Trên', '300', 'học viên tham gia Yoga'), ('Trên', '1.000', 'người từng được chăm sóc sức khỏe'),
-          ('Gần', '100', 'học viên đào tạo nghề'), ('', '8', 'khóa học có cấp chứng nhận'),
+          ('Gần', '100', 'học viên đào tạo nghề'),
           ('Trên', '10.000', 'giờ trực tiếp đứng lớp giảng dạy (2020 đến nay)'), ('', '4', 'tỉnh, thành đã tổ chức hoạt động đào tạo'),
           ('', '3', 'chương trình đào tạo đã hoàn thành')]
 # (năm, việc, neo giấy tờ hoặc '', nhãn tâm linh)
@@ -4881,6 +4882,7 @@ def dau_an_ht():
     return f'''<section class="muc dai-phu" id="dau-an"><div class="khung">
   {tieu_muc('·', 'Học hỏi · Thực hành · Đào tạo · Phụng sự', 'Dấu ấn hành trình', 'Những con số này tôi ghi lại để nhìn lại, không phải để so sánh.', lop='chu-vua', sen=False)}
   <div class="dau-so">{so}</div>
+  <p class="cn-cap hien-dan">{CAP_CN}</p>
   <h3 class="moc-tieu hien-dan">Dòng thời gian học tập và hành nghề</h3>
   {dai_lua(moc)}
   <p class="nghieng moc-ket hien-dan">Giá trị của hành trình không chỉ nằm ở những con số, mà ở khả năng giúp mỗi người hiểu cơ thể, biết chăm sóc bản thân và chủ động hơn trong hành trình sống khỏe.</p>
@@ -9943,6 +9945,31 @@ def _cn_anh_bia():
             '<img src="assets/img/rung-tre-sang-960.jpg" alt="Rừng trúc trong sương sớm, nắng xuyên qua tán lá, lối đất dẫn vào sâu" width="960" height="1200" fetchpriority="high" decoding="async"></picture>')
 
 
+# Thầy dặn 23/12/2026: trang chủ nhìn hình là hiểu, mỗi mục gọn trong một màn hình điện thoại, chữ dài chỉ hiện khi bấm (data-tg, main.js).
+def _tg_hinh(ve):
+    return f'<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ve}</svg>'
+
+
+TG_HINH = {
+    # người nhìn từ sau, đốm sáng ở vai và lưng
+    'dau': _tg_hinh('<circle cx="40" cy="17" r="10"/><path d="M35 26v6c0 3-3 4-8 5.5C16 40 13 46 13 55v15M45 26v6c0 3 3 4 8 5.5C64 40 67 46 67 55v15M25 52v18M55 52v18"/><path d="M40 38v28" stroke-dasharray="1 6"/><g class="tg-dau"><circle cx="30" cy="37" r="5"/><circle cx="50" cy="37" r="5"/><circle cx="40" cy="62" r="5"/></g>'),
+    # trăng, giường, người nằm còn thức
+    'ngu': _tg_hinh('<path d="M60 9a12 12 0 1 0 11 17A10 10 0 0 1 60 9z" class="tg-vang"/><path d="M8 38v32M8 62h64v8M72 62v-6c0-5-4-8-9-8H31v14"/><circle cx="20" cy="50" r="7"/><g class="tg-bay"><path d="M24 27h8l-8 9h8M37 13h6l-6 7h6"/></g>'),
+    # đầu người, trong đầu rối
+    'tam': _tg_hinh('<path d="M53 71V59h6c4 0 6-2 6-6v-8l5-3-5-9C64 18 53 8 38 8 22 8 11 19 11 34c0 9 4 16 10 21v16"/><path class="tg-roi" d="M27 36c0-12 20-14 22-3 2 9-14 12-15 4-1-6 10-8 12-1 3 9-19 14-23 4-3-10 12-20 23-16"/>'),
+    # người giơ tay đón nắng
+    'van': _tg_hinh('<circle cx="40" cy="30" r="6"/><path d="M40 36v18M40 54 30 72M40 54l10 18M40 42 22 26M40 42l18-16"/><g class="tg-vang tg-nang"><path d="M40 6v8M20 10l4 6M60 10l-4 6M7 24l7 3M73 24l-7 3"/></g>'),
+}
+TG_CAN_NGAN = ['Mỏi vai gáy, đau lưng', 'Ngủ không sâu', 'Căng thẳng, lo âu', 'Muốn sống khỏe']
+TG_VIEC_NGAN = ['Chăm sóc sức khỏe', 'Yoga dưỡng sinh', 'Hơi thở, tĩnh tâm', 'Đào tạo nghề', 'Workshop cộng đồng', 'Sản phẩm, sách']
+TG_BUOC_NGAN = [('Lắng nghe', 'Miễn phí'), ('Chăm sóc', 'Khi bạn đồng ý'), ('Bạn tự làm', 'Ngay tại nhà')]
+TG_LOI_NGAN = ['Không hứa chữa khỏi', 'Không để bạn lệ thuộc', 'Nói rõ khi cần gặp bác sĩ']
+
+
+def tg_mo(nhan, chu):
+    return f'<details class="tg-mo"><summary>{nhan}</summary><div>{chu}</div></details>'
+
+
 home = f"""
 <div class="nt cn">
 <section class="nt-bia cn-bia{" cn-bia--anh" if CN_ANH_BIA else ""}" aria-labelledby="nt-tieu-de">
@@ -9956,65 +9983,58 @@ home = f"""
       <h1 id="nt-tieu-de" class="nt-bia__ten cn-bia__ten"><span>Nguyễn</span> <span>Quý Nhơn</span></h1>
       <p class="nt-bia__phu"><i></i>Pháp danh Đức Nghiêm Trí</p>
     </div>
-    <p class="nt-bia__dan cn-bia__cham">Giữa một đời sống quá nhiều vội vã, có một nơi để bạn dừng lại, thở chậm, và học cách chăm sóc chính mình.</p>
-    <p class="tc-mien cn-bia__uy-tin">Y sĩ Y học cổ truyền · Giấy phép hành nghề {GPHN} · Quảng Ngãi</p>
+    <p class="nt-bia__dan cn-bia__cham">Dừng lại, thở chậm, học cách chăm sóc chính mình.</p>
+    <p class="tc-mien cn-bia__uy-tin">Y sĩ Y học cổ truyền · {GPHN}</p>
     <div class="nt-hero__nut"><a class="nt-nut nt-nut--chinh" href="dat-lich.html">Đặt lịch gặp miễn phí</a><a class="nt-nut nt-nut--phu" href="#can-gi">Tôi có thể giúp gì cho bạn</a></div>
   </div>
   <a class="nt-bia__xuong" href="#can-gi">Khám phá <span aria-hidden="true">↓</span></a>
 </section>
 
-<section class="nt-khoi" id="can-gi" aria-labelledby="cn-can"><div class="khung">
-  <p class="nt-mat">Tôi có thể giúp gì cho bạn</p><h2 id="cn-can" class="nt-h2">Hôm nay, điều gì đang làm bạn mệt?</h2>
-  <div class="cn-can">{''.join(f'''<div class="cn-can__o"><span class="cn-ic">{_nt_ic(ic)}</span><b>{lo}</b><p>{giup}</p>
-    <p class="cn-can__nut"><a class="nt-lien" href="{bai}">Bài tự làm tại nhà</a><a class="nt-lien" href="dat-lich.html">Gặp tôi</a></p></div>''' for ic, lo, giup, bai in CN_CAN)}</div>
-  <p class="nt-mo cn-giua"><em>Không thấy điều bạn đang cần? Hãy kể cho tôi nghe trong một buổi gặp.</em></p>
+<section class="nt-khoi tg" id="can-gi" aria-labelledby="cn-can"><div class="khung">
+  <p class="nt-mat">Tôi có thể giúp gì cho bạn</p><h2 id="cn-can" class="nt-h2">Hôm nay bạn thấy thế nào?</h2>
+  <div class="tg-chon" data-tg>
+    <div class="tg-luoi">{''.join(f'<button type="button" class="tg-o" aria-expanded="false" aria-controls="tg-can-{i}">{TG_HINH[ic]}<b>{ngan}</b></button>' for i, (ngan, (ic, *_)) in enumerate(zip(TG_CAN_NGAN, CN_CAN)))}</div>
+    {''.join(f'<div class="tg-ra" id="tg-can-{i}" hidden><b>{lo}</b><p>{giup}</p><p class="tg-nut"><a href="{bai}">Bài tự làm</a><a href="dat-lich.html">Gặp tôi</a></p></div>' for i, (ic, lo, giup, bai) in enumerate(CN_CAN))}
+  </div>
 </div></section>
 
-<section class="nt-khoi cn-ai" aria-labelledby="cn-ai"><div class="khung cn-ai__luoi">
+<section class="nt-khoi cn-ai tg" aria-labelledby="cn-ai"><div class="khung cn-ai__luoi">
   <picture class="cn-ai__anh"><source type="image/webp" srcset="assets/img/loi-mo/quy-nhon-hieu-minh.webp"><img src="assets/img/loi-mo/quy-nhon-hieu-minh.jpg" alt="Nguyễn Quý Nhơn, Y sĩ Y học cổ truyền" width="390" height="400" loading="lazy" decoding="async"></picture>
   <div>
-    <p class="nt-mat">Tôi là ai</p><h2 id="cn-ai" class="nt-h2">Tôi cũng từng là người bận rộn, căng thẳng và đau</h2>
-    <p class="nt-mo">Tôi từng đi làm, lo toan, áp lực, và để cơn đau đến lúc nào không hay. Tôi đã mất nhiều năm tự tìm tòi, học hỏi và thực hành để chăm sóc lại chính mình. Hôm nay tôi mong chia sẻ những điều ấy, để bạn đi một con đường ngắn hơn, và đừng đợi đến khi sức khỏe nặng thêm.</p>
-    <div class="cn-duong" aria-label="Hai con đường">
-      <div class="cn-duong__dai"><i></i><span>Một mình tự tìm: 3 đến 5 năm</span></div>
-      <div class="cn-duong__ngan"><i></i><span>Có người đi trước đồng hành</span></div>
-    </div>
-    <p class="cn-chot">Tôi đã đi con đường này. Tôi mong bạn đi nhẹ hơn tôi.</p>
+    <p class="nt-mat">Tôi là ai</p><h2 id="cn-ai" class="nt-h2">Tôi cũng từng bận rộn, căng thẳng và đau</h2>
+    <p class="cn-chot">Tôi mong bạn đi nhẹ hơn tôi.</p>
+    {tg_mo('Đọc thêm', '<p>Tôi từng đi làm, lo toan, áp lực, và để cơn đau đến lúc nào không hay. Tôi đã mất nhiều năm tự tìm tòi, học hỏi và thực hành để chăm sóc lại chính mình.</p><p>Một mình tự tìm mất 3 đến 5 năm. Hôm nay tôi mong chia sẻ những điều ấy, để bạn đi một con đường ngắn hơn, và đừng đợi đến khi sức khỏe nặng thêm.</p>')}
     <p><a class="nt-lien" href="hanh-trinh.html">Đọc hành trình của tôi</a></p>
   </div>
 </div></section>
 
-<section class="nt-khoi nt-tuyen cn-theo-duoi" aria-labelledby="cn-td"><div class="khung">
+<section class="nt-khoi nt-tuyen cn-theo-duoi tg" aria-labelledby="cn-td"><div class="khung">
   <p class="nt-mat">Điều tôi theo đuổi</p>
-  <h2 id="cn-td" class="nt-tuyen__cau">“Tôi không muốn ai phải phụ thuộc vào tôi. Tôi mong mỗi người hiểu cơ thể mình và tự chăm sóc được.”</h2>
-  <div class="cn-vong">{''.join(f'<div class="cn-vong__o"><span class="cn-huy">{_nt_ic(ic)}</span><b>{t}</b><span>{m}</span></div>' for ic, (t, m) in zip(('nguoi', 'tam', 'troi'), CN_VONG))}</div>
-  <p class="cn-diem">Bác sĩ tốt nhất, trước hết, là chính mình.</p>
-</div></section>
-
-<section class="nt-khoi" aria-labelledby="cn-viec"><div class="khung">
-  <p class="nt-mat">Những việc tôi đang làm</p><h2 id="cn-viec" class="nt-h2">Sáu cách tôi đồng hành cùng mọi người</h2>
-  <div class="cn-viec2">{''.join(f'<a class="cn-viec2__o" href="{h}"><span class="cn-viec2__anh"><img src="assets/img/cong-kg/{a}.webp" alt="" width="480" height="360" loading="lazy" decoding="async"></span><span class="cn-viec2__so">0{i}</span><span class="cn-viec2__ic">{_nt_ic(ic)}</span><b>{t}</b><small>{m}</small><i aria-hidden="true">Xem →</i></a>' for i, (a, (ic, t, m, h)) in enumerate(zip(('cham-soc', 'yoga-tri-lieu', 'mt-tinh-tam', 'giang-vien', 'hoat-dong', 'sach-san-pham'), CN_VIEC), 1))}</div>
-</div></section>
-
-<section class="nt-khoi" aria-labelledby="cn-buoc"><div class="khung">
-  <p class="nt-mat">Cách tôi đồng hành</p><h2 id="cn-buoc" class="nt-h2">Ba bước, bắt đầu từ lắng nghe</h2>
-  <div class="cn-duong3">
-    <svg class="cn-duong3__ve cn-duong3__ve--doc" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0 C20 40 80 50 80 100 S20 160 20 200 S80 260 80 300"/><path class="cn-duong3__chay" d="M20 0 C20 40 80 50 80 100 S20 160 20 200 S80 260 80 300"/></svg>
-    <svg class="cn-duong3__ve cn-duong3__ve--ngang" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 C120 150 100 60 170 60 S330 150 500 150 S700 60 830 60 S940 150 1000 150"/><path class="cn-duong3__chay" d="M0 150 C120 150 100 60 170 60 S330 150 500 150 S700 60 830 60 S940 150 1000 150"/></svg>
-    <p class="cn-duong3__dau"><i></i>Hôm nay</p>
-    <ol>{''.join(f'<li class="cn-duong3__tram cn-duong3__tram--{s}"><span class="cn-duong3__moc">{_nt_ic(ic)}<em>{s}</em></span><div><small>Chặng {s}</small><b>{t}</b><p>{m}</p></div></li>' for ic, (s, t, m) in zip(('nghe', 'tay', 'nha'), CN_BUOC))}</ol>
-    <p class="cn-duong3__cuoi">{_nt_ic('troi')}<span>Khỏe từ bên trong, mỗi ngày</span></p>
+  <h2 id="cn-td" class="nt-tuyen__cau">“Tôi mong mỗi người tự chăm sóc được chính mình.”</h2>
+  <div class="tg-chon" data-tg>
+    <div class="tg-vong">{''.join(f'<button type="button" class="tg-vong__o tg-vong__o--{i}" aria-expanded="false" aria-controls="tg-vong-{i}">{_nt_ic(ic)}<b>{t}</b></button>' for i, (ic, (t, m)) in enumerate(zip(('nguoi', 'tam', 'troi'), CN_VONG)))}<span class="tg-vong__giua" aria-hidden="true">Bạn</span></div>
+    {''.join(f'<div class="tg-ra" id="tg-vong-{i}" hidden><b>{t}</b><p>{m}</p></div>' for i, (t, m) in enumerate(CN_VONG))}
   </div>
+  {tg_mo('Đọc thêm', '<p>Tôi không muốn ai phải phụ thuộc vào tôi. Tôi mong mỗi người hiểu cơ thể mình và tự chăm sóc được.</p><p>Bác sĩ tốt nhất, trước hết, là chính mình.</p>')}
 </div></section>
 
-<section class="nt-khoi cn-tin" aria-labelledby="cn-tin"><div class="khung">
+<section class="nt-khoi tg" aria-labelledby="cn-viec"><div class="khung">
+  <p class="nt-mat">Những việc tôi đang làm</p><h2 id="cn-viec" class="nt-h2">Sáu cách đồng hành</h2>
+  <div class="tg-anh">{''.join(f'<a href="{h}" title="{m}"><img src="assets/img/cong-kg/{a}.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><b>{t}</b></a>' for a, t, (ic, _, m, h) in zip(('cham-soc', 'yoga-tri-lieu', 'mt-tinh-tam', 'giang-vien', 'hoat-dong', 'sach-san-pham'), TG_VIEC_NGAN, CN_VIEC))}</div>
+</div></section>
+
+<section class="nt-khoi tg" aria-labelledby="cn-buoc"><div class="khung">
+  <p class="nt-mat">Cách tôi đồng hành</p><h2 id="cn-buoc" class="nt-h2">Ba bước nhẹ nhàng</h2>
+  <ol class="tg-buoc">{''.join(f'<li><span>{_nt_ic(ic)}<em>{i}</em></span><b>{t}</b><small>{m}</small></li>' for i, (ic, (t, m)) in enumerate(zip(('nghe', 'tay', 'nha'), TG_BUOC_NGAN), 1))}</ol>
+  {tg_mo('Đọc thêm', ''.join(f'<p><b>{t}.</b> {m}</p>' for _, t, m in CN_BUOC))}
+</div></section>
+
+<section class="nt-khoi cn-tin tg" aria-labelledby="cn-tin"><div class="khung">
   <p class="nt-mat">Vì sao bạn có thể tin</p><h2 id="cn-tin" class="nt-h2">Những điều có thật</h2>
-  <div class="cn-so2" role="list">
-    <div class="cn-so2__tam" role="listitem"><span class="cn-so2__vong" aria-hidden="true"></span><span class="cn-huy">{_nt_ic('giay')}</span><b>GPHN</b><span>Y sĩ Y học cổ truyền</span><small>Giấy phép số {GPHN}</small></div>
-    {''.join(f'<div class="cn-so2__o cn-so2__o--{i}" role="listitem"><span class="cn-so2__ic">{_nt_ic(ic)}</span><b>{so}</b><span class="cn-so2__hat" aria-hidden="true">{"<i></i>" * n}{"<em>+</em>" if them else ""}</span><span>{t}</span></div>' for i, (ic, so, n, them, t) in enumerate((('lich', '7+', 7, True, 'năm thực hành'), ('hoc', '3', 3, False, 'khóa dạy xoa bóp bấm huyệt'), ('nhom', '4', 4, False, 'khóa tự chăm sóc xương khớp'), ('la', '4', 4, False, 'cộng đồng tu học đã đồng hành')), 1))}
-  </div>
-  <div class="cn-loi2"><p class="nt-mat">Ba lời tôi giữ</p><ol>{''.join(f'<li><span class="cn-loi2__an">{_nt_ic(ic)}<em>{i}</em></span><small>Lời giữ {i}</small><b>{x}</b></li>' for i, (ic, x) in enumerate(zip(('khien', 'nguoi', 'yte'), CN_BA_LOI), 1))}</ol></div>
-  <div class="cn-xem"><a href="chung-nhan.html"><span>{_nt_ic('giay')}</span><b>Xem chứng nhận</b><small>Giấy phép, chứng chỉ đào tạo</small><i aria-hidden="true">→</i></a><a href="cd-nhat-ky.html"><span>{_nt_ic('nhat-ky')}</span><b>Xem nhật ký đồng hành</b><small>Lớp học, workshop đã tổ chức</small><i aria-hidden="true">→</i></a></div>
+  <p class="tg-gp"><span>{_nt_ic('giay')}</span><b>Y sĩ Y học cổ truyền</b><small>Giấy phép số {GPHN}</small></p>
+  <ul class="tg-so">{''.join(f'<li><b>{so}</b><span>{t}</span></li>' for so, t in (('7+', 'năm thực hành'), ('3', 'khóa dạy xoa bóp bấm huyệt'), ('4', 'khóa tự chăm sóc xương khớp'), ('4', 'cộng đồng tu học đã đồng hành')))}</ul>
+  <ul class="tg-loi" aria-label="Ba lời tôi giữ">{''.join(f'<li><span>{_nt_ic(ic)}</span><b>{x}</b></li>' for ic, x in zip(('khien', 'nguoi', 'yte'), TG_LOI_NGAN))}</ul>
+  <p class="tg-nut tg-nut--giua"><a href="chung-nhan.html">Xem chứng nhận</a><a href="cd-nhat-ky.html">Xem nhật ký</a></p>
 </div></section>
 
 <section class="nt-khoi" aria-labelledby="cn-nk"><div class="khung" data-cong-dong data-goc="/">
@@ -10031,7 +10051,7 @@ home = f"""
     <div class="cn-ket__chu">
       <p class="nt-mat">Lời mời</p>
       <h2 id="nt-ket" class="nt-h2">Bạn không cần đợi đến khi đau mới bắt đầu.</h2>
-      <p class="nt-mo">Tư vấn và kiểm tra sức khỏe miễn phí. {'. '.join(f'{t} {g}' for t, g, *_ in GIA_DV)}. {GIO_LAM}, mỗi ngày tối đa {KHACH_NGAY} khách, xin hẹn trước.</p>
+      <p class="nt-mo">Tư vấn và kiểm tra sức khỏe miễn phí. {GIO_LAM}.</p>
       <p><a class="nt-lien" href="cham-soc.html#gia">Xem giá và thời gian</a></p>
       <a class="nt-nut nt-nut--chinh cn-ket__nut" href="dat-lich.html">{_nt_ic("lich")}Đặt lịch gặp miễn phí</a>
       <div class="cn-ket__loi">
@@ -10076,7 +10096,8 @@ CV_WS = ['Workshop Tự chăm sóc bệnh cơ xương khớp tại nhà · 4 kh�
          'Khóa Sức khỏe Tỉnh thức An cư dành cho Quý Tăng Ni · 1 khóa',
          'Khóa Sức khỏe Tự nhiên Đạo tràng dành cho cư sĩ · tại 3 ngôi chùa',
          'Khóa Hơi thở và Trị liệu · 1 khóa trực tuyến',
-         'Workshop Sức khỏe Tự nhiên · 3 workshop tại Đà Nẵng, Quảng Ngãi, Gia Lai']
+         'Workshop Sức khỏe Tự nhiên · 3 workshop tại Đà Nẵng, Quảng Ngãi, Gia Lai',
+         'Workshop Thiền Chuông Cộng Đồng · tại Quảng Ngãi, tháng 04/2026']
 dong_hanh = cong_trang('Công việc', 'Công việc', CV_CONG, '',
     mo='Những lớp học, workshop và buổi chia sẻ tôi đã tổ chức và đang làm.') + f'''
 <section class="muc dai-phu" id="dao-tao"><div class="khung">
@@ -10087,6 +10108,7 @@ dong_hanh = cong_trang('Công việc', 'Công việc', CV_CONG, '',
 <section class="muc" id="workshop"><div class="khung tt-doc">
   {tieu_muc('02', 'Workshop và cộng đồng', 'Những chương trình đã tổ chức', '', lop='chu-vua', sen=False)}
   <ul class="ds hien-dan">{''.join(f'<li>{x}</li>' for x in CV_WS)}</ul>
+  <p class="cn-cap hien-dan">{CAP_CN}</p>
   <p class="giua" style="margin-top:26px"><a class="nut vien" href="cd-nhat-ky.html">Xem nhật ký đồng hành</a></p>
 </div></section>
 ''' + CD_HOAT_DONG
