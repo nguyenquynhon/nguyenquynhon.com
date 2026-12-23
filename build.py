@@ -3627,7 +3627,8 @@ GIO_LAM = '8:00 – 19:00 hằng ngày'
 KHACH_NGAY = 3
 GIA_DV = [('Chăm sóc một vùng', '400.000đ', '45–55 phút', 'Chọn vùng bạn đang mỏi nhất.'),
           ('Chăm sóc toàn thân', '750.000đ', '75–90 phút', 'Đả thông kinh lạc toàn diện.'),
-          ('Ngâm chân và xông hơi', '150.000đ', 'mỗi lần', 'Lá tự nhiên. Tính riêng, không nằm trong buổi đả thông kinh lạc.')]
+          ('Ngâm chân', '150.000đ', 'mỗi lần', 'Lá tự nhiên. Tính riêng với buổi chăm sóc.'),
+          ('Xông hơi', '150.000đ', 'mỗi lần', 'Lá tự nhiên. Tính riêng với buổi chăm sóc.')]
 # Gói định kỳ: Thầy chốt 23/12/2026. Đổi giá thì sửa cả GOI_DK_DONG.
 GOI_DK = ('Gói chăm sóc định kỳ', '500.000đ', 'mỗi buổi toàn thân · mỗi tháng 1 buổi, 12 buổi trong 1 năm')
 GOI_DK_DONG = 'Đóng một lần 12 buổi: <b>6.000.000đ</b>. Hoặc chia hai lần, mỗi lần 6 buổi: <b>3.000.000đ</b>.'

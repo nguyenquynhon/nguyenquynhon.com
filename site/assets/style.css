@@ -4700,7 +4700,7 @@ body.ndn-trang .tt-nut__bt{color:#A8372B}
 .gia{text-align:center}
 .gia__ten{margin:0 0 10px}
 .gia__dan,.gia__gio{font-size:18px;line-height:1.65;max-width:620px;margin:0 auto 22px}
-.gia__ds{list-style:none;margin:0 auto 24px;padding:0;max-width:760px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}
+.gia__ds{list-style:none;margin:0 auto 24px;padding:0;max-width:760px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .gia__ds li{display:grid;gap:4px;padding:22px 18px;border:1px solid var(--soi-vang);border-radius:18px}
 .gia__ds b{font-size:19px}
 .gia__ds strong{font:600 38px/1.2 var(--serif);color:var(--vang-2)}
