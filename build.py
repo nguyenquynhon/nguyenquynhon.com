@@ -253,16 +253,10 @@ def hat_nav(than, goc=''):
     return re.sub(r'<nav class="(tt-nav|pl-nav)" aria-label="([^"]*)"><div class="khung">(.*?)</div></nav>', doi, than, flags=re.S)
 NYD_BT = {'01': 'nhan', '02': 'sach', '03': 'xoa-bop', '04': 'sen', '05': 'tim', '06': 'kinh-lup'}
 BA_LOI_BT = ['mat', 'tim', 'den']
-# Câu chốt của từng chặng (nguyên văn trong bài), hiện trên dải lụa "Bảy chặng" (tóm gọn 08/12/2026)
-CC_TOM = {'dau-benh': 'Có những lúc nằm trên giường, tôi chỉ biết lo lắng và tự hỏi không biết bao giờ mình mới thực sự khỏe mạnh.',
-          'ky-su': 'Năm 2019, tôi quyết định chuyển hướng nghề nghiệp.',
-          'gioi-han': 'Làm nghề chăm sóc không chỉ là học cách giúp người khác, mà còn là học cách hiểu giới hạn của chính mình.',
-          'kim-chi-nam': 'Bác sĩ tốt nhất, trước hết, là chính mình.',
-          'quy-y': 'Năm 2025, tôi có duyên quy y Tam Bảo tại chùa Hưng Long, dưới sự hướng dẫn của Thầy Thích Nhuận Hiếu.',
-          'gui-nguoi-hoc-nghe': 'Đừng để lòng tốt thay thế kiến thức. Cũng đừng để kiến thức làm mất đi lòng nhân.',
-          'con-duong-phia-truoc': 'Tôi vẫn đang học. Vẫn đang thực hành.'}
-CC_NGAN = {'dau-benh': 'Đau bệnh', 'ky-su': 'Kỹ sư', 'gioi-han': 'Giới hạn', 'kim-chi-nam': 'Kim chỉ nam', 'quy-y': 'Quy y', 'gui-nguoi-hoc-nghe': 'Người học nghề', 'con-duong-phia-truoc': 'Phía trước'}
-CC_BT = {'dau-benh': 'nhiet-ke', 'ky-su': 'banh-rang', 'gioi-han': 'khien', 'kim-chi-nam': 'la-ban', 'quy-y': 'sen', 'gui-nguoi-hoc-nghe': 'sach', 'con-duong-phia-truoc': 'con-duong'}
+CC_HINH = {'dau-benh': ('sot', 'Đau bệnh nhiều năm', 'Từ nhỏ đến năm 33 tuổi'), 'ky-su': ('banh-rang', 'Từ kỹ sư sang nghề chăm sóc', 'Năm 2019'),
+           'gioi-han': ('khien', 'Biết giới hạn của mình', 'Không cách nào hợp với tất cả'), 'kim-chi-nam': ('la-ban', 'Bác sĩ tốt nhất', 'Trước hết là chính mình'),
+           'quy-y': ('sen', 'Quy y Tam Bảo', 'Năm 2025, chùa Hưng Long'), 'gui-nguoi-hoc-nghe': ('sach', 'Gửi người học nghề', 'Lòng tốt cần có kiến thức'),
+           'con-duong-phia-truoc': ('nui', 'Đường phía trước', 'Vẫn học, vẫn thực hành')}  # hình + chữ ngắn ngoài mỗi chặng (23/12/2026)
 
 # Menu chính: 4 khu vực (Thầy duyệt phương án tổng thể 04/12/2026, 22:23).
 # Không Gian mở bằng cửa Tỉnh thức; Về nhà và các trang Tỉnh thức nằm trong Không Gian.
@@ -2715,11 +2709,18 @@ def _kich_cn(k):
             _KICH_CN[k] = (640, 460)
     return _KICH_CN[k]
 
+CN_NGAN = {'gphn': ('Giấy phép hành nghề', 'Y học cổ truyền · 2026'), 'tac-dong-cot-song': ('Tác động cột sống', 'Tuệ Tĩnh Hà Nội · 2022'), 'hoi-dong-y': ('Hội viên Hội Đông y', 'TP Quảng Ngãi'),
+           'yoga-hoc-vien': ('Giáo viên Yoga', 'Học viện Yoga Việt Nam · 2020'), 'yoga-lien-doan': ('Người hướng dẫn Yoga', 'Liên đoàn Yoga Việt Nam · 2022'),
+           'naturopathy': ('Chăm sóc tự nhiên', 'Naturopathy · 2025'), 'kinesiology': ('Hiểu cơ và vận động', 'Kinesiology · 2025'), 'ayurveda': ('Y học cổ truyền Ấn Độ', 'Ayurveda · 2026'),
+           'ky-su': ('Bằng Kỹ sư', 'ĐH Sư phạm Kỹ thuật · 2009'), 'su-pham': ('Sư phạm bậc 2', 'ĐH Sư phạm Kỹ thuật · 2009')}  # tên ngắn cạnh ảnh; tên đúng trên giấy nằm trong "Xem chi tiết"
+
+
 def the_cn(k, loai, ten, noi, ghi):
     w, h = _kich_cn(k)
-    return (f'<figure class="cn hien-dan"><a class="cn__anh" href="assets/img/chung-nhan/{k}.webp" target="_blank" rel="noopener" aria-label="Xem ảnh lớn: {ten}">'
+    t, m = CN_NGAN[k]
+    return (f'<div class="cn2"><a class="cn2__anh" href="assets/img/chung-nhan/{k}.webp" target="_blank" rel="noopener" aria-label="Xem ảnh lớn: {ten}">'
             f'<img src="assets/img/chung-nhan/{k}-640.webp" width="{w}" height="{h}" alt="{ten}, cấp cho Nguyễn Quý Nhơn" loading="lazy"></a>'
-            f'<figcaption><span class="nhan">{loai}</span><h3>{ten}</h3><p class="cn__noi">{noi}</p><p>{ghi}</p></figcaption></figure>')
+            f'<h3>{t}</h3><p>{m}</p>{mo_them("Xem chi tiết", f"<p><b>{ten}</b></p><p>{noi}</p><p>{ghi}</p>")}</div>')
 
 TRU_COT = [('01', 'Tâm tỉnh thức', 'Quan sát bản thân, chánh niệm, quản lý cảm xúc, sống có nhận thức.'),
            ('02', 'Vận động dưỡng sinh', 'Yoga trị liệu, khí công, hơi thở, phục hồi chức năng vận động.'),
@@ -4440,8 +4441,28 @@ YT_THONG_TIN = [('Tên chương trình', 'Huấn luyện viên Yoga trị liệu
 YT_CON_DUONG = ['Đào tạo Yoga trị liệu không nên được hiểu đơn giản là học thêm một số kỹ thuật để có thể gọi mình là chuyên gia trị liệu.',
                 'Giá trị thực sự nằm ở quá trình học tập nghiêm túc, hiểu biết cơ thể, khả năng quan sát, tư duy phản biện và trách nhiệm đối với sức khỏe của người được hướng dẫn.',
                 'Tôi hướng đến việc phát triển những người hướng dẫn không chỉ có khả năng truyền đạt kỹ thuật Yoga, mà còn biết lắng nghe, thấu hiểu thể trạng và đồng hành cùng cộng đồng trên hành trình chăm sóc sức khỏe chủ động.']
-YT_MUC = [('vi-sao', 'Vì sao'), ('dinh-huong', 'Định hướng'), ('khac-biet', 'Điểm khác biệt'), ('doi-tuong', 'Đối tượng'),
-          ('nang-luc', 'Năng lực'), ('thong-tin', 'Thông tin'), ('con-duong', 'Con đường')]
+# Bản hình thay chữ (23/12/2026): ngoài là hình + vài chữ, bài đầy đủ của Thầy nằm sau nút bấm.
+YT_NHANH = [('lich', 'Tháng 01/2027', 'Khai giảng khóa K02'), ('ban-do', 'Đà Nẵng', 'Nơi học thực hành'),
+            ('dong-ho', '100 giờ', 'Tối học online, Chủ nhật thực hành'), ('tien', 'Từ 14 triệu', 'Tối đa 7 học viên')]
+YT_AI = [('thien', 'Đã học Yoga 200H', 'Bắt buộc có'), ('nhom', 'Đang dạy Yoga', 'Muốn giỏi nghề hơn'), ('yeu-thuong', 'Muốn chăm sóc người khác', 'Bằng Yoga')]
+YT_HOC = [('thien', 'Yoga trị liệu', 'Tập an toàn, hợp từng người'), ('am-duong', 'Y học cổ truyền', 'Âm dương, kinh lạc, khí huyết'),
+          ('la', 'Sống thuận tự nhiên', 'Ăn, nghỉ, vận động'), ('xuong', 'Hiểu cơ và khớp', 'Biết chỗ nào tập được'),
+          ('dieu-khac', 'Cách dạy, soạn bài', 'Cho một người và cả lớp')]
+YT_DUOC = [('gian-co', 'Chọn bài hợp từng người', ''), ('dieu-khac', 'Soạn chương trình tập riêng', ''), ('com', 'Gợi ý ăn, ngủ, vận động', ''),
+           ('benh-vien', 'Biết khi nào cần bác sĩ', '')]
+GV_YT = [('bang', 'Y sĩ Y học cổ truyền', 'Giấy phép 802/QNG-GPHN'), ('thien', 'Yoga Therapy 100 giờ', 'Hệ thống IYA'), ('giang-vien', 'Hơn 7 năm', 'Chăm sóc và đứng lớp')]
+GV_XB = [('bang', 'Y sĩ Y học cổ truyền', 'Giấy phép 802/QNG-GPHN'), ('cot-song', 'Tác động cột sống', 'Học tại Tuệ Tĩnh'), ('giang-vien', 'Đã dạy 3 khóa', 'Hơn 7 năm làm nghề')]
+
+
+def khoi_hinh(ma, ten, ruot, phu=False, dan=''):
+    """Một mục của trang khóa học: tên ngắn, lưới hình, phần bấm mới mở."""
+    return (f'<section class="muc kh-muc{" dai-phu" if phu else ""}" id="{ma}"><div class="khung" style="max-width:900px"><h2 class="gia__ten" style="text-align:center">{ten}</h2>'
+            + (f'<p class="gia__dan" style="text-align:center">{dan}</p>' if dan else '') + ruot + '</div></section>')
+
+
+def nguoi_day(anh, ds):
+    return (f'<div class="kh-day">{anh_thay(*anh, "anh-thay--lon")}<div><h3>Nguyễn Quý Nhơn</h3><ul class="dl-tt">' + "".join(f'<li>{hinh(h, 56)}<span><b>{t}</b>{m}</span></li>' for h, t, m in ds) + '</ul>'
+            + f'<div class="nhom-nut" style="justify-content:center"><a class="nut vien" href="chung-nhan.html">Xem giấy phép, chứng nhận</a></div></div></div>')
 
 
 def _yt_ds(ds):
@@ -4455,76 +4476,25 @@ yoga_tri_lieu = f"""
     <h1>{YT_CT}</h1>
     <p class="yt-dau__phu">Tích hợp Y học cổ truyền và Y học tự nhiên</p>
     <p class="mo">{YT_DAN[0]}</p>
-    <ul class="yt-the">{''.join(f'<li><small>{a}</small><b>{b}</b></li>' for a, b in [('Khai giảng K02', 'Tháng 01/2027'), ('Địa điểm', 'Đà Nẵng'), ('Thời lượng', '100 giờ'), ('Dành cho', 'HLV Yoga 200H')])}</ul>
-    <div class="nhom-nut"><a class="nut" href="hv-dang-ky.html#dang-ky">Đăng ký quan tâm khóa tiếp theo</a><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div>
+    {luoi_hinh(YT_NHANH, 'kh-nhanh', 64)}
+    <div class="nhom-nut"><a class="nut" href="hv-dang-ky.html#dang-ky">Đăng ký học</a><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div>
   </div>
   <picture class="yt-dau__anh"><source type="image/webp" srcset="assets/img/hoc-vien/yoga-tri-lieu-100h-poster.webp"><img src="assets/img/hoc-vien/yoga-tri-lieu-100h-poster.jpg" alt="Poster chương trình đào tạo Huấn luyện viên Yoga trị liệu quốc tế, tích hợp Y học cổ truyền và Y học tự nhiên: Thầy Nhơn giảng dạy và hướng dẫn, khai giảng 16/07/2026 tại Đà Nẵng, dành cho các bạn đã tốt nghiệp HLV Yoga 200H, kèm hình lớp học" width="1199" height="1312" fetchpriority="high"></picture>
 </div></section>
-<nav class="tt-nav" aria-label="Các phần của chương trình"><div class="khung">{''.join(f'<a href="#{m}"><span>{i:02d}</span>{t}</a>' for i, (m, t) in enumerate(YT_MUC, 1))}</div></nav>
-<section class="muc" id="gioi-thieu" style="padding-top:clamp(30px,4vw,60px)"><div class="khung tt-doc hien-dan">
-  <p class="tom-chot">Không đơn thuần là học thêm tư thế, mà là một cách tiếp cận sâu hơn:</p>
-  {buoc_ngang([('Hiểu cơ thể', ''), ('Nhận diện giới hạn chức năng', ''), ('Xây dựng vận động phù hợp', ''), ('Đồng hành hỗ trợ sức khỏe', 'cho từng đối tượng')])}
-  {doc_them(''.join(f'<p>{p}</p>' for p in YT_DAN[1:]), 'Đọc lời giới thiệu')}
-</div></section>
-<section class="muc" id="giang-day" style="padding-top:0"><div class="khung yt-gd">
-  {anh_thay('lop-thuc-hanh.jpg', 'Giảng dạy và hướng dẫn', 'Trực tiếp chỉnh tay, quan sát từng học viên trong giờ thực hành', 'anh-thay--lon hien-dan')}
-  <div class="hien-dan">
-    <p class="so-muc"><b>·</b><i></i>Người giảng dạy</p>
-    <h2 class="chu-vua" style="margin:6px 0 4px">Nguyễn Quý Nhơn</h2>
-    <p class="yt-dau__phu" style="margin-top:0">Đức Nghiêm Trí</p>
-    <ul class="ds">
-      <li>Y sĩ Y học cổ truyền · Giấy phép hành nghề số 802/QNG-GPHN</li>
-      <li>Chứng chỉ Yoga Therapy 100 giờ thuộc hệ thống International Yoga Alliance (IYA)</li>
-      <li>Chứng nhận Naturopathy, Kinesiology, Ayurveda quốc tế</li>
-      <li>Hơn 7 năm thực hành chăm sóc sức khỏe tự nhiên và đứng lớp tại Đà Nẵng, Quảng Ngãi, Gia Lai</li>
-    </ul>
-    <div class="nhom-nut"><a class="nut vien" href="chung-nhan.html">Xem bằng cấp và chứng nhận →</a><a class="nut vien" href="hanh-trinh.html">Hành trình của tôi →</a></div>
-  </div>
-</div></section>
-<section class="muc dai-phu" id="vi-sao"><div class="khung tt-doc">
-  {tieu_muc('01', 'Vì sao', 'Vì sao HLV Yoga cần nâng cấp chuyên môn trị liệu?', lop='chu-vua', sen=False)}
-  <div class="hien-dan">{cua_tron('Yoga trị liệu', ('Lớp Yoga thông thường', 'Hướng dẫn tốt các tư thế.'), ('Đồng hành sức khỏe', 'Thêm giải phẫu chức năng, đánh giá vận động và nguyên tắc điều chỉnh bài tập.'), 'Hai phạm vi chuyên môn khác nhau')}
-  {doc_them(''.join(f'<p>{p}</p>' for p in YT_VI_SAO))}</div>
-</div></section>
-<section class="muc" id="dinh-huong"><div class="khung">
-  {tieu_muc('02', 'Định hướng', 'Định hướng đào tạo của chương trình', 'Chương trình được xây dựng theo hướng tích hợp nhiều nền tảng kiến thức:', lop='chu-vua', sen=False)}
-  {hoa_sen_so_do('Yoga trị liệu 100H', [(ic, ngan, f'{t}: {ds[0]} {ds[1]}') for (t, ds), ic, ngan in zip(YT_DINH_HUONG, ['yoga', 'am-duong', 'la', 'nguoi', 'la-ban'], ['Yoga trị liệu', 'Y học cổ truyền', 'Naturopathy', 'Giải phẫu', 'Huấn luyện'])], 'Năm nền tảng kiến thức tích hợp', 'Chạm từng cánh sen để đọc')}
-  {doc_them('<div class="yt-dh">' + ''.join(f'<div class="the"><span class="nhan">0{i}</span><h3>{t}</h3>{_yt_ds(ds)}</div>' for i, (t, ds) in enumerate(YT_DINH_HUONG, 1)) + '</div>', 'Đọc chi tiết năm nền tảng')}
-</div></section>
-<section class="muc dai-phu" id="khac-biet"><div class="khung tt-doc">
-  {tieu_muc('03', 'Điểm khác biệt', 'Học để hiểu, thực hành và ứng dụng', lop='chu-vua', sen=False)}
-  <div class="hien-dan">{buoc_ngang([(t, m) for t, m in zip(['Hiểu cơ thể', 'Hiểu giới hạn', 'Chọn cho phù hợp', 'Biết khi nào chuyển'], YT_KHAC)])}
-  {doc_them('<p>Một định hướng quan trọng của chương trình là không dừng lại ở việc ghi nhớ lý thuyết.</p><p>Người học cần từng bước hình thành khả năng kết nối kiến thức với thực hành.</p><p>Đó là nền tảng để phát triển năng lực của một người hướng dẫn Yoga trị liệu có trách nhiệm.</p>')}</div>
-</div></section>
-<section class="muc" id="doi-tuong"><div class="khung tt-doc">
-  {tieu_muc('04', 'Đối tượng', 'Ai phù hợp với chương trình đào tạo này?', lop='chu-vua', sen=False)}
-  <div class="hien-dan">{chip_luoi(list(zip(['yoga', 'nguoi', 'van-dong', 'am-duong', 'con-duong'], [x.rstrip('.') for x in YT_DOI_TUONG])))}
-  <p class="tom-chot">Đây là chương trình nâng cao: cần nền tảng Yoga 200H.</p></div>
-</div></section>
-<section class="muc dai-phu" id="nang-luc"><div class="khung tt-doc">
-  {tieu_muc('05', 'Năng lực', 'Sau chương trình, học viên hướng đến năng lực gì?', lop='chu-vua', sen=False)}
-  <div class="hien-dan"><p class="tom-chot">Không chỉ biết thêm nhiều kỹ thuật, mà là hình thành tư duy hướng dẫn có hệ thống.</p>
-  {chip_luoi(list(zip(['nguoi', 'bang', 'yoga', 'am-duong', 'lich', 'khien'], [x.rstrip('.') for x in YT_NANG_LUC])))}
-  <aside class="cc-luu-y" aria-label="Lưu ý"><p><b>Lưu ý:</b> {YT_LUU_Y}</p></aside></div>
-</div></section>
-<section class="muc" id="thong-tin"><div class="khung tt-doc">
-  {tieu_muc('06', 'Thông tin', 'Thông tin chương trình', lop='chu-vua', sen=False)}
-  <dl class="yt-tt hien-dan">{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in YT_THONG_TIN)}</dl>
-  <p class="nho hien-dan" style="margin-top:18px;letter-spacing:.04em;text-transform:none">{HV_PHAP_LY}</p>
-</div></section>
-<section class="muc dai-phu" id="con-duong"><div class="khung tt-doc">
-  {tieu_muc('07', 'Con đường', 'Một con đường phát triển chuyên môn có trách nhiệm', lop='chu-vua', sen=False)}
-  <div class="hien-dan">
-  <div class="cc-trich"><p>Từ người hướng dẫn Yoga đến người đồng hành chăm sóc sức khỏe – đó không chỉ là sự nâng cấp về kỹ năng, mà còn là sự trưởng thành về nhận thức và trách nhiệm nghề nghiệp.</p></div>
-  {doc_them(''.join(f'<p>{p}</p>' for p in YT_CON_DUONG) + '<p>Nguyện đem kiến thức đã học, kinh nghiệm đã thực hành và những giá trị tốt đẹp của sức khỏe tự nhiên để tiếp tục trao truyền, phụng sự cộng đồng.</p>')}
-  <p class="yt-ky"><b>HỌC VIỆN SỨC KHỎE TỈNH THỨC</b><span>Thức tỉnh cơ thể · Tỉnh thức tâm trí · Sống an nhiên.</span></p></div>
-</div></section>
-<section class="muc" style="padding-top:0"><div class="khung">
-  <div class="luoi luoi-2">
-    <a class="buoc-tiep hien-dan" href="cd-nhat-ky.html#nhat-ky"><small>Nhật ký đồng hành</small><b>Nhật ký đào tạo khóa K1 →</b><span>Hình ảnh và ghi chép của khóa K1 tại Đà Nẵng.</span></a>
-    <a class="buoc-tiep hien-dan" href="thuc-hanh.html"><small>Học viện</small><b>Các chương trình đào tạo khác →</b><span>Kỹ thuật viên xoa bóp ấn huyệt, workshop, đạo tràng, học trực tuyến.</span></a>
-  </div>
-</div></section>
+{khoi_hinh('doi-tuong', 'Ai nên học?', luoi_hinh(YT_AI, 'lh--3', 80) + mo_them('Đọc rõ hơn', _yt_ds(YT_DOI_TUONG)))}
+{khoi_hinh('dinh-huong', 'Bạn học gì?', luoi_hinh(YT_HOC, 'lh--ba lh--5', 88)
+  + mo_them('Xem chi tiết năm phần', ''.join(f'<h3 class="lh-ten">{t}</h3>{_yt_ds(ds)}' for t, ds in YT_DINH_HUONG)), True)}
+{khoi_hinh('nang-luc', 'Học xong làm được gì?', luoi_hinh(YT_DUOC, 'lh--bon', 88)
+  + f'<p class="kh-nhac">{hinh("canh-bao", 40)}<span>Yoga trị liệu <b>không thay thế</b> khám và chữa bệnh. Muốn hành nghề phải đủ bằng cấp theo quy định.</span></p>'
+  + mo_them('Đọc rõ hơn', _yt_ds(YT_NANG_LUC) + f'<p>{YT_LUU_Y}</p>'))}
+{khoi_hinh('giang-day', 'Ai dạy bạn?', nguoi_day(('lop-thuc-hanh.jpg', 'Trực tiếp đứng lớp', 'Chỉnh tay cho từng học viên'), GV_YT), True)}
+{khoi_hinh('thong-tin', 'Thông tin khóa học', mo_them('Lịch học, học phí, chứng nhận', '<dl class="yt-tt">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in YT_THONG_TIN) + '</dl>')
+  + mo_them('Đọc bài giới thiệu đầy đủ', ''.join(f'<p>{p}</p>' for p in YT_DAN[1:]) + '<h3 class="lh-ten">Vì sao nên học thêm?</h3>' + ''.join(f'<p>{p}</p>' for p in YT_VI_SAO)
+    + '<h3 class="lh-ten">Học để hiểu, thực hành và ứng dụng</h3><p>Một định hướng quan trọng của chương trình là không dừng lại ở việc ghi nhớ lý thuyết.</p><p>Người học cần từng bước hình thành khả năng kết nối kiến thức với thực hành.</p>' + _yt_ds(YT_KHAC)
+    + '<p>Đó là nền tảng để phát triển năng lực của một người hướng dẫn Yoga trị liệu có trách nhiệm.</p><h3 class="lh-ten">Con đường có trách nhiệm</h3><p>Từ người hướng dẫn Yoga đến người đồng hành chăm sóc sức khỏe – đó không chỉ là sự nâng cấp về kỹ năng, mà còn là sự trưởng thành về nhận thức và trách nhiệm nghề nghiệp.</p>'
+    + ''.join(f'<p>{p}</p>' for p in YT_CON_DUONG) + '<p>Nguyện đem kiến thức đã học, kinh nghiệm đã thực hành và những giá trị tốt đẹp của sức khỏe tự nhiên để tiếp tục trao truyền, phụng sự cộng đồng.</p>', 'con-duong')
+  + f'<p class="kh-phap">{HV_PHAP_LY}</p><div class="nhom-nut" style="justify-content:center"><a class="nut" href="hv-dang-ky.html#dang-ky">Đăng ký học</a><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div>'
+  + '<p class="kh-xem"><a href="cd-nhat-ky.html#nhat-ky">Xem hình khóa K1 tại Đà Nẵng →</a></p>')}
 """
 
 
@@ -4554,7 +4524,12 @@ XB_LOI_NHAN = ['Một người biết chăm sóc sức khỏe cho chính mình s
                'Tôi mong muốn truyền lại những kiến thức và kỹ năng thực hành đã tích lũy, để ngày càng có thêm nhiều người biết chăm sóc sức khỏe chủ động, an toàn và có trách nhiệm.']
 XB_LUU_Y = ('Khóa học trang bị kỹ năng chăm sóc sức khỏe theo Y học cổ truyền, không thay thế chẩn đoán và điều trị y khoa. '
             'Phần thực hành năng lượng thuộc góc nhìn văn hóa · tâm linh, hỗ trợ thư giãn, không thay thế điều trị.')
-XB_MUC = [('noi-dung', 'Nội dung'), ('gia-tri', 'Giá trị'), ('thong-tin', 'Thông tin'), ('loi-nhan', 'Lời nhắn')]
+XB_NHANH = [('lich', '1–3 tháng', 'Tùy sức học'), ('dong-ho', 'Giờ linh hoạt', 'Theo giờ rảnh của bạn'),
+            ('ban-do', '5/5/3 Lê Lợi', 'P. Cẩm Thành, Quảng Ngãi'), ('nhom', 'Lớp ít người', 'Để kèm từng người')]
+XB_AI = [('yeu-thuong', 'Chăm sóc cha mẹ', 'Đau lưng, mỏi vai gáy'), ('nha', 'Chăm sóc gia đình', 'Và chính mình'), ('ban-tay', 'Muốn học nghề', 'Xoa bóp bấm huyệt')]
+XB_HOC = [('tho-bung', 'Nhìn ra thể trạng', 'Dấu hiệu sức khỏe thường gặp'), ('xoa-bop', 'Xoa bóp thư giãn', ''), ('bam-huyet', 'Bấm huyệt', 'Theo kinh lạc'),
+          ('trai-co', 'Thư giãn cơ', 'Dễ cử động hơn'), ('thien', 'Dưỡng sinh', 'Chăm thân và tâm'), ('com', 'Ăn, tập, hít thở', 'Tự chăm sóc mỗi ngày')]
+XB_DUOC = [('ban-tay', 'Cầm tay chỉ việc', 'Từng động tác'), ('xoa-bop', 'Thực hành thật', 'Tôi đứng bên xem'), ('sach', 'Tặng tài liệu', 'Trọn bộ'), ('bang', 'Có giấy chứng nhận', 'Khi học xong')]
 
 xoa_bop = f"""
 <section class="yt-dau"><div class="khung yt-dau__luoi">
@@ -4563,58 +4538,21 @@ xoa_bop = f"""
     <h1>Chăm sóc sức khỏe theo Y học cổ truyền</h1>
     <p class="yt-dau__phu">Xoa bóp bấm huyệt · Massage trị liệu tại Quảng Ngãi</p>
     <p class="mo">Học để biết chăm sóc – Học để biết phụng sự.</p>
-    <ul class="yt-the">{''.join(f'<li><small>{a}</small><b>{b}</b></li>' for a, b in [('Thời gian', '1–3 tháng'), ('Lịch học', 'Linh hoạt'), ('Địa điểm', '5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi'), ('Số lượng', 'Giới hạn')])}</ul>
-    <div class="nhom-nut"><a class="nut" href="tel:0915472315">Đăng ký: 0915 472 315</a><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div>
+    {luoi_hinh(XB_NHANH, 'kh-nhanh', 64)}
+    <div class="nhom-nut"><a class="nut" href="tel:0915472315">Gọi 0915 472 315</a><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div>
   </div>
   <picture class="yt-dau__anh"><source type="image/webp" srcset="assets/img/hoc-vien/ktv-xoa-bop-poster.webp"><img src="assets/img/hoc-vien/ktv-xoa-bop-poster.jpg" alt="Poster chiêu sinh lớp Chăm sóc sức khỏe theo Y học cổ truyền tại Quảng Ngãi: xoa bóp, bấm huyệt, massage trị liệu; học 1–3 tháng, lịch linh hoạt, số lượng giới hạn, học trực tiếp tại 5/5/3 Lê Lợi, P. Cẩm Thành, tỉnh Quảng Ngãi, đăng ký 0915 472 315" width="1199" height="1312" fetchpriority="high"></picture>
 </div></section>
-<nav class="tt-nav" aria-label="Các phần của thông báo"><div class="khung">{''.join(f'<a href="#{m}"><span>{i:02d}</span>{t}</a>' for i, (m, t) in enumerate(XB_MUC, 1))}</div></nav>
-<section class="muc" id="gioi-thieu" style="padding-top:clamp(30px,4vw,60px)"><div class="khung tt-doc hien-dan">
-  {''.join(f'<p>{p}</p>' for p in XB_HOI)}
-  <p><b>Tôi chiêu sinh lớp đào tạo thực hành Chăm sóc sức khỏe theo Y học cổ truyền.</b></p>
-</div></section>
-<section class="muc" id="giang-day" style="padding-top:0"><div class="khung yt-gd">
-  {anh_thay('cham-soc-vai.jpg', 'Kèm cặp trực tiếp', 'Cầm tay chỉ việc, hướng dẫn từng kỹ thuật xoa bóp ấn huyệt', 'anh-thay--lon hien-dan')}
-  <div class="hien-dan">
-    <p class="so-muc"><b>·</b><i></i>Người giảng dạy</p>
-    <h2 class="chu-vua" style="margin:6px 0 4px">Nguyễn Quý Nhơn</h2>
-    <p class="yt-dau__phu" style="margin-top:0">Đức Nghiêm Trí</p>
-    <ul class="ds">
-      <li>Y sĩ Y học cổ truyền · Giấy phép hành nghề số 802/QNG-GPHN</li>
-      <li>Đào tạo Tác động cột sống Việt Nam tại cơ sở Y dược Tuệ Tĩnh</li>
-      <li>Hơn 7 năm thực hành chăm sóc sức khỏe tự nhiên; đã dạy 3 khóa xoa bóp bấm huyệt theo Y học cổ truyền</li>
-    </ul>
-    <div class="nhom-nut"><a class="nut vien" href="chung-nhan.html">Xem bằng cấp và chứng nhận →</a><a class="nut vien" href="hanh-trinh.html">Hành trình của tôi →</a></div>
-  </div>
-</div></section>
-<section class="muc dai-phu" id="noi-dung"><div class="khung tt-doc">
-  {tieu_muc('01', 'Nội dung', 'Nội dung đào tạo', lop='chu-vua', sen=False)}
-  <div class="hien-dan">{_yt_ds(XB_NOI_DUNG)}</div>
-</div></section>
-<section class="muc" id="gia-tri"><div class="khung tt-doc">
-  {tieu_muc('02', 'Giá trị', 'Giá trị bạn nhận được', lop='chu-vua', sen=False)}
-  <div class="hien-dan">{_yt_ds(XB_GIA_TRI)}</div>
-</div></section>
-<section class="muc dai-phu" id="thong-tin"><div class="khung tt-doc">
-  {tieu_muc('03', 'Thông tin', 'Thông tin khóa học', lop='chu-vua', sen=False)}
-  <dl class="yt-tt hien-dan">{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in XB_THONG_TIN)}</dl>
-  <aside class="cc-luu-y hien-dan" aria-label="Lưu ý" style="margin-top:22px"><p><b>Lưu ý:</b> {XB_LUU_Y}</p></aside>
-  <p class="nho hien-dan" style="margin-top:18px;letter-spacing:.04em;text-transform:none">{HV_PHAP_LY} Học phí xin hỏi qua Zalo; không thanh toán trực tuyến.</p>
-  <div class="nhom-nut hien-dan" style="margin-top:22px"><a class="nut" href="tel:0915472315">Gọi đăng ký 0915 472 315</a><a class="nut vien" href="hv-dang-ky.html#dang-ky">Để lại thông tin, tôi gọi lại →</a></div>
-</div></section>
-<section class="muc" id="loi-nhan"><div class="khung tt-doc">
-  {tieu_muc('04', 'Lời nhắn', 'Lời nhắn gửi người học', lop='chu-vua', sen=False)}
-  <div class="hien-dan">{''.join(f'<p>{p}</p>' for p in XB_LOI_NHAN)}
-  <div class="cc-trich"><p>Học một kỹ năng – Trao một giá trị – Gieo một duyên lành.</p></div>
-  <p class="yt-ky"><b>ĐỨC NGHIÊM TRÍ</b><span>Sức khỏe Tỉnh thức Việt.</span></p></div>
-</div></section>
-<section class="muc" style="padding-top:0"><div class="khung">
-  <div class="luoi luoi-3">
-    <a class="buoc-tiep hien-dan" href="dong-hanh.html"><small>Thông báo</small><b>Thông báo chiêu sinh →</b><span>Đăng ký tham gia ngay trong bài thông báo.</span></a>
-    <a class="buoc-tiep hien-dan" href="cd-nhat-ky.html#nhat-ky"><small>Nhật ký đồng hành</small><b>Nhật ký đào tạo khóa K12 →</b><span>Hình ảnh và ghi chép khóa K12 tại Quảng Ngãi, khai giảng tháng 3/2026.</span></a>
-    <a class="buoc-tiep hien-dan" href="thuc-hanh.html"><small>Học viện</small><b>Các chương trình đào tạo khác →</b><span>Yoga trị liệu 100H, workshop, đạo tràng, học trực tuyến.</span></a>
-  </div>
-</div></section>
+{khoi_hinh('gioi-thieu', 'Ai nên học?', luoi_hinh(XB_AI, 'lh--3', 80))}
+{khoi_hinh('noi-dung', 'Bạn học gì?', luoi_hinh(XB_HOC, 'lh--ba', 88) + f'<div class="buoi-nl"><small>Góc nhìn văn hóa · tâm linh</small><p>Có phần thực hành năng lượng: để thư giãn, không thay thế điều trị.</p></div>'
+  + mo_them('Đọc rõ hơn', _yt_ds(XB_NOI_DUNG) + f'<p>{XB_LUU_Y}</p>'), True)}
+{khoi_hinh('gia-tri', 'Bạn nhận được gì?', luoi_hinh(XB_DUOC, 'lh--bon', 88) + mo_them('Đọc rõ hơn', _yt_ds(XB_GIA_TRI)))}
+{khoi_hinh('giang-day', 'Ai dạy bạn?', nguoi_day(('cham-soc-vai.jpg', 'Kèm cặp trực tiếp', 'Chỉ từng động tác xoa bóp'), GV_XB), True)}
+{khoi_hinh('thong-tin', 'Thông tin khóa học', mo_them('Địa chỉ, lịch học, đăng ký', '<dl class="yt-tt">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in XB_THONG_TIN) + '</dl>')
+  + mo_them('Lời nhắn gửi người học', ''.join(f'<p>{p}</p>' for p in XB_HOI + XB_LOI_NHAN) + '<p><b>Học một kỹ năng – Trao một giá trị – Gieo một duyên lành.</b></p>', 'loi-nhan')
+  + f'<p class="kh-nhac">{hinh("canh-bao", 40)}<span>Lớp dạy chăm sóc sức khỏe, <b>không thay thế</b> khám và chữa bệnh.</span></p><p class="kh-phap">{HV_PHAP_LY} Học phí xin hỏi qua Zalo; không thanh toán trực tuyến.</p>'
+  + '<div class="nhom-nut" style="justify-content:center"><a class="nut" href="tel:0915472315">Gọi 0915 472 315</a><a class="nut vien" href="hv-dang-ky.html#dang-ky">Để lại số, tôi gọi lại</a></div>'
+  + '<p class="kh-xem"><a href="cd-nhat-ky.html#nhat-ky">Xem hình khóa đã học tại Quảng Ngãi →</a></p>')}
 """
 
 # ================= ĐỒNG HÀNH =================
@@ -4922,35 +4860,34 @@ MOC_HT = [('2018', 'Thực hành Đồng ứng liệu pháp Việt Nam', '', Fal
           ('01/2026', 'Được cấp giấy phép hành nghề Y học cổ truyền, Sở Y tế Quảng Ngãi', 'cn-01', False),
           ('2026', 'Hoàn thành chứng nhận Ayurveda (học trực tuyến)', 'cn-04', False)]
 
+DAU_NGAN = [('gian-co', 'Trên 300', 'người học Yoga'), ('ban-tay', 'Trên 1.000', 'người được chăm sóc'), ('hoc-vien', 'Gần 100', 'người học nghề'),
+            ('giang-vien', 'Trên 10.000', 'giờ đứng lớp'), ('ban-do', '4', 'tỉnh, thành đã dạy'), ('tot-nghiep', '3', 'chương trình đã dạy xong')]  # cùng số với DAU_SO, viết ngắn
+
+
 def dau_an_ht():
-    so = ''.join(f'<div class="dau-so__o hien-dan"><small>{t}</small><strong>{n}</strong><p>{m}</p></div>' for t, n, m in DAU_SO)
     nam = list(dict.fromkeys(n for n, *_ in MOC_HT))
     moc = [(y, ''.join(f'<div class="moc"><p>{v}</p>'
                        + ('<span class="nhan tam-linh">Góc nhìn văn hóa · tâm linh</span> ' if tl else '')
-                       + (f'<a class="moc__xem" href="#{neo}">Xem giấy tờ ↓</a>' if neo else '<span class="moc__bs">Giấy tờ đang bổ sung</span>')
+                       + (f'<a class="moc__xem" href="#{neo}">Xem giấy tờ</a>' if neo else '<span class="moc__bs">Giấy tờ đang bổ sung</span>')
                        + '</div>' for n, v, neo, tl in MOC_HT if n == y)) for y in nam]
-    return f'''<section class="muc dai-phu" id="dau-an"><div class="khung">
-  {tieu_muc('·', 'Học hỏi · Thực hành · Đào tạo · Phụng sự', 'Dấu ấn hành trình', 'Những con số này tôi ghi lại để nhìn lại, không phải để so sánh.', lop='chu-vua', sen=False)}
-  <div class="dau-so">{so}</div>
-  <p class="cn-cap hien-dan">{CAP_CN}</p>
-  <h3 class="moc-tieu hien-dan">Dòng thời gian học tập và hành nghề</h3>
-  {dai_lua(moc)}
-  <p class="nghieng moc-ket hien-dan">Giá trị của hành trình không chỉ nằm ở những con số, mà ở khả năng giúp mỗi người hiểu cơ thể, biết chăm sóc bản thân và chủ động hơn trong hành trình sống khỏe.</p>
-</div></section>'''
+    return khoi_hinh('dau-an', 'Những năm làm nghề', luoi_hinh(DAU_NGAN, 'lh--ba lh--so', 64) + f'<p class="kh-nhac">{hinh("bang", 40)}<span>{CAP_CN}</span></p>'
+                     + mo_them('Xem từng năm 2018–2026', '<ol class="cn-nam">' + ''.join(f'<li><b>{y}</b><div>{m}</div></li>' for y, m in moc) + '</ol>'), True)
 
 
+CN_NHOM = [('the-ten', 'Giấy phép hành nghề', 'Sở Y tế cấp. Được làm nghề Y học cổ truyền.'), ('ban-tay', 'Y học cổ truyền', ''), ('thien', 'Yoga', ''),
+           ('dia-cau', 'Chứng nhận quốc tế', 'Học trực tuyến. Không phải giấy phép hành nghề.'), ('banh-rang', 'Trước khi làm nghề này', 'Tôi từng là kỹ sư.')]
 chung_nhan = f'''
-{chuong_dau('·', 'Không gian', 'Bằng cấp và chứng nhận', 'Những lớp học tôi đã đi qua,', 'ghi lại ngay thẳng để bạn yên tâm khi đồng hành.')}
-<section class="muc" style="padding-top:clamp(30px,4vw,60px)"><div class="khung tt-doc hien-dan">
-  <p class="mo">Tôi chia sẻ những giấy tờ dưới đây không phải để kể thành tích. Người tìm đến để được chăm sóc hay để học có quyền biết tôi được phép hành nghề trong phạm vi nào và đã học ở đâu. Mỗi giấy tờ ghi đúng tên gọi, đơn vị cấp và ngày cấp. Bấm vào ảnh để xem lớn.</p>
-  <div class="tt-an-toan"><b>Cách đọc trang này</b><p>Giấy phép hành nghề do Sở Y tế cấp, cho phép tôi hành nghề trong phạm vi Y học cổ truyền. Các chứng chỉ, chứng nhận còn lại ghi nhận quá trình học tập, không mở rộng phạm vi hành nghề. Trên ảnh, tôi đã che ngày sinh, số căn cước và địa chỉ.</p></div>
+{chuong_dau('·', 'Không gian', 'Bằng cấp và chứng nhận', '', 'Bấm vào ảnh để xem lớn.')}
+<section class="muc kh-muc" style="padding-bottom:0"><div class="khung" style="max-width:900px">
+  {luoi_hinh([('the-ten', 'Giấy phép', 'Được phép làm nghề'), ('bang', 'Chứng nhận', 'Đã học xong một lớp')], '', 80)}
+  {mo_them('Vì sao tôi để giấy tờ ở đây?', '''<p>Tôi chia sẻ những giấy tờ dưới đây không phải để kể thành tích. Người tìm đến để được chăm sóc hay để học có quyền biết tôi được phép hành nghề trong phạm vi nào và đã học ở đâu.</p><p>Giấy phép hành nghề do Sở Y tế cấp, cho phép tôi hành nghề trong phạm vi Y học cổ truyền. Các chứng chỉ, chứng nhận còn lại ghi nhận quá trình học tập, không mở rộng phạm vi hành nghề.</p><p>Trên ảnh, tôi đã che ngày sinh, số căn cước và địa chỉ.</p>''')}
 </div></section>
-''' + dau_an_ht() + ''.join(f'''<section class="muc{' dai-phu' if i % 2 == 0 else ''}" id="cn-{so}"><div class="khung">
-  {tieu_muc(so, 'Bằng cấp và chứng nhận', nhan, phu, lop='chu-vua', sen=False)}
-  <div class="cn-luoi{' cn-luoi--mot' if len(ds) == 1 else ''}">{''.join(the_cn(*x) for x in ds)}</div>
+''' + ''.join(f'''<section class="muc kh-muc{' dai-phu' if i % 2 else ''}" id="cn-{so}"><div class="khung" style="max-width:900px">
+  <h2 class="gia__ten cn2-ten">{hinh(ic, 56)}<span>{nhan}</span></h2>{f'<p class="gia__dan" style="text-align:center">{phu}</p>' if phu else ''}
+  <div class="cn2-luoi cn2-luoi--{len(ds)}">{''.join(the_cn(*x) for x in ds)}</div>
 </div></section>
-''' for i, (so, nhan, phu, ds) in enumerate(CHUNG_NHAN)) + '''<section class="muc" style="padding-top:0"><div class="khung">
-  <a class="buoc-tiep hien-dan" href="cham-soc.html"><small>Chăm sóc sức khỏe</small><b>Những phương tiện tôi sử dụng →</b><span>Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi, phương pháp và lưu ý an toàn.</span></a>
+''' for i, ((so, _, _, ds), (ic, nhan, phu)) in enumerate(zip(CHUNG_NHAN, CN_NHOM))) + dau_an_ht() + '''<section class="muc kh-muc"><div class="khung nhom-nut" style="justify-content:center">
+  <a class="nut" href="dat-lich.html">Đặt lịch gặp</a><a class="nut vien" href="cham-soc.html">Xem cách tôi chăm sóc</a>
 </div></section>
 '''
 
@@ -6639,37 +6576,24 @@ cau_chuyen = f'''
     <div class="cc-dau__chu">
       <p class="so-muc"><b>·</b><i></i>Hành trình của tôi</p>
       <h1 id="h1-trang">Con đường<br><em>tỉnh thức</em> của tôi</h1>
-      <p class="cc-dau__phu">Từ một người kỹ sư đau bệnh đến hành trình hiểu mình, chăm sóc sức khỏe và phụng sự con người</p>
-      <p class="nghieng cc-dau__dan">Từ những năm tháng đau bệnh, chuyển hướng nghề nghiệp đến con đường Y học cổ truyền, Yoga trị liệu, chăm sóc sức khỏe tự nhiên và tỉnh thức.</p>
+      <p class="cc-dau__phu">Từ một kỹ sư đau bệnh đến người chăm sóc sức khỏe</p>
       <p class="cc-tac-gia"><b>Nguyễn Quý Nhơn</b> · pháp danh Đức Nghiêm Trí<br><span>Y sĩ Y học cổ truyền · Giấy phép hành nghề số {GPHN}</span></p>
-      <a class="nut" href="#cau-chuyen">Đọc hành trình ↓</a>
     </div>
   </div>
 </section>
 
-<nav class="bt-dai" aria-label="Bảy chặng của hành trình"><div class="khung"><ol>{''.join(f'<li><a href="#{i}">{bt(CC_BT[i], "bt")}<small>{s}</small><span>{CC_NGAN[i]}</span></a></li>' for i, s, t, _ in CC_PHAN)}</ol></div></nav>
-<section class="muc cc-bay-chang" aria-labelledby="cc-bc-td"><div class="khung">
-  <p class="so-muc" style="justify-content:center"><b>·</b><i></i>Bảy chặng</p>
-  <h2 id="cc-bc-td" class="chu-vua" style="text-align:center">Hành trình trong một cái nhìn</h2>
-  {dai_lua([(f'{s} · {CC_NGAN[i]}', f'<b class="dl__td">{t}</b><p class="dl__trich">{CC_TOM[i]}</p><a class="dl__doc" href="#{i}">Đọc chặng này ↓</a>') for i, s, t, _ in CC_PHAN])}
-</div></section>
 <article class="muc cc-bai" id="cau-chuyen">
-  <div class="khung cc-luoi">
-    <aside class="cc-muc-luc" aria-labelledby="cc-ml">
-      <p class="nho" id="cc-ml">Mục lục</p>
-      <ol>{''.join(f'<li><a href="#{i}">{bt(CC_BT[i], "bt bt-ml")}<span>{s}</span>{t}</a></li>' for i, s, t, _ in CC_PHAN)}</ol>
-    </aside>
-    <div class="cc-doc">
-      <div class="cc-mo">
-        <p class="cc-mo__dau">Có những hành trình không bắt đầu bằng một ước mơ lớn lao, mà bắt đầu từ chính những khó khăn trong cuộc sống.</p>
-        {doc_them('''<p>Với tôi, hành trình đến với Y học cổ truyền, Yoga trị liệu, chăm sóc sức khỏe tự nhiên và con đường tỉnh thức cũng bắt đầu như thế.</p>
+  <div class="khung">
+    <div class="cc-doc cc-doc--gon">
+      <p class="gia__dan" style="text-align:center">Bấm vào từng chặng để đọc.</p>
+      <details class="mo-them ch7"><summary>{hinh('noi-chuyen', 72)}<span><b>Lời mở</b><small>Bắt đầu từ khó khăn</small></span></summary><div>
+        <p>Có những hành trình không bắt đầu bằng một ước mơ lớn lao, mà bắt đầu từ chính những khó khăn trong cuộc sống.</p>
+        <p>Với tôi, hành trình đến với Y học cổ truyền, Yoga trị liệu, chăm sóc sức khỏe tự nhiên và con đường tỉnh thức cũng bắt đầu như thế.</p>
         <p>Tôi từng là một người thường xuyên đau bệnh. Tôi từng đi tìm sức khỏe ở nhiều nơi, từng hy vọng vào những phương pháp điều trị khác nhau và từng có những lúc cảm thấy bất lực trước chính cơ thể mình.</p>
         <p>Nhưng cũng từ những tháng năm ấy, tôi bắt đầu đặt ra những câu hỏi sâu sắc hơn về sức khỏe, về cuộc sống và về trách nhiệm của mỗi người đối với chính bản thân mình.</p>
-        <p>Đến hôm nay, nhìn lại hành trình đã qua, tôi hiểu rằng điều quý giá nhất mình nhận được không chỉ là những kiến thức hay phương pháp chăm sóc sức khỏe, mà còn là sự thay đổi trong nhận thức, cách sống và cách nhìn về con người.</p>''', 'Đọc lời mở')}
-      </div>
-      {''.join(f"""<section class="cc-phan" id="{i}" aria-labelledby="{i}-td">
-        <h2 id="{i}-td"><span class="cc-so">{s}</span>{t}</h2>{doc_them(nd, 'Đọc toàn văn chặng ' + s)}
-      </section>""" for i, s, t, nd in CC_PHAN)}
+        <p>Đến hôm nay, nhìn lại hành trình đã qua, tôi hiểu rằng điều quý giá nhất mình nhận được không chỉ là những kiến thức hay phương pháp chăm sóc sức khỏe, mà còn là sự thay đổi trong nhận thức, cách sống và cách nhìn về con người.</p></div></details>
+      {''.join(f"""<details class="mo-them ch7" id="{i}"><summary>{hinh(CC_HINH[i][0], 72)}<span><b>{CC_HINH[i][1]}</b><small>{CC_HINH[i][2]}</small></span></summary><div>
+        <h2>{t}</h2>{nd}</div></details>""" for i, s, t, nd in CC_PHAN)}
       <footer class="cc-ky">
         {cc_trich('Hiểu mình · Biết chăm sóc · Sống tỉnh thức.')}
         <p class="cc-ky__ten"><b>Đức Nghiêm Trí – Nguyễn Quý Nhơn</b><span>Người sáng lập Đức Nghiêm Trí – Sức khỏe Tỉnh thức Việt</span></p>
@@ -7159,7 +7083,6 @@ CHEN_PC = {
     'kg-tam.html': [('id="viec-nho"', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức.'), ('id="dong-hanh"', 'Dùng lòng biết ơn để kết nối nhân duyên.')],
     'cham-soc.html': [('id="phuong-phap"', 'Dùng đôi bàn tay để phụng sự.')],
     'nyd-gt.html': [('id="ba-nen-tang"', 'Lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành.'), ('id="loi-ket"', 'Dùng tri thức để khai mở.')],
-    'hanh-trinh.html': [('id="kim-chi-nam"', 'Bác sĩ tốt nhất trước hết là chính mình.')],
     'cd-nhat-ky.html': [('id="nhat-ky"', 'Dùng lòng biết ơn để kết nối nhân duyên.')],
     'hoi-tho.html': [('id="doi-song"', 'Hơi thở nhắc ta nhận biết nơi mình đang hiện diện.')],
     'y-nghia-logo.html': [('id="ba-tang"', 'Hướng về ánh sáng, vươn lên từ sự sống.'), ('id="loi-nhac"', 'Một khoảnh khắc biết dừng lại cũng là thực hành tỉnh thức.')],
