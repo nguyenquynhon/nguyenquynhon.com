@@ -24,6 +24,8 @@ LAY = {  # tên file: tên trong bộ Fluent
     'benh-vien': 'hospital', 'y-si': 'man-health-worker-light', 'thien': 'man-in-lotus-position-light', 'chan': 'foot-light',
     'hoi': 'red-question-mark', 'noi-chuyen': 'speech-balloon', 'ban-tay': 'raised-back-of-hand-light', 'nang-luong': 'sparkles',
     'lua': 'fire', 'ban-do': 'round-pushpin', 'dieu-khac': 'memo',
+    'banh-rang': 'gear', 'la-ban': 'compass', 'sen': 'lotus', 'nui': 'sunrise-over-mountains', 'tien': 'money-bag', 'khien': 'shield',
+    'the-ten': 'identification-card', 'dia-cau': 'globe-showing-asia-australia', 'giang-vien': 'man-teacher-light', 'am-duong': 'yin-yang', 'hoc-vien': 'student-light',
 }
 DA, DA_TOI, TOC, KHAN = '#F0C3A2', '#D99E7E', '#4A2E25', '#7DBE8E'
 VANG, DO, KEM = '#F7C744', '#F0563A', '#FFF6E0'
