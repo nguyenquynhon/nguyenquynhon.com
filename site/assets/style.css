@@ -5112,3 +5112,5 @@ body.ivory main .the-tab__nut b small{color:#7A5410}
 /* trang xoa bóp: hai lớp, chọn nơi học */
 .xb-dau{text-align:center}.xb-dau .yt-dau__chu,.xb-dau .mo-them{text-align:left}.xb-dau .xb-lop__ten,.xb-dau .kh-nhanh{text-align:center}.xb-dau .the-tab{margin-top:20px}.xb-dau .the-tab__nut{max-width:460px;margin-inline:auto;grid-template-columns:1fr 1fr}.xb-lop__ten{font-size:clamp(23px,2.6vw,32px);margin:0 0 12px}.xb-dau .nhom-nut{justify-content:center;margin:16px 0}
 @media(max-width:759px){.xb-dau .yt-dau__phu{font-size:18px}.xb-dau .the-tab{margin-top:14px}}
+.kh-cn{max-width:400px;margin:0 auto;text-align:center}.kh-cn a{display:block}.kh-cn img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--soi-vang)}.kh-cn figcaption{margin-top:12px;font-size:16px}.kh-cn figcaption b{display:block;font-size:18px;color:var(--vang)}
+@media(max-width:759px){.kh-cn{max-width:300px;margin-bottom:14px}}
