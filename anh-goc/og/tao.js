@@ -9,7 +9,7 @@ const O = {
   'an-toan': ['Tập sao cho an toàn', 'Khi nào dừng, khi nào gọi 115', ['khien', 'ngat', 'dau-nguc', 'benh-vien']],
   'san-pham': ['Sản phẩm & sách', 'Rượu bóp · đường mía · siro atiso', ['bam-huyet', 'nuoc-am', 'la', 'sach']],
   'cong-viec': ['Khóa học & workshop', 'Học để tự chăm sóc mình', ['giang-vien', 'hoc-vien', 'xoa-bop', 'tot-nghiep']],
-  'hoc-xoa-bop': ['Học xoa bóp ấn huyệt', 'Đà Nẵng · khai giảng 03/2027', ['bam-huyet', 'xoa-bop', 'hoc-vien', 'tot-nghiep']],
+  'hoc-xoa-bop': ['Học xoa bóp bấm huyệt', 'Quảng Ngãi 01/2027 · Đà Nẵng 03/2027', ['bam-huyet', 'xoa-bop', 'hoc-vien', 'tot-nghiep']],
   'hoc-yoga': ['Học Yoga trị liệu 100 giờ', 'Đà Nẵng · khai giảng 01/2027', ['gian-co', 'cot-song', 'giang-vien', 'tot-nghiep']],
   'dat-lich': ['Đặt lịch chăm sóc', '8:00 đến 19:00 · Quảng Ngãi', ['lich', 'dong-ho', 'chap-tay']],
   'dau-vai-gay-gian-co-nhe': ['Giãn cổ vai gáy', '5 phút · khi ngồi lâu mỏi cổ', ['xoay-vai', 'vuon-tay', 'thu-cam', 'ap-gay']],
