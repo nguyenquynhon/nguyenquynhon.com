@@ -3,3 +3,4 @@ Allow: /
 Disallow: /quan-tri
 Disallow: /api/
 Sitemap: https://nguyenquynhon.com/sitemap.xml
+Sitemap: https://nguyenquynhon.com/sitemap-nhat-ky.xml

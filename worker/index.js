@@ -153,6 +153,25 @@ class DatChu {
   element(el) { el.setInnerContent(this.gt); }
 }
 
+function rutGon(t, n) {
+  const s = t.replace(/\s+/g, ' ').trim();
+  if (s.length <= n) return s;
+  return s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…';
+}
+
+// Sơ đồ các bài Nhật ký cho Google: bài nằm trong Durable Object nên không có trong sitemap.xml tĩnh
+async function sitemapNhatKy(env, url) {
+  let ds = [];
+  try {
+    const r = await congDong(env).fetch(new Request(`${url.origin}/api/cong-dong/bai`));
+    if (r.ok) ds = (await r.json()).bai || [];
+  } catch (e) { ds = []; }
+  const dong = ds.filter(b => b.tieu_de !== 'Trang Cộng đồng đã mở')
+    .map(b => `  <url><loc>${url.origin}/cong-dong/bai?id=${parseInt(b.id, 10)}</loc>${/^\d{4}-\d{2}-\d{2}/.test(b.tao_luc || '') ? `<lastmod>${b.tao_luc.slice(0, 10)}</lastmod>` : ''}</url>`);
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${dong.join('\n')}\n</urlset>\n`,
+    { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+}
+
 async function trangBai(req, env, url) {
   const trang = await env.ASSETS.fetch(new Request(new URL('/cong-dong/bai', url), req));
   const id = parseInt(url.searchParams.get('id') || '', 10);
@@ -163,8 +182,9 @@ async function trangBai(req, env, url) {
     if (r.ok) bai = (await r.json()).bai;
   } catch (e) { bai = null; }
   if (!bai) return trang;
-  const tieuDe = `${bai.tieu_de} · Nhật ký đồng hành · Thầy Nhơn`;
-  const moTa = (bai.tom_tat || bai.noi_dung || '').slice(0, 180);
+  const ten = bai.tieu_de.replace(/\s+/g, ' ');
+  const tieuDe = ten.length > 48 ? ten : `${ten} · Thầy Nhơn`;  // Google chỉ hiện khoảng 60 ký tự
+  const moTa = rutGon(bai.tom_tat || bai.noi_dung || '', 155);
   const dauUrl = `${url.origin}/cong-dong/bai?id=${id}`;
   let rw = new HTMLRewriter()
     .on('title', new DatChu(tieuDe))
@@ -173,7 +193,13 @@ async function trangBai(req, env, url) {
     .on('meta[property="og:description"]', new DatThuocTinh(moTa))
     .on('meta[property="og:url"]', new DatThuocTinh(dauUrl))
     .on('link[rel="canonical"]', new DatHref(dauUrl));
-  if (bai.anh && bai.anh.length) rw = rw.on('meta[property="og:image"]', new DatThuocTinh(bai.anh[0].startsWith('/') ? url.origin + bai.anh[0] : `${url.origin}/api/cong-dong/anh/${bai.anh[0]}`));
+  const hinh = (bai.anh || []).map(a => (a.startsWith('/') ? url.origin + a : `${url.origin}/api/cong-dong/anh/${a}`));
+  if (hinh.length) rw = rw.on('meta[property="og:image"]', new DatThuocTinh(hinh[0]));
+  // Dữ liệu bài viết cho Google. "<" đổi thành mã để chữ trong bài không đóng được thẻ script.
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: rutGon(ten, 110), description: moTa, inLanguage: 'vi', url: dauUrl, mainEntityOfPage: dauUrl,
+    datePublished: bai.tao_luc || undefined, image: hinh.length ? hinh : undefined,
+    author: { '@type': 'Person', '@id': `${url.origin}/#nguoi`, name: 'Nguyễn Quý Nhơn', url: `${url.origin}/ve-toi/` } }).replace(/</g, '\\u003c');
+  rw = rw.on('head', { element(el) { el.append(`<script type="application/ld+json">${ld}</script>`, { html: true }); } });
   return rw.transform(trang);
 }
 
@@ -226,6 +252,7 @@ export default {
       if (!url.pathname.endsWith('/')) return Response.redirect(`${url.origin}${url.pathname}/`, 301);
       return trangPhap(req, env, url, mp[1].toUpperCase());
     }
+    if (url.pathname === '/sitemap-nhat-ky.xml' && req.method === 'GET') return sitemapNhatKy(env, url);
     if (url.pathname === '/cong-dong/bai' && req.method === 'GET') return trangBai(req, env, url);
     return env.ASSETS.fetch(req);
   },
