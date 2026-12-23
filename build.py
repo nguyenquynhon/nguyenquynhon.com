@@ -4517,7 +4517,7 @@ yoga_tri_lieu = f"""
 XB_TEN = 'xoa-bop-bam-huyet.html'  # địa chỉ thật /hoc-vien/xoa-bop-bam-huyet/
 XB_HOI = ['Bạn muốn biết cách chăm sóc sức khỏe cho cha mẹ, người thân khi đau nhức, mỏi cổ vai gáy, đau lưng, căng cơ?',
           'Bạn muốn học xoa bóp bấm huyệt, massage theo Y học cổ truyền để tự chăm sóc bản thân và gia đình?',
-          'Hay bạn đang tìm một khóa học thực hành về chăm sóc sức khỏe tự nhiên tại Đà Nẵng?']
+          'Hay bạn đang tìm một khóa học thực hành về chăm sóc sức khỏe tự nhiên tại Đà Nẵng hoặc Quảng Ngãi?']
 XB_NOI_DUNG = ['Nhận diện thể trạng, quan sát biểu hiện và dấu hiệu sức khỏe thường gặp.', 'Kỹ thuật xoa bóp, massage thư giãn.',
                'Bấm huyệt và chăm sóc theo hệ thống kinh lạc YHCT.', 'Kỹ thuật thư giãn cơ, hỗ trợ cân bằng vận động.',
                'Phương pháp dưỡng sinh và chăm sóc thân tâm.', 'Thực hành truyền năng lượng theo định hướng tâm pháp.',
@@ -4527,44 +4527,54 @@ XB_GIA_TRI = ['Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt.',
               'Thực hành trực tiếp dưới sự giám sát.', 'Tặng trọn bộ tài liệu học tập.',
               'Hướng dẫn ứng dụng chăm sóc bản thân và gia đình.',
               'Rèn luyện kỹ năng để có thể tham gia công việc chăm sóc sức khỏe phù hợp với năng lực và điều kiện pháp lý.']
-XB_THONG_TIN = [('Khai giảng khóa K2', 'Tháng 03/2027, khóa 3 tháng.'), ('Lịch học', 'Lý thuyết online buổi tối, thực hành trực tiếp tại Đà Nẵng.'),
-                ('Nơi thực hành', '62 Nguyễn Thuật, Hòa Khánh, Đà Nẵng.'), ('Học phí', 'Ưu đãi 7 học viên đầu: 10 triệu đồng/học viên, giảm từ 25 triệu.'),
-                ('Số lượng', 'Tối đa 10 học viên.'), ('Dành cho', 'Tất cả mọi người hữu duyên.'),
-                ('Giảng dạy trực tiếp', 'Nguyễn Quý Nhơn (Đức Nghiêm Trí) – Y sĩ Y học cổ truyền.'),
-                ('Đăng ký', f'Gọi <a href="tel:0915472315">0915 472 315</a> hoặc <a href="{ZALO}" target="_blank" rel="noopener">nhắn Zalo</a>.')]
+# HAI LỚP ĐANG CHIÊU SINH (Thầy 23/12/2026): lớp Quảng Ngãi nội dung, học phí, quyền lợi như khóa K2 Đà Nẵng,
+# chỉ khác nơi thực hành và ngày khai giảng (01/2027; Đà Nẵng 03/2027). Đổi giá hay quyền lợi thì cả hai cùng đổi.
+def _xb_lop(id, nut, ten, anh, thang, dia_chi, khu):
+    return dict(id=id, nut=nut, ten=ten, anh=anh,
+                alt=f'Poster chiêu sinh Kỹ thuật Xoa bóp Ấn huyệt tại {nut}: khai giảng tháng {thang}, học 3 tháng, ưu đãi 10 triệu đồng cho 7 học viên đầu, giảm từ 25 triệu, tối đa 10 học viên, thực hành tại {dia_chi}',
+                nhanh=[('lich', f'Tháng {thang}', 'Khai giảng, học 3 tháng'), ('ban-do', dia_chi, khu),
+                       ('may-tinh', 'Tối học online', f'Thực hành tại {nut}'), ('tien', '10 triệu', '7 người đầu, giảm từ 25 triệu')],
+                tin=[('Số lượng', 'Tối đa 10 học viên.'), ('Dành cho', 'Tất cả mọi người hữu duyên.'), ('Chứng nhận', 'Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt.'),
+                     ('Quà tặng', 'Khóa Y học tự nhiên (Naturopathy): ăn uống, vận động, hơi thở.'),
+                     ('Cách học', f'Lý thuyết online buổi tối. Thực hành trực tiếp tại {dia_chi}, {khu}, cầm tay chỉ việc từng kỹ thuật.')])
+
+
+XB_LOP = [_xb_lop('quang-ngai', 'Quảng Ngãi', 'Lớp Quảng Ngãi', 'hoc-vien/ktv-xoa-bop-quang-ngai', '01/2027', '5/5/3 Lê Lợi', 'P. Cẩm Thành, Quảng Ngãi'),
+          _xb_lop('da-nang', 'Đà Nẵng', 'Lớp Đà Nẵng · Khóa K2', 'hoc-vien/ktv-xoa-bop-poster', '03/2027', '62 Nguyễn Thuật', 'Hòa Khánh, Đà Nẵng')]
+
+
+def xb_lop(l):
+    return (f'''<div class="yt-dau__luoi"><div class="yt-dau__chu"><h2 class="xb-lop__ten">{l['ten']}</h2>{luoi_hinh(l['nhanh'], 'kh-nhanh', 64)}
+    <div class="nhom-nut"><a class="nut" href="tel:0915472315">Gọi 0915 472 315</a><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div>
+    ''' + mo_them('Xem thêm về lớp này', '<dl class="yt-tt">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in l['tin']) + '</dl>')
+            + f'''</div><div class="yt-dau__anh"><a href="assets/img/{l['anh']}.jpg" target="_blank" title="Xem poster cỡ lớn"><picture><source type="image/webp" srcset="assets/img/{l['anh']}.webp"><img src="assets/img/{l['anh']}.jpg" alt="{l['alt']}" width="1199" height="1312"></picture></a></div></div>''')
+
+
 XB_LOI_NHAN = ['Một người biết chăm sóc sức khỏe cho chính mình sẽ có thêm khả năng chăm sóc những người thân yêu.',
                'Một đôi bàn tay được rèn luyện đúng cách có thể trở thành phương tiện mang lại sự thư giãn, nâng đỡ và sẻ chia.',
                'Học chăm sóc sức khỏe không chỉ là học vài động tác xoa bóp hay bấm huyệt, mà còn là học cách hiểu cơ thể, biết quan sát, biết lắng nghe và tôn trọng giới hạn của mỗi người.',
                'Tôi mong muốn truyền lại những kiến thức và kỹ năng thực hành đã tích lũy, để ngày càng có thêm nhiều người biết chăm sóc sức khỏe chủ động, an toàn và có trách nhiệm.']
 XB_LUU_Y = ('Khóa học trang bị kỹ năng chăm sóc sức khỏe theo Y học cổ truyền, không thay thế chẩn đoán và điều trị y khoa. '
             'Phần thực hành năng lượng thuộc góc nhìn văn hóa · tâm linh, hỗ trợ thư giãn, không thay thế điều trị.')
-XB_NHANH = [('lich', 'Tháng 03/2027', 'Khai giảng K2, học 3 tháng'), ('ban-do', '62 Nguyễn Thuật', 'Hòa Khánh, Đà Nẵng'),
-            ('may-tinh', 'Tối học online', 'Thực hành tại Đà Nẵng'), ('tien', '10 triệu', '7 người đầu, giảm từ 25 triệu')]
 XB_AI = [('yeu-thuong', 'Chăm sóc cha mẹ', 'Đau lưng, mỏi vai gáy'), ('nha', 'Chăm sóc gia đình', 'Và chính mình'), ('ban-tay', 'Muốn học nghề', 'Xoa bóp bấm huyệt')]
 XB_HOC = [('tho-bung', 'Nhìn ra thể trạng', 'Dấu hiệu sức khỏe thường gặp'), ('xoa-bop', 'Xoa bóp thư giãn', ''), ('bam-huyet', 'Bấm huyệt', 'Theo kinh lạc'),
           ('trai-co', 'Thư giãn cơ', 'Dễ cử động hơn'), ('thien', 'Dưỡng sinh', 'Chăm thân và tâm'), ('com', 'Ăn, tập, hít thở', 'Tự chăm sóc mỗi ngày')]
-XB_DUOC = [('bang', 'Chứng nhận nghề', 'Kỹ thuật viên xoa bóp ấn huyệt'), ('la', 'Tặng khóa Naturopathy', 'Ăn uống, vận động, hơi thở'), ('nhom', 'Lớp nhỏ', 'Tối đa 10 học viên'), ('ban-tay', 'Cầm tay chỉ việc', 'Từng kỹ thuật')]
+XB_DUOC = [('ban-tay', 'Cầm tay chỉ việc', 'Từng động tác'), ('xoa-bop', 'Thực hành thật', 'Tôi đứng bên xem'), ('nhom', 'Lớp nhỏ', 'Tối đa 10 học viên'), ('bang', 'Có giấy chứng nhận', 'Khi học xong')]
 
 xoa_bop = f"""
-<section class="yt-dau"><div class="khung yt-dau__luoi">
-  <div class="yt-dau__chu">
-    <p class="so-muc"><b>·</b><i></i>Chiêu sinh · Đào tạo thực hành</p>
-    <h1>Học xoa bóp ấn huyệt</h1>
-    <p class="yt-dau__phu">Khóa kỹ thuật viên K2 · Đà Nẵng</p>
-    {luoi_hinh(XB_NHANH, 'kh-nhanh', 64)}
-    <div class="nhom-nut"><a class="nut" href="tel:0915472315">Gọi 0915 472 315</a><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Hỏi qua Zalo</a></div>
-  </div>
-  <div class="yt-dau__anh"><a href="assets/img/hoc-vien/ktv-xoa-bop-poster.jpg" target="_blank" title="Xem poster cỡ lớn"><picture><source type="image/webp" srcset="assets/img/hoc-vien/ktv-xoa-bop-poster.webp"><img src="assets/img/hoc-vien/ktv-xoa-bop-poster.jpg" alt="Poster chiêu sinh khóa K2 Kỹ thuật Xoa bóp Ấn huyệt tại Đà Nẵng: khai giảng tháng 03/2027, học 3 tháng, ưu đãi 10 triệu đồng cho 7 học viên đầu, giảm từ 25 triệu, tối đa 10 học viên, thực hành tại 62 Nguyễn Thuật, Hòa Khánh" width="1199" height="1312" fetchpriority="high"></picture></a></div>
+<section class="yt-dau xb-dau"><div class="khung">
+  <h1>Học xoa bóp bấm huyệt</h1>
+  <p class="yt-dau__phu">Hai lớp đang nhận học viên. Bấm chọn nơi học.</p>
+  {the_tab([('ban-do', l['nut'], xb_lop(l), l['id']) for l in XB_LOP], 'Chọn nơi học')}
 </div></section>
-{khoi_hinh('khoa-hoc', 'Xem nhanh khóa học', the_tab([
+{khoi_hinh('khoa-hoc', 'Cả hai lớp đều học', the_tab([
   ('nhom', 'Ai học', luoi_hinh(XB_AI, 'lh--ba3', 80), 'gioi-thieu'),
   ('sach', 'Học gì', luoi_hinh(XB_HOC, 'lh--ba3', 80) + f'<div class="buoi-nl"><small>Góc nhìn văn hóa · tâm linh</small><p>Có phần thực hành năng lượng: để thư giãn, không thay thế điều trị.</p></div>'
     + mo_them('Đọc rõ hơn', _yt_ds(XB_NOI_DUNG) + f'<p>{XB_LUU_Y}</p>'), 'noi-dung'),
   ('bang', 'Nhận được', luoi_hinh(XB_DUOC, 'lh--hai', 80) + mo_them('Đọc rõ hơn', _yt_ds(XB_GIA_TRI)), 'gia-tri'),
   ('giang-vien', 'Ai dạy', nguoi_day(('cham-soc-vai.jpg', 'Kèm cặp trực tiếp', 'Chỉ từng động tác xoa bóp'), GV_XB), 'giang-day')], 'Xem nhanh khóa học')
   + f'<p class="kh-nhac">{hinh("canh-bao", 40)}<span>Lớp dạy chăm sóc sức khỏe, <b>không thay thế</b> khám và chữa bệnh.</span></p>')}
-{khoi_hinh('thong-tin', 'Thông tin khóa học', mo_them('Lịch học, học phí, địa chỉ', '<dl class="yt-tt">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in XB_THONG_TIN) + '</dl>')
-  + mo_them('Lời nhắn gửi người học', ''.join(f'<p>{p}</p>' for p in XB_HOI + XB_LOI_NHAN) + '<p><b>Học một kỹ năng – Trao một giá trị – Gieo một duyên lành.</b></p>', 'loi-nhan')
+{khoi_hinh('thong-tin', 'Lời nhắn và đăng ký', mo_them('Lời nhắn gửi người học', ''.join(f'<p>{p}</p>' for p in XB_HOI + XB_LOI_NHAN) + '<p><b>Học một kỹ năng – Trao một giá trị – Gieo một duyên lành.</b></p>', 'loi-nhan')
   + f'<p class="kh-phap">{HV_PHAP_LY} Không thanh toán trực tuyến.</p>'
   + '<div class="nhom-nut" style="justify-content:center"><a class="nut" href="tel:0915472315">Gọi 0915 472 315</a><a class="nut vien" href="hv-dang-ky.html#dang-ky">Để lại số, tôi gọi lại</a></div>'
   + '<p class="kh-xem"><a href="cd-nhat-ky.html#nhat-ky">Xem hình khóa đã học tại Quảng Ngãi →</a></p>')}
@@ -10135,7 +10145,7 @@ CV_CONG = [('#dao-tao', 'cong-kg/yoga-tri-lieu', '', 'Đào tạo', 'Yoga trị 
            ('cd-nhat-ky.html#phung-su-tam-bao', 'cong-kg/phung-su', '', 'Phụng sự', 'Chăm sóc sức khỏe tại chùa'),
            ('#hoat-dong', 'cong-kg/hoat-dong', '', 'Sắp diễn ra', 'Lịch hoạt động mới')]
 CV_DAO_TAO = [(YT_TEN, 'Yoga trị liệu 100 giờ', 'Khai giảng 01/2027 tại Đà Nẵng.'),
-              (XB_TEN, 'Xoa bóp ấn huyệt', 'Khai giảng 03/2027 tại Đà Nẵng.')]
+              (XB_TEN, 'Xoa bóp ấn huyệt', 'Quảng Ngãi 01/2027. Đà Nẵng 03/2027.')]
 CV_WS = [('dau-goi', 'Tự chăm sóc xương khớp', '4 khóa · Quảng Ngãi'), ('la', 'Sức khỏe Tự nhiên', '3 lần · 3 tỉnh thành'),
          ('chuong-xoay', 'Thiền Chuông', 'Quảng Ngãi · 04/2026'), ('chap-tay', 'Khóa An cư', 'Quý Tăng Ni'),
          ('nhom', 'Khóa Đạo tràng', '3 ngôi chùa'), ('tho-bung', 'Hơi thở và Trị liệu', 'Học trực tuyến')]
@@ -10256,7 +10266,7 @@ CN_TIEU_DE = {'index.html': _t('Y sĩ Nguyễn Quý Nhơn, YHCT Quảng Ngãi'),
               'chung-nhan.html': _t('Giấy phép, chứng nhận Y sĩ Quý Nhơn'),
               'hv-dang-ky.html': _t('Đăng ký học Yoga trị liệu, xoa bóp'),
               'cd-nhat-ky.html': _t('Nhật ký lớp học, workshop, phụng sự'),
-              XB_TEN: _t('Học xoa bóp bấm huyệt Đà Nẵng, khóa K2'), YT_TEN: _t('Khóa học Yoga trị liệu 100 giờ Đà Nẵng'),
+              XB_TEN: _t('Học xoa bóp bấm huyệt Quảng Ngãi, Đà Nẵng'), YT_TEN: _t('Khóa học Yoga trị liệu 100 giờ Đà Nẵng'),
               GM_TEN: _t('Ý nghĩa pháp danh Đức Nghiêm Trí'), QRT_TEN: _t('Quyền riêng tư'),
               CC_TEN: _t('Hành trình của Nguyễn Quý Nhơn')}
 CN_MO_TA = {'index.html': 'Thầy Nhơn (Nguyễn Quý Nhơn), Y sĩ Y học cổ truyền tại Quảng Ngãi: xoa bóp bấm huyệt, bài tập tại nhà, lớp học. Tư vấn miễn phí, đặt lịch trước.',
@@ -10269,7 +10279,7 @@ CN_MO_TA = {'index.html': 'Thầy Nhơn (Nguyễn Quý Nhơn), Y sĩ Y học c�
             'chung-nhan.html': f'Giấy phép hành nghề Y học cổ truyền số {GPHN} và các chứng nhận Tác động cột sống, Yoga, Naturopathy, Ayurveda của Y sĩ Nguyễn Quý Nhơn.',
             'hv-dang-ky.html': 'Để lại tên và số điện thoại để học Yoga trị liệu, xoa bóp bấm huyệt hoặc workshop chăm sóc xương khớp. Thầy Nhơn gọi lại tư vấn.',
             'cd-nhat-ky.html': 'Hình ảnh và câu chuyện từ các lớp học, workshop dưỡng sinh và những buổi chăm sóc sức khỏe tại chùa của Thầy Nhơn cùng học viên.',
-            XB_TEN: 'Khóa K2 xoa bóp bấm huyệt (ấn huyệt) tại Đà Nẵng, khai giảng 03/2027: học 3 tháng, tối online, ưu đãi 10 triệu cho 7 người đầu, tối đa 10 học viên.',
+            XB_TEN: 'Khóa học xoa bóp bấm huyệt 3 tháng, Thầy Nhơn trực tiếp dạy: Quảng Ngãi khai giảng 01/2027, Đà Nẵng 03/2027. Ưu đãi 10 triệu cho 7 học viên đầu.',
             YT_TEN: 'Khóa huấn luyện viên Yoga trị liệu 100 giờ tại Đà Nẵng, khai giảng 01/2027, từ 14 triệu, tối đa 7 học viên. Dành cho người đã học Yoga 200H.',
             GM_TEN: 'Đức là chân thành, Nghiêm là cẩn trọng, Trí là hiểu biết: ba chữ 德嚴智 Nguyễn Quý Nhơn giữ khi học và làm nghề chăm sóc sức khỏe.',
             CC_TEN: 'Từ một kỹ sư đau bệnh nhiều năm đến Y sĩ Y học cổ truyền: bảy chặng đường của Nguyễn Quý Nhơn (Thầy Nhơn), người chăm sóc sức khỏe tự nhiên.'}
@@ -10298,9 +10308,9 @@ def cn_schema(ten):
         yoga = ten == YT_TEN
         ld = {'@type': 'Course', 'name': 'Yoga trị liệu 100 giờ' if yoga else 'Xoa bóp bấm huyệt theo Y học cổ truyền', 'description': CN_MO_TA[ten], 'inLanguage': 'vi', 'url': url,
               'provider': {'@type': 'Organization', '@id': WEB + '/#co-so', 'name': TEN_GBP, 'url': WEB + '/'},
-              'hasCourseInstance': {'@type': 'CourseInstance', 'courseMode': 'Blended', 'instructor': nguoi,
-                                    'location': '52 Hà Văn Tính, Liên Chiểu, Đà Nẵng' if yoga else '62 Nguyễn Thuật, Hòa Khánh, Đà Nẵng', 'courseWorkload': 'PT100H' if yoga else 'P3M',
-                                    'startDate': '2027-01' if yoga else '2027-03'}}
+              'hasCourseInstance': [{'@type': 'CourseInstance', 'courseMode': cach, 'instructor': nguoi, 'location': noi, 'courseWorkload': bao_lau, **({'startDate': bat_dau} if bat_dau else {})}
+                                    for cach, noi, bao_lau, bat_dau in ([('Blended', '52 Hà Văn Tính, Liên Chiểu, Đà Nẵng', 'PT100H', '2027-01')] if yoga else
+                                                                        [('Blended', '5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi', 'P3M', '2027-01'), ('Blended', '62 Nguyễn Thuật, Hòa Khánh, Đà Nẵng', 'P3M', '2027-03')])]}
     elif ten == 'sk-san-pham.html':
         sp = [('Rượu xoa bóp thảo dược Cốt Lạc Dưỡng Sinh', 'cot-lac-duong-sinh.jpg', SP_CHON[0], 'ruou-xoa-bop'), ('Đường mía thảo dược dưỡng sinh Nhà Trúc', 'duong-mia-thao-duoc.jpg', SP_CHON[1], 'duong-mia'),
               ('Siro Atiso đỏ dưỡng sinh Nhà Trúc', 'siro-atiso-do.jpg', SP_CHON[2], 'atiso-do')]
