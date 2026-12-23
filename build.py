@@ -1568,11 +1568,11 @@ def banh_xe():
 CHUONG_TRINH = [
     ('Đào tạo', 'Huấn luyện viên Yoga trị liệu 100 giờ', 'Khóa K1 khai giảng 16/07/2026 tại Đà Nẵng',
      'Dành cho người đã tốt nghiệp HLV Yoga 200H nền tảng. Tích hợp Y học cổ truyền và Y học tự nhiên: Yoga trị liệu và phục hồi, giải phẫu chức năng, xây dựng lộ trình tập phù hợp từng người.'),
-    ('Đào tạo', 'Kỹ thuật viên xoa bóp ấn huyệt tinh hoa thực chiến', 'Đang chiêu sinh tại Quảng Ngãi · Đã tổ chức 2 khóa',
+    ('Đào tạo', 'Kỹ thuật viên xoa bóp ấn huyệt tinh hoa thực chiến', 'Đã tổ chức 3 khóa',
      'Kỹ thuật xoa bóp, massage, ấn huyệt và chăm sóc cơ thể, chú trọng thực hành.'),
     ('Cộng đồng', 'Workshop Tự chăm sóc bệnh cơ xương khớp tại nhà', 'Đã tổ chức 4 khóa tại Quảng Ngãi',
      'Nhận biết các vấn đề cơ xương khớp thường gặp, vận động và tự chăm sóc mỗi ngày.'),
-    ('Cộng đồng', 'Workshop Sức khỏe Tự nhiên', 'Đã tổ chức tại Pleiku và Đà Nẵng',
+    ('Cộng đồng', 'Workshop Sức khỏe Tự nhiên', 'Đã tổ chức 3 workshop tại Đà Nẵng, Quảng Ngãi, Gia Lai',
      'Giáo dục sức khỏe và những cách chăm sóc thuận tự nhiên.'),
     ('Đạo tràng', 'Sức khỏe Tỉnh thức An cư cho Quý Tăng Ni', 'Đã tổ chức 1 khóa',
      'Vận động dưỡng sinh, hơi thở, thư giãn, phù hợp với đời sống tu học và an cư.'),
@@ -3617,8 +3617,8 @@ DV_NGAN = ['Bấm huyệt', 'Kinh lạc', 'Ngâm chân', 'Xông hơi', 'Yoga tr�
 PP_NGAN = ['YHCT', 'Yoga trị liệu', 'Naturopathy', 'Kinesiology', 'Ayurveda', 'Khí công · Thiền', 'Reiki']
 DICH_VU = [('Xoa bóp · bấm huyệt', 'Thư giãn cơ, giảm mỏi theo nguyên lý kinh lạc của Y học cổ truyền.'),
            ('Đả thông kinh lạc', 'Chăm sóc toàn thân bằng đôi tay, theo đường kinh lạc của Y học cổ truyền.'),
-           ('Ngâm chân', 'Ngâm chân ấm để thả lỏng và thư giãn.'),
-           ('Xông hơi', 'Làm ấm người, thư giãn. Đang mang thai, có bệnh tim mạch hay huyết áp, xin báo trước.'),
+           ('Ngâm chân', 'Ngâm chân ấm để thả lỏng và thư giãn. Tính giá riêng.'),
+           ('Xông hơi', 'Làm ấm người, thư giãn. Đang mang thai, có bệnh tim mạch hay huyết áp, xin báo trước. Tính giá riêng.'),
            ('Yoga trị liệu', 'Bài tập điều chỉnh theo thể trạng, hướng dẫn để tự tập tại nhà.'),
            ('Hướng dẫn lối sống', 'Ăn uống, vận động, nghỉ ngơi và hơi thở, phù hợp với hoàn cảnh mỗi người.')]
 
@@ -3627,10 +3627,17 @@ GIO_LAM = '8:00 – 19:00 hằng ngày'
 KHACH_NGAY = 3
 GIA_DV = [('Chăm sóc một vùng', '400.000đ', '45–55 phút', 'Chọn vùng bạn đang mỏi nhất.'),
           ('Chăm sóc toàn thân', '750.000đ', '75–90 phút', 'Đả thông kinh lạc toàn diện.')]
+# Thầy chốt 23/12/2026: ngâm chân, xông hơi tính riêng. Có mức giá thì thêm vào GIA_DV và sửa câu này.
+GIA_RIENG = '<b>Ngâm chân, xông hơi tính giá riêng</b>, không nằm trong buổi đả thông kinh lạc. Tôi báo giá trước khi làm.'
+# Thầy chốt 23/12/2026: người khó khăn miễn phí, quý Tăng Ni tùy hỷ.
+GIA_PHUNG_SU = [('Bạn đang có hoàn cảnh khó khăn', f'Tôi tư vấn, chăm sóc và hướng dẫn tự thực hành tại nhà miễn phí. Bạn cứ <a href="{ZALO}" target="_blank" rel="noopener">nhắn riêng cho tôi</a>.'),
+                ('Quý Tăng Ni, quý Sư cô', 'Tùy hỷ. Tôi lấy sự phụng sự làm chính.')]
 GIA_KHOI = f'''<section class="muc gia" id="gia"><div class="khung">
   <h2 class="gia__ten">Giá và giờ làm việc</h2>
   <p class="gia__dan"><b>Tư vấn và kiểm tra sức khỏe miễn phí.</b> Bạn đồng ý làm thì mới tính phí.</p>
   <ul class="gia__ds">{''.join(f'<li><b>{t}</b><strong>{g}</strong><span>{tg}</span><small>{m}</small></li>' for t, g, tg, m in GIA_DV)}</ul>
+  <p class="gia__dan" style="margin-top:18px">{GIA_RIENG}</p>
+  <ul class="gia__ds gia__ps">{''.join(f'<li><b>{t}</b><p>{m}</p></li>' for t, m in GIA_PHUNG_SU)}</ul>
   <p class="gia__gio"><b>{GIO_LAM}</b><br>Mỗi ngày tôi chỉ nhận tối đa {KHACH_NGAY} khách, xin đặt lịch trước để không phải chờ.</p>
   <div class="nhom-nut" style="justify-content:center"><a class="nut" href="dat-lich.html">Đặt lịch</a><a class="nut vien" href="#huong-dan">Xem hướng dẫn trước và sau</a></div>
 </div></section>'''
@@ -3809,7 +3816,7 @@ dat_lich = f'''
   <aside class="dl__ben hien-dan">
     <p class="so-muc"><b>·</b><i></i>Phòng chăm sóc sức khỏe</p>
     <ul class="ds"><li>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi</li><li>Vội thì <a href="{ZALO}" target="_blank" rel="noopener">nhắn Zalo</a> hoặc <a href="tel:0915472315">gọi 0915.472.315</a></li><li>{GIO_LAM}. Mỗi ngày tối đa {KHACH_NGAY} khách, xin đặt lịch trước</li><li><a href="cham-soc.html#huong-dan">Hướng dẫn trước và sau buổi chăm sóc</a></li><li>Lịch hẹn chỉ chính thức khi tôi nhắn xác nhận</li></ul>
-    <div class="tt-an-toan gia-gon"><b>Chi phí</b><p>Tư vấn và kiểm tra sức khỏe miễn phí. Bạn đồng ý làm thì mới tính phí.</p><ul>{''.join(f'<li>{t}: <b>{g}</b> · {tg}</li>' for t, g, tg, m in GIA_DV)}</ul></div>
+    <div class="tt-an-toan gia-gon"><b>Chi phí</b><p>Tư vấn và kiểm tra sức khỏe miễn phí. Bạn đồng ý làm thì mới tính phí.</p><ul>{''.join(f'<li>{t}: <b>{g}</b> · {tg}</li>' for t, g, tg, m in GIA_DV)}</ul><p>{GIA_RIENG}</p>{''.join(f'<p><b>{t}:</b> {m}</p>' for t, m in GIA_PHUNG_SU)}</div>
     <iframe class="ban-do" title="Bản đồ đến phòng chăm sóc sức khỏe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{BAN_DO_NHUNG}"></iframe>
     <div class="tt-an-toan"><b>Trước khi đến</b><p>Tôi không hứa chữa khỏi mọi bệnh. Với những bệnh cần can thiệp y khoa, tôi luôn khuyên bạn gặp bác sĩ chuyên khoa. Nếu bạn đang mang thai, có bệnh tim mạch, huyết áp hay vừa chấn thương, xin báo trước để tôi cân nhắc cách chăm sóc an toàn.</p></div>
   </aside>
@@ -4413,7 +4420,7 @@ yoga_tri_lieu = f"""
       <li>Y sĩ Y học cổ truyền · Giấy phép hành nghề số 802/QNG-GPHN</li>
       <li>Chứng chỉ Yoga Therapy 100 giờ thuộc hệ thống International Yoga Alliance (IYA)</li>
       <li>Chứng nhận Naturopathy, Kinesiology, Ayurveda quốc tế</li>
-      <li>Hơn 7 năm thực hành chăm sóc sức khỏe tự nhiên và đứng lớp tại Đà Nẵng, Quảng Ngãi, Pleiku</li>
+      <li>Hơn 7 năm thực hành chăm sóc sức khỏe tự nhiên và đứng lớp tại Đà Nẵng, Quảng Ngãi, Gia Lai</li>
     </ul>
     <div class="nhom-nut"><a class="nut vien" href="chung-nhan.html">Xem bằng cấp và chứng nhận →</a><a class="nut vien" href="hanh-trinh.html">Hành trình của tôi →</a></div>
   </div>
@@ -4519,7 +4526,7 @@ xoa_bop = f"""
     <ul class="ds">
       <li>Y sĩ Y học cổ truyền · Giấy phép hành nghề số 802/QNG-GPHN</li>
       <li>Đào tạo Tác động cột sống Việt Nam tại cơ sở Y dược Tuệ Tĩnh</li>
-      <li>Hơn 7 năm thực hành chăm sóc sức khỏe tự nhiên; đã tổ chức 2 khóa kỹ thuật viên xoa bóp ấn huyệt tại Quảng Ngãi</li>
+      <li>Hơn 7 năm thực hành chăm sóc sức khỏe tự nhiên; đã dạy 3 khóa xoa bóp bấm huyệt theo Y học cổ truyền</li>
     </ul>
     <div class="nhom-nut"><a class="nut vien" href="chung-nhan.html">Xem bằng cấp và chứng nhận →</a><a class="nut vien" href="hanh-trinh.html">Hành trình của tôi →</a></div>
   </div>
@@ -9998,7 +10005,7 @@ home = f"""
   <p class="nt-mat">Vì sao bạn có thể tin</p><h2 id="cn-tin" class="nt-h2">Những điều có thật</h2>
   <div class="cn-so2" role="list">
     <div class="cn-so2__tam" role="listitem"><span class="cn-so2__vong" aria-hidden="true"></span><span class="cn-huy">{_nt_ic('giay')}</span><b>GPHN</b><span>Y sĩ Y học cổ truyền</span><small>Giấy phép số {GPHN}</small></div>
-    {''.join(f'<div class="cn-so2__o cn-so2__o--{i}" role="listitem"><span class="cn-so2__ic">{_nt_ic(ic)}</span><b>{so}</b><span class="cn-so2__hat" aria-hidden="true">{"<i></i>" * n}{"<em>+</em>" if them else ""}</span><span>{t}</span></div>' for i, (ic, so, n, them, t) in enumerate((('lich', '7+', 7, True, 'năm thực hành'), ('hoc', '3', 3, False, 'khóa đào tạo nghề'), ('nhom', '4', 4, False, 'workshop tự chăm sóc'), ('la', '4', 4, False, 'cộng đồng tu học đã đồng hành')), 1))}
+    {''.join(f'<div class="cn-so2__o cn-so2__o--{i}" role="listitem"><span class="cn-so2__ic">{_nt_ic(ic)}</span><b>{so}</b><span class="cn-so2__hat" aria-hidden="true">{"<i></i>" * n}{"<em>+</em>" if them else ""}</span><span>{t}</span></div>' for i, (ic, so, n, them, t) in enumerate((('lich', '7+', 7, True, 'năm thực hành'), ('hoc', '3', 3, False, 'khóa dạy xoa bóp bấm huyệt'), ('nhom', '4', 4, False, 'khóa tự chăm sóc xương khớp'), ('la', '4', 4, False, 'cộng đồng tu học đã đồng hành')), 1))}
   </div>
   <div class="cn-loi2"><p class="nt-mat">Ba lời tôi giữ</p><ol>{''.join(f'<li><span class="cn-loi2__an">{_nt_ic(ic)}<em>{i}</em></span><small>Lời giữ {i}</small><b>{x}</b></li>' for i, (ic, x) in enumerate(zip(('khien', 'nguoi', 'yte'), CN_BA_LOI), 1))}</ol></div>
   <div class="cn-xem"><a href="chung-nhan.html"><span>{_nt_ic('giay')}</span><b>Xem chứng nhận</b><small>Giấy phép, chứng chỉ đào tạo</small><i aria-hidden="true">→</i></a><a href="cd-nhat-ky.html"><span>{_nt_ic('nhat-ky')}</span><b>Xem nhật ký đồng hành</b><small>Lớp học, workshop đã tổ chức</small><i aria-hidden="true">→</i></a></div>
@@ -10058,12 +10065,12 @@ CV_CONG = [('#dao-tao', 'cong-kg/yoga-tri-lieu', '', 'Đào tạo', 'Huấn luy�
            ('cd-nhat-ky.html#phung-su-tam-bao', 'cong-kg/phung-su', '', 'Phụng sự', 'Chăm sóc sức khỏe tại chùa, cùng Tăng Ni và Phật tử'),
            ('#hoat-dong', 'cong-kg/hoat-dong', '', 'Sắp diễn ra', 'Thông báo và lịch hoạt động mới')]
 CV_DAO_TAO = [(YT_TEN, 'Huấn luyện viên Yoga trị liệu 100 giờ', 'Đã đào tạo khóa K1 tại Đà Nẵng. Khóa K02 đang chiêu sinh, khai giảng 01/2027.'),
-              (XB_TEN, 'Kỹ thuật viên xoa bóp ấn huyệt', 'Đã tổ chức 2 khóa tại Quảng Ngãi. Khóa K2 tại Đà Nẵng đang chiêu sinh, khai giảng 03/2027.')]
+              (XB_TEN, 'Kỹ thuật viên xoa bóp ấn huyệt', 'Đã dạy 3 khóa xoa bóp bấm huyệt theo Y học cổ truyền. Khóa K2 tại Đà Nẵng đang chiêu sinh, khai giảng 03/2027.')]
 CV_WS = ['Workshop Tự chăm sóc bệnh cơ xương khớp tại nhà · 4 khóa tại Quảng Ngãi',
          'Khóa Sức khỏe Tỉnh thức An cư dành cho Quý Tăng Ni · 1 khóa',
          'Khóa Sức khỏe Tự nhiên Đạo tràng dành cho cư sĩ · tại 3 ngôi chùa',
          'Khóa Hơi thở và Trị liệu · 1 khóa trực tuyến',
-         'Workshop Sức khỏe Tự nhiên · tại Pleiku và Đà Nẵng']
+         'Workshop Sức khỏe Tự nhiên · 3 workshop tại Đà Nẵng, Quảng Ngãi, Gia Lai']
 dong_hanh = cong_trang('Công việc', 'Công việc', CV_CONG, '',
     mo='Những lớp học, workshop và buổi chia sẻ tôi đã tổ chức và đang làm.') + f'''
 <section class="muc dai-phu" id="dao-tao"><div class="khung">
@@ -10074,7 +10081,7 @@ dong_hanh = cong_trang('Công việc', 'Công việc', CV_CONG, '',
 <section class="muc" id="workshop"><div class="khung tt-doc">
   {tieu_muc('02', 'Workshop và cộng đồng', 'Những chương trình đã tổ chức', '', lop='chu-vua', sen=False)}
   <ul class="ds hien-dan">{''.join(f'<li>{x}</li>' for x in CV_WS)}</ul>
-  <p class="giua"><a class="nut vien" href="cd-nhat-ky.html">Xem nhật ký đồng hành</a></p>
+  <p class="giua" style="margin-top:26px"><a class="nut vien" href="cd-nhat-ky.html">Xem nhật ký đồng hành</a></p>
 </div></section>
 ''' + CD_HOAT_DONG
 
