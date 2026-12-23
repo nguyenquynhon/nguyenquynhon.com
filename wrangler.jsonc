@@ -2,7 +2,7 @@
   "name": "nguyenquynhon-com",
   "compatibility_date": "2026-12-01",
   "main": "worker/index.js",
-  "assets": { "directory": "./site", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/", "/dat-lich/", "/cham-soc/", "/cong-viec/dang-ky-hoc/", "/api/*", "/cong-dong/bai", "/phap-lanh/phap/*", "/thuc-hanh/phap/*", "/thuc-hanh/bai-thuc-hanh/*"] },
+  "assets": { "directory": "./site", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/", "/dat-lich/", "/cham-soc/", "/cong-viec/dang-ky-hoc/", "/api/*", "/cong-dong/bai", "/sitemap-nhat-ky.xml", "/phap-lanh/phap/*", "/thuc-hanh/phap/*", "/thuc-hanh/bai-thuc-hanh/*"] },
   "durable_objects": { "bindings": [
     { "name": "LUOT_XEM", "class_name": "LuotXem" },
     { "name": "CONG_DONG", "class_name": "CongDong" },

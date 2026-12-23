@@ -81,7 +81,7 @@ def _xu_ly_chu(s):
                 r.append(g)
         out.append(dau + ' '.join(r) + cuoi)
     del phan
-    return ''.join(out)
+    return ''.join(out).replace(' · ', NB + '· ')  # dấu chấm giữa đứng cuối dòng, không rơi xuống đầu dòng sau
 
 
 _BO_QUA = {'script', 'style', 'textarea', 'pre', 'code', 'noscript', 'template', 'option', 'select'}
@@ -90,7 +90,7 @@ _NGAN = {'p', 'li', 'a', 'span', 'em', 'i', 'small', 'blockquote', 'dd', 'td', '
 _GIOI_NGAN = 110      # số ký tự: câu ngắn hơn mức này coi như câu dẫn, chống chữ lẻ cuối dòng
 _GIOI_CUM = 16        # cụm cuối dài hơn mức này thì thôi không dính (khỏi tràn khung điện thoại)
 # lưới ô hình hẹp (class lh, dl-hinh trong build.py): chỉ giữ từ ghép, không dính cụm cuối, để chữ chia dòng đều trong ô
-_LUOI_HINH = re.compile(r'<ul class="lh .*?</ul>|<div class="(?:lh|dl-chon dl-hinh)[ "].*?</div>', re.S)
+_LUOI_HINH = re.compile(r'<ul class="lh .*?</ul>|<ol class="pe-hinh">.*?</ol>|<div class="(?:lh|dl-chon dl-hinh|the-tab__nut|pe-dung pe-dung--gon)[ "].*?</div>', re.S)
 _VOID = {'br', 'img', 'input', 'meta', 'link', 'hr', 'wbr', 'source', 'area', 'col', 'embed', 'track', 'param', 'base'}
 
 

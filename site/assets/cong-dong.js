@@ -40,9 +40,9 @@
     const TAM_BAO = 'Phụng sự Tam Bảo';
     const theBai = b => h('a', { class: 'cd-the', href: linkBai(b) }, anhBia(b),
       h('span', { class: 'cd-the__chu' },
-        h('span', { class: 'cd-the__meta' }, h('span', { class: 'nhan' }, b.loai), b.ngay ? ngayVN(b.ngay) : '', b.dia_diem ? ' · ' + b.dia_diem : ''),
+        h('span', { class: 'cd-the__meta' }, b.loai === TAM_BAO ? '' : h('span', { class: 'nhan' }, b.loai), b.ngay ? h('span', {}, ngayVN(b.ngay)) : '', b.dia_diem ? h('span', { class: 'cd-the__noi' }, b.dia_diem) : ''),
         h('b', {}, b.tieu_de), b.tom_tat ? h('span', { class: 'cd-the__tom' }, b.tom_tat) : '', h('span', { class: 'kham-pha' }, 'Xem →')));
-    let tatCa = [], homNay = '', loc = '', soHien = +(oNK && oNK.dataset.so) || 9;
+    let tatCa = [], homNay = '', loc = '', soHien = +(oNK && oNK.dataset.so) || (window.innerWidth < 760 ? 5 : 9);
 
     function veNhatKy() {
       if (!oNK) return;
@@ -57,8 +57,8 @@
       const tb = tatCa.filter(b => b.ghim);
       if (oTB) oTB.replaceChildren(...(tb.length ? tb.map(b =>
         h('a', { class: 'cd-tb', href: linkBai(b) },
-          h('span', { class: 'cd-tb__ghim', 'aria-hidden': 'true' }, '✦'),
-          h('span', {}, h('b', {}, b.tieu_de), b.tom_tat ? h('span', {}, b.tom_tat) : ''), h('span', { class: 'kham-pha' }, 'Đọc →')))
+          b.anh.length ? h('img', { class: 'cd-tb__anh', src: anh(b.anh[0]), alt: '', width: 96, height: 96, loading: 'lazy' }) : h('span', { class: 'cd-tb__ghim', 'aria-hidden': 'true' }, '✦'),
+          h('span', {}, h('b', {}, b.tieu_de), b.tom_tat ? h('span', { class: 'cd-tb__tom' }, b.tom_tat) : ''), h('span', { class: 'kham-pha' }, 'Đọc →')))
         : [h('p', { class: 'cd-trong' }, 'Hiện chưa có thông báo.')]));
       const sap = tatCa.filter(b => !b.ghim && sapToi(b, homNay)).sort((a, b) => a.ngay.localeCompare(b.ngay));
       if (oSap) oSap.replaceChildren(...(sap.length ? sap.map(b => {
@@ -82,7 +82,7 @@
 
     document.querySelectorAll('.chip-loc').forEach(n => n.addEventListener('click', () => {
       document.querySelectorAll('.chip-loc').forEach(x => x.setAttribute('aria-pressed', x === n ? 'true' : 'false'));
-      loc = n.dataset.loai; soHien = +(oNK && oNK.dataset.so) || 9; veNhatKy();
+      loc = n.dataset.loai; soHien = +(oNK && oNK.dataset.so) || (window.innerWidth < 760 ? 5 : 9); veNhatKy();
     }));
     if (nutThem) nutThem.addEventListener('click', () => { soHien += 9; veNhatKy(); });
   }
@@ -91,7 +91,7 @@
   const oBai = document.querySelector('[data-cd-bai]');
   if (oBai) {
     const id = new URLSearchParams(location.search).get('id');
-    const veCD = h('p', { class: 'nho' }, h('a', { href: `${goc}cong-dong/`, style: 'text-decoration:none;color:inherit' }, '← Cộng đồng'));
+    const veCD = h('p', { class: 'nho' }, h('a', { href: '/cong-viec/nhat-ky/', style: 'text-decoration:none;color:inherit' }, '← Nhật ký'));
     if (!id) { oBai.replaceChildren(veCD, h('p', { class: 'cd-trong' }, 'Không tìm thấy bài.')); return; }
     layHan(API + 'bai/' + encodeURIComponent(id)).then(r => r.json()).then(d => {
       const b = d.bai;
@@ -106,15 +106,15 @@
         oBai.replaceChildren(...nhatKyNguyen(b, d.hom_nay, veCD, (b.noi_dung || '').replace(MOC_NGUYEN, '')));
         return;
       }
-      const doan = veNoiDung(b.noi_dung || '');
-      const hinh = b.anh.length ? h('div', { class: 'cd-hinh' + (b.anh.length === 1 ? ' cd-hinh--mot' : '') },
+      const doan = veNoiDung(b.noi_dung || '', b.tom_tat);
+      const hinh = b.anh.length ? h('div', { class: 'cd-hinh' + (b.anh.length === 1 ? ' cd-hinh--mot' : ' cd-hinh--day') },
         b.anh.map((a, i) => h('a', { href: anh(a), target: '_blank', rel: 'noopener' }, h('img', { src: anh(a), alt: `${b.tieu_de} · ảnh ${i + 1}`, loading: i ? 'lazy' : 'eager' })))) : '';
       const ds = [veCD, h('p', { class: 'cd-bai__loai' }, h('span', { class: 'nhan' }, b.loai), sap ? h('span', { class: 'nhan cd-nhan-sap' }, 'Sắp diễn ra') : ''),
         h('h1', { style: 'font-size:clamp(32px,4.6vw,50px)' }, b.tieu_de), meta ? h('p', { class: 'meta' }, meta) : '', hinh, ...doan];
       // Bài mở đăng ký không ghi ngày (ví dụ chiêu sinh lớp học, lịch linh hoạt) vẫn nhận đăng ký tham gia.
       if (b.dang_ky && (sap || !b.ngay)) ds.push(formDangKy(b));
       else if (sap) ds.push(h('p', { class: 'mo' }, 'Muốn tham gia, bạn nhắn Zalo ', h('a', { href: 'https://zalo.me/0915472315', target: '_blank', rel: 'noopener' }, '0915.472.315'), '.'));
-      ds.push(h('p', { class: 'cd-bai__cuoi' }, h('a', { class: 'nut vien', href: `${goc}cong-dong/nhat-ky/#nhat-ky` }, '← Các hoạt động khác')));
+      ds.push(h('p', { class: 'cd-bai__cuoi' }, h('a', { class: 'nut vien', href: '/cong-viec/nhat-ky/#nhat-ky' }, '← Các hoạt động khác')));
       oBai.replaceChildren(...ds);
     }).catch(() => oBai.replaceChildren(veCD, h('p', { class: 'cd-trong' }, 'Chưa tải được bài. Xin tải lại trang sau ít phút.')));
   }
@@ -146,7 +146,7 @@
         const t = ds.find(x => x.tieu_de.startsWith(`${goc_chuoi} (${+so[1] - 1}/`));
         const ten2 = x => x.tieu_de.split(/\s+[–-]\s+/).slice(1).join(' – ') || x.tieu_de;
         tiep.replaceChildren(
-          k ? h('a', { href: linkBai(k) }, h('small', {}, 'Đọc tiếp'), h('b', {}, ten2(k))) : h('a', { href: `${goc}cong-dong/nhat-ky/#nhat-ky` }, h('small', {}, 'Hết chuỗi bài'), h('b', {}, 'Về Nhật ký cộng đồng')),
+          k ? h('a', { href: linkBai(k) }, h('small', {}, 'Đọc tiếp'), h('b', {}, ten2(k))) : h('a', { href: '/cong-viec/nhat-ky/#nhat-ky' }, h('small', {}, 'Hết chuỗi bài'), h('b', {}, 'Về Nhật ký')),
           t ? h('a', { class: 'ndn__truoc', href: linkBai(t) }, h('small', {}, '← Bài trước'), h('span', {}, ten2(t))) : '');
       }).catch(() => {});
     }
@@ -154,16 +154,22 @@
       nho ? h('p', { class: 'ndn__nho' }, nho) : '',
       h('h1', { class: 'ndn__tieu' }, ten),
       phu ? h('p', { class: 'ndn__phu' }, phu) : '',
-      ...than, chim,
+      ...(soChu(nd) > DAI ? [h('p', { class: 'ndn__tom' }, b.tom_tat || nd.split(/\n\s*\n/)[0]), gapLai('Đọc trọn trang nhật ký', than, soChu(nd))] : than), chim,
       ky ? h('p', { class: 'ndn__ky' }, ky) : '', tiep];
   }
 
   // Bài có dòng "[Đọc toàn văn]": phần trên là tóm lược (danh sách "* Nhãn: lời" thành sơ đồ biểu tượng),
   // phần dưới là toàn văn, gấp trong nút "Đọc toàn văn" (Thầy 08/12/2026: web ít chữ, toàn văn để trong nút).
-  function veNoiDung(t) {
+  // Bài dài chưa có dòng "[Đọc toàn văn]" (Thầy 23/12/2026: một lần lướt là xem hết ý chính): hiện tóm tắt, chữ nguyên văn gập trong nút.
+  const DAI = 120;
+  function soChu(t) { return (t.match(/\S+/g) || []).length; }
+  function gapLai(nhan, con, so) {
+    return h('details', { class: 'cd-toan-van' }, h('summary', {}, h('span', {}, nhan), h('small', {}, `Khoảng ${Math.max(1, Math.round(so / 200))} phút đọc`)), ...con);
+  }
+  function veNoiDung(t, tom) {
     const tach = t.split(/^\s*\[Đọc toàn văn\]\s*$/m);
     const doan = s => s.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
-    if (tach.length < 2) return doan(t).map(x => doanVan(x));
+    if (tach.length < 2) return soChu(t) > DAI && tom ? [h('p', { class: 'cd-bai__tom' }, tom), gapLai('Đọc toàn văn', doan(t).map(x => doanVan(x)), soChu(t))] : doan(t).map(x => doanVan(x));
     return [...doan(tach[0]).map(x => doanVan(x, true)),
       h('details', { class: 'cd-toan-van' }, h('summary', {}, h('span', {}, 'Đọc toàn văn'), h('small', {}, 'Bài viết đầy đủ')),
         ...doan(tach.slice(1).join('\n')).map(x => doanVan(x)))];

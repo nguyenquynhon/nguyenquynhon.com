@@ -956,3 +956,38 @@ document.querySelectorAll('[data-tg]').forEach((khoi) => {
     if (mo) document.getElementById(b.getAttribute('aria-controls')).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }));
 });
+
+// Thẻ chọn (23/12/2026): bấm thẻ nào hiện nội dung thẻ đó; vào bằng #địa-chỉ thì mở đúng thẻ và đúng mục gập
+document.querySelectorAll('[data-the]').forEach((khoi) => {
+  const nut = [...khoi.querySelectorAll(':scope > .the-tab__nut > [role=tab]')];
+  const mo = (b) => nut.forEach((x) => {
+    const bat = x === b;
+    x.setAttribute('aria-selected', String(bat));
+    x.tabIndex = bat ? 0 : -1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden = !bat;
+  });
+  nut.forEach((b, i) => {
+    b.addEventListener('click', () => mo(b));
+    b.addEventListener('keydown', (e) => {
+      const di = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!di) return;
+      e.preventDefault();
+      const k = nut[(i + di + nut.length) % nut.length];
+      mo(k); k.focus();
+    });
+  });
+  khoi.moThe = (o) => mo(nut.find((b) => b.getAttribute('aria-controls') === o.id));
+});
+function moTheoDiaChi() {
+  let dich = null;
+  try { dich = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return; }
+  if (!dich) return;
+  let doi = false;
+  for (let n = dich; n; n = n.parentElement) {
+    if (n.classList.contains('the-tab__o') && n.hidden) { n.closest('[data-the]').moThe(n); doi = true; }
+    if (n.matches('details.mo-them:not([open])')) { n.open = true; doi = true; }
+  }
+  if (doi) requestAnimationFrame(() => dich.scrollIntoView({ block: 'start' }));
+}
+moTheoDiaChi();
+window.addEventListener('hashchange', moTheoDiaChi);
