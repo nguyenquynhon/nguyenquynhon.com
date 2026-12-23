@@ -1,0 +1,140 @@
+"""Bộ hình màu dễ hiểu cho người trung niên (Thầy dặn 23/12/2026): python3 anh-goc/hinh/tao_hinh.py
+
+Ghi SVG vào site/assets/img/hinh/. Đồ vật quen thuộc lấy từ Fluent Emoji Flat (Microsoft, giấy phép MIT,
+xem GIAY-PHEP-FLUENT.txt), giữ trong nguon.json. Động tác chăm sóc thì tự vẽ (hàm bên dưới), khung 64x64.
+Thêm hình: chép phần tử vào nguon.json rồi thêm một dòng vào LAY.
+"""
+import json
+import pathlib
+import re
+
+GOC = pathlib.Path(__file__).parent
+RA = GOC.parents[1] / 'site/assets/img/hinh'
+NGUON = json.loads((GOC / 'nguon.json').read_text())
+
+LAY = {  # tên file: tên trong bộ Fluent
+    'tam': 'shower', 'ao-am': 'coat', 'khan': 'scarf', 'tat': 'socks', 'nghi': 'bed', 'ngu': 'person-in-bed-light',
+    'thai': 'pregnant-woman-light', 'tim': 'anatomical-heart', 'thuoc': 'pill', 'vet-thuong': 'adhesive-bandage', 'sot': 'face-with-thermometer',
+    'xuong': 'bone', 'phoi': 'lungs', 'mau': 'drop-of-blood', 'lich': 'tear-off-calendar', 'com': 'pot-of-food', 'to-nong': 'steaming-bowl',
+    'nuoc-am': 'teacup-without-handle', 'ca-phe': 'hot-beverage', 'sua': 'glass-of-milk', 'da-lanh': 'ice', 'nuoc-ngot': 'cup-with-straw',
+    'dua': 'coconut', 'ca-tim': 'eggplant', 'rau': 'leafy-green', 'la': 'herb', 'nang': 'sun', 'sang-som': 'sunrise', 'trang': 'crescent-moon',
+    'thu-gian': 'relieved-face', 'met': 'face-with-spiral-eyes', 'di-bo': 'person-walking-light', 'chuong': 'bell', 'chap-tay': 'folded-hands-light',
+    'nha': 'house', 'may-tinh': 'laptop', 'sach': 'open-book', 'gio-thoi': 'wind-face', 'dong-ho': 'alarm-clock',
+    'goi': 'telephone-receiver', 'cam': 'prohibited', 'canh-bao': 'warning', 'yeu-thuong': 'heart-hands-light', 'bang': 'scroll', 'tot-nghiep': 'graduation-cap',
+    'benh-vien': 'hospital', 'y-si': 'man-health-worker-light', 'thien': 'man-in-lotus-position-light', 'chan': 'foot-light',
+    'hoi': 'red-question-mark', 'noi-chuyen': 'speech-balloon', 'ban-tay': 'raised-back-of-hand-light', 'nang-luong': 'sparkles',
+    'lua': 'fire', 'ban-do': 'round-pushpin', 'dieu-khac': 'memo',
+}
+DA, DA_TOI, TOC, KHAN = '#F0C3A2', '#D99E7E', '#4A2E25', '#7DBE8E'
+VANG, DO, KEM = '#F7C744', '#F0563A', '#FFF6E0'
+
+
+def lay(ten):
+    ruot, pha = NGUON[ten], ten.replace('-', '')
+    return re.sub(r'(id="|url\(#|href="#)', lambda m: m[1] + pha, ruot)
+
+
+def dat(ten, x, y, co=1.0, xoay=0, lat=False):
+    """Đặt một hình Fluent (32x32), tâm ở (x, y)."""
+    return f'<g transform="translate({x} {y}) rotate({xoay}) scale({-co if lat else co} {co}) translate(-16 -16)">{lay(ten)}</g>'
+
+
+def net(d, mau=VANG, day=2.6, them=''):
+    return f'<path d="{d}" fill="none" stroke="{mau}" stroke-width="{day}" stroke-linecap="round" stroke-linejoin="round" {them}/>'
+
+
+def mui_ten(d, dau, mau=VANG, day=2.8):
+    return net(d, mau, day) + net(dau, mau, day)
+
+
+def huyet(x, y, r=3):
+    return f'<circle cx="{x}" cy="{y}" r="{r * 2.1}" fill="{DO}" opacity=".3"/><circle cx="{x}" cy="{y}" r="{r}" fill="{DO}"/>'
+
+
+# lưng nhìn từ sau, khăn quấn ngang hông
+LUNG = (f'<path d="M4 64c0-14 1-28 7-33 4-3.4 11-4.500 15-7V17h12v7c4 2.500 11 3.600 15 7 6 5 7 19 7 33z" fill="{DA}"/>'
+        f'<path d="M15.500 42c1.500 6 2 14 2 22M48.500 42c-1.500 6-2 14-2 22" fill="none" stroke="{DA_TOI}" stroke-width="1.800" stroke-linecap="round"/>'
+        f'<ellipse cx="32" cy="11" rx="9.500" ry="10.500" fill="{TOC}"/><path d="M26 21.500c3.500 2.500 8.500 2.500 12 0v2c-3.500 2.500-8.500 2.500-12 0z" fill="{DA_TOI}"/>')
+KHAN_HONG = f'<path d="M17.500 55h29v9h-29z" fill="{KHAN}"/>'
+
+
+def nguoi_dung(sau=''):
+    """Cả người nhìn từ sau, đứng thẳng."""
+    return (sau + f'<path d="M27 15h10v4c5 1 9 2.500 10 7l3 17c.4 3-3.600 3.600-4.300 1L42 30l-.5 12 .5 19c0 3.200-6.500 3.200-7 0L32 45l-3 16c-.5 3.200-7 3.200-7 0l.5-19L22 30l-3.700 14c-.7 2.600-4.700 2-4.300-1l3-17c1-4.500 5-6 10-7z" fill="{DA}"/>'
+            f'<path d="M22.300 37h19.400l.2 11h-8.400L32 45l-1.500 3h-8.400z" fill="{KHAN}"/><ellipse cx="32" cy="9" rx="6.500" ry="7.500" fill="{TOC}"/>')
+
+
+TAY = 'raised-back-of-hand-light'
+NGON = 'backhand-index-pointing-down-light'
+VE = {
+    # nằm sấp trên giường, hai bàn tay đang xoa lưng
+    'xoa-bop': f'<path d="M3 47h58v5H3zM8 52h4v9H8zM52 52h4v9h-4z" fill="#B9824F"/><path d="M4 42h56v5H4z" fill="{KEM}"/>'
+               f'<path d="M15 41c1-5 6-9.500 14-9.500 9 0 13 2.500 20 4.500l10 2c2 .6 2 4 0 4H15z" fill="{DA}"/><path d="M35 32.200c5 .9 9 2.600 14 3.800l1 6H34z" fill="{KHAN}"/>'
+               f'<circle cx="11" cy="36" r="6.500" fill="{DA}"/><path d="M4.500 36a6.500 6.500 0 0 1 12.500-2.500c-2-.6-4 .5-5 2.500-2 1-5 1-7.500 0z" fill="{TOC}"/>'
+               + dat('palm-down-hand-light', 20, 25, .62, 62) + dat('palm-down-hand-light', 34, 24.500, .62, 62)
+               + net('M10 14c3-6 9-8 14-6M44 14c-3-6-8-8-13-7', VANG, 2.4),
+    # hai bàn tay miết từ giữa lưng ra hai bên
+    'trai-co': LUNG + KHAN_HONG + dat(TAY, 22, 42, .62, -38) + dat(TAY, 42, 42, .62, 38, True)
+               + mui_ten('M26 29H12', 'M16 25l-4 4 4 4') + mui_ten('M38 29h14', 'M48 25l4 4-4 4'),
+    # đốt sống lưng, ngón tay ấn cạnh cột sống
+    'cot-song': LUNG + KHAN_HONG + ''.join(f'<rect x="{27.5 - i * .3:.1f}" y="{25 + i * 6}" width="{9 + i * .6:.1f}" height="4.600" rx="2" fill="{KEM}" stroke="#B9824F" stroke-width="1"/>' for i in range(5))
+                + dat(NGON, 47, 31, .8, 38),
+    # hai đường kinh chạy dọc cả người
+    'kinh-lac': nguoi_dung() + net('M29 20c-1 8-1.500 14-2 22v17M35 20c1 8 1.500 14 2 22v17', DO, 2) + ''.join(f'<circle cx="{x}" cy="{y}" r="1.900" fill="{VANG}"/>' for x, y in ((28.4, 26), (35.6, 26), (27.6, 36), (36.4, 36), (27, 47), (37, 47), (27, 57), (37, 57)))
+                + mui_ten('M7 18v30', 'M2.500 43 7 48l4.500-5') + mui_ten('M57 18v30', 'M52.500 43l4.500 5 4.500-5'),
+    # ngón tay ấn đúng một điểm trên vai
+    'bam-huyet': LUNG + KHAN_HONG + huyet(20, 47, 2.2) + huyet(44, 47, 2.2) + huyet(20, 38, 3.2) + dat(NGON, 21.5, 24, .92, 4)
+                 + net('M8 35l-5-2M9 43l-5 2', VANG, 2.4),
+    # gương mặt có các điểm, ngón tay ấn
+    'dien-chan': f'<g transform="translate(-2 2)">{dat("man-light", 32, 32, 1.95)}</g>' + ''.join(huyet(x, y, 1.9) for x, y in ((30, 15), (21, 41), (40, 41), (30, 54.500))) + dat(NGON, 49, 15, .72, 42),
+    # chăm một vùng: lưng, vùng vai gáy đỏ lên
+    'mot-vung': LUNG + KHAN_HONG + f'<ellipse cx="32" cy="32" rx="17" ry="8" fill="{DO}" opacity=".28"/><ellipse cx="32" cy="32" rx="10.500" ry="5" fill="{DO}" opacity=".75"/>',
+    'toan-than': f'<g stroke="{VANG}" stroke-width="7" stroke-linejoin="round" opacity=".55">{nguoi_dung()}</g>' + nguoi_dung(),
+    # hai bàn chân trong chậu gỗ, lá và hơi ấm
+    'ngam-chan': f'<path d="M19 4h9v30h-9zM36 4h9v30h-9z" fill="{DA}"/><path d="M18 0h11v10H18zM35 0h11v10H35z" fill="#3E6FA8"/><ellipse cx="32" cy="33" rx="26" ry="7" fill="#8A5A33"/><ellipse cx="32" cy="33.500" rx="22.500" ry="5" fill="#7CCBE0"/>'
+                 f'<path d="M19 32.500h9c0 2.500-9 2.500-9 0zM36 32.500h9c0 2.500-9 2.500-9 0z" fill="{DA_TOI}"/><path d="M6 33c0 4 11.500 7 26 7s26-3 26-7l-4 24c-.5 3.500-10 5.500-22 5.500S10.500 60.500 10 57z" fill="#B9824F"/>'
+                 '<path d="M7.500 43c5 3.500 14 5 24.500 5s19.500-1.500 24.500-5l-.7 4c-5 3-13.500 4.500-23.800 4.500S13.200 50 8.200 47z" fill="#6E4526"/>'
+                 '<path d="M12 34c2-3 5-3 6-1-2 2-4 2.500-6 1zM47 35c1-3 5-3.500 6-1.500-1.500 2-4 2.500-6 1.500zM29 36.500c2-2.500 5-2 6 0-2 1.500-4 1.500-6 0z" fill="#3FA34D"/>' + net('M10 24c-3-3 3-6 0-10M54 24c3-3-3-6 0-10', KEM, 2.4),
+    # ngồi bên nồi lá xông
+    'xong-hoi': f'<path d="M12 64c0-13 4-21 12-23v-6h16v6c8 2 12 10 12 23z" fill="{DA}"/><ellipse cx="32" cy="21" rx="12.500" ry="14.500" fill="{DA}"/><path d="M19 22C17 9 24 4 32 4s15 5 13 18c-2-6-5-9-8-10-5 2-11 2-15 1-2 3-2 6-3 9z" fill="{TOC}"/>'
+                '<path d="M25.500 23c1.200 1.300 2.800 1.300 4 0M34.500 23c1.200 1.300 2.800 1.300 4 0M29 30c2 1.500 4 1.500 6 0" fill="none" stroke="#7A4A3A" stroke-width="1.500" stroke-linecap="round"/>'
+                '<path d="M14 49h36l-2.500 12c-.4 2-2 3-4 3h-23c-2 0-3.600-1-4-3z" fill="#9AA3AD"/><path d="M11 46h42v4.500H11z" fill="#C9D0D6"/><path d="M18 46c0-5 4-7 8-6 0 4-3 6-8 6zM46 46c0-5-4-7-8-6 0 4 3 6 8 6zM27 46c0-6 3-8 5-9 2 1 5 3 5 9z" fill="#3FA34D"/>'
+                + net('M9 40c-5-5 4-9 0-15s3-8 1-12M55 40c5-5-4-9 0-15s-3-8-1-12', '#DDEFF2', 3),
+    # vai gáy tự kéo giãn: nghiêng đầu
+    'gian-co': f'<path d="M6 64c0-12 3-19 11-21.500 4-1.300 7-2 8.500-3.500l1-7h11l2 7c1.500 1.500 4.500 2.200 8.500 3.500C55 45 58 52 58 64z" fill="{KHAN}"/><path d="M26 34l-.7 6c3 4 10 4 14 0l-2-7z" fill="{DA_TOI}"/>'
+               f'<g transform="rotate(24 32 34)"><ellipse cx="31" cy="20" rx="11" ry="13" fill="{DA}"/><path d="M19.500 20C18 8 24 4 31 4s13 4 11.500 16c-2-5-3-7-6-8-4 1.500-9 1.500-12 .5-3 2-4 4-5 7.500z" fill="{TOC}"/></g>'
+               + mui_ten('M14 24C15 13 20 7 28 4', 'M22.500 2.500 28.500 4l-2.500 5.500'),
+    # tay đặt bụng, thở sâu
+    'tho-bung': f'<ellipse cx="32" cy="12" rx="9" ry="10.500" fill="{DA}"/><path d="M22.500 12C21 4 26 1 32 1s11 3 9.500 11c-2-4-4-5-5-5.500-3 1.500-7 1.500-9 .5-2 1-4 2.500-5 5z" fill="{TOC}"/><path d="M28 20h8v6h-8z" fill="{DA_TOI}"/><path d="M12 64c-1-20 1-34 14-39 3 3 9 3 12 0 13 5 15 19 14 39z" fill="{KHAN}"/>'
+                f'<circle cx="32" cy="48" r="11" fill="{VANG}" opacity=".55"/>' + dat('rightwards-hand-light', 24, 49, .62, -8) + dat('rightwards-hand-light', 41, 47, .62, 8, True) + net('M4 34c4-4 4-8 0-12M60 34c-4-4-4-8 0-12', '#DDEFF2', 2.6),
+    # đau thắt lưng
+    'dau-lung': LUNG + KHAN_HONG + f'<ellipse cx="32" cy="48" rx="13" ry="8" fill="{DO}" opacity=".3"/><ellipse cx="32" cy="48" rx="7.500" ry="4.800" fill="{DO}" opacity=".8"/>' + net('M5 14l5 4M3 22l6 1M59 14l-5 4M61 22l-6 1', DO, 2.6),
+    'dau-goi': dat('leg-light', 32, 32, 1.95) + f'<circle cx="43" cy="28" r="9" fill="{DO}" opacity=".3"/><circle cx="43" cy="28" r="5" fill="{DO}" opacity=".85"/>' + net('M56 18l4-3M58 27h5M56 36l4 3', DO, 2.6),
+    'chan-sung': dat('leg-light', 32, 32, 1.95) + f'<ellipse cx="38" cy="44" rx="9" ry="12" fill="{DO}" opacity=".55"/>',
+    'sung-do': dat('foot-light', 32, 34, 1.9) + f'<circle cx="42" cy="34" r="12" fill="{DO}" opacity=".35"/><circle cx="42" cy="34" r="7" fill="{DO}" opacity=".85"/>' + net('M50 14c-3-3 3-5 0-9M40 14c-3-3 3-5 0-9', VANG, 2.6),
+    # bụng khó chịu, hai tay ôm bụng
+    'bung': f'<ellipse cx="32" cy="12" rx="9" ry="10.500" fill="{DA}"/><path d="M22.500 12C21 4 26 1 32 1s11 3 9.500 11c-2-4-4-5-5-5.500-3 1.500-7 1.500-9 .5-2 1-4 2.500-5 5z" fill="{TOC}"/><path d="M28 20h8v6h-8z" fill="{DA_TOI}"/><path d="M12 64c-1-20 1-34 14-39 3 3 9 3 12 0 13 5 15 19 14 39z" fill="#6FA6C9"/>'
+            f'<circle cx="32" cy="47" r="12" fill="{DO}" opacity=".75"/>' + dat('rightwards-hand-light', 21, 50, .6, -8) + dat('rightwards-hand-light', 43, 50, .6, 8, True),
+    # nằm trên giường mà mắt vẫn mở, trăng đã lên
+    'mat-ngu': dat('person-in-bed-light', 32, 38, 1.75) + dat('crescent-moon', 50, 13, .75) + dat('alarm-clock', 26, 13, .7),
+    'nhom': ''.join(f'<path d="M{x - 11} 62c0-13 3-19 11-19s11 6 11 19z" fill="{ao}"/><circle cx="{x}" cy="{y}" r="7.500" fill="{DA}"/><path d="M{x - 7.5} {y}c-1-7 3-9 7.500-9s8.500 2 7.500 9c-2-3-4-4.500-6-5-3 1-6 1.500-9 5z" fill="{TOC}"/>' for x, y, ao in ((14, 34, '#6FA6C9'), (50, 34, '#E1B65B'))) + f'<path d="M19 64c0-16 4-23 13-23s13 7 13 23z" fill="{KHAN}"/><circle cx="32" cy="29" r="9" fill="{DA}"/><path d="M23 29c-1-8 3-11 9-11s10 3 9 11c-2-4-4-5-6-6-4 1.500-9 1.500-12 6z" fill="{TOC}"/>',
+    # giơ hai tay, xoay nhẹ các khớp
+    'van-khop': f'<path d="M30 20h4v6h-4z" fill="{DA_TOI}"/><path d="M26 24 13 11M38 24 51 11" stroke="{DA}" stroke-width="6" stroke-linecap="round"/><path d="M25 23c4 2 10 2 14 0 1.500 6 1 13 0 18H25c-1-5-1.500-12 0-18z" fill="{KHAN}"/><path d="M25 40h14l2 21h-6.500L32 46l-2.500 15H23z" fill="#3E6FA8"/><ellipse cx="32" cy="13" rx="7" ry="8" fill="{DA}"/><path d="M25 13c-1-7 3-9 7-9s8 2 7 9c-2-4-4-4-5-5-3 1-7 1-9 5z" fill="{TOC}"/>' + ''.join(huyet(x, y, 2) for x, y in ((26, 25), (38, 25), (19, 17.5), (45, 17.5), (28, 50), (36.5, 50))) + mui_ten('M7 40c-3-7-2-13 2-18', 'M3.500 25 9 22l2 6') + mui_ten('M57 40c3-7 2-13-2-18', 'M60.500 25 55 22l-2 6'),
+    # măng tre
+    'mang': '<path d="M20 60c-4-18 2-38 12-54 10 16 16 36 12 54z" fill="#8A6A3F"/><path d="M20 60c-3-12 1-22 12-30 11 8 15 18 12 30z" fill="#B48A4E"/><path d="M21 60c0-8 4-14 11-18 7 4 11 10 11 18z" fill="#E6CF9A"/><path d="M32 6c-2 6-2 9 0 14 2-5 2-8 0-14z" fill="#6DB35A"/><path d="M12 60h40" stroke="#6E4526" stroke-width="4" stroke-linecap="round"/>',
+    # chuông xoay và dùi gỗ
+    'chuong-xoay': '<ellipse cx="29" cy="32" rx="22" ry="6" fill="#8A5A1E"/><path d="M7 32c0 16 9 24 22 24s22-8 22-24c-1 3.500-10 6-22 6S8 35.500 7 32z" fill="#F0B93A"/><path d="M12 42c2 7 7 11 13 12.500" fill="none" stroke="#FFE9A8" stroke-width="2.600" stroke-linecap="round"/><path d="M58 8 42 34" stroke="#B9824F" stroke-width="5" stroke-linecap="round"/><path d="M46 28 42 34" stroke="#C0392B" stroke-width="7" stroke-linecap="round"/>' + net('M14 22c-3-4 2-7 0-12M27 20c-3-4 2-7 0-12', '#DDEFF2', 2.6),
+}
+
+
+def main():
+    RA.mkdir(parents=True, exist_ok=True)
+    for ten, goc in LAY.items():
+        (RA / f'{ten}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">{lay(goc)}</svg>')
+    for ten, ruot in VE.items():
+        (RA / f'{ten}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{ruot}</svg>')
+    print(len(LAY) + len(VE), 'hình')
+
+
+if __name__ == '__main__':
+    main()

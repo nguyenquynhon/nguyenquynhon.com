@@ -89,6 +89,8 @@ _TIEU_DE = {'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'summary', 'label', 'figcaption'
 _NGAN = {'p', 'li', 'a', 'span', 'em', 'i', 'small', 'blockquote', 'dd', 'td', 'cite', 'q'}
 _GIOI_NGAN = 110      # số ký tự: câu ngắn hơn mức này coi như câu dẫn, chống chữ lẻ cuối dòng
 _GIOI_CUM = 16        # cụm cuối dài hơn mức này thì thôi không dính (khỏi tràn khung điện thoại)
+# lưới ô hình hẹp (class lh, dl-hinh trong build.py): chỉ giữ từ ghép, không dính cụm cuối, để chữ chia dòng đều trong ô
+_LUOI_HINH = re.compile(r'<ul class="lh .*?</ul>|<div class="(?:lh|dl-chon dl-hinh)[ "].*?</div>', re.S)
 _VOID = {'br', 'img', 'input', 'meta', 'link', 'hr', 'wbr', 'source', 'area', 'col', 'embed', 'track', 'param', 'base'}
 
 
@@ -171,4 +173,4 @@ def ngat_dong(html):
             if stack:
                 stack[-1][1] = j
                 stack[-1][2] += len(p.strip())
-    return dau + ''.join(parts)
+    return dau + _LUOI_HINH.sub(lambda m: re.sub(r'>[^<]+', lambda c: _xu_ly_chu(c[0].replace(NB, ' ')), m[0]), ''.join(parts))
