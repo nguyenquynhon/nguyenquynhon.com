@@ -61,7 +61,7 @@ def ld_nhan_dien():
              'description': 'Chăm sóc sức khỏe theo Y học cổ truyền: xoa bóp, bấm huyệt, Yoga trị liệu, dưỡng sinh tại Quảng Ngãi. Giấy phép hành nghề ' + GPHN + '.',
              'url': WEB + '/', 'telephone': '+84915472315', 'email': 'ducnghiemtri@gmail.com', 'address': DIA_CHI_SEO,
              'image': WEB + '/assets/img/og-duc-nghiem-tri.jpg', 'logo': WEB + '/assets/icon-512.png',
-             'openingHours': 'Mo-Su 08:00-19:00', 'priceRange': '400.000đ – 750.000đ',
+             'openingHours': 'Mo-Su 08:00-19:00', 'priceRange': '150.000đ – 750.000đ',
              'areaServed': 'Quảng Ngãi', 'founder': {'@id': WEB + '/#nguoi'},
              'potentialAction': {'@type': 'ReserveAction', 'target': WEB + '/dat-lich/'}}
     if lien:
@@ -3617,8 +3617,8 @@ DV_NGAN = ['Bấm huyệt', 'Kinh lạc', 'Ngâm chân', 'Xông hơi', 'Yoga tr�
 PP_NGAN = ['YHCT', 'Yoga trị liệu', 'Naturopathy', 'Kinesiology', 'Ayurveda', 'Khí công · Thiền', 'Reiki']
 DICH_VU = [('Xoa bóp · bấm huyệt', 'Thư giãn cơ, giảm mỏi theo nguyên lý kinh lạc của Y học cổ truyền.'),
            ('Đả thông kinh lạc', 'Chăm sóc toàn thân bằng đôi tay, theo đường kinh lạc của Y học cổ truyền.'),
-           ('Ngâm chân', 'Ngâm chân ấm để thả lỏng và thư giãn. Tính giá riêng.'),
-           ('Xông hơi', 'Làm ấm người, thư giãn. Đang mang thai, có bệnh tim mạch hay huyết áp, xin báo trước. Tính giá riêng.'),
+           ('Ngâm chân', 'Ngâm chân ấm với lá tự nhiên để thả lỏng, thư giãn. Theo Y học cổ truyền, hơi ấm giúp khí huyết lưu thông. Có tiểu đường hoặc chân tê, xin báo trước.'),
+           ('Xông hơi', 'Xông lá tự nhiên, làm ấm người, thư giãn. Đang mang thai, có bệnh tim mạch hay huyết áp, xin báo trước.'),
            ('Yoga trị liệu', 'Bài tập điều chỉnh theo thể trạng, hướng dẫn để tự tập tại nhà.'),
            ('Hướng dẫn lối sống', 'Ăn uống, vận động, nghỉ ngơi và hơi thở, phù hợp với hoàn cảnh mỗi người.')]
 
@@ -3626,15 +3626,14 @@ DICH_VU = [('Xoa bóp · bấm huyệt', 'Thư giãn cơ, giảm mỏi theo nguy
 GIO_LAM = '8:00 – 19:00 hằng ngày'
 KHACH_NGAY = 3
 GIA_DV = [('Chăm sóc một vùng', '400.000đ', '45–55 phút', 'Chọn vùng bạn đang mỏi nhất.'),
-          ('Chăm sóc toàn thân', '750.000đ', '75–90 phút', 'Đả thông kinh lạc toàn diện.')]
+          ('Chăm sóc toàn thân', '750.000đ', '75–90 phút', 'Đả thông kinh lạc toàn diện.'),
+          ('Ngâm chân và xông hơi', '150.000đ', 'mỗi lần', 'Lá tự nhiên. Tính riêng, không nằm trong buổi đả thông kinh lạc.')]
 # Gói định kỳ: Thầy chốt 23/12/2026. Đổi giá thì sửa cả GOI_DK_DONG.
 GOI_DK = ('Gói chăm sóc định kỳ', '500.000đ', 'mỗi buổi toàn thân · mỗi tháng 1 buổi, 12 buổi trong 1 năm')
 GOI_DK_DONG = 'Đóng một lần 12 buổi: <b>6.000.000đ</b>. Hoặc chia hai lần, mỗi lần 6 buổi: <b>3.000.000đ</b>.'
 GOI_DK_KHOI = f'''<div class="gia__goi"><small>Ưu đãi cho người chăm sóc đều đặn</small><b>{GOI_DK[0]}</b><strong>{GOI_DK[1]}</strong><span>{GOI_DK[2]}</span>
     <p class="gia__dong">{GOI_DK_DONG}</p>
     <p>Phòng bệnh hơn chữa bệnh. Mấy buổi đầu theo giá từng buổi ở trên. Khi cơ thể đã nhẹ hơn, tôi khuyên bạn giữ nhịp mỗi tháng một buổi. Chỗ nào mới mỏi, mới đau vặt thì tôi chăm sóc luôn trong buổi đó.</p></div>'''
-# Thầy chốt 23/12/2026: ngâm chân, xông hơi tính riêng. Có mức giá thì thêm vào GIA_DV và sửa câu này.
-GIA_RIENG = '<b>Ngâm chân, xông hơi tính giá riêng</b>, không nằm trong buổi đả thông kinh lạc. Tôi báo giá trước khi làm.'
 # Thầy chốt 23/12/2026: người khó khăn miễn phí, quý Tăng Ni tùy hỷ.
 GIA_PHUNG_SU = [('Bạn đang có hoàn cảnh khó khăn', f'Tôi tư vấn, chăm sóc và hướng dẫn tự thực hành tại nhà miễn phí. Bạn cứ <a href="{ZALO}" target="_blank" rel="noopener">nhắn riêng cho tôi</a>.'),
                 ('Quý Tăng Ni, quý Sư cô', 'Tùy hỷ. Tôi lấy sự phụng sự làm chính.')]
@@ -3643,7 +3642,6 @@ GIA_KHOI = f'''<section class="muc gia" id="gia"><div class="khung">
   <p class="gia__dan"><b>Tư vấn và kiểm tra sức khỏe miễn phí.</b> Bạn đồng ý làm thì mới tính phí.</p>
   <ul class="gia__ds">{''.join(f'<li><b>{t}</b><strong>{g}</strong><span>{tg}</span><small>{m}</small></li>' for t, g, tg, m in GIA_DV)}</ul>
   {GOI_DK_KHOI}
-  <p class="gia__dan" style="margin-top:18px">{GIA_RIENG}</p>
   <ul class="gia__ds gia__ps">{''.join(f'<li><b>{t}</b><p>{m}</p></li>' for t, m in GIA_PHUNG_SU)}</ul>
   <p class="gia__gio"><b>{GIO_LAM}</b><br>Mỗi ngày tôi chỉ nhận tối đa {KHACH_NGAY} khách, xin đặt lịch trước để không phải chờ.</p>
   <div class="nhom-nut" style="justify-content:center"><a class="nut" href="dat-lich.html">Đặt lịch</a><a class="nut vien" href="#huong-dan">Xem hướng dẫn trước và sau</a></div>
@@ -3823,7 +3821,7 @@ dat_lich = f'''
   <aside class="dl__ben hien-dan">
     <p class="so-muc"><b>·</b><i></i>Phòng chăm sóc sức khỏe</p>
     <ul class="ds"><li>5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi</li><li>Vội thì <a href="{ZALO}" target="_blank" rel="noopener">nhắn Zalo</a> hoặc <a href="tel:0915472315">gọi 0915.472.315</a></li><li>{GIO_LAM}. Mỗi ngày tối đa {KHACH_NGAY} khách, xin đặt lịch trước</li><li><a href="cham-soc.html#huong-dan">Hướng dẫn trước và sau buổi chăm sóc</a></li><li>Lịch hẹn chỉ chính thức khi tôi nhắn xác nhận</li></ul>
-    <div class="tt-an-toan gia-gon"><b>Chi phí</b><p>Tư vấn và kiểm tra sức khỏe miễn phí. Bạn đồng ý làm thì mới tính phí.</p><ul>{''.join(f'<li>{t}: <b>{g}</b> · {tg}</li>' for t, g, tg, m in GIA_DV)}<li>{GOI_DK[0]}: <b>{GOI_DK[1]}</b> {GOI_DK[2]}. {GOI_DK_DONG}</li></ul><p>{GIA_RIENG}</p>{''.join(f'<p><b>{t}:</b> {m}</p>' for t, m in GIA_PHUNG_SU)}</div>
+    <div class="tt-an-toan gia-gon"><b>Chi phí</b><p>Tư vấn và kiểm tra sức khỏe miễn phí. Bạn đồng ý làm thì mới tính phí.</p><ul>{''.join(f'<li>{t}: <b>{g}</b> · {tg}</li>' for t, g, tg, m in GIA_DV)}<li>{GOI_DK[0]}: <b>{GOI_DK[1]}</b> {GOI_DK[2]}. {GOI_DK_DONG}</li></ul>{''.join(f'<p><b>{t}:</b> {m}</p>' for t, m in GIA_PHUNG_SU)}</div>
     <iframe class="ban-do" title="Bản đồ đến phòng chăm sóc sức khỏe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{BAN_DO_NHUNG}"></iframe>
     <div class="tt-an-toan"><b>Trước khi đến</b><p>Tôi không hứa chữa khỏi mọi bệnh. Với những bệnh cần can thiệp y khoa, tôi luôn khuyên bạn gặp bác sĩ chuyên khoa. Nếu bạn đang mang thai, có bệnh tim mạch, huyết áp hay vừa chấn thương, xin báo trước để tôi cân nhắc cách chăm sóc an toàn.</p></div>
   </aside>
