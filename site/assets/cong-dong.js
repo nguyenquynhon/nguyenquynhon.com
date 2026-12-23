@@ -23,7 +23,7 @@
   const sapToi = (b, homNay) => b.ngay && b.ngay >= homNay;
 
   function hoaVan() { // khi bài chưa có ảnh
-    return h('span', { class: 'cd-anh cd-anh--trong', 'aria-hidden': 'true' }, h('img', { src: `${goc}assets/logo-tre-160.png`, alt: '', width: 56, height: 56 }));
+    return h('span', { class: 'cd-anh cd-anh--trong', 'aria-hidden': 'true' }, h('img', { src: `${goc}assets/logo-nyd-160.png`, alt: '', width: 56, height: 56 }));
   }
   function anhBia(b) {
     return b.anh.length ? h('span', { class: 'cd-anh' }, h('img', { src: anh(b.anh[0]), alt: b.tieu_de, loading: 'lazy' })) : hoaVan();
@@ -96,7 +96,7 @@
     layHan(API + 'bai/' + encodeURIComponent(id)).then(r => r.json()).then(d => {
       const b = d.bai;
       if (!b) { oBai.replaceChildren(veCD, h('p', { class: 'cd-trong' }, 'Không tìm thấy bài.')); return; }
-      document.title = `${b.tieu_de} · Cộng đồng · Đức Nghiêm Trí`;
+      document.title = `${b.tieu_de} · Thầy Nhơn Dưỡng Sinh`;
       const sap = sapToi(b, d.hom_nay);
       const meta = [b.ngay ? `${thu(b.ngay)}, ${ngayVN(b.ngay)}` : '', b.gio, b.dia_diem].filter(Boolean).join(' · ');
       // Kiểu "Nhật ký nguyện" (Thầy 19/12/2026): nền giấy sáng, tiêu đề chữ có chân xanh đậm, dòng phụ đỏ son,

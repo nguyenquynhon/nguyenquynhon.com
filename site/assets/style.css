@@ -4859,3 +4859,11 @@ body.ndn-trang .tt-nut__bt{color:#A8372B}
 @media(max-width:859px){.cn-ai__luoi{gap:20px}.cn-ai__anh{max-width:280px;margin-inline:auto}}
 @media(prefers-reduced-motion:reduce){.tg svg *,.tg-ra{animation:none!important}}
 .tg-loi b,.tg-so span{display:block;text-wrap:balance}
+
+/* ===== LOGO "THẦY NHƠN · NHÂN Y ĐẠO" (Thầy gửi 23/12/2026) =====
+   Từ 56px trở lên dùng logo đủ chữ (logo-nyd-*), nhỏ hơn dùng dấu rút gọn không chữ (dau-nyd-*). */
+.dau .thuonghieu img{width:64px;height:64px;margin:-10px 0;filter:none}
+@media (max-width:760px){.dau .thuonghieu img{width:58px;height:58px}}
+.dau .thuonghieu b{letter-spacing:.14em;white-space:nowrap}
+@media (max-width:760px){.dau .thuonghieu b{font-size:15.5px;letter-spacing:.08em}}
+@media (max-width:560px),(min-width:1081px) and (max-width:1180px){.dau .thuonghieu span{display:none}}
