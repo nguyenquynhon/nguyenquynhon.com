@@ -4523,7 +4523,7 @@ XB_NOI_DUNG = ['Nhận diện thể trạng, quan sát biểu hiện và dấu h
                'Phương pháp dưỡng sinh và chăm sóc thân tâm.', 'Thực hành truyền năng lượng theo định hướng tâm pháp.',
                'Hướng dẫn ăn uống, vận động, hít thở và chăm sóc sức khỏe chủ động.',
                'Tặng kèm khóa Y học tự nhiên (Naturopathy): ăn uống, vận động, hơi thở.']
-XB_GIA_TRI = ['Có cấp giấy chứng nhận. Chi tiết Thầy Nhơn tư vấn riêng.', 'Tặng khóa Y học tự nhiên (Naturopathy).', 'Lớp nhỏ, tối đa 10 học viên.', 'Được cầm tay chỉ việc, hướng dẫn từng kỹ thuật.',
+XB_GIA_TRI = ['Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt. Chi tiết Thầy Nhơn tư vấn riêng.', 'Tặng khóa Y học tự nhiên (Naturopathy).', 'Lớp nhỏ, tối đa 10 học viên.', 'Được cầm tay chỉ việc, hướng dẫn từng kỹ thuật.',
               'Thực hành trực tiếp dưới sự giám sát.', 'Tặng trọn bộ tài liệu học tập.',
               'Hướng dẫn ứng dụng chăm sóc bản thân và gia đình.',
               'Rèn luyện kỹ năng để có thể tham gia công việc chăm sóc sức khỏe phù hợp với năng lực và điều kiện pháp lý.']
@@ -4534,7 +4534,7 @@ def _xb_lop(id, nut, ten, anh, thang, dia_chi, khu):
                 alt=f'Poster chiêu sinh Kỹ thuật Xoa bóp Ấn huyệt tại {nut}: khai giảng tháng {thang}, học 3 tháng, ưu đãi 10 triệu đồng cho 7 học viên đầu, giảm từ 25 triệu, tối đa 10 học viên, thực hành tại {dia_chi}',
                 nhanh=[('lich', f'Tháng {thang}', 'Khai giảng, học 3 tháng'), ('ban-do', dia_chi, khu),
                        ('may-tinh', 'Tối học online', f'Thực hành tại {nut}'), ('tien', '10 triệu', '7 người đầu, giảm từ 25 triệu')],
-                tin=[('Số lượng', 'Tối đa 10 học viên.'), ('Dành cho', 'Tất cả mọi người hữu duyên.'), ('Chứng nhận', 'Có cấp giấy chứng nhận. Chi tiết Thầy Nhơn tư vấn riêng.'),
+                tin=[('Số lượng', 'Tối đa 10 học viên.'), ('Dành cho', 'Tất cả mọi người hữu duyên.'), ('Chứng nhận', 'Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt. Chi tiết Thầy Nhơn tư vấn riêng.'),
                      ('Quà tặng', 'Khóa Y học tự nhiên (Naturopathy): ăn uống, vận động, hơi thở.'),
                      ('Cách học', f'Lý thuyết online buổi tối. Thực hành trực tiếp tại {dia_chi}, {khu}, cầm tay chỉ việc từng kỹ thuật.')])
 
