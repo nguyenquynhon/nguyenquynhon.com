@@ -4523,7 +4523,7 @@ XB_NOI_DUNG = ['Nhận diện thể trạng, quan sát biểu hiện và dấu h
                'Phương pháp dưỡng sinh và chăm sóc thân tâm.', 'Thực hành truyền năng lượng theo định hướng tâm pháp.',
                'Hướng dẫn ăn uống, vận động, hít thở và chăm sóc sức khỏe chủ động.',
                'Tặng kèm khóa Y học tự nhiên (Naturopathy): ăn uống, vận động, hơi thở.']
-XB_GIA_TRI = ['Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt.', 'Tặng khóa Y học tự nhiên (Naturopathy).', 'Lớp nhỏ, tối đa 10 học viên.', 'Được cầm tay chỉ việc, hướng dẫn từng kỹ thuật.',
+XB_GIA_TRI = ['Có cấp giấy chứng nhận. Chi tiết Thầy Nhơn tư vấn riêng.', 'Tặng khóa Y học tự nhiên (Naturopathy).', 'Lớp nhỏ, tối đa 10 học viên.', 'Được cầm tay chỉ việc, hướng dẫn từng kỹ thuật.',
               'Thực hành trực tiếp dưới sự giám sát.', 'Tặng trọn bộ tài liệu học tập.',
               'Hướng dẫn ứng dụng chăm sóc bản thân và gia đình.',
               'Rèn luyện kỹ năng để có thể tham gia công việc chăm sóc sức khỏe phù hợp với năng lực và điều kiện pháp lý.']
@@ -4534,7 +4534,7 @@ def _xb_lop(id, nut, ten, anh, thang, dia_chi, khu):
                 alt=f'Poster chiêu sinh Kỹ thuật Xoa bóp Ấn huyệt tại {nut}: khai giảng tháng {thang}, học 3 tháng, ưu đãi 10 triệu đồng cho 7 học viên đầu, giảm từ 25 triệu, tối đa 10 học viên, thực hành tại {dia_chi}',
                 nhanh=[('lich', f'Tháng {thang}', 'Khai giảng, học 3 tháng'), ('ban-do', dia_chi, khu),
                        ('may-tinh', 'Tối học online', f'Thực hành tại {nut}'), ('tien', '10 triệu', '7 người đầu, giảm từ 25 triệu')],
-                tin=[('Số lượng', 'Tối đa 10 học viên.'), ('Dành cho', 'Tất cả mọi người hữu duyên.'), ('Chứng nhận', 'Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt.'),
+                tin=[('Số lượng', 'Tối đa 10 học viên.'), ('Dành cho', 'Tất cả mọi người hữu duyên.'), ('Chứng nhận', 'Có cấp giấy chứng nhận. Chi tiết Thầy Nhơn tư vấn riêng.'),
                      ('Quà tặng', 'Khóa Y học tự nhiên (Naturopathy): ăn uống, vận động, hơi thở.'),
                      ('Cách học', f'Lý thuyết online buổi tối. Thực hành trực tiếp tại {dia_chi}, {khu}, cầm tay chỉ việc từng kỹ thuật.')])
 
@@ -4867,7 +4867,7 @@ tinh_thuc = cong_trang('Không gian', 'Bảy cánh cổng trở về', KG_CONG, 
 
 # Dấu ấn hành trình (Thầy gửi infographic 05/12/2026). Con số và mốc theo lời Thầy.
 # Mốc có giấy tờ đã đăng thì trỏ tới mục tương ứng (#cn-xx); mốc chưa có ảnh giấy tờ thì ghi "Giấy tờ đang bổ sung".
-CAP_CN = 'Tất cả khóa học và workshop của tôi đều cấp giấy chứng nhận cho người học.'  # Thầy chốt 23/12/2026, thay số "8 khóa học có cấp chứng nhận"
+CAP_CN = 'Tất cả khóa học và workshop của tôi đều có cấp giấy chứng nhận. Chi tiết Thầy Nhơn tư vấn riêng.'  # không ghi đơn vị cấp trên web (Thầy 23/12/2026); Thầy chốt 23/12/2026, thay số "8 khóa học có cấp chứng nhận"
 DAU_SO = [('Trên', '300', 'học viên tham gia Yoga'), ('Trên', '1.000', 'người từng được chăm sóc sức khỏe'),
           ('Gần', '100', 'học viên đào tạo nghề'),
           ('Trên', '10.000', 'giờ trực tiếp đứng lớp giảng dạy (2020 đến nay)'), ('', '4', 'tỉnh, thành đã tổ chức hoạt động đào tạo'),
