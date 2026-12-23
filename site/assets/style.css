@@ -4754,3 +4754,7 @@ body.ndn-trang .tt-nut__bt{color:#A8372B}
 .qt-dl__o label{margin:0}.qt-dl__o input,.qt-dl__o select{width:100%}
 .qt__tab{flex-wrap:wrap}.qt__tab button{white-space:nowrap}
 @media(max-width:640px){.qt__tab{border-radius:22px}}
+
+@media(max-width:380px){ul.chip-luoi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Hoàn cảnh khó khăn, quý Tăng Ni (Thầy chốt 23/12/2026) */
+.gia__ps li{align-content:start}.gia__ps p{margin:0;font-size:17px;line-height:1.6}
