@@ -5,6 +5,7 @@ const path = require('path');
 const RA = path.join(__dirname, '../../site/assets/img/og/');
 const O = {
   'cham-soc': ['Xoa bóp bấm huyệt', 'Quảng Ngãi · đặt lịch trước', ['xoa-bop', 'bam-huyet', 'ngam-chan', 'xong-hoi']],
+  'nen-tang': ['Nền tảng chuyên môn', 'Y học cổ truyền và Yoga trị liệu làm gốc', ['kinh-lac', 'gian-co', 'tho-bung', 'la']],
   'thuc-hanh': ['Tự chăm sóc tại nhà', 'Bài tập 3 đến 8 phút', ['nang', 'thu-cam', 'tho-bung', 'thien', 'trang']],
   'an-toan': ['Tập sao cho an toàn', 'Khi nào dừng, khi nào gọi 115', ['khien', 'ngat', 'dau-nguc', 'benh-vien']],
   'san-pham': ['Sản phẩm & sách', 'Rượu bóp · đường mía · siro atiso', ['bam-huyet', 'nuoc-am', 'la', 'sach']],
