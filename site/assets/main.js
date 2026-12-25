@@ -1001,13 +1001,11 @@ window.addEventListener('hashchange', moTheoDiaChi);
   const it = matchMedia('(prefers-reduced-motion:reduce)');
   if (it.matches) { nuts.forEach(n => { n.hidden = true; }); return; }
   const nen = vuon.querySelector('.vuon__nen');
-  const cua = vuon.querySelector('.vuon__cua');
   let bat = true, lop = null, x = 0, y = 0, tx = 0, ty = 0, khung = 0;
   try { bat = localStorage.getItem('hinh-noi-tat') !== '1'; } catch (e) { /* bỏ qua */ }
   const dat = () => {
     const k = Math.min(1.5, Math.max(.45, innerWidth / 1440));
     lop.forEach(([el, d]) => { el.style.transform = x || y ? `translate3d(${(-x * d * k).toFixed(2)}px,${(-y * d * k * .45).toFixed(2)}px,0)` : ''; });
-    cua.style.transform = x || y ? `translate3d(${(-x * 15 * k).toFixed(2)}px,${(-y * 7 * k).toFixed(2)}px,0) rotateY(${(x * 2.6).toFixed(3)}deg) rotateX(${(-y * 1.2).toFixed(3)}deg)` : '';
   };
   const buoc = () => {
     x += (tx - x) * .07; y += (ty - y) * .07;
@@ -1025,7 +1023,7 @@ window.addEventListener('hashchange', moTheoDiaChi);
       gan.classList.add('vuon__nen--gan');
       gan.querySelector('img').removeAttribute('fetchpriority');
       nen.after(gan);
-      lop = [[nen, 4], [gan, 10], [vuon.querySelector('.vuon__thay'), 24], [vuon.querySelector('.vuon__la'), 46]];
+      lop = [[nen, 4], [gan, 10], [vuon.querySelector('.vuon__cua'), 18], [vuon.querySelector('.vuon__thay'), 18], [vuon.querySelector('.vuon__thay img'), 7], [vuon.querySelector('.vuon__la'), 46]];
     }
     vuon.classList.toggle('vuon--noi', bat);
     if (!bat && lop) { cancelAnimationFrame(khung); khung = x = y = tx = ty = 0; dat(); }
