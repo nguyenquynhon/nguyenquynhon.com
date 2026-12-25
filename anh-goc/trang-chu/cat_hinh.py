@@ -10,11 +10,9 @@ RA.mkdir(exist_ok=True)
 HINH = {  # tên: (ảnh nguồn, khung cắt, cỡ ảnh ra)
     'o-cong-viec': (I / 'tru-cot/yhct.jpg', (.1, 0, 1, 1), (576, 384)),
     'o-khoa-hoc': (I / 'cham-soc-vai.jpg', (0, 0, 1, 1), (720, 480)),
-    'o-dau-chan': (I / 'cong-dong/nui-ba-den-2026-12-hoang-hon.webp', (.2, .22, 1, 1), (720, 480)),
-    'thay-nhon-la-ai': (I / 'nguyen-quy-nhon-duc-nghiem-tri-1080.jpg', (0, .08, 1, .92), (900, 945)),
-    'sp-ruou': (I / 'cot-lac-duong-sinh.jpg', (.02, .08, .44, .98), (360, 480)),
-    'sp-duong-mia': (I / 'duong-mia-thao-duoc.jpg', (.25, .05, .8, 1), (360, 480)),
-    'sp-atiso': (I / 'siro-atiso-do.jpg', (.02, .4, .9, .98), (360, 480)),
+    'o-dau-chan': (I / 'cong-dong/nui-ba-den-2026-12-hoang-hon.webp', (.36, .34, .95, .86), (720, 480)),
+    'o-thay-nhon': (I / 'nguyen-quy-nhon-duc-nghiem-tri-1080.jpg', (0, .1, 1, .7), (720, 540)),
+    'o-san-pham': (I / 'cot-lac-duong-sinh.jpg', (0, .12, .5, 1), (640, 480)),
 }
 for ten, (p, (x0, y0, x1, y1), c) in HINH.items():
     a = Image.open(p if p.exists() else p.with_suffix('.webp')).convert('RGB')
