@@ -991,3 +991,54 @@ function moTheoDiaChi() {
 }
 moTheoDiaChi();
 window.addEventListener('hashchange', moTheoDiaChi);
+
+/* Trang chủ · Hình nổi: các lớp (núi xa, vườn, cổng, chân dung, cành tre gần) lệch nhau theo chuột hoặc theo ngón tay lướt.
+   Tắt bằng nút data-noi (nhớ trong localStorage 'hinh-noi-tat'); máy đặt giảm chuyển động thì mặc định tắt. */
+(() => {
+  const vuon = document.querySelector('.vuon');
+  if (!vuon) return;
+  const nuts = [...document.querySelectorAll('[data-noi]')];
+  const it = matchMedia('(prefers-reduced-motion:reduce)');
+  if (it.matches) { nuts.forEach(n => { n.hidden = true; }); return; }
+  const nen = vuon.querySelector('.vuon__nen');
+  const cua = vuon.querySelector('.vuon__cua');
+  let bat = true, lop = null, x = 0, y = 0, tx = 0, ty = 0, khung = 0;
+  try { bat = localStorage.getItem('hinh-noi-tat') !== '1'; } catch (e) { /* bỏ qua */ }
+  const dat = () => {
+    const k = Math.min(1.5, Math.max(.45, innerWidth / 1440));
+    lop.forEach(([el, d]) => { el.style.transform = x || y ? `translate3d(${(-x * d * k).toFixed(2)}px,${(-y * d * k * .45).toFixed(2)}px,0)` : ''; });
+    cua.style.transform = x || y ? `translate3d(${(-x * 15 * k).toFixed(2)}px,${(-y * 7 * k).toFixed(2)}px,0) rotateY(${(x * 2.6).toFixed(3)}deg) rotateX(${(-y * 1.2).toFixed(3)}deg)` : '';
+  };
+  const buoc = () => {
+    x += (tx - x) * .07; y += (ty - y) * .07;
+    const xong = Math.abs(tx - x) < .002 && Math.abs(ty - y) < .002;
+    if (xong) { x = tx; y = ty; }
+    dat();
+    khung = xong ? 0 : requestAnimationFrame(buoc);
+  };
+  const toi = (a, b) => { if (!bat || !lop) return; tx = a; ty = b; if (!khung) khung = requestAnimationFrame(buoc); };
+  const theo = p => toi(Math.max(-1, Math.min(1, p.clientX / innerWidth * 2 - 1)), Math.max(-1, Math.min(1, p.clientY / innerHeight * 2 - 1)));
+  const hien = () => {
+    nuts.forEach(n => { n.setAttribute('aria-pressed', bat); n.querySelector('b').textContent = bat ? 'Bật' : 'Tắt'; });
+    if (bat && !lop) {
+      const gan = nen.cloneNode(true);
+      gan.classList.add('vuon__nen--gan');
+      gan.querySelector('img').removeAttribute('fetchpriority');
+      nen.after(gan);
+      lop = [[nen, 4], [gan, 10], [vuon.querySelector('.vuon__thay'), 24], [vuon.querySelector('.vuon__la'), 46]];
+    }
+    vuon.classList.toggle('vuon--noi', bat);
+    if (!bat && lop) { cancelAnimationFrame(khung); khung = x = y = tx = ty = 0; dat(); }
+  };
+  nuts.forEach(n => n.addEventListener('click', () => {
+    bat = !bat;
+    try { localStorage.setItem('hinh-noi-tat', bat ? '0' : '1'); } catch (e) { /* bỏ qua */ }
+    hien();
+  }));
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') theo(e); }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => toi(0, 0));
+  addEventListener('touchmove', e => theo(e.touches[0]), { passive: true });
+  addEventListener('touchend', () => toi(0, 0), { passive: true });
+  const mo = () => setTimeout(hien, 600);
+  if (document.readyState === 'complete') mo(); else addEventListener('load', mo);
+})();

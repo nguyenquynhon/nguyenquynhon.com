@@ -10038,6 +10038,7 @@ def _vn_cua(ten, d1, d2, h, ic, o, n):
 home = f"""
 <div class="vuon">
 <picture class="vuon__nen"><source media="(min-width:1000px) and (min-height:560px) and (min-aspect-ratio:5/4)" type="image/webp" srcset="assets/img/trang-chu/vuon-mt-1100.webp 1100w, assets/img/trang-chu/vuon-mt-1536.webp 1536w" sizes="min(100vw, 150vh)"><img src="assets/img/trang-chu/vuon-dt-tren-640.webp" srcset="assets/img/trang-chu/vuon-dt-tren-640.webp 640w, assets/img/trang-chu/vuon-dt-tren-1024.webp 1024w" sizes="100vw" alt="" width="1024" height="900" fetchpriority="high" decoding="async"></picture>
+<i class="vuon__la" aria-hidden="true"></i>
 <div class="vuon__san">
   <h1 class="vuon__ten"><img src="assets/logo-nyd-160.png" alt="" width="64" height="64">Thầy Nhơn – Nhân Y Đạo</h1>
   <div class="vuon__danh">
@@ -10059,13 +10060,14 @@ home = f"""
   </div>
   <nav class="vuon__kp" aria-label="Tìm hiểu thêm"><b>Tìm hiểu thêm</b><ul>{''.join(f'<li><a href="{u}">{t}</a></li>' for u, t in VN_KHAM_PHA)}</ul></nav>
   <div class="vuon__bq"><p><a href="quan-tri.html" rel="nofollow" aria-label="Quản trị">©</a> <span data-nam>2026</span> <a href="index.html">nguyenquynhon.com</a> · Nguyễn Quý Nhơn</p>
-    <p>{' · '.join(f'<a href="{u}">{t}</a>' for u, t in VN_CHINH_SACH)}</p></div>
+    <p>{' · '.join(f'<a href="{u}">{t}</a>' for u, t in VN_CHINH_SACH)} · <button type="button" data-noi aria-pressed="true">Hình nổi: <b>Bật</b></button></p></div>
 </section>
 </div>
 """
 # Menu trang chủ: thêm liên hệ, chính sách (đầu trang còn nút nhạc và nút menu)
 VN_MENU_THEM = (f'<li class="menu__lh"><a href="tel:0915472315">Gọi 0915.472.315</a><a href="{ZALO}" target="_blank" rel="noopener">Nhắn Zalo</a>'
-                f'<a href="{LINK_GOOGLE_MAPS}" target="_blank" rel="noopener">5/5/3 Lê Lợi, Quảng Ngãi</a><a href="quyen-rieng-tu.html">Quyền riêng tư</a><a href="quan-tri.html" rel="nofollow" aria-label="Quản trị">©</a></li>')
+                f'<a href="{LINK_GOOGLE_MAPS}" target="_blank" rel="noopener">5/5/3 Lê Lợi, Quảng Ngãi</a><a href="quyen-rieng-tu.html">Quyền riêng tư</a><a href="quan-tri.html" rel="nofollow" aria-label="Quản trị">©</a>'
+                '<button type="button" data-noi aria-pressed="true">Hình nổi: <b>Bật</b></button></li>')
 
 # ---- Bắt đầu chăm sóc chính mình: chọn nhu cầu hôm nay, mở đúng một bài (nút chính của trang chủ) ----
 BD_CHON = [('tho-bung', 'Muốn thở chậm lại', 'Thở bụng'), ('gian-co', 'Mỏi cổ, vai, gáy', 'Giãn vai gáy · 5 phút'), ('van-khop', 'Người cứng, ít vận động', 'Đánh thức khớp · 8 phút'),
