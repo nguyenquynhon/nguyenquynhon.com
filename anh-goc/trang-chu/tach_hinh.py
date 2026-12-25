@@ -3,7 +3,7 @@
 Chạy: python3 anh-goc/trang-chu/tach_hinh.py   (cần Pillow, numpy, opencv-python-headless)
 - Xóa chữ in sẵn (tên, khẩu hiệu, nhãn sáu cổng, nút): chữ trên web là chữ thật (HTML).
 - Bỏ nhân vật vẽ trong hình; chân dung ô giữa là ảnh khung tròn Thầy gửi 25/12 (chan-dung-khung-tron-goc-thay-gui.jpg).
-- Cổng Đào tạo và Phụng sự: thay cảnh dựng bằng ảnh thật (lớp Yoga trị liệu K01; khóa học tại chùa Sơn Châu).
+- Cổng Đào tạo và Phụng sự: thay cảnh dựng bằng ảnh thật (Thầy Nhơn đứng bảng; khóa học tại chùa Sơn Châu).
 Muốn thay ảnh hai cổng này: đổi ANH_THAT rồi chạy lại, sau đó chạy python3 build.py.
 """
 import pathlib
@@ -204,7 +204,22 @@ luu(Image.fromarray(d).crop((0, 1010, 1024, 1536)), 'vuon-dt-duoi', (1024, 640),
 for ten, khung in {'triet-ly': (64, 446, 346, 568), 'nen-tang': (682, 446, 958, 568), 'cham-soc': (66, 680, 350, 778), 'tu-cham-soc': (676, 680, 960, 778)}.items():
     luu(goc_dt.crop(khung).resize((420, round(420 * (khung[3] - khung[1]) / (khung[2] - khung[0]))), Image.LANCZOS), f'cong-{ten}', (420,), 80)
 for ten, (f, khung) in ANH_THAT.items():
+    if ten == 'dao-tao':
+        continue  # cổng Đào tạo dùng ảnh Thầy Nhơn đứng bảng, ngay dưới
     luu(Image.open(f).convert('RGB').crop(khung), f'cong-{ten}', (420,), 80)
+
+# Cổng Đào tạo: ảnh Thầy Nhơn đứng bảng (Thầy gửi 25/12/2026), thấy đủ mặt và tay viết. Ảnh dọc nên nối thêm tường trắng hai bên cho vừa ô lục giác;
+# phần có người giữ nguyên, không chỉnh mặt hay màu.
+bg = np.asarray(Image.open(O / 'thay-nhon-dung-bang-goc-thay-gui.jpg').convert('RGB'))
+T, P, Y0, CAO = 550, 440, 475, 2230  # thêm trái, thêm phải, đỉnh khung, chiều cao khung
+rong = bg.shape[1]
+trai = cv2.GaussianBlur(np.repeat(np.median(bg[:, 2:22], axis=1).astype('uint8')[:, None], T, 1), (0, 0), 25)
+bien = np.median(bg[:, -16:], axis=1)
+sang = np.where(bien.mean(1) > 185)[0]  # bỏ mép đen của giá bảng, nối màu giấy sang màu tường
+bien = np.stack([np.interp(np.arange(len(bien)), sang, bien[sang, k]) for k in range(3)], 1).astype('uint8')
+phai = cv2.GaussianBlur(np.repeat(bien[:, None], P, 1), (0, 0), 40)
+bang = np.concatenate([trai, bg, phai], 1)[Y0:Y0 + CAO]
+luu(Image.fromarray(bang[:, :round(CAO * 1.1547)]), 'cong-dao-tao-bang', (300, 640), 82)
 
 # ---------- Chân dung ô giữa: ảnh khung tròn Thầy gửi 25/12/2026, giữ nguyên khuôn hình, chỉ bỏ nền giấy ngoài vòng tròn, không chỉnh mặt hay màu ----------
 cd = Image.open(O / 'chan-dung-khung-tron-goc-thay-gui.jpg').convert('RGB').crop((1, 0, 1251, 1249)).resize((1250, 1250), Image.LANCZOS)

@@ -10031,7 +10031,10 @@ VN_CUA = [
 
 def _vn_cua(ten, d1, d2, h, ic, o, n):
     vt = f'--x:{o[0]};--y:{o[1]};--w:{o[2]};--h:{o[3]};--nx:{n[0] - o[0]};--ny:{n[1] - o[1]};--nw:{n[2]};--nh:{n[3]}'
-    return (f'<li style="{vt}"><a href="{h}"><img src="assets/img/trang-chu/cong-{ten}-420.webp" alt="" width="420" height="180" loading="lazy" decoding="async">'
+    anh = (f'<img src="assets/img/trang-chu/cong-{ten}-420.webp" alt="" width="420" height="180" loading="lazy" decoding="async">' if ten != 'dao-tao' else
+           '<img class="vuon__bang" src="assets/img/trang-chu/cong-dao-tao-bang-300.webp" srcset="assets/img/trang-chu/cong-dao-tao-bang-300.webp 300w, assets/img/trang-chu/cong-dao-tao-bang-640.webp 640w" '
+           'sizes="(min-width:1000px) 24vh, (min-width:600px) 266px, 147px" alt="Thầy Nhơn đang viết bảng trong giờ dạy" width="640" height="554" loading="lazy" decoding="async">')
+    return (f'<li style="{vt}"><a href="{h}">{anh}'
             f'<span class="vuon__nhan">{_vn_ic(ic)}<b>{d1} <br>{d2}</b></span></a></li>')
 
 
