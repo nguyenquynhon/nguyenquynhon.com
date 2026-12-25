@@ -10047,7 +10047,7 @@ home = f"""
     <p class="vuon__goc">Y học cổ truyền và Yoga trị liệu làm gốc, <br>tích hợp các phương pháp chăm sóc tự nhiên.</p>
   </div>
   <div class="vuon__canh">
-    <a class="vuon__thay" href="{CC_TEN}"><img src="assets/img/trang-chu/chan-dung-480.webp" srcset="assets/img/trang-chu/chan-dung-480.webp 480w, assets/img/trang-chu/chan-dung-686.webp 686w" sizes="(min-width:1000px) 45vh, 235px" alt="Thầy Nhơn mặc áo blouse trắng, khoanh tay mỉm cười" width="686" height="986" fetchpriority="high" decoding="async"><span>Về Thầy Nhơn <i aria-hidden="true">›</i></span></a>
+    <a class="vuon__thay" href="{CC_TEN}"><img src="assets/img/trang-chu/chan-dung-480.webp" srcset="assets/img/trang-chu/chan-dung-480.webp 480w, assets/img/trang-chu/chan-dung-686.webp 686w" sizes="(min-width:1000px) 45vh, (min-width:600px) 380px, 220px" alt="Thầy Nhơn mặc áo blouse trắng, khoanh tay mỉm cười" width="686" height="986" fetchpriority="high" decoding="async"><span><small>Về </small>Thầy Nhơn <i aria-hidden="true">›</i></span></a>
     <nav aria-label="Sáu cánh cửa"><ul class="vuon__cua">{''.join(_vn_cua(*c) for c in VN_CUA)}</ul></nav>
   </div>
   <a class="vuon__nut" href="bat-dau.html">{_VN_SEN}<b>Bắt đầu chăm sóc <br>chính mình</b><i aria-hidden="true">›</i></a>
