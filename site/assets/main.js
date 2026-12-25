@@ -1023,7 +1023,7 @@ window.addEventListener('hashchange', moTheoDiaChi);
       gan.classList.add('vuon__nen--gan');
       gan.querySelector('img').removeAttribute('fetchpriority');
       nen.after(gan);
-      lop = [[nen, 4], [gan, 10], [vuon.querySelector('.vuon__cua'), 18], [vuon.querySelector('.vuon__thay'), 18], [vuon.querySelector('.vuon__thay img'), 7], [vuon.querySelector('.vuon__la'), 46]];
+      lop = [[nen, 4], [gan, 10], [vuon.querySelector('.vuon__cua'), 18], [vuon.querySelector('.vuon__thay'), 18], [vuon.querySelector('.vuon__la'), 46]];
     }
     vuon.classList.toggle('vuon--noi', bat);
     if (!bat && lop) { cancelAnimationFrame(khung); khung = x = y = tx = ty = 0; dat(); }

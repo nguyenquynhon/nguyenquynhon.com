@@ -2,7 +2,7 @@
 
 Chạy: python3 anh-goc/trang-chu/tach_hinh.py   (cần Pillow, numpy, opencv-python-headless)
 - Xóa chữ in sẵn (tên, khẩu hiệu, nhãn sáu cổng, nút): chữ trên web là chữ thật (HTML).
-- Bỏ nhân vật vẽ trong hình; chân dung là ảnh thật Thầy gửi 21/12 đã tách nền (chan-dung-tach-nen.png).
+- Bỏ nhân vật vẽ trong hình; chân dung ô giữa là ảnh khung tròn Thầy gửi 25/12 (chan-dung-khung-tron-goc-thay-gui.jpg).
 - Cổng Đào tạo và Phụng sự: thay cảnh dựng bằng ảnh thật (lớp Yoga trị liệu K01; khóa học tại chùa Sơn Châu).
 Muốn thay ảnh hai cổng này: đổi ANH_THAT rồi chạy lại, sau đó chạy python3 build.py.
 """
@@ -206,9 +206,11 @@ for ten, khung in {'triet-ly': (64, 446, 346, 568), 'nen-tang': (682, 446, 958, 
 for ten, (f, khung) in ANH_THAT.items():
     luu(Image.open(f).convert('RGB').crop(khung), f'cong-{ten}', (420,), 80)
 
-# ---------- Chân dung thật ----------
-cd = Image.open(O / 'chan-dung-tach-nen.png')
-for r in (686, 480):
-    b = cd.resize((r, round(cd.height * r / cd.width)), Image.LANCZOS)
-    b.save(RA / f'chan-dung-{r}.webp', quality=86, method=6)
+# ---------- Chân dung ô giữa: ảnh khung tròn Thầy gửi 25/12/2026, giữ nguyên khuôn hình, chỉ bỏ nền giấy ngoài vòng tròn, không chỉnh mặt hay màu ----------
+cd = Image.open(O / 'chan-dung-khung-tron-goc-thay-gui.jpg').convert('RGB').crop((1, 0, 1251, 1249)).resize((1250, 1250), Image.LANCZOS)
+vong = Image.new('L', (2500, 2500))
+ImageDraw.Draw(vong).ellipse((6, 6, 2493, 2493), fill=255)
+cd.putalpha(vong.resize((1250, 1250), Image.LANCZOS))
+for r in (400, 720):
+    cd.resize((r, r), Image.LANCZOS).save(RA / f'chan-dung-tron-{r}.webp', quality=88, method=6)
 print({p.name: p.stat().st_size // 1024 for p in sorted(RA.glob('*')) if 'o-' not in p.name})
