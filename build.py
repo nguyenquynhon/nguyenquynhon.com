@@ -9982,6 +9982,17 @@ for _k, _v in NYT_TRANG:
     DUONG[f'tl-{_k}.html'], TEN_DUONG[f'nhan-y-dao/triet-ly-nhan-y-dao/{_k}/'] = f'nhan-y-dao/triet-ly-nhan-y-dao/{_k}/', _v
     CHA_RIENG[f'nhan-y-dao/triet-ly-nhan-y-dao/{_k}/'] = 'nhan-y-dao/triet-ly-nhan-y-dao/'
     CN_GIU.add(f'tl-{_k}.html')
+# Chăm sóc & Dưỡng sinh: trang tổng + tám trang chi tiết /cham-soc-duong-sinh/<slug>/ (nội dung ở CD_PHAN, cùng thứ tự)
+CD_TRANG = [('cham-soc-toan-than', 'Chăm sóc toàn thân'), ('cham-soc-mot-vung', 'Chăm sóc một vùng'), ('ngam-chan', 'Ngâm chân'), ('xong-hoi', 'Xông hơi'),
+            ('ruou-xoa-bop', 'Rượu xoa bóp'), ('duong-mia-thao-duoc', 'Đường mía thảo dược'), ('siro-atiso-do', 'Siro Atiso đỏ'), ('sach-duong-sinh', 'Sách dưỡng sinh')]
+DUONG['cham-soc-duong-sinh.html'], TEN_DUONG['cham-soc-duong-sinh/'] = 'cham-soc-duong-sinh/', 'Chăm sóc & Dưỡng sinh'
+CN_GIU.add('cham-soc-duong-sinh.html')
+CHA_RIENG['cham-soc-duong-sinh/'] = ''
+for _k, _v in CD_TRANG:
+    DUONG[f'cd-{_k}.html'], TEN_DUONG[f'cham-soc-duong-sinh/{_k}/'] = f'cham-soc-duong-sinh/{_k}/', _v
+    CHA_RIENG[f'cham-soc-duong-sinh/{_k}/'] = 'cham-soc-duong-sinh/'
+    CN_GIU.add(f'cd-{_k}.html')
+CHA_RIENG['cham-soc/'] = CHA_RIENG['dat-lich/'] = 'cham-soc-duong-sinh/'
 TEN_DUONG.update({'thuc-hanh/bat-dau/': 'Bắt đầu', 'nhan-y-dao/triet-ly-nhan-y-dao/': 'Triết lý Nhân Y Đạo'})
 CHA_RIENG['thuc-hanh/bat-dau/'] = 'thuc-hanh/'
 CHA_RIENG['nhan-y-dao/triet-ly-nhan-y-dao/'] = ''
@@ -9989,7 +10000,7 @@ for _b in CN_BAI:  # bài thực hành nằm ngay dưới Thực hành (trang t�
     CHA_RIENG[DUONG[_b]] = 'thuc-hanh/'
 
 # Menu mới: năm mục + nút Đặt lịch gặp
-MENU = [(CC_TEN, 'Về Thầy Nhơn'), ('cham-soc.html', 'Chăm sóc'), ('phap-lanh.html', 'Thực hành'),
+MENU = [(CC_TEN, 'Về Thầy Nhơn'), ('cham-soc-duong-sinh.html', 'Chăm sóc'), ('phap-lanh.html', 'Thực hành'),
         ('dong-hanh.html', 'Công việc'), ('sk-san-pham.html', 'Sản phẩm & Sách')]
 NUT_HANH_TRINH = ('dat-lich.html', 'Đặt lịch gặp')
 TRANG_MENU = {h for h, _ in MENU} | {NUT_HANH_TRINH[0]}
@@ -10038,7 +10049,7 @@ _VN_LA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path 
 VN_CUA = [
     ('triet-ly', 'Triết lý', 'Nhân Y Đạo', 'nyd-gt.html', '<path d="M24 38c-6-5-8-12 0-24 8 12 6 19 0 24zM24 38C14 39 8 33 7 21c6 1 10 4 12 8M24 38c10 1 16-5 17-17-6 1-10 4-12 8"/>', (198, 190, 294, 232), (232, 350, 242, 62)),
     ('nen-tang', 'Nền tảng', 'chuyên môn', 'nen-tang.html', '<path d="M6 16 24 8l18 8-18 8zM6 25l18 8 18-8M6 33l18 8 18-8"/>', (1040, 192, 294, 232), (1060, 347, 242, 62)),
-    ('cham-soc', 'Chăm sóc và', 'dưỡng sinh', 'cham-soc.html', '<path d="M5 32c6-5 11-4 16 0h7c4 0 4 5 0 5h-8M28 36l12-7c4-2 6 2 3 5L31 43H17l-5-3M25 24c-1-9 5-14 15-14 0 10-5 15-15 14zM25 24l8-8"/>', (108, 412, 316, 236), (146, 576, 260, 62)),
+    ('cham-soc', 'Chăm sóc và', 'dưỡng sinh', 'cham-soc-duong-sinh.html', '<path d="M5 32c6-5 11-4 16 0h7c4 0 4 5 0 5h-8M28 36l12-7c4-2 6 2 3 5L31 43H17l-5-3M25 24c-1-9 5-14 15-14 0 10-5 15-15 14zM25 24l8-8"/>', (108, 412, 316, 236), (146, 576, 260, 62)),
     ('tu-cham-soc', 'Sức khỏe', 'tự thân', 'phap-lanh.html', '<path d="M10 38C8 20 20 8 41 8c0 21-12 33-29 28zM7 42 28 21"/>', (1106, 412, 316, 238), (1128, 575, 258, 62)),
     ('dao-tao', 'Đào tạo và', 'truyền nghề', 'dong-hanh.html#dao-tao', '<path d="M4 19 24 10l20 9-20 9zM13 24v10c6 5 16 5 22 0V24M8 21v14"/>', (108, 645, 312, 264), (147, 827, 248, 74)),
     ('phung-su', 'Nhật ký', 'hành trình', 'cd-nhat-ky.html', '<path d="M24 41 8 25C3 19 6 10 14 9c5 0 8 3 10 6 2-3 5-6 10-6 8 1 11 10 6 16zM16 25l7-7 13 12M20 29l5 5"/>', (1114, 642, 308, 266), (1140, 824, 249, 76)),
@@ -10491,12 +10502,131 @@ def tl_trang(i):
 """
 
 
-CN_THAN = {'nyd-gt.html': nyd_tranh, GM_TEN: phap_danh, 'bat-dau.html': bat_dau, 'phap-lanh/an-toan.html': an_toan, 'index.html': home, 'phap-lanh.html': phap_lanh, 'dong-hanh.html': dong_hanh, 'sk-san-pham.html': sk_san_pham, 'cham-soc.html': cham_soc}
+# ---- Chăm sóc & Dưỡng sinh /cham-soc-duong-sinh/ (Thầy gửi tranh 25/12/2026): cây cầu tre nối hai bờ, bờ trái Thầy Nhơn chăm sóc, bờ phải sản phẩm tự dùng ở nhà.
+# Mỗi ô là một nút mở trang chi tiết riêng cd_trang(). Giá lấy từ GIA_DV và SP_CHON, không viết lại ở đây.
+# Cảnh giữa tách từ tranh Thầy (anh-goc/cham-soc-duong-sinh/tach_hinh.py); hai cổng dùng ảnh thật.
+_cd_gia = {t: (g, tg) for t, g, tg, _ in GIA_DV}
+_cd_sp = {k: g for k, _, _, g in SP_CHON}
+_cd_luu = lambda phan, so: next(n for t, n in phan if t.startswith(so))
+_CD_BAO = luoi_hinh(HD_BAO, 'ntc-lh ntc-lh--6', 56)
+CD_PHAN = [
+    dict(k='cham-soc-toan-than', t='Chăm sóc toàn thân', hinh='toan-than', gia=_cd_gia['Chăm sóc toàn thân'][0], kem=_cd_gia['Chăm sóc toàn thân'][1], loai='Thầy Nhơn chăm sóc trực tiếp',
+         cau='Đả thông kinh lạc bằng đôi tay, thả lỏng từ đầu tới chân.', o_ten='Một buổi gồm gì?', o=BUOI_GOM,
+         buoc=('Buổi chăm sóc diễn ra thế nào', ['Bạn kể, Thầy Nhơn lắng nghe và kiểm tra. Phần này miễn phí.', 'Bạn đồng ý rồi mới bắt đầu, và mới tính phí.', 'Cuối buổi, Thầy Nhơn chỉ bạn vài việc tự làm ở nhà.']),
+         luu='', them=[('Muốn giữ sức lâu dài?', f'<p>Gói 12 buổi toàn thân, mỗi tháng một buổi, <b>{GOI_DK[1]}</b> mỗi buổi. <a href="cham-soc.html#gia-goi">Xem gói 12 buổi</a></p>')]),
+    dict(k='cham-soc-mot-vung', t='Chăm sóc một vùng', hinh='mot-vung', gia=_cd_gia['Chăm sóc một vùng'][0], kem=_cd_gia['Chăm sóc một vùng'][1], loai='Thầy Nhơn chăm sóc trực tiếp',
+         cau='Bạn chọn chỗ mỏi nhất, Thầy Nhơn tập trung vào chỗ ấy.', o_ten='Bạn mỏi ở đâu?', o=[('mot-vung', 'Cổ, vai, gáy', ''), ('dau-lung', 'Lưng, thắt lưng', ''), ('dau-goi', 'Gối, chân', '')],
+         buoc=('Buổi chăm sóc diễn ra thế nào', ['Bạn chỉ chỗ mỏi. Thầy Nhơn hỏi thêm và kiểm tra, miễn phí.', 'Bạn đồng ý rồi mới bắt đầu, và mới tính phí.', 'Cuối buổi, Thầy Nhơn chỉ bạn cách tự xoa, tự giãn ở nhà.']),
+         luu='', them=[]),
+    dict(k='ngam-chan', t='Ngâm chân', hinh='ngam-chan', gia=_cd_gia['Ngâm chân'][0], kem=_cd_gia['Ngâm chân'][1], loai='Thầy Nhơn chăm sóc trực tiếp',
+         cau='Ngâm chân ấm với lá tự nhiên, để đôi chân và cả người được nghỉ.', o_ten='Vì sao nhiều người thích?', o=[('la', 'Lá tự nhiên', ''), ('nuoc-am', 'Nước ấm vừa', ''), ('thu-gian', 'Thả lỏng', '')],
+         buoc=('Dùng riêng hay dùng kèm?', ['Bạn có thể đến chỉ để ngâm chân.', 'Hoặc ngâm chân cùng buổi xoa bóp. Tiền ngâm chân tính riêng.']),
+         luu='Tiểu đường, chân tê, chân có vết thương: xin báo trước. Chân tê khó nhận ra nước quá nóng.', them=[]),
+    dict(k='xong-hoi', t='Xông hơi', hinh='xong-hoi', gia=_cd_gia['Xông hơi'][0], kem=_cd_gia['Xông hơi'][1], loai='Thầy Nhơn chăm sóc trực tiếp',
+         cau='Xông lá tự nhiên, làm ấm người và thư giãn.', o_ten='Khi xông, bạn nhớ', o=[('la', 'Lá tự nhiên', ''), ('nuoc-am', 'Uống nước ấm', ''), ('khan', 'Lau khô, giữ ấm', '')],
+         buoc=('Dùng riêng hay dùng kèm?', ['Bạn có thể đến chỉ để xông hơi.', 'Hoặc xông cùng buổi xoa bóp. Tiền xông tính riêng.', 'Thấy chóng mặt, khó chịu thì báo ngay và dừng lại.']),
+         luu='Đang mang thai, có bệnh tim mạch hoặc huyết áp, đang sốt: xin báo trước, đừng tự xông.', them=[]),
+    dict(k='ruou-xoa-bop', t='Rượu xoa bóp', anh='ruou', gia=_cd_sp['ruou-xoa-bop'], kem='chai xịt 100 ml', loai='Sản phẩm dưỡng sinh', phu='Cốt Lạc Dưỡng Sinh',
+         cau='Xoa ngoài da ở chỗ hay mỏi, sau khi lao động hoặc ngồi lâu.', o_ten='Cần biết', o=[('ban-tay', 'Chỉ dùng ngoài da', ''), ('nuoc-ngot', 'Không uống', '', True), ('dong-ho', '2–3 lần mỗi ngày', 'Theo nhãn')],
+         buoc=('Cách dùng', ['Rửa sạch, lau khô chỗ da cần xoa.', 'Lắc đều chai.', 'Xịt vừa đủ, xoa nhẹ bằng lòng bàn tay.', 'Để khô tự nhiên, rửa tay, đậy kín nắp.']),
+         ky=_cd_luu(CL_PHAN, '5.'), them=[('Đọc bài đầy đủ', _sp_toan([x for x in CL_PHAN if x[0][:2] not in ('4.', '5.')]))]),
+    dict(k='duong-mia-thao-duoc', t='Đường mía thảo dược', anh='duong-mia', gia=_cd_sp['duong-mia'], kem='túi 1 kg', loai='Sản phẩm dưỡng sinh', phu='Nhà Trúc',
+         cau='Làm từ mật mía, gừng, Hà thủ ô, vỏ sò và muối biển thô.', o_ten='Cần biết', o=[('nuoc-am', 'Pha nước nóng', ''), ('da-lanh', 'Cất ngăn mát', ''), ('dong-ho', 'Hạn 6 tháng', '')],
+         buoc=('Cách dùng', ['Cho 2–3 viên vào cốc.', 'Rót nước nóng, khuấy đều.', 'Dùng theo nhãn, không tự tăng lượng.']),
+         ky=_cd_luu(DM_PHAN, '4.'), them=[('Đọc bài đầy đủ', _sp_toan([x for x in DM_PHAN if x[0][:2] not in ('3.', '4.')]))]),
+    dict(k='siro-atiso-do', t='Siro Atiso đỏ', anh='siro', gia=_cd_sp['atiso-do'], kem='hũ 500 g', loai='Sản phẩm dưỡng sinh', phu='Nhà Trúc, làm thủ công',
+         cau='Làm từ hoa Atiso đỏ, đường mía thô và muối thô. Vị chua thanh.', o_ten='Cần biết', o=[('ban-tay', 'Làm thủ công', ''), ('nuoc-am', 'Pha với nước', ''), ('nuoc-ngot', 'Có đường', 'Dùng vừa phải')],
+         buoc=('Cách pha', ['Múc một ít siro vào ly.', 'Thêm nước lọc hoặc nước ấm, khuấy đều.', 'Thích thì thêm lát chanh hoặc lá bạc hà.']),
+         ky=_cd_luu(AT_PHAN, '5.'), them=[('Đọc bài đầy đủ', _sp_toan([x for x in AT_PHAN if x[0][:2] not in ('3.', '5.')]))]),
+    dict(k='sach-duong-sinh', t='Sách dưỡng sinh', anh='', hinh='sach', gia='Hỏi qua Zalo', kem='sách của Thầy Nhơn', loai='Sách', phu='Âm dương Yoga trị liệu ứng dụng',
+         cau='Cuốn sách đầu tay của Thầy Nhơn. Âm dương của Y học cổ truyền gặp Yoga trị liệu.', o_ten='Trong sách nói về', o=[('am-duong', 'Âm dương', 'Y học cổ truyền'), ('gian-co', 'Yoga trị liệu', 'Tập theo sức mình'), ('nha', 'Ứng dụng', 'Trong đời sống')],
+         buoc=None, luu='Sách để học và hiểu cơ thể mình. Đang có bệnh, xin hỏi thầy thuốc trước khi tập theo.', them=[])]
+assert [x['k'] for x in CD_PHAN] == [k for k, _ in CD_TRANG]
+
+
+def _cd_nut(x):
+    """Một ô trên trang Chăm sóc & Dưỡng sinh: hình nhỏ, tên, giá, mũi tên; cả ô bấm được."""
+    h = f'<img src="assets/img/cham-soc-duong-sinh/{x["anh"]}-nho.webp" width="120" height="120" alt="" decoding="async">' if x.get('anh') else hinh(x['hinh'], 60)
+    return f'<li><a class="cd-o" href="cd-{x["k"]}.html"><span class="cd-o__hinh">{h}</span><span class="cd-o__chu"><b>{x["t"].replace("Sách ", "Sách <br class=cd-br>")}</b><em>{x["gia"].replace("Hỏi qua", "Hỏi")}</em></span>{_NT_MUI}</a></li>'
+
+
+CD_GOI_Y = [('dau-lung', 'Đau mỏi, căng cơ', 'Chăm sóc trực tiếp', 'cd-cham-soc-mot-vung.html'), ('thu-gian', 'Cần phục hồi, thư giãn sâu', 'Dịch vụ kết hợp', 'cham-soc.html#gia'),
+            ('nha', 'Muốn chủ động tự chăm sóc', 'Bài tập tại nhà', 'phap-lanh.html'), ('nhom', 'Duy trì sức khỏe lâu dài', 'Gói đồng hành', 'cham-soc.html#gia-goi')]
+cham_soc_duong_sinh = f"""
+<div class="ntc cd">
+<section class="cd-canh" aria-labelledby="cd-ten">
+  <header class="cd-dau"><h1 id="cd-ten">Chăm sóc <br class="cd-br">&amp; Dưỡng sinh</h1><p>Từ đôi tay Thầy, đến sự tự chăm sóc của bạn</p></header>
+  <p class="cd-vong"><span>Hiểu mình <br>Biết chăm sóc <br>Sống tỉnh thức</span></p>
+  <section class="cd-cong cd-cong--trai" aria-labelledby="cd-t"><div class="cd-cong__dau">{_vn_ic('<path d="M24 30c-9-6-11-11-8-15 3-3 7-1 8 2 1-3 5-5 8-2 3 4 1 9-8 15zM4 24l9 9c3 3 5 5 6 9M44 24l-9 9c-3 3-5 5-6 9M4 24v8l9 10M44 24v8l-9 10"/>')}
+    <h2 id="cd-t">Thầy Nhơn chăm sóc trực tiếp</h2><p>Khi bạn cần được hỗ trợ chuyên sâu</p></div>
+    <img class="cd-cong__anh" src="assets/img/cham-soc-duong-sinh/tay-thay.webp" width="760" height="606" alt="Thầy Nhơn đang xoa bóp lưng cho học viên" decoding="async">
+    <ul>{''.join(map(_cd_nut, CD_PHAN[:4]))}</ul>
+    <a class="cd-nut cd-nut--xanh" href="dat-lich.html">Đặt lịch với Thầy Nhơn</a></section>
+  <section class="cd-cong cd-cong--phai" aria-labelledby="cd-p"><div class="cd-cong__dau">{_vn_ic('<path d="M6 24h36c0 9-5 15-11 17H17C11 39 6 33 6 24zM22 24 34 7M27 17c-8 1-13-3-14-10 8-1 13 3 14 10z"/>')}
+    <h2 id="cd-p">Sản phẩm dưỡng sinh tại nhà</h2><p>Bạn chủ động chăm mình mỗi ngày</p></div>
+    <img class="cd-cong__anh" src="assets/img/cham-soc-duong-sinh/san-pham.webp" width="760" height="606" alt="Rượu xoa bóp Cốt Lạc Dưỡng Sinh, đường mía thảo dược và siro Atiso đỏ Nhà Trúc" decoding="async">
+    <ul>{''.join(map(_cd_nut, CD_PHAN[4:]))}</ul>
+    <a class="cd-nut cd-nut--vang" href="sk-san-pham.html">Khám phá sản phẩm</a></section>
+  <a class="cd-cau" href="phap-lanh.html"><span>Học cách <br>Tự chăm sóc {_NT_MUI}</span></a>
+</section>
+<section class="cd-duoi khung">
+  <h2>Gợi ý lựa chọn cho bạn</h2>
+  <ul class="cd-goi">{''.join(f'<li><a href="{h}">{hinh(i, 56)}<b>{t}</b><span>{m}</span></a></li>' for i, t, m, h in CD_GOI_Y)}</ul>
+  <div class="cd-nho"><h2>Xin báo trước, nếu bạn</h2><p>Mang thai, có bệnh tim, huyết áp, tiểu đường, hoặc đang uống thuốc. Khi đó hãy hỏi trước khi đặt lịch và trước khi dùng sản phẩm.</p>
+    <p><a href="cham-soc.html#bao-truoc">Khi nào nên dời lịch</a><a href="phap-lanh/an-toan.html">Khi nào cần đi khám</a></p></div>
+  <p class="cd-ps">Người có hoàn cảnh khó khăn: <b>miễn phí</b>. Quý Tăng Ni: <b>tùy hỷ</b>. <a href="{ZALO}" target="_blank" rel="noopener">Nhắn riêng Thầy Nhơn</a></p>
+  <ul class="cd-bon"><li>An toàn</li><li>Tự nhiên</li><li>Phù hợp thể trạng</li><li>Đồng hành lâu dài</li></ul>
+  <p class="ntc-ghi">Sản phẩm không phải là thuốc. Không thay thế việc thăm khám, chẩn đoán và điều trị y khoa.</p>
+</section>
+</div>
+"""
+
+
+def cd_trang(i):
+    """Trang chi tiết một dịch vụ hoặc sản phẩm: hình, giá, cần biết gì, cách dùng, lưu ý an toàn (luôn hiện), nút đặt lịch hoặc hỏi mua."""
+    x, dv = CD_PHAN[i], i < 4
+    nhom = CD_PHAN[:4] if dv else CD_PHAN[4:]
+    anh = (bia_sach() if x['k'] == 'sach-duong-sinh' else f'<span class="ntc-tr__anh"><img src="assets/img/cham-soc-duong-sinh/{x["anh"]}.webp" width="400" height="400" alt="{x["t"]}" decoding="async"></span>' if x.get('anh')
+           else f'<span class="ntc-tr__anh cd-tr__hinh">{hinh(x["hinh"], 160)}</span>')
+    nut = '<a class="nut" href="dat-lich.html">Đặt lịch chăm sóc</a>' if dv else f'<a class="nut" href="{ZALO}" target="_blank" rel="noopener">Hỏi mua qua Zalo</a>'
+    buoc = f'<article class="ntc-the tl-thu"><h2>{x["buoc"][0]}</h2><ol>{"".join(f"<li><span>{b}</span></li>" for b in x["buoc"][1])}</ol></article>' if x['buoc'] else ''
+    luu = f'<p class="cd-luu">{x["luu"]}</p>' if x.get('luu') else ''
+    if dv:
+        luu += f'<h2 class="cd-h2">Báo trước, nếu bạn</h2>{_CD_BAO}<p class="cd-doi">Đang sốt, có vết thương hở, chỗ sưng nóng đỏ: <a href="cham-soc.html#bao-truoc">dời lịch và đi khám trước</a>.</p>'
+    elif x.get('ky'):
+        luu += f'<article class="ntc-the cd-ky"><h2>Đọc trước khi dùng</h2>{x["ky"]}</article>'
+    return f"""
+<div class="ntc cd-trang">
+<section class="ntc-tr khung">{anh}<div>
+  <p class="ntc-tr__loai">{x['loai']}</p>
+  <h1>{x['t']}</h1>{f'<p class="ntc-tr__en">{x["phu"]}</p>' if x.get('phu') else ''}
+  <p class="cd-gia"><b>{x['gia']}</b><span>{x['kem']}</span></p>
+  <p class="ntc-tr__cau">{x['cau']}</p>
+  <p class="cd-mua">{nut}</p>{'' if dv or not x.get('anh') else '<p class="cd-tra">Chuyển khoản, hoặc nhận hàng rồi trả tiền.</p>'}</div>
+</section>
+<section class="ntc-muc" style="padding-top:0"><div class="khung">
+  <h2 class="cd-h2">{x['o_ten']}</h2>
+  {luoi_hinh(x['o'], f"ntc-lh ntc-lh--{len(x['o'])}", 64)}
+  {buoc}
+  {luu}
+  {''.join(mo_them(a, b) for a, b in x['them'])}
+</div></section>
+<section class="ntc-muc ntc-muc--sang"><div class="khung">
+  <h2>{'Dịch vụ khác' if dv else 'Sản phẩm khác'}</h2>
+  <ul class="cd-khac">{''.join(_cd_nut(y) for y in nhom if y is not x)}</ul>
+  <p class="ntc-nut">{nut}<a class="nut vien" href="cham-soc-duong-sinh.html">Về Chăm sóc &amp; Dưỡng sinh</a></p>
+  <p class="ntc-ghi">{'' if dv else 'Không phải là thuốc. '}Không thay thế việc thăm khám, chẩn đoán và điều trị y khoa. <a href="phap-lanh/an-toan.html">Khi nào cần đi khám?</a></p>
+</div></section>
+</div>
+"""
+
+
+CN_THAN = {'nyd-gt.html': nyd_tranh, GM_TEN: phap_danh, 'bat-dau.html': bat_dau, 'phap-lanh/an-toan.html': an_toan, 'index.html': home, 'phap-lanh.html': phap_lanh, 'dong-hanh.html': dong_hanh, 'sk-san-pham.html': sk_san_pham, 'cham-soc.html': cham_soc, 'cham-soc-duong-sinh.html': cham_soc_duong_sinh}
 # Tiêu đề ≤ 65 ký tự, từ khóa đứng đầu; mô tả ≤ 155 ký tự, nói rõ được gì, ở đâu (Thầy giao chuẩn SEO 23/12/2026).
 _t = lambda x: f'{x} · {TEN_WEB}'
 CN_TIEU_DE = {'index.html': f'{TEN_WEB} | Chăm sóc sức khỏe tự nhiên tỉnh thức',
               'bat-dau.html': _t('Hôm nay bạn cần gì? Bài tập ngắn'), 'nyd-gt.html': _t('Triết lý Nhân Y Đạo'),
-              'nen-tang.html': _t('Nền tảng chuyên môn'),
+              'nen-tang.html': _t('Nền tảng chuyên môn'), 'cham-soc-duong-sinh.html': _t('Chăm sóc & Dưỡng sinh'),
               'phap-lanh.html': _t('5 bài tập dưỡng sinh ngắn tại nhà'),
               'phap-lanh/an-toan.html': _t('Khi nào gọi 115, khi nào cần đi khám'),
               'dong-hanh.html': _t('Lớp đào tạo, workshop sức khỏe'),
@@ -10509,7 +10639,8 @@ CN_TIEU_DE = {'index.html': f'{TEN_WEB} | Chăm sóc sức khỏe tự nhiên t�
               XB_TEN: _t('Học xoa bóp ấn huyệt Quảng Ngãi, Đà Nẵng'), YT_TEN: _t('Khóa học Yoga trị liệu 100 giờ Đà Nẵng'),
               GM_TEN: _t('Ý nghĩa pháp danh Đức Nghiêm Trí'), QRT_TEN: _t('Quyền riêng tư'),
               CC_TEN: _t('Hành trình của Nguyễn Quý Nhơn')}
-CN_MO_TA = {'index.html': 'Thầy Nhơn (Nguyễn Quý Nhơn), Y sĩ Y học cổ truyền tại Quảng Ngãi. Hiểu mình, học cách tự chăm sóc, thực hành dưỡng sinh và sống tỉnh thức mỗi ngày.',
+CN_MO_TA = {'cham-soc-duong-sinh.html': 'Thầy Nhơn chăm sóc trực tiếp tại Quảng Ngãi, sản phẩm dưỡng sinh dùng tại nhà và bài tập tự chăm sóc. Mỗi mục có giá, bấm vào để xem chi tiết.',
+            'index.html': 'Thầy Nhơn (Nguyễn Quý Nhơn), Y sĩ Y học cổ truyền tại Quảng Ngãi. Hiểu mình, học cách tự chăm sóc, thực hành dưỡng sinh và sống tỉnh thức mỗi ngày.',
             'bat-dau.html': 'Mỏi cổ vai gáy, căng thẳng, khó ngủ hay người cứng: chọn điều bạn cần hôm nay, làm một bài tập ngắn miễn phí cùng Thầy Nhơn.',
             'nyd-gt.html': 'Nhân là con người, Y là tri thức, Đạo là lối sống. Ba vòng gặp nhau thành y đức, phụng sự, dưỡng sinh và trí tuệ. Bấm từng phần để đọc.',
             'nen-tang.html': 'Một gốc Y học cổ truyền, bảy nhánh tích hợp: Yoga trị liệu, Diện chẩn, khí công, thiền, Kinesiology, y học tự nhiên, năng lượng. Bấm để xem từng nhánh.',
@@ -10527,7 +10658,7 @@ CN_MO_TA = {'index.html': 'Thầy Nhơn (Nguyễn Quý Nhơn), Y sĩ Y học c�
             GM_TEN: 'Đức là chân thành, Nghiêm là cẩn trọng, Trí là hiểu biết: ba chữ 德嚴智 Nguyễn Quý Nhơn giữ khi học và làm nghề chăm sóc sức khỏe.',
             CC_TEN: 'Từ một kỹ sư đau bệnh nhiều năm đến Y sĩ Y học cổ truyền: bảy chặng đường của Nguyễn Quý Nhơn (Thầy Nhơn), người chăm sóc sức khỏe tự nhiên.'}
 # Ảnh hiện khi chia sẻ link lên Facebook, Zalo: anh-goc/og/tao.js vẽ ra site/assets/img/og/<tên>.jpg (1200×630)
-_og = {'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
+_og = {'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
        XB_TEN: 'hoc-xoa-bop', YT_TEN: 'hoc-yoga', 'dat-lich.html': 'dat-lich', 'hv-dang-ky.html': 'cong-viec',
        **{pe_khoa(b): b['slug'] for b in PE_HIEN if b['id'] in PE_NGAN}}
 ANH_OG.pop(CC_TEN, None)
@@ -10619,6 +10750,13 @@ for _i, _x in enumerate(NYT_PHAN):
     CN_MO_TA[_kh] = f"{_x['t']} trong triết lý Nhân Y Đạo của Thầy Nhơn. {_x['cau']} Làm thử: {_x['thu'][0][0].lower() + _x['thu'][0][1:]}."
     ANH_OG[_kh] = 'og/triet-ly.jpg'
     PAGES.append((_kh, _x['t'], '', tl_trang(_i), ''))
+PAGES.append(('cham-soc-duong-sinh.html', 'Chăm sóc & Dưỡng sinh', '', cham_soc_duong_sinh, ''))
+for _i, _x in enumerate(CD_PHAN):
+    _kh = f"cd-{_x['k']}.html"
+    CN_TIEU_DE[_kh] = _t(f"{_x['t']} tại Quảng Ngãi, {_x['gia']}" if _i < 4 else f"{_x['t']} {_x['gia']}" if _x.get('anh') else 'Sách Âm dương Yoga trị liệu ứng dụng')
+    CN_MO_TA[_kh] = f"{_x['t']}: {_x['gia']}, {_x['kem']}. {_x['cau']} " + ('Tư vấn, kiểm tra miễn phí.' if _i < 4 else 'Xem cách dùng và lưu ý.' if _x.get('anh') else '')
+    ANH_OG[_kh] = 'og/cham-soc-duong-sinh.jpg'
+    PAGES.append((_kh, _x['t'], '', cd_trang(_i), ''))
 PAGES.append(('404.html', 'Không tìm thấy trang · Đức Nghiêm Trí', 'Trang bạn tìm không còn ở địa chỉ này.', lac_duong, ''))
 
 PAGES = [_cn_doi(*p) for p in PAGES if p[0] not in CN_GOP]
