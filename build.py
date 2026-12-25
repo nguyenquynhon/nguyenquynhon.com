@@ -9969,6 +9969,13 @@ DUONG['bat-dau.html'] = 'thuc-hanh/bat-dau/'
 DUONG['nen-tang.html'] = 'nen-tang-chuyen-mon/'
 TEN_DUONG['nen-tang-chuyen-mon/'] = 'Nền tảng chuyên môn'
 CHA_RIENG['nen-tang-chuyen-mon/'] = ''
+# Gốc và bảy nhánh của Nền tảng chuyên môn: mỗi mục một trang /nen-tang-chuyen-mon/<slug>/ (nội dung ở NT_NHANH)
+NT_TRANG = [('y-hoc-co-truyen', 'Y học cổ truyền'), ('yoga-ayurveda', 'Yoga trị liệu & Ayurveda'), ('dong-ung-dien-chan', 'Đồng ứng & Diện chẩn'), ('khi-cong', 'Khí công dưỡng sinh'),
+            ('thien-hoi-tho', 'Thiền & Hơi thở'), ('kinesiology', 'Kinesiology'), ('y-hoc-tu-nhien', 'Y học tự nhiên'), ('nang-luong-tam-linh', 'Năng lượng & Tâm linh')]
+for _k, _v in NT_TRANG:
+    DUONG[f'nt-{_k}.html'], TEN_DUONG[f'nen-tang-chuyen-mon/{_k}/'] = f'nen-tang-chuyen-mon/{_k}/', _v
+    CHA_RIENG[f'nen-tang-chuyen-mon/{_k}/'] = 'nen-tang-chuyen-mon/'
+    CN_GIU.add(f'nt-{_k}.html')
 TEN_DUONG.update({'thuc-hanh/bat-dau/': 'Bắt đầu', 'nhan-y-dao/triet-ly-nhan-y-dao/': 'Triết lý Nhân Y Đạo'})
 CHA_RIENG['thuc-hanh/bat-dau/'] = 'thuc-hanh/'
 CHA_RIENG['nhan-y-dao/triet-ly-nhan-y-dao/'] = ''
@@ -10225,106 +10232,147 @@ an_toan = f'''{chuong_dau('·', 'Thực hành', 'Khi nào cần đi khám?', '',
   <p class="gia__dan lh-nhac">Tập ở nhà không thay thế chẩn đoán và điều trị y khoa.<br><a class="nt-lien" href="https://zalo.me/0915472315" target="_blank" rel="noopener">Còn băn khoăn, nhắn tôi qua Zalo</a></p>
 </div></section>'''.replace('src="assets/', 'src="../assets/')
 
-# ---- Nền tảng chuyên môn: cổng thứ hai của trang chủ (Thầy giao 25/12/2026, mục "Cánh cửa 02" trong đặc tả) ----
-# Ba nhãn phân biệt mức tin cậy (NT_NHAN); mỗi phương pháp một thẻ bấm mở (NT_PP). Câu "Nghiên cứu cho thấy" đối chiếu các trang ở NT_NGUON, xem 25/12/2026.
-# Đổi câu nghiên cứu thì đọc lại nguồn trước. Không đưa châm cứu vào đây; không ghi đơn vị cấp chứng nhận các khóa Thầy Nhơn dạy.
+# ---- Nền tảng chuyên môn: cổng thứ hai của trang chủ. Sơ đồ cây "Một gốc · Bảy nhánh" theo hình Thầy gửi 25/12/2026 ----
+# nen_tang = trang tổng thể (mỗi ô là liên kết); mỗi gốc, nhánh một trang riêng, dữ liệu ở NT_NHANH, địa chỉ ở NT_TRANG.
+# Câu "Nghiên cứu cho thấy" đối chiếu các trang ở NT_NGUON, xem 25/12/2026: đổi câu thì đọc lại nguồn trước. Không đưa châm cứu vào đây; không ghi đơn vị cấp chứng nhận các khóa Thầy Nhơn dạy.
 NT_NHAN = {'nc': ('Có nghiên cứu ủng hộ', 'Khoa học đã thử và thấy có ích ở một số việc.'),
            'tt': ('Truyền thống', 'Kinh nghiệm nhiều đời. Nghiên cứu còn ít hoặc chưa rõ.'),
            'bt': ('Thực hành bổ trợ', 'Dùng thêm cho nhẹ người. Không phải cách chữa bệnh.')}
-NT_PP = [  # (id, hình, tên, một dòng, nhãn, Thầy Nhơn dùng thế nào, nghiên cứu, lưu ý, đã học) — hai mục đầu là gốc
-    ('y-hoc-co-truyen', 'kinh-lac', 'Y học cổ truyền', 'Xoa bóp, bấm huyệt, đả thông kinh lạc', 'tt',
-     'Xem người theo âm dương, tạng phủ, kinh lạc. Chăm sóc bằng đôi tay, ngâm chân, xông hơi.',
-     'Xoa bóp có thể làm dịu đau lưng, đau cổ trong thời gian ngắn. Bằng chứng còn yếu. Âm dương, kinh lạc là tri thức truyền thống.',
-     'Mang thai, loãng xương, uống thuốc chống đông: báo trước.',
-     f'Tốt nghiệp Trung cấp Y sĩ Y học cổ truyền, 2024. Giấy phép hành nghề {GPHN}.'),
-    ('yoga-tri-lieu', 'gian-co', 'Yoga trị liệu', 'Bài tập chỉnh theo sức từng người', 'nc',
-     'Chọn động tác nhẹ cho cổ, vai, lưng, khớp. Chỉ kỹ để bạn tự tập ở nhà.',
-     'Có thể giảm đau cổ, bớt căng thẳng. Với đau lưng, mức giúp gần như các cách tập vận động khác.',
-     'Trên 65 tuổi, huyết áp cao, tăng nhãn áp, đau gối: tập bản nhẹ, hỏi bác sĩ trước.',
-     'Giáo viên Yoga, Học viện Yoga Việt Nam, 2020. Tập huấn Liên đoàn Yoga Việt Nam, 2022.'),
-    ('thien-hoi-tho', 'tho-bung', 'Thiền và hơi thở', 'Thở chậm, ngồi yên, nghe cơ thể', 'nc',
-     'Hướng dẫn thở bụng, thở chậm và ngồi yên vài phút mỗi ngày.',
-     'Có thể giúp bớt căng thẳng, ngủ ngon hơn. Thở chậm có thể hạ nhẹ huyết áp. Nhiều nghiên cứu còn nhỏ.',
-     'Thấy bồn chồn, chóng mặt thì dừng. Không tự bỏ thuốc huyết áp.', ''),
-    ('khi-cong', 'vung-tay', 'Khí công dưỡng sinh', 'Động tác chậm, đi cùng hơi thở', 'tt',
-     'Động tác chậm và nhẹ, hợp với người lớn tuổi, người ít vận động.',
-     'Giúp giữ thăng bằng, phòng té ngã. Với đau lưng, đau cổ, kết quả chưa thống nhất.',
-     'Đang mang thai: hỏi bác sĩ trước.', ''),
-    ('ayurveda', 'la', 'Ayurveda', 'Y học cổ truyền Ấn Độ', 'tt',
-     'Tham khảo cách ăn uống, nếp sống theo thể trạng, chăm sóc cơ thể.',
-     'Còn ít nghiên cứu tốt, chưa đủ để nói chắc.',
-     'Một số thuốc Ayurveda có chì, thủy ngân. Không tự mua uống.',
-     'Chứng nhận Ayurveda, học trực tuyến, 2026.'),
-    ('naturopathy', 'com', 'Y học tự nhiên', 'Naturopathy: ăn, ngủ, vận động', 'bt',
-     'Cùng bạn xem lại bữa ăn, giấc ngủ, vận động và nghỉ ngơi.',
-     'Kết quả mỗi bệnh một khác, phần lớn chưa chắc chắn.',
-     'Không dùng thay thuốc bác sĩ đã kê.',
-     'Chứng nhận Naturopathy, học trực tuyến, 2025.'),
-    ('kinesiology', 'di-bo', 'Quan sát vận động', 'Kinesiology: dáng đi, thế đứng', 'bt',
-     'Nhìn dáng đi, thế đứng, tầm vận động của khớp để chọn bài tập hợp với bạn.',
-     'Cách thử lực cơ của Kinesiology chưa có đủ bằng chứng.',
-     'Không dùng để tìm bệnh hay chẩn đoán.',
-     'Chứng nhận Kinesiology, học trực tuyến, 2025.'),
-    ('reiki', 'ban-tay', 'Reiki', 'Góc nhìn văn hóa · tâm linh', 'bt',
-     'Đặt tay nhẹ, giữ yên lặng để bạn thư giãn.',
-     'Chưa có bằng chứng rõ là chữa được bệnh nào.',
-     'Hỗ trợ thư giãn, không thay thế điều trị.',
-     'Chứng chỉ Reiki, 2024.')]
-NT_NGUON = [('Yoga', 'https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety'), ('Xoa bóp', 'https://www.nccih.nih.gov/health/massage-therapy-what-you-need-to-know'),
-            ('Thiền', 'https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety'), ('Thở chậm, thư giãn', 'https://www.nccih.nih.gov/health/relaxation-techniques-what-you-need-to-know'),
-            ('Khí công', 'https://www.nccih.nih.gov/health/qigong-what-you-need-to-know'), ('Ayurveda', 'https://www.nccih.nih.gov/health/ayurvedic-medicine-in-depth'),
-            ('Reiki', 'https://www.nccih.nih.gov/health/reiki'),
-            ('Naturopathy, Kinesiology', 'https://www.health.gov.au/sites/default/files/2025-03/natural-therapies-review-2024-report-and-recommendations.pdf')]
+_NCCIH = 'https://www.nccih.nih.gov/health/'
+_UC = ('Bộ Y tế Úc: tổng quan liệu pháp tự nhiên 2024', 'https://www.health.gov.au/sites/default/files/2025-03/natural-therapies-review-2024-report-and-recommendations.pdf')
+NT_NGUON = {'xoa-bop': ('NCCIH: Xoa bóp', _NCCIH + 'massage-therapy-what-you-need-to-know'), 'yoga': ('NCCIH: Yoga', _NCCIH + 'yoga-effectiveness-and-safety'),
+            'ayurveda': ('NCCIH: Ayurveda', _NCCIH + 'ayurvedic-medicine-in-depth'), 'phan-xa': ('NCCIH: Bấm điểm phản chiếu', _NCCIH + 'reflexology'),
+            'khi-cong': ('NCCIH: Khí công', _NCCIH + 'qigong-what-you-need-to-know'), 'thien': ('NCCIH: Thiền', _NCCIH + 'meditation-and-mindfulness-effectiveness-and-safety'),
+            'tho': ('NCCIH: Thở chậm, thư giãn', _NCCIH + 'relaxation-techniques-what-you-need-to-know'), 'reiki': ('NCCIH: Reiki', _NCCIH + 'reiki'), 'uc': _UC}
+_NT_SEN = '<path d="M24 38c-6-5-8-12 0-24 8 12 6 19 0 24zM24 38C14 39 8 33 7 21c6 1 10 4 12 8M24 38c10 1 16-5 17-17-6 1-10 4-12 8"/>'
+_NT_NGUOI = '<circle cx="24" cy="10" r="5"/><path d="M24 17c-6 0-8 3-9 8l-4 9M24 17c6 0 8 3 9 8l4 9M17 24v9M31 24v9M10 40c3-5 9-6 14-3 5-3 11-2 14 3-5 3-10 2-14-1-4 3-9 4-14 1z"/>'
+# khóa (= slug, tên ảnh), tên 2 dòng, tiếng Anh, dòng phụ (chỉ máy tính), biểu tượng, một câu, [ô hình], [(tên phần, nhãn, dùng, nghiên cứu, cần nhớ, đã học)], nguồn, (nút, link)
+NT_NHANH = [
+    dict(k='y-hoc-co-truyen', t=('Y học cổ truyền', ''), en='Traditional Medicine', phu='Âm dương · Ngũ hành <br>Tạng phủ · Kinh lạc · Huyệt vị', ic='', cau='Gốc của mọi cách chăm sóc Thầy Nhơn dùng.',
+         o=[('am-duong', 'Âm dương', 'Nóng lạnh, động tĩnh'), ('la', 'Ngũ hành', 'Năm mặt nương nhau'), ('bung', 'Tạng phủ', 'Bên trong cơ thể'), ('kinh-lac', 'Kinh lạc', 'Đường khí huyết đi'),
+            ('bam-huyet', 'Huyệt vị', 'Điểm để xoa, ấn'), ('xoa-bop', 'Chăm bằng tay', 'Xoa bóp, bấm huyệt')],
+         phan=[('', 'tt', 'Xem người theo âm dương, tạng phủ, kinh lạc. Chăm sóc bằng đôi tay, ngâm chân, xông hơi.',
+                'Xoa bóp có thể làm dịu đau lưng, đau cổ trong thời gian ngắn. Bằng chứng còn yếu. Âm dương, kinh lạc là tri thức truyền thống.',
+                'Mang thai, loãng xương, uống thuốc chống đông: báo trước.', f'Tốt nghiệp Trung cấp Y sĩ Y học cổ truyền, 2024. Giấy phép hành nghề {GPHN}.')],
+         nguon=['xoa-bop'], nut=('Xem cách chăm sóc', 'cham-soc.html')),
+    dict(k='yoga-ayurveda', t=('Yoga trị liệu', '& Ayurveda'), en='Yoga Therapy & Ayurveda', phu='Y học truyền thống Ấn Độ', ic=_NT_SEN, cau='Tập nhẹ theo sức mình, sống theo thể trạng.',
+         o=[('gian-co', 'Giãn cổ, vai', ''), ('cot-song', 'Mềm lưng', ''), ('tho-bung', 'Thở cùng động tác', ''), ('com', 'Ăn theo thể trạng', '')],
+         phan=[('Yoga trị liệu', 'nc', 'Chọn động tác nhẹ cho cổ, vai, lưng, khớp. Chỉ kỹ để bạn tự tập ở nhà.',
+                'Có thể giảm đau cổ, bớt căng thẳng. Với đau lưng, mức giúp gần như các cách tập vận động khác.',
+                'Trên 65 tuổi, huyết áp cao, tăng nhãn áp, đau gối: tập bản nhẹ, hỏi bác sĩ trước.', 'Giáo viên Yoga, Học viện Yoga Việt Nam, 2020. Tập huấn Liên đoàn Yoga Việt Nam, 2022.'),
+               ('Ayurveda', 'tt', 'Tham khảo cách ăn uống, nếp sống theo thể trạng, chăm sóc cơ thể.', 'Còn ít nghiên cứu tốt, chưa đủ để nói chắc.',
+                'Một số thuốc Ayurveda có chì, thủy ngân. Không tự mua uống.', 'Chứng nhận Ayurveda, học trực tuyến, 2026.')],
+         nguon=['yoga', 'ayurveda'], nut=('Tập thử: giãn vai gáy', CN_BAI[1])),
+    dict(k='dong-ung-dien-chan', t=('Đồng ứng', '& Diện chẩn'), en='Reflex Therapy & Facial Reflexology', phu='', ic='<path d="M6 30c5-8 9-13 15-14 5-1 9 0 13 2 4 1 8 0 9 3 0 3-4 4-8 4H25M35 25c3 1 3 4 0 5-4 2-9 3-13 3-5 0-8 3-11 7"/>',
+         cau='Ấn nhẹ một điểm, chăm sóc vùng tương ứng.',
+         o=[('bam-huyet', 'Đồng ứng', 'Ấn điểm liên quan'), ('dien-chan', 'Diện chẩn', 'Ấn điểm trên mặt')],
+         phan=[('', 'bt', 'Dùng thêm trong buổi xoa bóp, bấm huyệt. Theo kinh nghiệm thực hành của Thầy Nhơn, nhiều người được chăm sóc thấy dễ chịu hơn.',
+                'Nghiên cứu về cách bấm điểm phản chiếu còn ít. Chưa chứng minh được là chữa lành vùng tương ứng.',
+                'Không dùng để chẩn đoán bệnh. Không ấn vào mắt, cổ trước, chỗ da viêm hay có vết thương.', 'Thầy Nhơn tự học, tự nghiên cứu và thực hành.')],
+         nguon=['phan-xa', 'uc'], nut=('Xem một buổi chăm sóc', 'cham-soc.html#mot-buoi')),
+    dict(k='khi-cong', t=('Khí công', 'Dưỡng sinh'), en='Qigong & Health Cultivation', phu='', ic='<path d="M40 24a16 16 0 1 1-9-14M31 10c-9-1-14 6-12 12 2 5 9 5 11 1M12 18c-3 9 3 17 11 17 7 0 12-5 12-11"/>', cau='Động tác chậm, đi cùng hơi thở.',
+         o=[('vung-tay', 'Tay chân chậm', ''), ('tho-bung', 'Thở đều', ''), ('chan', 'Đứng vững', '')],
+         phan=[('', 'tt', 'Động tác chậm và nhẹ, hợp với người lớn tuổi, người ít vận động.', 'Giúp giữ thăng bằng, phòng té ngã. Với đau lưng, đau cổ, kết quả chưa thống nhất.', 'Đang mang thai: hỏi bác sĩ trước.', '')],
+         nguon=['khi-cong'], nut=('Tập thử: đánh thức khớp', CN_BAI[2])),
+    dict(k='thien-hoi-tho', t=('Thiền', '& Hơi thở'), en='Meditation & Breathwork', phu='', ic=_NT_SEN, cau='Thở chậm, ngồi yên, nghe cơ thể.',
+         o=[('thien', 'Ngồi yên', ''), ('tho-bung', 'Thở bụng', ''), ('chuong-xoay', 'Thiền Chuông', '')],
+         phan=[('', 'nc', 'Hướng dẫn thở bụng, thở chậm và ngồi yên vài phút mỗi ngày.', 'Có thể giúp bớt căng thẳng, ngủ ngon hơn. Thở chậm có thể hạ nhẹ huyết áp. Nhiều nghiên cứu còn nhỏ.',
+                'Thấy bồn chồn, chóng mặt thì dừng. Không tự bỏ thuốc huyết áp.', '')],
+         nguon=['thien', 'tho'], nut=('Tập thử: thở bụng', CN_BAI[0])),
+    dict(k='kinesiology', t=('Kinesiology', ''), en='Touch for Health (TFH)', phu='Động học ứng dụng', ic='<circle cx="24" cy="10" r="5"/><circle cx="10" cy="36" r="5"/><circle cx="38" cy="36" r="5"/><path d="M18 12c-5 4-8 9-9 18M30 12c5 4 8 9 9 18M16 38c5 3 11 3 16 0"/>',
+         cau='Nhìn dáng đi, thế đứng để chọn bài tập.',
+         o=[('di-bo', 'Dáng đi', ''), ('cot-song', 'Thế đứng', ''), ('xoay-vai', 'Tầm vận động', '')],
+         phan=[('', 'bt', 'Nhìn dáng đi, thế đứng, tầm vận động của khớp để chọn bài tập hợp với bạn.', 'Cách thử lực cơ mới có một nghiên cứu nhỏ, chưa đủ để nói chắc.', 'Không dùng để tìm bệnh hay chẩn đoán.', 'Chứng nhận Kinesiology, học trực tuyến, 2025.')],
+         nguon=['uc'], nut=('Đặt lịch gặp', 'dat-lich.html')),
+    dict(k='y-hoc-tu-nhien', t=('Y học', 'tự nhiên'), en='Naturopathy', phu='', ic='<path d="M9 40C7 20 19 8 41 8c0 21-12 33-29 27M8 42 28 21M20 29v-8M26 23h8"/>', cau='Ăn, ngủ, vận động và nghỉ ngơi hợp lý.',
+         o=[('com', 'Bữa ăn', ''), ('ngu', 'Giấc ngủ', ''), ('di-bo', 'Vận động', ''), ('ca-phe', 'Nghỉ ngơi', '')],
+         phan=[('', 'bt', 'Cùng bạn xem lại bữa ăn, giấc ngủ, vận động và nghỉ ngơi.', 'Kết quả mỗi bệnh một khác, phần lớn chưa chắc chắn.', 'Không dùng thay thuốc bác sĩ đã kê.', 'Chứng nhận Naturopathy, học trực tuyến, 2025.')],
+         nguon=['uc'], nut=('Tập thử: trước giờ ngủ', CN_BAI[4])),
+    dict(k='nang-luong-tam-linh', t=('Năng lượng', '& Tâm linh'), en='Energy Healing & Inner Peace', phu='', ic=_NT_NGUOI, cau='Giữ yên lặng để thân tâm lắng lại.',
+         o=[('ban-tay', 'Reiki', 'Đặt tay nhẹ'), ('chap-tay', 'Tĩnh tâm', 'Ngồi yên, biết ơn')],
+         phan=[('Góc nhìn văn hóa · tâm linh', 'bt', 'Đặt tay nhẹ, giữ yên lặng để bạn thư giãn.', 'Reiki chưa có bằng chứng rõ là chữa được bệnh nào.', 'Hỗ trợ thư giãn, không thay thế điều trị.', 'Chứng chỉ Reiki, 2024.')],
+         nguon=['reiki'], nut=('Đặt lịch gặp', 'dat-lich.html'))]
 NT_HO_SO = [('gphn', 'Giấy phép hành nghề', f'Y học cổ truyền · {GPHN}', 'cn-01'), ('tac-dong-cot-song', 'Tác động cột sống', 'Y Dược Tuệ Tĩnh Hà Nội · 2022', 'cn-02'),
             ('yoga-hoc-vien', 'Giáo viên Yoga', 'Học viện Yoga Việt Nam · 2020', 'cn-03')]
-NT_GIU = [('noi-chuyen', 'Nghe trước, làm sau', ''), ('khien', 'Không hứa chữa khỏi', ''), ('chia-khoa', 'Chỉ bạn tự làm được', ''), ('benh-vien', 'Cần bác sĩ, nói rõ ngay', '')]
+NT_GIU = [('noi-chuyen', 'Nghe trước, làm sau', ''), ('khien', 'Không hứa chữa khỏi', ''), ('chia-khoa', 'Hướng dẫn bạn tự làm', ''), ('benh-vien', 'Cần bác sĩ, nói rõ ngay', '')]
+assert [x['k'] for x in NT_NHANH] == [k for k, _ in NT_TRANG]
+_nt_ten = lambda x: ' '.join(t for t in x['t'] if t)
+_NT_MUI = '<i class="ntc-mui" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></i>'
 
 
-def _nt_the(x):
-    k, h, ten, dong, nhan, dung, nc, luu, hoc = x
-    muc = [('Thầy Nhơn dùng thế nào', dung), ('Nghiên cứu cho thấy', nc), ('Cần nhớ', luu), ('Đã học', hoc)]
-    return (f'<details class="ntc-the ntc-the--{nhan}" id="{k}"><summary>{hinh(h, 72)}<span><b>{ten}</b><small>{dong}</small><em>{NT_NHAN[nhan][0]}</em></span></summary>'
-            '<dl>' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in muc if b) + '</dl></details>')
+def _nt_anh(x, tai='lazy'):
+    from PIL import Image
+    w, h = Image.open(SITE / f"assets/img/nen-tang/{x['k']}.webp").size
+    return f'<img src="assets/img/nen-tang/{x["k"]}.webp" width="{w}" height="{h}" alt="" loading="{tai}" decoding="async">'
 
 
-nen_tang = f'''
-<div class="ntc">
-<section class="ntc-dau" aria-labelledby="ntc-ten">
-  <picture><source media="(min-width:900px)" srcset="assets/img/bia/nen-tang-1200.webp" width="1200" height="600"><img src="assets/img/bia/nen-tang-dt.webp" width="630" height="520" alt="Sách cổ, đồ hình kinh lạc và hoa sen trên bàn đá lúc bình minh" fetchpriority="high" decoding="async"></picture>
-  <div class="khung"><div class="ntc-dau__chu">
-    <h1 id="ntc-ten">Nền tảng chuyên môn</h1>
-    <p class="ntc-dau__goc">Y học cổ truyền và Yoga trị liệu làm gốc, tích hợp các phương pháp chăm sóc tự nhiên.</p>
-    <p class="ntc-dau__gp">{hinh('the-ten', 40)}<span>Thầy Nhơn là Y sĩ Y học cổ truyền.<br>Giấy phép hành nghề <b>{GPHN}</b></span></p>
-  </div></div>
-</section>
-<section class="ntc-muc" aria-labelledby="ntc-goc"><div class="khung">
-  <h2 id="ntc-goc">Hai gốc chính</h2>
-  <p class="ntc-dan">Bấm vào từng ô để xem kỹ hơn.</p>
-  <div class="ntc-luoi">{''.join(map(_nt_the, NT_PP[:2]))}</div>
-</div></section>
-<section class="ntc-muc" id="tich-hop" aria-labelledby="ntc-them"><div class="khung">
-  <h2 id="ntc-them">Các cách chăm sóc đi cùng</h2>
-  <div class="ntc-luoi">{''.join(map(_nt_the, NT_PP[2:]))}</div>
-</div></section>
-<section class="ntc-muc ntc-muc--sang" id="muc-tin-cay" aria-labelledby="ntc-tin"><div class="khung">
-  <h2 id="ntc-tin">Ba nhãn này nghĩa là gì?</h2>
-  <p class="ntc-dan">Không phải cách nào cũng có hiệu quả như nhau.</p>
-  <dl class="ntc-nhan">{''.join(f'<div class="ntc-the--{k}"><dt><em>{t}</em></dt><dd>{m}<b>{", ".join(x[2] for x in NT_PP if x[4] == k)}</b></dd></div>' for k, (t, m) in NT_NHAN.items())}</dl>
-  {mo_them('Nguồn tham khảo', '<p>Trung tâm Quốc gia về Sức khỏe Bổ sung và Tích hợp Hoa Kỳ (NCCIH) và Bộ Y tế Úc, xem ngày 25/12/2026. Tài liệu tiếng Anh.</p><ul class="ds">' + ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for t, u in NT_NGUON) + '</ul>', 'nguon')}
-</div></section>
-<section class="ntc-muc" id="ho-so" aria-labelledby="ntc-hs"><div class="khung">
-  <h2 id="ntc-hs">Hồ sơ chuyên môn</h2>
+def _nt_o(x):
+    d1, d2 = x['t']
+    return (f'<li class="ntc-o ntc-o--{x["k"]}"><a href="nt-{x["k"]}.html"><span class="ntc-o__anh">{_nt_anh(x, "eager")}</span><span class="ntc-o__chu">{_vn_ic(x["ic"])}<b>{d1}{f" <br>{d2}" if d2 else ""}</b>'
+            f'<em lang="en">{x["en"]}</em>{f"<small>{x["phu"]}</small>" if x["phu"] else ""}</span>{_NT_MUI}</a></li>')
+
+
+_g = NT_NHANH[0]
+_nt_day = lambda lop, vb, d: f'<svg class="ntc-day {lop}" viewBox="{vb}" preserveAspectRatio="none" aria-hidden="true"><path d="{d}"/></svg>'
+nen_tang = f"""
+<div class="ntc ntc--cay"><i class="ntc-la" aria-hidden="true"></i>
+<section class="khung" aria-labelledby="ntc-ten">
+  <h1 id="ntc-ten">Nền tảng chuyên môn</h1>
+  <p class="ntc-phu"><span>Một gốc <i>·</i> Bảy nhánh tích hợp</span></p>
+  <nav class="ntc-cay" aria-label="Một gốc, bảy nhánh">
+    <a class="ntc-goc" href="nt-{_g['k']}.html">{_nt_anh(_g, 'eager')}<span><i>Nền tảng cốt lõi</i><b>{_g['t'][0]}</b><em lang="en">{_g['en']}</em><small>{_g['phu']}</small></span>{_NT_MUI}</a>
+    {_nt_day('ntc-day--tren', '0 0 400 40', 'M200 0V40M200 0C200 26 160 16 125 18C98 19 98 28 98 40M200 0C200 26 240 16 275 18C302 19 302 28 302 40')}
+    {_nt_day('ntc-day--trai', '0 0 64 300', 'M64 100C30 100 36 50 0 50M64 100C30 100 36 150 0 150M64 100C24 100 44 250 0 250')}
+    {_nt_day('ntc-day--phai', '0 0 64 300', 'M0 100C34 100 28 50 64 50M0 100C34 100 28 150 64 150M0 100C40 100 20 250 64 250')}
+    <ul>{''.join(map(_nt_o, NT_NHANH[1:]))}</ul>
+  </nav>
+  <p class="ntc-cham">{_vn_ic('<path d="M18 26V10a4 4 0 0 1 8 0v12l10 3c3 1 4 3 4 6l-2 11H20L10 31c-2-3 2-6 5-4zM11 13a11 11 0 0 1 22 0"/>')}Chạm vào lĩnh vực bạn muốn tìm hiểu</p>
+  <p class="ntc-cau">Hiểu mình <i>·</i> Biết chăm sóc <i>·</i> Sống tỉnh thức</p>
+  <p class="ntc-ghi"><a href="chung-nhan.html">Giấy phép hành nghề {GPHN}</a><br>Không thay thế việc thăm khám, chẩn đoán và điều trị y khoa.</p>
+</section></div>
+"""
+
+
+def nt_trang(i):
+    """Trang riêng của gốc hoặc một nhánh."""
+    x, n = NT_NHANH[i], len(NT_NHANH)
+    phan = ''
+    for ten, nhan, dung, nc, luu, hoc in x['phan']:
+        muc = [('Thầy Nhơn dùng thế nào', dung), ('Nghiên cứu cho thấy', nc), ('Cần nhớ', luu), ('Đã học', hoc)]
+        phan += (f'<article class="ntc-the ntc-the--{nhan}"><header>{f"<h2>{ten}</h2>" if ten else ""}<em>{NT_NHAN[nhan][0]}</em></header>'
+                 '<dl>' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in muc if b) + '</dl></article>')
+    nhan = '<p>Không phải cách nào cũng có hiệu quả như nhau. Thầy Nhơn ghi rõ để bạn biết mà chọn.</p>' + ''.join(f'<p class="ntc-the--{k}"><em>{t}</em><br>{m}</p>' for k, (t, m) in NT_NHAN.items())
+    nguon = '<p>Xem ngày 25/12/2026, tài liệu tiếng Anh. NCCIH là cơ quan y tế Hoa Kỳ về chăm sóc bổ trợ.</p><ul class="ds">' + ''.join(f'<li><a href="{NT_NGUON[k][1]}" target="_blank" rel="noopener">{NT_NGUON[k][0]}</a></li>' for k in x['nguon']) + '</ul>'
+    ho_so = '' if i else f"""
+<section class="ntc-muc ntc-muc--sang" id="ho-so"><div class="khung">
+  <h2>Hồ sơ chuyên môn</h2>
   <ul class="ntc-hs">{''.join(f'<li><a href="chung-nhan.html#{neo}"><img src="assets/img/chung-nhan/{k}-640.webp" width="{_kich_cn(k)[0]}" height="{_kich_cn(k)[1]}" alt="" loading="lazy" decoding="async"><span><b>{t}</b><small>{m}</small></span></a></li>' for k, t, m, neo in NT_HO_SO)}</ul>
-  <p class="ntc-giua"><a class="nut vien" href="chung-nhan.html">Xem tất cả giấy tờ</a></p>
-</div></section>
-<section class="ntc-muc ntc-muc--sang" aria-labelledby="ntc-giu"><div class="khung">
-  <h2 id="ntc-giu">Điều Thầy Nhơn luôn giữ</h2>
+  <h2 style="margin-top:44px">Điều Thầy Nhơn luôn giữ</h2>
   {luoi_hinh(NT_GIU, 'lh--bon', 64)}
-  <p class="ntc-giua ntc-nut"><a class="nut" href="cham-soc.html">Xem cách chăm sóc</a><a class="nut vien" href="dat-lich.html">Đặt lịch gặp</a></p>
-  <p class="ntc-ghi">Các cách trên không thay thế việc thăm khám, chẩn đoán và điều trị y khoa. <a href="phap-lanh/an-toan.html">Khi nào cần đi khám?</a></p>
+</div></section>"""
+    ke = NT_NHANH[(i + 1) % n]
+    return f"""
+<div class="ntc">
+<section class="ntc-tr khung"><span class="ntc-tr__anh ntc-tr__anh--{x['k']}">{_nt_anh(x, 'eager')}</span><div>
+  <p class="ntc-tr__loai">{'Nền tảng cốt lõi' if not i else f'Nhánh {i} trong {n - 1}'}</p>
+  <h1>{_nt_ten(x)}</h1>
+  <p class="ntc-tr__en" lang="en">{x['en']}</p>
+  <p class="ntc-tr__cau">{x['cau']}</p></div>
+</section>
+<section class="ntc-muc" style="padding-top:0"><div class="khung">
+  {luoi_hinh(x['o'], f"ntc-lh ntc-lh--{len(x['o'])}", 64)}
+  <div class="ntc-luoi ntc-luoi--{len(x['phan'])}">{phan}</div>
+  {mo_them('Nhãn này nghĩa là gì?', nhan)}
+  {mo_them('Nguồn tham khảo', nguon)}
+</div></section>{ho_so}
+<section class="ntc-muc{'' if not i else ' ntc-muc--sang'}"><div class="khung">
+  <p class="ntc-nut"><a class="nut" href="{x['nut'][1]}">{x['nut'][0]}</a><a class="nut vien" href="nen-tang.html">Về sơ đồ cây</a></p>
+  <a class="ntc-ke" href="nt-{ke['k']}.html"><small>Xem tiếp</small><b>{_nt_ten(ke)}</b>{_NT_MUI}</a>
+  <p class="ntc-ghi">Không thay thế việc thăm khám, chẩn đoán và điều trị y khoa. <a href="phap-lanh/an-toan.html">Khi nào cần đi khám?</a></p>
 </div></section>
 </div>
-'''
+"""
+
 
 CN_THAN = {GM_TEN: phap_danh, 'bat-dau.html': bat_dau, 'phap-lanh/an-toan.html': an_toan, 'index.html': home, 'phap-lanh.html': phap_lanh, 'dong-hanh.html': dong_hanh, 'sk-san-pham.html': sk_san_pham, 'cham-soc.html': cham_soc}
 # Tiêu đề ≤ 65 ký tự, từ khóa đứng đầu; mô tả ≤ 155 ký tự, nói rõ được gì, ở đâu (Thầy giao chuẩn SEO 23/12/2026).
@@ -10347,7 +10395,7 @@ CN_TIEU_DE = {'index.html': f'{TEN_WEB} | Chăm sóc sức khỏe tự nhiên t�
 CN_MO_TA = {'index.html': 'Thầy Nhơn (Nguyễn Quý Nhơn), Y sĩ Y học cổ truyền tại Quảng Ngãi. Hiểu mình, học cách tự chăm sóc, thực hành dưỡng sinh và sống tỉnh thức mỗi ngày.',
             'bat-dau.html': 'Mỏi cổ vai gáy, căng thẳng, khó ngủ hay người cứng: chọn điều bạn cần hôm nay, làm một bài tập ngắn miễn phí cùng Thầy Nhơn.',
             'nyd-gt.html': 'Nhân Y Đạo của Thầy Nhơn: lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành trong chăm sóc sức khỏe tự nhiên.',
-            'nen-tang.html': 'Y học cổ truyền và Yoga trị liệu làm gốc. Tám cách chăm sóc của Thầy Nhơn, cách nào có nghiên cứu, cách nào là truyền thống, cách nào bổ trợ.',
+            'nen-tang.html': 'Một gốc Y học cổ truyền, bảy nhánh tích hợp: Yoga trị liệu, Diện chẩn, khí công, thiền, Kinesiology, y học tự nhiên, năng lượng. Bấm để xem từng nhánh.',
             'phap-lanh.html': 'Năm bài tập dưỡng sinh miễn phí, 3–8 phút, có hình từng bước: thở bụng, giãn cổ vai gáy, xoay khớp, dịu căng thẳng, thả lỏng trước khi ngủ.',
             'phap-lanh/an-toan.html': 'Chín dấu hiệu cần gọi 115 ngay, sáu điều nhớ khi tập tại nhà và những ai nên hỏi bác sĩ trước. Có hình, dễ nhớ cho cả gia đình.',
             'dong-hanh.html': 'Lớp Yoga trị liệu 100 giờ, lớp xoa bóp ấn huyệt, workshop tự chăm sóc xương khớp và các buổi phụng sự của Thầy Nhơn tại Quảng Ngãi, Đà Nẵng.',
@@ -10448,6 +10496,12 @@ CHO_HOAN_THIEN.add('404.html')
 CN_GIU.add('404.html')
 PAGES.append(('bat-dau.html', 'Bắt đầu', '', bat_dau, ''))
 PAGES.append(('nen-tang.html', 'Nền tảng chuyên môn', '', nen_tang, ''))
+for _i, _x in enumerate(NT_NHANH):
+    _kh = f"nt-{_x['k']}.html"
+    CN_TIEU_DE[_kh] = _t(_nt_ten(_x))
+    CN_MO_TA[_kh] = f"{_nt_ten(_x)}: {_x['cau']} Thầy Nhơn dùng thế nào, nghiên cứu cho thấy gì, cần nhớ gì."
+    ANH_OG[_kh] = 'og/nen-tang.jpg'
+    PAGES.append((_kh, _nt_ten(_x), '', nt_trang(_i), ''))
 PAGES.append(('404.html', 'Không tìm thấy trang · Đức Nghiêm Trí', 'Trang bạn tìm không còn ở địa chỉ này.', lac_duong, ''))
 
 PAGES = [_cn_doi(*p) for p in PAGES if p[0] not in CN_GOP]
