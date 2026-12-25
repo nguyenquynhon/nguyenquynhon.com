@@ -789,8 +789,7 @@ def trang(*a, **k):
         html = html.replace('<!--TIN_MOI-->', doi_link(tin_moi(), a[0]))
     if a[0] == 'index.html':  # trang chủ có phần kết nối riêng (vuon__cuoi); tên web nằm trong trang, nhạc và liên hệ vào menu
         html = re.sub(r'<a class="thuonghieu".*?</a>', '', html, flags=re.S)
-        am = re.search(r'<button class="nut-tron nut-am".*?</button>', html, re.S).group(0)
-        html = html.replace(am, '').replace('</li></ul>\n      <a class="nut-tron nut-tien"', '</li>' + doi_link(VN_MENU_THEM, a[0]) + f'<li class="menu__am">{am}<span>Nhạc nền</span></li></ul>\n      <a class="nut-tron nut-tien"')
+        html = html.replace('</li></ul>\n      <a class="nut-tron nut-tien"', '</li>' + doi_link(VN_MENU_THEM, a[0]) + '</ul>\n      <a class="nut-tron nut-tien"')
         html = re.sub(r'<footer class="chan2">.*?</footer>\s*<div class="noi".*?</div>', '', html, flags=re.S)
         if 'data-mo-tho' not in html:  # không có nút nào mở hộp thở thì khỏi tải ảnh bìa video
             html = re.sub(r'<div class="hop" id="hop-tho".*?(?=<script|<footer)', '', html, flags=re.S)
@@ -842,10 +841,11 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
 <meta name="twitter:card" content="summary_large_image">
 {schema_trang(ten, tieu_de, mo_ta, url)}{ld_nhan_dien() if ten in ('index.html', 'dat-lich.html', 'cham-soc.html') else ''}
 <meta name="theme-color" content="#0F3D1F">
-<link rel="icon" href="{goc}assets/favicon.png?v=nyd">
-<link rel="apple-touch-icon" href="{goc}assets/apple-touch-icon.png?v=nyd">
+<link rel="icon" href="{goc}assets/favicon.png?v=nyd2">
+<link rel="apple-touch-icon" href="{goc}assets/apple-touch-icon.png?v=nyd2">
 <meta name="apple-mobile-web-app-title" content="{TEN_WEB}">
 <meta name="application-name" content="{TEN_WEB}">
+<link rel="manifest" href="/manifest.webmanifest">
 {FONTS}
 <link rel="stylesheet" href="{goc}assets/style.css">{LN_CSS if ten in LN_TEN else ''}{AS_CSS if ten.startswith('phap-lanh/84-asana') or ten == 'quan-tri.html' else ''}
 </head>
@@ -9865,7 +9865,7 @@ PAGES = [
     (YT_TEN, 'Huấn luyện viên Yoga trị liệu 100H · Tích hợp Y học cổ truyền và Y học tự nhiên · Học viện Sức khỏe Tỉnh thức', 'Chương trình đào tạo Huấn luyện viên Yoga trị liệu 100 giờ dành cho người đã tốt nghiệp HLV Yoga 200H: Yoga trị liệu, Y học cổ truyền ứng dụng, Naturopathy, giải phẫu chức năng. Khóa K1 khai giảng 16/07/2026 tại Đà Nẵng.', yoga_tri_lieu, ''),
     ('cham-soc.html', 'Chăm sóc sức khỏe · Xoa bóp bấm huyệt, Yoga trị liệu tại Quảng Ngãi · Đức Nghiêm Trí', 'Dịch vụ chăm sóc trực tiếp tại Quảng Ngãi: xoa bóp bấm huyệt, đả thông kinh lạc, ngâm chân, xông hơi, Yoga trị liệu, hướng dẫn lối sống. Phương pháp và nền tảng chuyên môn của Nguyễn Quý Nhơn.', cham_soc, ''),
     ('chung-nhan.html', 'Bằng cấp và chứng nhận của Nguyễn Quý Nhơn · Y sỹ Y học cổ truyền · Đức Nghiêm Trí', 'Giấy phép hành nghề Y học cổ truyền số 802/QNG-GPHN, chứng chỉ Tác động cột sống, chứng nhận Yoga, Naturopathy, Kinesiology, Ayurveda và bằng kỹ sư của Nguyễn Quý Nhơn (Đức Nghiêm Trí).', chung_nhan, ''),
-    ('dat-lich.html', 'Đặt lịch xoa bóp bấm huyệt, Yoga trị liệu Quảng Ngãi · Thầy Nhơn Dưỡng Sinh', 'Đặt lịch chăm sóc sức khỏe tại 5/5/3 Lê Lợi, Quảng Ngãi: ba bước ngắn, xem ngày còn chỗ, Thầy Nhơn nhắn lại xác nhận.', dat_lich, ''),
+    ('dat-lich.html', 'Đặt lịch xoa bóp bấm huyệt, Yoga trị liệu Quảng Ngãi · Đức Nghiêm Trí', 'Đặt lịch chăm sóc sức khỏe tại 5/5/3 Lê Lợi, Quảng Ngãi: ba bước ngắn, xem ngày còn chỗ, Thầy Nhơn nhắn lại xác nhận.', dat_lich, ''),
     ('tim-kiem.html', 'Tìm kiếm · Đức Nghiêm Trí', 'Tìm bài viết, thực hành, chương trình và hoạt động trên web Đức Nghiêm Trí.', tim_kiem, ''),
     ('dong-hanh.html', 'Cộng đồng · Hoạt động của Học viện Sức khỏe Tỉnh thức · Đức Nghiêm Trí', 'Thông báo, hoạt động sắp diễn ra và nhật ký học tập, giao lưu, tu tập, ngoại khóa, thiện nguyện, hành pháp của Quý Nhơn và học viên.', dong_hanh, ''),
     ('cd-nhat-ky.html', 'Nhật ký đồng hành · Đức Nghiêm Trí', 'Nhật ký học tập, tu tập, thiện nguyện và phụng sự Tam Bảo của Quý Nhơn và học viên.', cd_nhat_ky, ''),
@@ -9994,7 +9994,7 @@ VN_MXH = [('tel:0915472315', 'Gọi điện 0915.472.315', '#2E9E4F', '<path d="
           (LINK_TIKTOK, 'TikTok Thầy Nhơn', '#111', '<path d="M16.600 2h-3.300v13.400a2.900 2.900 0 1 1-2.900-2.900c.3 0 .6 0 .9.1V9.200a6.300 6.300 0 1 0 5.300 6.200V8.600a7.600 7.600 0 0 0 4.400 1.400V6.700a4.400 4.400 0 0 1-4.400-4.400z" fill="currentColor"/>'),
           (LINK_GOOGLE_MAPS, 'Chỉ đường trên Google Maps', '#D93F32', '<path d="M12 2a7 7 0 0 0-7 7c0 5.200 7 13 7 13s7-7.800 7-13a7 7 0 0 0-7-7zm0 9.600A2.600 2.600 0 1 1 12 6.400a2.600 2.600 0 0 1 0 5.200z" fill="currentColor"/>')]
 VN_KHAM_PHA = [(CC_TEN, 'Hành trình Thầy Nhơn'), ('chung-nhan.html', 'Giấy phép, chứng nhận'), ('phap-lanh.html', 'Bài tập miễn phí'),
-               ('cd-nhat-ky.html', 'Nhật ký phụng sự'), ('dong-hanh.html#dao-tao', 'Lớp đào tạo'), ('sk-san-pham.html', 'Sản phẩm & Sách')]
+               ('cd-nhat-ky.html', 'Nhật ký hành trình'), ('dong-hanh.html#dao-tao', 'Lớp đào tạo'), ('sk-san-pham.html', 'Sản phẩm & Sách')]
 VN_CHINH_SACH = [('quyen-rieng-tu.html', 'Chính sách quyền riêng tư'), ('phap-lanh/an-toan.html', 'An toàn khi thực hành'), ('cham-soc.html#gia', 'Giá dịch vụ')]
 
 
@@ -10021,9 +10021,9 @@ VN_CUA = [
     ('triet-ly', 'Triết lý', 'Nhân Y Đạo', 'nyd-gt.html', '<path d="M24 38c-6-5-8-12 0-24 8 12 6 19 0 24zM24 38C14 39 8 33 7 21c6 1 10 4 12 8M24 38c10 1 16-5 17-17-6 1-10 4-12 8"/>', (198, 190, 294, 232), (232, 350, 242, 62)),
     ('nen-tang', 'Nền tảng', 'chuyên môn', 'chung-nhan.html', '<path d="M6 16 24 8l18 8-18 8zM6 25l18 8 18-8M6 33l18 8 18-8"/>', (1040, 192, 294, 232), (1060, 347, 242, 62)),
     ('cham-soc', 'Chăm sóc', '&amp; Phục hồi', 'cham-soc.html', '<path d="M5 32c6-5 11-4 16 0h7c4 0 4 5 0 5h-8M28 36l12-7c4-2 6 2 3 5L31 43H17l-5-3M25 24c-1-9 5-14 15-14 0 10-5 15-15 14zM25 24l8-8"/>', (108, 412, 316, 236), (146, 576, 260, 62)),
-    ('tu-cham-soc', 'Tự', 'chăm sóc', 'phap-lanh.html', '<path d="M10 38C8 20 20 8 41 8c0 21-12 33-29 28zM7 42 28 21"/>', (1106, 412, 316, 238), (1128, 575, 258, 62)),
-    ('dao-tao', 'Học tập', '&amp; Đào tạo', 'dong-hanh.html#dao-tao', '<path d="M4 19 24 10l20 9-20 9zM13 24v10c6 5 16 5 22 0V24M8 21v14"/>', (108, 645, 312, 264), (147, 827, 248, 74)),
-    ('phung-su', 'Dấu chân', 'phụng sự', 'cd-nhat-ky.html', '<path d="M24 41 8 25C3 19 6 10 14 9c5 0 8 3 10 6 2-3 5-6 10-6 8 1 11 10 6 16zM16 25l7-7 13 12M20 29l5 5"/>', (1114, 642, 308, 266), (1140, 824, 249, 76)),
+    ('tu-cham-soc', 'Sức khỏe', 'tự thân', 'phap-lanh.html', '<path d="M10 38C8 20 20 8 41 8c0 21-12 33-29 28zM7 42 28 21"/>', (1106, 412, 316, 238), (1128, 575, 258, 62)),
+    ('dao-tao', 'Đào tạo và', 'truyền nghề', 'dong-hanh.html#dao-tao', '<path d="M4 19 24 10l20 9-20 9zM13 24v10c6 5 16 5 22 0V24M8 21v14"/>', (108, 645, 312, 264), (147, 827, 248, 74)),
+    ('phung-su', 'Nhật ký', 'hành trình', 'cd-nhat-ky.html', '<path d="M24 41 8 25C3 19 6 10 14 9c5 0 8 3 10 6 2-3 5-6 10-6 8 1 11 10 6 16zM16 25l7-7 13 12M20 29l5 5"/>', (1114, 642, 308, 266), (1140, 824, 249, 76)),
 ]
 
 
@@ -10050,7 +10050,6 @@ home = f"""
   <a class="vuon__nut" href="bat-dau.html">{_VN_MAM}<b>Bắt đầu chăm sóc <br>chính mình</b><i aria-hidden="true">›</i></a>
 </div>
 <section class="vuon__cuoi" aria-label="Kết nối với Thầy Nhơn">
-  <div class="vuon__kenh"><a href="tel:0915472315" aria-label="Gọi điện 0915.472.315">{_VN_GOI}Gọi điện</a><a href="{ZALO}" target="_blank" rel="noopener">Zalo</a><a href="{LINK_FACEBOOK}" target="_blank" rel="noopener">Facebook</a></div>
   <div class="vuon__lh"><div class="vuon__mxh">{vuon_mxh()}</div><p><a href="tel:0915472315">0915.472.315</a><a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></p></div>
   <div class="vuon__ghi">
     <p>Giấy phép hành nghề: {GPHN} <span><i>· </i><a href="{LINK_GOOGLE_MAPS}" target="_blank" rel="noopener">5/5/3 Lê Lợi, Quảng Ngãi</a></span></p>
@@ -10062,7 +10061,7 @@ home = f"""
 </section>
 </div>
 """
-# Menu trang chủ: thêm liên hệ, chính sách và nút nhạc (đầu trang chỉ còn nút menu)
+# Menu trang chủ: thêm liên hệ, chính sách (đầu trang còn nút nhạc và nút menu)
 VN_MENU_THEM = (f'<li class="menu__lh"><a href="tel:0915472315">Gọi 0915.472.315</a><a href="{ZALO}" target="_blank" rel="noopener">Nhắn Zalo</a>'
                 f'<a href="{LINK_GOOGLE_MAPS}" target="_blank" rel="noopener">5/5/3 Lê Lợi, Quảng Ngãi</a><a href="quyen-rieng-tu.html">Quyền riêng tư</a><a href="quan-tri.html" rel="nofollow" aria-label="Quản trị">©</a></li>')
 
@@ -10317,6 +10316,10 @@ def _cn_doi(t, td, mt, than, goc):
     td = CN_TIEU_DE.get(t, td.replace(' · Đức Nghiêm Trí', ' · ' + TEN_WEB).replace('Học viện Sức khỏe Tỉnh thức', TEN_WEB))
     return (t, td, CN_MO_TA.get(t, mt), than + cn_schema(t), goc)
 
+
+# Tên và biểu tượng khi khách lưu web ra màn hình điện thoại (25/12/2026)
+(SITE / 'manifest.webmanifest').write_text(json.dumps({'name': TEN_WEB, 'short_name': 'Thầy Nhơn', 'start_url': '/', 'display': 'browser', 'lang': 'vi', 'background_color': '#0F3225', 'theme_color': '#0F3D1F',
+               'icons': [{'src': '/assets/icon-512.png?v=nyd2', 'sizes': '512x512', 'type': 'image/png'}, {'src': '/assets/apple-touch-icon.png?v=nyd2', 'sizes': '180x180', 'type': 'image/png'}]}, ensure_ascii=False), encoding='utf-8')
 
 # Trang gõ sai địa chỉ (22/12/2026): Cloudflare trả site/404.html kèm mã 404 (wrangler.jsonc: not_found_handling)
 lac_duong = f'''<section class="muc"><div class="khung lac">
