@@ -1040,3 +1040,36 @@ window.addEventListener('hashchange', moTheoDiaChi);
   const mo = () => setTimeout(hien, 600);
   if (document.readyState === 'complete') mo(); else addEventListener('load', mo);
 })();
+
+/* Sức khỏe tự thân · Bánh xe năm trụ cột: chọn trụ cột nào thì bánh xe quay đưa trụ cột ấy lên đỉnh. Tắt JavaScript thì hiện đủ năm khung. */
+document.querySelectorAll('[data-bx]').forEach((bx) => {
+  const nut = [...bx.querySelectorAll('[role=tab]')], quay = bx.querySelector('.bx__quay');
+  let nay = 0, goc = 0;
+  const mo = (i) => {
+    const di = ((i - nay + 7) % 5) - 2; // đi đường gần nhất
+    goc -= di * 72; nay = i;
+    quay.style.setProperty('--g', `${goc}deg`);
+    nut.forEach((b, k) => {
+      b.setAttribute('aria-selected', String(k === i));
+      b.tabIndex = k === i ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).classList.toggle('bx__o--tat', k !== i);
+    });
+  };
+  bx.classList.add('bx--chay');
+  nut.forEach((b, i) => {
+    b.addEventListener('click', () => {
+      mo(i);
+      document.getElementById(b.getAttribute('aria-controls')).scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    });
+    b.addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      const k = (i + d + 5) % 5;
+      mo(k); nut[k].focus({ preventScroll: true });
+    });
+  });
+  const theo = () => { const k = nut.findIndex((b) => '#' + b.getAttribute('aria-controls') === location.hash); mo(k < 0 ? nay : k); };
+  theo();
+  addEventListener('hashchange', theo);
+});
