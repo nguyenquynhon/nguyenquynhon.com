@@ -788,7 +788,7 @@ def trang(*a, **k):
         html = html.replace('<!--HT_NOI_BAT-->', doi_link(ht_noi_bat(), a[0]))
     if '<!--TIN_MOI-->' in html:
         html = html.replace('<!--TIN_MOI-->', doi_link(tin_moi(), a[0]))
-    if a[0] == 'index.html':  # trang chủ một màn hình: kết nối và thông tin cơ bản đã nằm trong màn hình (mh-cuoi)
+    if a[0] == 'index.html':  # trang chủ có phần kết nối riêng (tn-cuoi)
         html = re.sub(r'<footer class="chan2">.*?</footer>\s*<div class="noi".*?</div>', '', html, flags=re.S)
     html = an_nhan_noi_bo(html, a[0])
     return html if a[0] in GIU_ANH_THAY else an_anh_thay(html)
@@ -9978,54 +9978,95 @@ def _cn_bai(k):
     return b['title'], b.get('summary', '')
 
 
-# ---- Trang chủ một màn hình (Thầy 25/12/2026): mở ra là thấy hết, không phải cuộn ----
-# Một phần ba trên: câu triết lý + Đặt lịch. Giữa: bức tranh bảy nút. Cuối: kết nối, giấy phép, lời ghi không phải phòng khám.
-# Hình: anh-goc/trang-chu/cat_hinh.py. Đổi trang mà nút mở ra: sửa cột cuối.
-MH_NUT = [('thay-nhon', 'Thầy Nhơn là ai', CC_TEN),
-          ('triet-ly', 'Triết lý', f'{CC_TEN}#kim-chi-nam'),
-          ('cong-viec', 'Công việc', 'cham-soc.html'),
-          ('dao-tao', 'Đào tạo', 'dong-hanh.html#dao-tao'),
-          ('dau-chan', 'Dấu chân', 'dong-hanh.html#workshop'),
-          ('san-pham', 'Sản phẩm', 'sk-san-pham.html'),
-          ('nhat-ky', 'Nhật ký', 'cd-nhat-ky.html')]
+# ---- Trang chủ theo ảnh mẫu Thầy gửi (25/12/2026): mỗi khối thật gọn ----
+# Mở đầu + Đặt lịch → bốn trụ cột → ba ô (Công việc, Khóa học, Dấu chân) → Thầy Nhơn là ai + con số → sản phẩm → lời mời → kết nối.
+# Hình: anh-goc/trang-chu/cat_hinh.py. Con số chỉ dùng số Thầy đã chốt 22 và 23/12/2026.
+_sp_anh = lambda f: f'<img src="assets/img/{f}.webp" alt="" width="120" height="120" decoding="async">'
+SP_CHON = [('ruou-xoa-bop', _sp_anh('cot-lac-duong-sinh-800'), 'Rượu bóp', '108.000đ'), ('duong-mia', _sp_anh('duong-mia-thao-duoc-800'), 'Đường mía', '185.000đ'),
+           ('atiso-do', _sp_anh('siro-atiso-do-600'), 'Atiso đỏ', '550.000đ'), ('sach', hinh('sach', 96), 'Sách', 'Hỏi Zalo')]
+TN_TRU = [('tam', 'Tâm tỉnh thức', 'Thở chậm, tâm an', 'pe/tho-bung-cham-deu.html'),
+          ('nguoi', 'Vận động dưỡng sinh', 'Tập nhẹ mỗi ngày', 'phap-lanh.html'),
+          ('la', 'Ăn uống cân bằng', 'Thuận theo tự nhiên', 'cham-soc.html#an-uong'),
+          ('tay', 'Y học cổ truyền', 'Xoa bóp, bấm huyệt', 'cham-soc.html')]
+TN_O = [('o-cong-viec', 'Công việc', 'Chăm sóc bằng đôi tay', 'Xoa bóp, bấm huyệt, ngâm chân.', 'cham-soc.html'),
+        ('o-khoa-hoc', 'Khóa học', 'Học để tự chăm sóc', 'Yoga trị liệu, xoa bóp bấm huyệt.', 'dong-hanh.html#dao-tao'),
+        ('o-dau-chan', 'Dấu chân', 'Nhật ký đồng hành', 'Những nơi Thầy Nhơn đã đi qua.', 'cd-nhat-ky.html')]
+TN_SO = [('7+', 'năm thực hành'), ('3', 'khóa dạy xoa bóp bấm huyệt'), ('4', 'khóa tự chăm sóc xương khớp'), ('3', 'workshop sức khỏe tự nhiên')]
+TN_SP = [('sp-ruou', 'Rượu xoa bóp thảo dược'), ('sp-duong-mia', 'Đường mía thảo dược'), ('sp-atiso', 'Siro Atiso đỏ')]  # cùng thứ tự SP_CHON
+_TN_MUI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+_TN_GOI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'
 
 
-def _mh_nut(i, k, ten, h):
-    c = 560 if i == 0 else 320
-    return (f'<li class="mh-o mh-o--{i}"><a href="{h}"><picture><source type="image/webp" srcset="assets/img/trang-chu/{k}.webp">'
-            f'<img src="assets/img/trang-chu/{k}.jpg" alt="" width="{c}" height="{c}" decoding="async"{" fetchpriority=high" if i == 0 else ""}></picture><b>{ten}</b></a></li>')
+def _tn_hinh(k, w, h, alt=''):
+    a = f'assets/img/trang-chu/{k}'
+    return f'<picture><source type="image/webp" srcset="{a}.webp"><img src="{a}.jpg" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async"></picture>'
 
 
-def _mh_sen():
-    """Đóa sen nét vàng tỏa sau chân dung: hai lớp cánh."""
-    canh = lambda r, n, lech: ''.join(f'<path d="M0 -{r}C{r * .2:.0f} -{r * .8:.0f} {r * .2:.0f} -{r * .5:.0f} 0 -{r * .3:.0f}C-{r * .2:.0f} -{r * .5:.0f} -{r * .2:.0f} -{r * .8:.0f} 0 -{r}Z" transform="rotate({i * 360 / n + lech:.1f})"/>' for i in range(n))
-    return f'<svg class="mh-sen" viewBox="-200 -200 400 400" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">{canh(194, 12, 0)}{canh(160, 12, 15)}</svg>'
+CN_ANH_BIA = 'thay-nhon-bia'  # Thầy gửi 21/12/2026: -dt (dọc, điện thoại), -mt (ngang, máy tính); gốc ở anh-goc/bia/thay-nhon/
+
+
+def _tn_bia():
+    a = f'assets/img/{CN_ANH_BIA}'
+    return (f'<picture><source media="(min-width:900px)" type="image/webp" srcset="{a}-mt-1280.webp 1280w, {a}-mt-1912.webp 1912w" sizes="100vw">'
+            f'<source media="(min-width:900px)" srcset="{a}-mt-1280.jpg 1280w, {a}-mt-1912.jpg 1912w" sizes="100vw">'
+            f'<source type="image/webp" srcset="{a}-dt-640.webp 640w, {a}-dt-1080.webp 1080w" sizes="100vw">'
+            f'<img src="{a}-dt-1080.jpg" alt="Thầy Nhơn trong áo blouse trắng, khoanh tay mỉm cười, phía sau là núi rừng trong sương sớm" width="1080" height="1350" fetchpriority="high" decoding="async"></picture>')
 
 
 home = f"""
-<div class="mh">
-<section class="mh-dau" aria-labelledby="mh-ten">
-  <h1 id="mh-ten">Thầy Nhơn</h1>
-  <p class="mh-dau__nho">Đồng hành chăm sóc sức khỏe tự nhiên</p>
-  <p class="mh-dau__cau">“Dừng lại, thở chậm, học cách chăm sóc chính mình.”</p>
-  <a class="nt-nut nt-nut--chinh mh-dat" href="dat-lich.html">{_nt_ic("lich")}Đặt lịch gặp miễn phí</a>
-</section>
-<nav class="mh-tranh" aria-label="Tìm hiểu về Thầy Nhơn">
-  <ul>{''.join(_mh_nut(i, *o) for i, o in enumerate(MH_NUT))}</ul>
-  {_mh_sen()}
-</nav>
-<section class="mh-cuoi" aria-label="Kết nối với Thầy Nhơn">
-  <div class="mh-noi">
-    <a href="tel:0915472315"><small>Gọi Thầy Nhơn</small><b>0915.472.315</b></a>
-    <a href="{ZALO}" target="_blank" rel="noopener"><small>Đặt lịch</small><b>Zalo</b></a>
-    <a href="{LINK_FACEBOOK}" target="_blank" rel="noopener"><small>Theo dõi</small><b>Facebook</b></a>
+<div class="tn">
+<section class="tn-bia" aria-labelledby="tn-ten">
+  <div class="tn-bia__anh">{_tn_bia()}</div>
+  <div class="tn-khung tn-bia__chu">
+    <p class="tn-mat">Thầy Nhơn · Đồng hành sức khỏe tự nhiên</p>
+    <h1 id="tn-ten">Dừng lại, thở chậm</h1>
+    <p class="tn-bia__cau">Học cách chăm sóc chính mình.</p>
+    <p class="tn-nut2"><a class="tn-nut" href="dat-lich.html">{_nt_ic("lich")}Đặt lịch gặp miễn phí</a></p>
+    <ul class="tn-kenh" aria-label="Kết nối nhanh">
+      <li><a href="tel:0915472315">{_TN_GOI}Gọi điện</a></li><li><a href="{ZALO}" target="_blank" rel="noopener">Zalo</a></li><li><a href="{LINK_FACEBOOK}" target="_blank" rel="noopener">Facebook</a></li>
+    </ul>
   </div>
-  <div class="mh-ghi">
-    <p class="mh-ghi__gp">Y sĩ Y học cổ truyền<span> Nguyễn Quý Nhơn</span> · Giấy phép {GPHN}</p>
-    <p>Trang cá nhân, đồng hành sức khỏe tự nhiên. Không phải trang khám bệnh hay phòng khám, không thay thế chẩn đoán và điều trị y khoa.</p>
-    <p class="mh-ghi__lien"><a href="{LINK_GOOGLE_MAPS}" target="_blank" rel="noopener">5/5/3 Lê Lợi, Quảng Ngãi</a> <a href="quyen-rieng-tu.html">Quyền riêng tư</a> <a href="quan-tri.html" rel="nofollow" aria-label="Quản trị">©</a></p>
-  </div>
+  <p class="tn-dau-tron" aria-hidden="true">{_nt_ic("la")}Hiểu mình<br>Biết chăm sóc<br>Sống tỉnh thức</p>
 </section>
+
+<section class="tn-tru" aria-label="Bốn trụ cột chăm sóc sức khỏe"><ul class="tn-khung">
+  {''.join(f'<li><a href="{h}"><span>{_nt_ic(ic)}</span><b>{t}</b><small>{m}</small></a></li>' for ic, t, m, h in TN_TRU)}
+</ul></section>
+
+<section class="tn-viec" aria-labelledby="tn-viec"><div class="tn-khung">
+  <div class="tn-viec__dau"><p class="tn-mat">Đồng hành</p><h2 id="tn-viec">Thầy Nhơn đang làm gì?</h2>
+    <p>Chăm sóc, chỉ dạy và chia sẻ, để mỗi người tự chăm sóc được chính mình.</p>
+    <a class="tn-nut tn-nut--vien" href="dong-hanh.html">Xem tất cả {_TN_MUI}</a></div>
+  <ul>{''.join(f'<li><a href="{h}">{_tn_hinh(a, 720, 480)}<span class="tn-viec__chu"><small>{n}</small><b>{t}</b><span>{m}</span><i>{_TN_MUI}</i></span></a></li>' for a, n, t, m, h in TN_O)}</ul>
+</div></section>
+
+<section class="tn-ai" aria-labelledby="tn-ai">
+  <div class="tn-ai__anh">{_tn_hinh('thay-nhon-la-ai', 900, 945, 'Thầy Nhơn mặc áo trắng ngồi bên trang sách thuốc, ngọn đèn và hoa sen')}</div>
+  <div class="tn-ai__chu"><p class="tn-mat">Thầy Nhơn là ai</p><h2 id="tn-ai">Từng bận rộn, căng thẳng và đau</h2>
+    <p>Thầy Nhơn mất nhiều năm tự học, tự thực hành để chăm sóc lại chính mình. Nay Thầy chia sẻ, mong bạn đi nhẹ hơn.</p>
+    <p class="tn-ai__gp">Y sĩ Y học cổ truyền Nguyễn Quý Nhơn<br>Giấy phép hành nghề {GPHN}</p>
+    <a class="tn-nut" href="{CC_TEN}">Đọc hành trình {_TN_MUI}</a></div>
+  <ul class="tn-ai__so">{''.join(f'<li><b>{so}</b><span>{t}</span></li>' for so, t in TN_SO)}</ul>
+</section>
+
+<section class="tn-sp" aria-labelledby="tn-sp"><div class="tn-khung">
+  <div class="tn-sp__dau"><div><p class="tn-mat">Sản phẩm</p><h2 id="tn-sp">Chăm sóc mỗi ngày tại nhà</h2></div><a class="tn-nut tn-nut--vien" href="sk-san-pham.html">Xem thêm sách, sản phẩm {_TN_MUI}</a></div>
+  <ul>{''.join(f'<li><a href="sk-san-pham.html#{k}">{_tn_hinh(a, 360, 480)}<span><b>{t}</b><small>{SP_NGAN[k]}</small><em>{gia}</em></span></a></li>' for (a, t), (k, _, _, gia) in zip(TN_SP, SP_CHON))}</ul>
+</div></section>
+
+<section class="tn-moi" aria-labelledby="tn-moi"><div class="tn-khung">
+  <div><h2 id="tn-moi">Đừng đợi đến khi đau</h2><p>Buổi gặp đầu tiên miễn phí. Bạn kể, Thầy Nhơn lắng nghe.</p>
+    <a class="tn-nut" href="dat-lich.html">{_nt_ic("lich")}Đặt lịch gặp</a></div>
+  <ul><li>{_nt_ic("lich")}<b>8:00 – 19:00</b><small>Hằng ngày, đặt trước</small></li><li>{_nt_ic("nhom")}<b>{KHACH_NGAY} khách mỗi ngày</b><small>Để không vội vàng</small></li><li>{_nt_ic("nha")}<b>5/5/3 Lê Lợi</b><small>P. Cẩm Thành, Quảng Ngãi</small></li></ul>
+</div></section>
+
+<section class="tn-cuoi" aria-label="Kết nối với Thầy Nhơn"><div class="tn-khung">
+  <img src="assets/logo-nyd-320.png" alt="Logo Thầy Nhơn · Nhân Y Đạo" width="96" height="96" loading="lazy">
+  <div class="tn-cuoi__kenh"><a class="tn-cuoi__goi" href="tel:0915472315">{_TN_GOI}0915.472.315</a><a href="{ZALO}" target="_blank" rel="noopener">Zalo</a><a href="{LINK_FACEBOOK}" target="_blank" rel="noopener">Facebook</a><a href="{LINK_TIKTOK}" target="_blank" rel="noopener">TikTok</a><a href="{LINK_GOOGLE_MAPS}" target="_blank" rel="noopener">Chỉ đường</a></div>
+  <p>Đây là trang cá nhân của Thầy Nhơn, đồng hành cùng bạn chăm sóc sức khỏe tự nhiên. Không phải trang khám bệnh hay phòng khám, không thay thế chẩn đoán và điều trị y khoa.</p>
+  <p><a href="quan-tri.html" rel="nofollow" aria-label="Quản trị">©</a> <span data-nam></span> Nguyễn Quý Nhơn · Giấy phép {GPHN}</p>
+  <p><a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a> · <a href="quyen-rieng-tu.html">Quyền riêng tư</a></p>
+</div></section>
 </div>
 """
 
@@ -10078,9 +10119,6 @@ dong_hanh = cong_trang('Công việc', 'Công việc', CV_CONG, '',
 ''' + CD_HOAT_DONG.replace('<p class="so-muc hien-dan"><b>01</b><i></i>Thông báo</p>', '<h2 class="gia__ten" style="text-align:center">Thông báo</h2>').replace('<p class="so-muc hien-dan"><b>02</b><i></i>Sắp diễn ra</p>', '<h2 class="gia__ten" style="text-align:center">Sắp diễn ra</h2>')
 
 # ---- Sản phẩm & Sách (có giá, Thầy chốt 21/12/2026) ----
-_sp_anh = lambda f: f'<img src="assets/img/{f}.webp" alt="" width="120" height="120" decoding="async">'
-SP_CHON = [('ruou-xoa-bop', _sp_anh('cot-lac-duong-sinh-800'), 'Rượu bóp', '108.000đ'), ('duong-mia', _sp_anh('duong-mia-thao-duoc-800'), 'Đường mía', '185.000đ'),
-           ('atiso-do', _sp_anh('siro-atiso-do-600'), 'Atiso đỏ', '550.000đ'), ('sach', hinh('sach', 96), 'Sách', 'Hỏi Zalo')]
 SP_SACH = f'''<article class="sp-sach" id="sach">{bia_sach()}<div><h3>Âm dương Yoga trị liệu ứng dụng</h3>
   <p>Cuốn sách đầu tay của tôi. Âm dương của Y học cổ truyền gặp Yoga trị liệu.</p>
   <div class="nhom-nut"><a class="nut" href="{ZALO}" target="_blank" rel="noopener">Hỏi mua qua Zalo</a></div></div></article>'''
