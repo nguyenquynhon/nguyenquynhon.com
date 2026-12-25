@@ -134,27 +134,27 @@ for ten, (vom, bang) in VOM.items():
     bong = cv2.GaussianBlur(np.array(lom).astype('float32') / 255, (0, 0), 6)[..., None]  # tối dần sát khung gỗ
     n, l = np.array(nen).astype('float32'), np.array(lop).astype('float32') * np.clip(.35 + .7 * bong, 0, 1)
     nen = Image.fromarray((n * (1 - lom_np[..., None]) + l * lom_np[..., None]).astype('uint8'))
-# Lớp chiều sâu (3D): hai hàng cổng tách thành lớp riêng có nền trong; tranh phía sau được vá chỗ cổng cũ
-COT = {
-    'trai': [[(196, 432), (196, 418), (207, 416), (201, 300), (206, 282), (222, 246), (252, 212), (292, 193), (345, 188), (398, 193), (440, 212), (470, 246), (486, 282), (493, 300), (489, 416), (497, 418), (497, 432), (449, 434), (449, 640), (400, 640), (400, 500), (230, 434)],
-             [(110, 658), (110, 643), (122, 640), (110, 520), (118, 498), (138, 462), (172, 430), (214, 412), (265, 407), (318, 412), (362, 430), (394, 462), (414, 498), (422, 520), (418, 640), (428, 643), (428, 658)],
-             [(104, 919), (104, 903), (118, 900), (106, 752), (114, 728), (134, 692), (168, 658), (212, 641), (264, 636), (318, 641), (362, 658), (394, 692), (410, 728), (417, 752), (410, 900), (416, 903), (416, 919)]],
-}
-COT['phai'] = [[(1035, 434), (1035, 418), (1046, 416), (1038, 300), (1046, 282), (1062, 246), (1092, 212), (1134, 193), (1187, 188), (1240, 193), (1282, 212), (1312, 246), (1326, 282), (1334, 300), (1328, 416), (1339, 418), (1339, 434), (1300, 436), (1130, 500), (1130, 640), (1081, 640), (1081, 436)],
-               [(1103, 659), (1103, 643), (1116, 640), (1107, 520), (1114, 498), (1136, 462), (1170, 430), (1212, 411), (1264, 406), (1318, 411), (1362, 430), (1394, 462), (1414, 498), (1423, 520), (1418, 640), (1428, 643), (1428, 659)],
-               [(1118, 920), (1118, 903), (1130, 900), (1120, 752), (1128, 728), (1148, 692), (1180, 658), (1222, 640), (1268, 635), (1318, 640), (1358, 658), (1390, 692), (1408, 728), (1422, 752), (1416, 900), (1426, 903), (1426, 920)]]
-KHUNG_COT = {'trai': (96, 176, 508, 930), 'phai': (1024, 176, 1440, 930)}
-lo = np.zeros((H, W), 'uint8')
-for ten, ds in COT.items():
-    ma = np.max([np.array(da_giac(nen.size, k, 1.6)) for k in ds], axis=0)
-    lo = np.maximum(lo, (ma > 8).astype('uint8'))
-    lop = nen.convert('RGBA')
-    lop.putalpha(Image.fromarray(ma))
-    k = KHUNG_COT[ten]
-    lop.crop(k).save(RA / f'cong-cot-{ten}.webp', quality=80, alpha_quality=80, method=6)
 nen_co_cong = nen
-lo[826:972, 490:1040] = np.maximum(lo[826:972, 490:1040], np.array(da_giac(nen.size, [(500, 900), (520, 850), (560, 836), (970, 836), (1012, 850), (1032, 900), (1012, 950), (970, 966), (560, 966), (520, 950)]))[826:972, 490:1040] // 200)
-nen = Image.fromarray(va(np.array(nen), cv2.dilate(lo, np.ones((7, 7))), thu=4))
+# Tranh nền máy tính (tổ ong đặt ở giữa): chỗ hai hàng cổng cũ vẽ tiếp bằng cảnh núi, lối đá, hồ sen soi gương từ khoảng giữa
+nut = np.zeros((H, W), 'uint8')
+nut[826:972, 490:1040] = np.array(da_giac(nen.size, [(500, 900), (520, 850), (560, 836), (970, 836), (1012, 850), (1032, 900), (1012, 950), (970, 966), (560, 966), (520, 950)]))[826:972, 490:1040] // 200
+v = va(np.array(nen), cv2.dilate(nut, np.ones((7, 7))), thu=4).astype('float32')
+yy, xx = np.mgrid[0:H, 0:W].astype('float32')
+MOC = [0, 165, 205, 425, 447, 640, 660, 836, 930, 1024]
+gt = np.interp(yy[:, 0], MOC, [500, 500, 508, 508, 458, 458, 442, 442, 442, 442])[:, None]
+gp = np.interp(yy[:, 0], MOC, [1050, 1050, 1026, 1026, 1072, 1072, 1096, 1096, 1096, 1096])[:, None]
+kx = np.where(xx < gt, 2 * gt - xx, np.where(xx > gp, 2 * gp - xx, xx)).astype('float32')
+ky = np.where(yy > 822, 1644 - yy, yy).astype('float32')  # dưới chân cổng cũ: soi mặt nước, không lấy phần nút
+mt = (1 - muot(np.hypot((xx - 978) * .8, yy - 275), 30, 78))[..., None]  # chỉ giữ một mặt trời: bản soi gương lấy trời núi bên cạnh
+nguon = v * (1 - mt) + np.roll(v, 118, axis=1) * mt
+soi_g = cv2.remap(nguon, kx, ky, cv2.INTER_CUBIC)
+nl = np.interp(yy[:, 0], [0, 180, 250, 290, 425, 450, 1024], [215, 205, 186, 172, 172, 78, 78])[:, None]  # mép giữ lại tre bên trái, hiên nhà bên phải
+np_ = np.interp(yy[:, 0], [0, 180, 215, 250, 290, 400, 440, 1024], [1290, 1290, 1300, 1328, 1362, 1366, 1450, 1450])[:, None]
+rm = 14
+m = muot(xx, nl - rm * .3, nl + rm * 1.7) * (1 - muot(xx, gt - 6, gt + 2)) + (1 - muot(xx, np_ - rm * 1.7, np_ + rm * .3)) * muot(xx, gp - 2, gp + 6)
+m = m * muot(yy, 150, 185) * (1 - muot(yy, 914, 936))
+m = np.maximum(m, cv2.GaussianBlur(cv2.dilate(nut, np.ones((11, 11))).astype('float32'), (0, 0), 3) * (1 - muot(yy, 896, 912)))[..., None]  # nửa trên chỗ nút cũ: mặt nước
+nen = Image.fromarray((v * (1 - m) + soi_g * m).clip(0, 255).astype('uint8'))
 luu(nen, 'vuon-mt', (1536, 1100), 82)
 nen = nen_co_cong
 # Cành tre gần mắt nhất: lấy lá trên nền tối của hình dọc
