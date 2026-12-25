@@ -50,13 +50,28 @@ def da_giac(size, diem, mem=1.2):
 a = np.array(Image.open(O / 'mau-may-tinh-goc-thay-gui.png').convert('RGB'))
 H, W = a.shape[:2]
 sang = a.mean(axis=2)
-# Tên và khẩu hiệu ở đầu hình
+# Tên và khẩu hiệu ở đầu hình: không vá mờ, thay bằng bầu trời và dãy núi thật (tranh nền Nhân Y Đạo Thầy gửi 18/12)
 m = np.zeros((H, W), 'uint8')
 for x0, y0, x1, y1 in [(375, 66, 1195, 192), (290, 160, 1262, 182), (530, 8, 830, 80)]:
     m[y0:y1, x0:x1] = 1
-m = cv2.dilate(((sang > 72) & (m > 0)).astype('uint8'), np.ones((13, 13)))
-a = va(a, m)
-a[60:186, 500:1040] = cv2.GaussianBlur(a, (0, 0), 6)[60:186, 500:1040]
+a = va(a, cv2.dilate(((sang > 72) & (m > 0)).astype('uint8'), np.ones((13, 13))))
+XA = np.array(Image.open(GOC / 'anh-goc/bia/nen-khong-chu/nhan-y-dao-nen-goc-thay-gui.png').convert('RGB'))[:, ::-1].astype('float32')
+
+
+def muot(x, a0, b0):
+    t = np.clip((x - a0) / (b0 - a0), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+yy, xx = np.mgrid[0:H, 0:W].astype('float32')
+troi = cv2.resize(XA[0:225, 0:715], (1000, 265), interpolation=cv2.INTER_CUBIC)  # chỉ phần trời
+lop = a.astype('float32').copy()
+lop[0:265, 290:1290] = troi * np.interp(np.arange(265), [0, 150, 250], [.44, .56, .74])[:, None, None] + np.array([4, 16, 14])
+gon = 26 * np.sin(yy / 23) + 17 * np.sin(yy / 9 + xx / 31) + yy * .12  # mép trời uốn theo tán lá, không thành đường thẳng
+mo = muot(xx + gon, 300, 500) * (1 - muot(xx - gon, 1090, 1290)) * (1 - muot(yy, 214, 262))
+for cx in (345, 1187):  # chừa vòm hai cổng trên
+    mo *= muot(np.hypot(xx - cx, (yy - 335)), 150, 158)
+a = (a * (1 - mo[..., None]) + lop * mo[..., None]).clip(0, 255).astype('uint8')
 # Nhãn sáu cổng và nút
 m = np.zeros((H, W), 'uint8')
 for x0, y0, x1, y1 in [(248, 354, 462, 409), (1075, 350, 1292, 407), (168, 580, 392, 637), (1152, 582, 1378, 632), (175, 832, 384, 890), (1162, 830, 1372, 891), (545, 858, 1000, 942)]:
@@ -70,7 +85,32 @@ ng[222:842, 588:984] = (np.array(Image.open(O / 'nguoi-ve-may-tinh.png')) > 20)[
 ng = cv2.dilate(ng, np.ones((17, 17)))
 giu = a[832:].copy()
 ng[832:, 480:1050] = 1  # không để màu vàng của nút lan lên nền
-a = va(a, ng, thu=4, nhoe=6)
+# Phía sau người: từng hàng soi gương cảnh hai bên (núi, sương, lối đá, hồ sen) rồi hòa ở giữa, không vá nhòe
+hang = np.where(ng[:832].any(axis=1))[0]
+trai = np.array([np.where(ng[y])[0][0] for y in hang], 'float32') - 3
+phai = np.array([np.where(ng[y])[0][-1] for y in hang], 'float32') + 3
+trai, phai = (np.interp(np.arange(842), hang, cv2.GaussianBlur(v[:, None], (0, 0), 5)[:, 0]) for v in (trai, phai))
+
+
+def soi(d, dai):
+    d = d % (2 * dai)
+    return np.where(d > dai, 2 * dai - d, d)
+
+
+bx = xx.copy()
+by = xx.copy()
+for y in range(842):
+    t = xx[y]
+    bx[y] = np.where(t > trai[y], trai[y] - soi(t - trai[y], max(60, trai[y] - (505 if y < 440 else 455))), t)
+    by[y] = np.where(t < phai[y], phai[y] + soi(phai[y] - t, max(60, (1030 if y < 440 else 1082) - phai[y])), t)
+af = a.astype('float32')
+T = cv2.remap(af, bx, yy, cv2.INTER_LINEAR)
+P = cv2.remap(af, by, yy, cv2.INTER_LINEAR)
+g = muot(xx, 735, 815)[..., None]
+lap = T * (1 - g) + P * g
+b = cv2.GaussianBlur(ng.astype('float32'), (0, 0), 7)
+b = np.maximum(b, cv2.erode(ng, np.ones((3, 3))).astype('float32'))[..., None]
+a = (a * (1 - b) + lap * b).clip(0, 255).astype('uint8')
 a[838:] = giu[6:]
 nen = Image.fromarray(a)
 # Hai cổng dùng ảnh thật
@@ -100,17 +140,38 @@ luu(nen, 'vuon-mt', (1536, 1100), 82)
 d = np.array(Image.open(O / 'mau-dien-thoai-goc-thay-gui.png').convert('RGB'))
 goc_dt = Image.fromarray(d)
 H, W = d.shape[:2]
+# Phần trên: khoảng vườn giữa hai hàng cổng của tranh máy tính (trời, núi, lối đá, hồ sen), hai mép ghép tre và hiên nhà của hình dọc
+A0, A1, CAO = 424, 1106, 836
+ty = np.arange(CAO)
+gt = np.interp(ty, [0, 165, 205, 425, 445, 640, 660, 836], [424, 424, 505, 505, 455, 455, 440, 440])
+gp = np.interp(ty, [0, 165, 205, 425, 445, 640, 660, 836], [1106, 1106, 1028, 1028, 1074, 1074, 1098, 1098])
+kx = np.tile(np.arange(A0, A1, dtype='float32'), (CAO, 1))
+kx = np.where(kx < gt[:, None], 2 * gt[:, None] - kx, kx)
+kx = np.where(kx > gp[:, None], 2 * gp[:, None] - kx, kx).astype('float32')
+ky = np.tile(ty[:, None].astype('float32'), (1, A1 - A0))
+vuon = cv2.remap(np.array(nen), kx, ky, cv2.INTER_LINEAR)
+TC = round(CAO * W / (A1 - A0))
+vuon = cv2.resize(vuon, (W, TC), interpolation=cv2.INTER_CUBIC).astype('float32')
+yy, xx = np.mgrid[0:TC, 0:W].astype('float32')
+le_t = np.interp(yy[:, 0], [110, 200, 225, 335, 360, 400, 440, TC], [150, 150, 106, 106, 140, 140, 34, 34])[:, None]
+le_p = np.interp(yy[:, 0], [110, 200, 225, 335, 360, 400, 440, TC], [865, 865, 918, 918, 890, 890, 988, 988])[:, None]
+rong = np.interp(yy[:, 0], [200, 225, 335, 360, 400, 440], [34, 9, 9, 24, 24, 14])[:, None]
+le = np.maximum(1 - muot(xx, le_t - rong, le_t + rong), muot(xx, le_p - rong, le_p + rong)) * muot(yy, 112, 150)
+dt = d[:TC].astype('float32')
+la = np.clip((dt[..., 1] - dt[..., 2] - 22) / 40, 0, 1)  # đoạn trên chỉ lấy lá tre và mái hiên, không lấy nền tối quanh lá
+la = np.maximum(cv2.GaussianBlur(la, (0, 0), 1.6), muot(xx, 908, 922) * muot(yy + (xx - 915) * .93, 240, 252))
+le = le * np.where(yy < 345, la, la + (1 - la) * muot(yy, 345, 420))
+vuon = vuon * (1 - le[..., None]) + d[:TC].astype('float32') * le[..., None]
+luu(Image.fromarray(vuon.clip(0, 255).astype('uint8')), 'vuon-dt-tren', (1024, 640), 78)
+# Phần dưới: suối, sen và đá hai bên; giữa là mặt nước tối cho chữ
 m = np.zeros((H, W), 'uint8')
-for x0, y0, x1, y1 in [(165, 0, 1024, 108), (125, 100, 915, 335), (30, 415, 995, 1095), (330, 340, 690, 1140), (215, 1140, 815, 1285), (120, 1285, 885, 1375), (120, 1375, 915, 1500)]:
+for x0, y0, x1, y1 in [(30, 415, 995, 1095), (330, 340, 690, 1140), (215, 1140, 815, 1285), (120, 1285, 885, 1375), (120, 1375, 915, 1500)]:
     m[y0:y1, x0:x1] = 1
 d = va(d, m, thu=8, nhoe=22)
-toi = np.interp(np.arange(H), [0, 230, 470, 760, 1080, 1250, 1536], [.96, .9, .1, .55, .92, .8, .35])[:, None, None]
-giua = np.exp(-((np.arange(W) - W / 2) / 330.0) ** 4)[None, :, None]  # chỉ làm tối phần giữa, chừa tre, hiên nhà, sen, suối
-giua = np.maximum(giua, (np.arange(H) < 110)[:, None, None])
+toi = np.interp(np.arange(H), [0, 1080, 1250, 1536], [.92, .92, .8, .35])[:, None, None]
+giua = np.exp(-((np.arange(W) - W / 2) / 330.0) ** 4)[None, :, None]
 d = (d * (1 - toi * giua) + np.array([15, 50, 37]) * toi * giua).astype('uint8')
-nen = Image.fromarray(d)
-luu(nen.crop((0, 0, 1024, 900)), 'vuon-dt-tren', (1024, 640), 78)
-luu(nen.crop((0, 1010, 1024, 1536)), 'vuon-dt-duoi', (1024, 640), 78)
+luu(Image.fromarray(d).crop((0, 1010, 1024, 1536)), 'vuon-dt-duoi', (1024, 640), 78)
 
 # ---------- Sáu cổng cho điện thoại (hình riêng, chữ viết bằng HTML) ----------
 for ten, khung in {'triet-ly': (64, 446, 346, 568), 'nen-tang': (682, 446, 958, 568), 'cham-soc': (66, 680, 350, 778), 'tu-cham-soc': (676, 680, 960, 778)}.items():
