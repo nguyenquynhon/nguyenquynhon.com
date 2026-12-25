@@ -10015,12 +10015,14 @@ def _vn_ic(d):
 
 
 _VN_GOI = _vn_ic('<path d="M11 8h7l4 10-5 3a21 21 0 0 0 10 10l3-5 10 4v7a4 4 0 0 1-4 4A32 32 0 0 1 7 12a4 4 0 0 1 4-4"/>')
-_VN_MAM = '<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M22 26C8 27 4 18 4 9c12-1 19 5 19 15 1-10 8-16 21-15 0 10-6 18-18 17v12h9v3H13v-3h9z"/></svg>'
+_VN_SEN = ('<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M2 25c6-1 10 2 12 6 2 5 5 8 9 10C12 44 3 37 2 25zM46 25c-6-1-10 2-12 6-2 5-5 8-9 10 11 3 20-4 21-16z"/>'
+           '<path d="M12 13c5 3 8 8 9 14l2 14C12 38 7 27 12 13zM36 13c-5 3-8 8-9 14l-2 14c11-3 16-14 11-28z"/><path d="M24 5c6 7 9 13 9 20 0 6-4 12-9 16-5-4-9-10-9-16 0-7 3-13 9-20z" stroke="#EBC66F" stroke-width="2"/></svg>')
+_VN_LA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3C10 3 4 8 4 15c0 1.200.2 2.300.6 3.300C7 13 11 10 16 8c-5 3-9 7-11.500 13l1.800.8c.6-1.300 1.200-2.400 1.900-3.500C16 20 21 13 21 3z"/></svg>'
 # (hình, dòng 1, dòng 2, trang mở ra, biểu tượng, ô cổng x y rộng cao, ô nhãn x y rộng cao) — tọa độ trên tranh máy tính
 VN_CUA = [
     ('triet-ly', 'Triết lý', 'Nhân Y Đạo', 'nyd-gt.html', '<path d="M24 38c-6-5-8-12 0-24 8 12 6 19 0 24zM24 38C14 39 8 33 7 21c6 1 10 4 12 8M24 38c10 1 16-5 17-17-6 1-10 4-12 8"/>', (198, 190, 294, 232), (232, 350, 242, 62)),
     ('nen-tang', 'Nền tảng', 'chuyên môn', 'chung-nhan.html', '<path d="M6 16 24 8l18 8-18 8zM6 25l18 8 18-8M6 33l18 8 18-8"/>', (1040, 192, 294, 232), (1060, 347, 242, 62)),
-    ('cham-soc', 'Chăm sóc', '&amp; Phục hồi', 'cham-soc.html', '<path d="M5 32c6-5 11-4 16 0h7c4 0 4 5 0 5h-8M28 36l12-7c4-2 6 2 3 5L31 43H17l-5-3M25 24c-1-9 5-14 15-14 0 10-5 15-15 14zM25 24l8-8"/>', (108, 412, 316, 236), (146, 576, 260, 62)),
+    ('cham-soc', 'Chăm sóc và', 'dưỡng sinh', 'cham-soc.html', '<path d="M5 32c6-5 11-4 16 0h7c4 0 4 5 0 5h-8M28 36l12-7c4-2 6 2 3 5L31 43H17l-5-3M25 24c-1-9 5-14 15-14 0 10-5 15-15 14zM25 24l8-8"/>', (108, 412, 316, 236), (146, 576, 260, 62)),
     ('tu-cham-soc', 'Sức khỏe', 'tự thân', 'phap-lanh.html', '<path d="M10 38C8 20 20 8 41 8c0 21-12 33-29 28zM7 42 28 21"/>', (1106, 412, 316, 238), (1128, 575, 258, 62)),
     ('dao-tao', 'Đào tạo và', 'truyền nghề', 'dong-hanh.html#dao-tao', '<path d="M4 19 24 10l20 9-20 9zM13 24v10c6 5 16 5 22 0V24M8 21v14"/>', (108, 645, 312, 264), (147, 827, 248, 74)),
     ('phung-su', 'Nhật ký', 'hành trình', 'cd-nhat-ky.html', '<path d="M24 41 8 25C3 19 6 10 14 9c5 0 8 3 10 6 2-3 5-6 10-6 8 1 11 10 6 16zM16 25l7-7 13 12M20 29l5 5"/>', (1114, 642, 308, 266), (1140, 824, 249, 76)),
@@ -10040,14 +10042,14 @@ home = f"""
   <h1 class="vuon__ten"><img src="assets/logo-nyd-160.png" alt="" width="64" height="64">Thầy Nhơn – Nhân Y Đạo</h1>
   <div class="vuon__danh">
     <p class="vuon__cau">Hiểu mình <i>·</i> Biết chăm sóc <i>·</i> Sống tỉnh thức</p>
-    <p class="vuon__nghe">Y sĩ Y học cổ truyền</p>
-    <p class="vuon__goc">Y học cổ truyền làm gốc, tích hợp các phương pháp chăm sóc tự nhiên.</p>
+    <p class="vuon__nghe">{_VN_LA}Y sĩ Y học cổ truyền</p>
+    <p class="vuon__goc">Y học cổ truyền và Yoga trị liệu làm gốc, <br>tích hợp các phương pháp chăm sóc tự nhiên.</p>
   </div>
   <div class="vuon__canh">
     <a class="vuon__thay" href="{CC_TEN}"><img src="assets/img/trang-chu/chan-dung-480.webp" srcset="assets/img/trang-chu/chan-dung-480.webp 480w, assets/img/trang-chu/chan-dung-686.webp 686w" sizes="(min-width:1000px) 45vh, 235px" alt="Thầy Nhơn mặc áo blouse trắng, khoanh tay mỉm cười" width="686" height="986" fetchpriority="high" decoding="async"><span>Về Thầy Nhơn <i aria-hidden="true">›</i></span></a>
     <nav aria-label="Sáu cánh cửa"><ul class="vuon__cua">{''.join(_vn_cua(*c) for c in VN_CUA)}</ul></nav>
   </div>
-  <a class="vuon__nut" href="bat-dau.html">{_VN_MAM}<b>Bắt đầu chăm sóc <br>chính mình</b><i aria-hidden="true">›</i></a>
+  <a class="vuon__nut" href="bat-dau.html">{_VN_SEN}<b>Bắt đầu chăm sóc <br>chính mình</b><i aria-hidden="true">›</i></a>
 </div>
 <section class="vuon__cuoi" aria-label="Kết nối với Thầy Nhơn">
   <div class="vuon__lh"><div class="vuon__mxh">{vuon_mxh()}</div><p><a href="tel:0915472315">0915.472.315</a><a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></p></div>
