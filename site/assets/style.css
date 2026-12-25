@@ -5397,3 +5397,65 @@ body.ivory main .the-tab__nut b small{color:#7A5410}
 .ntc-ke{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;max-width:520px;margin:22px auto 0;padding:14px 18px;border:2px solid #E7BF62;border-radius:24px;background:linear-gradient(115deg,#F3DDAB,#FCF1D3 45%,#F1DBA8);color:var(--muc);text-decoration:none}
 .ntc-ke small{flex-basis:100%;font-size:16px}.ntc-ke b{flex:1;font:700 21px/1.3 var(--serif)}
 @media(prefers-reduced-motion:reduce){.ntc-cay a{transition:none}.ntc-cay a:hover{transform:none}}
+
+/* ===== Triết lý Nhân Y Đạo (Thầy gửi tranh 25/12/2026) =====
+   Tranh gốc 1199×1312, chữ và vùng bấm đặt theo tọa độ tranh: --x --y --w --h là điểm trên tranh; --ox --oy --rg --cg là khung đang hiện.
+   Điện thoại: khung chỉ gồm tên và ba vòng, phần Giá trị ứng dụng thành ba thẻ bên dưới. Máy tính: nguyên tranh. */
+.tl{--ox:130;--oy:70;--rg:940;--cg:880;isolation:isolate;overflow:hidden;padding:98px 0 34px;background:#0C2A1D}
+.tl::after{content:"";position:absolute;z-index:-1;left:0;bottom:0;width:165px;aspect-ratio:236/222;background:url(img/triet-ly/sen-goc.webp) 0 0/100% 100%;opacity:.75;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 0 100%,#000 45%,transparent 95%);mask-image:radial-gradient(ellipse 100% 100% at 0 100%,#000 45%,transparent 95%)}
+.tl-tranh{position:relative;container-type:inline-size;width:100%;max-width:640px;margin:0 auto}
+.tl-tranh::before{content:"";display:block;aspect-ratio:940/880;background:url(img/triet-ly/vong-940.webp) 0 0/100% 100%;-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
+.tl .an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tl-vong,.tl-gt,.tl-o ul{list-style:none;margin:0;padding:0}.tl-vong li,.tl-gt li{margin:0;padding:0}
+.tl-phu,.tl-dan,.tl-o{position:absolute;margin:0;left:calc((var(--x) - var(--ox))/var(--rg)*100%);top:calc((var(--y) - var(--oy))/var(--cg)*100cqw*var(--cg)/var(--rg));width:calc(var(--w)/var(--rg)*100%);height:calc(var(--h)/var(--rg)*100cqw)}
+.tl-phu,.tl-dan{display:grid;place-items:center;text-align:center;white-space:nowrap;font:italic 600 max(14px,2.3cqw)/1 var(--serif)}
+.tl-phu{--x:250;--y:192;--w:700;--h:46;color:#23301B}.tl-dan{--x:200;--y:246;--w:800;--h:36;font-weight:500;color:#F6EFDC;text-shadow:0 1px 6px #0009}
+.tl-o{display:flex;flex-direction:column;align-items:center;text-align:center;color:#F8F1DE;text-decoration:none;border-radius:28px;transition:background .25s,box-shadow .25s}
+.tl-o b{font:700 max(15px,2.6cqw)/1.15 var(--serif);text-shadow:0 1px 5px #0007}
+.tl-o span{font:600 max(14px,1.9cqw)/1.25 var(--serif)}.tl-o>ul{display:none}
+.tl-o .ntc-mui{width:max(22px,3.4cqw);height:max(22px,3.4cqw);margin-top:max(5px,1cqw);background:#F3DDAB;color:#0F3225}.tl-o .ntc-mui svg{width:66%;height:66%}
+.tl-o--nhan{padding-top:7.9cqw;color:#33270C}.tl-o--nhan b,.tl-o--tri-tue b{text-shadow:none}.tl-o--nhan .ntc-mui{background:#33270C;color:#FBEFCF}
+.tl-o--nhan b,.tl-o--y b,.tl-o--dao b{font-size:max(25px,5cqw);text-transform:uppercase}
+.tl-o--y{padding-top:10cqw}.tl-o--dao{padding-top:11cqw}.tl-o--y span,.tl-o--dao span{font-size:max(15px,2.4cqw)}
+.tl-o--y-duc,.tl-o--phung-su{padding-top:5.7cqw}.tl-o--duong-sinh{padding-top:4.9cqw}.tl-o--y-duc span,.tl-o--phung-su span,.tl-o--duong-sinh span{display:none}
+.tl-o--tri-tue{padding-top:11.6cqw;border-radius:50%;color:#5B2513}.tl-o--tri-tue b{font-size:max(19px,3.6cqw)}.tl-o--tri-tue span{display:none}
+.tl-o:hover{background:radial-gradient(closest-side,#FFF3C638,transparent)}
+.tl-o:focus-visible,.tl-g:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tl-cham{position:relative;margin-top:6px}
+.tl-gt__ten{margin:20px 14px 0!important;padding:9px 14px;border-radius:99px;background:linear-gradient(100deg,#E2BE6A,#FAEBC0 50%,#E2BE6A);font:italic 700 18px/1.35 var(--serif)!important;color:#23301B!important}
+.tl-gt{display:grid;gap:10px;margin:14px 14px 0}
+.tl-g{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1.5px solid #D9B25E;border-radius:22px;background:linear-gradient(110deg,#1C4A2E,#143A26);color:#F8F1DE;text-decoration:none}
+.tl-g>svg{flex:none;width:40px;height:40px;color:#F1D488}.tl-g>span{flex:1}.tl-g b{display:block;font:700 20px/1.3 var(--serif)}.tl-g small{display:block;font-size:16px;line-height:1.4}.tl-g .ntc-mui{background:#F3DDAB;color:#0F3225}
+.tl-ket{width:fit-content;max-width:calc(100% - 28px);margin:18px auto 0;padding:10px 20px;border-radius:99px;background:linear-gradient(#FCE9B0,#EDC465);box-shadow:0 0 22px #F3CB6B66;font:italic 700 clamp(15px,4.3cqw,19px)/1.35 var(--serif);text-align:center;color:#17301F}
+.tl-ghi{padding-inline:20px}
+@media(min-width:640px) and (max-width:899px){.tl-tranh::before{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}}
+@media(min-width:900px){
+  .tl{--ox:0;--oy:0;--rg:1199;--cg:1312;padding:88px 0 26px}
+  .tl::before{content:"";position:absolute;z-index:-2;inset:-30px;background:linear-gradient(#0C2A1D99,#0C2A1DB3),url(img/triet-ly/tranh-mo.webp) 50% 50%/cover}.tl::after{display:none}
+  .tl-tranh{max-width:1080px}
+  .tl-tranh::before{aspect-ratio:1199/1312;background-image:url(img/triet-ly/tranh-1199.webp);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 3%,#000 97%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+  .tl-tranh br{display:none}.tl-o--tri-tue br{display:inline}
+  .tl-phu{font-size:2.35cqw}.tl-dan{font-size:1.85cqw}
+  .tl-o b{font-size:1.95cqw}.tl-o--nhan b,.tl-o--y b,.tl-o--dao b{font-size:3.5cqw}.tl-o--tri-tue b{font-size:2.7cqw;text-transform:uppercase}
+  .tl-o--nhan{padding-top:5.7cqw}.tl-o--y{padding-top:7.6cqw}.tl-o--dao{padding-top:8.5cqw}.tl-o--y-duc,.tl-o--phung-su{padding-top:4.3cqw}.tl-o--duong-sinh{padding-top:3.7cqw}.tl-o--tri-tue{padding-top:8.8cqw}
+  .tl-o span,.tl-o--y-duc span,.tl-o--phung-su span,.tl-o--duong-sinh span,.tl-o--tri-tue span{display:block;font-size:1.45cqw}.tl-o--tri-tue span{font-style:italic}
+  .tl-o--nhan span,.tl-o--y span,.tl-o--dao span{font-size:2cqw}
+  .tl-o>ul{display:block;margin-top:.5cqw;text-align:left}.tl-o>ul li{position:relative;padding-left:2.3cqw;font-size:1.55cqw;line-height:1.5}.tl-o--nhan>ul{margin-top:0}.tl-o--nhan>ul li{line-height:1.32}
+  .tl-o>ul li::before{content:"";position:absolute;left:.3cqw;top:.55em;width:1.15cqw;height:.72cqw;border-radius:0 100% 0 100%;background:#9CCB45}.tl-o--nhan>ul li::before{background:#4F8F2E}
+  .tl-o .ntc-mui{display:none}
+  .tl-cham{position:absolute;z-index:1;left:50%;top:calc(100%*1264/1312);transform:translateX(-50%);margin:0;padding:6px 18px;font-size:16px}
+  .tl-gt__ten,.tl-ket,.tl-g{position:absolute;box-sizing:border-box}
+  .tl-gt__ten,.tl-ket{left:0;right:0;width:auto;max-width:none;margin:0!important;padding:0;background:none;box-shadow:none;text-align:center}
+  .tl-gt__ten{top:calc(100%*957/1312);font-size:2.3cqw!important}.tl-ket{top:calc(100%*1190/1312);padding-left:7cqw;font-size:2.75cqw}
+  .tl-gt{display:block;margin:0}
+  .tl-g{left:calc(var(--x)/1199*100%);top:calc(var(--y)/1312*100%);width:calc(var(--w)/1199*100%);height:calc(var(--h)/1312*100%);display:block;padding:4.9cqw 0 0;border:0;border-radius:20px;background:none;text-align:center}
+  .tl-g>svg,.tl-g .ntc-mui{display:none}.tl-g b{font-size:2cqw}.tl-g small{font-size:1.45cqw}.tl-g small br{display:inline}
+  .tl-g:hover{background:#FFF3C61F}
+}
+.tl-tr__anh{border-radius:50%}
+.tl-thu{max-width:720px;margin:20px auto 0}.tl-thu .ntc-tr__loai{color:#F1D488}
+.tl-thu ol,.tl-muoi{list-style:none;counter-reset:b;margin:10px 0 0;padding:0}
+.tl-thu li,.tl-muoi li{counter-increment:b;position:relative;margin:0;padding:10px 0 10px 52px;font-size:19px;line-height:1.5}
+.tl-thu li::before,.tl-muoi li::before{content:counter(b);position:absolute;left:0;top:7px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#F3DDAB;color:#0F3225;font:700 19px/1 var(--serif)}
+.tl-thu a{color:var(--vg);text-decoration:underline;text-underline-offset:4px}.tl-thu__dan{margin:8px 0 0;padding:10px 16px;border-radius:14px;background:#0F3225;color:#F1D488}
+.tl-muoi li{font-size:18px}.tl-muoi b,.tl-muoi span{display:block}

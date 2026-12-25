@@ -24,7 +24,7 @@
   "ngay": "2026-12-23"
  },
  "nhan-y-dao/triet-ly-nhan-y-dao/": {
-  "dau": "56d39e26cd9e",
+  "dau": "7236ee060a6c",
   "ngay": "2026-12-25"
  },
  "cong-viec/dang-ky-hoc/": {
@@ -121,6 +121,46 @@
  },
  "nen-tang-chuyen-mon/nang-luong-tam-linh/": {
   "dau": "791faf8d2b5f",
+  "ngay": "2026-12-25"
+ },
+ "nhan-y-dao/triet-ly-nhan-y-dao/nhan/": {
+  "dau": "ef147cf4c9f1",
+  "ngay": "2026-12-25"
+ },
+ "nhan-y-dao/triet-ly-nhan-y-dao/y/": {
+  "dau": "a6c80f984521",
+  "ngay": "2026-12-25"
+ },
+ "nhan-y-dao/triet-ly-nhan-y-dao/dao/": {
+  "dau": "2a4a961cae5c",
+  "ngay": "2026-12-25"
+ },
+ "nhan-y-dao/triet-ly-nhan-y-dao/y-duc/": {
+  "dau": "5486939f0302",
+  "ngay": "2026-12-25"
+ },
+ "nhan-y-dao/triet-ly-nhan-y-dao/phung-su/": {
+  "dau": "fddf6d763c3f",
+  "ngay": "2026-12-25"
+ },
+ "nhan-y-dao/triet-ly-nhan-y-dao/duong-sinh/": {
+  "dau": "d51247ffa7f9",
+  "ngay": "2026-12-25"
+ },
+ "nhan-y-dao/triet-ly-nhan-y-dao/tri-tue/": {
+  "dau": "1c2aa146f1d7",
+  "ngay": "2026-12-25"
+ },
+ "nhan-y-dao/triet-ly-nhan-y-dao/ban-than/": {
+  "dau": "b6681fcd1685",
+  "ngay": "2026-12-25"
+ },
+ "nhan-y-dao/triet-ly-nhan-y-dao/nghe-nghiep/": {
+  "dau": "e34a36fee8a7",
+  "ngay": "2026-12-25"
+ },
+ "nhan-y-dao/triet-ly-nhan-y-dao/cong-dong/": {
+  "dau": "162aa45bcb37",
   "ngay": "2026-12-25"
  }
 }
