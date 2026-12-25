@@ -134,7 +134,34 @@ for ten, (vom, bang) in VOM.items():
     bong = cv2.GaussianBlur(np.array(lom).astype('float32') / 255, (0, 0), 6)[..., None]  # tối dần sát khung gỗ
     n, l = np.array(nen).astype('float32'), np.array(lop).astype('float32') * np.clip(.35 + .7 * bong, 0, 1)
     nen = Image.fromarray((n * (1 - lom_np[..., None]) + l * lom_np[..., None]).astype('uint8'))
+# Lớp chiều sâu (3D): hai hàng cổng tách thành lớp riêng có nền trong; tranh phía sau được vá chỗ cổng cũ
+COT = {
+    'trai': [[(196, 432), (196, 418), (207, 416), (201, 300), (206, 282), (222, 246), (252, 212), (292, 193), (345, 188), (398, 193), (440, 212), (470, 246), (486, 282), (493, 300), (489, 416), (497, 418), (497, 432), (449, 434), (449, 640), (400, 640), (400, 500), (230, 434)],
+             [(110, 658), (110, 643), (122, 640), (110, 520), (118, 498), (138, 462), (172, 430), (214, 412), (265, 407), (318, 412), (362, 430), (394, 462), (414, 498), (422, 520), (418, 640), (428, 643), (428, 658)],
+             [(104, 919), (104, 903), (118, 900), (106, 752), (114, 728), (134, 692), (168, 658), (212, 641), (264, 636), (318, 641), (362, 658), (394, 692), (410, 728), (417, 752), (410, 900), (416, 903), (416, 919)]],
+}
+COT['phai'] = [[(1035, 434), (1035, 418), (1046, 416), (1038, 300), (1046, 282), (1062, 246), (1092, 212), (1134, 193), (1187, 188), (1240, 193), (1282, 212), (1312, 246), (1326, 282), (1334, 300), (1328, 416), (1339, 418), (1339, 434), (1300, 436), (1130, 500), (1130, 640), (1081, 640), (1081, 436)],
+               [(1103, 659), (1103, 643), (1116, 640), (1107, 520), (1114, 498), (1136, 462), (1170, 430), (1212, 411), (1264, 406), (1318, 411), (1362, 430), (1394, 462), (1414, 498), (1423, 520), (1418, 640), (1428, 643), (1428, 659)],
+               [(1118, 920), (1118, 903), (1130, 900), (1120, 752), (1128, 728), (1148, 692), (1180, 658), (1222, 640), (1268, 635), (1318, 640), (1358, 658), (1390, 692), (1408, 728), (1422, 752), (1416, 900), (1426, 903), (1426, 920)]]
+KHUNG_COT = {'trai': (96, 176, 508, 930), 'phai': (1024, 176, 1440, 930)}
+lo = np.zeros((H, W), 'uint8')
+for ten, ds in COT.items():
+    ma = np.max([np.array(da_giac(nen.size, k, 1.6)) for k in ds], axis=0)
+    lo = np.maximum(lo, (ma > 8).astype('uint8'))
+    lop = nen.convert('RGBA')
+    lop.putalpha(Image.fromarray(ma))
+    k = KHUNG_COT[ten]
+    lop.crop(k).save(RA / f'cong-cot-{ten}.webp', quality=80, alpha_quality=80, method=6)
+nen_co_cong = nen
+lo[826:972, 490:1040] = np.maximum(lo[826:972, 490:1040], np.array(da_giac(nen.size, [(500, 900), (520, 850), (560, 836), (970, 836), (1012, 850), (1032, 900), (1012, 950), (970, 966), (560, 966), (520, 950)]))[826:972, 490:1040] // 200)
+nen = Image.fromarray(va(np.array(nen), cv2.dilate(lo, np.ones((7, 7))), thu=4))
 luu(nen, 'vuon-mt', (1536, 1100), 82)
+nen = nen_co_cong
+# Cành tre gần mắt nhất: lấy lá trên nền tối của hình dọc
+t = np.array(Image.open(O / 'mau-dien-thoai-goc-thay-gui.png').convert('RGB'))[0:330, 0:215].astype('float32')
+sg = np.clip((t[..., 1] * 1.0 - t[..., 2] * .55 - 62) / 55, 0, 1) * (1 - np.clip((np.arange(215) - 165) / 45, 0, 1))[None] * (1 - np.clip((np.arange(330) - 190) / 55, 0, 1))[:, None]
+la_gan = Image.fromarray(np.dstack([t, sg * 255]).clip(0, 255).astype('uint8'), 'RGBA').resize((430, 660), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.6))
+la_gan.save(RA / 'la-tre-gan.webp', quality=76, alpha_quality=70, method=6)
 
 # ---------- Điện thoại ----------
 d = np.array(Image.open(O / 'mau-dien-thoai-goc-thay-gui.png').convert('RGB'))
