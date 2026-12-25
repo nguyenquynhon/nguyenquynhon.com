@@ -7116,7 +7116,6 @@ def phan_cach(cau):
 CHEN_PC = {
     'kg-tam.html': [('id="viec-nho"', 'Hiểu mình · Biết chăm sóc · Sống tỉnh thức.'), ('id="dong-hanh"', 'Dùng lòng biết ơn để kết nối nhân duyên.')],
     'cham-soc.html': [('id="phuong-phap"', 'Dùng đôi bàn tay để phụng sự.')],
-    'nyd-gt.html': [('id="ba-nen-tang"', 'Lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành.'), ('id="loi-ket"', 'Dùng tri thức để khai mở.')],
     'hoi-tho.html': [('id="doi-song"', 'Hơi thở nhắc ta nhận biết nơi mình đang hiện diện.')],
     'y-nghia-logo.html': [('id="ba-tang"', 'Hướng về ánh sáng, vươn lên từ sự sống.'), ('id="loi-nhac"', 'Một khoảnh khắc biết dừng lại cũng là thực hành tỉnh thức.')],
     'giai-ma.html': [('id="ba-gia-tri"', 'Lấy Đức làm gốc, lấy Nghiêm để tự rèn, lấy Trí để soi đường.')],
@@ -9976,6 +9975,13 @@ for _k, _v in NT_TRANG:
     DUONG[f'nt-{_k}.html'], TEN_DUONG[f'nen-tang-chuyen-mon/{_k}/'] = f'nen-tang-chuyen-mon/{_k}/', _v
     CHA_RIENG[f'nen-tang-chuyen-mon/{_k}/'] = 'nen-tang-chuyen-mon/'
     CN_GIU.add(f'nt-{_k}.html')
+# Mười phần của tranh Triết lý Nhân Y Đạo: mỗi phần một trang /nhan-y-dao/triet-ly-nhan-y-dao/<slug>/ (nội dung ở NYT_PHAN)
+NYT_TRANG = [('nhan', 'Nhân'), ('y', 'Y'), ('dao', 'Đạo'), ('y-duc', 'Y đức'), ('phung-su', 'Phụng sự'), ('duong-sinh', 'Dưỡng sinh'), ('tri-tue', 'Trí tuệ'),
+            ('ban-than', 'Với bản thân'), ('nghe-nghiep', 'Với nghề nghiệp'), ('cong-dong', 'Với cộng đồng')]
+for _k, _v in NYT_TRANG:
+    DUONG[f'tl-{_k}.html'], TEN_DUONG[f'nhan-y-dao/triet-ly-nhan-y-dao/{_k}/'] = f'nhan-y-dao/triet-ly-nhan-y-dao/{_k}/', _v
+    CHA_RIENG[f'nhan-y-dao/triet-ly-nhan-y-dao/{_k}/'] = 'nhan-y-dao/triet-ly-nhan-y-dao/'
+    CN_GIU.add(f'tl-{_k}.html')
 TEN_DUONG.update({'thuc-hanh/bat-dau/': 'Bắt đầu', 'nhan-y-dao/triet-ly-nhan-y-dao/': 'Triết lý Nhân Y Đạo'})
 CHA_RIENG['thuc-hanh/bat-dau/'] = 'thuc-hanh/'
 CHA_RIENG['nhan-y-dao/triet-ly-nhan-y-dao/'] = ''
@@ -9987,7 +9993,7 @@ MENU = [(CC_TEN, 'Về Thầy Nhơn'), ('cham-soc.html', 'Chăm sóc'), ('phap-l
         ('dong-hanh.html', 'Công việc'), ('sk-san-pham.html', 'Sản phẩm & Sách')]
 NUT_HANH_TRINH = ('dat-lich.html', 'Đặt lịch gặp')
 TRANG_MENU = {h for h, _ in MENU} | {NUT_HANH_TRINH[0]}
-KHAM_PHA = [(CC_TEN, 'Hành trình của tôi'), ('nen-tang.html', 'Nền tảng chuyên môn'), ('chung-nhan.html', 'Chứng nhận và giấy phép'), ('phap-lanh.html', 'Bài thực hành miễn phí'),
+KHAM_PHA = [(CC_TEN, 'Hành trình của tôi'), ('nyd-gt.html', 'Triết lý Nhân Y Đạo'), ('nen-tang.html', 'Nền tảng chuyên môn'), ('chung-nhan.html', 'Chứng nhận và giấy phép'), ('phap-lanh.html', 'Bài thực hành miễn phí'),
             ('dong-hanh.html#dao-tao', 'Lớp đào tạo'), ('sk-san-pham.html', 'Sản phẩm dưỡng sinh'), ('dat-lich.html', 'Đặt lịch gặp miễn phí')]
 
 
@@ -10374,11 +10380,122 @@ def nt_trang(i):
 """
 
 
-CN_THAN = {GM_TEN: phap_danh, 'bat-dau.html': bat_dau, 'phap-lanh/an-toan.html': an_toan, 'index.html': home, 'phap-lanh.html': phap_lanh, 'dong-hanh.html': dong_hanh, 'sk-san-pham.html': sk_san_pham, 'cham-soc.html': cham_soc}
+# ---- Triết lý Nhân Y Đạo: cổng thứ nhất của trang chủ. Ba vòng Nhân · Y · Đạo theo tranh Thầy gửi 25/12/2026 ----
+# nyd_tranh = trang tổng, mỗi phần của tranh là một nút mở trang riêng; dữ liệu ở NYT_PHAN, địa chỉ ở NYT_TRANG (cùng thứ tự).
+# Tranh đã xóa chữ in sẵn bằng anh-goc/triet-ly/tach_hinh.py; chữ trên tranh là HTML, đặt theo tọa độ tranh gốc 1199×1312.
+_nyt_toi = lambda x: re.sub(r'\b[Tt]ôi\b', 'Thầy Nhơn', x.replace('của tôi', 'của mình'))
+_nyt_ds = lambda ds: '<ul class="ds">' + ''.join(f'<li>{x}</li>' for x in ds) + '</ul>'
+# k, tên, nhãn nhỏ, dòng phụ, câu chính, [ô hình], (việc làm thử, [bước], lời dặn), [(phần mở thêm, ruột)], (nút, link)
+NYT_PHAN = [
+    dict(k='nhan', t='Nhân', loai='Vòng thứ nhất', phu='Con người là gốc', cau='Hiểu người để chăm sóc.',
+         o=[('noi-chuyen', 'Hiểu mình – Hiểu người', 'Nghe trước, khuyên sau'), ('yeu-thuong', 'Tu dưỡng tâm lành', 'Bớt phán xét, thêm cảm thông'), ('nhom', 'Sống có trách nhiệm', 'Giữ mình, nghĩ đến người')],
+         thu=('Lắng nghe một người thân', ['Cất điện thoại, ngồi xuống bên cạnh.', 'Hỏi: “Hôm nay trong người thế nào?”', 'Nghe hết câu. Chưa vội khuyên.'], ''),
+         them=[], nut=('Đọc hành trình Thầy Nhơn', CC_TEN)),
+    dict(k='y', t='Y', loai='Vòng thứ hai', phu='Tri thức & Kỹ thuật', cau='Hiểu y để hành nghề.',
+         o=[('kinh-lac', 'Y học cổ truyền', 'Gốc của cách chăm sóc'), ('la', 'Phương pháp tự nhiên', 'Yoga, hơi thở, xoa bóp'), ('khien', 'Thực hành an toàn', 'Biết lúc nào nên dừng'), ('mot-vung', 'Ứng dụng phù hợp', 'Theo tuổi, sức, bệnh nền')],
+         thu=('Trước khi tập một bài mới', ['Nhớ lại: mình có bệnh nền, đang mang thai hay mới mổ không? Có thì hỏi bác sĩ trước.', 'Làm nhẹ và chậm, vài phút thôi.', 'Đau tăng, chóng mặt, khó thở thì dừng ngay.'], ''),
+         them=[], nut=('Xem nền tảng chuyên môn', 'nen-tang.html')),
+    dict(k='dao', t='Đạo', loai='Vòng thứ ba', phu='Lối sống tỉnh thức', cau='Tu dưỡng để phụng sự.',
+         o=[('nui', 'Thuận tự nhiên', 'Ăn ngủ theo nhịp ngày đêm'), ('thien', 'Giữ tâm an, cân bằng', 'Chậm lại khi thấy vội'), ('sach', 'Tu học và rèn luyện', 'Mỗi ngày một chút'), ('ban-tay', 'Phụng sự cuộc đời', 'Giúp trong sức mình')],
+         thu=('Một phút ngồi yên', ['Ngồi thẳng lưng, thả lỏng hai vai.', 'Hít vào 4 giây, thở ra 6 giây.', 'Làm sáu nhịp, rồi ngồi yên thêm một chút.'], 'Chóng mặt thì thở lại bình thường.'),
+         them=[], nut=('Tập thở bụng chậm', CN_BAI[0])),
+    dict(k='y-duc', t='Y đức', loai='Nhân + Y', phu='Có nghề, có lòng', cau='Chuyên môn không thể thiếu đạo đức.',
+         o=[('chap-tay', 'Trung thực', 'Biết nói biết, chưa biết nói chưa'), ('yeu-thuong', 'Tôn trọng', 'Bạn là người quyết định'), ('khien', 'Đúng phạm vi', 'Không hứa chữa khỏi'), ('khoa', 'Giữ kín', 'Chuyện của bạn, bạn cho mới kể')],
+         thu=('Ba câu nên hỏi người chăm sóc bạn', ['“Anh chị có giấy phép hành nghề không?”', '“Sẽ làm gì, trong bao lâu, giá bao nhiêu?”', '“Khi nào thì tôi nên đi bác sĩ?”'], 'Hỏi như vậy là đúng, không phải là khó tính.'),
+         them=[('Mười nguyên tắc Nhân Y Đạo', '<ol class="tl-muoi">' + ''.join(f'<li><b>{t}</b><span>{_nyt_toi(m)}</span></li>' for t, m in MUOI_NT) + '</ol>')], nut=('Xem giấy phép hành nghề', 'chung-nhan.html')),
+    dict(k='phung-su', t='Phụng sự', loai='Nhân + Đạo', phu='Giúp người từ tâm lành', cau='Cho đi trong sức mình, không mong người mang ơn.',
+         o=[('sen', 'Chăm sóc tại chùa', 'Cùng Tăng Ni và Phật tử'), ('giang-vien', 'Chia sẻ kiến thức', 'Để người nghe tự làm được'), ('chia-khoa', 'Không tạo lệ thuộc', 'Bạn tự chăm được mình')],
+         thu=('Chăm một người trong nhà', ['Rót cho người ấy một ly nước ấm.', 'Xoa ấm hai tay, đặt nhẹ lên vai người ấy một lúc.', 'Hỏi: “Vậy có dễ chịu không?” Không thì thôi.'], 'Không ấn mạnh, không bẻ khớp.'),
+         them=[], nut=('Xem nhật ký phụng sự', 'cd-nhat-ky.html')),
+    dict(k='duong-sinh', t='Dưỡng sinh', loai='Y + Đạo', phu='Chăm mình mỗi ngày', cau='Giữ sức khi còn khỏe, đừng chờ đến lúc mệt.',
+         o=[('com', 'Ăn vừa đủ', 'Đúng bữa, nhai chậm'), ('ngu', 'Ngủ đúng giờ', 'Tắt điện thoại sớm'), ('di-bo', 'Vận động vừa sức', 'Đều hơn là nhiều'), ('tho-bung', 'Thở chậm', 'Vài phút mỗi ngày')],
+         thu=('Một ngày dưỡng sinh', [f'Sáng: <a href="{CN_BAI[2]}">đánh thức khớp</a>, 8 phút.', f'Giữa ngày: <a href="{CN_BAI[1]}">giãn cổ vai gáy</a>, 5 phút.', f'Tối: <a href="{CN_BAI[4]}">thả lỏng trước khi ngủ</a>, 7 phút.'], 'Bận thì chọn một bài là đủ.'),
+         them=[], nut=('Xem cả năm bài tập', 'phap-lanh.html')),
+    dict(k='tri-tue', t='Trí tuệ', loai='Hợp nhất Nhân – Y – Đạo', phu='Biết tự chăm sóc mình', cau='Đủ ba điều, mỗi người tự soi đường cho mình.',
+         o=[('yeu-thuong', 'Có lòng nhân', 'Để biết trân trọng con người'), ('sach', 'Có tri thức', 'Để biết cách chăm sóc'), ('thien', 'Có tu dưỡng', 'Để biết soi lại chính mình')],
+         thu=('Ba câu tự hỏi mỗi tối', ['Hôm nay cơ thể mình nói gì?', 'Mình đã nghe và chăm nó thế nào?', 'Ngày mai mình bớt đi một điều gì?'], ''),
+         them=[('Nhân Y Đạo là gì?', '<p>Nhân Y Đạo là triết lý định hướng riêng của Thầy Nhơn, kết hợp hai phương diện:</p>' + _nyt_ds(['Xây dựng nhận thức và năng lực chăm sóc sức khỏe cho cộng đồng.', 'Bồi dưỡng tri thức, phẩm chất, y đức và trách nhiệm cho người hành nghề chăm sóc sức khỏe.']))],
+         nut=('Hôm nay bạn cần gì?', 'bat-dau.html')),
+    dict(k='ban-than', t='Với bản thân', loai='Ứng dụng trong đời sống', phu='Rèn thân – Dưỡng tâm – Khai mở trí tuệ', cau='Chăm mình trước, rồi mới chăm được người.',
+         o=[('gian-co', 'Rèn thân', 'Tập nhẹ mỗi ngày'), ('thien', 'Dưỡng tâm', 'Ngồi yên, thở chậm'), ('sach', 'Khai mở trí tuệ', 'Đọc, học, tự soi lại')],
+         thu=('Bắt đầu với năm phút', ['Chọn một bài ngắn, hợp với mình.', 'Tập cùng một giờ mỗi ngày.', 'Ghi lại một dòng: hôm nay thấy thế nào?'], ''),
+         them=[], nut=('Chọn bài cho hôm nay', 'bat-dau.html')),
+    dict(k='nghe-nghiep', t='Với nghề nghiệp', loai='Ứng dụng khi làm nghề', phu='Tri thức, tâm từ và y đức', cau='Làm nghề cũng là một con đường tu dưỡng chính mình.',
+         o=[('sach', 'Tri thức', 'Học cả đời, làm có căn cứ'), ('yeu-thuong', 'Tâm từ', 'Thương người như người nhà'), ('khien', 'Y đức', 'Đúng phạm vi, đúng lời hứa')],
+         thu=('Trước mỗi buổi chăm sóc', ['Rửa tay sạch, thở chậm ba nhịp.', 'Hỏi bệnh nền, chỗ đau, thuốc đang uống.', 'Nói rõ mình sắp làm gì và xin phép.'], 'Gặp dấu hiệu lạ thì dừng, khuyên người ấy đi khám.'),
+         them=[('Những điều Nhân Y Đạo giữ gìn', _nyt_ds(NYD_CAM_KET)), ('Dành cho người học nghề', f'<p>{NYD_NHOM[1][1]}</p>')], nut=('Xem lớp đào tạo', 'dong-hanh.html#dao-tao')),
+    dict(k='cong-dong', t='Với cộng đồng', loai='Ứng dụng khi sống cùng nhau', phu='Chia sẻ, hỗ trợ và phụng sự', cau='Một người biết cách, cả nhà cùng khỏe.',
+         o=[('giang-vien', 'Chia sẻ kiến thức', 'Workshop, lớp ngắn'), ('nhom', 'Hỗ trợ', 'Cùng tập, cùng nhắc nhau'), ('ban-tay', 'Phụng sự', 'Chăm sóc tại chùa, đạo tràng')],
+         thu=('Rủ một người cùng tập', ['Chọn một người: cha mẹ, bạn đời, hàng xóm.', f'Cùng làm một <a href="phap-lanh.html">bài ngắn</a>.', 'Hẹn nhau tập lại vào ngày mai.'], ''),
+         them=[('Nhân Y Đạo dành cho cộng đồng', f'<p>{NYD_NHOM[0][1]}</p>')], nut=('Xem các buổi đã làm', 'dong-hanh.html'))]
+assert [x['k'] for x in NYT_PHAN] == [k for k, _ in NYT_TRANG]
+# vùng bấm trên tranh (x, y, rộng, cao), dòng phụ xuống dòng trên điện thoại, các ý nhỏ (chỉ máy tính)
+_TL_VUNG = {'nhan': ((432, 300, 342, 218), 'Con người là gốc', ['Hiểu mình – Hiểu người', 'Tu dưỡng tâm lành', 'Sống có trách nhiệm']),
+            'y': ((166, 545, 296, 330), 'Tri thức <br>&amp; Kỹ thuật', ['Y học cổ truyền', 'Phương pháp tự nhiên', 'Thực hành an toàn', 'Ứng dụng phù hợp']),
+            'dao': ((742, 545, 296, 330), 'Lối sống <br>tỉnh thức', ['Thuận tự nhiên', 'Giữ tâm an, cân bằng', 'Tu học và rèn luyện', 'Phụng sự cuộc đời']),
+            'y-duc': ((396, 508, 138, 134), 'Nhân + Y', []), 'phung-su': ((674, 508, 138, 134), 'Nhân + Đạo', []), 'duong-sinh': ((506, 784, 190, 138), 'Y + Đạo', []),
+            'tri-tue': ((485, 552, 232, 232), 'Hợp nhất <br>Nhân – Y – Đạo', [])}
+
+
+def _tl_vong(x):
+    (a, b, c, d), phu, y = _TL_VUNG[x['k']]
+    ten = x['t'].replace(' ', ' <br>') if x['k'] == 'phung-su' else x['t']
+    return (f'<li><a class="tl-o tl-o--{x["k"]}" href="tl-{x["k"]}.html" style="--x:{a};--y:{b};--w:{c};--h:{d}"><b>{ten}</b><span>{phu}</span>'
+            + (f'<ul>{"".join(f"<li>{i}</li>" for i in y)}</ul>{_NT_MUI}' if y else '') + '</a></li>')
+
+
+_TL_IC = {'ban-than': '<circle cx="24" cy="14" r="8"/><path d="M7 42c0-11 7-17 17-17s17 6 17 17z"/>', 'nghe-nghiep': '<rect x="5" y="14" width="38" height="27" rx="4"/><path d="M17 14V8h14v6M5 26h38M24 23v6"/>',
+          'cong-dong': '<circle cx="24" cy="14" r="7"/><path d="M11 41c0-10 5-16 13-16s13 6 13 16zM12 24a6 6 0 1 1 1-11M36 24a6 6 0 1 0-1-11M8 38H3c0-7 3-11 8-12M40 38h5c0-7-3-11-8-12"/>'}
+_TL_GT = {'ban-than': ('Rèn thân – Dưỡng tâm <br>Khai mở trí tuệ', (170, 1010, 262, 156)), 'nghe-nghiep': ('Làm nghề bằng tri thức, <br>tâm từ và y đức', (468, 1010, 262, 156)), 'cong-dong': ('Chia sẻ kiến thức, <br>hỗ trợ và phụng sự', (772, 1010, 262, 156))}
+nyd_tranh = f"""
+<div class="ntc tl">
+<section class="tl-tranh" aria-labelledby="tl-ten">
+  <h1 id="tl-ten" class="an">Triết lý Nhân Y Đạo</h1>
+  <p class="tl-phu">Con người – Tri thức – Lối sống hòa hợp</p>
+  <p class="tl-dan">Làm nghề cũng là một con đường tu dưỡng chính mình.</p>
+  <nav aria-label="Ba vòng Nhân, Y, Đạo"><ul class="tl-vong">{''.join(map(_tl_vong, NYT_PHAN[:7]))}</ul></nav>
+  <p class="ntc-cham tl-cham">{_vn_ic('<path d="M18 26V10a4 4 0 0 1 8 0v12l10 3c3 1 4 3 4 6l-2 11H20L10 31c-2-3 2-6 5-4zM11 13a11 11 0 0 1 22 0"/>')}Chạm vào phần bạn muốn đọc</p>
+  <h2 class="tl-gt__ten">Giá trị ứng dụng <br>trong đời sống &amp; nghề nghiệp</h2>
+  <ul class="tl-gt">{''.join(f'<li><a class="tl-g" href="tl-{x["k"]}.html" style="--x:{v[0]};--y:{v[1]};--w:{v[2]};--h:{v[3]}">{_vn_ic(_TL_IC[x["k"]])}<span><b>{x["t"]}</b><small>{m}</small></span>{_NT_MUI}</a></li>' for x in NYT_PHAN[7:] for m, v in [_TL_GT[x["k"]]])}</ul>
+  <p class="tl-ket">Hiểu mình · Biết chăm sóc · Sống tỉnh thức</p>
+</section>
+<p class="ntc-ghi tl-ghi">Không thay thế việc thăm khám, chẩn đoán và điều trị y khoa.</p>
+</div>
+"""
+
+
+def tl_trang(i):
+    """Trang riêng của một phần trong tranh Triết lý: hình, một câu, vài ý, một việc làm thử."""
+    x, ke = NYT_PHAN[i], NYT_PHAN[(i + 1) % len(NYT_PHAN)]
+    viec, buoc, dan = x['thu']
+    return f"""
+<div class="ntc">
+<section class="ntc-tr khung"><span class="ntc-tr__anh tl-tr__anh"><img src="assets/img/triet-ly/{x['k']}.webp" width="400" height="400" alt="" decoding="async"></span><div>
+  <p class="ntc-tr__loai">{x['loai']}</p>
+  <h1>{x['t']}</h1>
+  <p class="ntc-tr__en">{x['phu']}</p>
+  <p class="ntc-tr__cau">{x['cau']}</p></div>
+</section>
+<section class="ntc-muc" style="padding-top:0"><div class="khung">
+  {luoi_hinh(x['o'], f"ntc-lh ntc-lh--{len(x['o'])}", 64)}
+  <article class="ntc-the tl-thu"><p class="ntc-tr__loai">Làm thử hôm nay</p><h2>{viec}</h2>
+    <ol>{''.join(f'<li><span>{b}</span></li>' for b in buoc)}</ol>{f'<p class="tl-thu__dan">{dan}</p>' if dan else ''}</article>
+  {''.join(mo_them(a, b) for a, b in x['them'])}
+</div></section>
+<section class="ntc-muc ntc-muc--sang"><div class="khung">
+  <p class="ntc-nut"><a class="nut" href="{x['nut'][1]}">{x['nut'][0]}</a><a class="nut vien" href="nyd-gt.html">Về tranh Nhân Y Đạo</a></p>
+  <a class="ntc-ke" href="tl-{ke['k']}.html"><small>Xem tiếp</small><b>{ke['t']}</b>{_NT_MUI}</a>
+  <p class="ntc-ghi">Không thay thế việc thăm khám, chẩn đoán và điều trị y khoa. <a href="phap-lanh/an-toan.html">Khi nào cần đi khám?</a></p>
+</div></section>
+</div>
+"""
+
+
+CN_THAN = {'nyd-gt.html': nyd_tranh, GM_TEN: phap_danh, 'bat-dau.html': bat_dau, 'phap-lanh/an-toan.html': an_toan, 'index.html': home, 'phap-lanh.html': phap_lanh, 'dong-hanh.html': dong_hanh, 'sk-san-pham.html': sk_san_pham, 'cham-soc.html': cham_soc}
 # Tiêu đề ≤ 65 ký tự, từ khóa đứng đầu; mô tả ≤ 155 ký tự, nói rõ được gì, ở đâu (Thầy giao chuẩn SEO 23/12/2026).
 _t = lambda x: f'{x} · {TEN_WEB}'
 CN_TIEU_DE = {'index.html': f'{TEN_WEB} | Chăm sóc sức khỏe tự nhiên tỉnh thức',
-              'bat-dau.html': _t('Hôm nay bạn cần gì? Bài tập ngắn'), 'nyd-gt.html': _t('Triết lý Nhân · Y · Đạo'),
+              'bat-dau.html': _t('Hôm nay bạn cần gì? Bài tập ngắn'), 'nyd-gt.html': _t('Triết lý Nhân Y Đạo'),
               'nen-tang.html': _t('Nền tảng chuyên môn'),
               'phap-lanh.html': _t('5 bài tập dưỡng sinh ngắn tại nhà'),
               'phap-lanh/an-toan.html': _t('Khi nào gọi 115, khi nào cần đi khám'),
@@ -10394,7 +10511,7 @@ CN_TIEU_DE = {'index.html': f'{TEN_WEB} | Chăm sóc sức khỏe tự nhiên t�
               CC_TEN: _t('Hành trình của Nguyễn Quý Nhơn')}
 CN_MO_TA = {'index.html': 'Thầy Nhơn (Nguyễn Quý Nhơn), Y sĩ Y học cổ truyền tại Quảng Ngãi. Hiểu mình, học cách tự chăm sóc, thực hành dưỡng sinh và sống tỉnh thức mỗi ngày.',
             'bat-dau.html': 'Mỏi cổ vai gáy, căng thẳng, khó ngủ hay người cứng: chọn điều bạn cần hôm nay, làm một bài tập ngắn miễn phí cùng Thầy Nhơn.',
-            'nyd-gt.html': 'Nhân Y Đạo của Thầy Nhơn: lấy nhân làm gốc, lấy y làm phương tiện, lấy đạo làm đường hành trong chăm sóc sức khỏe tự nhiên.',
+            'nyd-gt.html': 'Nhân là con người, Y là tri thức, Đạo là lối sống. Ba vòng gặp nhau thành y đức, phụng sự, dưỡng sinh và trí tuệ. Bấm từng phần để đọc.',
             'nen-tang.html': 'Một gốc Y học cổ truyền, bảy nhánh tích hợp: Yoga trị liệu, Diện chẩn, khí công, thiền, Kinesiology, y học tự nhiên, năng lượng. Bấm để xem từng nhánh.',
             'phap-lanh.html': 'Năm bài tập dưỡng sinh miễn phí, 3–8 phút, có hình từng bước: thở bụng, giãn cổ vai gáy, xoay khớp, dịu căng thẳng, thả lỏng trước khi ngủ.',
             'phap-lanh/an-toan.html': 'Chín dấu hiệu cần gọi 115 ngay, sáu điều nhớ khi tập tại nhà và những ai nên hỏi bác sĩ trước. Có hình, dễ nhớ cho cả gia đình.',
@@ -10410,7 +10527,7 @@ CN_MO_TA = {'index.html': 'Thầy Nhơn (Nguyễn Quý Nhơn), Y sĩ Y học c�
             GM_TEN: 'Đức là chân thành, Nghiêm là cẩn trọng, Trí là hiểu biết: ba chữ 德嚴智 Nguyễn Quý Nhơn giữ khi học và làm nghề chăm sóc sức khỏe.',
             CC_TEN: 'Từ một kỹ sư đau bệnh nhiều năm đến Y sĩ Y học cổ truyền: bảy chặng đường của Nguyễn Quý Nhơn (Thầy Nhơn), người chăm sóc sức khỏe tự nhiên.'}
 # Ảnh hiện khi chia sẻ link lên Facebook, Zalo: anh-goc/og/tao.js vẽ ra site/assets/img/og/<tên>.jpg (1200×630)
-_og = {'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
+_og = {'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
        XB_TEN: 'hoc-xoa-bop', YT_TEN: 'hoc-yoga', 'dat-lich.html': 'dat-lich', 'hv-dang-ky.html': 'cong-viec',
        **{pe_khoa(b): b['slug'] for b in PE_HIEN if b['id'] in PE_NGAN}}
 ANH_OG.pop(CC_TEN, None)
@@ -10456,12 +10573,6 @@ def _cn_doi(t, td, mt, than, goc):
         than = CN_THAN[t]
     if t in CN_GIU:  # khối điều hướng sang các nhóm Không gian (đã ẩn) không còn ý nghĩa ở web cá nhân
         than = re.sub(r'<section class="muc kgh-nhom".*?</section>', '', than, flags=re.S)
-    if t == 'nyd-gt.html':  # mở lại cho cổng Triết lý (25/12/2026); sáu trang con vẫn ẩn nên gỡ lối vào
-        than = re.sub(r'<section class="muc[^"]*" id="chuyen-muc">.*?</section>', '', than, flags=re.S)
-        than = than.replace('href="y-dao/y-thuat.html"', 'href="nen-tang.html"').replace('href="y-dao/y-hanh.html"', 'href="phap-lanh.html"')
-        than = than.replace('<b>04</b><i></i>Lời cam kết', '<b>03</b><i></i>Lời cam kết').replace(' Xem thêm <a href="tinh-thuc/loi-cam-ket.html">Lời cam kết của Quý Nhơn</a> ở trang Tỉnh Thức.', '')
-        than = re.sub(r'<nav class="tt-nav".*?</nav>', '', than, flags=re.S)
-        than = re.sub(r'(<nav class="nhom-nut nyd-di"[^>]*>).*?</nav>', r'\1<a class="nut" href="bat-dau.html">Bắt đầu chăm sóc chính mình</a><a class="nut vien" href="nen-tang.html">Nền tảng chuyên môn</a></nav>', than, flags=re.S)
     if t == 'cd-nhat-ky.html':
         than = than.replace('<a class="buoc-tiep hien-dan" href="dang-ky.html"><small>Học viện Sức khỏe Tỉnh thức</small><b>Đăng ký thành viên →</b><span>Để lại vài dòng, tôi nhắn Zalo cho bạn khi có hoạt động mới.</span></a>',
                             '<a class="buoc-tiep hien-dan" href="dat-lich.html"><small>Gặp tôi</small><b>Đặt lịch gặp miễn phí →</b><span>Bạn kể, tôi lắng nghe.</span></a>')
@@ -10502,6 +10613,12 @@ for _i, _x in enumerate(NT_NHANH):
     CN_MO_TA[_kh] = f"{_nt_ten(_x)}: {_x['cau']} Thầy Nhơn dùng thế nào, nghiên cứu cho thấy gì, cần nhớ gì."
     ANH_OG[_kh] = 'og/nen-tang.jpg'
     PAGES.append((_kh, _nt_ten(_x), '', nt_trang(_i), ''))
+for _i, _x in enumerate(NYT_PHAN):
+    _kh = f"tl-{_x['k']}.html"
+    CN_TIEU_DE[_kh] = _t(f"{_x['t']}: {_x['phu'][0].lower() + _x['phu'][1:]}" if len(_x['phu']) < 25 else f"{_x['t']}, triết lý Nhân Y Đạo")
+    CN_MO_TA[_kh] = f"{_x['t']} trong triết lý Nhân Y Đạo của Thầy Nhơn. {_x['cau']} Làm thử: {_x['thu'][0][0].lower() + _x['thu'][0][1:]}."
+    ANH_OG[_kh] = 'og/triet-ly.jpg'
+    PAGES.append((_kh, _x['t'], '', tl_trang(_i), ''))
 PAGES.append(('404.html', 'Không tìm thấy trang · Đức Nghiêm Trí', 'Trang bạn tìm không còn ở địa chỉ này.', lac_duong, ''))
 
 PAGES = [_cn_doi(*p) for p in PAGES if p[0] not in CN_GOP]
@@ -10552,7 +10669,7 @@ if __name__ == '__main__':
     for ten, td, mt, than, goc in PAGES:
         p = file_ra(DUONG[ten])
         p.parent.mkdir(parents=True, exist_ok=True)
-        _h = th_html(trang(ten, td, mt, chen_phan_cach(ten, than) if ten == 'nyd-gt.html' else hat_nav(chen_phan_cach(ten, than), goc), goc))
+        _h = th_html(trang(ten, td, mt, hat_nav(chen_phan_cach(ten, than), goc), goc))
         p.write_text(ngat_dong(go_lien_an(_h) if ten in CN_GIU else _h), encoding='utf-8')  # ngat_dong: Thầy 12/12/2026, chữ không rớt dòng sai chỗ
         print('đã tạo', p.relative_to(SITE))
     # Khung Pháp Lành cho worker (tên nhóm, chữ mã, màu, tên lối): một nguồn duy nhất là build.py
