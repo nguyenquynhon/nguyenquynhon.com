@@ -28,7 +28,7 @@ const O = {
 .d{display:flex;align-items:center;justify-content:center;gap:16px;font-size:30px;font-weight:600;color:#f3cf73}.d img{width:64px}
 h1{font-size:76px;line-height:1.15;font-weight:700}p{font-size:36px;color:#e9dfc6;margin-top:12px}
 .h{display:flex;justify-content:center;gap:26px}.h span{width:196px;height:196px;border-radius:36px;background:#fbf4e2;display:grid;place-items:center}.h img{width:150px;height:150px}</style>
-<div class="d"><img src="assets/dau-nyd-192.png">Thầy Nhơn Dưỡng Sinh</div><div><h1>${chu}</h1><p>${phu}</p></div>
+<div class="d"><img src="assets/dau-nyd-192.png">Thầy Nhơn – Nhân Y Đạo</div><div><h1>${chu}</h1><p>${phu}</p></div>
 <div class="h">${hinh.map(h => `<span><img src="assets/img/hinh/${h}.svg"></span>`).join('')}</div>`, { waitUntil: 'networkidle' });
     const hong = await p.evaluate(async () => { await document.fonts.ready; return [...document.images].filter(i => !i.naturalWidth).map(i => i.src).concat(document.fonts.size ? [] : ['thiếu phông']); });
     if (hong.length) console.log(ten, 'thiếu', hong);

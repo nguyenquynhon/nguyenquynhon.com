@@ -8,7 +8,7 @@
   "ngay": "2026-12-23"
  },
  "": {
-  "dau": "ca58ca97227a",
+  "dau": "9a791a567abd",
   "ngay": "2026-12-25"
  },
  "thuc-hanh/": {
@@ -22,6 +22,10 @@
  "san-pham/": {
   "dau": "791f1100d882",
   "ngay": "2026-12-23"
+ },
+ "nhan-y-dao/triet-ly-nhan-y-dao/": {
+  "dau": "56d39e26cd9e",
+  "ngay": "2026-12-25"
  },
  "cong-viec/dang-ky-hoc/": {
   "dau": "5e3ec1dac82f",
@@ -56,8 +60,8 @@
   "ngay": "2026-12-23"
  },
  "thuc-hanh/bai-thuc-hanh/tho-bung-cham-deu/": {
-  "dau": "ebf02764ed31",
-  "ngay": "2026-12-23"
+  "dau": "5f3817b5a919",
+  "ngay": "2026-12-25"
  },
  "thuc-hanh/bai-thuc-hanh/danh-thuc-khop-cot-song/": {
   "dau": "fc9cc78546d3",
@@ -78,5 +82,9 @@
  "quyen-rieng-tu/": {
   "dau": "95dadad1af99",
   "ngay": "2026-12-23"
+ },
+ "thuc-hanh/bat-dau/": {
+  "dau": "57f0aa8b8288",
+  "ngay": "2026-12-25"
  }
 }
