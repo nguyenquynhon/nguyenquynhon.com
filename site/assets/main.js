@@ -1073,3 +1073,30 @@ document.querySelectorAll('[data-bx]').forEach((bx) => {
   theo();
   addEventListener('hashchange', theo);
 });
+
+/* Trang trụ cột · Đi vào ba lớp: mỗi bước mở một lớp vỏ Thân, Tâm, Trí. Không lưu lại điều người đọc chọn. */
+document.querySelectorAll('[data-lop]').forEach((k) => {
+  const nut = [...k.querySelectorAll('[role=tab]')];
+  const mo = (i, keo) => {
+    k.dataset.b = i;
+    nut.forEach((b, j) => {
+      b.setAttribute('aria-selected', String(i === j));
+      b.tabIndex = i === j ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).classList.toggle('lop__o--tat', i !== j);
+    });
+    if (keo) { nut[i].focus({ preventScroll: true }); k.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+  };
+  k.classList.add('lop--chay');
+  mo(0);
+  nut.forEach((b, i) => {
+    b.addEventListener('click', () => mo(i));
+    b.addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      const j = (i + d + nut.length) % nut.length;
+      mo(j); nut[j].focus({ preventScroll: true });
+    });
+  });
+  k.querySelectorAll('[data-lop-toi]').forEach((b, i) => b.addEventListener('click', () => mo(i + 1, true)));
+});
