@@ -9997,6 +9997,9 @@ CHA_RIENG['cham-soc/'] = CHA_RIENG['dat-lich/'] = 'cham-soc-duong-sinh/'
 # Sức khỏe tự thân: trang tổng "bánh xe năm trụ cột" (nội dung ở TT_TRU); năm bài thực hành nằm dưới trang này
 DUONG['suc-khoe-tu-than.html'], TEN_DUONG['suc-khoe-tu-than/'] = 'suc-khoe-tu-than/', 'Sức khỏe tự thân'
 CN_GIU.add('suc-khoe-tu-than.html')
+DUONG['st-hoi-tho.html'], TEN_DUONG['suc-khoe-tu-than/hoi-tho/'] = 'suc-khoe-tu-than/hoi-tho/', 'Hơi thở'
+CN_GIU.add('st-hoi-tho.html')
+CHA_RIENG['suc-khoe-tu-than/hoi-tho/'] = 'suc-khoe-tu-than/'
 CHA_RIENG['suc-khoe-tu-than/'], CHA_RIENG['thuc-hanh/'] = '', 'suc-khoe-tu-than/'
 TEN_DUONG.update({'thuc-hanh/bat-dau/': 'Bắt đầu', 'nhan-y-dao/triet-ly-nhan-y-dao/': 'Triết lý Nhân Y Đạo'})
 CHA_RIENG['thuc-hanh/bat-dau/'] = 'thuc-hanh/'
@@ -10629,12 +10632,14 @@ def cd_trang(i):
 # ---- Sức khỏe tự thân /suc-khoe-tu-than/ (Thầy duyệt bản đồ 25/12/2026): "bánh xe sức khỏe" năm trụ cột, trụ cột nào cũng đi qua ba vòng Thân, Tâm, Trí.
 # Trang tổng quan: chưa nói triệu chứng, chưa đi sâu từng trụ cột (để các trang sau). Chạm một trụ cột thì bánh xe quay đưa trụ cột ấy lên đỉnh, khung dưới đổi chữ (main.js, [data-bx]).
 # k, tên đủ, tên ngắn trên bánh xe, hình, Thân, Tâm, Trí, việc làm thử hôm nay
-TT_TRU = [
-    ('an-uong', 'Ăn uống', 'Ăn uống', 'com', 'Ăn vừa đủ, dễ tiêu, hợp với cơ thể.', 'Ăn chậm, biết ơn, không ăn vì buồn hay vội.', 'Hiểu món nào hợp với mình, lúc nào nên dừng.', 'Bữa tới, cất điện thoại và nhai chậm lại.'),
+TT_TRU = [  # thứ tự Thầy nêu 26/12/2026: hơi thở mở đầu, đi hết vòng lại trở về hơi thở
+    ('hoi-tho', 'Hơi thở', 'Hơi thở', 'tho-bung', 'Cảm nhận hơi thở ở bụng hoặc ở cánh mũi.', 'Tâm đi lạc thì đưa về, lòng dần lắng xuống.', 'Nhận ra mình đang căng hay đang yên.', 'Nhận ra ba hơi thở, không cần sửa gì.'),
     ('van-dong', 'Vận động', 'Vận động', 'vung-tay', 'Khớp linh hoạt, gân cơ mềm dẻo.', 'Tập trong niềm vui, không ganh đua.', 'Biết sức mình, biết lúc cần nghỉ.', f'Sáng mai, <a href="{CN_BAI[2]}">đánh thức các khớp</a>, 8 phút.'),
-    ('hoi-tho', 'Hơi thở', 'Hơi thở', 'tho-bung', 'Thở êm và sâu, người được thả lỏng.', 'Hơi thở chậm lại, lòng lắng xuống.', 'Nhận ra mình đang căng hay đang yên.', f'Ngay bây giờ, <a href="{CN_BAI[0]}">thở bụng chậm</a>, 4 phút.'),
+    ('an-uong', 'Ăn uống', 'Ăn uống', 'com', 'Ăn vừa đủ, dễ tiêu, hợp với cơ thể.', 'Ăn chậm, biết ơn, không ăn vì buồn hay vội.', 'Hiểu món nào hợp với mình, lúc nào nên dừng.', 'Bữa tới, cất điện thoại và nhai chậm lại.'),
     ('duong-sinh', 'Tự dưỡng sinh', 'Dưỡng sinh', 'ngam-chan', 'Ngủ nghỉ điều độ, tự xoa bóp, ngâm chân.', 'Cho mình được chậm lại, biết thương thân.', 'Sống thuận ngày đêm và bốn mùa.', f'Tối nay, <a href="{CN_BAI[4]}">thả lỏng trước khi ngủ</a>, 7 phút.'),
     ('tam-hon', 'Hàm dưỡng tâm hồn', 'Tâm hồn', 'thien', 'Nét mặt, bờ vai được buông lỏng.', 'Ngồi thiền, biết ơn, buông xả.', 'Thấy rõ điều gì thật sự quan trọng.', 'Tối nay, ngồi yên và nhớ lại ba điều mình biết ơn.')]
+TT_CO_TRANG = {'hoi-tho': 'st-hoi-tho.html'}  # trụ cột đã có trang riêng: khung trên bánh xe hiện nút mở
+TT_NHIP = 'Lúc đầu, mỗi tuần chăm một trụ cột, còn hơi thở thì mỗi ngày. Về sau, cả năm hòa vào nhau.'  # Thầy Nhơn chốt 26/12/2026
 _BX_BA = [('than', 'Thân', 'Cơ thể'), ('tam', 'Tâm', 'Cảm xúc'), ('tri', 'Trí', 'Hiểu biết')]
 
 
@@ -10651,7 +10656,7 @@ _bx_svg = ('<svg class="bx__ve" viewBox="0 0 600 600" aria-hidden="true"><defs><
 _bx_nut = ''.join('<button type="button" role="tab" id="{0}-nut" aria-controls="{0}" aria-selected="{1}"{2} aria-label="{3}" style="left:{4}%;top:{5}%"><span>{6}<b>{7}</b></span></button>'.format(
     k, 'false' if i else 'true', ' tabindex="-1"' if i else '', ten, *(round(v / 6, 2) for v in _bx_diem(222, i)), hinh(h, 60).replace(' loading="lazy"', ''), ngan) for i, (k, ten, ngan, h, *_) in enumerate(TT_TRU))
 _bx_o = ''.join(f'<article class="bx__o" role="tabpanel" id="{k}" aria-labelledby="{k}-nut"><h2>{ten}</h2><dl>'
-                + ''.join(f'<div class="bx__d bx__d--{b}"><dt>{n}</dt><dd>{c}</dd></div>' for (b, n, _), c in zip(_BX_BA, ba)) + f'</dl><p class="bx__thu"><b>Làm thử:</b> {thu}</p></article>'
+                + ''.join(f'<div class="bx__d bx__d--{b}"><dt>{n}</dt><dd>{c}</dd></div>' for (b, n, _), c in zip(_BX_BA, ba)) + f'</dl><p class="bx__thu"><b>Làm thử:</b> {thu}</p>' + (f'<p class="bx__mo"><a class="nut" href="{TT_CO_TRANG[k]}">Đi sâu vào {ten}</a></p>' if k in TT_CO_TRANG else '') + '</article>'
                 for k, ten, _, _, *ba, thu in TT_TRU)
 # hai bánh xe nhỏ: tròn đều và méo (chỉ lo một góc)
 _bx_nho = lambda d, r: ('<svg viewBox="0 0 200 150" aria-hidden="true"><path d="M8 134H192" stroke="#C5D1C0" stroke-width="3" stroke-linecap="round"/><g>'
@@ -10690,21 +10695,108 @@ suc_khoe_tu_than = f"""
   <p class="cd-luu">Đang uống thuốc theo toa thì vẫn uống đều. Nếp sống lành đi cùng với điều trị, không thay cho điều trị.</p>
 </div></section>
 <section class="ntc-muc ntc-muc--sang"><div class="khung">
-  <h2>Năm trụ cột, ba phần, <br>một con người</h2>
-  <p class="bx-ket">Mỗi trụ cột một chút, mỗi ngày một chút, ngay tại nhà.</p>
-  <p class="ntc-nut"><a class="nut" href="bat-dau.html">Chọn một việc cho hôm nay</a><a class="nut vien" href="phap-lanh.html">Năm bài tập miễn phí</a></p>
+  <h2>Bắt đầu bằng hơi thở, <br>trở về với hơi thở</h2>
+  <ol class="bx-duong">{''.join(f'<li>{hinh(h, 44)}<b>{ngan.replace(" ", " <br>")}</b></li>' for _, _, ngan, h, *_ in TT_TRU + TT_TRU[:1])}</ol>
+  <p class="bx-ket">{TT_NHIP}</p>
+  <p class="ntc-nut"><a class="nut" href="st-hoi-tho.html">Bắt đầu từ hơi thở</a><a class="nut vien" href="phap-lanh.html">Năm bài tập miễn phí</a></p>
   <p class="ntc-ghi">Không thay thế việc thăm khám, chẩn đoán và điều trị y khoa. <a href="phap-lanh/an-toan.html">Khi nào cần đi khám?</a></p>
 </div></section>
 </div>
 """
 
 
-CN_THAN = {'suc-khoe-tu-than.html': suc_khoe_tu_than, 'nyd-gt.html': nyd_tranh, GM_TEN: phap_danh, 'bat-dau.html': bat_dau, 'phap-lanh/an-toan.html': an_toan, 'index.html': home, 'phap-lanh.html': phap_lanh, 'dong-hanh.html': dong_hanh, 'sk-san-pham.html': sk_san_pham, 'cham-soc.html': cham_soc, 'cham-soc-duong-sinh.html': cham_soc_duong_sinh}
+# ---- Trụ cột 1 · Hơi thở /suc-khoe-tu-than/hoi-tho/ (Thầy giao 26/12/2026): mỗi trụ cột đi cùng một nhịp
+# điểm chạm → mở ba lớp Thân, Tâm, Trí (nhìn từ ngoài vào trong, không bỏ lớp nào) → cột mốc tự nhận biết. Trang trụ cột sau dùng lại tt_ba_lop().
+# (nhãn thẻ, dòng nhỏ, câu hỏi hoặc việc làm, lời dẫn, [(người đọc chọn, lời đáp)])
+# Thầy Nhơn dặn 26/12/2026: người mới chọn bụng HOẶC cánh mũi, chỗ nào dễ cảm nhận thì theo; trang này CHỈ QUAN SÁT, không điều chỉnh hơi thở. Bài có nhịp, có đếm thuộc phần "Luyện hơi thở" riêng.
+HT_LOP = [
+    ('Chạm', 'Điểm chạm', 'Bạn dễ nhận ra hơi thở ở đâu?', 'Ngồi hoặc nằm cho thoải mái. Thử cả hai, chỗ nào rõ hơn thì theo chỗ đó.', [
+        ('Ở bụng', 'Đặt một tay lên bụng. Để ý bụng phồng lên, rồi xẹp xuống. Theo dõi vài hơi thở như vậy.'),
+        ('Ở cánh mũi', 'Đặt tâm ý ngay cánh mũi. Nghe hơi thở đi vào, rồi đi ra. Theo dõi vài hơi thở như vậy.')]),
+    ('Thân', 'Lớp ngoài · cảm thấy gì?', 'Hơi thở đang ra sao?', '', [
+        ('Ngắn, gấp', 'Biết nó đang ngắn là đủ. Không cần kéo dài ra.'),
+        ('Dài, êm', 'Biết nó đang dài là đủ. Không cần cố giữ.'),
+        ('Lúc này lúc khác', 'Cứ để nó đổi. Bạn chỉ ngồi nhìn, như nhìn sóng ra vào.'),
+        ('Chưa cảm nhận được', 'Đổi chỗ: đang ở bụng thì thử cánh mũi, đang ở mũi thì thử bụng.')]),
+    ('Tâm', 'Lớp giữa · đang mang cảm xúc gì?', 'Trong lòng đang thế nào?', '', [
+        ('Đang vội, đang lo', 'Gọi thầm tên nó: “À, mình đang lo.” Rồi đưa tâm trở về với hơi thở.'),
+        ('Buồn, nặng lòng', 'Không cần đuổi nỗi buồn đi. Hơi thở vẫn ở cạnh bạn, như một người bạn ngồi bên.'),
+        ('Nghĩ lan man', 'Ai cũng vậy. Nhận ra mình vừa đi lạc, là đã trở về rồi.'),
+        ('Đang yên', 'Nhớ lấy cảm giác này. Lần sau lòng động, bạn đã biết đường quay về.')]),
+    ('Trí', 'Lớp trong · hiểu ra điều gì?', 'Bạn vừa nhận ra điều gì?', '', [
+        ('Hơi thở đổi theo lòng', 'Lo thì gấp, yên thì êm. Từ nay, hơi thở sẽ báo cho bạn biết lòng mình.'),
+        ('Mình hay muốn điều khiển', 'Thấy được vậy là quý. Buông ra một chút, hơi thở tự biết đường đi.'),
+        ('Chưa thấy gì rõ', 'Cũng là một điều đã thấy. Mai ngồi lại, không cần vội.')]),
+    ('Mốc', 'Cột mốc', 'Bạn tự biết mình đã đi tới đâu', '', [])]
+HT_MOC = ['Biết mình dễ cảm nhận ở bụng hay ở cánh mũi.', 'Nhận ra hơi thở đang ngắn hay dài, gấp hay êm.', 'Tâm đi lạc, biết đưa về với hơi thở.']
+
+
+def tt_ba_lop(lop, moc, nut, hinh_cham):
+    """Bài đi vào ba lớp: thẻ bước + hình ba lớp vỏ mở dần (main.js, [data-lop]). Tắt JavaScript thì hiện đủ năm khung."""
+    n = len(lop)
+    the = ''.join(f'<button type="button" role="tab" id="lop-{i}-nut" aria-controls="lop-{i}" aria-selected="{"false" if i else "true"}"{" tabindex=-1" if i else ""}>{x[0]}</button>' for i, x in enumerate(lop))
+    vo = ''.join(f'<i class="lv lv--{k} lv--trai"></i><i class="lv lv--{k} lv--phai"></i><b class="lv__ten lv__ten--{k}">{t}</b>' for k, t, _ in _BX_BA)
+    o = ''
+    for i, (_, nho, hoi, dan, chon) in enumerate(lop):
+        ruot = f'<p>{dan}</p>' if dan else ''
+        if chon:
+            ruot += f'<p class="lop__goi">{"Chạm để thử:" if not i else "Chạm vào điều gần với bạn nhất:"}</p><div class="lop__chon">' + ''.join(f'<details name="lop-{i}"><summary>{a}</summary><p>{b}</p></details>' for a, b in chon) + '</div>'
+        if i == n - 1:
+            ruot += '<ul class="lop__moc">' + ''.join(f'<li>{x}</li>' for x in moc) + f'</ul><p>Chưa tới cũng không sao. Mai lại ngồi với hơi thở.</p><p class="ntc-nut">{nut}</p>'
+        else:
+            ruot += f'<p class="lop__toi"><button type="button" class="nut" data-lop-toi>{["Vào lớp Thân", "Vào lớp Tâm", "Vào lớp Trí", "Xem cột mốc"][i]}</button></p>'
+        o += f'<article class="lop__o" role="tabpanel" id="lop-{i}" aria-labelledby="lop-{i}-nut"><p class="ntc-tr__loai">{nho}</p><h3>{hoi}</h3>{ruot}</article>'
+    return (f'<div class="lop" data-lop data-b="0"><div class="lop__the" role="tablist" aria-label="Năm bước đi vào hơi thở">{the}</div>'
+            f'<div class="lop__hinh" aria-hidden="true"><div class="lop__tho"><i class="lv__loi"></i>{vo}<span class="lop__tay">{hinh(hinh_cham, 96)}</span></div></div><div class="lop__khung">{o}</div></div>')
+
+
+HT_SOI = [('tho-bung', 'Hơi thở', 'Mở đầu ngày: nhận ra vài hơi thở trước khi rời giường.'), ('vung-tay', 'Vận động', 'Hơi thở báo cho biết lúc nào mình đang quá sức.'), ('com', 'Ăn uống', 'Trước khi cầm đũa, nhận ra một hơi thở.'),
+          ('ngam-chan', 'Tự dưỡng sinh', 'Khi xoa bóp, ngâm chân, để ý hơi thở vào ra.'), ('thien', 'Hàm dưỡng tâm hồn', 'Ngồi yên, có hơi thở làm bạn.'), ('tho-bung', 'Trở về hơi thở', 'Khép lại ngày: nhận ra vài hơi thở trước khi ngủ.')]
+hoi_tho_tru = f"""
+<div class="ntc bx-trang ht-tru">
+<section class="ntc-tr khung"><span class="ntc-tr__anh cd-tr__hinh">{hinh('tho-bung', 160)}</span><div>
+  <p class="ntc-tr__loai">Trụ cột thứ nhất</p>
+  <h1>Hơi thở</h1>
+  <p class="ntc-tr__en">Khởi đầu, và cũng là nơi trở về</p>
+  <p class="ntc-tr__cau">Hơi thở lúc nào cũng ở đó, chờ ta nhận ra. Vì vậy, ta bắt đầu từ đây.</p></div>
+</section>
+<section class="ntc-muc ntc-muc--sang ht-tru__lop" id="ba-lop" aria-labelledby="ht-bl"><div class="khung">
+  <h2 id="ht-bl">Đi vào ba lớp của hơi thở</h2>
+  <p class="ht-nhac"><b>Chỉ quan sát, không điều chỉnh.</b> Hơi thở thế nào, cứ để như thế.</p>
+  {tt_ba_lop(HT_LOP, HT_MOC, '<a class="nut" href="#ht-tuan">Xem một tuần với hơi thở</a>', 'tho-bung')}
+</div></section>
+<section class="ntc-muc" aria-labelledby="ht-soi"><div class="khung">
+  <h2 id="ht-soi">Hơi thở đi cùng cả năm trụ cột</h2>
+  <ol class="ht-soi">{''.join(f'<li><span>{hinh(h, 52)}</span><div><b>{t}</b><p>{m}</p></div></li>' for h, t, m in HT_SOI)}</ol>
+  <p class="bx-ket">Lúc đầu, mỗi tuần chăm một trụ cột. Tập lâu, năm trụ cột hòa vào nhau, không còn riêng lẻ nữa.</p>
+</div></section>
+<section class="ntc-muc ntc-muc--sang" aria-labelledby="ht-tuan"><div class="khung">
+  <h2 id="ht-tuan">Một tuần với hơi thở</h2>
+  <p class="bx-ket">Mỗi ngày ba lần, mỗi lần chừng một phút, chỉ ngồi nhìn hơi thở.</p>
+  {luoi_hinh([('sang-som', 'Mới thức dậy', 'Khi còn nằm'), ('com', 'Trước bữa trưa', 'Khi đã ngồi vào bàn'), ('trang', 'Trước khi ngủ', 'Khi đã nằm yên')], 'ntc-lh ntc-lh--3', 60)}
+  <p class="bx-ket">Cuối tuần, xem lại ba cột mốc ở trên. Thấy một điều đã khác là đủ.</p>
+</div></section>
+<section class="ntc-muc" aria-labelledby="ht-at"><div class="khung">
+  <h2 id="ht-at">Thở sao cho an toàn</h2>
+  {luoi_hinh([('ngung-tho', 'Không ép, không nín thở', '', True), ('met', 'Chóng mặt thì nghỉ', ''), ('kham', 'Khó thở, đau ngực: đi khám', '')], 'ntc-lh ntc-lh--3', 60)}
+  <p class="cd-luu">Nếu càng để ý hơi thở càng thấy lo, hãy mở mắt, nhìn quanh phòng và làm việc khác. Hôm khác thử lại, hoặc để ý hai bàn chân trên sàn.</p>
+  {mo_them('Vì sao chỉ ngồi nhìn hơi thở?', '<p>Hơi thở đang diễn ra ngay lúc này. Để tâm vào đó là có mặt với chính mình. Càng cố chỉnh, người càng dễ căng.</p><p><b>Nghiên cứu:</b> Thiền và chánh niệm, trong đó có quan sát hơi thở, có thể giúp bớt căng thẳng, ngủ ngon hơn. Nhiều nghiên cứu còn nhỏ, chưa thể nói chắc.</p>'
+           f'<p>Nguồn tiếng Anh: <a href="{NT_NGUON["thien"][1]}" target="_blank" rel="noopener">{NT_NGUON["thien"][0]}</a></p>')}
+  {mo_them('Khi nào thì luyện thở có nhịp?', f'<p>Khi việc ngồi nhìn hơi thở đã quen. Luyện thở có nhịp, có đếm là một phần riêng. Bạn có thể làm quen với bài <a href="{CN_BAI[0]}">thở bụng chậm, 4 phút</a>.</p>')}
+  <p class="ntc-nut ht-tru__cuoi"><a class="nut" href="suc-khoe-tu-than.html">Về bánh xe sức khỏe</a></p>
+  <p class="ntc-ghi">Không thay thế việc thăm khám, chẩn đoán và điều trị y khoa. <a href="phap-lanh/an-toan.html">Khi nào cần đi khám?</a></p>
+</div></section>
+</div>
+"""
+
+
+CN_THAN = {'st-hoi-tho.html': hoi_tho_tru, 'suc-khoe-tu-than.html': suc_khoe_tu_than, 'nyd-gt.html': nyd_tranh, GM_TEN: phap_danh, 'bat-dau.html': bat_dau, 'phap-lanh/an-toan.html': an_toan, 'index.html': home, 'phap-lanh.html': phap_lanh, 'dong-hanh.html': dong_hanh, 'sk-san-pham.html': sk_san_pham, 'cham-soc.html': cham_soc, 'cham-soc-duong-sinh.html': cham_soc_duong_sinh}
 # Tiêu đề ≤ 65 ký tự, từ khóa đứng đầu; mô tả ≤ 155 ký tự, nói rõ được gì, ở đâu (Thầy giao chuẩn SEO 23/12/2026).
 _t = lambda x: f'{x} · {TEN_WEB}'
 CN_TIEU_DE = {'index.html': f'{TEN_WEB} | Chăm sóc sức khỏe tự nhiên tỉnh thức',
               'bat-dau.html': _t('Hôm nay bạn cần gì? Bài tập ngắn'), 'nyd-gt.html': _t('Triết lý Nhân Y Đạo'),
               'nen-tang.html': _t('Nền tảng chuyên môn'), 'cham-soc-duong-sinh.html': _t('Chăm sóc & Dưỡng sinh'),
+              'st-hoi-tho.html': _t('Hơi thở: đi vào Thân, Tâm, Trí'),
               'suc-khoe-tu-than.html': _t('Sức khỏe tự thân: 5 trụ cột'),
               'phap-lanh.html': _t('5 bài tập dưỡng sinh ngắn tại nhà'),
               'phap-lanh/an-toan.html': _t('Khi nào gọi 115, khi nào cần đi khám'),
@@ -10718,7 +10810,8 @@ CN_TIEU_DE = {'index.html': f'{TEN_WEB} | Chăm sóc sức khỏe tự nhiên t�
               XB_TEN: _t('Học xoa bóp ấn huyệt Quảng Ngãi, Đà Nẵng'), YT_TEN: _t('Khóa học Yoga trị liệu 100 giờ Đà Nẵng'),
               GM_TEN: _t('Ý nghĩa pháp danh Đức Nghiêm Trí'), QRT_TEN: _t('Quyền riêng tư'),
               CC_TEN: _t('Hành trình của Nguyễn Quý Nhơn')}
-CN_MO_TA = {'suc-khoe-tu-than.html': 'Ăn uống, vận động, hơi thở, tự dưỡng sinh, hàm dưỡng tâm hồn: năm trụ cột tự chăm sóc tại nhà, trong mỗi trụ cột có đủ Thân, Tâm, Trí.',
+CN_MO_TA = {'st-hoi-tho.html': 'Quan sát hơi thở ở bụng hoặc cánh mũi, rồi đi vào ba lớp Thân, Tâm, Trí. Bài cho người mới, tự làm tại nhà, có cột mốc để tự nhận biết.',
+            'suc-khoe-tu-than.html': 'Ăn uống, vận động, hơi thở, tự dưỡng sinh, hàm dưỡng tâm hồn: năm trụ cột tự chăm sóc tại nhà, trong mỗi trụ cột có đủ Thân, Tâm, Trí.',
             'cham-soc-duong-sinh.html': 'Thầy Nhơn chăm sóc trực tiếp tại Quảng Ngãi, sản phẩm dưỡng sinh dùng tại nhà và bài tập tự chăm sóc. Mỗi mục có giá, bấm vào để xem chi tiết.',
             'index.html': 'Thầy Nhơn (Nguyễn Quý Nhơn), Y sĩ Y học cổ truyền tại Quảng Ngãi. Hiểu mình, học cách tự chăm sóc, thực hành dưỡng sinh và sống tỉnh thức mỗi ngày.',
             'bat-dau.html': 'Mỏi cổ vai gáy, căng thẳng, khó ngủ hay người cứng: chọn điều bạn cần hôm nay, làm một bài tập ngắn miễn phí cùng Thầy Nhơn.',
@@ -10738,7 +10831,7 @@ CN_MO_TA = {'suc-khoe-tu-than.html': 'Ăn uống, vận động, hơi thở, t�
             GM_TEN: 'Đức là chân thành, Nghiêm là cẩn trọng, Trí là hiểu biết: ba chữ 德嚴智 Nguyễn Quý Nhơn giữ khi học và làm nghề chăm sóc sức khỏe.',
             CC_TEN: 'Từ một kỹ sư đau bệnh nhiều năm đến Y sĩ Y học cổ truyền: bảy chặng đường của Nguyễn Quý Nhơn (Thầy Nhơn), người chăm sóc sức khỏe tự nhiên.'}
 # Ảnh hiện khi chia sẻ link lên Facebook, Zalo: anh-goc/og/tao.js vẽ ra site/assets/img/og/<tên>.jpg (1200×630)
-_og = {'suc-khoe-tu-than.html': 'suc-khoe-tu-than', 'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
+_og = {'st-hoi-tho.html': 'hoi-tho', 'suc-khoe-tu-than.html': 'suc-khoe-tu-than', 'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
        XB_TEN: 'hoc-xoa-bop', YT_TEN: 'hoc-yoga', 'dat-lich.html': 'dat-lich', 'hv-dang-ky.html': 'cong-viec',
        **{pe_khoa(b): b['slug'] for b in PE_HIEN if b['id'] in PE_NGAN}}
 ANH_OG.pop(CC_TEN, None)
@@ -10830,6 +10923,7 @@ for _i, _x in enumerate(NYT_PHAN):
     CN_MO_TA[_kh] = f"{_x['t']} trong triết lý Nhân Y Đạo của Thầy Nhơn. {_x['cau']} Làm thử: {_x['thu'][0][0].lower() + _x['thu'][0][1:]}."
     ANH_OG[_kh] = 'og/triet-ly.jpg'
     PAGES.append((_kh, _x['t'], '', tl_trang(_i), ''))
+PAGES.append(('st-hoi-tho.html', 'Hơi thở', '', hoi_tho_tru, ''))
 PAGES.append(('suc-khoe-tu-than.html', 'Sức khỏe tự thân', '', suc_khoe_tu_than, ''))
 PAGES.append(('cham-soc-duong-sinh.html', 'Chăm sóc & Dưỡng sinh', '', cham_soc_duong_sinh, ''))
 for _i, _x in enumerate(CD_PHAN):
