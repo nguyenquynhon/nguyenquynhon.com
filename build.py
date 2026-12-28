@@ -10000,6 +10000,10 @@ CN_GIU.add('suc-khoe-tu-than.html')
 DUONG['st-hoi-tho.html'], TEN_DUONG['suc-khoe-tu-than/hoi-tho/'] = 'suc-khoe-tu-than/hoi-tho/', 'Hơi thở'
 CN_GIU.add('st-hoi-tho.html')
 CHA_RIENG['suc-khoe-tu-than/hoi-tho/'] = 'suc-khoe-tu-than/'
+CDT_TEN = 'st-chin-dong-tac.html'  # bài học chín động tác trước khi ngủ, thuộc trụ cột Tự dưỡng sinh (29/12/2026)
+DUONG[CDT_TEN], TEN_DUONG['suc-khoe-tu-than/chin-dong-tac-truoc-khi-ngu/'] = 'suc-khoe-tu-than/chin-dong-tac-truoc-khi-ngu/', 'Chín động tác trước khi ngủ'
+CN_GIU.add(CDT_TEN)
+CHA_RIENG['suc-khoe-tu-than/chin-dong-tac-truoc-khi-ngu/'] = 'suc-khoe-tu-than/'
 CHA_RIENG['suc-khoe-tu-than/'], CHA_RIENG['thuc-hanh/'] = '', 'suc-khoe-tu-than/'
 TEN_DUONG.update({'thuc-hanh/bat-dau/': 'Bắt đầu', 'nhan-y-dao/triet-ly-nhan-y-dao/': 'Triết lý Nhân Y Đạo'})
 CHA_RIENG['thuc-hanh/bat-dau/'] = 'thuc-hanh/'
@@ -10132,10 +10136,10 @@ phap_lanh = f'''
 <section class="nt-khoi ht-bia" aria-labelledby="cn-th"><div class="khung">
   <p class="nt-mat">Miễn phí · tự làm tại nhà</p>
   <h1 id="cn-th">Thực hành căn bản</h1>
-  <p class="nt-dan">Năm bài ngắn, mỗi bài 3 đến 8 phút.</p>
+  <p class="nt-dan">Năm bài ngắn 3 đến 8 phút, và một bài dưỡng sinh buổi tối.</p>
 </div></section>
 <section class="nt-khoi" style="padding-top:0"><div class="khung">
-  <div class="tc-bai-luoi">{''.join(f'<a class="tc-bai tc-bai--hinh" href="{k}">{hinh(h, 84)}<span class="tc-bai__chu"><b>{t}</b><small>{m}</small></span></a>' for k, (h, t, m) in zip(CN_BAI, TH_NGAN))}</div>
+  <div class="tc-bai-luoi">{''.join(f'<a class="tc-bai tc-bai--hinh" href="{k}">{hinh(h, 84)}<span class="tc-bai__chu"><b>{t}</b><small>{m}</small></span></a>' for k, (h, t, m) in zip([*CN_BAI, CDT_TEN], [*TH_NGAN, ('trang', 'Chín động tác buổi tối', '15–20 phút · dưỡng sinh trước khi ngủ')]))}</div>
   <p class="nt-mo nt-nho cn-giua">Dừng ngay nếu chóng mặt, khó thở hay đau tăng. <a class="nt-lien" href="phap-lanh/an-toan.html">An toàn khi thực hành</a></p>
 </div></section>
 <section class="nt-khoi nt-ket"><div class="khung">
@@ -10638,7 +10642,7 @@ TT_TRU = [  # thứ tự Thầy nêu 26/12/2026: hơi thở mở đầu, đi h�
     ('an-uong', 'Ăn uống', 'Ăn uống', 'com', 'Ăn vừa đủ, dễ tiêu, hợp với cơ thể.', 'Ăn chậm, biết ơn, không ăn vì buồn hay vội.', 'Hiểu món nào hợp với mình, lúc nào nên dừng.', 'Bữa tới, cất điện thoại và nhai chậm lại.'),
     ('duong-sinh', 'Tự dưỡng sinh', 'Dưỡng sinh', 'ngam-chan', 'Ngủ nghỉ điều độ, tự xoa bóp, ngâm chân.', 'Cho mình được chậm lại, biết thương thân.', 'Sống thuận ngày đêm và bốn mùa.', f'Tối nay, <a href="{CN_BAI[4]}">thả lỏng trước khi ngủ</a>, 7 phút.'),
     ('tam-hon', 'Hàm dưỡng tâm hồn', 'Tâm hồn', 'thien', 'Nét mặt, bờ vai được buông lỏng.', 'Ngồi thiền, biết ơn, buông xả.', 'Thấy rõ điều gì thật sự quan trọng.', 'Tối nay, ngồi yên và nhớ lại ba điều mình biết ơn.')]
-TT_CO_TRANG = {'hoi-tho': 'st-hoi-tho.html'}  # trụ cột đã có trang riêng: khung trên bánh xe hiện nút mở
+TT_CO_TRANG = {'hoi-tho': ('st-hoi-tho.html', 'Đi sâu vào Hơi thở'), 'duong-sinh': (CDT_TEN, 'Học chín động tác buổi tối')}  # trụ cột đã có trang: khung trên bánh xe hiện nút mở
 TT_NHIP = 'Lúc đầu, mỗi tuần chăm một trụ cột, còn hơi thở thì mỗi ngày. Về sau, cả năm hòa vào nhau.'  # Thầy Nhơn chốt 26/12/2026
 _BX_BA = [('than', 'Thân', 'Cơ thể'), ('tam', 'Tâm', 'Cảm xúc'), ('tri', 'Trí', 'Hiểu biết')]
 
@@ -10656,7 +10660,7 @@ _bx_svg = ('<svg class="bx__ve" viewBox="0 0 600 600" aria-hidden="true"><defs><
 _bx_nut = ''.join('<button type="button" role="tab" id="{0}-nut" aria-controls="{0}" aria-selected="{1}"{2} aria-label="{3}" style="left:{4}%;top:{5}%"><span>{6}<b>{7}</b></span></button>'.format(
     k, 'false' if i else 'true', ' tabindex="-1"' if i else '', ten, *(round(v / 6, 2) for v in _bx_diem(222, i)), hinh(h, 60).replace(' loading="lazy"', ''), ngan) for i, (k, ten, ngan, h, *_) in enumerate(TT_TRU))
 _bx_o = ''.join(f'<article class="bx__o" role="tabpanel" id="{k}" aria-labelledby="{k}-nut"><h2>{ten}</h2><dl>'
-                + ''.join(f'<div class="bx__d bx__d--{b}"><dt>{n}</dt><dd>{c}</dd></div>' for (b, n, _), c in zip(_BX_BA, ba)) + f'</dl><p class="bx__thu"><b>Làm thử:</b> {thu}</p>' + (f'<p class="bx__mo"><a class="nut" href="{TT_CO_TRANG[k]}">Đi sâu vào {ten}</a></p>' if k in TT_CO_TRANG else '') + '</article>'
+                + ''.join(f'<div class="bx__d bx__d--{b}"><dt>{n}</dt><dd>{c}</dd></div>' for (b, n, _), c in zip(_BX_BA, ba)) + f'</dl><p class="bx__thu"><b>Làm thử:</b> {thu}</p>' + (f'<p class="bx__mo"><a class="nut" href="{TT_CO_TRANG[k][0]}">{TT_CO_TRANG[k][1]}</a></p>' if k in TT_CO_TRANG else '') + '</article>'
                 for k, ten, _, _, *ba, thu in TT_TRU)
 # hai bánh xe nhỏ: tròn đều và méo (chỉ lo một góc)
 _bx_nho = lambda d, r: ('<svg viewBox="0 0 200 150" aria-hidden="true"><path d="M8 134H192" stroke="#C5D1C0" stroke-width="3" stroke-linecap="round"/><g>'
@@ -10790,12 +10794,123 @@ hoi_tho_tru = f"""
 """
 
 
-CN_THAN = {'st-hoi-tho.html': hoi_tho_tru, 'suc-khoe-tu-than.html': suc_khoe_tu_than, 'nyd-gt.html': nyd_tranh, GM_TEN: phap_danh, 'bat-dau.html': bat_dau, 'phap-lanh/an-toan.html': an_toan, 'index.html': home, 'phap-lanh.html': phap_lanh, 'dong-hanh.html': dong_hanh, 'sk-san-pham.html': sk_san_pham, 'cham-soc.html': cham_soc, 'cham-soc-duong-sinh.html': cham_soc_duong_sinh}
+# ---- Bài học "Chín động tác trước khi ngủ" (Thầy Nhơn gửi bài 29/12/2026, dặn tinh chỉnh thành bài tự dưỡng sinh tại nhà), thuộc trụ cột Tự dưỡng sinh.
+# Bài gốc là bài nói dài; ở đây soạn lại gọn, bỏ câu khẳng định công dụng và tuổi thọ truyền tụng. Thẻ chọn dùng chung [data-lop] trong main.js, CSS .cdt cuối style.css.
+# hình, tên, dòng phụ, tư thế, thời gian, [bước], [lưu ý], Theo Đông y, Ngày nay
+CDT = [
+    ('chai-toc', 'Chải tóc', 'Thư giãn da đầu', 'Ngồi', '3 phút',
+     ['Dùng lược gỗ hoặc lược sừng, răng nhẵn, đầu tròn.', 'Chải từ chân tóc trước trán, qua đỉnh đầu, xuống gáy.', 'Chải từ trên hai tai lên đỉnh đầu. Chậm và đều.'],
+     'Vừa tay, không cào rát. Da đầu đang trầy, viêm thì nghỉ.',
+     'Đầu là nơi các kinh dương gặp nhau. Lược đi qua Bách Hội, Tứ Thần Thông, Phong Trì. Tóc là phần dư của huyết.',
+     'Chải chậm giúp da đầu dễ chịu, tóc bớt rối và là dấu hiệu báo cơ thể sắp nghỉ.'),
+    ('duong-mat', 'Dưỡng mắt', 'Cho mắt nghỉ sau một ngày nhìn màn hình', 'Ngồi', '2 phút',
+     ['Đảo mắt chậm theo vòng tròn: 8 vòng xuôi, 8 vòng ngược.', 'Nhắm mắt, nghỉ vài giây.', 'Xoa hai tay cho ấm, úp nhẹ lên mắt đang nhắm 1 đến 2 phút.'],
+     'Rửa tay trước, tháo kính áp tròng. Không đè lên nhãn cầu. Mới mổ mắt, đau mắt thì hỏi bác sĩ.',
+     'Can khai khiếu ra mắt. Mắt được huyết nuôi dưỡng. Giữa lòng bàn tay có huyệt Lao Cung.',
+     'Úp tay ấm là để mắt nghỉ. Hơi ấm bàn tay chưa đủ nóng để thay cho chườm ấm mà bác sĩ dặn người khô mắt.'),
+    ('go-rang', 'Gõ răng', 'Hai hàm chạm nhau thật nhẹ', 'Ngồi', '1 phút',
+     ['Khép môi, thả lỏng hàm.', 'Răng hàm chạm nhẹ vào nhau 36 lần.', 'Răng cửa chạm nhẹ vào nhau 36 lần.'],
+     'Đau răng, răng lung lay, răng giả, trồng răng, đau khớp hàm: bỏ qua động tác này.',
+     'Thận chủ cốt, răng là phần dư của xương.',
+     'Đây là động tác truyền thống. Răng chắc vẫn nhờ chải răng đúng cách và khám răng định kỳ.'),
+    ('ngoc-dich', 'Nuốt ngọc dịch', 'Nước bọt, người xưa gọi là “ngọc dịch”', 'Ngồi', '1 phút',
+     ['Khép miệng, đầu lưỡi chạm nhẹ lên vòm miệng.', 'Đưa lưỡi chậm quanh mặt trong, mặt ngoài của răng.', 'Khi nước bọt đã nhiều, chia ba ngụm nhỏ, nuốt từ từ.'],
+     'Hay bị sặc, khó nuốt thì bỏ qua. Khô miệng kéo dài nên đi khám.',
+     'Nước bọt là dịch quý của cơ thể, liên hệ với Tỳ và Thận, nên nuốt chứ không nhổ bỏ.',
+     'Nước bọt giữ ẩm, bảo vệ khoang miệng và bắt đầu tiêu hóa tinh bột.'),
+    ('trong-troi', 'Đánh trống trời', 'Tên xưa: Minh Thiên Cổ', 'Ngồi', '1 phút',
+     ['Hai lòng bàn tay úp nhẹ lên tai, ngón tay ôm sau đầu.', 'Ngón trỏ và ngón giữa gõ nhẹ sau đầu 36 lần, nghe tiếng vang như trống.', 'Từ từ buông tay, lắng nghe âm thanh trở lại. Làm 1 đến 3 lượt.'],
+     'Đau tai, chảy mủ tai, thủng màng nhĩ thì không làm. Bỗng nghe kém hoặc ù tai một bên: đi khám sớm.',
+     'Thận khai khiếu ra tai. Vùng sau đầu có huyệt Phong Trì và Não Hộ.',
+     'Một phút lắng nghe giúp tâm rời khỏi việc trong ngày. Đây không phải cách chữa bệnh về tai.'),
+    ('xoa-mat', 'Xoa mặt khô', 'Buông nét mặt căng', 'Ngồi', '2 phút',
+     ['Xoa hai tay cho ấm.', 'Vuốt từ trán, dọc hai bên mũi, xuống cằm.', 'Từ cằm vuốt lên má, tới thái dương. Làm 10 đến 20 vòng.'],
+     'Quanh mắt chỉ lướt thật nhẹ. Da đang viêm, trầy, nổi mụn mủ thì nghỉ.',
+     'Mặt có nhiều kinh lạc đi qua. Có thể day nhẹ Nghinh Hương ở hai bên cánh mũi, Thái Dương ở hai bên trán.',
+     'Ban ngày ta hay nhíu mày, nghiến răng mà không biết. Xoa mặt là lúc nhận ra và buông xuống.'),
+    ('xoay-co', 'Xoay cổ', 'Cho cổ và vai bớt cứng', 'Ngồi', '3 phút',
+     ['Ngồi thẳng, thả lỏng vai.', 'Quay đầu sang trái, dừng 2 đến 3 giây, trở về. Rồi sang phải.', 'Nhìn lên vừa phải, trở về, rồi cúi cằm xuống. Mỗi hướng 5 đến 10 lần.'],
+     'Không lắc nhanh, không bẻ cổ, không xoay tròn cả vòng. Chóng mặt, đau, tê tay: dừng ngay. Có bệnh cột sống cổ: hỏi bác sĩ trước.',
+     'Các kinh dương và mạch Đốc đều đi qua cổ gáy để lên đầu.',
+     'Cúi nhìn điện thoại lâu làm cơ cổ phải gồng. Cử động chậm giúp cổ bớt cứng.'),
+    ('xoay-hong', 'Đưa thắt lưng', 'Đứng vững rồi mới lắc', 'Đứng', '2 phút',
+     ['Đứng hai chân rộng bằng vai, gối hơi chùng, tay chống hông.', 'Đưa thắt lưng sang trái rồi sang phải, 30 lượt nhẹ.', 'Xoay tròn 8 vòng, rồi đổi chiều 8 vòng.'],
+     'Dễ mất thăng bằng thì vịn tường hoặc lưng ghế. Đang đau lưng cấp, thoát vị đĩa đệm, loãng xương: hỏi bác sĩ trước.',
+     'Thắt lưng là phủ của Thận. Hai bên có huyệt Thận Du.',
+     'Cơ lưng co rồi giãn, vùng thắt lưng ấm dần và bớt cứng sau một ngày ngồi nhiều.'),
+    ('xoa-bung', 'Xoa bụng', 'Động tác cuối, làm ngay trên giường', 'Nằm', '5 phút',
+     ['Nằm ngửa, co hai gối, hai bàn tay chồng lên nhau đặt ở rốn.', 'Xoa vòng nhỏ quanh rốn theo chiều kim đồng hồ.', 'Mở dần ra khắp bụng: từ bụng dưới bên phải đi lên, sang trái, rồi đi xuống.'],
+     'Đợi ít nhất một giờ sau bữa ăn, xoa nhẹ. Đang mang thai, mới mổ, viêm ruột, đau bụng chưa rõ nguyên nhân: không xoa.',
+     'Tỳ Vị là gốc của hậu thiên, nơi sinh ra khí huyết. Người xưa để nam đặt tay trái ở dưới, nữ đặt tay phải ở dưới. Bạn thuận tay nào cũng được.',
+     'Đây là chiều đi của ruột già. Vài nghiên cứu nhỏ cho thấy xoa bụng có thể giúp người táo bón dễ chịu hơn.')]
+CDT_NHO = ['Trước ra sau', '8 vòng, rồi úp tay', '36 lần, thật nhẹ', '3 ngụm nhỏ', '36 lần', '10–20 vòng', 'Mỗi hướng 5–10', '30 lượt, 8 vòng', '5 phút']
+
+
+def cdt_bai():
+    n = len(CDT)
+    the = ''.join(f'<button type="button" role="tab" id="lop-{i}-nut" aria-controls="lop-{i}" aria-selected="{"false" if i else "true"}"{" tabindex=-1" if i else ""} aria-label="{f"Động tác {i + 1}: {x[1]}" if i < n else "Khép lại buổi tập"}">'
+                  f'{hinh(x[0], 44).replace(" loading=" + chr(34) + "lazy" + chr(34), "")}<b>{i + 1 if i < n else "Nghỉ"}</b></button>' for i, x in enumerate(CDT + [('ngu', '')]))
+    o = ''
+    for i, (h, ten, phu, tu_the, lau, buoc, luu, xua, nay) in enumerate(CDT):
+        toi = f'Tiếp: {CDT[i + 1][1]}' if i < n - 1 else 'Khép lại buổi tập'
+        o += f"""<article class="lop__o cdt__o" role="tabpanel" id="lop-{i}" aria-labelledby="lop-{i}-nut">
+  <div class="cdt__dau"><span class="cdt__hinh">{hinh(h, 160)}</span><div><p class="cdt__nhan">{i + 1}/{n} · {tu_the} · {lau}</p><h3>{ten}</h3><p>{phu}</p></div></div>
+  <ol class="cdt__buoc">{''.join(f'<li>{b}</li>' for b in buoc)}</ol>
+  <p class="cdt__luu"><b>Lưu ý:</b> {luu}</p>
+  {mo_them('Vì sao có động tác này?', f'<p><b>Theo Đông y:</b> {xua}</p><p><b>Hiểu theo ngày nay:</b> {nay}</p>')}
+  <p class="lop__toi"><button type="button" class="nut" data-lop-toi>{toi}</button></p></article>"""
+    o += f"""<article class="lop__o cdt__o" role="tabpanel" id="lop-{n}" aria-labelledby="lop-{n}-nut">
+  <div class="cdt__dau"><span class="cdt__hinh">{hinh('ngu', 160)}</span><div><p class="cdt__nhan">Khép lại</p><h3>Nằm yên, nhận ra vài hơi thở</h3><p>Chỉ quan sát, không điều chỉnh.</p></div></div>
+  <dl class="cdt__ba"><div class="bx__d bx__d--than"><dt>Thân</dt><dd>Chỗ nào vừa ấm lên, nhẹ đi?</dd></div><div class="bx__d bx__d--tam"><dt>Tâm</dt><dd>Lòng đang yên, hay còn vội?</dd></div><div class="bx__d bx__d--tri"><dt>Trí</dt><dd>Động tác nào hợp với mình nhất?</dd></div></dl>
+  <p>Không cần trả lời cho đúng. Nhận ra là đủ. Chúc bạn ngủ ngon.</p></article>"""
+    return f'<div class="lop cdt" data-lop><div class="lop__the" role="tablist" aria-label="Chọn động tác">{the}</div><div class="lop__khung">{o}</div></div>'
+
+
+CDT_MO_TA = 'Chín động tác dưỡng sinh 15–20 phút trước khi ngủ, có hình từng bước: chải tóc, dưỡng mắt, xoa mặt, xoay cổ, xoa bụng. Tự làm tại nhà, kèm lưu ý an toàn.'
+chin_dong_tac = f"""
+<div class="ntc bx-trang ht-tru cdt-trang">
+<section class="ntc-tr khung"><span class="ntc-tr__anh cd-tr__hinh">{hinh('xoa-mat', 160)}</span><div>
+  <p class="ntc-tr__loai">Tự dưỡng sinh tại nhà</p>
+  <h1>Chín động tác trước khi ngủ</h1>
+  <p class="ntc-tr__en">15 đến 20 phút, từ đầu xuống bụng</p>
+  <p class="ntc-tr__cau">Chỉ cần đôi bàn tay và một chiếc lược. Làm chậm, nhẹ, vừa sức mình.</p></div>
+</section>
+<section class="ntc-muc ntc-muc--sang ht-tru__lop" id="bai-tap" aria-labelledby="cdt-lam"><div class="khung">
+  <h2 id="cdt-lam">Làm theo từng động tác</h2>
+  {cdt_bai()}
+</div></section>
+<section class="ntc-muc" aria-labelledby="cdt-moi"><div class="khung">
+  <h2 id="cdt-moi">Mới tập, bắt đầu từ ba</h2>
+  <p class="bx-ket">Chừng 10 phút mỗi tối. Đều đặn quan trọng hơn làm cho đủ.</p>
+  <ol class="cdt-tuan"><li><b>Tuần 1</b><span>Xoa mặt, dưỡng mắt, xoa bụng.</span></li><li><b>Tuần 2</b><span>Thêm chải tóc, gõ răng, nuốt ngọc dịch, đánh trống trời.</span></li><li><b>Tuần 3</b><span>Thêm xoay cổ, đưa thắt lưng. Đủ chín động tác.</span></li></ol>
+  <p class="bx-ket">Tối nào mệt, chỉ làm một động tác cũng được.</p>
+</div></section>
+<section class="ntc-muc ntc-muc--sang" aria-labelledby="cdt-nho"><div class="khung">
+  <h2 id="cdt-nho">Nhớ nhanh chín động tác</h2>
+  <p class="bx-ket">Chụp màn hình phần này, để cạnh giường.</p>
+  {luoi_hinh([(x[0], f'{i}. {x[1]}', m) for i, (x, m) in enumerate(zip(CDT, CDT_NHO), 1)], 'ntc-lh ntc-lh--3 cdt-nho', 60)}
+</div></section>
+<section class="ntc-muc" aria-labelledby="cdt-at"><div class="khung">
+  <h2 id="cdt-at">Tập sao cho an toàn</h2>
+  {luoi_hinh([('ngat', 'Đau, chóng mặt: dừng', ''), ('thai', 'Mang thai, mới mổ: hỏi trước', ''), ('thuoc', 'Đang uống thuốc: vẫn uống đều', '')], 'ntc-lh ntc-lh--3', 60)}
+  <p class="cd-luu">Đang có bệnh cần điều trị, hãy gặp bác sĩ trước, rồi chọn động tác được phép làm. Dưỡng sinh đi cùng điều trị, không thay cho điều trị.</p>
+  {mo_them('Chín động tác này từ đâu mà có?', '<p>Người đời sau gắn các động tác này với <b>Tôn Tư Mạc</b>, danh y thời Đường, tác giả <i>Thiên Kim Yếu Phương</i>. Mỗi bản truyền lại có số động tác và cách làm hơi khác nhau. Vì vậy, xin xem đây là kinh nghiệm dưỡng sinh truyền thống, không phải công thức bắt buộc.</p><p>Điều đáng giữ là tinh thần: chăm mình từ khi chưa bệnh, bằng việc nhỏ, đều đặn mỗi ngày.</p>')}
+  {mo_them('Nguồn đã đối chiếu', '<p>Xoa bụng và táo bón: <a href="https://www.aafp.org/afp/2026/0100/fpin-hda-abdnominal-massage-functional-constipation" target="_blank" rel="noopener">Hội Bác sĩ gia đình Hoa Kỳ</a>. Khi nào không nên xoa bụng: <a href="https://www.uhleicester.nhs.uk/wp-content/uploads/2025/06/1300_052022-Massaging-your-tummy-to-help-ease-constipation.pdf" target="_blank" rel="noopener">Bệnh viện Leicester, Anh</a>. Chườm ấm mắt: <a href="https://www.college-optometrists.org/professional-development/college-journals/acuity/all-issues/spring-2025/eye-compresses-hot-vs-cold" target="_blank" rel="noopener">Hội Khúc xạ nhãn khoa Anh</a>. Các trang bằng tiếng Anh.</p>')}
+  <p class="ntc-nut ht-tru__cuoi"><a class="nut" href="suc-khoe-tu-than.html">Về bánh xe sức khỏe</a><a class="nut vien" href="st-hoi-tho.html">Quan sát hơi thở</a></p>
+  {nut_tuong_tac('Bài học có ích cho bạn?')}
+  <p class="ntc-ghi">Không thay thế việc thăm khám, chẩn đoán và điều trị y khoa. <a href="phap-lanh/an-toan.html">Khi nào cần đi khám?</a></p>
+</div></section>
+</div>
+"""
+
+
+CN_THAN = {CDT_TEN: chin_dong_tac, 'st-hoi-tho.html': hoi_tho_tru, 'suc-khoe-tu-than.html': suc_khoe_tu_than, 'nyd-gt.html': nyd_tranh, GM_TEN: phap_danh, 'bat-dau.html': bat_dau, 'phap-lanh/an-toan.html': an_toan, 'index.html': home, 'phap-lanh.html': phap_lanh, 'dong-hanh.html': dong_hanh, 'sk-san-pham.html': sk_san_pham, 'cham-soc.html': cham_soc, 'cham-soc-duong-sinh.html': cham_soc_duong_sinh}
 # Tiêu đề ≤ 65 ký tự, từ khóa đứng đầu; mô tả ≤ 155 ký tự, nói rõ được gì, ở đâu (Thầy giao chuẩn SEO 23/12/2026).
 _t = lambda x: f'{x} · {TEN_WEB}'
 CN_TIEU_DE = {'index.html': f'{TEN_WEB} | Chăm sóc sức khỏe tự nhiên tỉnh thức',
               'bat-dau.html': _t('Hôm nay bạn cần gì? Bài tập ngắn'), 'nyd-gt.html': _t('Triết lý Nhân Y Đạo'),
               'nen-tang.html': _t('Nền tảng chuyên môn'), 'cham-soc-duong-sinh.html': _t('Chăm sóc & Dưỡng sinh'),
+              CDT_TEN: _t('9 động tác dưỡng sinh trước khi ngủ'),
               'st-hoi-tho.html': _t('Hơi thở: đi vào Thân, Tâm, Trí'),
               'suc-khoe-tu-than.html': _t('Sức khỏe tự thân: 5 trụ cột'),
               'phap-lanh.html': _t('5 bài tập dưỡng sinh ngắn tại nhà'),
@@ -10810,7 +10925,7 @@ CN_TIEU_DE = {'index.html': f'{TEN_WEB} | Chăm sóc sức khỏe tự nhiên t�
               XB_TEN: _t('Học xoa bóp ấn huyệt Quảng Ngãi, Đà Nẵng'), YT_TEN: _t('Khóa học Yoga trị liệu 100 giờ Đà Nẵng'),
               GM_TEN: _t('Ý nghĩa pháp danh Đức Nghiêm Trí'), QRT_TEN: _t('Quyền riêng tư'),
               CC_TEN: _t('Hành trình của Nguyễn Quý Nhơn')}
-CN_MO_TA = {'st-hoi-tho.html': 'Quan sát hơi thở ở bụng hoặc cánh mũi, rồi đi vào ba lớp Thân, Tâm, Trí. Bài cho người mới, tự làm tại nhà, có cột mốc để tự nhận biết.',
+CN_MO_TA = {CDT_TEN: CDT_MO_TA, 'st-hoi-tho.html': 'Quan sát hơi thở ở bụng hoặc cánh mũi, rồi đi vào ba lớp Thân, Tâm, Trí. Bài cho người mới, tự làm tại nhà, có cột mốc để tự nhận biết.',
             'suc-khoe-tu-than.html': 'Ăn uống, vận động, hơi thở, tự dưỡng sinh, hàm dưỡng tâm hồn: năm trụ cột tự chăm sóc tại nhà, trong mỗi trụ cột có đủ Thân, Tâm, Trí.',
             'cham-soc-duong-sinh.html': 'Thầy Nhơn chăm sóc trực tiếp tại Quảng Ngãi, sản phẩm dưỡng sinh dùng tại nhà và bài tập tự chăm sóc. Mỗi mục có giá, bấm vào để xem chi tiết.',
             'index.html': 'Thầy Nhơn (Nguyễn Quý Nhơn), Y sĩ Y học cổ truyền tại Quảng Ngãi. Hiểu mình, học cách tự chăm sóc, thực hành dưỡng sinh và sống tỉnh thức mỗi ngày.',
@@ -10831,7 +10946,7 @@ CN_MO_TA = {'st-hoi-tho.html': 'Quan sát hơi thở ở bụng hoặc cánh mũ
             GM_TEN: 'Đức là chân thành, Nghiêm là cẩn trọng, Trí là hiểu biết: ba chữ 德嚴智 Nguyễn Quý Nhơn giữ khi học và làm nghề chăm sóc sức khỏe.',
             CC_TEN: 'Từ một kỹ sư đau bệnh nhiều năm đến Y sĩ Y học cổ truyền: bảy chặng đường của Nguyễn Quý Nhơn (Thầy Nhơn), người chăm sóc sức khỏe tự nhiên.'}
 # Ảnh hiện khi chia sẻ link lên Facebook, Zalo: anh-goc/og/tao.js vẽ ra site/assets/img/og/<tên>.jpg (1200×630)
-_og = {'st-hoi-tho.html': 'hoi-tho', 'suc-khoe-tu-than.html': 'suc-khoe-tu-than', 'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
+_og = {CDT_TEN: 'chin-dong-tac', 'st-hoi-tho.html': 'hoi-tho', 'suc-khoe-tu-than.html': 'suc-khoe-tu-than', 'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
        XB_TEN: 'hoc-xoa-bop', YT_TEN: 'hoc-yoga', 'dat-lich.html': 'dat-lich', 'hv-dang-ky.html': 'cong-viec',
        **{pe_khoa(b): b['slug'] for b in PE_HIEN if b['id'] in PE_NGAN}}
 ANH_OG.pop(CC_TEN, None)
@@ -10863,6 +10978,9 @@ def cn_schema(ten):
               ('Siro Atiso đỏ dưỡng sinh Nhà Trúc', 'siro-atiso-do.jpg', SP_CHON[2], 'atiso-do')]
         ld = {'@type': 'ItemList', 'name': 'Sản phẩm dưỡng sinh', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'item': {
             '@type': 'Product', 'name': n, 'image': f'{WEB}/assets/img/{a}', 'description': SP_NGAN[k], 'url': f'{url}#{k}', 'offers': {**gia(_so_tien(c[3])), 'url': f'{url}#{k}'}}} for i, (n, a, c, k) in enumerate(sp, 1)]}
+    elif ten == CDT_TEN:
+        ld = {'@type': 'HowTo', 'name': 'Chín động tác dưỡng sinh trước khi ngủ', 'description': CN_MO_TA[ten], 'totalTime': 'PT20M', 'inLanguage': 'vi', 'image': f'{WEB}/assets/img/{ANH_OG[ten]}',
+              'step': [{'@type': 'HowToStep', 'position': i, 'name': x[1], 'text': ' '.join(x[5]), 'image': f'{WEB}/assets/img/hinh/{x[0]}.svg'} for i, x in enumerate(CDT, 1)]}
     else:
         for b in PE_HIEN:
             if b['id'] in PE_NGAN and pe_khoa(b) == ten:
@@ -10923,6 +11041,7 @@ for _i, _x in enumerate(NYT_PHAN):
     CN_MO_TA[_kh] = f"{_x['t']} trong triết lý Nhân Y Đạo của Thầy Nhơn. {_x['cau']} Làm thử: {_x['thu'][0][0].lower() + _x['thu'][0][1:]}."
     ANH_OG[_kh] = 'og/triet-ly.jpg'
     PAGES.append((_kh, _x['t'], '', tl_trang(_i), ''))
+PAGES.append((CDT_TEN, 'Chín động tác trước khi ngủ', '', chin_dong_tac, ''))
 PAGES.append(('st-hoi-tho.html', 'Hơi thở', '', hoi_tho_tru, ''))
 PAGES.append(('suc-khoe-tu-than.html', 'Sức khỏe tự thân', '', suc_khoe_tu_than, ''))
 PAGES.append(('cham-soc-duong-sinh.html', 'Chăm sóc & Dưỡng sinh', '', cham_soc_duong_sinh, ''))

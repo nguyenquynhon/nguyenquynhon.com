@@ -5636,3 +5636,23 @@ body.ivory main .the-tab__nut b small{color:#7A5410}
 @media(prefers-reduced-motion:reduce){.lv,.lv__loi,.lop__tay{transition:none}}
 @media(min-width:900px){.lop--chay{display:grid;grid-template-columns:400px 1fr;gap:10px 40px;align-items:center}.lop--chay .lop__the{grid-column:1/-1;width:100%}.lop__hinh{height:360px}.lop__tho{zoom:1.35}.lop__o{width:100%}}
 @media(max-width:899px){body:has(.ht-tru) .noi{display:none}}
+
+/* ===== BÀI HỌC · chín động tác trước khi ngủ (29/12/2026) ===== */
+.cdt.lop--chay{display:block}.cdt{max-width:760px;scroll-margin-top:70px}
+.cdt.lop--chay .lop__the{grid-template-columns:repeat(5,1fr);gap:6px;max-width:560px;margin-bottom:12px}
+.cdt .lop__the button,.cdt .lop__the button:nth-child(n){--m:#E3C47F;position:relative;display:grid;place-items:center;min-height:58px;padding:4px;border-radius:16px;background:#FBF0D2;color:#0D2E20}
+.cdt .lop__the button[aria-selected=true]{background:#F7CB5E;border-color:#fff;opacity:1;box-shadow:0 0 14px #F7CB5E88}
+.cdt .lop__the .hinh{width:42px;height:42px}.cdt .lop__the b{position:absolute;left:5px;top:1px;font-size:15px}.cdt .lop__the button:last-child b{left:0;right:0;top:auto;bottom:1px;background:#FBF0D2dd;border-radius:0 0 13px 13px}
+.cdt__o{max-width:none;text-align:left}
+.cdt__dau{display:flex;align-items:center;gap:16px}.cdt__dau h3{margin:0;font-size:28px}.cdt__dau p{margin:2px 0 0;line-height:1.4}
+.cdt__hinh{flex:none;display:grid;place-items:center;width:126px;height:126px;border-radius:24px;background:#FBF0D2}.cdt__hinh .hinh{width:108px;height:108px}
+.cdt__dau .cdt__nhan{margin:0;color:#F1D488;font-weight:600;font-size:16px}
+.cdt__buoc{counter-reset:b;list-style:none;display:grid;gap:8px;margin:14px 0;padding:0}
+.cdt__buoc li{counter-increment:b;position:relative;margin:0;padding:3px 0 3px 42px;line-height:1.45}
+.cdt__buoc li::before{content:counter(b);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:#F7CB5E;color:#0D2E20;font:700 17px/30px var(--sans);text-align:center}
+.cdt__o .cdt__luu{padding:10px 14px;border-left:4px solid #F0896E;border-radius:0 12px 12px 0;background:#1D4A36;font-size:17px;line-height:1.45}.cdt__luu b{color:#FFB59F}
+.cdt__o .lop__toi{text-align:center}.cdt__o .mo-them{margin:10px 0 0}
+.cdt__ba{display:grid;gap:8px;margin:16px 0}
+.cdt-tuan{list-style:none;display:grid;gap:10px;max-width:640px;margin:18px auto;padding:0}
+.cdt-tuan li{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:center;margin:0;padding:12px 16px;border:1.5px solid #E3C47F88;border-radius:18px;background:#17402F;line-height:1.45}.cdt-tuan b{color:#F1D488;font:600 21px/1.2 var(--serif)}
+@media(min-width:900px){.cdt.lop--chay .lop__the{grid-template-columns:repeat(10,1fr);max-width:none}.cdt__hinh{width:200px;height:200px}.cdt__hinh .hinh{width:170px;height:170px}.cdt__o{padding:26px 32px}.cdt__ba{grid-template-columns:repeat(3,1fr)}.cdt-tuan{grid-template-columns:repeat(3,1fr);max-width:900px}.cdt-tuan li{grid-template-columns:1fr;align-items:start;align-content:start}}
