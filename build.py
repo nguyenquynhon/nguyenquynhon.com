@@ -40,7 +40,7 @@ GPHN = '802/QNG-GPHN'  # Thầy chốt 10/12/2026 ghi 802/QNG-GPHN trên toàn w
 TEN_GBP = 'Thầy Nhơn Trị Liệu'      # tên đang hiện trên Trang doanh nghiệp Google (ảnh Thầy gửi 19/12/2026)
 LINK_GOOGLE_MAPS = 'https://maps.app.goo.gl/vi99T5A6BSpu5reK9'  # Thầy gửi 19/12/2026;             # link "Chia sẻ" của Trang doanh nghiệp trên Google Maps (https://maps.app.goo.gl/...)
 LINK_FACEBOOK = 'https://www.facebook.com/thaynhontrilieuyhct'  # trang Facebook của Thầy (link gốc Thầy gửi 19/12/2026)
-LINK_TIKTOK = 'https://www.tiktok.com/@thaynhonduongsinh'      # kênh TikTok (Thầy gửi 19/12/2026)
+LINK_TIKTOK = 'https://www.tiktok.com/@thaynhonnhanydao'      # kênh TikTok (Thầy gửi 19/12/2026)
 LIEN_KET_KHAC = []                  # YouTube, TikTok... nếu có
 DIA_CHI_SEO = {'@type': 'PostalAddress', 'streetAddress': '5/5/3 Lê Lợi, Phường Cẩm Thành', 'addressLocality': 'Quảng Ngãi',
                'addressRegion': 'Quảng Ngãi', 'addressCountry': 'VN'}
@@ -80,7 +80,7 @@ def ld_nhan_dien():
 def mxh_bieu_tuong():
     """Chân trang: một hàng biểu tượng Facebook · TikTok · Google Maps (Thầy 19/12/2026: cho tinh gọn)."""
     o = [(LINK_FACEBOOK, 'Facebook Thầy Nhơn Trị Liệu', '<path d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.3h-2.6C11.6 2.3 10.5 4 10.5 6.4v2.1H8v3.2h2.5V22H14V11.7h2.7l.4-3.2z" fill="currentColor"/>'),
-         (LINK_TIKTOK, 'TikTok @thaynhonduongsinh', '<path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4z" fill="currentColor"/>'),
+         (LINK_TIKTOK, 'TikTok @thaynhonnhanydao', '<path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4z" fill="currentColor"/>'),
          (LINK_GOOGLE_MAPS, f'{TEN_GBP} trên Google Maps', '<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z" fill="currentColor"/>')]
     nut = ''.join(f'<a class="mxh__nut" href="{u}" target="_blank" rel="noopener me" aria-label="{t}" title="{t}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">{d}</svg></a>' for u, t, d in o if u)
     return f'<dt>Kết nối</dt><dd class="mxh">{nut}</dd>' if nut else ''
