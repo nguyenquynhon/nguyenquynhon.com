@@ -107,6 +107,9 @@ def mat_nguoi(them=''):
 
 TAY = 'raised-back-of-hand-light'
 NGON = 'backhand-index-pointing-down-light'
+# gương mặt lớn nhìn từ trước, mắt nhắm
+MAT_TO = (f'<path d="M6 64c0-11 5-15 17-18h18c12 3 17 7 17 18z" fill="{KHAN}"/><path d="M26 40h12v8c-3 3-9 3-12 0z" fill="{DA_TOI}"/><ellipse cx="32" cy="26" rx="15" ry="18" fill="{DA}"/>'
+          f'<path d="M16.500 27C13 10 22 4 32 4s19 6 15.500 23c-2-8-5-11-8-12-6 2-13 2-17 1-3 3-4 6-6 11z" fill="{TOC}"/><path d="M23.500 28c1.500 1.600 3.500 1.600 5 0M35.500 28c1.500 1.600 3.500 1.600 5 0M28 36.500c2.500 1.800 5.500 1.800 8 0" fill="none" stroke="#7A4A3A" stroke-width="1.500" stroke-linecap="round"/>')
 VE = {
     # nằm sấp trên giường, hai bàn tay đang xoa lưng
     'xoa-bop': f'<path d="M3 47h58v5H3zM8 52h4v9H8zM52 52h4v9h-4z" fill="#B9824F"/><path d="M4 42h56v5H4z" fill="{KEM}"/>'
@@ -187,6 +190,21 @@ VE = {
     'noi-kho': dat('speech-balloon', 32, 32, 1.95) + net('M17 28c4-6 7 6 11 0s7 6 11 0 5 3 7 1', DO, 3.4),
     'kho-tho': nua_nguoi('#6FA6C9') + f'<ellipse cx="32" cy="23.500" rx="3.600" ry="3" fill="#3E5C8A"/>' + dat('rightwards-hand-light', 26, 41, .68, -20) + net('M8 20l9 9M17 20l-9 9M47 20l9 9M56 20l-9 9', DO, 3.6),
     'ngat': nam() + net('M18 14l4 4M12 9v6M5 15l4 3', DO, 2.8) + f'<path d="M40 6 28 24h9l-3 13 14-19h-9z" fill="{VANG}" opacity="0"/>',
+    # ---- chín động tác dưỡng sinh trước khi ngủ (29/12/2026) ----
+    'chai-toc': f'<path d="M10 64c0-13 4-20 14-22l1-9h13l1 9c6 2 10 8 10 22z" fill="{KHAN}"/><path d="M24 32h14l1 11c-4 4-12 4-16 0z" fill="{DA_TOI}"/><path d="M18 24C18 12 26 9 34 10c8 1 12 6 11 13l3 5c.6 1-.3 1.600-2 1.800l-.4 4c-.3 3-3 4-7 3.500-9 1-20-1-20.600-13.300z" fill="{DA}"/><path d="M17 29C13 14 22 7 32 7c8 0 13 4 13 9-8-2-13 0-14 4-1 5-4 7-6 7-1 5-4 6-8 2z" fill="{TOC}"/><path d="M38 24.500c1 1.200 2.500 1.200 3.500 0" fill="none" stroke="#7A4A3A" stroke-width="1.400" stroke-linecap="round"/>'
+                + '<g transform="rotate(16 34 8)"><path d="M23 1.500h22c1.600 0 2 1 2 2v3H21v-3c0-1 .4-2 2-2z" fill="#B9824F"/><path d="M22.500 6v5M26 6v5M29.500 6v5M33 6v5M36.500 6v5M40 6v5M43.500 6v5" stroke="#8A5A33" stroke-width="1.700" stroke-linecap="round"/></g>' + mui_ten('M18 7C10 11 7 19 9 28', 'M4.500 23.500 9 29l4-5.500'),
+    'duong-mat': MAT_TO + f'<ellipse cx="32" cy="25" rx="21" ry="11" fill="{VANG}" opacity=".45"/>' + dat(TAY, 21.500, 29, .78, 24) + dat(TAY, 42.500, 29, .78, -24, True) + net('M7 14l-4-3M5 23H1M57 14l4-3M59 23h4', VANG, 2.6),
+    'go-rang': '<path d="M5 32C12 18 22 13 32 17c10-4 20 1 27 15-6 15-16 19-27 19S11 47 5 32z" fill="#D9695F"/><path d="M10 32c6-9 13-11 22-11s16 2 22 11c-5 10-12 13-22 13S15 42 10 32z" fill="#5E1F22"/>'
+               + ''.join(f'<rect x="{x}" y="{y}" width="6.300" height="{h}" rx="2" fill="#FFFDF5" stroke="#D8CDB8" stroke-width=".8"/>' for x, y, h in ((15.500, 23.500, 7), (22, 21.500, 9), (28.700, 21.200, 9.500), (35.400, 21.500, 9), (42, 23.500, 7), (18.700, 35, 6), (25.300, 35, 8), (32, 35, 8), (38.700, 35, 6)))
+               + mui_ten('M32 2v9', 'M28 7.500l4 4 4-4') + mui_ten('M32 63v-8', 'M28 58.500l4-4 4 4'),
+    'ngoc-dich': '<path d="M5 30C12 16 22 11 32 15c10-4 20 1 27 15-6 17-16 21-27 21S11 47 5 30z" fill="#D9695F"/><path d="M10 30c6-9 13-10 22-10s16 1 22 10c-5 12-12 15.500-22 15.500S15 42 10 30z" fill="#5E1F22"/><path d="M15 25c5-4 10-5 17-5s12 1 17 5c-5 3-29 3-34 0z" fill="#FFFDF5"/><path d="M19 40c1-7 6-10 13-10s12 3 13 10c-4 4-8 5.500-13 5.500S23 44 19 40z" fill="#F08C94"/><path d="M32 33v8" stroke="#D9695F" stroke-width="1.600" stroke-linecap="round"/>'
+                 + net('M16 33c3 8 29 8 32 0', XANH, 2.8) + net('M44 32.500l4.500-.5 1 4.500', XANH, 2.8) + '<path d="M54 44c3.500 5 5.500 7.500 5.500 10.500a5.500 5.500 0 0 1-11 0C48.500 51.500 50.500 49 54 44z" fill="#7CCBE0"/><path d="M51.500 55c.3 1.600 1.200 2.400 2.600 2.600" fill="none" stroke="#fff" stroke-width="1.400" stroke-linecap="round"/>',
+    'trong-troi': f'<path d="M6 64c0-12 5-17 17-20h18c12 3 17 8 17 20z" fill="{KHAN}"/><path d="M25 38h14v9c-4 3-10 3-14 0z" fill="{DA_TOI}"/><ellipse cx="32" cy="25" rx="16.500" ry="18.500" fill="{TOC}"/>' + dat(TAY, 17, 28, .85, 78) + dat(TAY, 47, 28, .85, -78, True)
+                  + net('M7 14c-3 2-4 5-4 8M57 14c3 2 4 5 4 8M12 8c-2 1-3 2-4 3M52 8c2 1 3 2 4 3', VANG, 2.6),
+    'xoa-mat': MAT_TO + dat(TAY, 17.500, 33, .78, 14) + dat(TAY, 46.500, 33, .78, -14, True) + mui_ten('M5 40V18', 'M1.500 22 5 17.500 8.500 22') + mui_ten('M59 40V18', 'M55.500 22l3.500-4.500 3.500 4.500'),
+    'xoay-co': nua_nguoi() + mui_ten('M19 26C11 24 7 19 7 12', 'M3 16l4-5 4.500 4.500') + mui_ten('M45 26c8-2 12-7 12-14', 'M61 16l-4-5-4.500 4.500'),
+    'xoa-bung': f'<path d="M10 0h44c-3 12-4 22-2 32 2 11 4 21 3 32H9c-1-11 1-21 3-32C14 22 13 12 10 0z" fill="{DA}"/><path d="M8.500 56h47l.3 8H8.200z" fill="{KHAN}"/><circle cx="32" cy="33" r="19" fill="{VANG}" opacity=".35"/>' + dat('rightwards-hand-light', 30, 34, .95, -10)
+                + net('M17 43a18 18 0 1 1 26 4', DO, 3) + net('M50.500 46.500 42.500 47.500l1-8', DO, 3),
 }
 
 
