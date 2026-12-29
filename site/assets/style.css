@@ -5656,3 +5656,33 @@ body.ivory main .the-tab__nut b small{color:#7A5410}
 .cdt-tuan{list-style:none;display:grid;gap:10px;max-width:640px;margin:18px auto;padding:0}
 .cdt-tuan li{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:center;margin:0;padding:12px 16px;border:1.5px solid #E3C47F88;border-radius:18px;background:#17402F;line-height:1.45}.cdt-tuan b{color:#F1D488;font:600 21px/1.2 var(--serif)}
 @media(min-width:900px){.cdt.lop--chay .lop__the{grid-template-columns:repeat(10,1fr);max-width:none}.cdt__hinh{width:200px;height:200px}.cdt__hinh .hinh{width:170px;height:170px}.cdt__o{padding:26px 32px}.cdt__ba{grid-template-columns:repeat(3,1fr)}.cdt-tuan{grid-template-columns:repeat(3,1fr);max-width:900px}.cdt-tuan li{grid-template-columns:1fr;align-items:start;align-content:start}}
+
+/* ===== SỨC KHỎE LƯU TÂM (Thầy giao 29/12/2026): /suc-khoe-tu-than/suc-khoe-luu-tam/ ===== */
+.lt [hidden]{display:none!important}
+.lt-dau{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center;padding-block:128px 44px;max-width:1060px}
+.lt-dau>*{min-width:0}.lt h1{margin:4px 0 12px;font:600 clamp(33px,4.4vw,50px)/1.2 var(--serif);color:#F8E7BD}
+.lt .ntc-tr__loai{margin:0}.lt-dan{margin:0 0 20px}
+.lt input:not([type=radio],[type=checkbox]){width:100%;height:52px;padding:0 14px;border:1px solid rgba(227,196,127,.5);border-radius:10px;background:#0B241B;color:var(--ngc);font:400 17.5px var(--sans)}
+.lt input::placeholder{color:#A9B8A9}.lt legend{padding:0}
+.lt-ngay{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px}
+.lt-gioi{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lt-gioi label{position:relative}.lt-gioi input{position:absolute;inset:0;opacity:0}
+.lt-gioi span{display:grid;place-items:center;height:52px;border:1px solid rgba(227,196,127,.5);border-radius:10px;cursor:pointer}
+.lt-gioi input:checked+span{background:var(--giay);color:var(--muc);font-weight:600}.lt-gioi input:focus-visible+span{outline:2px solid var(--vang-2);outline-offset:3px}
+.lt-xem{width:100%;min-height:54px;font-size:17.5px}.lt-loi{margin:0 0 14px;color:#FFC4B4;font-weight:500}.lt-loi:empty{display:none}
+.lt-ghi{margin:12px 0 0;font-size:16px;color:var(--phu)}
+#lt-sen{display:block;width:100%;max-width:460px;margin:auto}#lt-sen text{font:600 20px var(--serif);fill:#F8E7BD;text-anchor:middle}#lt-sen .lt-nho{font:400 17px var(--sans);fill:var(--phu)}
+.lt-canh{transition:transform .7s ease,opacity .7s}
+#lt-tieu:focus{outline:0}
+.lt-vung{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px;margin-top:24px}
+.lt-v{padding:clamp(18px,3vw,28px);border-radius:16px;background:var(--giay);color:var(--muc)}
+.lt-v h3{margin:2px 0 8px;font:600 clamp(23px,2.6vw,28px)/1.3 var(--serif)}.lt-v p{margin:0}.lt-v__nhan{font-weight:600;color:#7A4A12}
+.lt-v h4{margin:20px 0 4px;font:600 18px/1.4 var(--sans)}.lt-v ul{margin:0;padding-left:20px;color:#8E2A1C;font-weight:500}
+.lt-tich{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid #0F322530;cursor:pointer}.lt-tich input{flex:none;width:22px;height:22px;accent-color:#1D5238}
+.lt-thoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 36px;margin-top:22px}.lt-thoi h3{font:600 22px/1.3 var(--serif);color:var(--vg)}.lt-thoi p{margin:8px 0 0}
+.lt-sl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;margin:22px 0;padding:0}.lt-sl li{padding:9px 16px;border:1px solid rgba(227,196,127,.5);border-radius:10px}
+.lt .lt-hep{max-width:680px}#lt-fl{margin-top:20px}.lt-ma{display:block;margin-top:6px;font-size:22px;letter-spacing:.06em}
+.lt-chu{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}.lt-chu span{width:35px;padding:4px 0;border-radius:6px;text-align:center;line-height:1.25;background:#0B241B}.lt-chu .lt-na{background:#7A5B1C}.lt-chu small{display:block;font-size:15px}
+.lt-bang{width:100%;margin-top:14px;border-collapse:collapse;font-size:16.5px}.lt-bang :is(th,td){padding:9px 6px 9px 0;text-align:left;border-bottom:1px solid rgba(227,196,127,.25)}
+.lt .ntc-nut{flex-wrap:wrap}
+@media(max-width:760px){.lt-dau{grid-template-columns:minmax(0,1fr);padding-top:128px}#lt-sen{max-width:330px}}
+@media(prefers-reduced-motion:reduce){.lt-canh{transition:none}}

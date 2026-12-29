@@ -38,6 +38,18 @@
   }
 
   function soMoi(n) { const b = document.querySelector('[data-qt-tab="dl"]'); if (b) b.textContent = n ? `Đặt lịch (${n} mới)` : 'Đặt lịch'; }
+  // Người tra "Sức khỏe lưu tâm" và đã đồng ý được liên hệ (worker/luu-tam.js)
+  const lt = h('div', { class: 'the' });
+  function taiLT() {
+    return fetch('/api/thuc-hanh/qt/luu-tam', { credentials: 'same-origin' }).then(r => (r.ok ? r.json() : { ds: [] })).then(({ ds }) => {
+      lt.hidden = !ds.length;
+      lt.replaceChildren(h('details', {}, h('summary', {}, `Muốn được tư vấn, từ trang Sức khỏe lưu tâm (${ds.length})`),
+        h('ul', { class: 'qt-dl' }, ds.map(r => h('li', { class: 'qt-dl__don' },
+          h('p', { class: 'qt-dl__ten' }, h('b', {}, r.ten), r.phapDanh ? ` · pháp danh ${r.phapDanh}` : ''),
+          h('p', {}, `Sinh ${r.d}/${r.m}/${r.y} · ${r.gioi === 'nu' ? 'Nữ' : 'Nam'} · `, h('a', { href: 'tel:' + r.sdt }, r.sdt), ' · ', h('a', { href: 'https://zalo.me/' + r.sdt, target: '_blank', rel: 'noopener' }, 'Nhắn Zalo')),
+          h('p', { class: 'qt__meta' }, `Lưu ngày ${new Date(r.luc).toLocaleDateString('vi-VN')}`))))));
+    }).catch(() => { lt.hidden = true; });
+  }
   function tai() {
     return goi('').then(d => {
       soMoi(d.ds.filter(r => r.trang_thai === 'moi').length);
@@ -55,7 +67,8 @@
         h('button', { class: 'nut vien', type: 'submit' }, 'Giữ chỗ'));
       o.replaceChildren(
         h('div', { class: 'qt__nut qt-dl__loc' }, [['sap-toi', 'Sắp tới'], ['cu', 'Đã qua và đã hủy']].map(([k, t]) => h('button', { type: 'button', class: loc === k ? 'nut' : 'nut vien', 'aria-pressed': String(loc === k), onclick: () => { loc = k; tai(); } }, t))),
-        ds.length ? h('ul', { class: 'qt-dl' }, ds.map(the)) : h('p', { class: 'mo' }, loc === 'cu' ? 'Chưa có đơn cũ.' : 'Chưa có lịch hẹn nào sắp tới.'), f);
+        ds.length ? h('ul', { class: 'qt-dl' }, ds.map(the)) : h('p', { class: 'mo' }, loc === 'cu' ? 'Chưa có đơn cũ.' : 'Chưa có lịch hẹn nào sắp tới.'), f, lt);
+      taiLT();
     }).catch(e => o.replaceChildren(h('p', { class: 'mo' }, e.message)));
   }
   document.addEventListener('qt:dl', tai);
