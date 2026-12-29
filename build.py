@@ -10925,7 +10925,7 @@ if not LT_MO:
 _lt_loi = LT_LOI or ('' if LT_MO else '<p class="cho">Chỗ dành cho lời Thầy Nhơn gửi người xem (chờ Thầy viết).</p>')
 # Lời giải từng con số, từng vùng, gợi ý: sửa ở noi-dung/luu-tam.json, build.py ghi ra noi-dung.js cho trang.
 _lt_nd = json.loads((pathlib.Path(__file__).parent / 'noi-dung/luu-tam.json').read_text(encoding='utf-8'))
-(SITE / 'assets/luu-tam/noi-dung.js').write_text('const NOI_DUNG = ' + json.dumps({k: v for k, v in _lt_nd.items() if k not in ('ghiChu', 'sucKhoeTheoHanh', 'moiGap')}, ensure_ascii=False, separators=(',', ':')) + ';\nif (typeof module !== "undefined") module.exports = NOI_DUNG;\n', encoding='utf-8')
+(SITE / 'assets/luu-tam/noi-dung.js').write_text('const NOI_DUNG = ' + json.dumps({k: v for k, v in _lt_nd.items() if k not in ('ghiChu', 'sucKhoeTheoHanh', 'moiGap', 'muaRaHanh')}, ensure_ascii=False, separators=(',', ':')) + ';\nif (typeof module !== "undefined") module.exports = NOI_DUNG;\n', encoding='utf-8')
 luu_tam = f"""
 <div class="ntc lt" data-luu-tam>
 <section class="lt-dau khung" aria-labelledby="lt-h1">

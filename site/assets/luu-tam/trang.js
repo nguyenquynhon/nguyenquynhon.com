@@ -94,7 +94,12 @@
   const MUC = [['anUong', 'Ăn uống', 'com'], ['baiTap', 'Bài tập', 'vung-tay'], ['hitTho', 'Hít thở', 'tho-bung'], ['tamTri', 'Tâm trí', 'thien'], ['loiSong', 'Lối sống', 'trang']];
   const veGoiY = () => {
     $('gyvung').innerHTML = kq.vung.map((h) => `<button type="button" data-h="${h}" aria-pressed="${h === chon}">${Q.hanh[h].vung}<small>${kq.tang.filter((t) => t.hanh === h).map((t) => t.ten).join(', ')}</small></button>`).join('');
-    $('gy').innerHTML = MUC.map(([m, t, a], i) => { const g = N.goiY[chon][m]; return `<details${i ? '' : ' open'}><summary>${hinhAnh(a)}<b>${t}</b></summary><div><ul>${ds(g.lam)}</ul>${g.luuY ? `<p class="lt-gy__luu"><b>Lưu ý.</b> ${esc(g.luuY)}</p>` : ''}</div></details>`; }).join('');
+    const the = (t, a, ruot, luu, mo) => `<details${mo ? ' open' : ''}><summary>${hinhAnh(a)}<b>${t}</b></summary><div>${ruot}${luu ? `<p class="lt-gy__luu"><b>Lưu ý.</b> ${esc(luu)}</p>` : ''}</div></details>`;
+    const bang = (a) => `<dl class="lt-gio">${a.map(([t, n]) => `<div><dt>${esc(t)}</dt><dd>${esc(n)}</dd></div>`).join('')}</dl>`, L = N.lichNgay;
+    $('gy').innerHTML = MUC.map(([m, t, a], i) => {
+      const g = N.goiY[chon][m], d = g.thucDon;
+      return the(t, a, `${g.ten ? `<h3>${esc(g.ten)}</h3>` : ''}<ul>${ds([...g.lam, ...(g.boSung || [])])}</ul>${d ? `<h3>Một ngày ăn thử</h3>${bang([['Sáng', d.sang], ['Trưa', d.trua], ['Chiều', d.chieu]])}` : ''}`, g.luuY, !i);
+    }).join('') + (L ? the('Nếp sống một ngày', 'dong-ho', bang(L.viec.map((x) => [x.gio, x.viec])), L.luuY) : '');
   };
   const hien = (v, cuon = true) => {
     const k = kq = tinh(v, homNay()), so = Object.fromEntries(k.chiSo.map((x) => [x.ma === 'dinhMenh' ? 'suMenh' : x.ma, x])); cuoi = v;

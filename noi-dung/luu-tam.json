@@ -1,5 +1,5 @@
 {
- "ghiChu": "Claude soạn từ sách và ca mẫu của Thầy Nhơn, CHỜ THẦY DUYỆT. sucKhoe trong chiSo phụ thuộc bảng số ra hành; đổi bảng thì lấy lại từ sucKhoeTheoHanh.",
+ "ghiChu": "Claude soạn từ sách và ca mẫu của Thầy Nhơn, CHỜ THẦY DUYỆT. sucKhoe trong chiSo phụ thuộc bảng số ra hành; đổi bảng thì lấy lại từ sucKhoeTheoHanh. Trong goiY: lam lấy từ các bản báo cáo và sách của Thầy; boSung và luuY do Claude thêm. muaRaHanh: tháng dương lịch ra mùa, dùng để chọn thucDon theo mùa.",
  "chiSo": {
   "duongDoi": {
    "1": {
@@ -1028,227 +1028,351 @@
  "goiY": {
   "Mộc": {
    "anUong": {
+    "thucDon": {
+     "sang": "Cháo yến mạch hạt sen",
+     "trua": "Cơm gạo lứt, canh rau ngót đậu hũ, nấm đùi gà xào",
+     "chieu": "Trà hoa cúc ấm"
+    },
     "lam": [
-     "Thêm rau xanh đậm vào mỗi bữa",
-     "Dùng vị chua nhẹ như chanh, quất trong nước chấm",
-     "Bớt rượu bia, đồ chiên rán",
-     "Ăn tối sớm và nhẹ bụng"
+     "Món nên ăn: rau xanh đậm, canh rau ngót nấu đậu hũ, nấm xào, cơm gạo lứt",
+     "Uống trà hoa cúc hoặc trà atiso ấm, loãng",
+     "Vị chua nhẹ từ chanh, quất, vừa đủ trong bữa ăn"
     ],
-    "luuY": "Đang đau dạ dày thì bớt vị chua. Có bệnh gan mật hoặc đang uống thuốc thì hỏi bác sĩ trước khi dùng trà, lá thuốc."
+    "boSung": [
+     "Bớt rượu bia, đồ chiên rán, ăn tối sớm"
+    ],
+    "luuY": "Đau dạ dày thì bớt vị chua. Dị ứng hoa cúc, sỏi mật, bệnh gan hoặc đang uống thuốc thì hỏi bác sĩ trước khi dùng trà thảo dược."
    },
    "baiTap": {
     "lam": [
-     "Xoay vai, nghiêng cổ thật chậm, sáng và chiều",
-     "Vẫy tay nhẹ, bắt đầu chừng 100 cái rồi tăng dần",
-     "Đi bộ thong thả 20 đến 30 phút",
-     "Giãn hai bên sườn: đưa một tay lên cao, nghiêng nhẹ"
+     "Yoga vặn sườn: ngồi thẳng, xoay nhẹ người sang từng bên, giữ vài hơi thở",
+     "Vẫy tay: đứng vững, vẫy hai tay từ trước ra sau, thả lỏng vai",
+     "Đi bộ thong thả, buông xả suy nghĩ"
     ],
-    "luuY": "Đau vai, chóng mặt, đau lan xuống tay hoặc mới chấn thương thì dừng lại và đi khám trước."
+    "boSung": [
+     "Vẫy tay bắt đầu chừng 100 cái, quen rồi mới tăng",
+     "Xoay vai, nghiêng cổ chậm sau mỗi giờ ngồi"
+    ],
+    "luuY": "Đang có thai, thoát vị đĩa đệm, đau vai cấp hoặc hay chóng mặt thì hỏi người có chuyên môn trước khi tập."
    },
    "hitTho": {
+    "ten": "Thở “Haa” nhẹ người",
     "lam": [
      "Ngồi thẳng, thả lỏng hàm và vai",
-     "Để ý hơi thở vào ra tự nhiên, không cần sửa",
-     "Mỗi lần thở ra, thả mềm thêm một chỗ đang căng"
+     "Hít vào nhẹ bằng mũi",
+     "Thở ra bằng miệng, phát tiếng “haa” thật khẽ, thả lỏng hai bên sườn",
+     "Làm khoảng 9 hơi rồi ngồi yên"
     ],
-    "luuY": "Không gắng, không nín thở. Thấy chóng mặt thì trở lại thở bình thường."
+    "boSung": [],
+    "luuY": "Không nín thở, không gắng dài hơi. Chóng mặt thì trở lại thở bình thường."
    },
    "tamTri": {
     "lam": [
-     "Khi bực, gọi tên nó: “Tôi đang giận”",
-     "Đi vài vòng rồi hãy nói",
+     "Khi giận, thầm nhủ: “Cơn giận đang có mặt, rồi nó sẽ đi qua”",
+     "Nói “không” nhẹ nhàng khi việc quá sức mình"
+    ],
+    "boSung": [
      "Viết ra điều khó nói trước khi nói với người ấy"
     ],
-    "luuY": "Cơn giận làm bạn sợ mình gây tổn thương cho ai, hoặc bạn đang bị bạo hành, thì tìm người giúp ngay."
+    "luuY": "Nếu cơn giận khiến bạn sợ làm ai tổn thương, hoặc bạn đang bị bạo hành, xin tìm người giúp ngay."
    },
    "loiSong": {
     "lam": [
-     "Mỗi giờ nhìn màn hình, đứng dậy vài phút",
-     "Cố gắng ngủ trước 23 giờ",
-     "Dành một buổi trong tuần ra chỗ có cây xanh"
+     "Tắt điện thoại lúc 21 giờ 30, ngủ trước 22 giờ 30",
+     "Day nhẹ huyệt Ấn Đường, điểm giữa hai đầu lông mày, 1 đến 2 phút"
     ],
-    "luuY": "Làm ca đêm thì giữ giờ ngủ cố định trong ngày, không cần ép theo giờ trên."
+    "boSung": [
+     "Nhìn màn hình một giờ thì đứng dậy vài phút"
+    ],
+    "luuY": "Không day lên vùng da đang trầy xước hoặc viêm."
    }
   },
   "Hỏa": {
    "anUong": {
+    "thucDon": {
+     "sang": "Súp bí đỏ hạt kê",
+     "trua": "Cơm, canh bí đao nấm rơm, đậu hũ kho ít cay",
+     "chieu": "Nước đậu đen rang ấm"
+    },
     "lam": [
-     "Ăn nhạt lại, bớt nước chấm và đồ muối",
-     "Thêm rau, đậu, cá và trái cây tươi",
-     "Hạt sen nấu chè ít đường hoặc nấu cháo",
+     "Món nên ăn: hạt sen, bí đao, bí đỏ, rau diếp cá, nấm rơm, đậu hũ",
+     "Uống nước đậu đen rang ấm",
+     "Trà tâm sen: uống loãng, thỉnh thoảng, vào buổi chiều"
+    ],
+    "boSung": [
+     "Ăn nhạt lại, bớt nước chấm",
      "Sau giờ trưa bớt trà đặc, cà phê"
     ],
-    "luuY": "Đang uống thuốc tim mạch, huyết áp hoặc chống đông thì hỏi bác sĩ trước khi đổi cách ăn nhiều hay dùng tâm sen. Có thai không tự dùng tâm sen."
+    "luuY": "Có thai, huyết áp thấp, bệnh tim hoặc đang uống thuốc tim mạch, thuốc ngủ thì không tự dùng tâm sen."
    },
    "baiTap": {
     "lam": [
-     "Đi bộ đều, mức vẫn nói chuyện được",
-     "Giãn cơ nhẹ buổi tối",
-     "Yoga phục hồi: nằm gác chân lên ghế vài phút",
+     "Tản bộ điều tâm: đi thong dong, không vội, không nghe điện thoại",
+     "Yoga phục hồi mở ngực nhẹ: nằm tựa lên gối mềm, hai tay buông"
+    ],
+    "boSung": [
+     "Đi ở mức vẫn nói chuyện được, khoảng 20 đến 30 phút",
      "Tập nhiều ngày ngắn hơn là một ngày thật nặng"
     ],
     "luuY": "Có bệnh tim, huyết áp chưa ổn hoặc hay đau ngực khi gắng sức thì hỏi bác sĩ trước khi tập."
    },
    "hitTho": {
+    "ten": "Thở So-Ham dưỡng tâm",
     "lam": [
-     "Đặt một tay lên ngực, một tay lên bụng",
-     "Để ý hơi thở đến rồi đi, không đếm",
-     "Thở ra êm, có thể ngân khẽ tiếng “ưm” nếu thấy dễ chịu"
+     "Ngồi yên, thả lỏng ngực",
+     "Hít vào tự nhiên, thầm niệm “So”",
+     "Thở ra tự nhiên, thầm niệm “Ham”, buông gánh nặng theo hơi thở",
+     "Làm khoảng 9 đến 12 hơi"
     ],
+    "boSung": [],
     "luuY": "Không nín thở. Đau ngực hoặc khó thở thì dừng lại và gọi 115."
    },
    "tamTri": {
     "lam": [
-     "Mỗi ngày có vài phút không làm gì",
-     "Trước khi ngủ, ghi ba điều biết ơn",
+     "Trước khi ngủ, viết ba điều nhỏ mình biết ơn",
+     "Hình dung gom hết bực dọc trong ngày, để lại phía sau rồi mới ngủ"
+    ],
+    "boSung": [
      "Bớt tin tức và tranh luận vào buổi tối"
     ],
     "luuY": "Lo âu, buồn bã hoặc mất ngủ kéo dài quá hai tuần thì nên gặp bác sĩ hoặc chuyên gia tâm lý."
    },
    "loiSong": {
     "lam": [
-     "Ngủ và dậy vào giờ gần giống nhau",
-     "Để điện thoại ngoài phòng ngủ",
-     "Đo huyết áp định kỳ và ghi lại",
-     "Bỏ thuốc lá, bớt rượu bia"
+     "Chợp mắt khoảng 20 phút sau bữa trưa",
+     "Tắt điện thoại lúc 21 giờ 30, ngủ trước 22 giờ 30",
+     "Day nhẹ huyệt Nội Quan khoảng 3 phút: mặt trong cẳng tay, cách lằn cổ tay chừng ba ngón tay, giữa hai gân"
     ],
-    "luuY": "Không tự ý ngưng thuốc đang uống, kể cả khi thấy khỏe hơn."
+    "boSung": [
+     "Đo huyết áp định kỳ và ghi lại"
+    ],
+    "luuY": "Đang có thai thì không tự bấm huyệt. Không tự ý ngưng thuốc đang uống."
    }
   },
   "Thổ": {
    "anUong": {
+    "thucDon": {
+     "sang": "Khoai lang hấp gừng",
+     "trua": "Cháo gạo lứt củ mài, đậu hũ non",
+     "chieu": "Nước ấm pha ít bột sắn dây quấy chín"
+    },
     "lam": [
-     "Ăn đúng bữa, nhai kỹ, dừng khi vừa no",
-     "Chọn món ấm, dễ tiêu: cháo, canh, khoai, bí đỏ, củ mài",
-     "Bớt đồ ngọt, nước ngọt, đồ chế biến sẵn",
-     "Không nằm ngay sau khi ăn"
+     "Món nên ăn: cháo gạo lứt, củ mài (hoài sơn), khoai lang, bí đỏ, đậu hũ non",
+     "Ăn món ấm, dễ tiêu, bớt đồ lạnh và đồ sống",
+     "Nhai chậm, khoảng 35 lần mỗi miếng"
     ],
-    "luuY": "Có đái tháo đường thì tính cả khoai, bí và mật ong vào phần tinh bột, đường; hỏi bác sĩ về khẩu phần."
+    "boSung": [
+     "Bớt đồ ngọt, nước ngọt; không nằm ngay sau khi ăn"
+    ],
+    "luuY": "Có đái tháo đường thì tính cả cháo, khoai, bí, bột sắn vào phần tinh bột và hỏi bác sĩ về khẩu phần."
    },
    "baiTap": {
     "lam": [
-     "Đi bộ nhẹ mười phút sau bữa ăn",
-     "Xoa bụng theo chiều kim đồng hồ, tay ấm và nhẹ",
-     "Đứng lên ngồi xuống ghế vài lần để cơ chân khỏe",
-     "Vặn mình nhẹ khi ngồi"
+     "Xoa ấm quanh rốn khoảng 3 phút theo chiều kim đồng hồ, tay nhẹ",
+     "Đi chân trần trên cỏ sạch khoảng 10 phút vào buổi chiều",
+     "Đi bộ thong thả"
     ],
-    "luuY": "Không xoa bụng khi có thai, đang đau bụng không rõ nguyên nhân, hoặc mới mổ bụng."
+    "boSung": [
+     "Sau bữa ăn, đi nhẹ mười phút"
+    ],
+    "luuY": "Không xoa bụng khi có thai, vừa ăn no, đau bụng chưa rõ nguyên nhân hoặc mới mổ. Đái tháo đường, tê chân thì mang dép, không đi chân trần."
    },
    "hitTho": {
+    "ten": "Thở bụng êm Tỳ Vị",
     "lam": [
-     "Ngồi yên một phút trước bữa ăn",
-     "Để ý bụng phồng lên, xẹp xuống theo hơi thở",
-     "Đầu còn nghĩ ngợi cũng không sao, nhẹ nhàng quay về với hơi thở"
+     "Ngồi thẳng hoặc nằm, đặt tay lên bụng",
+     "Hít vào bằng mũi, để bụng phồng lên nhẹ",
+     "Thở ra chậm, để bụng xẹp xuống",
+     "Làm khoảng 10 đến 15 hơi, lúc bụng không quá no"
     ],
-    "luuY": "Nên tập khi bụng không quá no. Không ép bụng, không nín thở."
+    "boSung": [],
+    "luuY": "Không ép bụng, không nín thở."
    },
    "tamTri": {
     "lam": [
-     "Viết nỗi lo ra giấy, chia hai cột: làm được và chưa làm được",
-     "Chọn một việc làm được, làm ngay hôm nay",
-     "Hẹn giờ lo: hết giờ thì để lại cho ngày mai"
+     "Hỏi mình: đang giải quyết việc này, hay chỉ đang nghĩ đi nghĩ lại?",
+     "Việc làm được thì làm; việc chưa làm được thì quan sát; việc không thuộc về mình thì buông"
+    ],
+    "boSung": [
+     "Viết nỗi lo ra giấy rồi gấp lại, mai xem tiếp"
     ],
     "luuY": "Lo nghĩ khiến bạn ăn ngủ kém nhiều tuần thì nên tìm người có chuyên môn."
    },
    "loiSong": {
     "lam": [
-     "Giữ bữa ăn không điện thoại",
-     "Ăn tối trước khi ngủ khoảng ba tiếng",
-     "Kiểm tra đường huyết khi đi khám định kỳ"
+     "Ăn đúng giờ, ăn trong yên lặng, không điện thoại",
+     "Chườm ấm vùng bụng buổi tối, ấm vừa phải",
+     "Day huyệt Túc Tam Lý khoảng 3 phút mỗi chân: dưới xương bánh chè chừng bốn ngón tay, phía ngoài xương ống chân"
     ],
-    "luuY": "Đau dạ dày kéo dài thì nên đi khám, không tự mua thuốc giảm đau uống lâu ngày."
+    "boSung": [
+     "Ăn tối trước khi ngủ khoảng ba tiếng"
+    ],
+    "luuY": "Đang có thai thì không tự bấm huyệt. Đau dạ dày kéo dài thì nên đi khám."
    }
   },
   "Kim": {
    "anUong": {
+    "thucDon": {
+     "sang": "Cháo ý dĩ hạt sen",
+     "trua": "Cơm, canh củ sen táo đỏ, nấm đông cô",
+     "chieu": "Lê hấp với vài lát gừng"
+    },
     "lam": [
-     "Uống đủ nước, ưu tiên nước ấm",
-     "Thêm rau, trái cây và ngũ cốc nguyên hạt",
-     "Gừng, hành, tía tô nêm vừa đủ trong món ăn",
-     "Lê, củ cải trắng, nấm tuyết khi trời hanh"
+     "Món nên ăn: lê hấp gừng, củ sen, nấm đông cô, tía tô, ý dĩ, hạt sen",
+     "Canh, súp ấm mỗi ngày",
+     "Vị cay ấm nhẹ: gừng, hành, củ cải trắng, vừa đủ"
     ],
-    "luuY": "Đang uống thuốc chống đông hoặc có sỏi mật thì hỏi bác sĩ trước khi dùng nhiều gừng. Có bệnh thận hoặc suy tim thì uống nước theo lời bác sĩ."
+    "boSung": [
+     "Uống đủ nước, thêm rau và trái cây để đi tiêu đều"
+    ],
+    "luuY": "Có thai thì không dùng ý dĩ. Đái tháo đường thì bỏ đường phèn. Đang uống thuốc chống đông thì hỏi bác sĩ trước khi dùng nhiều gừng."
    },
    "baiTap": {
     "lam": [
-     "Mở ngực: đan tay sau lưng, vai kéo nhẹ ra sau",
-     "Đi bộ nơi thoáng, ít khói bụi",
-     "Vươn hai tay lên cao mỗi khi ngồi lâu",
-     "Tập đều để ruột cũng được vận động"
+     "Yoga mở ngực nhẹ: đan tay sau lưng, vai kéo nhẹ ra sau, ngực mở",
+     "Khí công nhẹ hoặc đi bộ buổi sáng khoảng 15 phút"
+    ],
+    "boSung": [
+     "Chọn nơi thoáng, ít khói bụi",
+     "Vươn hai tay lên cao mỗi khi ngồi lâu"
     ],
     "luuY": "Có hen hoặc bệnh phổi thì mang theo thuốc và hỏi bác sĩ mức tập phù hợp."
    },
    "hitTho": {
+    "ten": "Thở âm “Ham” dưỡng phổi",
     "lam": [
-     "Ngồi hoặc nằm thoải mái, chỉ để ý hơi thở",
-     "Nhận ra hơi vào mát, hơi ra ấm nơi mũi",
-     "Để hơi thở ra dài tự nhiên, không kéo"
+     "Ngồi thẳng, hít vào nhẹ bằng mũi",
+     "Khi thở ra, mở miệng ngân “Haaa-m” trầm và khẽ",
+     "Cảm nhận cổ họng và lồng ngực rung nhẹ",
+     "Làm khoảng 7 hơi"
     ],
-    "luuY": "Nghẹt mũi, lên cơn hen hoặc khó thở thì không tập; làm theo chỉ dẫn của bác sĩ."
+    "boSung": [],
+    "luuY": "Đang viêm họng, mất tiếng, lên cơn hen hoặc khó thở thì không tập."
    },
    "tamTri": {
     "lam": [
-     "Gọi tên điều mình đang tiếc",
-     "Viết một lá thư không gửi",
-     "Kể với một người mình tin"
+     "Hỏi mình: có điều gì đã xong mà lòng chưa chịu xong?",
+     "Trân trọng điều từng có, rồi cho phép nó ở lại phía sau"
     ],
-    "luuY": "Buồn kéo dài quá hai tuần, hoặc có ý nghĩ không muốn sống, xin tìm người giúp ngay: gọi người thân, đến bệnh viện hoặc gọi 115."
+    "boSung": [
+     "Kể với một người mình tin, hoặc viết lá thư không gửi"
+    ],
+    "luuY": "Buồn kéo dài quá hai tuần nên gặp bác sĩ. Có ý nghĩ không muốn sống thì báo ngay cho người thân, đến bệnh viện hoặc gọi 115."
    },
    "loiSong": {
     "lam": [
-     "Mở cửa cho phòng thoáng mỗi sáng",
-     "Tránh khói thuốc, đeo khẩu trang nơi nhiều bụi",
-     "Tập đi tiêu vào một giờ cố định",
-     "Giữ ấm cổ, ngực khi trở trời"
+     "Giữ ấm cổ họng, nhất là khi trở trời",
+     "Súc họng nước muối ấm loãng",
+     "Nói nhiều thì nghỉ giọng từng quãng"
+    ],
+    "boSung": [
+     "Mở cửa cho phòng thoáng, tránh khói thuốc",
+     "Tập đi tiêu vào một giờ cố định"
     ],
     "luuY": "Từ 50 tuổi nên hỏi bác sĩ về khám sàng lọc đại trực tràng; nhà có người từng mắc thì hỏi sớm hơn."
    }
   },
   "Thủy": {
    "anUong": {
+    "thucDon": {
+     "sang": "Cháo đậu đen mè đen",
+     "trua": "Cơm, canh khoai sọ nấu đậu hũ",
+     "chieu": "Nước gừng ấm, thêm chút mật ong"
+    },
     "lam": [
-     "Uống nước đều trong ngày, bớt dần về tối",
-     "Ăn nhạt; “vị mặn dưỡng thận” không có nghĩa là ăn nhiều muối",
-     "Đậu đen, mè đen, rau xanh trong bữa ăn",
-     "Đủ đạm và canxi: cá, trứng, đậu hũ, sữa"
+     "Món nên ăn: đậu đen, mè đen, hạt óc chó, khoai sọ, đậu hũ",
+     "Cháo ấm buổi sáng, món ấm buổi tối",
+     "Uống nước ấm đều trong ngày"
     ],
-    "luuY": "Có bệnh thận, suy tim hoặc cao huyết áp thì lượng nước, muối, đạm và đậu phải theo lời bác sĩ."
+    "boSung": [
+     "Ăn nhạt: “vị mặn vào thận” không có nghĩa là ăn nhiều muối",
+     "Bớt uống nước sát giờ ngủ nếu hay dậy đêm"
+    ],
+    "luuY": "Có bệnh thận, suy tim hoặc cao huyết áp thì lượng nước, muối, đạm và các loại đậu, hạt phải theo lời bác sĩ."
    },
    "baiTap": {
     "lam": [
-     "Đứng lên ngồi xuống ghế chậm rãi để khỏe chân",
-     "Nằm ngửa, co gối, nâng nhẹ hông",
-     "Đi bộ đều, mang giày êm",
-     "Tập đứng thăng bằng cạnh ghế tựa"
+     "Đi chân trần trên cỏ sạch khoảng 10 phút vào buổi chiều",
+     "Khí công nhẹ buổi sáng khoảng 15 phút",
+     "Chườm ấm và xoa nhẹ hai bên thắt lưng"
     ],
-    "luuY": "Đau lưng lan xuống chân, tê yếu chân, loãng xương hoặc mới ngã thì khám trước khi tập."
+    "boSung": [
+     "Đứng lên ngồi xuống ghế chậm rãi vài lần để khỏe chân"
+    ],
+    "luuY": "Đái tháo đường, tê chân thì mang dép. Đau lưng lan xuống chân, yếu chân hoặc mới ngã thì khám trước khi tập."
    },
    "hitTho": {
+    "ten": "Thở bụng dưới giữ sức",
     "lam": [
-     "Nằm ngửa, gối kê dưới khoeo chân",
-     "Để ý lưng chạm sàn theo từng hơi thở",
-     "Cho phép mình không làm gì trong vài phút"
+     "Nằm ngửa hoặc ngồi thẳng, hai tay chồng lên bụng dưới",
+     "Hít vào chậm bằng mũi, để bụng dưới phồng nhẹ dưới tay",
+     "Thở ra nhẹ nhàng, bụng xẹp xuống, lưng thả lỏng",
+     "Làm khoảng 10 đến 15 hơi"
     ],
+    "boSung": [],
     "luuY": "Không nín thở, không gồng bụng. Khó thở khi nằm thì ngồi dậy và đi khám."
    },
    "tamTri": {
     "lam": [
-     "Hỏi mình: nỗi sợ này là chuyện hôm nay hay chuyện tưởng tượng?",
-     "Viết ra ba điều đang giữ mình an toàn",
-     "Làm từng việc nhỏ cho chắc chân"
+     "Hỏi mình: nỗi sợ này là chuyện hôm nay, hay chuyện mình đang tưởng tượng?",
+     "Xây lại cảm giác an toàn từng chút một"
+    ],
+    "boSung": [
+     "Viết ra ba điều đang nâng đỡ mình"
     ],
     "luuY": "Lo sợ dồn dập, tim đập mạnh, nghẹt thở nhiều lần thì nên đi khám."
    },
    "loiSong": {
     "lam": [
-     "Ngủ đủ, đa số người lớn cần khoảng bảy tiếng trở lên",
-     "Không nhịn tiểu",
-     "Giữ ấm thắt lưng và bàn chân",
-     "Ngâm chân nước ấm vừa phải buổi tối"
+     "Ngâm chân nước ấm khoảng 38 đến 40 độ, 15 phút, với vài lát gừng và chút muối",
+     "Day nhẹ huyệt Dũng Tuyền, chỗ lõm phần trước gan bàn chân, trước khi ngủ",
+     "Giữ ấm thắt lưng, ngủ trước 22 giờ 30"
     ],
-    "luuY": "Có đái tháo đường, tê chân hoặc vết thương ở chân thì không ngâm nước nóng. Không tự uống thuốc giảm đau dài ngày."
+    "boSung": [
+     "Không nhịn tiểu"
+    ],
+    "luuY": "Đái tháo đường, tê chân, có vết thương, suy giãn tĩnh mạch nặng thì không ngâm chân nước nóng. Đang có thai thì không tự bấm huyệt."
    }
   }
+ },
+ "lichNgay": {
+  "viec": [
+   {
+    "gio": "Sáng, 5 giờ đến 6 giờ 30",
+    "viec": "Uống một ly nước ấm, có thể thêm lát gừng. Khí công nhẹ hoặc đi bộ khoảng 15 phút."
+   },
+   {
+    "gio": "Trưa, 11 giờ đến 13 giờ",
+    "viec": "Ăn chậm, nhai kỹ khoảng 35 lần mỗi miếng. Chợp mắt khoảng 20 phút."
+   },
+   {
+    "gio": "Chiều, 15 giờ đến 17 giờ",
+    "viec": "Uống một ly nước ấm. Đi chân trần trên cỏ sạch khoảng 10 phút."
+   },
+   {
+    "gio": "Tối, 20 giờ 30",
+    "viec": "Ngâm chân nước ấm khoảng 15 phút, thở nhẹ, xoa ấm bụng và thắt lưng."
+   },
+   {
+    "gio": "Đêm, 21 giờ 30",
+    "viec": "Tắt điện thoại, tivi. Đi ngủ trước 22 giờ 30."
+   }
+  ],
+  "luuY": "Có bệnh thận, suy tim, đái tháo đường, tê chân hoặc đang có thai thì hỏi bác sĩ trước khi uống nhiều nước, đi chân trần hay ngâm chân. Làm ca đêm thì giữ giờ ngủ đều theo nếp của mình."
+ },
+ "muaRaHanh": {
+  "1": "Thủy",
+  "2": "Mộc",
+  "3": "Mộc",
+  "4": "Mộc",
+  "5": "Hỏa",
+  "6": "Hỏa",
+  "7": "Thổ",
+  "8": "Thổ",
+  "9": "Kim",
+  "10": "Kim",
+  "11": "Thủy",
+  "12": "Thủy"
  },
  "moiGap": "Trên đây là những gợi ý cơ bản, ai cũng có thể bắt đầu. Muốn đi sâu hơn, theo đúng thể trạng của mình, mời bạn gặp trực tiếp Thầy Nhơn: 0915.472.315."
 }

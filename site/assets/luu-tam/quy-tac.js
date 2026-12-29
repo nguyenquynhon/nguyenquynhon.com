@@ -6,7 +6,7 @@ const QUY_TAC = {
   nguyenAm: 'AEIOUY',
   soGiuNguyen: [11, 22, 33],
 
-  // Bảng 2. Con số ra ngũ hành (CHỜ DUYỆT; riêng số 4: 'Thổ' hay 'Thủy')
+  // Bảng 2. Con số ra ngũ hành (Thầy chốt 29/12/2026, theo các ca mẫu)
   soRaHanh: { 1: 'Mộc', 2: 'Thổ', 3: 'Kim', 4: 'Thổ', 5: 'Hỏa', 6: 'Thổ', 7: 'Kim', 8: 'Thủy', 9: 'Hỏa', 11: 'Thủy', 22: 'Thổ', 33: 'Hỏa' },
 
   chiSo: [
