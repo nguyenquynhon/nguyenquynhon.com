@@ -27,7 +27,7 @@ test('nội dung có đủ cho mọi con số và mọi hành; không dùng ch�
   }
   for (let i = 1; i < 10; i++) assert.ok(N.namNay[i].tieuDe && N.namNay[i].tomTat && N.namNay[i].chuY.length && N.namNay[i].hoi.length, 'năm ' + i);
   assert.ok(N.danhGia.khong && N.danhGia.it && N.danhGia.nhieu);
-  assert.doesNotMatch(JSON.stringify(N), /nghiệp(?! vụ)|chữa khỏi|chẩn đoán được|—/i);
+  assert.doesNotMatch(JSON.stringify(N), /(?<!nghề |sự |công |nông |doanh )nghiệp(?! vụ)|chữa khỏi|chẩn đoán được|—/i);
 });
 
 function may(kho, dau = {}) {

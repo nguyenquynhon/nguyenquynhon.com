@@ -50,7 +50,7 @@
     return null;
   };
   /* ---------- Kết quả ---------- */
-  let kq = null, chon = '';
+  let kq = null, chon = '', namXem = 0;
   const TANG = {
     tienThien: ['Sức khỏe tiên thiên', 'Bài học từ quá khứ', 'Vốn liếng bạn mang theo từ ngày sinh ra.', 'Bạn đã từng gặp điều nào?'],
     hauThien: ['Sức khỏe hậu thiên', 'Cách sống tạo nên', 'Phần đổi thay theo ăn, ngủ, làm việc và cảm xúc mỗi ngày.', 'Gần đây bạn có gặp không?']
@@ -68,22 +68,27 @@
     $(ma).innerHTML = `<div class="khung lt-tg__luoi"><div class="lt-tg__hinh">${veNguoi(h)}<p>Hành <b>${h}</b>: ${Q.hanh[h].tang}</p></div>
       <div class="lt-tg__chu"><p class="lt-tg__nhan">${t[1]}</p><h2>${t[0]}</h2><p class="lt-tg__y">${t[2]}</p><p class="lt-tg__vung">${Q.hanh[h].vung}</p><p>${esc(n.baiHoc)}</p>
       <dl class="lt-phan">${n.phan.map((x) => `<div><dt>${esc(x.ten)}</dt><dd>${esc(x.noi)}</dd></div>`).join('')}</dl></div>
-      <div class="lt-hoihan"><div><h3>${t[3]}</h3><p>Chạm vào điều đúng với bạn.</p>${tich(ma, n.hoi)}</div><div class="lt-kham"><h3>Nên đi khám khi có</h3><ul>${ds(n.kham)}</ul></div></div></div>`;
+      <div class="lt-hoihan"><div><h3>${t[3]}</h3><p>Chạm vào điều đúng với bạn.</p>${tich(ma, n.hoi)}</div><div class="lt-kham"><h3>Nên đi khám khi có</h3><p>Chạm vào nếu bạn đang gặp.</p>${tich('kham', n.kham)}</div></div></div>`;
   };
-  const veNam = (k) => {
-    const n = N.namNay[k.nam.so];
-    $('namNay').innerHTML = `<div class="khung"><div class="lt-nam__dau"><p class="lt-nam__so" aria-hidden="true">${k.nam.so}</p><div><p class="lt-tg__nhan">Hiện tại, bạn ${k.tuoi} tuổi</p><h2>Sức khỏe lưu niên ${k.nam.y}</h2><p class="lt-tg__vung">${esc(n.tieuDe)}</p></div></div>
-      <p class="lt-nam__tom">Năm ${k.nam.y} với bạn là năm số ${k.nam.so}, hành ${k.nam.hanh}. ${esc(n.tomTat)}</p>
-      <div class="lt-nam__luoi"><div><h3>Năm nay nên chú ý</h3><ol>${ds(n.chuY)}</ol></div><div><h3>Bạn thấy mình có</h3>${tich('namNay', n.hoi)}</div></div>
+  // Tháng 12 cho xem thêm năm kế tiếp
+  const veNam = (k, sau = false) => {
+    const nay = homNay(), nam = sau ? tinh(cuoi, { ...nay, y: nay.y + 1 }).nam : k.nam, n = N.namNay[nam.so]; namXem = nam.y;
+    $('namNay').innerHTML = `<div class="khung">${nay.m === 12 ? `<div class="lt-nam__chon">${[nay.y, nay.y + 1].map((y) => `<button type="button" data-nam="${y}" aria-pressed="${y === nam.y}">Năm ${y}</button>`).join('')}</div>` : ''}<div class="lt-nam__dau"><p class="lt-nam__so" aria-hidden="true">${nam.so}</p><div><p class="lt-tg__nhan">Hiện tại, bạn ${k.tuoi} tuổi</p><h2>Sức khỏe lưu niên ${nam.y}</h2><p class="lt-tg__vung">${esc(n.tieuDe)}</p></div></div>
+      <p class="lt-nam__tom">Năm ${nam.y} với bạn là năm số ${nam.so}, hành ${nam.hanh}. ${esc(n.tomTat)}</p>
+      <div class="lt-nam__luoi"><div><h3>Năm ${nam.y} nên chú ý</h3><ol>${ds(n.chuY)}</ol></div><div><h3>Bạn thấy mình có</h3>${tich('namNay', n.hoi)}</div></div>
       <div class="lt-nam__luoi lt-nam__tuoi"><div><h3>Theo tuổi của bạn</h3><p>Sách Tố Vấn viết về tuổi này: ${k.moc[1]}. Nên để ý ${k.moc[2]}.</p>${k.mocToi ? `<p>Mốc kế tiếp là ${k.mocToi.tuoi} tuổi, năm ${k.mocToi.nam}: chuẩn bị trước cho ${k.mocToi.y}.</p>` : ''}</div>
       <div><h3>Nên hỏi bác sĩ về sàng lọc</h3><ul class="lt-sl">${['Đo huyết áp', ...k.sangLoc].map((x) => `<li>${x}</li>`).join('')}</ul><p>Mục này chỉ dựa vào tuổi và giới tính, không dựa vào con số.</p></div></div></div>`;
   };
   // Đánh giá cuối: gom những điều đã đánh dấu, tính trên máy người xem, không gửi đi đâu
   const danhDau = () => [...goc.querySelectorAll('input[data-tang]')];
   const danhGia = () => {
-    const tat = danhDau(), co = tat.filter((x) => x.checked), nhom = [['tienThien', 'Tiên thiên'], ['hauThien', 'Hậu thiên'], ['namNay', 'Năm nay']];
-    $('danhGia').innerHTML = `<h2>Đánh giá của bạn</h2><div class="lt-dg">${nhom.map(([m, t]) => { const a = tat.filter((x) => x.dataset.tang === m), c = a.filter((x) => x.checked).length; return `<div><b>${t}</b><span class="lt-dg__cot" aria-hidden="true">${a.map((_, i) => `<i${i < c ? ' class="co"' : ''}></i>`).join('')}</span><span>${c} trên ${a.length}</span></div>`; }).join('')}</div>
-      ${co.length ? `<h3>Bạn đã đánh dấu</h3><ul>${co.map((x) => `<li>${x.nextElementSibling.innerHTML}</li>`).join('')}</ul>` : ''}<p class="lt-dg__loi">${esc(N.danhGia[!co.length ? 'khong' : co.length < 4 ? 'it' : 'nhieu'])}</p>
+    const tat = danhDau(), co = tat.filter((x) => x.checked), kham = co.filter((x) => x.dataset.tang === 'kham'), hoi = co.filter((x) => x.dataset.tang !== 'kham');
+    const nhom = [['tienThien', 'Tiên thiên'], ['hauThien', 'Hậu thiên'], ['namNay', `Năm ${namXem}`]], D = N.danhGia, [tt, ht] = kq.tang.map((t) => t.hanh);
+    const dem = (m) => hoi.filter((x) => x.dataset.tang === m).length, liet = (a) => `<ul>${a.map((x) => `<li>${x.nextElementSibling.innerHTML}</li>`).join('')}</ul>`;
+    const nhat = tt === ht ? '' : [[tt, dem('tienThien')], [ht, dem('hauThien')]].find((x) => hoi.length > 1 && x[1] > hoi.length / 2);
+    $('danhGia').innerHTML = `<h2>Đánh giá của bạn</h2>${kham.length ? `<div class="lt-kham"><h3>Việc cần làm trước</h3><p>${esc(D.dauHieuKham)}</p>${liet(kham)}</div>` : ''}
+      <div class="lt-dg">${nhom.map(([m, t]) => { const a = tat.filter((x) => x.dataset.tang === m), c = dem(m); return `<div><b>${t}</b><span class="lt-dg__cot" aria-hidden="true">${a.map((_, i) => `<i${i < c ? ' class="co"' : ''}></i>`).join('')}</span><span>${c} trên ${a.length}</span></div>`; }).join('')}</div>
+      ${hoi.length ? `<h3>Bạn đã đánh dấu</h3>${liet(hoi)}` : ''}<p class="lt-dg__loi">${[D[!co.length ? 'khong' : co.length < 4 ? 'it' : 'nhieu'], tt === ht ? D.trungVung : nhat ? D.noiBat[nhat[0]] : ''].filter(Boolean).map(esc).join('</p><p class="lt-dg__loi">')}</p>
       <p>Danh sách này chỉ nằm trên máy của bạn, không gửi đi đâu.</p>`;
   };
   const MUC = [['anUong', 'Ăn uống', 'com'], ['baiTap', 'Bài tập', 'vung-tay'], ['hitTho', 'Hít thở', 'tho-bung'], ['tamTri', 'Tâm trí', 'thien'], ['loiSong', 'Lối sống', 'trang']];
@@ -107,6 +112,7 @@
     if (b && d) { e.preventDefault(); giai(O[(O.findIndex((x) => x[0] === b.dataset.ma) + d + 5) % 5][0], true); }
   });
   $('gyvung').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { chon = b.dataset.h; veGoiY(); $('gyvung').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } });
+  $('namNay').addEventListener('click', (e) => { const b = e.target.closest('[data-nam]'); if (b) { veNam(kq, +b.dataset.nam !== kq.nam.y); danhGia(); $('namNay').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } });
   $('kq').addEventListener('change', (e) => { if (e.target.dataset.tang) danhGia(); });
   $('f').addEventListener('submit', (e) => {
     e.preventDefault(); const v = doc(), l = kiem(v); $('loi').textContent = l ? l[1] : '';

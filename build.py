@@ -10924,7 +10924,8 @@ if not LT_MO:
     KHONG_CHI_MUC.add(LT_TEN)
 _lt_loi = LT_LOI or ('' if LT_MO else '<p class="cho">Chỗ dành cho lời Thầy Nhơn gửi người xem (chờ Thầy viết).</p>')
 # Lời giải từng con số, từng vùng, gợi ý: sửa ở noi-dung/luu-tam.json, build.py ghi ra noi-dung.js cho trang.
-(SITE / 'assets/luu-tam/noi-dung.js').write_text('const NOI_DUNG = ' + json.dumps(json.loads((pathlib.Path(__file__).parent / 'noi-dung/luu-tam.json').read_text(encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) + ';\nif (typeof module !== "undefined") module.exports = NOI_DUNG;\n', encoding='utf-8')
+_lt_nd = json.loads((pathlib.Path(__file__).parent / 'noi-dung/luu-tam.json').read_text(encoding='utf-8'))
+(SITE / 'assets/luu-tam/noi-dung.js').write_text('const NOI_DUNG = ' + json.dumps({k: v for k, v in _lt_nd.items() if k not in ('ghiChu', 'sucKhoeTheoHanh', 'moiGap')}, ensure_ascii=False, separators=(',', ':')) + ';\nif (typeof module !== "undefined") module.exports = NOI_DUNG;\n', encoding='utf-8')
 luu_tam = f"""
 <div class="ntc lt" data-luu-tam>
 <section class="lt-dau khung" aria-labelledby="lt-h1">
@@ -10959,7 +10960,7 @@ luu_tam = f"""
   <h2 id="lt-gytieu">Gợi ý chăm sóc cho bạn</h2>
   <p class="bx-ket">Chọn vùng muốn chăm trước, rồi mở từng mục. Đây là những gợi ý căn bản, làm nhẹ nhàng, vừa sức.</p>
   <div class="lt-gy__vung" id="lt-gyvung" role="group" aria-label="Chọn vùng"></div><div class="lt-gy" id="lt-gy"></div>
-  <div class="lt-sau"><h3>Muốn đi sâu hơn?</h3><p>Gợi ý ở đây là phần chung. Phần riêng cho bạn, từ ăn uống, tập luyện đến nếp sống theo từng con số, Thầy Nhơn trao đổi trực tiếp.</p>
+  <div class="lt-sau"><h3>Muốn đi sâu hơn?</h3><p>{_lt_nd['moiGap']}</p>
   <p class="ntc-nut"><a class="nut" href="#lt-luu" id="lt-tuvan">Nhận tư vấn từ Thầy Nhơn</a><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Nhắn Zalo</a><a class="nut vien" href="dat-lich.html">Đặt lịch gặp</a></p></div>
 </div></section>
 {f'<section class="ntc-muc ntc-muc--sang"><div class="khung lt-hep"><h2>Lời Thầy Nhơn</h2>{_lt_loi}</div></section>' if _lt_loi else ''}

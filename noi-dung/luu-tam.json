@@ -1,1164 +1,1254 @@
 {
+ "ghiChu": "Claude soạn từ sách và ca mẫu của Thầy Nhơn, CHỜ THẦY DUYỆT. sucKhoe trong chiSo phụ thuộc bảng số ra hành; đổi bảng thì lấy lại từ sucKhoeTheoHanh.",
  "chiSo": {
   "duongDoi": {
    "1": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Khởi đầu và tự chủ",
+    "tomTat": "Con đường của người đi trước, dám bước bước đầu tiên.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Khi cân bằng, bạn có tính chủ động, quyết đoán, dám chịu trách nhiệm. Khi mệt, bạn dễ muốn tự mình quyết mọi thứ và ngại nhờ ai giúp.",
+     "Đứng vững một mình là quý, biết lắng nghe còn quý hơn."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng nên giữ gìn từ sớm là gan mật, gân cơ và mắt. Cổ vai gáy hay lên tiếng trước tiên, nên giãn cơ mỗi ngày."
    },
    "2": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Lắng nghe và kết nối",
+    "tomTat": "Con đường của người biết lắng nghe và nối mọi người lại.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Khi cân bằng, bạn có sự tinh tế, thấu cảm, biết hòa giải. Khi mệt, bạn dễ nhận hết cảm xúc của người khác vào mình và khó nói “không”.",
+     "Thương người mà không bỏ quên mình."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng nên giữ gìn từ sớm là dạ dày và tiêu hóa. Ăn đúng bữa quan trọng hơn ăn thật nhiều món bổ."
    },
    "3": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Biểu đạt và sáng tạo",
+    "tomTat": "Con đường của người dùng lời nói và sáng tạo để đem niềm vui.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Khi cân bằng, bạn có sự linh hoạt, vui vẻ, khéo ăn nói. Khi mệt, bạn dễ ôm nhiều ý tưởng mà ít việc xong, nói nhiều đến mệt hơi.",
+     "Dòng nước nào cũng cần đôi bờ: chọn một việc và làm cho trọn."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng nên giữ gìn từ sớm là phổi, mũi họng, da và đại tràng. Không khí sạch và thói quen đi tiêu đều rất đáng giữ."
    },
    "4": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Nền tảng và trật tự",
+    "tomTat": "Con đường của người xây nền, chắc chắn và bền bỉ.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Khi cân bằng, bạn có sự cẩn trọng, kiên trì, đáng tin. Khi mệt, bạn dễ cứng nhắc, lo xa và khó nghỉ khi việc chưa xong.",
+     "Có nguyên tắc mà không để nguyên tắc trói mình."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng nên giữ gìn từ sớm là dạ dày và tiêu hóa. Ăn đúng bữa quan trọng hơn ăn thật nhiều món bổ."
    },
    "5": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Tự do và trải nghiệm",
+    "tomTat": "Con đường của người ưa khám phá và học qua trải nghiệm.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Khi cân bằng, bạn có sự nhanh nhạy, thích nghi giỏi, ham học. Khi mệt, bạn dễ chạy theo cái mới, khó giữ một nếp sống đều.",
+     "Tự do là không bị mọi ham muốn kéo đi."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng nên giữ gìn từ sớm là tim mạch và giấc ngủ. Ngủ đều giờ và đo huyết áp định kỳ là nền tảng."
    },
    "6": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Yêu thương và trách nhiệm",
+    "tomTat": "Con đường của người chăm lo cho gia đình và người thương.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Khi cân bằng, bạn có sự bao dung, chu đáo, có trách nhiệm. Khi mệt, bạn dễ hy sinh quá sức, làm thay và lo thay cho người thân.",
+     "Yêu thương không phải là sống thay đời người khác."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng nên giữ gìn từ sớm là dạ dày và tiêu hóa. Ăn đúng bữa quan trọng hơn ăn thật nhiều món bổ."
    },
    "7": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Chiêm nghiệm và học sâu",
+    "tomTat": "Con đường của người thích tìm hiểu tận gốc và nhìn vào bên trong.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Khi cân bằng, bạn có sự sâu sắc, ham học, biết quan sát. Khi mệt, bạn dễ thu mình, nghĩ quá nhiều và ít chia sẻ.",
+     "Hiểu biết chỉ trọn vẹn khi quay về phục vụ đời sống."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng nên giữ gìn từ sớm là phổi, mũi họng, da và đại tràng. Không khí sạch và thói quen đi tiêu đều rất đáng giữ."
    },
    "8": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Nội lực và bền bỉ",
+    "tomTat": "Con đường của người biết tích lũy, tổ chức và chịu trách nhiệm.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Khi cân bằng, bạn có sức bền, óc tổ chức, tính kỷ luật. Khi mệt, bạn dễ làm quá sức, khó buông quyền kiểm soát.",
+     "Tài sản lớn nhất là sức khỏe, uy tín và sự bình an."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng nên giữ gìn từ sớm là thận, tiết niệu, xương khớp và lưng gối. Uống nước đủ, ngủ đủ và giữ cơ chân khỏe."
    },
    "9": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Nhân ái và phụng sự",
+    "tomTat": "Con đường của người có lòng rộng, sống vì điều chung.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Khi cân bằng, bạn có lòng nhân hậu, rộng lượng, nhìn xa. Khi mệt, bạn dễ cho đi quá nhiều rồi thất vọng khi đời không như mong.",
+     "Phụng sự bắt đầu từ việc làm tốt điều ngay trước mặt."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng nên giữ gìn từ sớm là tim mạch và giấc ngủ. Ngủ đều giờ và đo huyết áp định kỳ là nền tảng."
    },
    "11": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Trực giác và nhạy bén",
+    "tomTat": "Con đường của người nhạy cảm, hay nhận ra điều người khác bỏ qua.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Khi cân bằng, bạn có trực giác tinh, khả năng truyền cảm hứng. Khi mệt, bạn dễ quá tải vì tiếp nhận quá nhiều, lúc cao lúc thấp.",
+     "Để sự nhạy cảm trở thành nhận biết tỉnh thức."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng nên giữ gìn từ sớm là thận, tiết niệu, xương khớp và lưng gối. Uống nước đủ, ngủ đủ và giữ cơ chân khỏe."
    },
    "22": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Kiến tạo điều lớn",
+    "tomTat": "Con đường của người biến ý tưởng lớn thành việc thật.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Khi cân bằng, bạn có tầm nhìn xa đi cùng khả năng tổ chức. Khi mệt, bạn dễ gánh quá nhiều, đòi hỏi quá cao ở mình.",
+     "Công trình lớn dựng từ những bước nhỏ lặp lại."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng nên giữ gìn từ sớm là dạ dày và tiêu hóa. Ăn đúng bữa quan trọng hơn ăn thật nhiều món bổ."
    },
    "33": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Tình thương và nâng đỡ",
+    "tomTat": "Con đường của người có lòng trắc ẩn, muốn nâng người khác dậy.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Khi cân bằng, bạn có lòng thương rộng, biết chăm sóc và chỉ dẫn. Khi mệt, bạn dễ muốn cứu giúp mọi người và quên giới hạn của mình.",
+     "Phụng sự là làm điều có ích mà không đánh mất mình."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng nên giữ gìn từ sớm là tim mạch và giấc ngủ. Ngủ đều giờ và đo huyết áp định kỳ là nền tảng."
    }
   },
   "suMenh": {
    "1": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Khởi đầu và tự chủ",
+    "tomTat": "Bạn hợp với việc mở lối, bắt đầu điều mới cho người khác theo.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều bạn có thể góp cho người khác là sự can đảm và những ý tưởng đầu tiên.",
+     "Mở đường xong, hãy để người khác cùng gánh."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi mải lo việc, gân cơ và mắt dễ mỏi. Cứ mỗi giờ làm, đứng dậy xoay vai và nhìn ra xa."
    },
    "2": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Lắng nghe và kết nối",
+    "tomTat": "Bạn hợp với việc hòa giải, chăm sóc và làm cầu nối.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều bạn có thể góp cho người khác là sự lắng nghe và cách nói nhẹ nhàng.",
+     "Giúp người trong sức mình, phần còn lại để họ tự lớn."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi mải lo việc, bữa ăn dễ thất thường. Giữ giờ ăn như giữ một cuộc hẹn."
    },
    "3": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Biểu đạt và sáng tạo",
+    "tomTat": "Bạn hợp với việc nói, viết, dạy và truyền cảm hứng.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều bạn có thể góp cho người khác là tiếng nói, nụ cười và óc sáng tạo.",
+     "Nói đủ rồi nghỉ, để hơi thở kịp đầy lại."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi mải lo việc, hơi thở dễ ngắn và vai dễ khom lại. Mở cửa sổ, ngồi thẳng, thở chậm vài hơi."
    },
    "4": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Nền tảng và trật tự",
+    "tomTat": "Bạn hợp với việc xây dựng, sắp xếp và giữ cho mọi thứ vững.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều bạn có thể góp cho người khác là sự chỉn chu và lòng kiên trì.",
+     "Việc bền cần người bền: giờ nghỉ cũng là một phần công việc."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi mải lo việc, bữa ăn dễ thất thường. Giữ giờ ăn như giữ một cuộc hẹn."
    },
    "5": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Tự do và trải nghiệm",
+    "tomTat": "Bạn hợp với việc đi, gặp, học rồi mang điều mới về.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều bạn có thể góp cho người khác là sự năng động và vốn trải nghiệm.",
+     "Đi xa đến đâu cũng giữ giờ ngủ của mình."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi mải lo việc, giấc ngủ và nhịp tim dễ bị ảnh hưởng. Việc nặng đầu nên dừng trước giờ ngủ."
    },
    "6": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Yêu thương và trách nhiệm",
+    "tomTat": "Bạn hợp với việc chăm sóc, dạy dỗ và vun vén.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều bạn có thể góp cho người khác là tình thương và sự chu đáo.",
+     "Chăm mình trước một chút, để còn sức chăm người."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi mải lo việc, bữa ăn dễ thất thường. Giữ giờ ăn như giữ một cuộc hẹn."
    },
    "7": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Chiêm nghiệm và học sâu",
+    "tomTat": "Bạn hợp với việc nghiên cứu, suy ngẫm và chỉ dẫn.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều bạn có thể góp cho người khác là chiều sâu và sự điềm tĩnh.",
+     "Nghĩ xong thì đứng dậy, ra ngoài hít thở."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi mải lo việc, hơi thở dễ ngắn và vai dễ khom lại. Mở cửa sổ, ngồi thẳng, thở chậm vài hơi."
    },
    "8": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Nội lực và bền bỉ",
+    "tomTat": "Bạn hợp với việc quản lý, gây dựng điều lâu bền.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều bạn có thể góp cho người khác là khả năng tổ chức và sức chịu đựng.",
+     "Quản lý sức mình cũng như quản lý tiền: đừng tiêu quá vốn."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi mải lo việc, lưng gối và sức bền dễ hao. Đừng ngồi quá lâu, cũng đừng nhịn tiểu."
    },
    "9": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Nhân ái và phụng sự",
+    "tomTat": "Bạn hợp với việc giúp người và làm điều có ích cho cộng đồng.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều bạn có thể góp cho người khác là lòng nhân ái và tầm nhìn rộng.",
+     "Ngọn đuốc muốn sáng lâu cũng cần được châm dầu."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi mải lo việc, giấc ngủ và nhịp tim dễ bị ảnh hưởng. Việc nặng đầu nên dừng trước giờ ngủ."
    },
    "11": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Trực giác và nhạy bén",
+    "tomTat": "Bạn hợp với việc đánh thức, gợi mở cho người khác.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều bạn có thể góp cho người khác là sự tinh tế và nguồn cảm hứng.",
+     "Người nhạy cảm cần nhiều khoảng lặng hơn người khác."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi mải lo việc, lưng gối và sức bền dễ hao. Đừng ngồi quá lâu, cũng đừng nhịn tiểu."
    },
    "22": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Kiến tạo điều lớn",
+    "tomTat": "Bạn hợp với việc dựng nên điều có ích lâu dài cho nhiều người.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều bạn có thể góp cho người khác là óc hệ thống và sức làm việc.",
+     "Chia việc ra và giao bớt, công trình mới đi xa được."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi mải lo việc, bữa ăn dễ thất thường. Giữ giờ ăn như giữ một cuộc hẹn."
    },
    "33": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Tình thương và nâng đỡ",
+    "tomTat": "Bạn hợp với việc nuôi dưỡng, chỉ dẫn bằng tình thương.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều bạn có thể góp cho người khác là sự ân cần và tấm gương sống.",
+     "Bạn chỉ cần đồng hành, không cần gánh thay."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi mải lo việc, giấc ngủ và nhịp tim dễ bị ảnh hưởng. Việc nặng đầu nên dừng trước giờ ngủ."
    }
   },
   "linhHon": {
    "1": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Khởi đầu và tự chủ",
+    "tomTat": "Bên trong, bạn cần được tự do quyết định việc của mình.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều nuôi dưỡng bạn là được tin tưởng và được làm theo cách riêng. Khi thiếu, bạn dễ bực bội, muốn tách ra làm một mình.",
+     "Thử tự hỏi: Có việc nào tôi đang gánh một mình mà thật ra có thể nhờ?"
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi nén bực trong lòng, để ý vùng cổ vai và hai bên sườn có căng không."
    },
    "2": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Lắng nghe và kết nối",
+    "tomTat": "Bên trong, bạn cần sự hòa thuận và được thấu hiểu.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều nuôi dưỡng bạn là những mối quan hệ êm ấm, không to tiếng. Khi thiếu, bạn dễ tủi thân, nghĩ ngợi và giữ trong lòng.",
+     "Thử tự hỏi: Hôm nay tôi đã nói thật điều mình cần chưa?"
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi lo nghĩ, để ý xem bạn ăn có ngon, bụng có nhẹ không."
    },
    "3": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Biểu đạt và sáng tạo",
+    "tomTat": "Bên trong, bạn cần được bày tỏ và được ghi nhận.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều nuôi dưỡng bạn là được nói ra điều mình nghĩ, được sáng tạo. Khi thiếu, bạn dễ buồn mà vẫn cười, giữ lại điều muốn nói.",
+     "Thử tự hỏi: Điều gì tôi muốn nói mà lâu nay chưa nói?"
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi buồn, để ý xem bạn có hay thở dài, thở nông không."
    },
    "4": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Nền tảng và trật tự",
+    "tomTat": "Bên trong, bạn cần sự ổn định và rõ ràng.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều nuôi dưỡng bạn là nếp sống đều đặn, biết trước việc mình làm. Khi thiếu, bạn dễ lo lắng khi mọi thứ thay đổi đột ngột.",
+     "Thử tự hỏi: Có điều gì tôi đang cố giữ, dù nó đã đổi rồi?"
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi lo nghĩ, để ý xem bạn ăn có ngon, bụng có nhẹ không."
    },
    "5": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Tự do và trải nghiệm",
+    "tomTat": "Bên trong, bạn cần được tự do và đổi mới.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều nuôi dưỡng bạn là không khí thoáng, việc làm không gò bó. Khi thiếu, bạn dễ bồn chồn, đứng ngồi không yên.",
+     "Thử tự hỏi: Tôi đang đi tới điều gì, hay đang chạy khỏi điều gì?"
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi lòng xáo động, để ý giấc ngủ và nhịp tim."
    },
    "6": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Yêu thương và trách nhiệm",
+    "tomTat": "Bên trong, bạn cần một mái nhà ấm và thấy mình có ích.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều nuôi dưỡng bạn là không khí gia đình êm ấm. Khi thiếu, bạn dễ âm thầm chờ được đáp lại rồi thất vọng.",
+     "Thử tự hỏi: Tôi cho đi vì thương, hay vì sợ bị trách?"
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi lo nghĩ, để ý xem bạn ăn có ngon, bụng có nhẹ không."
    },
    "7": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Chiêm nghiệm và học sâu",
+    "tomTat": "Bên trong, bạn cần sự yên tĩnh và khoảng trời riêng.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều nuôi dưỡng bạn là thời gian một mình để đọc, để nghĩ. Khi thiếu, bạn dễ khép lại, buồn mà không nói với ai.",
+     "Thử tự hỏi: Có ai tôi tin đủ để kể điều này không?"
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi buồn, để ý xem bạn có hay thở dài, thở nông không."
    },
    "8": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Nội lực và bền bỉ",
+    "tomTat": "Bên trong, bạn cần thấy mình vững vàng và có thành quả.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều nuôi dưỡng bạn là cảm giác an toàn, chủ động được đời mình. Khi thiếu, bạn dễ lo thiếu, lo mất, không dám nghỉ.",
+     "Thử tự hỏi: Bao nhiêu thì tôi mới thấy đủ?"
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi bất an, để ý xem bạn có ngủ chập chờn, tay chân lạnh không."
    },
    "9": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Nhân ái và phụng sự",
+    "tomTat": "Bên trong, bạn cần thấy đời mình có ý nghĩa với người khác.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều nuôi dưỡng bạn là được cho đi và sống đúng lý tưởng. Khi thiếu, bạn dễ day dứt, khó ngủ vì chuyện của người khác.",
+     "Thử tự hỏi: Tối nay tôi có thể để chuyện nào lại cho ngày mai?"
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi lòng xáo động, để ý giấc ngủ và nhịp tim."
    },
    "11": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Trực giác và nhạy bén",
+    "tomTat": "Bên trong, bạn cần sự bình an và ý nghĩa sâu xa.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều nuôi dưỡng bạn là không gian yên, người hiểu mình. Khi thiếu, bạn dễ bất an không rõ vì sao, khó ngủ sâu.",
+     "Thử tự hỏi: Đây là trực giác, hay chỉ là nỗi lo?"
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi bất an, để ý xem bạn có ngủ chập chờn, tay chân lạnh không."
    },
    "22": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Kiến tạo điều lớn",
+    "tomTat": "Bên trong, bạn cần để lại một điều có giá trị.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều nuôi dưỡng bạn là được xây một việc lớn, có ý nghĩa. Khi thiếu, bạn dễ sốt ruột vì thấy mình làm chưa đủ.",
+     "Thử tự hỏi: Hôm nay, bước nhỏ nào là đủ?"
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi lo nghĩ, để ý xem bạn ăn có ngon, bụng có nhẹ không."
    },
    "33": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Tình thương và nâng đỡ",
+    "tomTat": "Bên trong, bạn cần được yêu thương và được trao yêu thương.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Điều nuôi dưỡng bạn là thấy người bên cạnh lớn lên, vui lên. Khi thiếu, bạn dễ nặng lòng khi không giúp được ai.",
+     "Thử tự hỏi: Tôi đã thương mình hôm nay chưa?"
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Khi lòng xáo động, để ý giấc ngủ và nhịp tim."
    }
   },
   "nhanCach": {
    "1": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Khởi đầu và tự chủ",
+    "tomTat": "Người ngoài thường thấy bạn mạnh mẽ và rõ ràng.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Nét dễ thấy là sự tự tin, nói là làm. Lúc căng thẳng, bạn dễ nói nhanh, làm gấp và gồng vai lên.",
+     "Nói chậm lại một nhịp, người khác sẽ hiểu bạn hơn."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Lúc căng thẳng, thử thả lỏng hàm, vai và hai bàn tay."
    },
    "2": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Lắng nghe và kết nối",
+    "tomTat": "Người ngoài thường thấy bạn hiền và dễ gần.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Nét dễ thấy là sự dịu dàng, biết ý. Lúc căng thẳng, bạn dễ chiều theo người khác rồi về nhà mệt một mình.",
+     "Nói “để tôi nghĩ thêm” trước khi nhận lời."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Lúc căng thẳng, đừng vừa ăn vừa làm, cũng đừng ăn để quên mệt."
    },
    "3": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Biểu đạt và sáng tạo",
+    "tomTat": "Người ngoài thường thấy bạn vui tươi, dễ bắt chuyện.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Nét dễ thấy là sự hoạt bát và duyên nói chuyện. Lúc căng thẳng, bạn dễ nói nhiều hơn, thở nông hơn.",
+     "Dừng một hơi thở trước khi trả lời."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Lúc căng thẳng, thử thở ra thật nhẹ và mở rộng lồng ngực."
    },
    "4": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Nền tảng và trật tự",
+    "tomTat": "Người ngoài thường thấy bạn nghiêm túc và đáng tin.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Nét dễ thấy là sự thực tế, nói ít làm nhiều. Lúc căng thẳng, bạn dễ siết chặt hơn, khó chịu khi việc lệch kế hoạch.",
+     "Chừa một khoảng trống trong ngày, không xếp việc gì."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Lúc căng thẳng, đừng vừa ăn vừa làm, cũng đừng ăn để quên mệt."
    },
    "5": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Tự do và trải nghiệm",
+    "tomTat": "Người ngoài thường thấy bạn nhanh nhẹn, cuốn hút.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Nét dễ thấy là sự hoạt bát, dễ hòa vào nơi mới. Lúc căng thẳng, bạn dễ làm nhiều việc một lúc, khó ngồi yên.",
+     "Làm xong một việc rồi hãy mở việc khác."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Lúc căng thẳng, thử nói chậm lại và ngồi xuống uống ngụm nước ấm."
    },
    "6": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Yêu thương và trách nhiệm",
+    "tomTat": "Người ngoài thường thấy bạn ấm áp, đáng nương tựa.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Nét dễ thấy là sự ân cần và trách nhiệm. Lúc căng thẳng, bạn dễ ôm thêm việc, ăn qua loa cho xong.",
+     "Ngồi xuống ăn cùng mọi người, đừng ăn sau cùng."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Lúc căng thẳng, đừng vừa ăn vừa làm, cũng đừng ăn để quên mệt."
    },
    "7": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Chiêm nghiệm và học sâu",
+    "tomTat": "Người ngoài thường thấy bạn trầm tĩnh, kín đáo.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Nét dễ thấy là sự điềm đạm, nói ít mà chắc. Lúc căng thẳng, bạn dễ im lặng lâu, thở nông mà không hay.",
+     "Nhắn cho một người bạn, chỉ để hỏi thăm."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Lúc căng thẳng, thử thở ra thật nhẹ và mở rộng lồng ngực."
    },
    "8": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Nội lực và bền bỉ",
+    "tomTat": "Người ngoài thường thấy bạn vững chãi, có uy.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Nét dễ thấy là sự quyết đoán và bản lĩnh. Lúc căng thẳng, bạn dễ im lặng chịu đựng, làm thêm giờ.",
+     "Nói ra rằng mình mệt không làm bạn yếu đi."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Lúc căng thẳng, thử đứng vững hai chân và giữ ấm vùng thắt lưng."
    },
    "9": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Nhân ái và phụng sự",
+    "tomTat": "Người ngoài thường thấy bạn rộng lòng, nhiệt thành.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Nét dễ thấy là sự ấm áp và nhiệt huyết. Lúc căng thẳng, bạn dễ sôi nổi quá mức rồi hụt hơi.",
+     "Nhiệt tình tám phần, giữ lại hai phần cho mình."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Lúc căng thẳng, thử nói chậm lại và ngồi xuống uống ngụm nước ấm."
    },
    "11": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Trực giác và nhạy bén",
+    "tomTat": "Người ngoài thường thấy bạn tinh tế, có nét riêng.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Nét dễ thấy là sự nhạy bén và chiều sâu. Lúc căng thẳng, bạn dễ mệt nhanh ở chỗ đông, cần rút lui.",
+     "Sau chỗ đông người, dành ít phút một mình."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Lúc căng thẳng, thử đứng vững hai chân và giữ ấm vùng thắt lưng."
    },
    "22": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Kiến tạo điều lớn",
+    "tomTat": "Người ngoài thường thấy bạn có tầm và làm được việc.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Nét dễ thấy là sự chắc chắn, bao quát. Lúc căng thẳng, bạn dễ muốn tự kiểm tra từng việc, ăn ngủ thất thường.",
+     "Tin người khác thêm một chút, dù họ làm khác mình."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Lúc căng thẳng, đừng vừa ăn vừa làm, cũng đừng ăn để quên mệt."
    },
    "33": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Tình thương và nâng đỡ",
+    "tomTat": "Người ngoài thường thấy bạn hiền từ, dễ gửi gắm.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Nét dễ thấy là sự ấm áp khiến người ta muốn tâm sự. Lúc căng thẳng, bạn dễ nhận hết chuyện của người, tối về khó yên.",
+     "Nghe xong một câu chuyện, thở nhẹ và để nó lại."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Lúc căng thẳng, thử nói chậm lại và ngồi xuống uống ngụm nước ấm."
    }
   },
   "baiHoc": {
    "1": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Mạnh mẽ mà biết mềm",
+    "tomTat": "Bài học của bạn là bớt gồng và biết nhờ.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Người hay tự lo thường quên rằng cơ thể cũng cần được đỡ. Độc lập không có nghĩa là cô độc.",
+     "Bắt đầu từ việc nhỏ: mỗi ngày nhờ người khác một việc nhỏ, và nói lời cảm ơn."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng ứng với bài học này là gan mật, gân cơ, mắt, cổ vai gáy. Đây là nơi nên chăm lâu dài, không phải nơi chắc chắn có bệnh."
    },
    "2": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Thương người, thương cả mình",
+    "tomTat": "Bài học của bạn là đặt ranh giới lành.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Khi nhận quá nhiều lo lắng của người khác, bữa ăn và giấc ngủ của mình thường thiệt trước.",
+     "Bắt đầu từ việc nhỏ: mỗi ngày từ chối một việc không thuộc phần mình, bằng lời tử tế."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng ứng với bài học này là dạ dày, tiêu hóa. Đây là nơi nên chăm lâu dài, không phải nơi chắc chắn có bệnh."
    },
    "3": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Nói ra và biết buông",
+    "tomTat": "Bài học của bạn là bày tỏ thật lòng rồi để nó qua.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Nỗi buồn không được nói ra thường nằm lại rất lâu. Nói được một phần, lòng đã nhẹ một phần.",
+     "Bắt đầu từ việc nhỏ: mỗi tối viết ba dòng về điều còn vướng, viết xong thì gấp lại."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng ứng với bài học này là phổi, mũi họng, da, đại tràng. Đây là nơi nên chăm lâu dài, không phải nơi chắc chắn có bệnh."
    },
    "4": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Vững vàng mà linh hoạt",
+    "tomTat": "Bài học của bạn là bớt lo xa và nới lỏng một chút.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Lo cho đúng, cho đủ là điều tốt. Nhưng cơ thể cần những lúc không phải đúng, không phải đủ.",
+     "Bắt đầu từ việc nhỏ: mỗi bữa ăn, để công việc và điện thoại ra ngoài bàn."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng ứng với bài học này là dạ dày, tiêu hóa. Đây là nơi nên chăm lâu dài, không phải nơi chắc chắn có bệnh."
    },
    "5": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Yên được giữa chuyển động",
+    "tomTat": "Bài học của bạn là biết dừng để lòng lắng xuống.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Người luôn chuyển động dễ quên mình đã mệt. Được yên một lúc cũng là một chuyến đi, đi vào bên trong.",
+     "Bắt đầu từ việc nhỏ: mỗi ngày ngồi yên năm phút, không điện thoại, không làm gì."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng ứng với bài học này là tim mạch, giấc ngủ. Đây là nơi nên chăm lâu dài, không phải nơi chắc chắn có bệnh."
    },
    "6": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Trao đi mà không cạn",
+    "tomTat": "Bài học của bạn là bớt gánh thay.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Người hay lo cho cả nhà thường là người cuối cùng được nghỉ. Để người khác tự làm phần của họ cũng là thương.",
+     "Bắt đầu từ việc nhỏ: mỗi tuần giao lại một việc nhà cho người khác làm trọn."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng ứng với bài học này là dạ dày, tiêu hóa. Đây là nơi nên chăm lâu dài, không phải nơi chắc chắn có bệnh."
    },
    "7": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Lặng mà không khép",
+    "tomTat": "Bài học của bạn là buông bớt điều đang giữ một mình.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Tĩnh lặng nuôi dưỡng bạn, còn khép kín thì làm bạn hao. Khác nhau ở chỗ lòng có còn mở không.",
+     "Bắt đầu từ việc nhỏ: mỗi tuần kể thật một điều với người mình tin."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng ứng với bài học này là phổi, mũi họng, da, đại tràng. Đây là nơi nên chăm lâu dài, không phải nơi chắc chắn có bệnh."
    },
    "8": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Đủ thì nghỉ",
+    "tomTat": "Bài học của bạn là nghỉ trước khi cạn sức.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Người bền bỉ thường chỉ dừng khi cơ thể bắt phải dừng. Học cách dừng sớm hơn là giữ vốn cho đường dài.",
+     "Bắt đầu từ việc nhỏ: đặt một giờ tắt việc cố định mỗi tối và giữ lời với mình."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng ứng với bài học này là thận, tiết niệu, xương khớp, lưng gối. Đây là nơi nên chăm lâu dài, không phải nơi chắc chắn có bệnh."
    },
    "9": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Cho đi trong bình an",
+    "tomTat": "Bài học của bạn là để lòng nhiệt thành có lúc nghỉ.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Lòng tốt cũng cần nhịp nghỉ, như tim đập rồi lại buông. Nghỉ không phải là bớt thương.",
+     "Bắt đầu từ việc nhỏ: trước khi ngủ, đặt tay lên ngực, cảm ơn một điều trong ngày rồi khép ngày lại."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng ứng với bài học này là tim mạch, giấc ngủ. Đây là nơi nên chăm lâu dài, không phải nơi chắc chắn có bệnh."
    },
    "11": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Nhạy cảm mà vững gốc",
+    "tomTat": "Bài học của bạn là đứng vững giữa nhiều cảm nhận.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Nhạy cảm là món quà, nhưng cần có gốc. Gốc ấy là giấc ngủ, đôi chân chạm đất và nếp sống đều.",
+     "Bắt đầu từ việc nhỏ: mỗi ngày đi bộ chậm mười phút, để ý bàn chân chạm đất."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng ứng với bài học này là thận, tiết niệu, xương khớp, lưng gối. Đây là nơi nên chăm lâu dài, không phải nơi chắc chắn có bệnh."
    },
    "22": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Việc lớn, bước nhỏ",
+    "tomTat": "Bài học của bạn là đừng gánh cả công trình trong một ngày.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Người nghĩ lớn hay bỏ quên chuyện nhỏ như bữa ăn đúng giờ. Chính chuyện nhỏ ấy giữ bạn đi được đường dài.",
+     "Bắt đầu từ việc nhỏ: giữ ba bữa đúng giờ trong bảy ngày, trước khi nhận thêm việc mới."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng ứng với bài học này là dạ dày, tiêu hóa. Đây là nơi nên chăm lâu dài, không phải nơi chắc chắn có bệnh."
    },
    "33": {
-    "tieuDe": "Tiêu đề thử nghiệm",
-    "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật.",
+    "tieuDe": "Thương mà không gánh",
+    "tomTat": "Bài học của bạn là đặt gánh nặng xuống.",
     "chiTiet": [
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-     "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "Trái tim rộng vẫn là một trái tim, cũng cần nghỉ. Không cứu được mọi người không phải là lỗi của bạn.",
+     "Bắt đầu từ việc nhỏ: mỗi ngày làm một điều tử tế cho chính mình trước."
     ],
-    "sucKhoe": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "sucKhoe": "Vùng ứng với bài học này là tim mạch, giấc ngủ. Đây là nơi nên chăm lâu dài, không phải nơi chắc chắn có bệnh."
    }
+  }
+ },
+ "sucKhoeTheoHanh": {
+  "duongDoi": {
+   "Mộc": "Vùng nên giữ gìn từ sớm là gan mật, gân cơ và mắt. Cổ vai gáy hay lên tiếng trước tiên, nên giãn cơ mỗi ngày.",
+   "Hỏa": "Vùng nên giữ gìn từ sớm là tim mạch và giấc ngủ. Ngủ đều giờ và đo huyết áp định kỳ là nền tảng.",
+   "Thổ": "Vùng nên giữ gìn từ sớm là dạ dày và tiêu hóa. Ăn đúng bữa quan trọng hơn ăn thật nhiều món bổ.",
+   "Kim": "Vùng nên giữ gìn từ sớm là phổi, mũi họng, da và đại tràng. Không khí sạch và thói quen đi tiêu đều rất đáng giữ.",
+   "Thủy": "Vùng nên giữ gìn từ sớm là thận, tiết niệu, xương khớp và lưng gối. Uống nước đủ, ngủ đủ và giữ cơ chân khỏe."
+  },
+  "suMenh": {
+   "Mộc": "Khi mải lo việc, gân cơ và mắt dễ mỏi. Cứ mỗi giờ làm, đứng dậy xoay vai và nhìn ra xa.",
+   "Hỏa": "Khi mải lo việc, giấc ngủ và nhịp tim dễ bị ảnh hưởng. Việc nặng đầu nên dừng trước giờ ngủ.",
+   "Thổ": "Khi mải lo việc, bữa ăn dễ thất thường. Giữ giờ ăn như giữ một cuộc hẹn.",
+   "Kim": "Khi mải lo việc, hơi thở dễ ngắn và vai dễ khom lại. Mở cửa sổ, ngồi thẳng, thở chậm vài hơi.",
+   "Thủy": "Khi mải lo việc, lưng gối và sức bền dễ hao. Đừng ngồi quá lâu, cũng đừng nhịn tiểu."
+  },
+  "linhHon": {
+   "Mộc": "Khi nén bực trong lòng, để ý vùng cổ vai và hai bên sườn có căng không.",
+   "Hỏa": "Khi lòng xáo động, để ý giấc ngủ và nhịp tim.",
+   "Thổ": "Khi lo nghĩ, để ý xem bạn ăn có ngon, bụng có nhẹ không.",
+   "Kim": "Khi buồn, để ý xem bạn có hay thở dài, thở nông không.",
+   "Thủy": "Khi bất an, để ý xem bạn có ngủ chập chờn, tay chân lạnh không."
+  },
+  "nhanCach": {
+   "Mộc": "Lúc căng thẳng, thử thả lỏng hàm, vai và hai bàn tay.",
+   "Hỏa": "Lúc căng thẳng, thử nói chậm lại và ngồi xuống uống ngụm nước ấm.",
+   "Thổ": "Lúc căng thẳng, đừng vừa ăn vừa làm, cũng đừng ăn để quên mệt.",
+   "Kim": "Lúc căng thẳng, thử thở ra thật nhẹ và mở rộng lồng ngực.",
+   "Thủy": "Lúc căng thẳng, thử đứng vững hai chân và giữ ấm vùng thắt lưng."
+  },
+  "baiHoc": {
+   "Mộc": "Vùng ứng với bài học này là gan mật, gân cơ, mắt, cổ vai gáy. Đây là nơi nên chăm lâu dài, không phải nơi chắc chắn có bệnh.",
+   "Hỏa": "Vùng ứng với bài học này là tim mạch, giấc ngủ. Đây là nơi nên chăm lâu dài, không phải nơi chắc chắn có bệnh.",
+   "Thổ": "Vùng ứng với bài học này là dạ dày, tiêu hóa. Đây là nơi nên chăm lâu dài, không phải nơi chắc chắn có bệnh.",
+   "Kim": "Vùng ứng với bài học này là phổi, mũi họng, da, đại tràng. Đây là nơi nên chăm lâu dài, không phải nơi chắc chắn có bệnh.",
+   "Thủy": "Vùng ứng với bài học này là thận, tiết niệu, xương khớp, lưng gối. Đây là nơi nên chăm lâu dài, không phải nơi chắc chắn có bệnh."
   }
  },
  "tienThien": {
   "Mộc": {
-   "baiHoc": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "baiHoc": "Bài học từ quá khứ là học cách mềm lại. Có thể bạn đã quen gồng lên và nín giận từ rất sớm.",
    "phan": [
     {
-     "ten": "Tim mạch",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Gan mật",
+     "noi": "Gan mật âm thầm, ít khi báo sớm. Nếu nhà có người bệnh gan, hoặc bạn chưa từng xét nghiệm viêm gan B, nên hỏi bác sĩ."
     },
     {
-     "ten": "Giấc ngủ",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Gân cơ, cổ vai gáy",
+     "noi": "Nhớ lại những đợt cứng cổ, đau vai, chuột rút hay căng cơ từ thời trẻ. Chúng thường đến vào lúc nào?"
     },
     {
-     "ten": "Đại tràng",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Mắt và đầu",
+     "noi": "Mỏi mắt, khô mắt, đau đầu khi học thi hay lúc căng thẳng cũng là điều đáng ghi lại."
     }
    ],
    "hoi": [
-    "Câu hỏi thử một",
-    "Câu hỏi thử hai, dài hơn một chút để xem",
-    "Câu thử ba",
-    "Câu thử bốn"
+    "Từng có đợt đau cổ vai gáy kéo dài",
+    "Từng hay mỏi mắt, khô mắt hoặc đau đầu",
+    "Từng được báo men gan cao, gan nhiễm mỡ hoặc sỏi mật",
+    "Từ nhỏ đã hay nín giận, không nói ra",
+    "Trong nhà có người bệnh gan mật"
    ],
    "kham": [
-    "Dấu hiệu thử một",
-    "Dấu hiệu thử hai: gọi 115 ngay"
+    "Vàng da hoặc vàng mắt",
+    "Đau vùng dưới sườn phải kéo dài",
+    "Đau đầu dữ dội, đột ngột: gọi 115 ngay"
    ]
   },
   "Hỏa": {
-   "baiHoc": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "baiHoc": "Bài học từ quá khứ là học cách lắng xuống. Có thể từ sớm bạn đã sống nhanh, vui nhiều, lo nhiều và ít khi thật sự yên.",
    "phan": [
     {
      "ten": "Tim mạch",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "noi": "Nhớ lại những lần hồi hộp, tức ngực hay huyết áp bất thường. Nhà có cha mẹ, anh chị em mắc bệnh tim hoặc đột quỵ sớm thì nên báo bác sĩ khi đi khám."
     },
     {
      "ten": "Giấc ngủ",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "noi": "Có những năm nào bạn ngủ kém? Khi đó trong đời đang có chuyện gì?"
     },
     {
-     "ten": "Đại tràng",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Tinh thần",
+     "noi": "Lo âu, xúc động mạnh hay quá tải từng để lại dấu gì trong bạn? Ghi lại để hiểu, không phải để trách mình."
     }
    ],
    "hoi": [
-    "Câu hỏi thử một",
-    "Câu hỏi thử hai, dài hơn một chút để xem",
-    "Câu thử ba",
-    "Câu thử bốn"
+    "Từng có thời gian dài mất ngủ",
+    "Từng hay hồi hộp, tim đập nhanh",
+    "Từng được báo huyết áp hoặc mỡ máu cao",
+    "Từng trải qua một giai đoạn căng thẳng rất lớn",
+    "Trong nhà có người bệnh tim hoặc đột quỵ"
    ],
    "kham": [
-    "Dấu hiệu thử một",
-    "Dấu hiệu thử hai: gọi 115 ngay"
+    "Đau thắt ngực, khó thở hoặc ngất: gọi 115 ngay",
+    "Méo miệng, yếu nửa người, nói khó: gọi 115 ngay",
+    "Tim đập nhanh hoặc mất ngủ kéo dài"
    ]
   },
   "Thổ": {
-   "baiHoc": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "baiHoc": "Bài học từ quá khứ là học cách bớt lo. Có thể bạn đã quen lo cho người khác trước, còn bữa ăn của mình thì để sau.",
    "phan": [
     {
-     "ten": "Tim mạch",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Dạ dày",
+     "noi": "Nhớ lại những đợt đau dạ dày, ợ nóng, đầy bụng. Chúng hay đến vào mùa thi, lúc đổi việc hay khi nhà có chuyện?"
     },
     {
-     "ten": "Giấc ngủ",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Ruột và ăn uống",
+     "noi": "Từ nhỏ bạn ăn ngon hay kén ăn? Có món nào ăn vào là khó chịu?"
     },
     {
-     "ten": "Đại tràng",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Cơ bắp và cân nặng",
+     "noi": "Có lúc nào bạn sút cân, tăng cân nhanh hoặc thấy người nặng nề, thiếu sức không?"
     }
    ],
    "hoi": [
-    "Câu hỏi thử một",
-    "Câu hỏi thử hai, dài hơn một chút để xem",
-    "Câu thử ba",
-    "Câu thử bốn"
+    "Từng đau dạ dày hoặc ợ nóng nhiều đợt",
+    "Từng hay đầy bụng, ăn khó tiêu",
+    "Từng có thời gian dài ăn uống thất thường",
+    "Từng tăng hoặc sụt cân nhanh",
+    "Từ nhỏ đã hay lo nghĩ"
    ],
    "kham": [
-    "Dấu hiệu thử một",
-    "Dấu hiệu thử hai: gọi 115 ngay"
+    "Phân đen, phân có máu hoặc nôn ra máu: đi cấp cứu ngay",
+    "Nuốt nghẹn",
+    "Sụt cân không rõ lý do"
    ]
   },
   "Kim": {
-   "baiHoc": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "baiHoc": "Bài học từ quá khứ là học cách buông. Có thể có một nỗi buồn hay mất mát bạn đã giữ rất lâu mà ít kể với ai.",
    "phan": [
     {
-     "ten": "Tim mạch",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Phổi, mũi họng",
+     "noi": "Nhớ lại những mùa trở trời hay ho, viêm mũi, viêm họng, hen. Nơi bạn từng ở có nhiều khói bụi, khói thuốc không?"
     },
     {
-     "ten": "Giấc ngủ",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Da",
+     "noi": "Da khô, ngứa, nổi mẩn hay dị ứng từng xuất hiện khi nào?"
     },
     {
      "ten": "Đại tràng",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "noi": "Có giai đoạn nào bạn hay táo bón, đi lỏng, hoặc đau bụng khi căng thẳng không? Nhà có người từng bị polyp hay ung thư đại tràng thì nên hỏi bác sĩ về việc khám sớm."
     }
    ],
    "hoi": [
-    "Câu hỏi thử một",
-    "Câu hỏi thử hai, dài hơn một chút để xem",
-    "Câu thử ba",
-    "Câu thử bốn"
+    "Từng hay ho, viêm mũi, viêm họng",
+    "Từng bị hen hoặc dị ứng",
+    "Từng có đợt táo bón hoặc đi lỏng kéo dài",
+    "Từng hút thuốc hoặc sống gần khói thuốc",
+    "Từng có một mất mát mà lòng còn giữ"
    ],
    "kham": [
-    "Dấu hiệu thử một",
-    "Dấu hiệu thử hai: gọi 115 ngay"
+    "Ho trên hai tuần hoặc ho ra máu",
+    "Khó thở tăng dần; khó thở dữ dội thì gọi 115 ngay",
+    "Thói quen đi tiêu thay đổi kéo dài, hoặc phân có máu"
    ]
   },
   "Thủy": {
-   "baiHoc": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "baiHoc": "Bài học từ quá khứ là học cách nghỉ và thấy mình an toàn. Có thể bạn đã phải gắng sức từ sớm, và ít khi được yên lòng.",
    "phan": [
     {
-     "ten": "Tim mạch",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Thận, tiết niệu",
+     "noi": "Nhớ lại những lần tiểu buốt, sỏi thận hay thói quen nhịn tiểu, uống ít nước."
     },
     {
-     "ten": "Giấc ngủ",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Xương khớp, lưng gối",
+     "noi": "Từng ngã, chấn thương, làm việc nặng hoặc đau lưng từ trẻ đều đáng ghi lại."
     },
     {
-     "ten": "Đại tràng",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Tai và sức bền",
+     "noi": "Từng có lúc ù tai, kiệt sức hoặc ốm lâu mới hồi phục không?"
     }
    ],
    "hoi": [
-    "Câu hỏi thử một",
-    "Câu hỏi thử hai, dài hơn một chút để xem",
-    "Câu thử ba",
-    "Câu thử bốn"
+    "Từng đau lưng hoặc đau gối nhiều đợt",
+    "Từng có sỏi thận hoặc nhiễm trùng tiểu",
+    "Từng ngã hoặc chấn thương xương khớp",
+    "Từng có giai đoạn làm việc đến kiệt sức",
+    "Từ nhỏ đã hay lo sợ, bất an"
    ],
    "kham": [
-    "Dấu hiệu thử một",
-    "Dấu hiệu thử hai: gọi 115 ngay"
+    "Tiểu ra máu",
+    "Phù chân hoặc phù mặt",
+    "Đau lưng kèm sốt, yếu chân, tê chân hoặc bí tiểu: đi khám ngay"
    ]
   }
  },
  "hauThien": {
   "Mộc": {
-   "baiHoc": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "baiHoc": "Bài học hôm nay là đừng dồn nén. Cơ thể mềm khi lòng có lối ra.",
    "phan": [
     {
-     "ten": "Tim mạch",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Gan mật",
+     "noi": "Rượu bia, thức khuya, nhiều dầu mỡ và tự ý uống thuốc đều làm gan vất vả hơn."
     },
     {
-     "ten": "Giấc ngủ",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Gân cơ, cổ vai gáy",
+     "noi": "Ngồi lâu, cúi nhìn điện thoại và ít giãn cơ khiến cổ vai căng dần mà ta không hay."
     },
     {
-     "ten": "Đại tràng",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Mắt và đầu",
+     "noi": "Nhìn màn hình liên tục làm mắt khô, đầu nặng, nhất là vào cuối ngày."
     }
    ],
    "hoi": [
-    "Câu hỏi thử một",
-    "Câu hỏi thử hai, dài hơn một chút để xem",
-    "Câu thử ba",
-    "Câu thử bốn"
+    "Gần đây cổ vai gáy hay căng",
+    "Mắt hay mỏi hoặc khô",
+    "Hay cáu, hoặc nén giận trong lòng",
+    "Uống rượu bia hằng tuần",
+    "Ngồi hoặc nhìn màn hình phần lớn thời gian trong ngày"
    ],
    "kham": [
-    "Dấu hiệu thử một",
-    "Dấu hiệu thử hai: gọi 115 ngay"
+    "Vàng da hoặc vàng mắt",
+    "Đau vùng dưới sườn phải kéo dài",
+    "Đau đầu dữ dội, đột ngột: gọi 115 ngay"
    ]
   },
   "Hỏa": {
-   "baiHoc": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "baiHoc": "Bài học hôm nay là cho lòng một chỗ yên. Vui vừa đủ, làm vừa đủ, ngủ cho đủ.",
    "phan": [
     {
      "ten": "Tim mạch",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "noi": "Ăn mặn, ít vận động, thuốc lá và căng thẳng kéo dài đều không tốt cho tim mạch. Huyết áp cao thường không có dấu hiệu, chỉ đo mới biết."
     },
     {
      "ten": "Giấc ngủ",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "noi": "Điện thoại, trà, cà phê và việc còn dở hay theo ta vào tận giường."
     },
     {
-     "ten": "Đại tràng",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Tinh thần",
+     "noi": "Lúc nào cũng bận khiến ta quên mất mình đang thấy thế nào."
     }
    ],
    "hoi": [
-    "Câu hỏi thử một",
-    "Câu hỏi thử hai, dài hơn một chút để xem",
-    "Câu thử ba",
-    "Câu thử bốn"
+    "Gần đây khó ngủ hoặc ngủ không sâu",
+    "Hay hồi hộp, bồn chồn",
+    "Hơn một năm chưa đo huyết áp",
+    "Hay ăn mặn hoặc ít vận động",
+    "Dùng điện thoại tới sát giờ ngủ"
    ],
    "kham": [
-    "Dấu hiệu thử một",
-    "Dấu hiệu thử hai: gọi 115 ngay"
+    "Đau thắt ngực, khó thở hoặc ngất: gọi 115 ngay",
+    "Méo miệng, yếu nửa người, nói khó: gọi 115 ngay",
+    "Tim đập nhanh hoặc mất ngủ kéo dài"
    ]
   },
   "Thổ": {
-   "baiHoc": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "baiHoc": "Bài học hôm nay là ăn cho yên, nghĩ cho gọn. Bụng nhẹ thì đầu cũng nhẹ.",
    "phan": [
     {
-     "ten": "Tim mạch",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Dạ dày",
+     "noi": "Bỏ bữa, ăn khuya, ăn vội và lo nghĩ trong bữa ăn làm dạ dày khó chịu."
     },
     {
-     "ten": "Giấc ngủ",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Ruột và ăn uống",
+     "noi": "Ít rau, nhiều đồ ngọt, nước ngọt và món chế biến sẵn làm bụng nặng, người uể oải."
     },
     {
-     "ten": "Đại tràng",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Cơ bắp và cân nặng",
+     "noi": "Ngồi nhiều, ăn thiếu đạm khiến cơ yếu dần. Vòng bụng tăng thì nên kiểm tra đường huyết."
     }
    ],
    "hoi": [
-    "Câu hỏi thử một",
-    "Câu hỏi thử hai, dài hơn một chút để xem",
-    "Câu thử ba",
-    "Câu thử bốn"
+    "Ăn xong hay đầy bụng",
+    "Hay ợ nóng",
+    "Hay bỏ bữa hoặc ăn khuya",
+    "Vừa ăn vừa làm việc hay xem điện thoại",
+    "Đầu hay quay đi quay lại một chuyện"
    ],
    "kham": [
-    "Dấu hiệu thử một",
-    "Dấu hiệu thử hai: gọi 115 ngay"
+    "Phân đen, phân có máu hoặc nôn ra máu: đi cấp cứu ngay",
+    "Nuốt nghẹn",
+    "Sụt cân không rõ lý do"
    ]
   },
   "Kim": {
-   "baiHoc": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "baiHoc": "Bài học hôm nay là thở nhẹ và để qua. Giữ điều đẹp, buông điều đã xong.",
    "phan": [
     {
-     "ten": "Tim mạch",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Phổi, mũi họng",
+     "noi": "Khói bụi, khói thuốc, phòng kín và điều hòa quá lạnh làm mũi họng dễ khó chịu."
     },
     {
-     "ten": "Giấc ngủ",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Da",
+     "noi": "Uống ít nước, tắm nước quá nóng và thời tiết hanh làm da khô, ngứa."
     },
     {
      "ten": "Đại tràng",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "noi": "Ít rau, ít nước, ít vận động và nhịn đi tiêu làm ruột chậm lại. Căng thẳng cũng khiến bụng thất thường."
     }
    ],
    "hoi": [
-    "Câu hỏi thử một",
-    "Câu hỏi thử hai, dài hơn một chút để xem",
-    "Câu thử ba",
-    "Câu thử bốn"
+    "Hay ho, nghẹt mũi khi trở trời",
+    "Leo cầu thang thấy hụt hơi hơn trước",
+    "Đi tiêu không đều",
+    "Da khô, ngứa hoặc dễ dị ứng",
+    "Hay thở dài, lòng còn buồn một chuyện cũ"
    ],
    "kham": [
-    "Dấu hiệu thử một",
-    "Dấu hiệu thử hai: gọi 115 ngay"
+    "Ho trên hai tuần hoặc ho ra máu",
+    "Khó thở tăng dần; khó thở dữ dội thì gọi 115 ngay",
+    "Thói quen đi tiêu thay đổi kéo dài, hoặc phân có máu"
    ]
   },
   "Thủy": {
-   "baiHoc": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "baiHoc": "Bài học hôm nay là nghỉ trước khi cạn. Sức bền đến từ những lần dừng đúng lúc.",
    "phan": [
     {
-     "ten": "Tim mạch",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Thận, tiết niệu",
+     "noi": "Uống ít nước, nhịn tiểu, ăn mặn và tự ý dùng thuốc giảm đau lâu ngày đều bất lợi cho thận."
     },
     {
-     "ten": "Giấc ngủ",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Xương khớp, lưng gối",
+     "noi": "Ngồi nhiều, khiêng nặng sai cách và ít tập cơ chân khiến lưng gối phải chịu thay."
     },
     {
-     "ten": "Đại tràng",
-     "noi": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+     "ten": "Tai và sức bền",
+     "noi": "Thiếu ngủ kéo dài, lo lắng triền miên làm người mau mệt, lâu hồi phục."
     }
    ],
    "hoi": [
-    "Câu hỏi thử một",
-    "Câu hỏi thử hai, dài hơn một chút để xem",
-    "Câu thử ba",
-    "Câu thử bốn"
+    "Lưng hoặc gối hay mỏi",
+    "Đêm hay dậy đi tiểu",
+    "Tay chân hay lạnh",
+    "Hay nhịn tiểu hoặc uống ít nước",
+    "Mệt mà vẫn cố, ít khi nghỉ thật sự"
    ],
    "kham": [
-    "Dấu hiệu thử một",
-    "Dấu hiệu thử hai: gọi 115 ngay"
+    "Tiểu ra máu",
+    "Phù chân hoặc phù mặt",
+    "Đau lưng kèm sốt, yếu chân, tê chân hoặc bí tiểu: đi khám ngay"
    ]
   }
  },
  "namNay": {
   "1": {
-   "tieuDe": "Năm thử nghiệm",
-   "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "tieuDe": "Năm gieo hạt mới",
+   "tomTat": "Một chu kỳ mới mở ra, hợp để bắt đầu một thói quen tốt cho sức khỏe.",
    "chuY": [
-    "Việc một",
-    "Việc hai",
-    "Việc ba"
+    "Chọn một thói quen thôi, đừng đổi mọi thứ cùng lúc",
+    "Gân cơ, cổ vai gáy: khởi động kỹ trước khi tập môn mới",
+    "Bắt đầu gì cũng nên khám tổng quát một lần để biết mình đang ở đâu"
    ],
    "hoi": [
-    "Câu năm nay một",
-    "Câu năm nay hai"
+    "Đang hăng hái mà ngủ ít đi",
+    "Cổ vai gáy căng hơn năm trước",
+    "Đã hơn một năm chưa khám tổng quát"
    ]
   },
   "2": {
-   "tieuDe": "Năm thử nghiệm",
-   "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "tieuDe": "Năm vun bồi, kiên nhẫn",
+   "tomTat": "Năm của lắng nghe và nuôi dưỡng, việc gì cũng cần thời gian.",
    "chuY": [
-    "Việc một",
-    "Việc hai",
-    "Việc ba"
+    "Dạ dày, tiêu hóa: ăn đúng bữa, ăn trong lúc yên lòng",
+    "Đừng nhận hết nỗi lo của người khác",
+    "Chăm cơ thể đều đặn, đừng nóng lòng chờ kết quả"
    ],
    "hoi": [
-    "Câu năm nay một",
-    "Câu năm nay hai"
+    "Hay lo chuyện của người khác",
+    "Ăn không ngon khi có chuyện buồn",
+    "Khó nói lời từ chối"
    ]
   },
   "3": {
-   "tieuDe": "Năm thử nghiệm",
-   "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "tieuDe": "Năm bày tỏ, sẻ chia",
+   "tomTat": "Năm hợp để nói ra, viết ra và gặp gỡ, nhưng cũng dễ mệt vì nói nhiều.",
    "chuY": [
-    "Việc một",
-    "Việc hai",
-    "Việc ba"
+    "Cổ họng, phổi: giữ ấm, uống đủ nước, nghỉ giọng",
+    "Đừng ôm quá nhiều việc một lúc",
+    "Vui vừa đủ, vẫn giữ giờ ngủ"
    ],
    "hoi": [
-    "Câu năm nay một",
-    "Câu năm nay hai"
+    "Hay khàn tiếng, rát họng",
+    "Nhiều việc còn dở dang",
+    "Có điều muốn nói mà chưa nói"
    ]
   },
   "4": {
-   "tieuDe": "Năm thử nghiệm",
-   "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "tieuDe": "Năm xây nền, giữ nếp",
+   "tomTat": "Năm để củng cố, nhất là nếp ăn, nếp ngủ và sức bền của xương khớp.",
    "chuY": [
-    "Việc một",
-    "Việc hai",
-    "Việc ba"
+    "Dạ dày, tiêu hóa: ưu tiên món ấm, dễ tiêu, đúng giờ",
+    "Xương khớp: tập đều, tăng dần từng chút",
+    "Khám sức khỏe định kỳ và giữ lại kết quả để so sánh"
    ],
    "hoi": [
-    "Câu năm nay một",
-    "Câu năm nay hai"
+    "Giờ ăn, giờ ngủ còn thất thường",
+    "Lưng gối hay mỏi",
+    "Hay lo xa, khó nghỉ ngơi"
    ]
   },
   "5": {
-   "tieuDe": "Năm thử nghiệm",
-   "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "tieuDe": "Năm đổi thay",
+   "tomTat": "Năm nhiều chuyển động, cần giữ một vài nếp không đổi để thân tâm có chỗ tựa.",
    "chuY": [
-    "Việc một",
-    "Việc hai",
-    "Việc ba"
+    "Giấc ngủ, huyết áp: đo và ghi lại, nhất là khi căng thẳng",
+    "Giảm cà phê, rượu bia và những tối thức khuya",
+    "Đi xa vẫn giữ giờ ăn, giờ ngủ"
    ],
    "hoi": [
-    "Câu năm nay một",
-    "Câu năm nay hai"
+    "Ngủ thất thường vì đi lại hoặc đổi việc",
+    "Hay bồn chồn, khó ngồi yên",
+    "Uống nhiều cà phê, rượu bia hơn trước"
    ]
   },
   "6": {
-   "tieuDe": "Năm thử nghiệm",
-   "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "tieuDe": "Năm gia đình, chăm sóc",
+   "tomTat": "Năm nhiều trách nhiệm với người thân, nên nhớ để phần chăm sóc cho mình.",
    "chuY": [
-    "Việc một",
-    "Việc hai",
-    "Việc ba"
+    "Dạ dày: ngồi xuống ăn cho đàng hoàng, đừng ăn sau cùng",
+    "Để ý lúc hồi hộp, khó ngủ vì lo cho người nhà",
+    "Chia bớt việc nhà, có ngày nghỉ của riêng mình"
    ],
    "hoi": [
-    "Câu năm nay một",
-    "Câu năm nay hai"
+    "Lo cho cả nhà mà bỏ bữa của mình",
+    "Lâu rồi chưa có một ngày nghỉ",
+    "Hay buồn vì không ai hiểu mình vất vả"
    ]
   },
   "7": {
-   "tieuDe": "Năm thử nghiệm",
-   "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "tieuDe": "Năm lắng lại, nhìn sâu",
+   "tomTat": "Năm hợp để nghỉ ngơi, học hỏi và quay về bên trong.",
    "chuY": [
-    "Việc một",
-    "Việc hai",
-    "Việc ba"
+    "Phổi, hơi thở: mỗi ngày có vài phút ngồi yên, thở tự nhiên",
+    "Giữ ấm lưng, ngủ sớm hơn một chút",
+    "Lặng nhưng đừng khép mình: vẫn gặp gỡ người thân"
    ],
    "hoi": [
-    "Câu năm nay một",
-    "Câu năm nay hai"
+    "Hay nghĩ nhiều về đêm",
+    "Ít nói chuyện với người thân hơn trước",
+    "Thấy mệt mà không rõ vì sao"
    ]
   },
   "8": {
-   "tieuDe": "Năm thử nghiệm",
-   "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "tieuDe": "Năm gánh vác, quản trị",
+   "tomTat": "Năm nhiều việc và nhiều trách nhiệm, sức khỏe là vốn cần giữ trước tiên.",
    "chuY": [
-    "Việc một",
-    "Việc hai",
-    "Việc ba"
+    "Huyết áp, tim mạch: đo định kỳ, nhất là khi công việc căng",
+    "Thận, lưng gối: uống đủ nước, đừng ngồi quá lâu",
+    "Đặt giờ tắt việc mỗi tối"
    ],
    "hoi": [
-    "Câu năm nay một",
-    "Câu năm nay hai"
+    "Làm việc quá mười tiếng nhiều ngày trong tuần",
+    "Hơn sáu tháng chưa đo huyết áp",
+    "Khó nghỉ dù đã rất mệt"
    ]
   },
   "9": {
-   "tieuDe": "Năm thử nghiệm",
-   "tomTat": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
+   "tieuDe": "Năm khép lại, buông nhẹ",
+   "tomTat": "Năm để hoàn tất, dọn bớt gánh cũ và dưỡng sức cho chặng mới.",
    "chuY": [
-    "Việc một",
-    "Việc hai",
-    "Việc ba"
+    "Tim, giấc ngủ: bớt việc, nghỉ điều độ",
+    "Khép lại việc dở và lần khám còn trì hoãn",
+    "Cho phép mình buông một điều đã xong"
    ],
    "hoi": [
-    "Câu năm nay một",
-    "Câu năm nay hai"
+    "Ngủ không yên vì chuyện cũ",
+    "Có việc hoặc lần khám cứ trì hoãn mãi",
+    "Thấy cạn sức sau nhiều năm cố gắng"
    ]
   }
  },
  "danhGia": {
-  "khong": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-  "it": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. ",
-  "nhieu": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+  "khong": "Bạn chưa đánh dấu điều nào. Có thể cơ thể đang ổn, cũng có thể những con số này không khớp với đời sống của bạn. Hãy tin cơ thể mình hơn con số, và giữ lịch khám định kỳ.",
+  "it": "Bạn có vài điều nên lưu tâm. Chọn một việc nhỏ ở phần gợi ý, làm đều trong bảy ngày rồi xem cơ thể thay đổi ra sao. Điều nào kéo dài hoặc nặng lên thì nên đi khám.",
+  "nhieu": "Cơ thể bạn đang lên tiếng ở nhiều chỗ. Điều này không có nghĩa là bạn mắc bệnh, nhưng là lời nhắc nên sắp xếp một lần khám sức khỏe và nghỉ ngơi nhiều hơn. Mang theo danh sách bạn vừa đánh dấu để bác sĩ dễ hỏi.",
+  "dauHieuKham": "Bạn có đánh dấu một dấu hiệu cần khám. Xin ưu tiên việc này trước mọi gợi ý khác. Dấu hiệu nào ghi gọi 115 thì gọi ngay.",
+  "trungVung": "Tiên thiên và hậu thiên của bạn cùng về một vùng. Chỉ cần chăm một nơi, và chăm cho đều.",
+  "noiBat": {
+   "Mộc": "Phần lớn điều bạn đánh dấu nằm ở vùng gan mật, gân cơ, mắt, cổ vai gáy. Hãy bắt đầu chăm từ đây.",
+   "Hỏa": "Phần lớn điều bạn đánh dấu nằm ở vùng tim mạch, giấc ngủ. Hãy bắt đầu chăm từ đây.",
+   "Thổ": "Phần lớn điều bạn đánh dấu nằm ở vùng dạ dày, tiêu hóa. Hãy bắt đầu chăm từ đây.",
+   "Kim": "Phần lớn điều bạn đánh dấu nằm ở vùng phổi, mũi họng, da, đại tràng. Hãy bắt đầu chăm từ đây.",
+   "Thủy": "Phần lớn điều bạn đánh dấu nằm ở vùng thận, tiết niệu, xương khớp, lưng gối. Hãy bắt đầu chăm từ đây."
+  }
  },
  "goiY": {
   "Mộc": {
    "anUong": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Thêm rau xanh đậm vào mỗi bữa",
+     "Dùng vị chua nhẹ như chanh, quất trong nước chấm",
+     "Bớt rượu bia, đồ chiên rán",
+     "Ăn tối sớm và nhẹ bụng"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Đang đau dạ dày thì bớt vị chua. Có bệnh gan mật hoặc đang uống thuốc thì hỏi bác sĩ trước khi dùng trà, lá thuốc."
    },
    "baiTap": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Xoay vai, nghiêng cổ thật chậm, sáng và chiều",
+     "Vẫy tay nhẹ, bắt đầu chừng 100 cái rồi tăng dần",
+     "Đi bộ thong thả 20 đến 30 phút",
+     "Giãn hai bên sườn: đưa một tay lên cao, nghiêng nhẹ"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Đau vai, chóng mặt, đau lan xuống tay hoặc mới chấn thương thì dừng lại và đi khám trước."
    },
    "hitTho": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Ngồi thẳng, thả lỏng hàm và vai",
+     "Để ý hơi thở vào ra tự nhiên, không cần sửa",
+     "Mỗi lần thở ra, thả mềm thêm một chỗ đang căng"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Không gắng, không nín thở. Thấy chóng mặt thì trở lại thở bình thường."
    },
    "tamTri": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Khi bực, gọi tên nó: “Tôi đang giận”",
+     "Đi vài vòng rồi hãy nói",
+     "Viết ra điều khó nói trước khi nói với người ấy"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Cơn giận làm bạn sợ mình gây tổn thương cho ai, hoặc bạn đang bị bạo hành, thì tìm người giúp ngay."
    },
    "loiSong": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Mỗi giờ nhìn màn hình, đứng dậy vài phút",
+     "Cố gắng ngủ trước 23 giờ",
+     "Dành một buổi trong tuần ra chỗ có cây xanh"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Làm ca đêm thì giữ giờ ngủ cố định trong ngày, không cần ép theo giờ trên."
    }
   },
   "Hỏa": {
    "anUong": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Ăn nhạt lại, bớt nước chấm và đồ muối",
+     "Thêm rau, đậu, cá và trái cây tươi",
+     "Hạt sen nấu chè ít đường hoặc nấu cháo",
+     "Sau giờ trưa bớt trà đặc, cà phê"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Đang uống thuốc tim mạch, huyết áp hoặc chống đông thì hỏi bác sĩ trước khi đổi cách ăn nhiều hay dùng tâm sen. Có thai không tự dùng tâm sen."
    },
    "baiTap": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Đi bộ đều, mức vẫn nói chuyện được",
+     "Giãn cơ nhẹ buổi tối",
+     "Yoga phục hồi: nằm gác chân lên ghế vài phút",
+     "Tập nhiều ngày ngắn hơn là một ngày thật nặng"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Có bệnh tim, huyết áp chưa ổn hoặc hay đau ngực khi gắng sức thì hỏi bác sĩ trước khi tập."
    },
    "hitTho": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Đặt một tay lên ngực, một tay lên bụng",
+     "Để ý hơi thở đến rồi đi, không đếm",
+     "Thở ra êm, có thể ngân khẽ tiếng “ưm” nếu thấy dễ chịu"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Không nín thở. Đau ngực hoặc khó thở thì dừng lại và gọi 115."
    },
    "tamTri": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Mỗi ngày có vài phút không làm gì",
+     "Trước khi ngủ, ghi ba điều biết ơn",
+     "Bớt tin tức và tranh luận vào buổi tối"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Lo âu, buồn bã hoặc mất ngủ kéo dài quá hai tuần thì nên gặp bác sĩ hoặc chuyên gia tâm lý."
    },
    "loiSong": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Ngủ và dậy vào giờ gần giống nhau",
+     "Để điện thoại ngoài phòng ngủ",
+     "Đo huyết áp định kỳ và ghi lại",
+     "Bỏ thuốc lá, bớt rượu bia"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Không tự ý ngưng thuốc đang uống, kể cả khi thấy khỏe hơn."
    }
   },
   "Thổ": {
    "anUong": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Ăn đúng bữa, nhai kỹ, dừng khi vừa no",
+     "Chọn món ấm, dễ tiêu: cháo, canh, khoai, bí đỏ, củ mài",
+     "Bớt đồ ngọt, nước ngọt, đồ chế biến sẵn",
+     "Không nằm ngay sau khi ăn"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Có đái tháo đường thì tính cả khoai, bí và mật ong vào phần tinh bột, đường; hỏi bác sĩ về khẩu phần."
    },
    "baiTap": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Đi bộ nhẹ mười phút sau bữa ăn",
+     "Xoa bụng theo chiều kim đồng hồ, tay ấm và nhẹ",
+     "Đứng lên ngồi xuống ghế vài lần để cơ chân khỏe",
+     "Vặn mình nhẹ khi ngồi"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Không xoa bụng khi có thai, đang đau bụng không rõ nguyên nhân, hoặc mới mổ bụng."
    },
    "hitTho": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Ngồi yên một phút trước bữa ăn",
+     "Để ý bụng phồng lên, xẹp xuống theo hơi thở",
+     "Đầu còn nghĩ ngợi cũng không sao, nhẹ nhàng quay về với hơi thở"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Nên tập khi bụng không quá no. Không ép bụng, không nín thở."
    },
    "tamTri": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Viết nỗi lo ra giấy, chia hai cột: làm được và chưa làm được",
+     "Chọn một việc làm được, làm ngay hôm nay",
+     "Hẹn giờ lo: hết giờ thì để lại cho ngày mai"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Lo nghĩ khiến bạn ăn ngủ kém nhiều tuần thì nên tìm người có chuyên môn."
    },
    "loiSong": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Giữ bữa ăn không điện thoại",
+     "Ăn tối trước khi ngủ khoảng ba tiếng",
+     "Kiểm tra đường huyết khi đi khám định kỳ"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Đau dạ dày kéo dài thì nên đi khám, không tự mua thuốc giảm đau uống lâu ngày."
    }
   },
   "Kim": {
    "anUong": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Uống đủ nước, ưu tiên nước ấm",
+     "Thêm rau, trái cây và ngũ cốc nguyên hạt",
+     "Gừng, hành, tía tô nêm vừa đủ trong món ăn",
+     "Lê, củ cải trắng, nấm tuyết khi trời hanh"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Đang uống thuốc chống đông hoặc có sỏi mật thì hỏi bác sĩ trước khi dùng nhiều gừng. Có bệnh thận hoặc suy tim thì uống nước theo lời bác sĩ."
    },
    "baiTap": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Mở ngực: đan tay sau lưng, vai kéo nhẹ ra sau",
+     "Đi bộ nơi thoáng, ít khói bụi",
+     "Vươn hai tay lên cao mỗi khi ngồi lâu",
+     "Tập đều để ruột cũng được vận động"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Có hen hoặc bệnh phổi thì mang theo thuốc và hỏi bác sĩ mức tập phù hợp."
    },
    "hitTho": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Ngồi hoặc nằm thoải mái, chỉ để ý hơi thở",
+     "Nhận ra hơi vào mát, hơi ra ấm nơi mũi",
+     "Để hơi thở ra dài tự nhiên, không kéo"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Nghẹt mũi, lên cơn hen hoặc khó thở thì không tập; làm theo chỉ dẫn của bác sĩ."
    },
    "tamTri": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Gọi tên điều mình đang tiếc",
+     "Viết một lá thư không gửi",
+     "Kể với một người mình tin"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Buồn kéo dài quá hai tuần, hoặc có ý nghĩ không muốn sống, xin tìm người giúp ngay: gọi người thân, đến bệnh viện hoặc gọi 115."
    },
    "loiSong": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Mở cửa cho phòng thoáng mỗi sáng",
+     "Tránh khói thuốc, đeo khẩu trang nơi nhiều bụi",
+     "Tập đi tiêu vào một giờ cố định",
+     "Giữ ấm cổ, ngực khi trở trời"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Từ 50 tuổi nên hỏi bác sĩ về khám sàng lọc đại trực tràng; nhà có người từng mắc thì hỏi sớm hơn."
    }
   },
   "Thủy": {
    "anUong": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Uống nước đều trong ngày, bớt dần về tối",
+     "Ăn nhạt; “vị mặn dưỡng thận” không có nghĩa là ăn nhiều muối",
+     "Đậu đen, mè đen, rau xanh trong bữa ăn",
+     "Đủ đạm và canxi: cá, trứng, đậu hũ, sữa"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Có bệnh thận, suy tim hoặc cao huyết áp thì lượng nước, muối, đạm và đậu phải theo lời bác sĩ."
    },
    "baiTap": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Đứng lên ngồi xuống ghế chậm rãi để khỏe chân",
+     "Nằm ngửa, co gối, nâng nhẹ hông",
+     "Đi bộ đều, mang giày êm",
+     "Tập đứng thăng bằng cạnh ghế tựa"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Đau lưng lan xuống chân, tê yếu chân, loãng xương hoặc mới ngã thì khám trước khi tập."
    },
    "hitTho": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Nằm ngửa, gối kê dưới khoeo chân",
+     "Để ý lưng chạm sàn theo từng hơi thở",
+     "Cho phép mình không làm gì trong vài phút"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Không nín thở, không gồng bụng. Khó thở khi nằm thì ngồi dậy và đi khám."
    },
    "tamTri": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Hỏi mình: nỗi sợ này là chuyện hôm nay hay chuyện tưởng tượng?",
+     "Viết ra ba điều đang giữ mình an toàn",
+     "Làm từng việc nhỏ cho chắc chân"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Lo sợ dồn dập, tim đập mạnh, nghẹt thở nhiều lần thì nên đi khám."
    },
    "loiSong": {
     "lam": [
-     "Việc làm một",
-     "Việc làm hai",
-     "Việc làm ba"
+     "Ngủ đủ, đa số người lớn cần khoảng bảy tiếng trở lên",
+     "Không nhịn tiểu",
+     "Giữ ấm thắt lưng và bàn chân",
+     "Ngâm chân nước ấm vừa phải buổi tối"
     ],
-    "luuY": "Đây là câu thử để xem bố cục, chưa phải nội dung thật. "
+    "luuY": "Có đái tháo đường, tê chân hoặc vết thương ở chân thì không ngâm nước nóng. Không tự uống thuốc giảm đau dài ngày."
    }
   }
- }
+ },
+ "moiGap": "Trên đây là những gợi ý cơ bản, ai cũng có thể bắt đầu. Muốn đi sâu hơn, theo đúng thể trạng của mình, mời bạn gặp trực tiếp Thầy Nhơn: 0915.472.315."
 }
