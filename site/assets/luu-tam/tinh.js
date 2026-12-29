@@ -14,17 +14,17 @@ function taoMayTinh(Q) {
       duongDoi: congSo(`${d}${m}${y}`),
       linhHon: tong(x => x.na), nhanCach: tong(x => !x.na), dinhMenh: tong(() => true)
     };
-    const chiSo = Q.diem.map(k => { const so = rut(tho[k.ma]); return { ...k, tho: tho[k.ma], so, hanh: Q.soRaHanh[so] }; });
-    const diem = Object.fromEntries(Object.keys(Q.hanh).map(h => [h, 0]));
-    const thuTu = [];
-    for (const k of chiSo) if (k.hanh) { diem[k.hanh] += k.diem; if (!thuTu.includes(k.hanh)) thuTu.push(k.hanh); }
-    const vung = [...thuTu].sort((a, b) => diem[b] - diem[a]).slice(0, 2); // sort ổn định: bằng điểm giữ thứ tự xuất hiện
+    const chiSo = Q.chiSo.map(k => { const so = rut(tho[k.ma]); return { ...k, tho: tho[k.ma], so, hanh: Q.soRaHanh[so] }; });
+    const lay = ma => chiSo.find(k => k.ma === ma).so, tongBon = chiSo.reduce((t, k) => t + k.so, 0);
+    const soTang = { tienThien: lay('duongDoi'), hauThien: lay('dinhMenh'), baiHoc: rut(tongBon) };
+    const tang = Q.tang.map(t => ({ ...t, so: soTang[t.ma], hanh: Q.soRaHanh[soTang[t.ma]] }));
+    const vung = [...new Set(tang.map(t => t.hanh))]; // tầng trùng hành thì gộp, đọc một lần
     const tuoi = nay.y - y - (nay.m < m || (nay.m === m && nay.d < d) ? 1 : 0);
     const gd = Q.giaiDoan[gioi];
     let i = gd.findIndex((g, j) => tuoi >= g[0] && (!gd[j + 1] || tuoi < gd[j + 1][0]));
     const soNam = rut(congSo(`${d}${m}${nay.y}`), []);
     return {
-      chu, chiSo, diem, vung, tuoi,
+      chu, chiSo, tongBon, tang, vung, tuoi,
       mocQua: gd.slice(0, i + 1).map(g => ({ tuoi: g[0], nam: y + g[0] })),
       moc: gd[i], mocToi: gd[i + 1] && { tuoi: gd[i + 1][0], nam: y + gd[i + 1][0], y: gd[i + 1][2] },
       nam: { y: nay.y, so: soNam, hanh: Q.soRaHanh[soNam] },

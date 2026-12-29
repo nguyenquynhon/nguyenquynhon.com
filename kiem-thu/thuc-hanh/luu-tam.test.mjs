@@ -9,12 +9,12 @@ import { xuLy } from '../../worker/thuc-hanh.js';
 const ma = ['quy-tac', 'tinh'].map(x => fs.readFileSync(new URL(`../../site/assets/luu-tam/${x}.js`, import.meta.url), 'utf8')).join('\n');
 const { tinh } = vm.runInNewContext(ma + '\ntaoMayTinh(QUY_TAC)');
 const nay = { d: 29, m: 12, y: 2026 }, an = { ten: 'Nguyễn Văn An', d: 20, m: 8, y: 1980, gioi: 'nam' };
-const ra = (v) => { const k = tinh(v, nay); return [[...k.chiSo.map(x => x.so)], [...k.vung]]; };
+const ra = (v) => { const k = tinh(v, nay); return [[...k.chiSo.map(x => x.so)], k.tang.map(x => x.hanh).join(), k.tongBon, k.tang[2].so, k.vung.length]; };
 
 test('ba mẫu thử hư cấu của bản thảo', () => {
-  assert.deepEqual(ra(an), [[1, 8, 4, 3], ['Mộc', 'Thủy']]);
-  assert.deepEqual(ra({ ...an, phapDanh: 'Minh Tâm' }), [[1, 9, 9, 9], ['Hỏa', 'Mộc']]);
-  assert.deepEqual(ra({ ten: 'LE THI BINH', d: 3, m: 2, y: 1990, gioi: 'nu' }), [[6, 5, 1, 6], ['Thổ', 'Hỏa']]);
+  assert.deepEqual(ra(an), [[1, 8, 4, 3], 'Mộc,Kim,Kim', 16, 7, 2]);
+  assert.deepEqual(ra({ ...an, phapDanh: 'Minh Tâm' }), [[1, 9, 9, 9], 'Mộc,Hỏa,Mộc', 28, 1, 2]);
+  assert.deepEqual(ra({ ten: 'LE THI BINH', d: 3, m: 2, y: 1990, gioi: 'nu' }), [[6, 5, 1, 6], 'Thổ,Thổ,Hỏa', 18, 9, 2]);
   assert.equal(tinh(an, nay).tuoi, 46);
 });
 

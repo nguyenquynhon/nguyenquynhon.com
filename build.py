@@ -10910,7 +10910,7 @@ chin_dong_tac = f"""
 
 
 
-# ---- Sức khỏe lưu tâm /suc-khoe-tu-than/suc-khoe-luu-tam/ (Thầy giao 29/12/2026): nhập tên, pháp danh, ngày sinh, giới tính → hai vùng nên lưu tâm.
+# ---- Sức khỏe lưu tâm /suc-khoe-tu-than/suc-khoe-luu-tam/ (Thầy giao 29/12/2026): nhập tên, pháp danh, ngày sinh, giới tính → ba tầng: tiên thiên (Đường đời), hậu thiên (Sứ mệnh), bài học sức khỏe (tổng bốn chỉ số).
 # Quy tắc: site/assets/luu-tam/quy-tac.js; phép tính: tinh.js; giao diện: trang.js; máy chủ nhớ bảng: worker/luu-tam.js. CSS .lt cuối style.css.
 # LT_MO = False: trang có địa chỉ nhưng noindex, không có lối vào. Chỉ đổi thành True khi Thầy đã duyệt nội dung.
 LT_MO = False
@@ -10923,8 +10923,6 @@ if not LT_MO:
     CHO_HOAN_THIEN.add(LT_TEN)
     KHONG_CHI_MUC.add(LT_TEN)
 _lt_loi = LT_LOI or ('' if LT_MO else '<p class="cho">Chỗ dành cho lời Thầy Nhơn gửi người xem (chờ Thầy viết).</p>')
-# Vùng yếu tiên thiên, hậu thiên và tổng nghiệp (Thầy giao 29/12/2026): chờ Thầy xác nhận cách tính, chỉ bản ẩn hiện khung chờ.
-_lt_cho = '' if LT_MO else '<section class="ntc-muc"><div class="khung lt-hep"><h2>Tiên thiên, hậu thiên và bài học sức khỏe</h2><p class="cho">Chỗ dành cho vùng yếu tiên thiên, vùng yếu hậu thiên và tổng nghiệp từ bốn chỉ số (chờ Thầy xác nhận cách tính).</p></div></section>'
 luu_tam = f"""
 <div class="ntc lt" data-luu-tam>
 <section class="lt-dau khung" aria-labelledby="lt-h1"><div>
@@ -10948,14 +10946,14 @@ luu_tam = f"""
 <section class="ntc-muc ntc-muc--sang"><div class="khung">
   <h2 id="lt-tieu" tabindex="-1"></h2>
   <ul class="lt-so" id="lt-so" aria-label="Bốn con số của bạn"></ul>
-  <p class="bx-ket">Bốn con số này chỉ về sức khỏe lưu tâm: những vùng nên để ý trước. Đây là lời nhắc để tự quan sát, không phải kết quả khám.</p>
+  <p class="bx-ket">Ngày sinh là tiên thiên, họ tên là hậu thiên. Cộng cả bốn con số thì ra bài học sức khỏe. Đây là lời nhắc để tự quan sát, không phải kết quả khám.</p>
   <div class="lt-vung" id="lt-vung"></div><p class="bx-ket" id="lt-dem" aria-live="polite"></p>
 </div></section>
-<section class="ntc-muc"><div class="khung"><h2>Thân bạn từng nhắc điều gì?</h2><div class="lt-thoi" id="lt-thoi"></div></div></section>
-{_lt_cho}
-<section class="ntc-muc ntc-muc--sang"><div class="khung"><h2 id="lt-sltieu"></h2><ul class="lt-sl" id="lt-sl"></ul>
+<section class="ntc-muc"><div class="khung lt-hep"><h2>Bài học sức khỏe của bạn</h2><div class="lt-bh" id="lt-bh"></div></div></section>
+<section class="ntc-muc ntc-muc--sang"><div class="khung"><h2>Thân bạn từng nhắc điều gì?</h2><div class="lt-thoi" id="lt-thoi"></div></div></section>
+<section class="ntc-muc"><div class="khung"><h2 id="lt-sltieu"></h2><ul class="lt-sl" id="lt-sl"></ul>
   <p class="cd-luu">Phần này chỉ dựa vào tuổi và giới tính, không dựa vào con số. Có bệnh nền, đang mang thai hay đang uống thuốc thì theo lời bác sĩ điều trị.</p></div></section>
-{f'<section class="ntc-muc"><div class="khung lt-hep"><h2>Lời Thầy Nhơn</h2>{_lt_loi}</div></section>' if _lt_loi else ''}
+{f'<section class="ntc-muc ntc-muc--sang"><div class="khung lt-hep"><h2>Lời Thầy Nhơn</h2>{_lt_loi}</div></section>' if _lt_loi else ''}
 <section class="ntc-muc" id="lt-luu" hidden><div class="khung lt-hep">
   <div id="lt-chua"><h2>Lưu lại, lần sau khỏi nhập</h2>
     <p class="bx-ket">Web lưu họ tên, pháp danh, ngày sinh, giới tính và số điện thoại vào tài khoản của bạn. Lần sau mở trang là thấy bảng ngay. Bạn xóa được bất cứ lúc nào.</p>
@@ -10970,7 +10968,7 @@ luu_tam = f"""
   <div class="cd-luu" id="lt-mahop" hidden>Xin chụp màn hình giữ lại mã khôi phục, dùng khi quên mật khẩu: <b class="lt-ma" id="lt-ma"></b></div>
 </div></section>
 <section class="ntc-muc ntc-muc--sang"><div class="khung lt-hep">
-  {mo_them('Xem từng bước giải mã', '<div class="lt-chu" id="lt-chu"></div><p>Ô vàng là nguyên âm. Linh hồn cộng nguyên âm, Nhân cách cộng phụ âm, Định mệnh cộng tất cả. Đường đời cộng các chữ số của ngày sinh. Có pháp danh thì cộng chung với tên khai sinh.</p><table class="lt-bang"><thead><tr><th>Chỉ số</th><th>Tổng</th><th>Số</th><th>Hành</th><th>Điểm</th></tr></thead><tbody id="lt-bang"></tbody></table><p>Bằng điểm thì chọn hành của chỉ số đứng trước trong bảng.</p>')}
+  {mo_them('Xem từng bước giải mã', '<div class="lt-chu" id="lt-chu"></div><p>Ô vàng là nguyên âm. Linh hồn cộng nguyên âm, Nhân cách cộng phụ âm, Sứ mệnh cộng tất cả. Đường đời cộng các chữ số của ngày sinh. Có pháp danh thì cộng chung với tên khai sinh.</p><table class="lt-bang"><thead><tr><th>Chỉ số</th><th>Tổng</th><th>Số</th><th>Hành</th></tr></thead><tbody id="lt-bang"></tbody></table><p>Tiên thiên lấy từ Đường đời, hậu thiên lấy từ Sứ mệnh. Bài học sức khỏe là tổng bốn con số, rút gọn lại.</p>')}
   <h2 class="lt-ve">Bản đồ gợi hướng, bạn là người bước đi</h2>
   <p class="bx-ket">Ngồi yên một chút, để ý hơi thở và nơi trong thân đang cần được chăm. Đó là bước đầu quay về bên trong.</p>
   <p class="ntc-nut"><a class="nut" href="st-hoi-tho.html">Quan sát hơi thở</a><a class="nut vien" href="dat-lich.html">Đặt lịch với Thầy Nhơn</a><button type="button" class="nut vien" id="lt-lai">Giải mã cho người khác</button></p>

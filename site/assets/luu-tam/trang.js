@@ -6,18 +6,16 @@
   const $ = (i) => document.getElementById('lt-' + i), Q = QUY_TAC, { tinh, chuan } = taoMayTinh(Q);
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const TEN = ['Hỏa', 'Thổ', 'Kim', 'Thủy', 'Mộc']; // vòng tương sinh, từ đỉnh theo chiều kim đồng hồ
-  const NGUON = { duongDoi: 'từ ngày sinh', linhHon: 'từ nguyên âm trong tên', nhanCach: 'từ phụ âm trong tên', dinhMenh: 'từ cả họ và tên' };
   const diu = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
-  /* ---------- Bông sen: cánh dài theo điểm. Một tông hồng sen, không dùng năm màu (Thầy chốt 04/12/2026) ---------- */
-  const veSen = (diem) => {
-    const max = diem ? Math.max(...Object.values(diem)) : 1;
+  /* ---------- Bông sen: cánh nở là hành của ba tầng. Một tông hồng sen, không dùng năm màu (Thầy chốt 04/12/2026) ---------- */
+  const veSen = (tang) => {
     $('sen').innerHTML = TEN.map((h, i) => {
-      const p = diem ? diem[h] : 1, s = diem ? (p ? 0.62 + 0.38 * p / max : 0.42) : 0.86;
-      return `<g transform="translate(250 252) rotate(${i * 72})"><g class="lt-canh" style="transform:scale(${s});opacity:${diem && !p ? 0.3 : 1}"><path d="M0-16C-74-62-60-160-14-176Q0-182 14-176C60-160 74-62 0-16Z" fill="#E393A1"/><path d="M0-16C74-62 60-160 14-176Q7-179 0-179Q16-100 0-16Z" fill="#A85567" opacity=".6"/></g></g>`;
+      const co = tang && tang.some((t) => t.hanh === h), s = tang ? (co ? 0.82 : 0.42) : 0.86;
+      return `<g transform="translate(250 252) rotate(${i * 72})"><g class="lt-canh" style="transform:scale(${s});opacity:${tang && !co ? 0.3 : 1}"><path d="M0-16C-74-62-60-160-14-176Q0-182 14-176C60-160 74-62 0-16Z" fill="#E393A1"/><path d="M0-16C74-62 60-160 14-176Q7-179 0-179Q16-100 0-16Z" fill="#A85567" opacity=".6"/></g></g>`;
     }).join('') + '<circle cx="250" cy="252" r="27" fill="#E3C47F"/>' + [[0, 0], [0, -14], [13, -4], [8, 11], [-8, 11], [-13, -4]].map(([x, y]) => `<circle cx="${250 + x}" cy="${252 + y}" r="3" fill="#7A5B1C"/>`).join('')
-      + TEN.map((h, i) => { const a = (i * 72 - 90) * Math.PI / 180, x = 250 + 206 * Math.cos(a), y = 252 + 206 * Math.sin(a) + (i ? 2 : -8);
-        return `<text x="${x}" y="${y}">${h}</text><text class="lt-nho" x="${x}" y="${y + 23}">${diem ? diem[h] + ' điểm' : Q.hanh[h].tang.split(',')[0]}</text>`; }).join('');
+      + TEN.map((h, i) => { const a = (i * 72 - 90) * Math.PI / 180, x = 250 + 206 * Math.cos(a), d = tang ? tang.filter((t) => t.hanh === h).map((t) => t.ten) : [Q.hanh[h].tang.split(',')[0]], y = 252 + 206 * Math.sin(a) + (i ? 2 : -8 - 8 * Math.max(0, d.length - 1));
+        return `<text x="${x}" y="${y}">${h}</text>${d.map((c, n) => `<text class="lt-nho" x="${x}" y="${y + 23 + n * 20}">${c}</text>`).join('')}`; }).join('');
   };
   veSen();
 
@@ -37,22 +35,25 @@
   const dem = () => { const n = $('vung').querySelectorAll('input:checked').length; $('dem').textContent = n ? `Bạn đánh dấu ${n} điều. Nếu kéo dài trên hai tuần, hãy mang danh sách này đi khám.` : ''; };
   const hien = (v, cuon = true) => {
     const k = tinh(v, homNay()); cuoi = v;
-    veSen(k.diem); $('kq').hidden = false;
+    veSen(k.tang); $('kq').hidden = false;
     $('tieu').textContent = `Bản đồ sức khỏe của ${v.ten}`;
-    $('so').innerHTML = k.chiSo.map((x) => `<li><b>${x.so || '–'}</b><strong>${x.ten}</strong><span>${NGUON[x.ma]}</span></li>`).join('');
-    $('vung').innerHTML = k.vung.map((h, i) => { const o = Q.hanh[h]; return `<article class="lt-v"><p class="lt-v__nhan">${i ? 'Vùng thứ hai' : 'Vùng nên lưu tâm trước'} · hành ${h}</p><h3>${o.vung}</h3>
+    $('so').innerHTML = k.chiSo.map((x) => `<li><b>${x.so || '–'}</b><strong>${x.ten}</strong><span>${x.nguon}</span></li>`).join('');
+    $('vung').innerHTML = k.vung.map((h) => { const o = Q.hanh[h], t = k.tang.filter((x) => x.hanh === h); return `<article class="lt-v"><p class="lt-v__nhan">${t.map((x) => x.ten).join(' · ')} · hành ${h}</p><h3>${o.vung}</h3>
+      ${t.map((x) => `<p>${x.y}${x.hoi ? ` <b>${x.hoi}</b>` : ''}</p>`).join('')}
       <p>Tạng phủ: ${o.tang}. Phần cơ thể: ${o.phan}. Cảm xúc đi cùng: ${o.camXuc}.</p>
       <h4>Gần đây bạn có gặp không?</h4>${o.hoi.map((q) => `<label class="lt-tich"><input type="checkbox"><span>${q}</span></label>`).join('')}
       <h4>Nên đi khám khi có</h4><ul>${o.kham.map((x) => `<li>${x}</li>`).join('')}</ul></article>`; }).join('');
+    const bh = k.tang[2], obh = Q.hanh[bh.hanh];
+    $('bh').innerHTML = `<b class="lt-bh__so">${bh.so}</b><p class="lt-bh__ten">${obh.baiHoc}</p><p>Hành ${bh.hanh}, ứng với ${obh.tang}. Cảm xúc đi cùng: ${obh.camXuc}.</p><p>Ngồi yên một chút và tự hỏi:</p><p class="lt-moi">${obh.tuHoi}</p>`;
     dem();
     const moc = k.mocQua.filter((x) => x.tuoi >= 18).map((x) => `${x.tuoi} tuổi (${x.nam})`).join(', ');
-    $('thoi').innerHTML = `<div><h3>Quá khứ</h3><p>Bạn từng có đợt nào kéo dài về ${k.vung.map((h) => Q.hanh[h].quaKhu).join('; ')} không? Vào năm nào?</p>${moc ? `<p>Thử nhớ lại quanh các mốc ${moc}.</p>` : ''}</div>
+    $('thoi').innerHTML = `<div><h3>Quá khứ</h3><p>Bạn từng có đợt nào kéo dài về ${k.vung.slice(0, 2).map((h) => Q.hanh[h].quaKhu).join('; ')} không? Vào năm nào?</p>${moc ? `<p>Thử nhớ lại quanh các mốc ${moc}.</p>` : ''}</div>
       <div><h3>Hiện tại, ${k.tuoi} tuổi</h3><p>Theo Tố Vấn, giai đoạn này ${k.moc[1]}. Nên để ý: ${k.moc[2]}.</p><p>Trong bảy ngày, mỗi tối ghi lại những điều đã đánh dấu ở trên.</p></div>
       <div><h3>Sắp tới</h3><p>${k.mocToi ? `Mốc kế tiếp là ${k.mocToi.tuoi} tuổi, năm ${k.mocToi.nam}. Nên chuẩn bị: ${k.mocToi.y}.` : 'Bạn đã qua các mốc trong bảng. Giữ nếp sinh hoạt đều và khám định kỳ là quý nhất.'}</p><p>Năm ${k.nam.y} là năm số ${k.nam.so}, hành ${k.nam.hanh}: ${Q.hanh[k.nam.hanh].nam}.</p></div>`;
     $('sltieu').textContent = `Ở tuổi ${k.tuoi}, nên hỏi bác\u00a0sĩ về các mục sàng lọc`;
     $('sl').innerHTML = ['Đo huyết áp', ...k.sangLoc].map((x) => `<li>${x}</li>`).join('');
     $('chu').innerHTML = k.chu.map((x) => `<span class="${x.na ? 'lt-na' : ''}">${x.c}<small>${x.so}</small></span>`).join('');
-    $('bang').innerHTML = k.chiSo.map((x) => `<tr><td>${x.ten}</td><td>${x.tho}</td><td>${x.so}</td><td>${x.hanh || 'không có'}</td><td>${x.hanh ? x.diem : 0}</td></tr>`).join('');
+    $('bang').innerHTML = k.chiSo.map((x) => `<tr><td>${x.ten}</td><td>${x.tho}</td><td>${x.so}</td><td>${x.hanh || 'không có'}</td></tr>`).join('') + `<tr><td>Bài học</td><td>${k.chiSo.map((x) => x.so).join(' + ')} = ${k.tongBon}</td><td>${bh.so}</td><td>${bh.hanh}</td></tr>`;
     veLuu();
     if (cuon) { $('tieu').focus({ preventScroll: true }); $('kq').scrollIntoView({ behavior: diu }); }
   };
