@@ -5661,7 +5661,10 @@ body.ivory main .the-tab__nut b small{color:#7A5410}
 .lt [hidden]{display:none!important}
 .lt-dau{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center;padding-block:128px 44px;max-width:1060px}
 .lt-dau>*{min-width:0}.lt h1{margin:4px 0 12px;font:600 clamp(33px,4.4vw,50px)/1.2 var(--serif);color:#F8E7BD}
-.lt .ntc-tr__loai{margin:0}.lt-dan{margin:0 0 20px}
+.lt .ntc-tr__loai{margin:0}.lt-dan{margin:0 0 20px}.lt .lt-ve{margin-top:44px}.lt h2+.cho{margin-top:18px}
+.lt-moi{margin:0 0 10px;font:italic 500 clamp(21px,2.3vw,26px)/1.4 var(--serif);color:var(--vg)}
+.lt-so{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;margin:22px 0;padding:0;text-align:center}.lt-so li{display:grid;align-content:start;gap:2px}
+.lt-so b{font:600 clamp(44px,5vw,60px)/1.1 var(--serif);color:var(--vg)}.lt-so strong{font-weight:600}.lt-so span{font-size:16px;color:var(--phu)}
 .lt input:not([type=radio],[type=checkbox]){width:100%;height:52px;padding:0 14px;border:1px solid rgba(227,196,127,.5);border-radius:10px;background:#0B241B;color:var(--ngc);font:400 17.5px var(--sans)}
 .lt input::placeholder{color:#A9B8A9}.lt legend{padding:0}
 .lt-ngay{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px}
@@ -5684,5 +5687,5 @@ body.ivory main .the-tab__nut b small{color:#7A5410}
 .lt-chu{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}.lt-chu span{width:35px;padding:4px 0;border-radius:6px;text-align:center;line-height:1.25;background:#0B241B}.lt-chu .lt-na{background:#7A5B1C}.lt-chu small{display:block;font-size:15px}
 .lt-bang{width:100%;margin-top:14px;border-collapse:collapse;font-size:16.5px}.lt-bang :is(th,td){padding:9px 6px 9px 0;text-align:left;border-bottom:1px solid rgba(227,196,127,.25)}
 .lt .ntc-nut{flex-wrap:wrap}
-@media(max-width:760px){.lt-dau{grid-template-columns:minmax(0,1fr);padding-top:128px}#lt-sen{max-width:330px}}
+@media(max-width:760px){.lt-so{grid-template-columns:1fr 1fr;gap:20px 14px}.lt-dau{grid-template-columns:minmax(0,1fr);padding-top:128px}#lt-sen{max-width:330px}}
 @media(prefers-reduced-motion:reduce){.lt-canh{transition:none}}

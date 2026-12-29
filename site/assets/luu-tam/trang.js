@@ -6,6 +6,7 @@
   const $ = (i) => document.getElementById('lt-' + i), Q = QUY_TAC, { tinh, chuan } = taoMayTinh(Q);
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const TEN = ['Hỏa', 'Thổ', 'Kim', 'Thủy', 'Mộc']; // vòng tương sinh, từ đỉnh theo chiều kim đồng hồ
+  const NGUON = { duongDoi: 'từ ngày sinh', linhHon: 'từ nguyên âm trong tên', nhanCach: 'từ phụ âm trong tên', dinhMenh: 'từ cả họ và tên' };
   const diu = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
   /* ---------- Bông sen: cánh dài theo điểm. Một tông hồng sen, không dùng năm màu (Thầy chốt 04/12/2026) ---------- */
@@ -37,8 +38,9 @@
   const hien = (v, cuon = true) => {
     const k = tinh(v, homNay()); cuoi = v;
     veSen(k.diem); $('kq').hidden = false;
-    $('tieu').textContent = `${k.vung.length < 2 ? 'Vùng' : 'Hai vùng'} ${v.ten} nên lưu tâm`;
-    $('vung').innerHTML = k.vung.map((h, i) => { const o = Q.hanh[h]; return `<article class="lt-v"><p class="lt-v__nhan">${i ? 'Vùng thứ hai' : 'Vùng chính'} · hành ${h}</p><h3>${o.vung}</h3>
+    $('tieu').textContent = `Bản đồ sức khỏe của ${v.ten}`;
+    $('so').innerHTML = k.chiSo.map((x) => `<li><b>${x.so || '–'}</b><strong>${x.ten}</strong><span>${NGUON[x.ma]}</span></li>`).join('');
+    $('vung').innerHTML = k.vung.map((h, i) => { const o = Q.hanh[h]; return `<article class="lt-v"><p class="lt-v__nhan">${i ? 'Vùng thứ hai' : 'Vùng nên lưu tâm trước'} · hành ${h}</p><h3>${o.vung}</h3>
       <p>Tạng phủ: ${o.tang}. Phần cơ thể: ${o.phan}. Cảm xúc đi cùng: ${o.camXuc}.</p>
       <h4>Gần đây bạn có gặp không?</h4>${o.hoi.map((q) => `<label class="lt-tich"><input type="checkbox"><span>${q}</span></label>`).join('')}
       <h4>Nên đi khám khi có</h4><ul>${o.kham.map((x) => `<li>${x}</li>`).join('')}</ul></article>`; }).join('');
@@ -47,7 +49,7 @@
     $('thoi').innerHTML = `<div><h3>Quá khứ</h3><p>Bạn từng có đợt nào kéo dài về ${k.vung.map((h) => Q.hanh[h].quaKhu).join('; ')} không? Vào năm nào?</p>${moc ? `<p>Thử nhớ lại quanh các mốc ${moc}.</p>` : ''}</div>
       <div><h3>Hiện tại, ${k.tuoi} tuổi</h3><p>Theo Tố Vấn, giai đoạn này ${k.moc[1]}. Nên để ý: ${k.moc[2]}.</p><p>Trong bảy ngày, mỗi tối ghi lại những điều đã đánh dấu ở trên.</p></div>
       <div><h3>Sắp tới</h3><p>${k.mocToi ? `Mốc kế tiếp là ${k.mocToi.tuoi} tuổi, năm ${k.mocToi.nam}. Nên chuẩn bị: ${k.mocToi.y}.` : 'Bạn đã qua các mốc trong bảng. Giữ nếp sinh hoạt đều và khám định kỳ là quý nhất.'}</p><p>Năm ${k.nam.y} là năm số ${k.nam.so}, hành ${k.nam.hanh}: ${Q.hanh[k.nam.hanh].nam}.</p></div>`;
-    $('sltieu').textContent = `Ở tuổi ${k.tuoi}, nên hỏi bác sĩ về các mục sàng lọc`;
+    $('sltieu').textContent = `Ở tuổi ${k.tuoi}, nên hỏi bác\u00a0sĩ về các mục sàng lọc`;
     $('sl').innerHTML = ['Đo huyết áp', ...k.sangLoc].map((x) => `<li>${x}</li>`).join('');
     $('chu').innerHTML = k.chu.map((x) => `<span class="${x.na ? 'lt-na' : ''}">${x.c}<small>${x.so}</small></span>`).join('');
     $('bang').innerHTML = k.chiSo.map((x) => `<tr><td>${x.ten}</td><td>${x.tho}</td><td>${x.so}</td><td>${x.hanh || 'không có'}</td><td>${x.hanh ? x.diem : 0}</td></tr>`).join('');

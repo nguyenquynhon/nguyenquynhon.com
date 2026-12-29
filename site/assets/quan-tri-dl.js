@@ -43,7 +43,7 @@
   function taiLT() {
     return fetch('/api/thuc-hanh/qt/luu-tam', { credentials: 'same-origin' }).then(r => (r.ok ? r.json() : { ds: [] })).then(({ ds }) => {
       lt.hidden = !ds.length;
-      lt.replaceChildren(h('details', {}, h('summary', {}, `Muốn được tư vấn, từ trang Sức khỏe lưu tâm (${ds.length})`),
+      lt.replaceChildren(h('details', {}, h('summary', {}, `Muốn được tư vấn, từ trang giải mã sức khỏe (${ds.length})`),
         h('ul', { class: 'qt-dl' }, ds.map(r => h('li', { class: 'qt-dl__don' },
           h('p', { class: 'qt-dl__ten' }, h('b', {}, r.ten), r.phapDanh ? ` · pháp danh ${r.phapDanh}` : ''),
           h('p', {}, `Sinh ${r.d}/${r.m}/${r.y} · ${r.gioi === 'nu' ? 'Nữ' : 'Nam'} · `, h('a', { href: 'tel:' + r.sdt }, r.sdt), ' · ', h('a', { href: 'https://zalo.me/' + r.sdt, target: '_blank', rel: 'noopener' }, 'Nhắn Zalo')),

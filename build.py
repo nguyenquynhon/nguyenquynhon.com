@@ -9659,7 +9659,7 @@ PE_PAGES = [('pe/index.html', 'Chương trình thực hành · Tự đánh giá,
 # CongDong (đăng ký tham gia hoạt động, quản trị), LuotXem (chỉ đếm số). Đặt lịch lưu ở ThucHanh (worker/dat-lich.js).
 # Đổi cách thu dữ liệu ở đâu thì sửa QRT_MUC và QRT_CAP_NHAT ở đây.
 QRT_TEN = 'quyen-rieng-tu.html'
-LT_TEN_TRANG = 'Sức khỏe lưu tâm'  # tên trang tra cứu, đổi ở đây là đổi khắp web (Thầy đang chọn tên, 29/12/2026)
+LT_TEN_TRANG = 'Giải Mã Bản Đồ Sức Khỏe'  # tên tạm, đổi ở đây là đổi khắp web (Thầy muốn có chữ Giải mã, chưa chốt tên, 29/12/2026)
 QRT_CAP_NHAT = '29/12/2026'
 QRT_TOM = [
     ('sach', 'Đọc và tập', 'Không cần cho thông tin'), ('khien', 'Hỏi rất ít', 'Chỉ hỏi điều cần cho việc bạn chọn'),
@@ -9699,7 +9699,7 @@ QRT_MUC = [
         'Khách khác chỉ thấy mỗi ngày còn mấy chỗ, không thấy ai đã đặt. Địa chỉ IP được dùng để giới hạn số lần gửi, chống gửi rác.',
         'Trang <a href="hv-dang-ky.html">Đăng ký học</a> lưu họ tên, số điện thoại, chương trình bạn chọn, lời nhắn và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ lại. Bạn nhắn tôi thì đơn được xóa.',
         'Tin nhắn qua Zalo và email đi theo chính sách của Zalo và Google. Tôi chỉ dùng những gì bạn gửi để trả lời, sắp lịch và chăm sóc, không dùng vào việc khác.']),
-    (f'Khi bạn tra {LT_TEN_TRANG}', [
+    (f'Khi bạn dùng trang {LT_TEN_TRANG}', [
         f'Trang {LT_TEN_TRANG} tính ngay trong trình duyệt của bạn. Khi bạn chưa bấm lưu, họ tên và ngày sinh không gửi về máy chủ. Những điều bạn đánh dấu ở phần câu hỏi không được lưu ở đâu cả.',
         'Nếu bạn đánh dấu đồng ý và bấm lưu, web lưu họ tên, pháp danh, ngày sinh, giới tính và số điện thoại vào tài khoản của bạn, để lần sau mở lại được bảng. Web không lưu kết quả tra cứu.',
         'Trang quản trị chỉ hiện những người đã chọn thêm ô "muốn được liên hệ tư vấn", và chỉ tài khoản Admin của tôi xem được. Bạn xóa được ngay bằng nút "Xóa thông tin đã lưu" trên trang.']),
@@ -10916,19 +10916,22 @@ chin_dong_tac = f"""
 LT_MO = False
 LT_LOI = ''  # lời Thầy Nhơn gửi người xem, chờ Thầy viết; không tự viết thay. Trống thì chỉ bản xem thử hiện khung chờ.
 LT_TEN = 'st-luu-tam.html'
-DUONG[LT_TEN], TEN_DUONG['suc-khoe-tu-than/suc-khoe-luu-tam/'] = 'suc-khoe-tu-than/suc-khoe-luu-tam/', LT_TEN_TRANG
+DUONG[LT_TEN], TEN_DUONG['suc-khoe-tu-than/suc-khoe-luu-tam/'] = 'suc-khoe-tu-than/suc-khoe-luu-tam/', 'Giải mã'  # tên ngắn cho đường dẫn đầu trang
 CHA_RIENG['suc-khoe-tu-than/suc-khoe-luu-tam/'] = 'suc-khoe-tu-than/'
 CN_GIU.add(LT_TEN)
 if not LT_MO:
     CHO_HOAN_THIEN.add(LT_TEN)
     KHONG_CHI_MUC.add(LT_TEN)
 _lt_loi = LT_LOI or ('' if LT_MO else '<p class="cho">Chỗ dành cho lời Thầy Nhơn gửi người xem (chờ Thầy viết).</p>')
+# Vùng yếu tiên thiên, hậu thiên và tổng nghiệp (Thầy giao 29/12/2026): chờ Thầy xác nhận cách tính, chỉ bản ẩn hiện khung chờ.
+_lt_cho = '' if LT_MO else '<section class="ntc-muc"><div class="khung lt-hep"><h2>Tiên thiên, hậu thiên và bài học sức khỏe</h2><p class="cho">Chỗ dành cho vùng yếu tiên thiên, vùng yếu hậu thiên và tổng nghiệp từ bốn chỉ số (chờ Thầy xác nhận cách tính).</p></div></section>'
 luu_tam = f"""
 <div class="ntc lt" data-luu-tam>
 <section class="lt-dau khung" aria-labelledby="lt-h1"><div>
   <p class="ntc-tr__loai">Góc nhìn văn hóa · tâm linh</p>
   <h1 id="lt-h1">{LT_TEN_TRANG}</h1>
-  <p class="lt-dan">Ghi tên và ngày sinh để xem hai vùng sức khỏe nên để ý trước, theo thần số học và ngũ hành.</p>
+  <p class="lt-moi">Tên và ngày sinh đang kể gì về thân tâm bạn?</p>
+  <p class="lt-dan">Ta mang tên mình mỗi ngày mà ít khi hỏi trong đó có gì. Phương Tây đọc cái tên bằng con số, phương Đông đọc con số bằng ngũ hành. Hãy thử giải mã, rồi quay về hỏi lại thân mình.</p>
   <div class="dl-tk" id="lt-chao" hidden></div>
   <form id="lt-f" novalidate>
     <label class="dl-o"><span class="dl-o__nhan">Họ và tên khai sinh</span><input id="lt-ten" autocomplete="name" maxlength="80"></label>
@@ -10936,7 +10939,7 @@ luu_tam = f"""
     <fieldset class="dl-nhom"><legend class="dl-o__nhan">Ngày sinh dương lịch</legend><div class="lt-ngay"><input id="lt-d" inputmode="numeric" maxlength="2" placeholder="Ngày" aria-label="Ngày sinh"><input id="lt-m" inputmode="numeric" maxlength="2" placeholder="Tháng" aria-label="Tháng sinh"><input id="lt-y" inputmode="numeric" maxlength="4" placeholder="Năm" aria-label="Năm sinh"></div></fieldset>
     <fieldset class="dl-nhom"><legend class="dl-o__nhan">Giới tính</legend><div class="lt-gioi"><label><input type="radio" name="gioi" id="lt-nu" value="nu"><span>Nữ</span></label><label><input type="radio" name="gioi" id="lt-nam" value="nam"><span>Nam</span></label></div></fieldset>
     <p class="lt-loi" id="lt-loi" role="alert"></p>
-    <button class="nut lt-xem">Xem sức khỏe lưu tâm</button>
+    <button class="nut lt-xem">Giải mã bản đồ của tôi</button>
     <p class="lt-ghi">Tính ngay trên máy của bạn. Chỉ lưu khi bạn đồng ý ở phần sau.</p>
   </form></div>
   <svg id="lt-sen" viewBox="0 0 500 490" role="img" aria-label="Bông sen năm cánh ứng với năm hành"></svg>
@@ -10944,10 +10947,12 @@ luu_tam = f"""
 <div id="lt-kq" hidden>
 <section class="ntc-muc ntc-muc--sang"><div class="khung">
   <h2 id="lt-tieu" tabindex="-1"></h2>
-  <p class="bx-ket">Lời nhắc để tự quan sát, không phải kết quả khám. Trang không nói bạn đang mắc bệnh gì.</p>
+  <ul class="lt-so" id="lt-so" aria-label="Bốn con số của bạn"></ul>
+  <p class="bx-ket">Bốn con số này chỉ về sức khỏe lưu tâm: những vùng nên để ý trước. Đây là lời nhắc để tự quan sát, không phải kết quả khám.</p>
   <div class="lt-vung" id="lt-vung"></div><p class="bx-ket" id="lt-dem" aria-live="polite"></p>
 </div></section>
-<section class="ntc-muc"><div class="khung"><h2>Nhìn lại, quan sát và chuẩn bị</h2><div class="lt-thoi" id="lt-thoi"></div></div></section>
+<section class="ntc-muc"><div class="khung"><h2>Thân bạn từng nhắc điều gì?</h2><div class="lt-thoi" id="lt-thoi"></div></div></section>
+{_lt_cho}
 <section class="ntc-muc ntc-muc--sang"><div class="khung"><h2 id="lt-sltieu"></h2><ul class="lt-sl" id="lt-sl"></ul>
   <p class="cd-luu">Phần này chỉ dựa vào tuổi và giới tính, không dựa vào con số. Có bệnh nền, đang mang thai hay đang uống thuốc thì theo lời bác sĩ điều trị.</p></div></section>
 {f'<section class="ntc-muc"><div class="khung lt-hep"><h2>Lời Thầy Nhơn</h2>{_lt_loi}</div></section>' if _lt_loi else ''}
@@ -10965,8 +10970,10 @@ luu_tam = f"""
   <div class="cd-luu" id="lt-mahop" hidden>Xin chụp màn hình giữ lại mã khôi phục, dùng khi quên mật khẩu: <b class="lt-ma" id="lt-ma"></b></div>
 </div></section>
 <section class="ntc-muc ntc-muc--sang"><div class="khung lt-hep">
-  {mo_them('Các con số được tính ra sao?', '<div class="lt-chu" id="lt-chu"></div><p>Ô vàng là nguyên âm. Linh hồn cộng nguyên âm, Nhân cách cộng phụ âm, Định mệnh cộng tất cả. Đường đời cộng các chữ số của ngày sinh. Có pháp danh thì cộng chung với tên khai sinh.</p><table class="lt-bang"><thead><tr><th>Chỉ số</th><th>Tổng</th><th>Số</th><th>Hành</th><th>Điểm</th></tr></thead><tbody id="lt-bang"></tbody></table><p>Bằng điểm thì chọn hành của chỉ số đứng trước trong bảng.</p>')}
-  <p class="ntc-nut"><button type="button" class="nut vien" id="lt-lai">Tra người khác</button><a class="nut vien" href="dat-lich.html">Đặt lịch với Thầy Nhơn</a></p>
+  {mo_them('Xem từng bước giải mã', '<div class="lt-chu" id="lt-chu"></div><p>Ô vàng là nguyên âm. Linh hồn cộng nguyên âm, Nhân cách cộng phụ âm, Định mệnh cộng tất cả. Đường đời cộng các chữ số của ngày sinh. Có pháp danh thì cộng chung với tên khai sinh.</p><table class="lt-bang"><thead><tr><th>Chỉ số</th><th>Tổng</th><th>Số</th><th>Hành</th><th>Điểm</th></tr></thead><tbody id="lt-bang"></tbody></table><p>Bằng điểm thì chọn hành của chỉ số đứng trước trong bảng.</p>')}
+  <h2 class="lt-ve">Bản đồ gợi hướng, bạn là người bước đi</h2>
+  <p class="bx-ket">Ngồi yên một chút, để ý hơi thở và nơi trong thân đang cần được chăm. Đó là bước đầu quay về bên trong.</p>
+  <p class="ntc-nut"><a class="nut" href="st-hoi-tho.html">Quan sát hơi thở</a><a class="nut vien" href="dat-lich.html">Đặt lịch với Thầy Nhơn</a><button type="button" class="nut vien" id="lt-lai">Giải mã cho người khác</button></p>
 </div></section>
 </div>
 <section class="ntc-muc"><div class="khung lt-hep">
@@ -11000,7 +11007,7 @@ CN_TIEU_DE = {'index.html': f'{TEN_WEB} | Chăm sóc sức khỏe tự nhiên t�
               XB_TEN: _t('Học xoa bóp ấn huyệt Quảng Ngãi, Đà Nẵng'), YT_TEN: _t('Khóa học Yoga trị liệu 100 giờ Đà Nẵng'),
               GM_TEN: _t('Ý nghĩa pháp danh Đức Nghiêm Trí'), QRT_TEN: _t('Quyền riêng tư'),
               CC_TEN: _t('Hành trình của Nguyễn Quý Nhơn')}
-CN_MO_TA = {LT_TEN: 'Ghi họ tên, ngày sinh để xem hai vùng sức khỏe nên lưu tâm theo thần số học và ngũ hành. Góc nhìn văn hóa, không thay thế việc khám bệnh.', CDT_TEN: CDT_MO_TA, 'st-hoi-tho.html': 'Quan sát hơi thở ở bụng hoặc cánh mũi, rồi đi vào ba lớp Thân, Tâm, Trí. Bài cho người mới, tự làm tại nhà, có cột mốc để tự nhận biết.',
+CN_MO_TA = {LT_TEN: 'Tên và ngày sinh kể gì về thân tâm bạn? Giải mã theo thần số học và ngũ hành để biết vùng nên lưu tâm. Góc nhìn văn hóa, không thay việc khám bệnh.', CDT_TEN: CDT_MO_TA, 'st-hoi-tho.html': 'Quan sát hơi thở ở bụng hoặc cánh mũi, rồi đi vào ba lớp Thân, Tâm, Trí. Bài cho người mới, tự làm tại nhà, có cột mốc để tự nhận biết.',
             'suc-khoe-tu-than.html': 'Ăn uống, vận động, hơi thở, tự dưỡng sinh, hàm dưỡng tâm hồn: năm trụ cột tự chăm sóc tại nhà, trong mỗi trụ cột có đủ Thân, Tâm, Trí.',
             'cham-soc-duong-sinh.html': 'Thầy Nhơn chăm sóc trực tiếp tại Quảng Ngãi, sản phẩm dưỡng sinh dùng tại nhà và bài tập tự chăm sóc. Mỗi mục có giá, bấm vào để xem chi tiết.',
             'index.html': 'Thầy Nhơn (Nguyễn Quý Nhơn), Y sĩ Y học cổ truyền tại Quảng Ngãi. Hiểu mình, học cách tự chăm sóc, thực hành dưỡng sinh và sống tỉnh thức mỗi ngày.',
