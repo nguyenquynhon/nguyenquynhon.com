@@ -10923,14 +10923,17 @@ if not LT_MO:
     CHO_HOAN_THIEN.add(LT_TEN)
     KHONG_CHI_MUC.add(LT_TEN)
 _lt_loi = LT_LOI or ('' if LT_MO else '<p class="cho">Chỗ dành cho lời Thầy Nhơn gửi người xem (chờ Thầy viết).</p>')
+# Lời giải từng con số, từng vùng, gợi ý: sửa ở noi-dung/luu-tam.json, build.py ghi ra noi-dung.js cho trang.
+(SITE / 'assets/luu-tam/noi-dung.js').write_text('const NOI_DUNG = ' + json.dumps(json.loads((pathlib.Path(__file__).parent / 'noi-dung/luu-tam.json').read_text(encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) + ';\nif (typeof module !== "undefined") module.exports = NOI_DUNG;\n', encoding='utf-8')
 luu_tam = f"""
 <div class="ntc lt" data-luu-tam>
-<section class="lt-dau khung" aria-labelledby="lt-h1"><div>
-  <p class="ntc-tr__loai">Góc nhìn văn hóa · tâm linh</p>
+<section class="lt-dau khung" aria-labelledby="lt-h1">
+  <div class="lt-dau__chu"><p class="ntc-tr__loai">Góc nhìn văn hóa · tâm linh</p>
   <h1 id="lt-h1">{LT_TEN_TRANG}</h1>
   <p class="lt-moi">Tên và ngày sinh đang kể gì về thân tâm bạn?</p>
-  <p class="lt-dan">Ta mang tên mình mỗi ngày mà ít khi hỏi trong đó có gì. Phương Tây đọc cái tên bằng con số, phương Đông đọc con số bằng ngũ hành. Hãy thử giải mã, rồi quay về hỏi lại thân mình.</p>
-  <div class="dl-tk" id="lt-chao" hidden></div>
+  <p class="lt-dan">Năm con số đang chờ bạn mở. Mỗi con số là một lời nhắc về thân, về tâm, và về cách chăm sóc chính mình.</p></div>
+  <div class="lt-dau__hoa" id="lt-sen" aria-hidden="true"></div>
+  <div class="lt-dau__o"><div class="dl-tk" id="lt-chao" hidden></div>
   <form id="lt-f" novalidate>
     <label class="dl-o"><span class="dl-o__nhan">Họ và tên khai sinh</span><input id="lt-ten" autocomplete="name" maxlength="80"></label>
     <label class="dl-o"><span class="dl-o__nhan">Pháp danh <small>(nếu có, không cần chữ Thích)</small></span><input id="lt-phap" autocomplete="off" maxlength="60"></label>
@@ -10940,21 +10943,27 @@ luu_tam = f"""
     <button class="nut lt-xem">Giải mã bản đồ của tôi</button>
     <p class="lt-ghi">Tính ngay trên máy của bạn. Chỉ lưu khi bạn đồng ý ở phần sau.</p>
   </form></div>
-  <svg id="lt-sen" viewBox="0 0 500 490" role="img" aria-label="Bông sen năm cánh ứng với năm hành"></svg>
 </section>
 <div id="lt-kq" hidden>
-<section class="ntc-muc ntc-muc--sang"><div class="khung">
+<section class="ntc-muc lt-bd" aria-labelledby="lt-tieu"><div class="khung">
   <h2 id="lt-tieu" tabindex="-1"></h2>
-  <ul class="lt-so" id="lt-so" aria-label="Bốn con số của bạn"></ul>
-  <p class="bx-ket">Ngày sinh là tiên thiên, họ tên là hậu thiên. Cộng cả bốn con số thì ra bài học sức khỏe. Đây là lời nhắc để tự quan sát, không phải kết quả khám.</p>
-  <div class="lt-vung" id="lt-vung"></div><p class="bx-ket" id="lt-dem" aria-live="polite"></p>
+  <p class="bx-ket">Bốn cánh sen là bốn chỉ số của bạn, nhụy vàng là bài học sức khỏe. Chạm vào từng số để mở lời giải.</p>
+  <div class="lt-bd__hai"><div class="lt-hoa" id="lt-hoa"></div><article class="lt-giai" id="lt-giai" role="tabpanel" tabindex="0" aria-live="polite"></article></div>
+  <p class="lt-nhac">Đây là lời nhắc để tự quan sát, không phải kết quả khám bệnh.</p>
 </div></section>
-<section class="ntc-muc"><div class="khung lt-hep"><h2>Bài học sức khỏe của bạn</h2><div class="lt-bh" id="lt-bh"></div></div></section>
-<section class="ntc-muc ntc-muc--sang"><div class="khung"><h2>Thân bạn từng nhắc điều gì?</h2><div class="lt-thoi" id="lt-thoi"></div></div></section>
-<section class="ntc-muc"><div class="khung"><h2 id="lt-sltieu"></h2><ul class="lt-sl" id="lt-sl"></ul>
-  <p class="cd-luu">Phần này chỉ dựa vào tuổi và giới tính, không dựa vào con số. Có bệnh nền, đang mang thai hay đang uống thuốc thì theo lời bác sĩ điều trị.</p></div></section>
+<section class="ntc-muc lt-tg lt-tg--giay" id="lt-tienThien"></section>
+<section class="ntc-muc lt-tg" id="lt-hauThien"></section>
+<section class="ntc-muc ntc-muc--sang lt-nam" id="lt-namNay"></section>
+<section class="ntc-muc lt-tg--giay"><div class="khung lt-hep" id="lt-danhGia" aria-live="polite"></div></section>
+<section class="ntc-muc" aria-labelledby="lt-gytieu"><div class="khung">
+  <h2 id="lt-gytieu">Gợi ý chăm sóc cho bạn</h2>
+  <p class="bx-ket">Chọn vùng muốn chăm trước, rồi mở từng mục. Đây là những gợi ý căn bản, làm nhẹ nhàng, vừa sức.</p>
+  <div class="lt-gy__vung" id="lt-gyvung" role="group" aria-label="Chọn vùng"></div><div class="lt-gy" id="lt-gy"></div>
+  <div class="lt-sau"><h3>Muốn đi sâu hơn?</h3><p>Gợi ý ở đây là phần chung. Phần riêng cho bạn, từ ăn uống, tập luyện đến nếp sống theo từng con số, Thầy Nhơn trao đổi trực tiếp.</p>
+  <p class="ntc-nut"><a class="nut" href="#lt-luu" id="lt-tuvan">Nhận tư vấn từ Thầy Nhơn</a><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Nhắn Zalo</a><a class="nut vien" href="dat-lich.html">Đặt lịch gặp</a></p></div>
+</div></section>
 {f'<section class="ntc-muc ntc-muc--sang"><div class="khung lt-hep"><h2>Lời Thầy Nhơn</h2>{_lt_loi}</div></section>' if _lt_loi else ''}
-<section class="ntc-muc" id="lt-luu" hidden><div class="khung lt-hep">
+<section class="ntc-muc ntc-muc--sang" id="lt-luu" hidden><div class="khung lt-hep">
   <div id="lt-chua"><h2>Lưu lại, lần sau khỏi nhập</h2>
     <p class="bx-ket">Web lưu họ tên, pháp danh, ngày sinh, giới tính và số điện thoại vào tài khoản của bạn. Lần sau mở trang là thấy bảng ngay. Bạn xóa được bất cứ lúc nào.</p>
     <form id="lt-fl" novalidate>
@@ -10967,11 +10976,8 @@ luu_tam = f"""
     <p class="ntc-nut"><button type="button" class="nut vien" id="lt-sua">Sửa số điện thoại, tư vấn</button><button type="button" class="nut vien" id="lt-xoa">Xóa thông tin đã lưu</button></p></div>
   <div class="cd-luu" id="lt-mahop" hidden>Xin chụp màn hình giữ lại mã khôi phục, dùng khi quên mật khẩu: <b class="lt-ma" id="lt-ma"></b></div>
 </div></section>
-<section class="ntc-muc ntc-muc--sang"><div class="khung lt-hep">
-  {mo_them('Xem từng bước giải mã', '<div class="lt-chu" id="lt-chu"></div><p>Ô vàng là nguyên âm. Linh hồn cộng nguyên âm, Nhân cách cộng phụ âm, Sứ mệnh cộng tất cả. Đường đời cộng các chữ số của ngày sinh. Có pháp danh thì cộng chung với tên khai sinh.</p><table class="lt-bang"><thead><tr><th>Chỉ số</th><th>Tổng</th><th>Số</th><th>Hành</th></tr></thead><tbody id="lt-bang"></tbody></table><p>Tiên thiên lấy từ Đường đời, hậu thiên lấy từ Sứ mệnh. Bài học sức khỏe là tổng bốn con số, rút gọn lại.</p>')}
-  <h2 class="lt-ve">Bản đồ gợi hướng, bạn là người bước đi</h2>
-  <p class="bx-ket">Ngồi yên một chút, để ý hơi thở và nơi trong thân đang cần được chăm. Đó là bước đầu quay về bên trong.</p>
-  <p class="ntc-nut"><a class="nut" href="st-hoi-tho.html">Quan sát hơi thở</a><a class="nut vien" href="dat-lich.html">Đặt lịch với Thầy Nhơn</a><button type="button" class="nut vien" id="lt-lai">Giải mã cho người khác</button></p>
+<section class="ntc-muc"><div class="khung lt-hep">
+  <p class="ntc-nut"><button type="button" class="nut vien" id="lt-lai">Giải mã cho người khác</button></p>
 </div></section>
 </div>
 <section class="ntc-muc"><div class="khung lt-hep">
@@ -10979,7 +10985,7 @@ luu_tam = f"""
   <p class="ntc-ghi">Không thay thế việc thăm khám, chẩn đoán và điều trị y khoa. <a href="phap-lanh/an-toan.html">Khi nào cần đi khám?</a></p>
 </div></section>
 </div>
-<script src="assets/luu-tam/quy-tac.js" defer></script><script src="assets/luu-tam/tinh.js" defer></script><script src="assets/luu-tam/trang.js" defer></script>
+<script src="assets/luu-tam/noi-dung.js" defer></script><script src="assets/luu-tam/quy-tac.js" defer></script><script src="assets/luu-tam/tinh.js" defer></script><script src="assets/luu-tam/trang.js" defer></script>
 """
 
 

@@ -18,6 +18,18 @@ test('ba mẫu thử hư cấu của bản thảo', () => {
   assert.equal(tinh(an, nay).tuoi, 46);
 });
 
+test('nội dung có đủ cho mọi con số và mọi hành; không dùng chữ cấm', () => {
+  const N = JSON.parse(fs.readFileSync(new URL('../../noi-dung/luu-tam.json', import.meta.url), 'utf8')), H = ['Mộc', 'Hỏa', 'Thổ', 'Kim', 'Thủy'];
+  for (const m of ['duongDoi', 'suMenh', 'linhHon', 'nhanCach', 'baiHoc']) for (const s of [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33]) { const n = N.chiSo[m][s]; assert.ok(n.tieuDe && n.tomTat && n.chiTiet.length && n.sucKhoe, m + s); }
+  for (const h of H) {
+    for (const t of ['tienThien', 'hauThien']) { const n = N[t][h]; assert.ok(n.baiHoc && n.hoi.length > 2 && n.kham.length && n.phan.every(x => x.ten && x.noi), t + h); }
+    for (const m of ['anUong', 'baiTap', 'hitTho', 'tamTri', 'loiSong']) assert.ok(N.goiY[h][m].lam.length > 1, h + m);
+  }
+  for (let i = 1; i < 10; i++) assert.ok(N.namNay[i].tieuDe && N.namNay[i].tomTat && N.namNay[i].chuY.length && N.namNay[i].hoi.length, 'năm ' + i);
+  assert.ok(N.danhGia.khong && N.danhGia.it && N.danhGia.nhieu);
+  assert.doesNotMatch(JSON.stringify(N), /nghiệp(?! vụ)|chữa khỏi|chẩn đoán được|—/i);
+});
+
 function may(kho, dau = {}) {
   let ck = '', n = 0;
   return async (duong, than) => {
