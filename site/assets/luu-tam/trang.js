@@ -1,13 +1,13 @@
-/* Trang Sức khỏe lưu tâm. Quy tắc: quy-tac.js · phép tính: tinh.js · máy chủ: worker/luu-tam.js.
-   Tính ngay trong trình duyệt; chỉ gửi thông tin về máy chủ khi người xem đánh dấu đồng ý và bấm lưu. Điều đánh dấu ở phần câu hỏi không gửi đi đâu. */
+/* Trang Giải Mã Bản Đồ Sức Khỏe: chỉ vẽ giao diện. Máy chủ trả kết quả (/api/thuc-hanh/luu-tam/giai-ma) và không lưu lại;
+   chỉ lưu khi người xem đánh dấu đồng ý và bấm lưu. Điều đánh dấu ở phần câu hỏi không gửi đi đâu. */
 (() => {
   const goc = document.querySelector('[data-luu-tam]');
   if (!goc) return;
-  const $ = (i) => document.getElementById('lt-' + i), Q = QUY_TAC, { tinh, chuan } = taoMayTinh(Q);
+  const $ = (i) => document.getElementById('lt-' + i), TUOI_NHO_NHAT = 18;
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const diu = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
-  const N = NOI_DUNG, hinhAnh = (t) => `<img src="/assets/img/hinh/${t}.svg" alt="" width="44" height="44">`;
+  const hinhAnh = (t) => `<img src="/assets/img/hinh/${t}.svg" alt="" width="44" height="44">`;
   const ds = (a) => (a || []).map((x) => `<li>${esc(x)}</li>`).join(''), doan = (a) => (a || []).map((x) => `<p>${esc(x)}</p>`).join('');
 
   /* ---------- Bông sen năm chỉ số: bốn cánh là bốn chỉ số, nhụy vàng ở giữa là Bài học sức khỏe. Một tông hồng sen (Thầy chốt 04/12/2026) ---------- */
@@ -42,11 +42,11 @@
   const doc = () => ({ ten: g('ten'), phapDanh: g('phap'), d: +g('d'), m: +g('m'), y: +g('y'), gioi: goc.querySelector('[name=gioi]:checked')?.value });
   const homNay = () => { const n = new Date(); return { d: n.getDate(), m: n.getMonth() + 1, y: n.getFullYear() }; };
   const kiem = (v) => {
-    if (!chuan(v.ten)) return ['ten', 'Xin ghi họ và tên.'];
+    if (!v.ten) return ['ten', 'Xin ghi họ và tên.'];
     const t = new Date(v.y, v.m - 1, v.d), n = homNay();
     if (!(v.y >= 1900 && t.getFullYear() === v.y && t.getMonth() === v.m - 1 && t.getDate() === v.d) || t > new Date()) return ['d', 'Ngày sinh chưa đúng. Xin ghi đủ ngày, tháng và năm có bốn chữ số.'];
     if (!v.gioi) return ['nu', 'Xin chọn giới tính.'];
-    if (n.y - v.y - (n.m < v.m || (n.m === v.m && n.d < v.d) ? 1 : 0) < Q.tuoiNhoNhat) return ['y', `Trang chỉ dành cho người từ ${Q.tuoiNhoNhat} tuổi. Trẻ có dấu hiệu lạ thì nên đưa đi khám nhi.`];
+    if (n.y - v.y - (n.m < v.m || (n.m === v.m && n.d < v.d) ? 1 : 0) < TUOI_NHO_NHAT) return ['y', `Trang chỉ dành cho người từ ${TUOI_NHO_NHAT} tuổi. Trẻ có dấu hiệu lạ thì nên đưa đi khám nhi.`];
     return null;
   };
   /* ---------- Kết quả ---------- */
@@ -57,23 +57,23 @@
   };
   const tich = (tang, a) => (a || []).map((q) => `<label class="lt-tich"><input type="checkbox" data-tang="${tang}"><span>${esc(q)}</span></label>`).join('');
   const giai = (ma, dua = false) => {
-    const o = kq.nam5[ma], n = N.chiSo[ma][o.so], ten = ma === 'baiHoc' ? 'Bài học sức khỏe' : O.find((x) => x[0] === ma)[1];
+    const o = kq.nam5[ma], n = o.noi, ten = ma === 'baiHoc' ? 'Bài học sức khỏe' : O.find((x) => x[0] === ma)[1];
     $('hoa').querySelectorAll('[role=tab]').forEach((b) => { const c = b.dataset.ma === ma; b.setAttribute('aria-selected', c); b.tabIndex = c ? 0 : -1; if (c && dua) b.focus({ preventScroll: true }); });
     $('hoa').querySelectorAll('[data-canh]').forEach((c) => c.classList.toggle('la-chon', c.dataset.canh === ma));
     $('giai').setAttribute('aria-labelledby', 'lt-tab-' + ma);
     $('giai').innerHTML = `<p class="lt-giai__ten"><b>${o.so}</b><span>${ten}<small>hành ${o.hanh || 'chưa rõ'}</small></span></p>${n ? `<h3>${esc(n.tieuDe)}</h3><p class="lt-giai__tom">${esc(n.tomTat)}</p>${doan(n.chiTiet)}<p class="lt-giai__sk"><b>Về sức khỏe.</b> ${esc(n.sucKhoe)}</p>` : '<p>Tên này chưa đủ chữ để tính chỉ số.</p>'}`;
   };
   const veTang = (ma, h) => {
-    const n = N[ma][h], t = TANG[ma];
-    $(ma).innerHTML = `<div class="khung lt-tg__luoi"><div class="lt-tg__hinh">${veNguoi(h)}<p>Hành <b>${h}</b>: ${Q.hanh[h].tang}</p></div>
-      <div class="lt-tg__chu"><p class="lt-tg__nhan">${t[1]}</p><h2>${t[0]}</h2><p class="lt-tg__y">${t[2]}</p><p class="lt-tg__vung">${Q.hanh[h].vung}</p><p>${esc(n.baiHoc)}</p>
+    const n = kq[ma], t = TANG[ma];
+    $(ma).innerHTML = `<div class="khung lt-tg__luoi"><div class="lt-tg__hinh">${veNguoi(h)}<p>Hành <b>${h}</b>: ${kq.hanh[h].tang}</p></div>
+      <div class="lt-tg__chu"><p class="lt-tg__nhan">${t[1]}</p><h2>${t[0]}</h2><p class="lt-tg__y">${t[2]}</p><p class="lt-tg__vung">${kq.hanh[h].vung}</p><p>${esc(n.baiHoc)}</p>
       <dl class="lt-phan">${n.phan.map((x) => `<div><dt>${esc(x.ten)}</dt><dd>${esc(x.noi)}</dd></div>`).join('')}</dl></div>
       <div class="lt-hoihan"><div><h3>${t[3]}</h3><p>Chạm vào điều đúng với bạn.</p>${tich(ma, n.hoi)}</div><div class="lt-kham"><h3>Nên đi khám khi có</h3><p>Chạm vào nếu bạn đang gặp.</p>${tich('kham', n.kham)}</div></div></div>`;
   };
   // Tháng 12 cho xem thêm năm kế tiếp
   const veNam = (k, sau = false) => {
-    const nay = homNay(), nam = sau ? tinh(cuoi, { ...nay, y: nay.y + 1 }).nam : k.nam, n = N.namNay[nam.so]; namXem = nam.y;
-    $('namNay').innerHTML = `<div class="khung">${nay.m === 12 ? `<div class="lt-nam__chon">${[nay.y, nay.y + 1].map((y) => `<button type="button" data-nam="${y}" aria-pressed="${y === nam.y}">Năm ${y}</button>`).join('')}</div>` : ''}<div class="lt-nam__dau"><p class="lt-nam__so" aria-hidden="true">${nam.so}</p><div><p class="lt-tg__nhan">Hiện tại, bạn ${k.tuoi} tuổi</p><h2>Sức khỏe lưu niên ${nam.y}</h2><p class="lt-tg__vung">${esc(n.tieuDe)}</p></div></div>
+    const nam = k.nam[sau ? 1 : 0], n = nam.noi; namXem = nam.y;
+    $('namNay').innerHTML = `<div class="khung">${k.nam[1] ? `<div class="lt-nam__chon">${k.nam.map(({ y }) => `<button type="button" data-nam="${y}" aria-pressed="${y === nam.y}">Năm ${y}</button>`).join('')}</div>` : ''}<div class="lt-nam__dau"><p class="lt-nam__so" aria-hidden="true">${nam.so}</p><div><p class="lt-tg__nhan">Hiện tại, bạn ${k.tuoi} tuổi</p><h2>Sức khỏe lưu niên ${nam.y}</h2><p class="lt-tg__vung">${esc(n.tieuDe)}</p></div></div>
       <p class="lt-nam__tom">Năm ${nam.y} với bạn là năm số ${nam.so}, hành ${nam.hanh}. ${esc(n.tomTat)}</p>
       <div class="lt-nam__luoi"><div><h3>Năm ${nam.y} nên chú ý</h3><ol>${ds(n.chuY)}</ol></div><div><h3>Bạn thấy mình có</h3>${tich('namNay', n.hoi)}</div></div>
       <div class="lt-nam__luoi lt-nam__tuoi"><div><h3>Theo tuổi của bạn</h3><p>Sách Tố Vấn viết về tuổi này: ${k.moc[1]}. Nên để ý ${k.moc[2]}.</p>${k.mocToi ? `<p>Mốc kế tiếp là ${k.mocToi.tuoi} tuổi, năm ${k.mocToi.nam}: chuẩn bị trước cho ${k.mocToi.y}.</p>` : ''}</div>
@@ -83,7 +83,7 @@
   const danhDau = () => [...goc.querySelectorAll('input[data-tang]')];
   const danhGia = () => {
     const tat = danhDau(), co = tat.filter((x) => x.checked), kham = co.filter((x) => x.dataset.tang === 'kham'), hoi = co.filter((x) => x.dataset.tang !== 'kham');
-    const nhom = [['tienThien', 'Tiên thiên'], ['hauThien', 'Hậu thiên'], ['namNay', `Năm ${namXem}`]], D = N.danhGia, [tt, ht] = kq.tang.map((t) => t.hanh);
+    const nhom = [['tienThien', 'Tiên thiên'], ['hauThien', 'Hậu thiên'], ['namNay', `Năm ${namXem}`]], D = kq.danhGia, [tt, ht] = kq.tang.map((t) => t.hanh);
     const dem = (m) => hoi.filter((x) => x.dataset.tang === m).length, liet = (a) => `<ul>${a.map((x) => `<li>${x.nextElementSibling.innerHTML}</li>`).join('')}</ul>`;
     const nhat = tt === ht ? '' : [[tt, dem('tienThien')], [ht, dem('hauThien')]].find((x) => hoi.length > 1 && x[1] > hoi.length / 2);
     $('danhGia').innerHTML = `<h2>Đánh giá của bạn</h2>${kham.length ? `<div class="lt-kham"><h3>Việc cần làm trước</h3><p>${esc(D.dauHieuKham)}</p>${liet(kham)}</div>` : ''}
@@ -93,17 +93,19 @@
   };
   const MUC = [['anUong', 'Ăn uống', 'com'], ['baiTap', 'Bài tập', 'vung-tay'], ['hitTho', 'Hít thở', 'tho-bung'], ['tamTri', 'Tâm trí', 'thien'], ['loiSong', 'Lối sống', 'trang']];
   const veGoiY = () => {
-    $('gyvung').innerHTML = kq.vung.map((h) => `<button type="button" data-h="${h}" aria-pressed="${h === chon}">${Q.hanh[h].vung}<small>${kq.tang.filter((t) => t.hanh === h).map((t) => t.ten).join(', ')}</small></button>`).join('');
+    $('gyvung').innerHTML = kq.vung.map((h) => `<button type="button" data-h="${h}" aria-pressed="${h === chon}">${kq.hanh[h].vung}<small>${kq.tang.filter((t) => t.hanh === h).map((t) => t.ten).join(', ')}</small></button>`).join('');
     const the = (t, a, ruot, luu, mo) => `<details${mo ? ' open' : ''}><summary>${hinhAnh(a)}<b>${t}</b></summary><div>${ruot}${luu ? `<p class="lt-gy__luu"><b>Lưu ý.</b> ${esc(luu)}</p>` : ''}</div></details>`;
-    const bang = (a) => `<dl class="lt-gio">${a.map(([t, n]) => `<div><dt>${esc(t)}</dt><dd>${esc(n)}</dd></div>`).join('')}</dl>`, L = N.lichNgay;
+    const bang = (a) => `<dl class="lt-gio">${a.map(([t, n]) => `<div><dt>${esc(t)}</dt><dd>${esc(n)}</dd></div>`).join('')}</dl>`, L = kq.lichNgay;
     $('gy').innerHTML = MUC.map(([m, t, a], i) => {
-      const g = N.goiY[chon][m], d = g.thucDon;
+      const g = kq.goiY[chon][m], d = g.thucDon;
       return the(t, a, `${g.ten ? `<h3>${esc(g.ten)}</h3>` : ''}<ul>${ds([...g.lam, ...(g.boSung || [])])}</ul>${d ? `<h3>Một ngày ăn thử</h3>${bang([['Sáng', d.sang], ['Trưa', d.trua], ['Chiều', d.chieu]])}` : ''}`, g.luuY, !i);
     }).join('') + (L ? the('Nếp sống một ngày', 'dong-ho', bang(L.viec.map((x) => [x.gio, x.viec])), L.luuY) : '');
   };
-  const hien = (v, cuon = true) => {
-    const k = kq = tinh(v, homNay()), so = Object.fromEntries(k.chiSo.map((x) => [x.ma === 'dinhMenh' ? 'suMenh' : x.ma, x])); cuoi = v;
-    k.nam5 = { ...so, baiHoc: k.tang[2] };
+  let luot = 0;
+  const hien = async (v, cuon = true) => {
+    const lan = ++luot, k = await goi('luu-tam/giai-ma', { ten: v.ten, phapDanh: v.phapDanh, d: v.d, m: v.m, y: v.y, gioi: v.gioi });
+    if (lan !== luot) return;  // đã bấm giải mã người khác trong lúc chờ
+    kq = k; cuoi = v;
     $('kq').hidden = false; $('tieu').textContent = `Bản đồ sức khỏe của ${v.ten}`;
     $('hoa').innerHTML = `${veHoa()}<div role="tablist" aria-label="Năm chỉ số">${O.map(([ma, t, , x, y], i) => `<button type="button" role="tab" id="lt-tab-${ma}" aria-controls="lt-giai" data-ma="${ma}" class="lt-so${ma === 'baiHoc' ? ' lt-so--giua' : ''}" style="left:${x}%;top:${y}%;--i:${i}"><b>${k.nam5[ma].so || '–'}</b><span>${t}</span></button>`).join('')}</div>`;
     $('hoa').classList.remove('no'); void $('hoa').offsetWidth; $('hoa').classList.add('no');
@@ -117,14 +119,16 @@
     if (b && d) { e.preventDefault(); giai(O[(O.findIndex((x) => x[0] === b.dataset.ma) + d + 5) % 5][0], true); }
   });
   $('gyvung').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { chon = b.dataset.h; veGoiY(); $('gyvung').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } });
-  $('namNay').addEventListener('click', (e) => { const b = e.target.closest('[data-nam]'); if (b) { veNam(kq, +b.dataset.nam !== kq.nam.y); danhGia(); $('namNay').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } });
+  $('namNay').addEventListener('click', (e) => { const b = e.target.closest('[data-nam]'); if (b) { veNam(kq, +b.dataset.nam !== kq.nam[0].y); danhGia(); $('namNay').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } });
   $('kq').addEventListener('change', (e) => { if (e.target.dataset.tang) danhGia(); });
   $('f').addEventListener('submit', (e) => {
     e.preventDefault(); const v = doc(), l = kiem(v); $('loi').textContent = l ? l[1] : '';
-    if (l) { $('kq').hidden = true; $(l[0]).focus(); } else hien(v);
+    if (l) { $('kq').hidden = true; $(l[0]).focus(); return; }
+    const nut = $('f').querySelector('.lt-xem'), cu = nut.textContent; nut.disabled = true; nut.textContent = 'Đang giải mã…';
+    hien(v).catch((x) => { $('kq').hidden = true; $('loi').textContent = x.message; }).finally(() => { nut.disabled = false; nut.textContent = cu; });
   });
   const dien = (v) => { for (const [i, x] of Object.entries({ ten: v.ten, phap: v.phapDanh, d: v.d, m: v.m, y: v.y })) $(i).value = x; $(v.gioi).checked = true; };
-  $('lai').addEventListener('click', () => { $('f').reset(); $('kq').hidden = true; cuoi = null; $('f').scrollIntoView({ behavior: diu, block: 'center' }); $('ten').focus({ preventScroll: true }); });
+  $('lai').addEventListener('click', () => { $('f').reset(); $('kq').hidden = true; cuoi = null; luot++; $('f').scrollIntoView({ behavior: diu, block: 'center' }); $('ten').focus({ preventScroll: true }); });
 
   /* ---------- Tài khoản: chung với Thực hành và Đặt lịch (cookie 60 ngày) ---------- */
   const goi = (duong, than) => fetch('/api/thuc-hanh/' + duong, { method: than ? 'POST' : 'GET', credentials: 'same-origin', cache: 'no-store', headers: { 'content-type': 'application/json', 'x-pe': '1' }, body: than ? JSON.stringify(than) : undefined })
@@ -163,7 +167,7 @@
   }
   const taiKhach = (cuon = false) => goi('luu-tam/ho-so').then((d) => {
     khach = d; veChao();
-    if (d.ho_so && (cuon || !cuoi)) { dien(d.ho_so); hien(d.ho_so, cuon); } else veLuu();
+    if (d.ho_so && (cuon || !cuoi)) { dien(d.ho_so); return hien(d.ho_so, cuon).catch((x) => { $('loi').textContent = x.message; }); } else veLuu();
   });
   $('fl').addEventListener('submit', async (e) => {
     e.preventDefault(); const bao = $('loiluu'), nut = $('nutluu'), sdt = tenTK(g('sdt')), mk = $('mk').value;

@@ -9701,7 +9701,7 @@ QRT_MUC = [
         'Trang <a href="hv-dang-ky.html">Đăng ký học</a> lưu họ tên, số điện thoại, chương trình bạn chọn, lời nhắn và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ lại. Bạn nhắn tôi thì đơn được xóa.',
         'Tin nhắn qua Zalo và email đi theo chính sách của Zalo và Google. Tôi chỉ dùng những gì bạn gửi để trả lời, sắp lịch và chăm sóc, không dùng vào việc khác.']),
     (f'Khi bạn dùng trang {LT_TEN_TRANG}', [
-        f'Trang {LT_TEN_TRANG} tính ngay trong trình duyệt của bạn. Khi bạn chưa bấm lưu, họ tên và ngày sinh không gửi về máy chủ. Những điều bạn đánh dấu ở phần câu hỏi không được lưu ở đâu cả.',
+        f'Khi bạn bấm giải mã ở trang {LT_TEN_TRANG}, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ của web để tính, rồi trả kết quả ngay. Khi bạn chưa bấm lưu, máy chủ không lưu những thông tin này. Địa chỉ IP được dùng tạm để giới hạn số lần tra liên tiếp. Những điều bạn đánh dấu ở phần câu hỏi ở lại trên máy của bạn, không gửi đi đâu.',
         'Nếu bạn đánh dấu đồng ý và bấm lưu, web lưu họ tên, pháp danh, ngày sinh, giới tính và số điện thoại vào tài khoản của bạn, để lần sau mở lại được bảng. Web không lưu kết quả tra cứu.',
         'Trang quản trị chỉ hiện những người đã chọn thêm ô "muốn được liên hệ tư vấn", và chỉ tài khoản Admin của tôi xem được. Bạn xóa được ngay bằng nút "Xóa thông tin đã lưu" trên trang.']),
     ('Thông tin sức khỏe', [
@@ -10912,7 +10912,7 @@ chin_dong_tac = f"""
 
 
 # ---- Sức khỏe lưu tâm /suc-khoe-tu-than/suc-khoe-luu-tam/ (Thầy giao 29/12/2026): nhập tên, pháp danh, ngày sinh, giới tính → ba tầng: tiên thiên (Đường đời), hậu thiên (Sứ mệnh), bài học sức khỏe (tổng bốn chỉ số).
-# Quy tắc: site/assets/luu-tam/quy-tac.js; phép tính: tinh.js; giao diện: trang.js; máy chủ nhớ bảng: worker/luu-tam.js. CSS .lt cuối style.css.
+# Quy tắc và phép tính GIỮ KÍN trên máy chủ: worker/luu-tam-tinh.js; giao diện: site/assets/luu-tam/trang.js; máy chủ nhớ bảng: worker/luu-tam.js. CSS .lt cuối style.css.
 # LT_MO = False: trang có địa chỉ nhưng noindex, không có lối vào. Mở 30/12/2026 theo lời Thầy.
 LT_MO = True
 LT_LOI = ''  # lời Thầy Nhơn gửi người xem, chờ Thầy viết; không tự viết thay. Trống thì chỉ bản xem thử hiện khung chờ.
@@ -10923,9 +10923,9 @@ if not LT_MO:
     CHO_HOAN_THIEN.add(LT_TEN)
     KHONG_CHI_MUC.add(LT_TEN)
 _lt_loi = LT_LOI or ('' if LT_MO else '<p class="cho">Chỗ dành cho lời Thầy Nhơn gửi người xem (chờ Thầy viết).</p>')
-# Lời giải từng con số, từng vùng, gợi ý: sửa ở noi-dung/luu-tam.json, build.py ghi ra noi-dung.js cho trang.
+# Lời giải từng con số, từng vùng, gợi ý: sửa ở noi-dung/luu-tam.json, build.py ghi ra worker/luu-tam-noi-dung.js cho máy chủ.
 _lt_nd = json.loads((pathlib.Path(__file__).parent / 'noi-dung/luu-tam.json').read_text(encoding='utf-8'))
-(SITE / 'assets/luu-tam/noi-dung.js').write_text('const NOI_DUNG = ' + json.dumps({k: v for k, v in _lt_nd.items() if k not in ('ghiChu', 'sucKhoeTheoHanh', 'moiGap', 'muaRaHanh')}, ensure_ascii=False, separators=(',', ':')) + ';\nif (typeof module !== "undefined") module.exports = NOI_DUNG;\n', encoding='utf-8')
+(pathlib.Path(__file__).parent / 'worker/luu-tam-noi-dung.js').write_text('// Tự sinh từ noi-dung/luu-tam.json, đừng sửa tay.\nexport const NOI_DUNG = ' + json.dumps({k: v for k, v in _lt_nd.items() if k not in ('ghiChu', 'sucKhoeTheoHanh', 'moiGap', 'muaRaHanh')}, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
 luu_tam = f"""
 <div class="ntc lt" data-luu-tam>
 <section class="lt-dau khung" aria-labelledby="lt-h1">
@@ -10942,7 +10942,7 @@ luu_tam = f"""
     <fieldset class="dl-nhom"><legend class="dl-o__nhan">Giới tính</legend><div class="lt-gioi"><label><input type="radio" name="gioi" id="lt-nu" value="nu"><span>Nữ</span></label><label><input type="radio" name="gioi" id="lt-nam" value="nam"><span>Nam</span></label></div></fieldset>
     <p class="lt-loi" id="lt-loi" role="alert"></p>
     <button class="nut lt-xem">Giải mã bản đồ của tôi</button>
-    <p class="lt-ghi">Tính ngay trên máy của bạn. Chỉ lưu khi bạn đồng ý ở phần sau.</p>
+    <p class="lt-ghi">Web tính xong là quên. Chỉ lưu khi bạn đồng ý ở phần sau.</p>
   </form></div>
 </section>
 <div id="lt-kq" hidden>
@@ -10986,7 +10986,7 @@ luu_tam = f"""
   <p class="ntc-ghi">Không thay thế việc thăm khám, chẩn đoán và điều trị y khoa. <a href="phap-lanh/an-toan.html">Khi nào cần đi khám?</a></p>
 </div></section>
 </div>
-<script src="assets/luu-tam/noi-dung.js" defer></script><script src="assets/luu-tam/quy-tac.js" defer></script><script src="assets/luu-tam/tinh.js" defer></script><script src="assets/luu-tam/trang.js" defer></script>
+<script src="assets/luu-tam/trang.js" defer></script>
 """
 
 

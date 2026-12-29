@@ -10,7 +10,7 @@
 // Sai mật khẩu 6 lần → khóa 15 phút (theo tên đăng nhập và theo IP).
 import { SCHEMA_SQL } from './thuc-hanh-schema.js';
 import { datLich, qtDatLich, xuatDatLich, xoaDatLich } from './dat-lich.js';
-import { luuTam, qtLuuTam, xuatLuuTam, xoaLuuTam } from './luu-tam.js';
+import { giaiLuuTam, luuTam, qtLuuTam, xuatLuuTam, xoaLuuTam } from './luu-tam.js';
 
 const BANG = { session: 'practice_sessions', journal: 'practice_journals', assessment: 'assessment_results', quiz: 'quiz_attempts', challenge: 'challenge_participants' };
 const PHIEN_NGAY = 60, SAI_TOI_DA = 6, KHOA_PHUT = 15, VONG = 100000, LO_TOI_DA = 200, DU_LIEU_TOI_DA = 16000;
@@ -91,6 +91,7 @@ export async function xuLy(req, kho, { ip = '' } = {}) {
     if (duong === 'dang-ky' && req.method === 'POST') return await dangKy(kho, than, ip);
     if (duong === 'dang-nhap' && req.method === 'POST') return await dangNhap(kho, than, ip);
     if (duong === 'khoi-phuc' && req.method === 'POST') return await khoiPhuc(kho, than, ip);
+    if (duong === 'luu-tam/giai-ma' && req.method === 'POST') return giaiLuuTam(than, ip);  // tính xong trả ngay, không lưu
     const nguoi = await nguoiDung(kho, req);
     if (duong.startsWith('dat-lich/')) {
       const chan = async () => { if (!ip) return false; if (await biKhoa(kho, 'dl:' + ip)) return true; await ghiSai(kho, 'dl:' + ip); return false; }; // 6 đơn mỗi lượt từ một IP

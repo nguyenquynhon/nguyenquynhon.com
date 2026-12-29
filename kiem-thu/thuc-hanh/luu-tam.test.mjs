@@ -1,13 +1,12 @@
-// Kiểm thử Sức khỏe lưu tâm: phép tính (site/assets/luu-tam) và máy chủ (worker/luu-tam.js). Chạy: node --test kiem-thu/thuc-hanh/luu-tam.test.mjs
+// Kiểm thử Sức khỏe lưu tâm: phép tính (worker/luu-tam-tinh.js) và máy chủ (worker/luu-tam.js). Chạy: node --test kiem-thu/thuc-hanh/luu-tam.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import vm from 'node:vm';
 import { taoKho } from './may-chu-gia.mjs';
 import { xuLy } from '../../worker/thuc-hanh.js';
+import { QUY_TAC, taoMayTinh, giaiMa } from '../../worker/luu-tam-tinh.js';
 
-const ma = ['quy-tac', 'tinh'].map(x => fs.readFileSync(new URL(`../../site/assets/luu-tam/${x}.js`, import.meta.url), 'utf8')).join('\n');
-const { tinh } = vm.runInNewContext(ma + '\ntaoMayTinh(QUY_TAC)');
+const { tinh } = taoMayTinh(QUY_TAC);
 const nay = { d: 29, m: 12, y: 2026 }, an = { ten: 'Nguyễn Văn An', d: 20, m: 8, y: 1980, gioi: 'nam' };
 const ra = (v) => { const k = tinh(v, nay); return [[...k.chiSo.map(x => x.so)], k.tang.map(x => x.hanh).join(), k.tongBon, k.tang[2].so, k.vung.length]; };
 
@@ -57,4 +56,23 @@ test('lưu, mở lại, xóa; người khác không đọc được; quản tr�
   await a('luu-tam/xoa', {}); assert.equal((await a('luu-tam/ho-so')).j.ho_so, null);
   await a('luu-tam/luu', luu()); await a('xoa-tai-khoan', { xac_nhan: 'XOA' });
   assert.equal((await kho.all('SELECT * FROM luu_tam_profiles')).length, 0);
+});
+
+test('giải mã trên máy chủ: đúng kết quả, không lưu, không lộ cách tính', async () => {
+  const { kho } = await taoKho(), a = may(kho), r = await a('luu-tam/giai-ma', { ...an, phapDanh: 'Minh Tâm' });
+  assert.equal(r.s, 200);
+  assert.deepEqual(['duongDoi', 'linhHon', 'nhanCach', 'suMenh', 'baiHoc'].map(m => r.j.nam5[m].so), [1, 9, 9, 9, 1]);
+  assert.deepEqual(Object.keys(r.j.goiY), ['Mộc', 'Hỏa']);
+  assert.doesNotMatch(JSON.stringify(r.j), /"(tho|chu|tongBon|chuCai|soRaHanh)":/);
+  assert.equal((await kho.all('SELECT * FROM luu_tam_profiles')).length, 0);
+  for (const x of [{ ...an, ten: '' }, { ...an, ten: '123' }, { ...an, y: 2015 }, { ...an, d: 31, m: 2 }, { ...an, gioi: '' }]) assert.equal((await a('luu-tam/giai-ma', x)).s, 400);
+  assert.deepEqual(giaiMa(an, nay).nam.map(n => [n.y, n.so]), [[2026, 2], [2027, 3]]);
+  assert.equal(giaiMa(an, { ...nay, m: 11 }).nam.length, 1);
+  const mot = () => xuLy(new Request('https://thu.local/api/thuc-hanh/luu-tam/giai-ma', { method: 'POST', headers: { 'x-pe': '1' }, body: JSON.stringify(an) }), kho, { ip: '9.9.9.9' });
+  let cuoi; for (let i = 0; i < 121; i++) cuoi = await mot(); assert.equal(cuoi.status, 429);
+});
+
+test('thư mục site/ không chứa bảng số hay phép tính', () => {
+  assert.deepEqual(fs.readdirSync(new URL('../../site/assets/luu-tam/', import.meta.url)), ['trang.js']);
+  assert.doesNotMatch(fs.readFileSync(new URL('../../site/assets/luu-tam/trang.js', import.meta.url), 'utf8'), /AJS|soRaHanh|nguyenAm/);
 });
