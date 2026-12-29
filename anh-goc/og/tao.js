@@ -7,6 +7,7 @@ const O = {
   'cham-soc': ['Xoa bóp bấm huyệt', 'Quảng Ngãi · đặt lịch trước', ['xoa-bop', 'bam-huyet', 'ngam-chan', 'xong-hoi']],
   'cham-soc-duong-sinh': ['Chăm sóc & Dưỡng sinh', 'Từ đôi tay Thầy, đến sự tự chăm sóc của bạn', ['xoa-bop', 'ngam-chan', 'la', 'sach']],
   'suc-khoe-tu-than': ['Sức khỏe tự thân', 'Năm trụ cột · đủ Thân, Tâm, Trí', ['tho-bung', 'vung-tay', 'com', 'ngam-chan', 'thien']],
+  'giai-ma': ['Giải mã bản đồ sức khỏe', 'Tên và ngày sinh kể gì về thân tâm bạn?', ['sen', 'tim', 'mat', 'bung', 'trang']],
   'chin-dong-tac': ['Chín động tác trước khi ngủ', '15 đến 20 phút · dưỡng sinh tại nhà', ['chai-toc', 'duong-mat', 'xoa-mat', 'xoay-co', 'xoa-bung']],
   'hoi-tho': ['Hơi thở', 'Đi vào ba lớp Thân, Tâm, Trí', ['tho-bung', 'hit-vao', 'tho-ra', 'thien']],
   'triet-ly': ['Triết lý Nhân Y Đạo', 'Con người · Tri thức · Lối sống hòa hợp', ['yeu-thuong', 'sach', 'thien', 'la']],

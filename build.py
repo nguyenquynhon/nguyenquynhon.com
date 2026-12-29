@@ -9659,6 +9659,7 @@ PE_PAGES = [('pe/index.html', 'Chương trình thực hành · Tự đánh giá,
 # CongDong (đăng ký tham gia hoạt động, quản trị), LuotXem (chỉ đếm số). Đặt lịch lưu ở ThucHanh (worker/dat-lich.js).
 # Đổi cách thu dữ liệu ở đâu thì sửa QRT_MUC và QRT_CAP_NHAT ở đây.
 QRT_TEN = 'quyen-rieng-tu.html'
+LT_TEN = 'st-luu-tam.html'
 LT_TEN_TRANG = 'Giải Mã Bản Đồ Sức Khỏe'  # tên trang, Thầy chốt 29/12/2026; đổi ở đây là đổi khắp web
 QRT_CAP_NHAT = '29/12/2026'
 QRT_TOM = [
@@ -10097,7 +10098,7 @@ home = f"""
     <a class="vuon__thay" href="{CC_TEN}" title="Về Thầy Nhơn"><img src="assets/img/trang-chu/chan-dung-tron-400.webp" srcset="assets/img/trang-chu/chan-dung-tron-400.webp 400w, assets/img/trang-chu/chan-dung-tron-720.webp 720w" sizes="(min-width:1000px) 19vh, (min-width:600px) 220px, 125px" alt="Về Thầy Nhơn: Thầy Nhơn mặc áo blouse trắng, khoanh tay mỉm cười" width="400" height="400" fetchpriority="high" decoding="async"></a>
     <nav aria-label="Sáu cánh cửa"><ul class="vuon__cua">{''.join(_vn_cua(*c) for c in VN_CUA)}</ul></nav>
   </div>
-  <a class="vuon__nut" href="bat-dau.html">{_VN_SEN}<b>Bắt đầu chăm sóc <br>chính mình</b><i aria-hidden="true">›</i></a>
+  <a class="vuon__nut" href="{LT_TEN}">{_VN_SEN}<b>Giải mã <br>bản đồ sức khỏe</b><i aria-hidden="true">›</i></a>
 </div>
 <section class="vuon__cuoi" aria-label="Kết nối với Thầy Nhơn">
   <div class="vuon__lh"><div class="vuon__mxh">{vuon_mxh()}</div><p><a href="tel:0915472315">0915.472.315</a><a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></p></div>
@@ -10912,10 +10913,9 @@ chin_dong_tac = f"""
 
 # ---- Sức khỏe lưu tâm /suc-khoe-tu-than/suc-khoe-luu-tam/ (Thầy giao 29/12/2026): nhập tên, pháp danh, ngày sinh, giới tính → ba tầng: tiên thiên (Đường đời), hậu thiên (Sứ mệnh), bài học sức khỏe (tổng bốn chỉ số).
 # Quy tắc: site/assets/luu-tam/quy-tac.js; phép tính: tinh.js; giao diện: trang.js; máy chủ nhớ bảng: worker/luu-tam.js. CSS .lt cuối style.css.
-# LT_MO = False: trang có địa chỉ nhưng noindex, không có lối vào. Chỉ đổi thành True khi Thầy đã duyệt nội dung.
-LT_MO = False
+# LT_MO = False: trang có địa chỉ nhưng noindex, không có lối vào. Mở 30/12/2026 theo lời Thầy.
+LT_MO = True
 LT_LOI = ''  # lời Thầy Nhơn gửi người xem, chờ Thầy viết; không tự viết thay. Trống thì chỉ bản xem thử hiện khung chờ.
-LT_TEN = 'st-luu-tam.html'
 DUONG[LT_TEN], TEN_DUONG['suc-khoe-tu-than/suc-khoe-luu-tam/'] = 'suc-khoe-tu-than/suc-khoe-luu-tam/', 'Giải mã'  # tên ngắn cho đường dẫn đầu trang
 CHA_RIENG['suc-khoe-tu-than/suc-khoe-luu-tam/'] = 'suc-khoe-tu-than/'
 CN_GIU.add(LT_TEN)
@@ -11033,7 +11033,7 @@ CN_MO_TA = {LT_TEN: 'Tên và ngày sinh kể gì về thân tâm bạn? Giải 
             GM_TEN: 'Đức là chân thành, Nghiêm là cẩn trọng, Trí là hiểu biết: ba chữ 德嚴智 Nguyễn Quý Nhơn giữ khi học và làm nghề chăm sóc sức khỏe.',
             CC_TEN: 'Từ một kỹ sư đau bệnh nhiều năm đến Y sĩ Y học cổ truyền: bảy chặng đường của Nguyễn Quý Nhơn (Thầy Nhơn), người chăm sóc sức khỏe tự nhiên.'}
 # Ảnh hiện khi chia sẻ link lên Facebook, Zalo: anh-goc/og/tao.js vẽ ra site/assets/img/og/<tên>.jpg (1200×630)
-_og = {LT_TEN: 'suc-khoe-tu-than', CDT_TEN: 'chin-dong-tac', 'st-hoi-tho.html': 'hoi-tho', 'suc-khoe-tu-than.html': 'suc-khoe-tu-than', 'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
+_og = {LT_TEN: 'giai-ma', CDT_TEN: 'chin-dong-tac', 'st-hoi-tho.html': 'hoi-tho', 'suc-khoe-tu-than.html': 'suc-khoe-tu-than', 'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
        XB_TEN: 'hoc-xoa-bop', YT_TEN: 'hoc-yoga', 'dat-lich.html': 'dat-lich', 'hv-dang-ky.html': 'cong-viec',
        **{pe_khoa(b): b['slug'] for b in PE_HIEN if b['id'] in PE_NGAN}}
 ANH_OG.pop(CC_TEN, None)
