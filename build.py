@@ -9659,7 +9659,7 @@ PE_PAGES = [('pe/index.html', 'Chương trình thực hành · Tự đánh giá,
 # CongDong (đăng ký tham gia hoạt động, quản trị), LuotXem (chỉ đếm số). Đặt lịch lưu ở ThucHanh (worker/dat-lich.js).
 # Đổi cách thu dữ liệu ở đâu thì sửa QRT_MUC và QRT_CAP_NHAT ở đây.
 QRT_TEN = 'quyen-rieng-tu.html'
-LT_TEN_TRANG = 'Giải Mã Bản Đồ Sức Khỏe'  # tên tạm, đổi ở đây là đổi khắp web (Thầy muốn có chữ Giải mã, chưa chốt tên, 29/12/2026)
+LT_TEN_TRANG = 'Giải Mã Bản Đồ Sức Khỏe'  # tên trang, Thầy chốt 29/12/2026; đổi ở đây là đổi khắp web
 QRT_CAP_NHAT = '29/12/2026'
 QRT_TOM = [
     ('sach', 'Đọc và tập', 'Không cần cho thông tin'), ('khien', 'Hỏi rất ít', 'Chỉ hỏi điều cần cho việc bạn chọn'),
