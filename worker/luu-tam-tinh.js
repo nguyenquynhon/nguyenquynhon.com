@@ -85,12 +85,14 @@ export function taoMayTinh(Q) {
   const soCua = {};
   for (const [so, chu] of Object.entries(Q.chuCai)) for (const c of chu) soCua[c] = +so;
   const chuan = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'D').toUpperCase().replace(/[^A-Z]/g, '');
+  // Chữ "Thích", "Thích Nữ" đứng đầu pháp danh không tính (Thầy chốt 30/12/2026)
+  const boThich = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^\s*thich(\s+nu)?(?=\s|$)/i, '');
   const congSo = n => [...String(n)].reduce((t, c) => t + +c, 0);
   const rut = (n, giu = Q.soGiuNguyen) => { while (n > 9 && !giu.includes(n)) n = congSo(n); return n; };
 
   // ten + phapDanh được cộng chung; nay = {d, m, y} là ngày xem
   function tinh({ ten, phapDanh = '', d, m, y, gioi }, nay) {
-    const chu = [...chuan(ten + phapDanh)].map(c => ({ c, so: soCua[c], na: Q.nguyenAm.includes(c) }));
+    const chu = [...chuan(ten + boThich(phapDanh))].map(c => ({ c, so: soCua[c], na: Q.nguyenAm.includes(c) }));
     const tong = loc => chu.filter(loc).reduce((t, x) => t + x.so, 0);
     const tho = {
       duongDoi: congSo(`${d}${m}${y}`),

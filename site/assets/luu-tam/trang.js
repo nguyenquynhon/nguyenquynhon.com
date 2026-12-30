@@ -55,7 +55,7 @@
     return null;
   };
   /* ---------- Kết quả ---------- */
-  let kq = null, chon = '', namXem = 0;
+  let kq = null, chon = '', tuChon = false, namXem = 0, dauNam = {};  // dauNam: điều đã đánh dấu của từng năm
   const TANG = {
     tienThien: ['Sức khỏe tiên thiên', 'Bài học từ quá khứ', 'Vốn liếng bạn mang theo từ ngày sinh ra.', 'Bạn đã từng gặp điều nào?'],
     hauThien: ['Sức khỏe hậu thiên', 'Cách sống tạo nên', 'Phần đổi thay theo ăn, ngủ, làm việc và cảm xúc mỗi ngày.', 'Gần đây bạn có gặp không?']
@@ -85,6 +85,7 @@
       <div class="lt-nam__luoi"><div>${muc('3:chuong', `Năm ${nam.y} nên chú ý`)}<ol class="lt-so-ds">${ds(n.chuY)}</ol></div><div>${muc('3:but', 'Bạn thấy mình có')}${tich('namNay', n.hoi)}</div></div>
       <div class="lt-nam__luoi lt-nam__tuoi"><div>${muc('3:kim', 'Theo tuổi của bạn')}<p>Sách Tố Vấn viết về tuổi này: ${k.moc[1]}. Nên để ý ${k.moc[2]}.</p>${k.mocToi ? `<p>Mốc kế tiếp là ${k.mocToi.tuoi} tuổi, năm ${k.mocToi.nam}: chuẩn bị trước cho ${k.mocToi.y}.</p>` : ''}</div>
       <div>${muc('3:kham', 'Nên hỏi bác sĩ về sàng lọc')}<ul class="lt-sl">${['Đo huyết áp', ...k.sangLoc].map((x) => `<li>${x}</li>`).join('')}</ul><p>Mục này chỉ dựa vào tuổi và giới tính, không dựa vào con số.</p></div></div></div></article></div>`;
+    $('namNay').querySelectorAll('input[data-tang]').forEach((x, i) => { x.checked = !!(dauNam[nam.y] || [])[i]; });
   };
   // Đánh giá cuối: gom những điều đã đánh dấu, tính trên máy người xem, không gửi đi đâu
   const danhDau = () => [...goc.querySelectorAll('input[data-tang]')];
@@ -93,10 +94,24 @@
     const nhom = [['tienThien', 'Tiên thiên'], ['hauThien', 'Hậu thiên'], ['namNay', `Năm ${namXem}`]], D = kq.danhGia, [tt, ht] = kq.tang.map((t) => t.hanh);
     const dem = (m) => hoi.filter((x) => x.dataset.tang === m).length, liet = (a) => `<ul>${a.map((x) => `<li>${x.nextElementSibling.innerHTML}</li>`).join('')}</ul>`;
     const nhat = tt === ht ? '' : [[tt, dem('tienThien')], [ht, dem('hauThien')]].find((x) => hoi.length > 1 && x[1] > hoi.length / 2);
-    $('danhGia').innerHTML = `<article class="lt-to lt-to--dg">${bang('Từ những điều bạn đánh dấu', 'Đánh giá của bạn', hinhAnh('3:sach', 120))}<div class="lt-to__ruot">${kham.length ? `<div class="lt-kham">${muc('3:bvien', 'Việc cần làm trước')}<p>${esc(D.dauHieuKham)}</p>${liet(kham)}</div>` : ''}
+    $('danhGia').innerHTML = `<article class="lt-to lt-to--dg">${bang('Từ những điều bạn đánh dấu', 'Đánh giá của bạn', hinhAnh('3:sach', 120))}<div class="lt-to__ruot">${kham.length ? `<div class="lt-kham">${muc('3:bvien', 'Việc cần làm trước')}<p>${esc(D.dauHieuKham)}</p>${liet(kham)}${kham.some((x) => /115|cấp cứu/.test(x.nextElementSibling.textContent)) ? '<div class="lt-bao"><a href="tel:115">Gọi 115</a></div>' : ''}</div>` : ''}
       <div class="lt-dg">${nhom.map(([m, t]) => { const a = tat.filter((x) => x.dataset.tang === m), c = dem(m); return `<div><b>${t}</b><span class="lt-dg__cot" aria-hidden="true">${a.map((_, i) => `<i${i < c ? ' class="co"' : ''}></i>`).join('')}</span><span>${c} trên ${a.length}</span></div>`; }).join('')}</div>
       ${hoi.length ? `${muc('3:but', 'Bạn đã đánh dấu')}${liet(hoi)}` : ''}<p class="lt-dg__loi">${hinhAnh('3:trai', 48)}<span>${[D[!co.length ? 'khong' : co.length < 4 ? 'it' : 'nhieu'], tt === ht ? D.trungVung : nhat ? D.noiBat[nhat[0]] : ''].filter(Boolean).map(esc).join('<br>')}</span></p>
       <p class="lt-to__nho">Danh sách này chỉ nằm trên máy của bạn, không gửi đi đâu.</p></div></article>`;
+  };
+  // Dấu hiệu cần khám: nhắc ngay dưới dòng vừa chạm; dấu hiệu nguy cấp có nút gọi 115
+  const baoKham = (o) => {
+    const l = o.closest('label'), cu = l.nextElementSibling;
+    if (cu && cu.classList.contains('lt-bao')) cu.remove();
+    if (!o.checked) return;
+    const gap = /115|cấp cứu/.test(l.textContent);
+    l.insertAdjacentHTML('afterend', `<div class="lt-bao" role="alert"><p>${gap ? 'Nếu đang xảy ra, xin gọi 115 ngay, đừng chờ.' : 'Xin sắp xếp đi khám sớm, đừng chờ.'}</p>${gap ? '<a href="tel:115">Gọi 115</a>' : ''}</div>`);
+  };
+  // Mở sẵn vùng được đánh dấu nhiều nhất, trừ khi người xem đã tự chọn vùng khác
+  const theoDau = () => {
+    if (tuChon) return;
+    const [tt, ht] = kq.tang.map((t) => t.hanh), dem = (m) => goc.querySelectorAll(`input[data-tang=${m}]:checked`).length, moi = dem('tienThien') > dem('hauThien') ? tt : ht;
+    if (moi !== chon) { chon = moi; veGoiY(); }
   };
   // Mỗi mục một màu, một cách trình bày: mâm món ăn, đường tập, sóng thở, lời nhắn, thẻ nhắc, bầu trời một ngày (CSS .lt-gy--…)
   const MUC = [['anUong', 'Ăn uống', '3:noi'], ['baiTap', 'Bài tập', 'vung-tay'], ['hitTho', 'Hít thở', '3:gio'], ['tamTri', 'Tâm trí', '3:thien'], ['loiSong', 'Lối sống', '3:dongho']];
@@ -116,7 +131,7 @@
   const hien = async (v, cuon = true) => {
     const lan = ++luot, k = await goi('luu-tam/giai-ma', { ten: v.ten, phapDanh: v.phapDanh, d: v.d, m: v.m, y: v.y, gioi: v.gioi });
     if (lan !== luot) return;  // đã bấm giải mã người khác trong lúc chờ
-    kq = k; cuoi = v;
+    kq = k; cuoi = v; dauNam = {}; tuChon = false;
     $('kq').hidden = false; $('tieu').textContent = `Bản đồ sức khỏe của ${v.ten}`;
     $('hoa').innerHTML = `${veHoa()}<div role="tablist" aria-label="Năm chỉ số">${O.map(([ma, t, , x, y], i) => `<button type="button" role="tab" id="lt-tab-${ma}" aria-controls="lt-giai" data-ma="${ma}" class="lt-so${ma === 'baiHoc' ? ' lt-so--giua' : ''}" style="left:${x}%;top:${y}%;--i:${i}"><b>${k.nam5[ma].so || '–'}</b><span>${t}</span></button>`).join('')}</div>`;
     $('hoa').classList.remove('no'); void $('hoa').offsetWidth; $('hoa').classList.add('no');
@@ -129,9 +144,14 @@
     const b = e.target.closest('[role=tab]'), d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
     if (b && d) { e.preventDefault(); giai(O[(O.findIndex((x) => x[0] === b.dataset.ma) + d + 5) % 5][0], true); }
   });
-  $('gyvung').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { chon = b.dataset.h; veGoiY(); $('gyvung').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } });
+  $('gyvung').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { chon = b.dataset.h; tuChon = true; veGoiY(); $('gyvung').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } });
   $('namNay').addEventListener('click', (e) => { const b = e.target.closest('[data-nam]'); if (b) { veNam(kq, +b.dataset.nam !== kq.nam[0].y); danhGia(); $('namNay').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } });
-  $('kq').addEventListener('change', (e) => { if (e.target.dataset.tang) danhGia(); });
+  $('kq').addEventListener('change', (e) => {
+    const t = e.target.dataset.tang; if (!t) return;
+    if (t === 'namNay') dauNam[namXem] = [...$('namNay').querySelectorAll('input[data-tang]')].map((x) => x.checked);
+    if (t === 'kham') baoKham(e.target);
+    danhGia(); theoDau();
+  });
   $('f').addEventListener('submit', (e) => {
     e.preventDefault(); const v = doc(), l = kiem(v); $('loi').textContent = l ? l[1] : '';
     if (l) { $('kq').hidden = true; $(l[0]).focus(); return; }

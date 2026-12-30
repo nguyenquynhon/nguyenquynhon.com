@@ -15,6 +15,8 @@ test('ba mẫu thử hư cấu của bản thảo', () => {
   assert.deepEqual(ra({ ...an, phapDanh: 'Minh Tâm' }), [[1, 9, 9, 9], 'Mộc,Hỏa,Mộc', 28, 1, 2]);
   assert.deepEqual(ra({ ten: 'LE THI BINH', d: 3, m: 2, y: 1990, gioi: 'nu' }), [[6, 5, 1, 6], 'Thổ,Thổ,Hỏa', 18, 9, 2]);
   assert.equal(tinh(an, nay).tuoi, 46);
+  for (const p of ['Thích Minh Tâm', 'thich nu Minh Tâm', ' THÍCH NỮ  Minh Tâm']) assert.deepEqual(ra({ ...an, phapDanh: p }), ra({ ...an, phapDanh: 'Minh Tâm' }), p);
+  assert.deepEqual(ra({ ...an, phapDanh: 'Thích' }), ra(an));
 });
 
 test('nội dung có đủ cho mọi con số và mọi hành; không dùng chữ cấm', () => {

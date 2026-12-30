@@ -9723,7 +9723,7 @@ QRT_MUC = [
                 '<b>Những việc khác</b> (xóa đăng ký hoạt động, hỏi tôi đang giữ gì về bạn, khiếu nại): nhắn Zalo 0915.472.315 hoặc email ducnghiemtri@gmail.com. Tôi sẽ trả lời sớm nhất có thể, trong thời hạn pháp luật quy định.']),
         'Tôi có thể hỏi thêm vài điều để chắc chắn đúng là bạn trước khi xóa hay gửi dữ liệu, nhưng sẽ không bao giờ hỏi mật khẩu của bạn.']),
     ('Cookie', [
-        f'Web chỉ dùng hai cookie cần thiết: <code>pe_tk</code> giữ đăng nhập tài khoản của bạn (Thực hành, Đặt lịch và {LT_TEN_TRANG}), <code>qt</code> giữ đăng nhập của người quản trị. Không có cookie quảng cáo, không có công cụ phân tích hay theo dõi của bên thứ ba.']),
+        f'Web chỉ dùng hai cookie cần thiết: <code>pe_tk</code> giữ đăng nhập tài khoản của bạn (Thực hành, Đặt lịch và {LT_TEN_TRANG}), <code>qt</code> giữ đăng nhập của người quản trị. Không có cookie quảng cáo. Web dùng công cụ đo lượt xem của Cloudflare (Web Analytics) để biết trang nào được xem và mở nhanh hay chậm. Theo Cloudflare, công cụ này không thu thập hay sử dụng dữ liệu cá nhân của người xem.']),
     ('Người dưới 16 tuổi', [
         'Nếu bạn dưới 16 tuổi, xin có cha mẹ hoặc người giám hộ cùng đọc trang này và đồng ý trước khi tạo tài khoản hay gửi đăng ký.']),
     ('Bảo vệ dữ liệu và khi có sự cố', [
@@ -10937,12 +10937,12 @@ _lt_chu = (pathlib.Path(__file__).parent / 'anh-goc/giai-ma/tieu-de.svg').read_t
 luu_tam = f"""
 <div class="ntc lt" data-luu-tam>
 <section class="lt-mo" aria-labelledby="lt-h1">
-<i class="lt-chim" aria-hidden="true"></i><img class="lt-mo__nui" src="assets/img/giai-ma/nui.webp" alt="" width="334" height="102"><img class="lt-mo__tre" src="assets/img/giai-ma/tre.webp" alt="" width="240" height="307">
+<img class="lt-mo__nui" src="assets/img/giai-ma/nui.webp" alt="" width="334" height="102"><img class="lt-mo__tre" src="assets/img/giai-ma/tre.webp" alt="" width="240" height="307">
 <div class="lt-dau khung">
   <div class="lt-dau__chu"><h1 id="lt-h1"><span class="lt-an">{LT_TEN_TRANG}</span>{_lt_chu}</h1>
   <p class="lt-moi">Năm con số – Năm góc nhìn về chính mình</p>
   <p class="lt-nhan">Góc nhìn văn hóa · tâm linh</p></div>
-  <a class="lt-dau__hoa" href="#lt-ten" id="lt-cham"><img src="assets/img/giai-ma/vong-nam-so.webp" alt="" width="680" height="564" fetchpriority="high"><span class="lt-cham">Chạm để khám phá{_LT_TAY}</span></a>
+  <a class="lt-dau__hoa" href="#lt-ten" id="lt-cham"><span class="lt-vong"><i class="lt-chim" aria-hidden="true"></i><img src="assets/img/giai-ma/vong-nam-so.webp" alt="" width="680" height="564" fetchpriority="high"></span><span class="lt-cham">Chạm để khám phá{_LT_TAY}</span></a>
   <div class="lt-dau__o">
   <form id="lt-f" novalidate>
     <label class="dl-o"><span class="dl-o__nhan">{_LT_NGUOI}Họ và tên khai sinh</span><input id="lt-ten" autocomplete="name" maxlength="80"></label>
