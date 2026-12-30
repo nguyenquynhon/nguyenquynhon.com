@@ -1,3 +1,4 @@
+import { SU_KIEN } from './su-kien-du-lieu.js';
 // Cộng đồng: thông báo, hoạt động sắp diễn ra, nhật ký hoạt động (Thầy chốt 03/12/2026 22:24).
 // Không có tài khoản thành viên, không trao đổi giữa thành viên. Chỉ Thầy và 2 trợ lý đăng bài.
 // Dữ liệu (bài, ảnh, đơn đăng ký tham gia) nằm trong một Durable Object SQLite, gói miễn phí.
@@ -114,7 +115,7 @@ const BAI_THEM = [
   {"khoa": "tot-nghiep-yoga-tri-lieu-k01-2026", "loai": "Học tập", "ngay": "2026-12-26", "gio": "16h00 – 20h00", "dia_diem": "Làng Mê, Hòa Bắc, Đà Nẵng", "tieu_de": "Gieo hạt yêu thương – Nở hoa an lạc: Lễ tốt nghiệp K01 Huấn luyện viên Yoga Trị liệu 100H tại Đà Nẵng", "tom_tat": "Khép lại 5 tháng đào tạo HLV Yoga Trị liệu 100H – K01 tại Trường Quốc tế Yoga & Thiền Greenlife. Lễ tốt nghiệp 16h00 – 20h00 ngày 26/12/2026 tại Làng Mê, Hòa Bắc, Đà Nẵng. Trang phục màu trắng, lịch sự và trang nhã.", "noi_dung": "> Gieo hạt yêu thương – Nở hoa an lạc.\n\nHành trình 5 tháng đào tạo Huấn luyện viên Yoga Trị liệu 100H – K01 tại Trường Quốc tế Yoga & Thiền Greenlife, Đà Nẵng, đã đi đến những ngày cuối cùng.\n\n## Thông tin lễ tốt nghiệp K01\n\n* Thời gian: 16h00 – 20h00, ngày 26/12/2026.\n* Địa điểm: Làng Mê, Hòa Bắc, Đà Nẵng.\n* Trang phục: Màu trắng, lịch sự và trang nhã.\n\nTrân trọng kính mời quý thầy cô, các học viên và bạn bè hữu duyên cùng đến chung vui, ghi dấu một chặng đường ý nghĩa của đại gia đình Yoga trị liệu K01.\n\n[Đọc toàn văn]\n\nCó những cuộc gặp gỡ trong cuộc đời bắt đầu từ một chữ Duyên, được nuôi dưỡng bằng tình thương và lớn lên bằng sự chân thành.\n\nVậy là hành trình 5 tháng đào tạo Huấn luyện viên Yoga Trị liệu 100H – K01 tại Trường Quốc tế Yoga & Thiền Greenlife, Đà Nẵng, đã đi đến những ngày cuối cùng.\n\nNăm tháng không quá dài, nhưng đủ để thầy trò cùng nhau học hỏi, thực hành, lắng nghe và trưởng thành.\n\nTừ những bài học về cơ thể, hơi thở, vận động phục hồi đến những kiến thức chăm sóc sức khỏe bằng Y học cổ truyền, mỗi học viên từng bước vun bồi nền tảng chuyên môn, học cách chăm sóc chính mình và nuôi dưỡng khả năng chăm sóc người khác.\n\nĐiều quý giá nhất đối với thầy không chỉ là những tấm chứng nhận tốt nghiệp, mà còn là sự trưởng thành của mỗi học viên, sự gắn kết giữa những con người cùng chung chí hướng và những hạt giống yêu thương được gieo xuống trong suốt hành trình ấy.\n\nBởi một người HLV Yoga trị liệu không chỉ cần có kiến thức và kỹ năng, mà còn cần một trái tim biết lắng nghe, một đôi bàn tay biết nâng niu và một thái độ khiêm nhường trước sức khỏe của mỗi con người.\n\nBiết ơn những duyên lành đã đưa thầy trò gặp nhau. Biết ơn sự tin tưởng, kiên trì và tinh thần học hỏi của các học viên. Biết ơn Trường Quốc tế Yoga & Thiền Greenlife đã tạo nên không gian để những giá trị tốt đẹp này được nuôi dưỡng và lan tỏa.\n\n## Thông tin lễ tốt nghiệp K01\n\nThời gian: 16h00 – 20h00, ngày 26/12/2026.\n\nĐịa điểm: Làng Mê, Hòa Bắc, Đà Nẵng.\n\nTrang phục: Màu trắng, lịch sự và trang nhã.\n\nTrân trọng kính mời quý thầy cô, các học viên và bạn bè hữu duyên cùng đến chung vui, ghi dấu một chặng đường ý nghĩa của đại gia đình Yoga trị liệu K01.\n\nKhóa tiếp theo: [Chiêu sinh K02 – Huấn luyện viên Yoga Trị liệu 100H](/hoc-vien/yoga-tri-lieu-100h/)\n\nĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT\n\nHiểu mình · Biết chăm sóc · Sống tỉnh thức."},
   // Chiêu sinh K2 KTV xoa bóp ấn huyệt tại Đà Nẵng (Thầy gửi 19/12/2026): poster theo mẫu (anh-goc/cong-dong/poster-k2-xoa-bop/), nội dung theo khóa Quảng Ngãi + thông tin Thầy bổ sung. Ghim, mở đăng ký quan tâm.
   {"khoa": "chieu-sinh-ktv-xoa-bop-dn-k2-2027", "loai": "Thông báo", "ghim": 1, "dang_ky": 1, "dia_diem": "62 Nguyễn Thuật, Hòa Khánh, Đà Nẵng", "tieu_de": "Chiêu sinh K2 – Kỹ thuật viên Xoa bóp Ấn huyệt theo Y học cổ truyền và Y học tự nhiên tại Đà Nẵng · Khai giảng tháng 03/2027", "anh": ["/assets/img/cong-dong/chieu-sinh-k2-xoa-bop-dn-2027-poster.webp", "/assets/img/cong-dong/lop-xoa-bop-dn-1.webp", "/assets/img/cong-dong/lop-xoa-bop-dn-2.webp"], "tom_tat": "Khóa KTV Xoa bóp Ấn huyệt K2 tại 62 Nguyễn Thuật, Hòa Khánh, Đà Nẵng, khai giảng tháng 03/2027: 3 tháng, lý thuyết online buổi tối, thực hành trực tiếp, tối đa 10 học viên, chứng nhận nghề KTV, tặng khóa Naturopathy. Ưu đãi 10 triệu/học viên (giảm từ 25 triệu) cho 7 học viên đầu.", "noi_dung": "> Học để biết chăm sóc – Học để biết phụng sự.\n\nKhóa đào tạo Kỹ thuật viên Xoa bóp Ấn huyệt – Chăm sóc sức khỏe theo Y học cổ truyền và Y học tự nhiên K2 tại Đà Nẵng khai giảng tháng 03/2027, dành cho tất cả mọi người muốn học để chăm sóc bản thân, gia đình và cộng đồng.\n\n## Bốn điểm nổi bật\n\n* Y học cổ truyền: Huyệt vị, kinh lạc và chăm sóc sức khỏe theo Y học cổ truyền.\n* Xoa bóp ấn huyệt: Kỹ thuật xoa, xát, day, miết, bóp, ấn huyệt và thư giãn cơ.\n* Y học tự nhiên: Tặng kèm khóa Naturopathy về ăn uống, vận động, hơi thở thuận tự nhiên.\n* Chứng nhận nghề: Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt.\n\n## Thông tin khóa học\n\n* Khai giảng: Tháng 03/2027, khóa học 3 tháng.\n* Lịch học: Lý thuyết online buổi tối, thực hành trực tiếp tại Đà Nẵng.\n* Học phí: Ưu đãi giảm từ 25 triệu còn 10 triệu đồng/học viên, dành cho 7 học viên đầu tiên.\n* Sĩ số: Tối đa 10 học viên.\n\n## Quyền lợi\n\n* Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt.\n* Tặng kèm khóa học Y học tự nhiên Naturopathy.\n* Lớp nhỏ, tối đa 10 học viên, được cầm tay chỉ việc từng kỹ thuật.\n* Lý thuyết online buổi tối, thực hành trực tiếp dưới sự giám sát.\n\nĐăng ký quan tâm ngay bên dưới, hoặc nhắn Hotline/Zalo 0915.472.315 để giữ suất ưu đãi.\n\n[Đọc toàn văn]\n\nHỌC ĐỂ BIẾT CHĂM SÓC – HỌC ĐỂ BIẾT PHỤNG SỰ\n\nBạn muốn biết cách chăm sóc sức khỏe cho cha mẹ, người thân khi đau nhức, mỏi cổ vai gáy, đau lưng, căng cơ?\n\nBạn muốn học xoa bóp bấm huyệt, massage theo Y học cổ truyền để tự chăm sóc bản thân và gia đình?\n\nHay bạn đang tìm một khóa học thực hành về chăm sóc sức khỏe tự nhiên tại Đà Nẵng?\n\nTHẦY NHƠN CHIÊU SINH KHÓA K2 – KỸ THUẬT VIÊN XOA BÓP ẤN HUYỆT, CHĂM SÓC SỨC KHỎE THEO Y HỌC CỔ TRUYỀN VÀ Y HỌC TỰ NHIÊN TẠI ĐÀ NẴNG\n\n1. NỘI DUNG ĐÀO TẠO\n\n* Nhận diện thể trạng, quan sát biểu hiện và dấu hiệu sức khỏe thường gặp.\n* Kỹ thuật xoa bóp, massage thư giãn.\n* Bấm huyệt và chăm sóc theo hệ thống kinh lạc YHCT.\n* Kỹ thuật thư giãn cơ, hỗ trợ cân bằng vận động.\n* Phương pháp dưỡng sinh và chăm sóc thân tâm.\n* Thực hành truyền năng lượng theo định hướng tâm pháp.\n* Hướng dẫn ăn uống, vận động, hít thở và chăm sóc sức khỏe chủ động.\n* Tặng kèm khóa học Y học tự nhiên Naturopathy.\n\n2. THÔNG TIN KHÓA K2\n\nKhai giảng: Tháng 03/2027.\n\nThời gian: 3 tháng.\n\nLịch học: Lý thuyết online buổi tối, thực hành trực tiếp tại Đà Nẵng.\n\nNơi học: 62 Nguyễn Thuật, Hòa Khánh, Đà Nẵng.\n\nHọc phí: Ưu đãi giảm từ 25 triệu còn 10 triệu đồng/học viên, dành cho 7 học viên đầu tiên.\n\nSĩ số: Tối đa 10 học viên.\n\nĐối tượng: Dành cho tất cả mọi người.\n\nChứng nhận: Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt.\n\n3. GIẢNG DẠY TRỰC TIẾP\n\nY sĩ YHCT – Thầy Nguyễn Quý Nhơn (Đức Nghiêm Trí). Giấy phép hành nghề số 802/QNG-GPHN.\n\n4. ĐĂNG KÝ\n\nHotline/Zalo: 0915.472.315.\n\nMột người biết chăm sóc sức khỏe cho chính mình sẽ có thêm khả năng chăm sóc những người thân yêu.\n\nLưu ý: Khóa học trang bị kỹ năng chăm sóc sức khỏe theo Y học cổ truyền, không thay thế chẩn đoán và điều trị y khoa. Phần thực hành năng lượng thuộc góc nhìn văn hóa · tâm linh, hỗ trợ thư giãn, không thay thế điều trị.\n\nHình ảnh trong bài: Thầy Nhơn hướng dẫn học viên thực hành xoa bóp.\n\nĐỨC NGHIÊM TRÍ – SỨC KHỎE TỈNH THỨC VIỆT\n\nHiểu mình · Biết chăm sóc · Sống tỉnh thức."},
-  // Lễ tốt nghiệp KTV chăm sóc sức khỏe 10/01/2027 (Thầy gửi poster 30/12/2026); đơn đăng ký ở trang /le-tot-nghiep/.
+  // Lễ tốt nghiệp KTV chăm sóc sức khỏe 10/01/2027 (Thầy gửi poster 30/12/2026); đơn ở trang /su-kien/le-tot-nghiep-2027/.
   {"khoa": "le-tot-nghiep-ktv-2027-01", "loai": "Giao lưu", "ngay": "2027-01-10", "gio": "7:30 – 11:30", "dia_diem": "Khu du lịch sinh thái An Bình, Nghĩa Giang, Quảng Ngãi", "tieu_de": "Lễ tốt nghiệp Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền · Giao lưu cộng đồng đầu năm 2027", "anh": ["/assets/img/cong-dong/le-tot-nghiep-ktv-2027.webp"], "tom_tat": "Trân trọng kính mời quý học viên và cộng đồng. 7:30 – 11:30 Chủ nhật 10/01/2027 tại Khu du lịch sinh thái An Bình, Nghĩa Giang, Quảng Ngãi. Hạn đăng ký: thứ Năm 07/01/2027.", "noi_dung": "Trân trọng kính mời quý học viên và cộng đồng.\n\n## Chương trình\n\n* 7:30 – 9:00: Yoga & Thiền.\n* 9:00 – 10:00: Vinh danh, trao chứng nhận.\n* 10:00 – 11:30: Tiệc trưa, giao lưu văn nghệ.\n\nHạn đăng ký: thứ Năm, 07/01/2027.\n\n[Đăng ký tham dự tại đây](/le-tot-nghiep/)"},
   // Bài trên trang Facebook của Thầy (28/12/2026 Thầy giao đăng lại): giữ lời Thầy, bỏ biểu tượng cảm xúc, hashtag, số điện thoại cũ,
   // giá và lịch đã qua, câu khẳng định công dụng; "tôi/mình" đổi thành "Thầy Nhơn". Ngày là ngày đăng Facebook.
@@ -174,6 +175,7 @@ const CAP_NHAT = [
 // Thay vài câu trong bài đã gieo (một lần mỗi khóa), phần còn lại giữ nguyên kể cả chỗ Thầy đã sửa tay.
 // 23/12/2026: Thầy dặn không công khai đơn vị cấp chứng nhận khóa xoa bóp trên web, ai quan tâm thì tư vấn riêng. Khóa Yoga vẫn ghi Yoga Alliance.
 const THAY_CAU = [
+  {"khoa": "le-tot-nghiep-2027-link", "tieu_de": "Lễ tốt nghiệp Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền · Giao lưu cộng đồng đầu năm 2027", "thay": [["[Đăng ký tham dự tại đây](/le-tot-nghiep/)", "[Xác nhận tham dự tại đây](/su-kien/le-tot-nghiep-2027/)"]]},
   {"khoa": "chung-nhan-tu-van-rieng-14", "tieu_de": "Chiêu sinh lớp học Xoa bóp bấm huyệt – Massage trị liệu theo Y học cổ truyền tại Quảng Ngãi · Khai giảng tháng 01/2027", "thay": [["* Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt.", "* Có cấp giấy chứng nhận. Chi tiết Thầy Nhơn tư vấn riêng."]]},
   {"khoa": "chung-nhan-tu-van-rieng-25", "tieu_de": "Chiêu sinh K2 – Kỹ thuật viên Xoa bóp Ấn huyệt theo Y học cổ truyền và Y học tự nhiên tại Đà Nẵng · Khai giảng tháng 03/2027", "thay": [["* Chứng nhận nghề: Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt.", "* Chứng nhận: Có cấp giấy chứng nhận. Chi tiết Thầy Nhơn tư vấn riêng."], ["Chứng nhận: Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt.", "Chứng nhận: Có cấp giấy chứng nhận. Chi tiết Thầy Nhơn tư vấn riêng."], ["* Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt.", "* Có cấp giấy chứng nhận. Chi tiết Thầy Nhơn tư vấn riêng."], ["chứng nhận nghề KTV", "có cấp giấy chứng nhận"]]},
   // Thầy chốt lại cùng ngày: giữ chữ "Chứng nhận nghề", không ghi đơn vị cấp.
@@ -212,10 +214,9 @@ function layCookie(req, ten) {
   return m ? m[1] : '';
 }
 
-// Đơn dự lễ tốt nghiệp (30/12/2026), trang /le-tot-nghiep/. Khóa = mã lễ (LTN_MA trong build.py), han = ngày cuối nhận đơn (giờ VN).
-const LE_TOT_NGHIEP = { 'ktv-2027-01': { ten: 'Lễ tốt nghiệp KTV 10/01/2027', han: '2027-01-07' } };
-const LE_VAI_TRO = ['Học viên', 'Đơn vị, tổ chức', 'Cá nhân', 'Cộng đồng'];
-const LE_PHAN = ['yoga', 'le', 'tiec'];
+// Đơn dự sự kiện (30/12/2026), trang /su-kien/<slug>/. Thông tin sự kiện: noi-dung/su-kien/*.json → su-kien-du-lieu.js.
+const DK_TRANG_THAI = ['Chờ xác nhận', 'Đã xác nhận', 'Không tham dự'];
+const maDon = (x) => `${SU_KIEN[x.le]?.tien_to || 'SK'}-${String(x.id).padStart(3, '0')}`;
 
 export class CongDong {
   constructor(ctx, env) {
@@ -233,6 +234,8 @@ export class CongDong {
       chuong_trinh TEXT, ghi_chu TEXT, da_lien_he INTEGER DEFAULT 0, luc TEXT)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS dk_le (id INTEGER PRIMARY KEY AUTOINCREMENT, le TEXT, ho_ten TEXT, dien_thoai TEXT,
       dia_chi TEXT, vai_tro TEXT, don_vi TEXT DEFAULT '', phan TEXT, di_cung INTEGER DEFAULT 0, ghi_chu TEXT, luc TEXT)`);
+    if (!this.sql.exec("SELECT 1 FROM pragma_table_info('dk_le') WHERE name='trang_thai'").toArray().length)
+      this.sql.exec("ALTER TABLE dk_le ADD COLUMN trang_thai TEXT DEFAULT 'Chờ xác nhận'");
     this.sql.exec('CREATE TABLE IF NOT EXISTS phien (token TEXT PRIMARY KEY, tk TEXT, het_han INTEGER, dau TEXT)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS gioi_han (khoa TEXT PRIMARY KEY, so INTEGER, tu INTEGER)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS cai_dat (k TEXT PRIMARY KEY, v TEXT)');
@@ -390,25 +393,25 @@ export class CongDong {
         return json({ ok: true });
       }
 
-      if (duong[0] === 'dang-ky-le' && m === 'POST') {
+      if (duong[0] === 'dang-ky-su-kien' && m === 'POST') {
         const d = await req.json().catch(() => ({}));
         if (d.website) return json({ ok: true });
-        const le = Object.hasOwn(LE_TOT_NGHIEP, d.le) ? LE_TOT_NGHIEP[d.le] : null;
-        if (!le) return loi('Không tìm thấy buổi lễ này.');
-        if (homNay() > le.han) return loi('Đã hết hạn đăng ký.');
+        const sk = Object.hasOwn(SU_KIEN, d.le) ? SU_KIEN[d.le] : null;
+        if (!sk) return loi('Không tìm thấy sự kiện này.');
+        if (homNay() > sk.han || Date.now() >= Date.parse(sk.ket_thuc)) return loi('Đã hết hạn xác nhận.');
         const ho_ten = chu(d.ho_ten, 80), dt = chu(d.dien_thoai, 20).replace(/[\s.()-]/g, '').replace(/^\+?84/, '0');
-        if (!ho_ten || !/^0\d{9}$/.test(dt)) return loi('Xin ghi họ tên và số điện thoại đúng, ví dụ 0915 472 315.');
-        if (!LE_VAI_TRO.includes(d.vai_tro)) return loi('Xin chọn tư cách tham dự.');
-        const dia_chi = chu(d.dia_chi, 160), don_vi = d.vai_tro === LE_VAI_TRO[1] ? chu(d.don_vi, 120) : '';
-        if (!dia_chi) return loi('Xin ghi địa chỉ.');
-        if (d.vai_tro === LE_VAI_TRO[1] && !don_vi) return loi('Xin ghi tên đơn vị.');
-        const phan = LE_PHAN.filter(x => Array.isArray(d.phan) && d.phan.includes(x));
-        if (!phan.length) return loi('Xin chọn ít nhất một phần tham gia.');
+        if (!ho_ten || !/^0\d{9}$/.test(dt)) return loi('Xin ghi họ tên và số điện thoại đúng, đủ 10 số.');
+        if (!sk.doi_tuong.includes(d.vai_tro)) return loi('Xin chọn quý vị là học viên hay khách mời.');
+        const phan = Object.keys(sk.hoat_dong).filter(x => Array.isArray(d.phan) && d.phan.includes(x));
+        if (!phan.length) return loi('Xin chọn ít nhất một hoạt động.');
         if (d.dong_y !== true) return loi('Xin đánh dấu ô đồng ý.');
-        if (this.vuotGioiHan('dkl:' + ip, 20, 3600)) return loi('Bạn gửi nhiều quá, xin thử lại sau.', 429);
-        this.sql.exec('INSERT INTO dk_le (le, ho_ten, dien_thoai, dia_chi, vai_tro, don_vi, phan, di_cung, ghi_chu, luc) VALUES (?,?,?,?,?,?,?,?,?,?)',
-          d.le, ho_ten, dt, dia_chi, d.vai_tro, don_vi, phan.join(','), Math.min(Math.max(parseInt(d.di_cung, 10) || 0, 0), 10), chu(d.ghi_chu, 300), new Date().toISOString());
-        return json({ ok: true });
+        if (this.vuotGioiHan('dkl:' + ip, 20, 3600)) return loi('Đã gửi nhiều lần quá, xin đợi một giờ.', 429);
+        if (this.sql.exec('SELECT 1 FROM dk_le WHERE le=? AND dien_thoai=?', d.le, dt).toArray().length)
+          return loi('Số điện thoại này đã xác nhận trước đó. Muốn đổi thông tin, xin nhắn Ban tổ chức.', 409);
+        const so = Math.min(Math.max(parseInt(d.so_nguoi, 10) || 1, 1), 11);  // gồm cả người đăng ký; bảng lưu số người đi cùng
+        const id = this.sql.exec('INSERT INTO dk_le (le, ho_ten, dien_thoai, dia_chi, vai_tro, don_vi, phan, di_cung, ghi_chu, luc) VALUES (?,?,?,?,?,?,?,?,?,?) RETURNING id',
+          d.le, ho_ten, dt, chu(d.dia_chi, 160), d.vai_tro, chu(d.don_vi, 120), phan.join(','), so - 1, chu(d.ghi_chu, 300), new Date().toISOString()).toArray()[0].id;
+        return json({ ok: true, ma: maDon({ le: d.le, id }) });
       }
 
       // ---------- Quản trị ----------
@@ -496,8 +499,14 @@ export class CongDong {
         return json({ ok: true });
       }
       if (duong[1] === 'le' && !duong[2] && m === 'GET') {
-        const ten = Object.fromEntries(Object.entries(LE_TOT_NGHIEP).map(([k, v]) => [k, v.ten]));
-        return json({ ten, dk: this.sql.exec('SELECT * FROM dk_le ORDER BY id DESC').toArray() });
+        const dk = this.sql.exec('SELECT * FROM dk_le ORDER BY id DESC').toArray().map(x => ({ ...x, ma: maDon(x) }));
+        return json({ su_kien: SU_KIEN, trang_thai: DK_TRANG_THAI, dk });
+      }
+      if (duong[1] === 'le' && duong[2] && m === 'PUT') {
+        const d = await req.json().catch(() => ({}));
+        if (!DK_TRANG_THAI.includes(d.trang_thai)) return loi('Trạng thái không đúng.');
+        this.sql.exec('UPDATE dk_le SET trang_thai=? WHERE id=?', d.trang_thai, parseInt(duong[2], 10));
+        return json({ ok: true });
       }
       if (duong[1] === 'le' && duong[2] && m === 'DELETE') {
         this.sql.exec('DELETE FROM dk_le WHERE id=?', parseInt(duong[2], 10));

@@ -187,37 +187,21 @@ document.querySelectorAll('form[data-dang-ky]').forEach((f) => {
 });
 
 /* Đăng ký học (22/12/2026): gửi thẳng về trang quản trị, không cần mở email */
-/* Đơn dự lễ tốt nghiệp (30/12/2026) dùng chung cách gửi này; quá hạn thì khóa đơn */
-document.querySelectorAll('form[data-dang-ky-hoc], form[data-dang-ky-le]').forEach((f) => {
-  const le = 'dangKyLe' in f.dataset;
-  if (le && new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10) > f.dataset.han) {
-    const het = document.createElement('div');
-    het.className = 'dk-xong'; het.innerHTML = '<b>Đã hết hạn đăng ký.</b>Bạn muốn tham dự, xin gọi hoặc nhắn Zalo cho Thầy Nhơn: 0915.472.315.';
-    f.replaceChildren(het);
-    document.querySelectorAll('[data-ltn-nut]').forEach((n) => { n.textContent = 'Đã hết hạn đăng ký'; });
-    return;
-  }
-  if (le) {  // chỉ đơn vị, tổ chức mới cần ghi tên đơn vị
-    const dv = f.querySelector('[data-ltn-dv]');
-    const doi = () => { const co = f.elements.vai_tro.value === 'Đơn vị, tổ chức'; dv.hidden = !co; f.elements.don_vi.required = co; };
-    f.addEventListener('change', doi); doi();
-  }
+document.querySelectorAll('form[data-dang-ky-hoc]').forEach((f) => {
   const bao = f.querySelector('.thong-bao'), nut = f.querySelector('[type=submit]');
   const noi = (t, loi) => { bao.textContent = t; bao.classList.add('hien'); bao.classList.toggle('thong-bao--loi', !!loi); };
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!f.reportValidity()) return;
     const du = Object.fromEntries(new FormData(f)); du.dong_y = f.elements.dong_y.checked;
-    if (le) { du.phan = [...f.querySelectorAll('[name=phan]:checked')].map((o) => o.value); if (!du.phan.length) { noi('Xin chọn ít nhất một phần tham gia.', true); return; } }
     nut.disabled = true; noi('Đang gửi…');
     try {
-      const r = await fetch(`/api/cong-dong/dang-ky-${le ? 'le' : 'hoc'}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(du) });
+      const r = await fetch('/api/cong-dong/dang-ky-hoc', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(du) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d.ok) throw new Error(d.loi || '');
       const xong = document.createElement('div');
       xong.className = 'dk-xong'; xong.tabIndex = -1; xong.setAttribute('role', 'status');
-      xong.innerHTML = le ? `<b>Thầy Nhơn đã nhận được đăng ký của bạn.</b>Hẹn gặp bạn lúc 7:30, Chủ nhật 10/01/2027 tại Khu du lịch sinh thái An Bình, Nghĩa Giang, Quảng Ngãi. Muốn đổi số người đi cùng, bạn nhắn Zalo.
-        <div class="nhom-nut"><a class="nut" href="https://zalo.me/${CAI_DAT.zalo}" target="_blank" rel="noopener">Nhắn Zalo</a></div>` : `<b>Tôi đã nhận được đăng ký của bạn.</b>Tôi sẽ liên hệ lại qua số điện thoại bạn để lại. Muốn trao đổi sớm hơn, bạn nhắn Zalo cho tôi.
+      xong.innerHTML = `<b>Tôi đã nhận được đăng ký của bạn.</b>Tôi sẽ liên hệ lại qua số điện thoại bạn để lại. Muốn trao đổi sớm hơn, bạn nhắn Zalo cho tôi.
         <div class="nhom-nut"><a class="nut" href="https://zalo.me/${CAI_DAT.zalo}" target="_blank" rel="noopener">Nhắn Zalo</a></div>`;
       f.replaceChildren(xong); xong.focus({ preventScroll: true }); xong.scrollIntoView({ block: 'center' });
     } catch (err) {
@@ -226,6 +210,9 @@ document.querySelectorAll('form[data-dang-ky-hoc], form[data-dang-ky-le]').forEa
     }
   });
 });
+
+/* Thẻ sự kiện ở trang chủ: tự ẩn khi sự kiện kết thúc */
+document.querySelectorAll('[data-het]').forEach((o) => { if (Date.now() >= Date.parse(o.dataset.het)) o.remove(); });
 
 /* Năm ở chân trang */
 document.querySelectorAll('[data-nam]').forEach((el) => { el.textContent = new Date().getFullYear(); });
