@@ -4,6 +4,7 @@ const { chromium } = require('playwright');
 const path = require('path');
 const RA = path.join(__dirname, '../../site/assets/img/og/');
 const O = {
+  'le-tot-nghiep': ['Lễ tốt nghiệp', 'Chủ nhật 10/01/2027 · An Bình, Quảng Ngãi', ['thien', 'tot-nghiep', 'com', 'yeu-thuong']],
   'cham-soc': ['Xoa bóp bấm huyệt', 'Quảng Ngãi · đặt lịch trước', ['xoa-bop', 'bam-huyet', 'ngam-chan', 'xong-hoi']],
   'cham-soc-duong-sinh': ['Chăm sóc & Dưỡng sinh', 'Từ đôi tay Thầy, đến sự tự chăm sóc của bạn', ['xoa-bop', 'ngam-chan', 'la', 'sach']],
   'suc-khoe-tu-than': ['Sức khỏe tự thân', 'Năm trụ cột · đủ Thân, Tâm, Trí', ['tho-bung', 'vung-tay', 'com', 'ngam-chan', 'thien']],

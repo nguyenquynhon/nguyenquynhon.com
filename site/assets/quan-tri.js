@@ -91,8 +91,30 @@
         h('button', { type: 'button', class: 'qt__xoa-dk', onclick: () => { if (confirm(`Xóa đơn của ${x.ho_ten}?`)) goi('hoc/' + x.id, { method: 'DELETE' }).then(taiHoc); } }, 'Xóa đơn')))) : h('p', { class: 'mo' }, 'Chưa có đơn nào.'));
     }).catch(() => { o.hidden = true; });
   }
+  // Đơn dự lễ tốt nghiệp gửi từ trang /le-tot-nghiep/: tổng số người từng phần để đặt tiệc, sắp chỗ
+  const PHAN_LE = { yoga: 'Yoga & Thiền', le: 'Lễ trao chứng nhận', tiec: 'Tiệc trưa' };
+  function taiLe() {
+    const o = $('[data-qt-le]');
+    goi('le').then(({ dk, ten }) => {
+      o.hidden = !dk.length;
+      if (!dk.length) return;
+      o.replaceChildren(...Object.keys(ten).filter(k => dk.some(x => x.le === k)).flatMap(k => {
+        const ds = dk.filter(x => x.le === k), nguoi = l => l.reduce((s, x) => s + 1 + x.di_cung, 0);
+        const trung = x => ds.filter(y => y.dien_thoai === x.dien_thoai).length > 1;
+        const phan = x => x.phan.split(',').map(p => PHAN_LE[p]).join(', ');
+        const dong = Object.entries(PHAN_LE).map(([p, t]) => `${t}: ${nguoi(ds.filter(x => x.phan.split(',').includes(p)))}`).join(' · ');
+        const chu = [...ds].reverse().map((x, i) => `${i + 1}. ${x.ho_ten} · ${x.dien_thoai} · ${x.dia_chi} · ${x.don_vi || x.vai_tro} · ${1 + x.di_cung} người · ${phan(x)}${x.ghi_chu ? ' · ' + x.ghi_chu : ''}`).join('\n');
+        return [h('h2', {}, `${ten[k]}: ${ds.length} đơn, ${nguoi(ds)} người`), h('p', { class: 'mo' }, `Số người từng phần: ${dong}`),
+          h('button', { class: 'nut vien', type: 'button', onclick: e => navigator.clipboard.writeText(`${ten[k]}\n${chu}`).then(() => { e.target.textContent = 'Đã chép ✓'; }) }, 'Chép danh sách'),
+          h('ol', { class: 'qt__dk-ds' }, ds.map(x => h('li', {}, h('b', {}, x.ho_ten), ' · ',
+            h('a', { href: 'https://zalo.me/' + x.dien_thoai, target: '_blank', rel: 'noopener' }, x.dien_thoai), ` · ${x.vai_tro}${x.don_vi ? ': ' + x.don_vi : ''} · ${1 + x.di_cung} người`,
+            trung(x) ? ' · Trùng số, xin kiểm tra' : '', h('small', {}, x.dia_chi), h('small', {}, phan(x)), x.ghi_chu ? h('small', {}, x.ghi_chu) : '', h('small', {}, new Date(x.luc).toLocaleString('vi-VN')),
+            h('button', { type: 'button', class: 'qt__xoa-dk', onclick: () => { if (confirm(`Xóa đơn của ${x.ho_ten}?`)) goi('le/' + x.id, { method: 'DELETE' }).then(taiLe); } }, 'Xóa đơn'))))];
+      }));
+    }).catch(() => { o.hidden = true; });
+  }
   function taiDS() {
-    hien('ds'); taiHoc();
+    hien('ds'); taiHoc(); taiLe();
     oDS.replaceChildren(h('p', { class: 'mo' }, 'Đang tải…'));
     goi('bai').then(d => {
       if (!d.bai.length) return oDS.replaceChildren(h('p', { class: 'mo' }, 'Chưa có bài nào. Bấm "+ Bài mới" để đăng bài đầu tiên.'));

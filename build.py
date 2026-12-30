@@ -4701,6 +4701,7 @@ quan_tri = f'''
     <span class="qt__tab" role="tablist"><button type="button" role="tab" data-qt-tab="dl" hidden>Đặt lịch</button><button type="button" role="tab" data-qt-tab="cd">Cộng đồng</button><button type="button" role="tab" data-qt-tab="pl">Pháp Lành</button><button type="button" role="tab" data-qt-tab="as" hidden>84 Asana</button></span>
     <button class="nut vien" type="button" data-qt-thoat>Đăng xuất</button></div>
   <div data-qt-chinh hidden>
+    <section class="the qt__hoc" data-qt-le hidden></section>
     <section class="the qt__hoc" data-qt-hoc hidden></section>
     <div class="qt__thanh"><span class="qt__nut"><a class="nut vien" href="dong-hanh.html" target="_blank">Xem trang Cộng đồng ↗</a><button class="nut" type="button" data-qt-moi>+ Bài mới</button></span></div>
     <div data-qt-ds></div>
@@ -9661,7 +9662,7 @@ PE_PAGES = [('pe/index.html', 'Chương trình thực hành · Tự đánh giá,
 QRT_TEN = 'quyen-rieng-tu.html'
 LT_TEN = 'st-luu-tam.html'
 LT_TEN_TRANG = 'Giải Mã Bản Đồ Sức Khỏe'  # tên trang, Thầy chốt 29/12/2026; đổi ở đây là đổi khắp web
-QRT_CAP_NHAT = '29/12/2026'
+QRT_CAP_NHAT = '30/12/2026'
 QRT_TOM = [
     ('sach', 'Đọc và tập', 'Không cần cho thông tin'), ('khien', 'Hỏi rất ít', 'Chỉ hỏi điều cần cho việc bạn chọn'),
     ('khoa', 'Không bán dữ liệu', 'Không quảng cáo, không theo dõi'), ('chia-khoa', 'Bạn làm chủ', 'Tự tải về, tự xóa, hoặc nhắn tôi')]
@@ -9699,6 +9700,7 @@ QRT_MUC = [
         'Nếu bạn chọn "Nhớ thông tin cho lần sau", web tạo tài khoản bằng số điện thoại và lưu tên cùng tình trạng sức khỏe vào tài khoản đó để tự điền sẵn khi bạn đặt lịch lần sau. Bạn xóa được ngay ở trang Đặt lịch bằng nút "Xóa thông tin đã nhớ". Muốn xóa cả đơn đã gửi, bạn nhắn tôi.',
         'Khách khác chỉ thấy mỗi ngày còn mấy chỗ, không thấy ai đã đặt. Địa chỉ IP được dùng để giới hạn số lần gửi, chống gửi rác.',
         'Trang <a href="hv-dang-ky.html">Đăng ký học</a> lưu họ tên, số điện thoại, chương trình bạn chọn, lời nhắn và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ lại. Bạn nhắn tôi thì đơn được xóa.',
+        'Trang <a href="le-tot-nghiep.html">Lễ tốt nghiệp</a> lưu họ tên, số điện thoại, địa chỉ, tư cách tham dự, tên đơn vị (nếu có), phần bạn tham gia, số người đi cùng, lời nhắn và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ, sắp chỗ. Bạn nhắn tôi thì đơn được xóa.',
         'Tin nhắn qua Zalo và email đi theo chính sách của Zalo và Google. Tôi chỉ dùng những gì bạn gửi để trả lời, sắp lịch và chăm sóc, không dùng vào việc khác.']),
     (f'Khi bạn dùng trang {LT_TEN_TRANG}', [
         f'Khi bạn bấm giải mã ở trang {LT_TEN_TRANG}, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ của web để tính, rồi trả kết quả ngay. Khi bạn chưa bấm lưu, máy chủ không lưu những thông tin này. Địa chỉ IP được dùng tạm để giới hạn số lần tra liên tiếp. Những điều bạn đánh dấu ở phần câu hỏi ở lại trên máy của bạn, không gửi đi đâu.',
@@ -10911,6 +10913,84 @@ chin_dong_tac = f"""
 
 
 
+# ================= LỄ TỐT NGHIỆP KTV CHĂM SÓC SỨC KHỎE BẰNG YHCT · 10/01/2027 (Thầy giao 30/12/2026) =================
+# Trang mời + đơn đăng ký /le-tot-nghiep/. Thông tin lấy đúng poster Thầy gửi; hạn đăng ký 07/01/2027.
+# Hạn nhận đơn phải khớp LE_TOT_NGHIEP ở worker/cong-dong.js. Lễ sau: đổi thông tin ở đây, đổi mã + hạn ở worker.
+LTN_TEN = 'le-tot-nghiep.html'
+LTN_MA, LTN_HAN = 'ktv-2027-01', '2027-01-07'
+DUONG[LTN_TEN], TEN_DUONG['le-tot-nghiep/'] = 'le-tot-nghiep/', 'Lễ tốt nghiệp'
+CHA_RIENG['le-tot-nghiep/'] = 'cong-viec/'
+CN_GIU.add(LTN_TEN)
+LTN_CT = [('thien', '7:30 – 9:00', 'Yoga &amp; Thiền', 'yoga', 'Vận động nhẹ, ngồi yên giữa thiên nhiên.'), ('tot-nghiep', '9:00 – 10:00', 'Vinh danh, trao chứng nhận', 'le', 'Ghi nhận chặng đường học tập của học viên.'),
+          ('com', '10:00 – 11:30', 'Tiệc trưa, giao lưu văn nghệ', 'tiec', 'Cùng ăn, cùng hát, cùng trò chuyện.')]
+# Thầy 30/12/2026: đơn cần tên, đơn vị hoặc cá nhân / học viên / cộng đồng, số điện thoại, địa chỉ. Đổi thì sửa cả LE_VAI_TRO ở worker.
+LTN_AI = ['Học viên', 'Đơn vị, tổ chức', 'Cá nhân', 'Cộng đồng']
+# Ý nghĩa buổi lễ: viết theo lời Thầy ở thư mời K01 và khóa xoa bóp (biết ơn, trưởng thành, phụng sự)
+LTN_Y = [('tot-nghiep', 'Ghi nhận', 'Sự kiên trì và trưởng thành của mỗi học viên sau những ngày học, thực hành.'),
+         ('yeu-thuong', 'Biết ơn', 'Những duyên lành đã đưa thầy trò, gia đình và bạn bè gặp nhau.'),
+         ('nhom', 'Kết nối', 'Học viên và cộng đồng cùng vận động, trò chuyện, khởi đầu năm mới.')]
+# Sáu nội dung đào tạo lấy từ bài Nhật ký khóa KTV Chăm sóc sức khỏe K12
+LTN_HOC = [('xuong', 'Hiểu cơ thể', 'Cơ, xương, khớp'), ('xoa-bop', 'Xoa bóp', 'Xoa, xát, day, miết, bóp'), ('bam-huyet', 'Huyệt vị', 'Theo Y học cổ truyền'),
+           ('trai-co', 'Thư giãn cơ', 'Giảm căng cơ'), ('ban-tay', 'Thực hành', 'Lực tay, tư thế'), ('khien', 'An toàn', 'Biết khi nào cần đi khám')]
+LTN_BAN_DO = 'https://www.google.com/maps/search/?api=1&amp;query=' + '+'.join(__import__('urllib.parse').parse.quote(x) for x in 'Khu du lịch sinh thái An Bình Nghĩa Giang Quảng Ngãi'.split())
+_ltn_anh = 'assets/img/cong-dong/le-tot-nghiep-ktv-2027'
+le_tot_nghiep = f"""
+<div class="ltn">
+<section class="ltn-mo"><div class="khung ltn-mo__luoi">
+  <div class="ltn-mo__chu">
+    <p class="ltn-moi">Trân trọng kính mời quý học viên và cộng đồng</p>
+    <h1>Lễ tốt nghiệp</h1>
+    <p class="ltn-phu">Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền</p>
+    <p class="ltn-gl">Giao lưu cộng đồng đầu năm 2027</p>
+    <ul class="ltn-tin">
+      <li>{hinh('lich', 56)}<span><b>Chủ nhật, 10/01/2027</b>7:30 – 11:30</span></li>
+      <li>{hinh('ban-do', 56)}<span><b>Khu du lịch sinh thái An Bình</b>Nghĩa Giang, Quảng Ngãi · <a href="{LTN_BAN_DO}" target="_blank" rel="noopener">Tìm đường</a></span></li>
+    </ul>
+    <a class="nut ltn-nut" href="#dang-ky" data-ltn-nut>Đăng ký tham dự</a>
+    <p class="ltn-han">Hạn đăng ký: <b>thứ Năm, 07/01/2027</b></p>
+  </div>
+  <a class="ltn-mo__anh" href="{_ltn_anh}.jpg" target="_blank" title="Xem thư mời cỡ lớn"><picture><source type="image/webp" srcset="{_ltn_anh}.webp"><img src="{_ltn_anh}.jpg" alt="Thư mời Lễ tốt nghiệp Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền, 7:30 đến 11:30 Chủ nhật 10/01/2027, Khu du lịch sinh thái An Bình, Nghĩa Giang, Quảng Ngãi" width="1122" height="1402"></picture></a>
+</div></section>
+<section class="ltn-muc ltn-muc--nga" id="y-nghia"><div class="khung ltn-rong">
+  <h2>Ý nghĩa buổi lễ</h2>
+  <p class="ltn-loi">Lễ tốt nghiệp khép lại một chặng đường học và mở ra một chặng đường mới: đem đôi bàn tay đã rèn luyện để chăm sóc mình, chăm sóc người thân và phụng sự cộng đồng.</p>
+  <ul class="ltn-y">{''.join(f'<li>{hinh(h, 84)}<span><h3>{t}</h3><p>{m}</p></span></li>' for h, t, m in LTN_Y)}</ul>
+</div></section>
+<section class="ltn-muc" id="chuong-trinh"><div class="khung ltn-rong">
+  <h2>Chương trình</h2>
+  <p class="ltn-dan">Sáng Chủ nhật, 10/01/2027</p>
+  <ol class="ltn-ct">{''.join(f'<li>{hinh(h, 72)}<span><small>{g}</small><h3>{t}</h3><p>{m}</p></span></li>' for h, g, t, _, m in LTN_CT)}</ol>
+</div></section>
+<section class="ltn-muc ltn-muc--nga" id="khoa-hoc"><div class="khung ltn-rong ltn-hai">
+  <figure><img src="assets/img/cong-dong/fb-doi-ban-tay-2026-05-3.webp" alt="Thầy Nhơn cùng học viên trong một buổi thực hành" width="1082" height="720" loading="lazy"><figcaption>Thầy Nhơn cùng học viên trong một buổi thực hành</figcaption></figure>
+  <div><h2>Học viên đã học gì?</h2>
+  <ul class="ltn-hoc">{''.join(f'<li>{hinh(h, 52)}<span><b>{t}</b>{m}</span></li>' for h, t, m in LTN_HOC)}</ul></div>
+</div></section>
+<section class="ltn-muc"><div class="khung ltn-hep"><blockquote>{XB_LOI_NHAN[1]}<cite>Thầy Nhơn</cite></blockquote></div></section>
+<section class="ltn-muc ltn-muc--dk" id="dang-ky"><div class="khung ltn-hep">
+  <h2>Đăng ký tham dự</h2>
+  <p class="ltn-dan">Hạn cuối: <b>thứ Năm, 07/01/2027</b>. Mỗi gia đình hoặc nhóm chỉ cần một người điền.</p>
+  <form class="form ltn-don" data-dang-ky-le data-han="{LTN_HAN}">
+    <input type="hidden" name="le" value="{LTN_MA}">
+    <label>Họ và tên<input name="ho_ten" required maxlength="80" autocomplete="name" placeholder="Ghi đủ dấu"></label>
+    <label>Số điện thoại / Zalo<input name="dien_thoai" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="Ví dụ 0915 472 315"></label>
+    <label>Địa chỉ<input name="dia_chi" required maxlength="160" autocomplete="street-address" placeholder="Xã, phường, tỉnh thành"></label>
+    <fieldset><legend>Bạn tham dự với tư cách</legend>{''.join(f'<label class="ltn-chon"><input type="radio" name="vai_tro" value="{x}" required><span>{x}</span></label>' for x in LTN_AI)}</fieldset>
+    <label data-ltn-dv hidden>Tên đơn vị, tổ chức<input name="don_vi" maxlength="120" autocomplete="organization"></label>
+    <fieldset><legend>Bạn tham gia phần nào?</legend>{''.join(f'<label class="ltn-chon"><input type="checkbox" name="phan" value="{k}" checked><span>{t}<small>{g}</small></span></label>' for _, g, t, k, _m in LTN_CT)}</fieldset>
+    <label>Số người đi cùng bạn<select name="di_cung">{''.join(f'<option value="{i}">{f"{i} người" if i else "Tôi đi một mình"}</option>' for i in range(11))}</select></label>
+    <label>Lời nhắn (không bắt buộc)<textarea name="ghi_chu" rows="2" maxlength="300" placeholder="Ví dụ: ăn chay, đi cùng trẻ nhỏ"></textarea></label>
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+    <label class="dk__dong-y"><input type="checkbox" name="dong_y" required><span>Tôi đồng ý để Thầy Nhơn lưu các thông tin trên và liên hệ về buổi lễ. <a href="quyen-rieng-tu.html">Quyền riêng tư</a></span></label>
+    <button class="nut ltn-nut" type="submit">Gửi đăng ký</button>
+    <p class="thong-bao" role="status"></p>
+  </form>
+  <p class="ltn-hoi">Cần hỏi thêm: <a href="tel:0915472315">gọi 0915.472.315</a> hoặc <a href="{ZALO}" target="_blank" rel="noopener">nhắn Zalo</a></p>
+</div></section>
+</div>
+"""
+
+
 # ---- Sức khỏe lưu tâm /suc-khoe-tu-than/suc-khoe-luu-tam/ (Thầy giao 29/12/2026): nhập tên, pháp danh, ngày sinh, giới tính → ba tầng: tiên thiên (Đường đời), hậu thiên (Sứ mệnh), bài học sức khỏe (tổng bốn chỉ số).
 # Quy tắc và phép tính GIỮ KÍN trên máy chủ: worker/luu-tam-tinh.js; giao diện: site/assets/luu-tam/trang.js; máy chủ nhớ bảng: worker/luu-tam.js. CSS .lt cuối style.css.
 # LT_MO = False: trang có địa chỉ nhưng noindex, không có lối vào. Mở 30/12/2026 theo lời Thầy.
@@ -11005,7 +11085,7 @@ luu_tam = f"""
 CN_THAN = {LT_TEN: luu_tam, CDT_TEN: chin_dong_tac, 'st-hoi-tho.html': hoi_tho_tru, 'suc-khoe-tu-than.html': suc_khoe_tu_than, 'nyd-gt.html': nyd_tranh, GM_TEN: phap_danh, 'bat-dau.html': bat_dau, 'phap-lanh/an-toan.html': an_toan, 'index.html': home, 'phap-lanh.html': phap_lanh, 'dong-hanh.html': dong_hanh, 'sk-san-pham.html': sk_san_pham, 'cham-soc.html': cham_soc, 'cham-soc-duong-sinh.html': cham_soc_duong_sinh}
 # Tiêu đề ≤ 65 ký tự, từ khóa đứng đầu; mô tả ≤ 155 ký tự, nói rõ được gì, ở đâu (Thầy giao chuẩn SEO 23/12/2026).
 _t = lambda x: f'{x} · {TEN_WEB}'
-CN_TIEU_DE = {'index.html': f'{TEN_WEB} | Chăm sóc sức khỏe tự nhiên tỉnh thức',
+CN_TIEU_DE = {LTN_TEN: _t('Lễ tốt nghiệp KTV Y học cổ truyền 10/01'), 'index.html': f'{TEN_WEB} | Chăm sóc sức khỏe tự nhiên tỉnh thức',
               'bat-dau.html': _t('Hôm nay bạn cần gì? Bài tập ngắn'), 'nyd-gt.html': _t('Triết lý Nhân Y Đạo'),
               'nen-tang.html': _t('Nền tảng chuyên môn'), 'cham-soc-duong-sinh.html': _t('Chăm sóc & Dưỡng sinh'),
               LT_TEN: _t(LT_TEN_TRANG),
@@ -11024,7 +11104,7 @@ CN_TIEU_DE = {'index.html': f'{TEN_WEB} | Chăm sóc sức khỏe tự nhiên t�
               XB_TEN: _t('Học xoa bóp ấn huyệt Quảng Ngãi, Đà Nẵng'), YT_TEN: _t('Khóa học Yoga trị liệu 100 giờ Đà Nẵng'),
               GM_TEN: _t('Ý nghĩa pháp danh Đức Nghiêm Trí'), QRT_TEN: _t('Quyền riêng tư'),
               CC_TEN: _t('Hành trình của Nguyễn Quý Nhơn')}
-CN_MO_TA = {LT_TEN: 'Tên và ngày sinh kể gì về thân tâm bạn? Giải mã theo thần số học và ngũ hành để biết vùng nên lưu tâm. Góc nhìn văn hóa, không thay việc khám bệnh.', CDT_TEN: CDT_MO_TA, 'st-hoi-tho.html': 'Quan sát hơi thở ở bụng hoặc cánh mũi, rồi đi vào ba lớp Thân, Tâm, Trí. Bài cho người mới, tự làm tại nhà, có cột mốc để tự nhận biết.',
+CN_MO_TA = {LTN_TEN: 'Mời dự Lễ tốt nghiệp Kỹ thuật viên chăm sóc sức khỏe, 7:30 Chủ nhật 10/01/2027 tại KDL An Bình, Nghĩa Giang, Quảng Ngãi. Đăng ký trước 07/01.', LT_TEN: 'Tên và ngày sinh kể gì về thân tâm bạn? Giải mã theo thần số học và ngũ hành để biết vùng nên lưu tâm. Góc nhìn văn hóa, không thay việc khám bệnh.', CDT_TEN: CDT_MO_TA, 'st-hoi-tho.html': 'Quan sát hơi thở ở bụng hoặc cánh mũi, rồi đi vào ba lớp Thân, Tâm, Trí. Bài cho người mới, tự làm tại nhà, có cột mốc để tự nhận biết.',
             'suc-khoe-tu-than.html': 'Ăn uống, vận động, hơi thở, tự dưỡng sinh, hàm dưỡng tâm hồn: năm trụ cột tự chăm sóc tại nhà, trong mỗi trụ cột có đủ Thân, Tâm, Trí.',
             'cham-soc-duong-sinh.html': 'Thầy Nhơn chăm sóc trực tiếp tại Quảng Ngãi, sản phẩm dưỡng sinh dùng tại nhà và bài tập tự chăm sóc. Mỗi mục có giá, bấm vào để xem chi tiết.',
             'index.html': 'Thầy Nhơn (Nguyễn Quý Nhơn), Y sĩ Y học cổ truyền tại Quảng Ngãi. Hiểu mình, học cách tự chăm sóc, thực hành dưỡng sinh và sống tỉnh thức mỗi ngày.',
@@ -11045,7 +11125,7 @@ CN_MO_TA = {LT_TEN: 'Tên và ngày sinh kể gì về thân tâm bạn? Giải 
             GM_TEN: 'Đức là chân thành, Nghiêm là cẩn trọng, Trí là hiểu biết: ba chữ 德嚴智 Nguyễn Quý Nhơn giữ khi học và làm nghề chăm sóc sức khỏe.',
             CC_TEN: 'Từ một kỹ sư đau bệnh nhiều năm đến Y sĩ Y học cổ truyền: bảy chặng đường của Nguyễn Quý Nhơn (Thầy Nhơn), người chăm sóc sức khỏe tự nhiên.'}
 # Ảnh hiện khi chia sẻ link lên Facebook, Zalo: anh-goc/og/tao.js vẽ ra site/assets/img/og/<tên>.jpg (1200×630)
-_og = {LT_TEN: 'giai-ma', CDT_TEN: 'chin-dong-tac', 'st-hoi-tho.html': 'hoi-tho', 'suc-khoe-tu-than.html': 'suc-khoe-tu-than', 'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
+_og = {LTN_TEN: 'le-tot-nghiep', LT_TEN: 'giai-ma', CDT_TEN: 'chin-dong-tac', 'st-hoi-tho.html': 'hoi-tho', 'suc-khoe-tu-than.html': 'suc-khoe-tu-than', 'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
        XB_TEN: 'hoc-xoa-bop', YT_TEN: 'hoc-yoga', 'dat-lich.html': 'dat-lich', 'hv-dang-ky.html': 'cong-viec',
        **{pe_khoa(b): b['slug'] for b in PE_HIEN if b['id'] in PE_NGAN}}
 ANH_OG.pop(CC_TEN, None)
@@ -11065,6 +11145,11 @@ def cn_schema(ten):
         ld = {'@type': 'Service', 'name': 'Xoa bóp bấm huyệt, chăm sóc sức khỏe tại Quảng Ngãi', 'serviceType': 'Xoa bóp bấm huyệt', 'provider': co_so, 'areaServed': 'Quảng Ngãi', 'url': url,
               'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Bảng giá chăm sóc', 'itemListElement': [
                   {**gia(_so_tien(g)), 'itemOffered': {'@type': 'Service', 'name': t, 'description': f'{m}, {tg}'}} for t, g, tg, m in GIA_DV]}}
+    elif ten == LTN_TEN:
+        ld = {'@type': 'Event', 'name': 'Lễ tốt nghiệp Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền', 'description': CN_MO_TA[ten], 'inLanguage': 'vi', 'url': url,
+              'startDate': '2027-01-10T07:30:00+07:00', 'endDate': '2027-01-10T11:30:00+07:00', 'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+              'location': {'@type': 'Place', 'name': 'Khu du lịch sinh thái An Bình', 'address': {'@type': 'PostalAddress', 'addressLocality': 'Nghĩa Giang', 'addressRegion': 'Quảng Ngãi', 'addressCountry': 'VN'}},
+              'organizer': nguoi, 'image': f'{WEB}/{_ltn_anh}.jpg'}
     elif ten in (XB_TEN, YT_TEN):
         yoga = ten == YT_TEN
         ld = {'@type': 'Course', 'name': 'Yoga trị liệu 100 giờ' if yoga else 'Xoa bóp bấm huyệt theo Y học cổ truyền', 'description': CN_MO_TA[ten], 'inLanguage': 'vi', 'url': url,
@@ -11140,6 +11225,7 @@ for _i, _x in enumerate(NYT_PHAN):
     CN_MO_TA[_kh] = f"{_x['t']} trong triết lý Nhân Y Đạo của Thầy Nhơn. {_x['cau']} Làm thử: {_x['thu'][0][0].lower() + _x['thu'][0][1:]}."
     ANH_OG[_kh] = 'og/triet-ly.jpg'
     PAGES.append((_kh, _x['t'], '', tl_trang(_i), ''))
+PAGES.append((LTN_TEN, 'Lễ tốt nghiệp', '', le_tot_nghiep, ''))
 PAGES.append((LT_TEN, LT_TEN_TRANG, '', luu_tam, ''))
 PAGES.append((CDT_TEN, 'Chín động tác trước khi ngủ', '', chin_dong_tac, ''))
 PAGES.append(('st-hoi-tho.html', 'Hơi thở', '', hoi_tho_tru, ''))
