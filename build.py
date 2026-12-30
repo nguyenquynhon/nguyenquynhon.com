@@ -10926,31 +10926,41 @@ _lt_loi = LT_LOI or ('' if LT_MO else '<p class="cho">Chỗ dành cho lời Th�
 # Lời giải từng con số, từng vùng, gợi ý: sửa ở noi-dung/luu-tam.json, build.py ghi ra worker/luu-tam-noi-dung.js cho máy chủ.
 _lt_nd = json.loads((pathlib.Path(__file__).parent / 'noi-dung/luu-tam.json').read_text(encoding='utf-8'))
 (pathlib.Path(__file__).parent / 'worker/luu-tam-noi-dung.js').write_text('// Tự sinh từ noi-dung/luu-tam.json, đừng sửa tay.\nexport const NOI_DUNG = ' + json.dumps({k: v for k, v in _lt_nd.items() if k not in ('ghiChu', 'sucKhoeTheoHanh', 'moiGap', 'muaRaHanh')}, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
+_lt_bt = lambda d: f'<svg class="lt-bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+_LT_NGUOI = _lt_bt('<circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c.5-5 4-7 8.500-7s8 2 8.500 7z"/>')
+_LT_LICH = _lt_bt('<rect x="3" y="5" width="18" height="16" rx="2.500"/><path d="M3 10h18M8 2.500V7M16 2.500V7M8 14h.01M12 14h.01M16 14h.01M8 17.500h.01M12 17.500h.01"/>')
+_LT_HAI = _lt_bt('<circle cx="8" cy="8" r="3.500"/><circle cx="17" cy="9" r="2.800"/><path d="M1.500 20c.3-4.500 3-6.500 6.500-6.500s6.200 2 6.500 6.500M16 14.500c3.500-.3 6 1.500 6.500 5"/>')
+_LT_SEN = _lt_bt('<path d="M12 4c3 3.500 3 9 0 14-3-5-3-10.500 0-14zM5 8c3.500 1 6 5 7 10-4 .5-7.500-4-7-10zM19 8c-3.500 1-6 5-7 10 4 .5 7.500-4 7-10z"/><path d="M4 21h16"/>')
+_LT_TAY = _lt_bt('<path d="M9 14V7.500a1.700 1.700 0 0 1 3.400 0V12l5 1.200c1.300.3 2 1.300 1.800 2.600L18.500 21H11l-4.500-5c-1-1.300.6-2.700 1.700-1.800z"/><path d="M6.300 9.500a5 5 0 1 1 8.800 0"/>')
+_LT_NHAN = f'<a class="nut lt-xem lt-xem--sen lt-nhanthay" href="{ZALO}" target="_blank" rel="noopener">{_VN_SEN}<b>Nhắn Thầy Nhơn</b><i aria-hidden="true">›</i></a>'
 luu_tam = f"""
 <div class="ntc lt" data-luu-tam>
-<section class="lt-dau khung" aria-labelledby="lt-h1">
-  <div class="lt-dau__chu"><p class="ntc-tr__loai">Góc nhìn văn hóa · tâm linh</p>
-  <h1 id="lt-h1">{LT_TEN_TRANG}</h1>
-  <p class="lt-moi">Tên và ngày sinh đang kể gì về thân tâm bạn?</p>
-  <p class="lt-dan">Năm con số đang chờ bạn mở. Mỗi con số là một lời nhắc về thân, về tâm, và về cách chăm sóc chính mình.</p></div>
-  <div class="lt-dau__hoa" id="lt-sen" aria-hidden="true"></div>
-  <div class="lt-dau__o"><div class="dl-tk" id="lt-chao" hidden></div>
+<section class="lt-mo" aria-labelledby="lt-h1">
+<img class="lt-mo__nui" src="assets/img/giai-ma/nui.webp" alt="" width="334" height="102"><img class="lt-mo__tre" src="assets/img/giai-ma/tre.webp" alt="" width="240" height="307">
+<div class="lt-dau khung">
+  <div class="lt-dau__chu"><h1 id="lt-h1">Giải mã <br>bản đồ sức khỏe</h1>
+  <p class="lt-moi">Năm con số – Năm góc nhìn về chính mình</p>
+  <p class="lt-nhan">Góc nhìn văn hóa · tâm linh</p></div>
+  <a class="lt-dau__hoa" href="#lt-ten" id="lt-cham"><img src="assets/img/giai-ma/vong-nam-so.webp" alt="" width="680" height="564" fetchpriority="high"><span class="lt-cham">Chạm để khám phá{_LT_TAY}</span></a>
+  <div class="lt-dau__o">
   <form id="lt-f" novalidate>
-    <label class="dl-o"><span class="dl-o__nhan">Họ và tên khai sinh</span><input id="lt-ten" autocomplete="name" maxlength="80"></label>
-    <label class="dl-o"><span class="dl-o__nhan">Pháp danh <small>(nếu có, không cần chữ Thích)</small></span><input id="lt-phap" autocomplete="off" maxlength="60"></label>
-    <fieldset class="dl-nhom"><legend class="dl-o__nhan">Ngày sinh dương lịch</legend><div class="lt-ngay"><input id="lt-d" inputmode="numeric" maxlength="2" placeholder="Ngày" aria-label="Ngày sinh"><input id="lt-m" inputmode="numeric" maxlength="2" placeholder="Tháng" aria-label="Tháng sinh"><input id="lt-y" inputmode="numeric" maxlength="4" placeholder="Năm" aria-label="Năm sinh"></div></fieldset>
-    <fieldset class="dl-nhom"><legend class="dl-o__nhan">Giới tính</legend><div class="lt-gioi"><label><input type="radio" name="gioi" id="lt-nu" value="nu"><span>Nữ</span></label><label><input type="radio" name="gioi" id="lt-nam" value="nam"><span>Nam</span></label></div></fieldset>
+    <label class="dl-o"><span class="dl-o__nhan">{_LT_NGUOI}Họ và tên khai sinh</span><input id="lt-ten" autocomplete="name" maxlength="80"></label>
+    <label class="dl-o"><span class="dl-o__nhan">{_LT_SEN}Pháp danh <small>(nếu có)</small></span><input id="lt-phap" autocomplete="off" maxlength="60" placeholder="Không cần chữ Thích"></label>
+    <fieldset class="dl-nhom"><legend class="dl-o__nhan">{_LT_LICH}Ngày sinh dương lịch</legend><div class="lt-ngay"><input id="lt-d" inputmode="numeric" maxlength="2" placeholder="Ngày" aria-label="Ngày sinh"><input id="lt-m" inputmode="numeric" maxlength="2" placeholder="Tháng" aria-label="Tháng sinh"><input id="lt-y" inputmode="numeric" maxlength="4" placeholder="Năm" aria-label="Năm sinh"></div></fieldset>
+    <fieldset class="dl-nhom"><legend class="dl-o__nhan">{_LT_HAI}Giới tính</legend><div class="lt-gioi"><label><input type="radio" name="gioi" id="lt-nu" value="nu"><span>Nữ</span></label><label><input type="radio" name="gioi" id="lt-nam" value="nam"><span>Nam</span></label></div></fieldset>
     <p class="lt-loi" id="lt-loi" role="alert"></p>
-    <button class="nut lt-xem">Giải mã bản đồ của tôi</button>
+    <button class="nut lt-xem lt-xem--sen">{_VN_SEN}<b>Mở bản đồ của tôi</b><i aria-hidden="true">›</i></button>
     <p class="lt-ghi">Web chỉ lưu khi bạn đồng ý.</p>
-  </form></div>
-</section>
+  </form>
+  <div class="dl-tk" id="lt-chao" hidden></div></div>
+</div></section>
 <div id="lt-kq" hidden>
 <section class="ntc-muc lt-bd" aria-labelledby="lt-tieu"><div class="khung">
   <h2 id="lt-tieu" tabindex="-1"></h2>
   <p class="bx-ket">Bốn cánh sen là bốn chỉ số của bạn, nhụy vàng là bài học sức khỏe. Chạm vào từng số để mở lời giải.</p>
   <div class="lt-bd__hai"><div class="lt-hoa" id="lt-hoa"></div><article class="lt-giai" id="lt-giai" role="tabpanel" tabindex="0" aria-live="polite"></article></div>
   <p class="lt-nhac">Đây là lời nhắc để tự quan sát, không phải kết quả khám bệnh.</p>
+  {_LT_NHAN}
 </div></section>
 <section class="ntc-muc lt-tg lt-tg--giay" id="lt-tienThien"></section>
 <section class="ntc-muc lt-tg" id="lt-hauThien"></section>
@@ -10961,7 +10971,8 @@ luu_tam = f"""
   <p class="bx-ket">Chọn vùng muốn chăm trước, rồi mở từng mục. Đây là những gợi ý căn bản, làm nhẹ nhàng, vừa sức.</p>
   <div class="lt-gy__vung" id="lt-gyvung" role="group" aria-label="Chọn vùng"></div><div class="lt-gy" id="lt-gy"></div>
   <div class="lt-sau"><h3>Muốn đi sâu hơn?</h3><p>{_lt_nd['moiGap']}</p>
-  <p class="ntc-nut"><a class="nut" href="#lt-luu" id="lt-tuvan">Nhận tư vấn từ Thầy Nhơn</a><a class="nut vien" href="{ZALO}" target="_blank" rel="noopener">Nhắn Zalo</a><a class="nut vien" href="dat-lich.html">Đặt lịch gặp</a></p></div>
+  {_LT_NHAN}
+  <p class="ntc-nut"><a class="nut vien" href="#lt-luu" id="lt-tuvan">Lưu bảng, nhờ Thầy tư vấn</a><a class="nut vien" href="dat-lich.html">Đặt lịch gặp</a></p></div>
 </div></section>
 {f'<section class="ntc-muc ntc-muc--sang"><div class="khung lt-hep"><h2>Lời Thầy Nhơn</h2>{_lt_loi}</div></section>' if _lt_loi else ''}
 <section class="ntc-muc ntc-muc--sang" id="lt-luu" hidden><div class="khung lt-hep">
@@ -10981,9 +10992,9 @@ luu_tam = f"""
   <p class="ntc-nut"><button type="button" class="nut vien" id="lt-lai">Giải mã cho người khác</button></p>
 </div></section>
 </div>
-<section class="lt-chan"><div class="khung lt-hep">
-  <p>Không thay thế việc thăm khám, chẩn đoán và điều trị y khoa. Dấu hiệu nguy cấp: gọi <a href="tel:115">115</a>. <a href="phap-lanh/an-toan.html">Khi nào cần đi khám?</a></p>
-  <details><summary>Tìm hiểu về thần số học và ngũ hành</summary><p>Thần số học và ngũ hành ở đây là cách gợi nhắc theo truyền thống. Chưa có bằng chứng khoa học cho thấy họ tên hay ngày sinh dự đoán được bệnh.</p></details>
+<section class="lt-chan"><img class="lt-chan__da" src="assets/img/giai-ma/da-reu.webp" alt="" width="235" height="366" loading="lazy"><img class="lt-chan__sen" src="assets/img/giai-ma/sen.webp" alt="" width="289" height="371" loading="lazy"><div class="lt-chan__chu">
+  <p>Công cụ khám phá bản thân, không thay thế khám và điều trị y khoa. Nguy cấp: gọi <a href="tel:115">115</a>. <a href="phap-lanh/an-toan.html">Khi nào cần đi khám?</a></p>
+  <details><summary>Về thần số học, ngũ hành</summary><p>Thần số học và ngũ hành ở đây là cách gợi nhắc theo truyền thống. Chưa có bằng chứng khoa học cho thấy họ tên hay ngày sinh dự đoán được bệnh.</p></details>
 </div></section>
 </div>
 <script src="assets/luu-tam/trang.js" defer></script>

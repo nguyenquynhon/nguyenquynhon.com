@@ -22,7 +22,7 @@
     ${[45, 135, 225, 315].map((g) => `<g transform="translate(300 300) rotate(${g})"><path class="lt-canhsau" d="${CANH}" fill="#3F2A3A" stroke="#C9768A" stroke-opacity=".55" stroke-width="2"/></g>`).join('')}
     ${O.slice(0, 4).map(([ma, , g], i) => `<g transform="translate(300 300) rotate(${g})"><g class="lt-canh" data-canh="${ma}" style="--i:${i}"><path d="${CANH}" fill="url(#lt-g1)" stroke="#F0D79B" stroke-width="2.5"/><path d="M0-60V-122M-22-78Q-34-100-36-122M22-78Q34-100 36-122" fill="none" stroke="#F4C7CF" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/></g><circle class="lt-hat" style="--i:${i}" cy="-165" r="9" fill="#FFF0BF"/></g>`).join('')}
     <circle class="lt-quang" cx="300" cy="300" r="150" fill="url(#lt-g3)"/><g class="lt-nhuy" data-canh="baiHoc"><circle cx="300" cy="300" r="82" fill="url(#lt-g2)" stroke="#FFF0BF" stroke-width="3"/><circle cx="300" cy="300" r="71" fill="none" stroke="#7A5314" stroke-opacity=".5" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/></g></svg>`;
-  $('sen').innerHTML = `<div class="lt-hoa lt-hoa--cho">${veHoa()}${O.map(([ma, , , x, y]) => `<b class="lt-hoi${ma === 'baiHoc' ? ' lt-hoi--giua' : ''}" style="left:${x}%;top:${y}%">?</b>`).join('')}</div>`;
+  $('cham').addEventListener('click', (e) => { e.preventDefault(); $('f').scrollIntoView({ behavior: diu, block: 'start' }); $('ten').focus({ preventScroll: true }); });
 
   /* ---------- Hình người ngồi thiền: chấm sáng là vùng nên lưu tâm ---------- */
   const DIEM = { // hành: [[nhãn, bên, y của nhãn, [các chấm x, y]]]
@@ -124,8 +124,8 @@
   $('f').addEventListener('submit', (e) => {
     e.preventDefault(); const v = doc(), l = kiem(v); $('loi').textContent = l ? l[1] : '';
     if (l) { $('kq').hidden = true; $(l[0]).focus(); return; }
-    const nut = $('f').querySelector('.lt-xem'), cu = nut.textContent; nut.disabled = true; nut.textContent = 'Đang giải mã…';
-    hien(v).catch((x) => { $('kq').hidden = true; $('loi').textContent = x.message; }).finally(() => { nut.disabled = false; nut.textContent = cu; });
+    const nut = $('f').querySelector('.lt-xem'), chu = nut.querySelector('b'), cu = chu.textContent; nut.disabled = true; chu.textContent = 'Đang giải mã…';
+    hien(v).catch((x) => { $('kq').hidden = true; $('loi').textContent = x.message; }).finally(() => { nut.disabled = false; chu.textContent = cu; });
   });
   const dien = (v) => { for (const [i, x] of Object.entries({ ten: v.ten, phap: v.phapDanh, d: v.d, m: v.m, y: v.y })) $(i).value = x; $(v.gioi).checked = true; };
   $('lai').addEventListener('click', () => { $('f').reset(); $('kq').hidden = true; cuoi = null; luot++; $('f').scrollIntoView({ behavior: diu, block: 'center' }); $('ten').focus({ preventScroll: true }); });
