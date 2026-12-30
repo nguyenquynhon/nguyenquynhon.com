@@ -1,0 +1,49 @@
+{
+ "slug": "le-tot-nghiep-2027",
+ "ma": "ktv-2027-01",
+ "tien_to": "TN27",
+ "ten_ngan": "Lễ tốt nghiệp",
+ "to_chuc": "Học viện Sức khỏe Tỉnh thức Việt",
+ "ten": "Lễ tốt nghiệp",
+ "ten_phu": "Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền",
+ "ten_kem": "Giao lưu cộng đồng đầu năm 2027",
+ "bat_dau": "2027-01-10T07:30:00+07:00",
+ "ket_thuc": "2027-01-10T11:30:00+07:00",
+ "han": "2027-01-07",
+ "gio_chu": "07:30 – 11:30",
+ "ngay_chu": "Chủ nhật, 10/01/2027",
+ "ngay_ngan": "10/01/2027",
+ "han_chu": "thứ Năm, 07/01/2027",
+ "noi": "Khu du lịch sinh thái An Bình",
+ "noi_phu": "Nghĩa Giang, Quảng Ngãi",
+ "ban_do": "https://maps.app.goo.gl/Ai6B8aBVFSUdYyEUA?g_st=ic",
+ "dien_thoai": "0915.472.315",
+ "dong_gop": "Khách tham dự đóng góp tùy hỷ.",
+ "dem_chu": "Hẹn gặp nhau trong ngày duyên lành",
+ "poster": "assets/img/cong-dong/le-tot-nghiep-ktv-2027",
+ "og": "le-tot-nghiep",
+ "seo_tieu_de": "Lễ tốt nghiệp KTV chăm sóc sức khỏe YHCT 2027 | Thầy Nhơn",
+ "seo_mo_ta": "Lễ tốt nghiệp Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền và giao lưu cộng đồng đầu năm 2027, ngày 10/01/2027 tại Khu du lịch sinh thái An Bình, Quảng Ngãi.",
+ "y_nghia": {
+  "tieu_de": "Một hành trình – Một khởi đầu mới",
+  "doan": [
+   "Lễ tốt nghiệp không chỉ là dấu mốc ghi nhận những nỗ lực học tập và thực hành của các học viên, mà còn là khởi đầu cho hành trình mang những giá trị chăm sóc sức khỏe tự nhiên đến với gia đình và cộng đồng.",
+   "Đây cũng là dịp để những người cùng chung duyên lành gặp gỡ, chia sẻ, học hỏi và kết nối trong tinh thần yêu thương, trách nhiệm và phụng sự."
+  ],
+  "gia_tri": [["tot-nghiep", "Vinh danh hành trình học tập"], ["nhom", "Kết nối cộng đồng"], ["sen", "Lan tỏa giá trị chăm sóc sức khỏe tỉnh thức"]]
+ },
+ "hoat_dong": [
+  {"ma": "yoga", "gio": "07:30 – 09:00", "ten": "Yoga & Thiền", "ngan": "Yoga và Thiền", "hinh": "thien", "anh": "yoga", "alt": "Một buổi tập yoga của Thầy Nhơn cùng học viên", "mo_ta": "Khởi đầu ngày mới bằng vận động dưỡng sinh, hơi thở và sự tĩnh lặng giữa thiên nhiên."},
+  {"ma": "le", "gio": "09:00 – 10:00", "ten": "Vinh danh & trao chứng nhận", "ngan": "Lễ vinh danh", "hinh": "tot-nghiep", "anh": "hoc-vien", "alt": "Thầy Nhơn hướng dẫn học viên thực hành", "mo_ta": "Ghi nhận những nỗ lực học tập, thực hành và trưởng thành của các học viên."},
+  {"ma": "tiec", "gio": "10:00 – 11:30", "ten": "Tiệc trưa & giao lưu văn nghệ", "ngan": "Tiệc trưa và giao lưu", "hinh": "com", "anh": "vuon", "alt": "Tranh minh họa khu vườn có hồ sen", "mo_ta": "Không gian gặp gỡ, chia sẻ, kết nối và vun bồi tình thân trong cộng đồng."}
+ ],
+ "anh_ghi_chu": "Hai ảnh đầu chụp tại lớp học của Thầy Nhơn, hình khu vườn là tranh minh họa. Đây không phải ảnh của buổi lễ.",
+ "loi_moi": [
+  "Trân trọng kính mời quý học viên, quý thầy cô, quý anh chị và những người hữu duyên cùng tham dự buổi lễ tốt nghiệp và giao lưu cộng đồng đầu năm 2027.",
+  "Mong rằng cuộc gặp gỡ này sẽ là một dịp để chúng ta cùng nhìn lại những giá trị đã vun bồi, chia sẻ những kinh nghiệm quý báu và tiếp tục đồng hành trên con đường chăm sóc sức khỏe tỉnh thức.",
+  "Hẹn gặp nhau trong một ngày thật nhiều niềm vui và duyên lành."
+ ],
+ "doi_tuong": ["Học viên tốt nghiệp", "Học viên các lớp cộng đồng", "Khách mời", "Người quan tâm"],
+ "loi_cam_on": "Cảm ơn quý anh chị đã xác nhận tham dự. Ban tổ chức sẽ liên hệ để xác nhận thông tin và chuẩn bị đón tiếp. Hẹn gặp nhau trong ngày 10/01/2027.",
+ "tong_ket": []
+}

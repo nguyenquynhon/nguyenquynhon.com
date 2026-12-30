@@ -91,24 +91,34 @@
         h('button', { type: 'button', class: 'qt__xoa-dk', onclick: () => { if (confirm(`Xóa đơn của ${x.ho_ten}?`)) goi('hoc/' + x.id, { method: 'DELETE' }).then(taiHoc); } }, 'Xóa đơn')))) : h('p', { class: 'mo' }, 'Chưa có đơn nào.'));
     }).catch(() => { o.hidden = true; });
   }
-  // Đơn dự lễ tốt nghiệp gửi từ trang /le-tot-nghiep/: tổng số người từng phần để đặt tiệc, sắp chỗ
-  const PHAN_LE = { yoga: 'Yoga & Thiền', le: 'Lễ trao chứng nhận', tiec: 'Tiệc trưa' };
+  // Đơn dự sự kiện gửi từ trang /su-kien/<slug>/: thống kê để đặt tiệc, gửi thiệp; đổi trạng thái; tải danh sách
+  let locLe = '';
   function taiLe() {
     const o = $('[data-qt-le]');
-    goi('le').then(({ dk, ten }) => {
+    goi('le').then(({ dk, su_kien, trang_thai }) => {
       o.hidden = !dk.length;
-      if (!dk.length) return;
-      o.replaceChildren(...Object.keys(ten).filter(k => dk.some(x => x.le === k)).flatMap(k => {
-        const ds = dk.filter(x => x.le === k), nguoi = l => l.reduce((s, x) => s + 1 + x.di_cung, 0);
-        const trung = x => ds.filter(y => y.dien_thoai === x.dien_thoai).length > 1;
-        const phan = x => x.phan.split(',').map(p => PHAN_LE[p]).join(', ');
-        const dong = Object.entries(PHAN_LE).map(([p, t]) => `${t}: ${nguoi(ds.filter(x => x.phan.split(',').includes(p)))}`).join(' · ');
-        const chu = [...ds].reverse().map((x, i) => `${i + 1}. ${x.ho_ten} · ${x.dien_thoai} · ${x.dia_chi} · ${x.don_vi || x.vai_tro} · ${1 + x.di_cung} người · ${phan(x)}${x.ghi_chu ? ' · ' + x.ghi_chu : ''}`).join('\n');
-        return [h('h2', {}, `${ten[k]}: ${ds.length} đơn, ${nguoi(ds)} người`), h('p', { class: 'mo' }, `Số người từng phần: ${dong}`),
-          h('button', { class: 'nut vien', type: 'button', onclick: e => navigator.clipboard.writeText(`${ten[k]}\n${chu}`).then(() => { e.target.textContent = 'Đã chép ✓'; }) }, 'Chép danh sách'),
+      o.replaceChildren(...Object.entries(su_kien).filter(([k]) => dk.some(x => x.le === k)).flatMap(([k, sk]) => {
+        const tat = dk.filter(x => x.le === k), du = tat.filter(x => x.trang_thai !== 'Không tham dự');
+        const nguoi = l => l.reduce((s, x) => s + 1 + x.di_cung, 0), co = (x, p) => x.phan.split(',').includes(p);
+        const phan = x => Object.entries(sk.hoat_dong).filter(([p]) => co(x, p)).map(([, t]) => t).join(', ');
+        const nhom = [...new Set([...sk.doi_tuong, ...tat.map(x => x.vai_tro)])];
+        const ds = tat.filter(x => !locLe || x.vai_tro === locLe || x.trang_thai === locLe);
+        const taiVe = () => {
+          const o1 = v => { v = String(v ?? ''); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };  // không để ô bảng tính thành công thức
+          const dong = [['Mã', 'Thời gian', 'Sự kiện', 'Họ tên', 'Điện thoại', 'Đơn vị', 'Địa chỉ', 'Đối tượng', 'Số người', 'Hoạt động', 'Ghi chú', 'Trạng thái'],
+            ...[...ds].reverse().map(x => [x.ma, new Date(x.luc).toLocaleString('vi-VN'), sk.ten, x.ho_ten, x.dien_thoai.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3'), x.don_vi, x.dia_chi, x.vai_tro, 1 + x.di_cung, phan(x), x.ghi_chu, x.trang_thai])];
+          const a = h('a', { href: URL.createObjectURL(new Blob(['\ufeff' + dong.map(d => d.map(o1).join(',')).join('\r\n')], { type: 'text/csv' })), download: `${k}.csv` });
+          a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        };
+        return [h('h2', {}, `${sk.ten}: ${tat.length} đơn, dự kiến ${nguoi(du)} người`),
+          h('p', {}, Object.entries(sk.hoat_dong).map(([p, t]) => `${t}: ${nguoi(du.filter(x => co(x, p)))} người`).join(' · ')),
+          h('p', { class: 'mo' }, nhom.map(n => `${n}: ${du.filter(x => x.vai_tro === n).length} đơn`).join(' · ')),
+          h('p', { class: 'qt__nut' }, h('select', { 'aria-label': 'Lọc đơn', onchange: e => { locLe = e.target.value; taiLe(); } }, h('option', { value: '' }, 'Xem tất cả'), ...[...nhom, ...trang_thai].map(n => h('option', n === locLe ? { value: n, selected: '' } : { value: n }, n))),
+            h('button', { class: 'nut vien', type: 'button', onclick: taiVe }, `Tải danh sách (${ds.length} đơn)`)),
           h('ol', { class: 'qt__dk-ds' }, ds.map(x => h('li', {}, h('b', {}, x.ho_ten), ' · ',
-            h('a', { href: 'https://zalo.me/' + x.dien_thoai, target: '_blank', rel: 'noopener' }, x.dien_thoai), ` · ${x.vai_tro}${x.don_vi ? ': ' + x.don_vi : ''} · ${1 + x.di_cung} người`,
-            trung(x) ? ' · Trùng số, xin kiểm tra' : '', h('small', {}, x.dia_chi), h('small', {}, phan(x)), x.ghi_chu ? h('small', {}, x.ghi_chu) : '', h('small', {}, new Date(x.luc).toLocaleString('vi-VN')),
+            h('a', { href: 'https://zalo.me/' + x.dien_thoai, target: '_blank', rel: 'noopener' }, x.dien_thoai), ` · ${x.vai_tro}${x.don_vi ? ' · ' + x.don_vi : ''} · ${1 + x.di_cung} người`,
+            h('small', {}, phan(x)), x.dia_chi ? h('small', {}, x.dia_chi) : '', x.ghi_chu ? h('small', {}, x.ghi_chu) : '', h('small', {}, `${x.ma} · ${new Date(x.luc).toLocaleString('vi-VN')}`),
+            h('select', { 'aria-label': `Trạng thái đơn của ${x.ho_ten}`, onchange: e => goi('le/' + x.id, { method: 'PUT', json: { trang_thai: e.target.value } }).then(taiLe).catch(err => { alert(err.message); taiLe(); }) }, trang_thai.map(t => h('option', t === x.trang_thai ? { selected: '' } : {}, t))),
             h('button', { type: 'button', class: 'qt__xoa-dk', onclick: () => { if (confirm(`Xóa đơn của ${x.ho_ten}?`)) goi('le/' + x.id, { method: 'DELETE' }).then(taiLe); } }, 'Xóa đơn'))))];
       }));
     }).catch(() => { o.hidden = true; });

@@ -582,8 +582,8 @@
 /st-hoi-tho /suc-khoe-tu-than/hoi-tho/ 301
 /st-chin-dong-tac.html /suc-khoe-tu-than/chin-dong-tac-truoc-khi-ngu/ 301
 /st-chin-dong-tac /suc-khoe-tu-than/chin-dong-tac-truoc-khi-ngu/ 301
-/le-tot-nghiep.html /le-tot-nghiep/ 301
-/le-tot-nghiep /le-tot-nghiep/ 301
+/su-kien-le-tot-nghiep-2027.html /su-kien/le-tot-nghiep-2027/ 301
+/su-kien-le-tot-nghiep-2027 /su-kien/le-tot-nghiep-2027/ 301
 /st-luu-tam.html /suc-khoe-tu-than/suc-khoe-luu-tam/ 301
 /st-luu-tam /suc-khoe-tu-than/suc-khoe-luu-tam/ 301
 /hoc-vien/sach-va-san-pham/ /san-pham/#sach 301
@@ -909,6 +909,11 @@
 /hoc-vien/xoa-bop-bam-huyet /cong-viec/xoa-bop-bam-huyet/ 301
 /hoc-vien/dang-ky-hoc/ /cong-viec/dang-ky-hoc/ 301
 /hoc-vien/dang-ky-hoc /cong-viec/dang-ky-hoc/ 301
+/le-tot-nghiep/ /su-kien/le-tot-nghiep-2027/ 301
+/le-tot-nghiep /su-kien/le-tot-nghiep-2027/ 301
+/le-tot-nghiep.html /su-kien/le-tot-nghiep-2027/ 301
+/su-kien/ /cong-viec/ 302
+/su-kien /cong-viec/ 302
 /phap-lanh/phap-lanh-tu-tap/* /thuc-hanh/108-phap-lanh/:splat 301
 /phap-lanh/108-loi-nguyen/* /thuc-hanh/108-nguyen-lanh/:splat 301
 /phap-lanh/108-huyet-dai-dao/* /thuc-hanh/108-huyet-lanh/:splat 301
