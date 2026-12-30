@@ -1,5 +1,5 @@
 """Vẽ khối chữ tiêu đề "Giải mã · Bản đồ · Sức khỏe" (Thầy chọn mẫu 3, phông Yeseva One, 30/12/2026).
-Bản đồ nhỏ, nằm lọt giữa chữ S đầu và chữ E cuối vươn cao của Sức khỏe. Cần: pip install fonttools; phông YesevaOne.ttf (Google Fonts, OFL).
+Thầy chỉnh cùng ngày: "Giải mã Bản đồ" chung một dòng, chìa khóa đi xuống giữa hai chữ Sức và Khỏe. Cần: pip install fonttools; phông YesevaOne.ttf (Google Fonts, OFL).
 Chạy: python3 anh-goc/giai-ma/ve_tieu_de.py <đường dẫn YesevaOne.ttf>  → anh-goc/giai-ma/tieu-de.svg (build.py nhúng vào trang)."""
 import pathlib, sys
 from fontTools.ttLib import TTFont
@@ -22,22 +22,26 @@ def dong(t, cao, x, y, ho, cach):  # ho = khe giữa hai chữ, cach = khoảng 
 HO = {'ẢN': -.02, 'BẢ': -.04, 'ỨC': -.06, 'ĐỒ': -.02, 'HỎ': 0, 'IẢ': -.03, 'ẢI': -.03, 'MÃ': -.05, 'GI': 0}
 
 R = 860  # bề ngang khung
-def giua(t, cao, y, ho, cach, tam=R / 2):
-    return dong(t, cao, tam - dong(t, cao, 0, 0, ho, cach)[1] / 2, y, ho, cach)[0]
-CHAN, CAO1, CAO2, CHAN2 = 304, 112, 172, 318      # chân và cao của ỨC KHỎ; cao và chân của S, E
-wS, wE = chu('S', CAO2, 0, 0)[1], chu('E', CAO2, 0, 0)[1]
-giuaW = dong('ỨC KHỎ', CAO1, 0, 0, 6, 38)[1]
-tong = wS + 4 + giuaW + 10 + wE; x = (R - tong) / 2
-print('rộng', round(tong))
-lon = chu('S', CAO2, x, CHAN2)[0] + dong('ỨC KHỎ', CAO1, x + wS + 4, CHAN, 6, 38)[0] + chu('E', CAO2, x + wS + 14 + giuaW, CHAN2)[0]
-tamDo = x + wS + 4 + giuaW / 2 + float(sys.argv[2] if len(sys.argv) > 2 else 12)
-nho = giua('BẢN ĐỒ', 60, 172, 6, 24, tamDo)
-tren = giua('GIẢI MÃ', 50, 62, 15, 30)
-wT = dong('GIẢI MÃ', 50, 0, 0, 15, 30)[1] / 2 + 22
-M = R / 2
-sen = 'M0 34C-8 24 -8 12 0 0C8 12 8 24 0 34ZM-4 34C-20 32 -26 20 -24 8C-12 12 -6 20 -4 34ZM4 34C20 32 26 20 24 8C12 12 6 20 4 34ZM-8 35C-24 38 -38 32 -44 22C-28 20 -16 24 -8 35ZM8 35C24 38 38 32 44 22C28 20 16 24 8 35Z'
-net = (f'<path d="M{M-wT:.0f} 40H{M-wT-150:.0f}M{M+wT:.0f} 40H{M+wT+150:.0f}" stroke-width="3"/>'
-       f'<path d="M{x+16:.0f} 332C{x+110:.0f} 366 {M-190:.0f} 352 {M-60:.0f} 366M{R-x-16:.0f} 332C{R-x-110:.0f} 366 {M+190:.0f} 352 {M+60:.0f} 366" stroke-width="3"/>')
-svg = (f'<svg class="lt-chu" viewBox="0 -14 {R} 390" aria-hidden="true"><defs><linearGradient id="lt-v" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="372"><stop stop-color="#FFF6D2"/><stop offset=".45" stop-color="#F8DE94"/><stop offset=".72" stop-color="#EDBF55"/><stop offset="1" stop-color="#CF9433"/></linearGradient><linearGradient id="lt-v2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF3CB"/><stop offset="1" stop-color="#E3AE48"/></linearGradient></defs>'
-       f'<g fill="none" stroke="url(#lt-v)" stroke-linecap="round">{net}</g><path fill="url(#lt-v)" d="{tren}"/><path fill="#FFF3CB" d="{nho}"/><path fill="url(#lt-v)" d="{lon}"/><path transform="translate({M:.0f} 336)" fill="url(#lt-v2)" d="{sen}"/></svg>')
+LE, KHE = 20, 64                                  # lề hai bên; khe giữa SỨC và KHỎE cho chìa khóa đi qua
+CHAN, CAO1, CAO2, CAO3, CHAN2 = 292, 134, 204, 178, 304  # chân và cao của ỨC KHỎ; cao của S, của E; chân của S, E
+CAOT, CHANT = 54, 88                              # cao và chân của dòng trên
+def rong(t, cao, ho): return dong(t, cao, 0, 0, ho, 0)[1]
+wS, wE = chu('S', CAO2, 0, 0)[1], chu('E', CAO3, 0, 0)[1]
+w1, w2 = wS + 4 + rong('ỨC', CAO1, 12), rong('KHỎ', CAO1, 0) + 6 + wE
+k = (R - 2 * LE - KHE) / (w1 + w2); print('co', round(k, 3))
+CAO1 *= k; CAO2 *= k; CAO3 *= k; wS *= k; wE *= k; w1 = wS + 4 + rong('ỨC', CAO1, 12); w2 = rong('KHỎ', CAO1, 0) + 6 + wE
+x = (R - w1 - w2 - KHE) / 2; K = x + w1 + KHE / 2 + 1; x2 = x + w1 + KHE   # K = trục chìa khóa
+lon = (chu('S', CAO2, x, CHAN2)[0] + dong('ỨC', CAO1, x + wS + 4, CHAN, 12, 0)[0]
+       + dong('KHỎ', CAO1, x2, CHAN, 0, 0)[0] + chu('E', CAO3, x2 + w2 - wE, CHAN2)[0])
+r1 = dong('GIẢI MÃ', CAOT, 0, 0, 8, 25)[1]
+tren = dong('GIẢI MÃ', CAOT, K - 52 - r1, CHANT, 8, 25)[0] + dong('BẢN ĐỒ', CAOT, K + 54, CHANT, 19, 38)[0]
+print('trên', round(K - 52 - r1), round(K + 54 + dong('BẢN ĐỒ', CAOT, 0, 0, 19, 38)[1]), 'dưới', round(x), round(x2 + w2), 'khóa', round(K))
+# chìa khóa: đầu là vòng tròn ôm đài sen, thân đi xuống giữa SỨC và KHỎE, răng ở dưới
+sen = 'M0 15C-7 6 -7 -6 0 -17C7 -6 7 6 0 15ZM-4 15C-16 13 -22 3 -20 -7C-11 -4 -6 4 -4 15ZM4 15C16 13 22 3 20 -7C11 -4 6 4 4 15Z'
+khoa = (f'<g transform="translate({K:.1f} 60)"><circle r="33" fill="none" stroke="url(#lt-v)" stroke-width="6"/><path fill="#FFF3CB" d="{sen}"/>'
+        '<path fill="url(#lt-v)" d="M0 -52L6 -43L0 -34L-6 -43ZM-11 36H11V43H-11ZM-7 47H7V53H-7ZM-4 34H4V252L0 260L-4 252ZM4 196H20V206H13V214H20V224H4ZM4 230H16V240H4Z"/></g>')
+d = CHAN2 + 14
+net = f'<path d="M{x+14:.0f} {d}C{x+110:.0f} {d+26} {K-150:.0f} {d+14} {K-18:.0f} {d+24}M{x2+w2-14:.0f} {d}C{x2+w2-110:.0f} {d+26} {K+150:.0f} {d+14} {K+18:.0f} {d+24}" stroke-width="3"/>'
+svg = (f'<svg class="lt-chu" viewBox="0 0 {R} 352" aria-hidden="true"><defs><linearGradient id="lt-v" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="330"><stop stop-color="#FFF6D2"/><stop offset=".45" stop-color="#F8DE94"/><stop offset=".72" stop-color="#EDBF55"/><stop offset="1" stop-color="#CF9433"/></linearGradient></defs>'
+       f'<g fill="none" stroke="url(#lt-v)" stroke-linecap="round">{net}</g><path fill="#FFF3CB" d="{tren}"/><path fill="url(#lt-v)" d="{lon}"/>{khoa}</svg>')
 (pathlib.Path(__file__).parent / 'tieu-de.svg').write_text(svg, encoding='utf-8')

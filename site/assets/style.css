@@ -5777,6 +5777,6 @@ body.ivory main .the-tab__nut b small{color:#7A5410}
 .lt .lt-tg--giay::before{background:#8A5A16}
 .lt-giai{box-shadow:0 18px 50px -18px #000c,0 0 0 1px #E3C47F}
 .lt-chan{background:linear-gradient(#021A14,#04301F)}
-@media(max-width:760px){.lt-chu{max-width:440px;margin:auto}.lt-chim{left:50%;top:445px}.lt-mo{background:radial-gradient(75% 300px at 50% 445px,#1D7A4E,transparent),radial-gradient(130% 620px at 50% 430px,#0B4A34,transparent),linear-gradient(#01130F,#032019 55%,#021A14)}
+@media(max-width:760px){.lt-mo__tre{width:15.5vw}.lt-chu{max-width:440px;margin:auto}.lt-chim{left:50%;top:445px}.lt-mo{background:radial-gradient(75% 300px at 50% 445px,#1D7A4E,transparent),radial-gradient(130% 620px at 50% 430px,#0B4A34,transparent),linear-gradient(#01130F,#032019 55%,#021A14)}
 .lt .lt-bd::before{top:330px}}
 @media(prefers-reduced-motion:no-preference){.lt-chim{animation:lt-xoay 240s linear infinite}@keyframes lt-xoay{to{rotate:360deg}}}
