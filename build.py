@@ -10933,12 +10933,13 @@ _LT_HAI = _lt_bt('<circle cx="8" cy="8" r="3.500"/><circle cx="17" cy="9" r="2.8
 _LT_SEN = _lt_bt('<path d="M12 4c3 3.500 3 9 0 14-3-5-3-10.500 0-14zM5 8c3.500 1 6 5 7 10-4 .5-7.500-4-7-10zM19 8c-3.500 1-6 5-7 10 4 .5 7.500-4 7-10z"/><path d="M4 21h16"/>')
 _LT_TAY = _lt_bt('<path d="M9 14V7.500a1.700 1.700 0 0 1 3.400 0V12l5 1.200c1.300.3 2 1.300 1.800 2.600L18.500 21H11l-4.500-5c-1-1.300.6-2.700 1.700-1.800z"/><path d="M6.300 9.500a5 5 0 1 1 8.800 0"/>')
 _LT_NHAN = f'<a class="nut lt-xem lt-xem--sen lt-nhanthay" href="{ZALO}" target="_blank" rel="noopener">{_VN_SEN}<b>Nhắn Thầy Nhơn</b><i aria-hidden="true">›</i></a>'
+_lt_chu = (pathlib.Path(__file__).parent / 'anh-goc/giai-ma/tieu-de.svg').read_text(encoding='utf-8')  # khối chữ tiêu đề, sinh từ ve_tieu_de.py
 luu_tam = f"""
 <div class="ntc lt" data-luu-tam>
 <section class="lt-mo" aria-labelledby="lt-h1">
 <i class="lt-chim" aria-hidden="true"></i><img class="lt-mo__nui" src="assets/img/giai-ma/nui.webp" alt="" width="334" height="102"><img class="lt-mo__tre" src="assets/img/giai-ma/tre.webp" alt="" width="240" height="307">
 <div class="lt-dau khung">
-  <div class="lt-dau__chu"><h1 id="lt-h1"><span>Giải mã </span>Bản đồ <br>sức khỏe</h1>
+  <div class="lt-dau__chu"><h1 id="lt-h1"><span class="lt-an">{LT_TEN_TRANG}</span>{_lt_chu}</h1>
   <p class="lt-moi">Năm con số – Năm góc nhìn về chính mình</p>
   <p class="lt-nhan">Góc nhìn văn hóa · tâm linh</p></div>
   <a class="lt-dau__hoa" href="#lt-ten" id="lt-cham"><img src="assets/img/giai-ma/vong-nam-so.webp" alt="" width="680" height="564" fetchpriority="high"><span class="lt-cham">Chạm để khám phá{_LT_TAY}</span></a>
