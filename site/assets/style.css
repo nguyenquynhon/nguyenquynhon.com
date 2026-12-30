@@ -5724,3 +5724,14 @@ body.ivory main .the-tab__nut b small{color:#7A5410}
 @media(max-width:760px){.lt-dau{grid-template-columns:minmax(0,1fr);padding-top:128px;gap:18px}.lt-dau__hoa .lt-hoa{max-width:250px}.lt-bd__hai,.lt-tg__luoi,.lt-hoihan,.lt-nam__luoi{grid-template-columns:minmax(0,1fr)}.lt-tg__chu{order:-1}.lt-phan div{grid-template-columns:1fr}.lt-gy details>div{padding-left:0}.lt-gio div{grid-template-columns:1fr}}
 @media(min-width:761px){.lt-dau{grid-template-rows:auto 1fr}.lt-dau__hoa{grid-column:2;grid-row:1/3}.lt-dau__o{grid-column:1}}
 @media(prefers-reduced-motion:reduce){.lt-canh{transition:none}.lt-nguoi__toa{animation:none}}
+/* Giải mã: phần cần đọc, cần điền thì lớn và đậm; phần phụ thì nhỏ, gọn (Thầy 30/12/2026) */
+.lt .dl-o,.lt .dl-nhom{margin-bottom:18px}.lt .dl-o__nhan{margin-bottom:7px;font-size:20px;font-weight:700;color:#FFF3D6}.lt .dl-o__nhan small{font-size:15px;font-weight:400}
+.lt input:not([type=radio],[type=checkbox]){height:60px;border:1.5px solid rgba(240,208,138,.8);font:700 21px var(--sans)}.lt input::placeholder{font-weight:500;color:#B9C6B9}
+.lt-gioi span{height:60px;border:1.5px solid rgba(240,208,138,.8);font-size:21px;font-weight:700}.lt-gioi input:checked+span{font-weight:700}
+.lt .lt-xem{min-height:62px;font-size:20px;font-weight:700;letter-spacing:.02em}.lt-loi{font-size:18px}
+.lt .lt-ghi{margin-top:10px;font-size:15px;line-height:1.4;text-align:center}
+.lt-chan{padding:0 0 26px;font-size:15px;line-height:1.5;color:var(--phu);text-align:center}.lt-chan p{margin:0}.lt-chan a{color:var(--vg);text-underline-offset:3px}
+.lt-chan summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--vg);cursor:pointer;list-style:none}.lt-chan summary::-webkit-details-marker{display:none}.lt-chan summary::after{content:"+";font-size:18px}.lt-chan [open] summary::after{content:"−"}
+.lt .lt-dau{padding-bottom:22px}
+@media(max-width:899px){body:has(.lt) .noi{display:none}}
+@media(max-width:760px){.lt .lt-dau{padding-top:106px;gap:10px}.lt .lt-ngay{gap:8px}.lt .lt-ngay input{padding:0 10px!important}.lt .lt-ngay input::placeholder{font-size:19px}.lt .bx-ket,.lt .lt-nhac{font-size:15.5px;line-height:1.5}.lt .ntc-muc{padding-block:28px}}

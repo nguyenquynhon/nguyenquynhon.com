@@ -10942,7 +10942,7 @@ luu_tam = f"""
     <fieldset class="dl-nhom"><legend class="dl-o__nhan">Giới tính</legend><div class="lt-gioi"><label><input type="radio" name="gioi" id="lt-nu" value="nu"><span>Nữ</span></label><label><input type="radio" name="gioi" id="lt-nam" value="nam"><span>Nam</span></label></div></fieldset>
     <p class="lt-loi" id="lt-loi" role="alert"></p>
     <button class="nut lt-xem">Giải mã bản đồ của tôi</button>
-    <p class="lt-ghi">Web tính xong là quên. Chỉ lưu khi bạn đồng ý ở phần sau.</p>
+    <p class="lt-ghi">Web chỉ lưu khi bạn đồng ý.</p>
   </form></div>
 </section>
 <div id="lt-kq" hidden>
@@ -10981,9 +10981,9 @@ luu_tam = f"""
   <p class="ntc-nut"><button type="button" class="nut vien" id="lt-lai">Giải mã cho người khác</button></p>
 </div></section>
 </div>
-<section class="ntc-muc"><div class="khung lt-hep">
-  <p class="cd-luu">Thần số học và ngũ hành ở đây là cách gợi nhắc theo truyền thống. Chưa có bằng chứng khoa học cho thấy họ tên hay ngày sinh dự đoán được bệnh. Dấu hiệu nguy cấp: gọi 115.</p>
-  <p class="ntc-ghi">Không thay thế việc thăm khám, chẩn đoán và điều trị y khoa. <a href="phap-lanh/an-toan.html">Khi nào cần đi khám?</a></p>
+<section class="lt-chan"><div class="khung lt-hep">
+  <p>Không thay thế việc thăm khám, chẩn đoán và điều trị y khoa. Dấu hiệu nguy cấp: gọi <a href="tel:115">115</a>. <a href="phap-lanh/an-toan.html">Khi nào cần đi khám?</a></p>
+  <details><summary>Tìm hiểu về thần số học và ngũ hành</summary><p>Thần số học và ngũ hành ở đây là cách gợi nhắc theo truyền thống. Chưa có bằng chứng khoa học cho thấy họ tên hay ngày sinh dự đoán được bệnh.</p></details>
 </div></section>
 </div>
 <script src="assets/luu-tam/trang.js" defer></script>
