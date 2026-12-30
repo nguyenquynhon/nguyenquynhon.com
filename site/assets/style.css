@@ -5756,3 +5756,27 @@ body.ivory main .the-tab__nut b small{color:#7A5410}
 @media(min-width:761px){.lt-chan__chu{min-height:185px;display:grid;align-content:center}.lt-chan__sen{width:min(18vw,168px)}.lt-chan__da{width:min(15vw,138px)}.lt-mo__tre{width:min(12vw,190px)}}
 #lt-f{scroll-margin-top:92px}
 @media(prefers-reduced-motion:no-preference){.lt-cham{animation:lt-sang 4s ease-in-out infinite}@keyframes lt-sang{50%{box-shadow:0 0 28px #E3B65BA6}}}
+/* Giải mã: tiêu đề in hoa trang nghiêm + nền có chiều sâu, hình chìm mandala, đài sen, bánh xe Pháp (Thầy 30/12/2026).
+   Hình tự vẽ bằng anh-goc/giai-ma/ve_hinh_chim.py, tô màu qua mask; đậm nhạt chỉnh ở --dam */
+@font-face{font-family:"Philosopher DNT";src:url(/assets/font/philosopher-dam.woff2) format("woff2");font-weight:700;font-display:swap}
+.lt{--nghiem:"Philosopher DNT",var(--serif);background:#021A14}
+.lt .lt-mo h1{font:700 clamp(46px,4.8vw,66px)/1.14 var(--nghiem);text-transform:uppercase;letter-spacing:.02em;background-image:linear-gradient(#FFF6D2,#F3CF73 48%,#D8A03A);}
+.lt .lt-mo h1 span{display:flex;align-items:center;gap:16px;font-size:.56em;letter-spacing:.2em;line-height:1.35}.lt .lt-mo h1 span::after{content:"";flex:0 1 150px;height:2px;background:linear-gradient(90deg,#E3C47F,transparent)}
+.lt .ntc-muc h2,.lt .lt-tg__chu h2,.lt .lt-nam__dau h2{font:700 clamp(33px,3.9vw,50px)/1.16 var(--nghiem);text-transform:uppercase;letter-spacing:.02em}
+.lt-mo{background:radial-gradient(48% 34% at 50% 42%,#1D7A4E,transparent),radial-gradient(90% 60% at 50% 40%,#0B4A34,transparent),linear-gradient(#01130F,#032019 55%,#021A14)}
+.lt-chim,.lt .ntc-muc::before{content:"";position:absolute;pointer-events:none;background:#F0CB70;-webkit-mask:var(--chim) center/contain no-repeat;mask:var(--chim) center/contain no-repeat;opacity:var(--dam)}
+.lt-chim{--chim:url(/assets/img/giai-ma/chim-mandala.svg);--dam:.3;width:min(150vw,860px);aspect-ratio:1;left:73%;top:52%;translate:-50% -50%}
+.lt .ntc-muc{position:relative;overflow:hidden;background:radial-gradient(110% 620px at 50% 260px,#0F5A3D,transparent),linear-gradient(#02201A,#032A20 50%,#011511);box-shadow:inset 0 1px #E3C47F40}
+.lt .ntc-muc>.khung{position:relative}
+.lt .ntc-muc::before{--chim:url(/assets/img/giai-ma/chim-mandala.svg);--dam:.17;width:min(165vw,1000px);aspect-ratio:1;left:50%;top:260px;translate:-50% -50%}
+.lt .lt-bd::before{--dam:.24;top:400px}
+.lt .lt-tg::before{--chim:url(/assets/img/giai-ma/chim-sen.svg);--dam:.2;width:min(150vw,1000px);top:0;translate:-50% 0}
+.lt .lt-nam{background:radial-gradient(110% 620px at 50% 260px,#14566A,transparent),linear-gradient(#021A22,#04262C 50%,#011511)}
+.lt .lt-nam::before{--chim:url(/assets/img/giai-ma/chim-phap-luan.svg);--dam:.15}
+.lt .lt-tg--giay{background:radial-gradient(100% 700px at 50% 300px,#FFF6DA,transparent),linear-gradient(#F3DFB0,#EED59C);box-shadow:inset 0 0 90px #B8863033}
+.lt .lt-tg--giay::before{background:#8A5A16}
+.lt-giai{box-shadow:0 18px 50px -18px #000c,0 0 0 1px #E3C47F}
+.lt-chan{background:linear-gradient(#021A14,#04301F)}
+@media(max-width:760px){.lt .lt-mo h1{font-size:clamp(44px,13.8vw,58px);line-height:1.12}.lt .lt-mo h1 span{justify-content:center;gap:12px}.lt .lt-mo h1 span::before{content:"";flex:0 1 60px;height:2px;background:linear-gradient(270deg,#E3C47F,transparent)}.lt .lt-mo h1 span::after{flex-basis:60px}.lt-chim{left:50%;top:445px}.lt-mo{background:radial-gradient(75% 300px at 50% 445px,#1D7A4E,transparent),radial-gradient(130% 620px at 50% 430px,#0B4A34,transparent),linear-gradient(#01130F,#032019 55%,#021A14)}
+.lt .lt-bd::before{top:330px}}
+@media(prefers-reduced-motion:no-preference){.lt-chim{animation:lt-xoay 240s linear infinite}@keyframes lt-xoay{to{rotate:360deg}}}

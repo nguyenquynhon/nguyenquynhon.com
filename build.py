@@ -10936,9 +10936,9 @@ _LT_NHAN = f'<a class="nut lt-xem lt-xem--sen lt-nhanthay" href="{ZALO}" target=
 luu_tam = f"""
 <div class="ntc lt" data-luu-tam>
 <section class="lt-mo" aria-labelledby="lt-h1">
-<img class="lt-mo__nui" src="assets/img/giai-ma/nui.webp" alt="" width="334" height="102"><img class="lt-mo__tre" src="assets/img/giai-ma/tre.webp" alt="" width="240" height="307">
+<i class="lt-chim" aria-hidden="true"></i><img class="lt-mo__nui" src="assets/img/giai-ma/nui.webp" alt="" width="334" height="102"><img class="lt-mo__tre" src="assets/img/giai-ma/tre.webp" alt="" width="240" height="307">
 <div class="lt-dau khung">
-  <div class="lt-dau__chu"><h1 id="lt-h1">Giải mã <br>bản đồ sức khỏe</h1>
+  <div class="lt-dau__chu"><h1 id="lt-h1"><span>Giải mã </span>Bản đồ <br>sức khỏe</h1>
   <p class="lt-moi">Năm con số – Năm góc nhìn về chính mình</p>
   <p class="lt-nhan">Góc nhìn văn hóa · tâm linh</p></div>
   <a class="lt-dau__hoa" href="#lt-ten" id="lt-cham"><img src="assets/img/giai-ma/vong-nam-so.webp" alt="" width="680" height="564" fetchpriority="high"><span class="lt-cham">Chạm để khám phá{_LT_TAY}</span></a>
