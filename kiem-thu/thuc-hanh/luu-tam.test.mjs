@@ -22,7 +22,7 @@ test('nội dung có đủ cho mọi con số và mọi hành; không dùng ch�
   for (const m of ['duongDoi', 'suMenh', 'linhHon', 'nhanCach', 'baiHoc']) for (const s of [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33]) { const n = N.chiSo[m][s]; assert.ok(n.tieuDe && n.tomTat && n.chiTiet.length && n.sucKhoe, m + s); }
   for (const h of H) {
     for (const t of ['tienThien', 'hauThien']) { const n = N[t][h]; assert.ok(n.baiHoc && n.hoi.length > 2 && n.kham.length && n.phan.every(x => x.ten && x.noi), t + h); }
-    for (const m of ['anUong', 'baiTap', 'hitTho', 'tamTri', 'loiSong']) assert.ok(N.goiY[h][m].lam.length > 1, h + m);
+    for (const m of ['anUong', 'baiTap', 'hitTho', 'tamTri', 'loiSong']) { const g = N.goiY[h][m]; assert.ok(g.lam.length > 1, h + m); if (m !== 'hitTho') { assert.equal(g.dau.length, g.lam.length + g.boSung.length, 'hình và tiêu đề ' + h + m); for (const [i] of g.dau) assert.ok(fs.existsSync(new URL(`../../site/assets/img/${i.startsWith('3:') ? `hinh3d/${i.slice(2)}.webp` : `hinh/${i}.svg`}`, import.meta.url)), i); } }
   }
   for (let i = 1; i < 10; i++) assert.ok(N.namNay[i].tieuDe && N.namNay[i].tomTat && N.namNay[i].chuY.length && N.namNay[i].hoi.length, 'năm ' + i);
   assert.ok(N.danhGia.khong && N.danhGia.it && N.danhGia.nhieu);

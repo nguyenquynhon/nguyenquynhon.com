@@ -1041,7 +1041,25 @@
     "boSung": [
      "Bớt rượu bia, đồ chiên rán, ăn tối sớm"
     ],
-    "luuY": "Đau dạ dày thì bớt vị chua. Dị ứng hoa cúc, sỏi mật, bệnh gan hoặc đang uống thuốc thì hỏi bác sĩ trước khi dùng trà thảo dược."
+    "luuY": "Đau dạ dày thì bớt vị chua. Dị ứng hoa cúc, sỏi mật, bệnh gan hoặc đang uống thuốc thì hỏi bác sĩ trước khi dùng trà thảo dược.",
+    "dau": [
+     [
+      "3:rau",
+      "Món nên ăn"
+     ],
+     [
+      "3:tra",
+      "Thức uống"
+     ],
+     [
+      "3:chanh",
+      "Vị chua"
+     ],
+     [
+      "3:bia",
+      "Nên bớt"
+     ]
+    ]
    },
    "baiTap": {
     "lam": [
@@ -1053,7 +1071,29 @@
      "Vẫy tay bắt đầu chừng 100 cái, quen rồi mới tăng",
      "Xoay vai, nghiêng cổ chậm sau mỗi giờ ngồi"
     ],
-    "luuY": "Đang có thai, thoát vị đĩa đệm, đau vai cấp hoặc hay chóng mặt thì hỏi người có chuyên môn trước khi tập."
+    "luuY": "Đang có thai, thoát vị đĩa đệm, đau vai cấp hoặc hay chóng mặt thì hỏi người có chuyên môn trước khi tập.",
+    "dau": [
+     [
+      "xoay-hong",
+      "Yoga vặn sườn"
+     ],
+     [
+      "vung-tay",
+      "Vẫy tay"
+     ],
+     [
+      "di-bo",
+      "Đi bộ"
+     ],
+     [
+      "3:lich",
+      "Tăng dần"
+     ],
+     [
+      "xoay-co",
+      "Cổ và vai"
+     ]
+    ]
    },
    "hitTho": {
     "ten": "Thở “Haa” nhẹ người",
@@ -1074,7 +1114,21 @@
     "boSung": [
      "Viết ra điều khó nói trước khi nói với người ấy"
     ],
-    "luuY": "Nếu cơn giận khiến bạn sợ làm ai tổn thương, hoặc bạn đang bị bạo hành, xin tìm người giúp ngay."
+    "luuY": "Nếu cơn giận khiến bạn sợ làm ai tổn thương, hoặc bạn đang bị bạo hành, xin tìm người giúp ngay.",
+    "dau": [
+     [
+      "3:lua",
+      "Khi giận"
+     ],
+     [
+      "3:ban",
+      "Biết nói “không”"
+     ],
+     [
+      "3:but",
+      "Viết ra"
+     ]
+    ]
    },
    "loiSong": {
     "lam": [
@@ -1084,7 +1138,21 @@
     "boSung": [
      "Nhìn màn hình một giờ thì đứng dậy vài phút"
     ],
-    "luuY": "Không day lên vùng da đang trầy xước hoặc viêm."
+    "luuY": "Không day lên vùng da đang trầy xước hoặc viêm.",
+    "dau": [
+     [
+      "3:dt",
+      "Ngủ sớm"
+     ],
+     [
+      "3:duoi",
+      "Huyệt Ấn Đường"
+     ],
+     [
+      "3:mat",
+      "Nghỉ mắt"
+     ]
+    ]
    }
   },
   "Hỏa": {
@@ -1103,7 +1171,29 @@
      "Ăn nhạt lại, bớt nước chấm",
      "Sau giờ trưa bớt trà đặc, cà phê"
     ],
-    "luuY": "Có thai, huyết áp thấp, bệnh tim hoặc đang uống thuốc tim mạch, thuốc ngủ thì không tự dùng tâm sen."
+    "luuY": "Có thai, huyết áp thấp, bệnh tim hoặc đang uống thuốc tim mạch, thuốc ngủ thì không tự dùng tâm sen.",
+    "dau": [
+     [
+      "3:salad",
+      "Món nên ăn"
+     ],
+     [
+      "3:dau",
+      "Thức uống"
+     ],
+     [
+      "3:tra",
+      "Trà tâm sen"
+     ],
+     [
+      "3:muoi",
+      "Vị mặn"
+     ],
+     [
+      "3:cafe",
+      "Nên bớt"
+     ]
+    ]
    },
    "baiTap": {
     "lam": [
@@ -1114,7 +1204,25 @@
      "Đi ở mức vẫn nói chuyện được, khoảng 20 đến 30 phút",
      "Tập nhiều ngày ngắn hơn là một ngày thật nặng"
     ],
-    "luuY": "Có bệnh tim, huyết áp chưa ổn hoặc hay đau ngực khi gắng sức thì hỏi bác sĩ trước khi tập."
+    "luuY": "Có bệnh tim, huyết áp chưa ổn hoặc hay đau ngực khi gắng sức thì hỏi bác sĩ trước khi tập.",
+    "dau": [
+     [
+      "di-bo",
+      "Tản bộ điều tâm"
+     ],
+     [
+      "nam-ngua",
+      "Yoga phục hồi mở ngực nhẹ"
+     ],
+     [
+      "3:tay",
+      "Vừa sức"
+     ],
+     [
+      "3:lich",
+      "Đều đặn"
+     ]
+    ]
    },
    "hitTho": {
     "ten": "Thở So-Ham dưỡng tâm",
@@ -1135,7 +1243,21 @@
     "boSung": [
      "Bớt tin tức và tranh luận vào buổi tối"
     ],
-    "luuY": "Lo âu, buồn bã hoặc mất ngủ kéo dài quá hai tuần thì nên gặp bác sĩ hoặc chuyên gia tâm lý."
+    "luuY": "Lo âu, buồn bã hoặc mất ngủ kéo dài quá hai tuần thì nên gặp bác sĩ hoặc chuyên gia tâm lý.",
+    "dau": [
+     [
+      "3:sao",
+      "Biết ơn"
+     ],
+     [
+      "3:hop",
+      "Gói lại một ngày"
+     ],
+     [
+      "3:tv",
+      "Buổi tối"
+     ]
+    ]
    },
    "loiSong": {
     "lam": [
@@ -1146,7 +1268,25 @@
     "boSung": [
      "Đo huyết áp định kỳ và ghi lại"
     ],
-    "luuY": "Đang có thai thì không tự bấm huyệt. Không tự ý ngưng thuốc đang uống."
+    "luuY": "Đang có thai thì không tự bấm huyệt. Không tự ý ngưng thuốc đang uống.",
+    "dau": [
+     [
+      "3:nam3",
+      "Ngủ trưa"
+     ],
+     [
+      "3:dt",
+      "Ngủ sớm"
+     ],
+     [
+      "3:duoi",
+      "Huyệt Nội Quan"
+     ],
+     [
+      "3:tim2",
+      "Huyết áp"
+     ]
+    ]
    }
   },
   "Thổ": {
@@ -1164,7 +1304,25 @@
     "boSung": [
      "Bớt đồ ngọt, nước ngọt; không nằm ngay sau khi ăn"
     ],
-    "luuY": "Có đái tháo đường thì tính cả cháo, khoai, bí, bột sắn vào phần tinh bột và hỏi bác sĩ về khẩu phần."
+    "luuY": "Có đái tháo đường thì tính cả cháo, khoai, bí, bột sắn vào phần tinh bột và hỏi bác sĩ về khẩu phần.",
+    "dau": [
+     [
+      "3:khoai2",
+      "Món nên ăn"
+     ],
+     [
+      "3:noi",
+      "Món ấm"
+     ],
+     [
+      "3:gao",
+      "Nhai kỹ"
+     ],
+     [
+      "3:keo",
+      "Nên bớt"
+     ]
+    ]
    },
    "baiTap": {
     "lam": [
@@ -1175,7 +1333,25 @@
     "boSung": [
      "Sau bữa ăn, đi nhẹ mười phút"
     ],
-    "luuY": "Không xoa bụng khi có thai, vừa ăn no, đau bụng chưa rõ nguyên nhân hoặc mới mổ. Đái tháo đường, tê chân thì mang dép, không đi chân trần."
+    "luuY": "Không xoa bụng khi có thai, vừa ăn no, đau bụng chưa rõ nguyên nhân hoặc mới mổ. Đái tháo đường, tê chân thì mang dép, không đi chân trần.",
+    "dau": [
+     [
+      "xoa-bung",
+      "Xoa bụng"
+     ],
+     [
+      "3:chan",
+      "Đi chân trần"
+     ],
+     [
+      "di-bo",
+      "Đi bộ"
+     ],
+     [
+      "3:giay",
+      "Sau bữa ăn"
+     ]
+    ]
    },
    "hitTho": {
     "ten": "Thở bụng êm Tỳ Vị",
@@ -1196,7 +1372,21 @@
     "boSung": [
      "Viết nỗi lo ra giấy rồi gấp lại, mai xem tiếp"
     ],
-    "luuY": "Lo nghĩ khiến bạn ăn ngủ kém nhiều tuần thì nên tìm người có chuyên môn."
+    "luuY": "Lo nghĩ khiến bạn ăn ngủ kém nhiều tuần thì nên tìm người có chuyên môn.",
+    "dau": [
+     [
+      "3:may",
+      "Hỏi mình"
+     ],
+     [
+      "3:gia",
+      "Làm, quan sát, buông"
+     ],
+     [
+      "3:but",
+      "Viết ra"
+     ]
+    ]
    },
    "loiSong": {
     "lam": [
@@ -1207,7 +1397,25 @@
     "boSung": [
      "Ăn tối trước khi ngủ khoảng ba tiếng"
     ],
-    "luuY": "Đang có thai thì không tự bấm huyệt. Đau dạ dày kéo dài thì nên đi khám."
+    "luuY": "Đang có thai thì không tự bấm huyệt. Đau dạ dày kéo dài thì nên đi khám.",
+    "dau": [
+     [
+      "3:dongho",
+      "Giờ ăn"
+     ],
+     [
+      "bung",
+      "Ấm bụng"
+     ],
+     [
+      "3:duoi",
+      "Huyệt Túc Tam Lý"
+     ],
+     [
+      "3:trang",
+      "Bữa tối"
+     ]
+    ]
    }
   },
   "Kim": {
@@ -1225,7 +1433,25 @@
     "boSung": [
      "Uống đủ nước, thêm rau và trái cây để đi tiêu đều"
     ],
-    "luuY": "Có thai thì không dùng ý dĩ. Đái tháo đường thì bỏ đường phèn. Đang uống thuốc chống đông thì hỏi bác sĩ trước khi dùng nhiều gừng."
+    "luuY": "Có thai thì không dùng ý dĩ. Đái tháo đường thì bỏ đường phèn. Đang uống thuốc chống đông thì hỏi bác sĩ trước khi dùng nhiều gừng.",
+    "dau": [
+     [
+      "3:le",
+      "Món nên ăn"
+     ],
+     [
+      "3:noi",
+      "Canh, súp"
+     ],
+     [
+      "3:gung",
+      "Vị cay ấm nhẹ"
+     ],
+     [
+      "3:nuocly",
+      "Nước và rau"
+     ]
+    ]
    },
    "baiTap": {
     "lam": [
@@ -1236,7 +1462,25 @@
      "Chọn nơi thoáng, ít khói bụi",
      "Vươn hai tay lên cao mỗi khi ngồi lâu"
     ],
-    "luuY": "Có hen hoặc bệnh phổi thì mang theo thuốc và hỏi bác sĩ mức tập phù hợp."
+    "luuY": "Có hen hoặc bệnh phổi thì mang theo thuốc và hỏi bác sĩ mức tập phù hợp.",
+    "dau": [
+     [
+      "3:phoi",
+      "Yoga mở ngực nhẹ"
+     ],
+     [
+      "di-bo",
+      "Khí công, đi bộ"
+     ],
+     [
+      "3:cay",
+      "Nơi tập"
+     ],
+     [
+      "vuon-tay",
+      "Vươn tay"
+     ]
+    ]
    },
    "hitTho": {
     "ten": "Thở âm “Ham” dưỡng phổi",
@@ -1257,7 +1501,21 @@
     "boSung": [
      "Kể với một người mình tin, hoặc viết lá thư không gửi"
     ],
-    "luuY": "Buồn kéo dài quá hai tuần nên gặp bác sĩ. Có ý nghĩ không muốn sống thì báo ngay cho người thân, đến bệnh viện hoặc gọi 115."
+    "luuY": "Buồn kéo dài quá hai tuần nên gặp bác sĩ. Có ý nghĩ không muốn sống thì báo ngay cho người thân, đến bệnh viện hoặc gọi 115.",
+    "dau": [
+     [
+      "3:may",
+      "Hỏi mình"
+     ],
+     [
+      "3:hoa",
+      "Trân trọng"
+     ],
+     [
+      "3:thu",
+      "Nói ra"
+     ]
+    ]
    },
    "loiSong": {
     "lam": [
@@ -1269,7 +1527,29 @@
      "Mở cửa cho phòng thoáng, tránh khói thuốc",
      "Tập đi tiêu vào một giờ cố định"
     ],
-    "luuY": "Từ 50 tuổi nên hỏi bác sĩ về khám sàng lọc đại trực tràng; nhà có người từng mắc thì hỏi sớm hơn."
+    "luuY": "Từ 50 tuổi nên hỏi bác sĩ về khám sàng lọc đại trực tràng; nhà có người từng mắc thì hỏi sớm hơn.",
+    "dau": [
+     [
+      "3:khan",
+      "Ấm cổ họng"
+     ],
+     [
+      "3:muoi",
+      "Súc họng"
+     ],
+     [
+      "3:loa",
+      "Nghỉ giọng"
+     ],
+     [
+      "3:mang",
+      "Phòng thoáng"
+     ],
+     [
+      "3:dongho",
+      "Giờ cố định"
+     ]
+    ]
    }
   },
   "Thủy": {
@@ -1288,7 +1568,29 @@
      "Ăn nhạt: “vị mặn vào thận” không có nghĩa là ăn nhiều muối",
      "Bớt uống nước sát giờ ngủ nếu hay dậy đêm"
     ],
-    "luuY": "Có bệnh thận, suy tim hoặc cao huyết áp thì lượng nước, muối, đạm và các loại đậu, hạt phải theo lời bác sĩ."
+    "luuY": "Có bệnh thận, suy tim hoặc cao huyết áp thì lượng nước, muối, đạm và các loại đậu, hạt phải theo lời bác sĩ.",
+    "dau": [
+     [
+      "3:dau",
+      "Món nên ăn"
+     ],
+     [
+      "3:noi",
+      "Món ấm"
+     ],
+     [
+      "3:nuocly",
+      "Nước ấm"
+     ],
+     [
+      "3:muoi",
+      "Ăn nhạt"
+     ],
+     [
+      "3:trang",
+      "Buổi tối"
+     ]
+    ]
    },
    "baiTap": {
     "lam": [
@@ -1299,7 +1601,25 @@
     "boSung": [
      "Đứng lên ngồi xuống ghế chậm rãi vài lần để khỏe chân"
     ],
-    "luuY": "Đái tháo đường, tê chân thì mang dép. Đau lưng lan xuống chân, yếu chân hoặc mới ngã thì khám trước khi tập."
+    "luuY": "Đái tháo đường, tê chân thì mang dép. Đau lưng lan xuống chân, yếu chân hoặc mới ngã thì khám trước khi tập.",
+    "dau": [
+     [
+      "3:chan",
+      "Đi chân trần"
+     ],
+     [
+      "3:moc",
+      "Khí công nhẹ"
+     ],
+     [
+      "cot-song",
+      "Ấm thắt lưng"
+     ],
+     [
+      "ngoi-ghe",
+      "Khỏe chân"
+     ]
+    ]
    },
    "hitTho": {
     "ten": "Thở bụng dưới giữ sức",
@@ -1320,7 +1640,21 @@
     "boSung": [
      "Viết ra ba điều đang nâng đỡ mình"
     ],
-    "luuY": "Lo sợ dồn dập, tim đập mạnh, nghẹt thở nhiều lần thì nên đi khám."
+    "luuY": "Lo sợ dồn dập, tim đập mạnh, nghẹt thở nhiều lần thì nên đi khám.",
+    "dau": [
+     [
+      "3:may",
+      "Hỏi mình"
+     ],
+     [
+      "3:gan",
+      "Vun cảm giác an toàn"
+     ],
+     [
+      "3:but",
+      "Viết ra"
+     ]
+    ]
    },
    "loiSong": {
     "lam": [
@@ -1331,7 +1665,25 @@
     "boSung": [
      "Không nhịn tiểu"
     ],
-    "luuY": "Đái tháo đường, tê chân, có vết thương, suy giãn tĩnh mạch nặng thì không ngâm chân nước nóng. Đang có thai thì không tự bấm huyệt."
+    "luuY": "Đái tháo đường, tê chân, có vết thương, suy giãn tĩnh mạch nặng thì không ngâm chân nước nóng. Đang có thai thì không tự bấm huyệt.",
+    "dau": [
+     [
+      "ngam-chan",
+      "Ngâm chân"
+     ],
+     [
+      "3:chan",
+      "Huyệt Dũng Tuyền"
+     ],
+     [
+      "3:trang",
+      "Giữ ấm, ngủ sớm"
+     ],
+     [
+      "3:nuoc",
+      "Đi tiểu"
+     ]
+    ]
    }
   }
  },

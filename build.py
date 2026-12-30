@@ -10963,10 +10963,10 @@ luu_tam = f"""
   <p class="lt-nhac">Đây là lời nhắc để tự quan sát, không phải kết quả khám bệnh.</p>
   {_LT_NHAN}
 </div></section>
-<section class="ntc-muc lt-tg lt-tg--giay" id="lt-tienThien"></section>
+<section class="ntc-muc lt-tg" id="lt-tienThien"></section>
 <section class="ntc-muc lt-tg" id="lt-hauThien"></section>
 <section class="ntc-muc ntc-muc--sang lt-nam" id="lt-namNay"></section>
-<section class="ntc-muc lt-tg--giay"><div class="khung lt-hep" id="lt-danhGia" aria-live="polite"></div></section>
+<section class="ntc-muc"><div class="khung" id="lt-danhGia" aria-live="polite"></div></section>
 <section class="ntc-muc" aria-labelledby="lt-gytieu"><div class="khung">
   <h2 id="lt-gytieu">Gợi ý chăm sóc cho bạn</h2>
   <p class="bx-ket">Chọn vùng muốn chăm trước, rồi mở từng mục. Đây là những gợi ý căn bản, làm nhẹ nhàng, vừa sức.</p>
