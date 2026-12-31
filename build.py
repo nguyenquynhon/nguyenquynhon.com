@@ -10840,54 +10840,55 @@ hoi_tho_tru = f"""
 
 # ---- Bài học "Chín động tác trước khi ngủ" (Thầy Nhơn gửi bài 29/12/2026, dặn tinh chỉnh thành bài tự dưỡng sinh tại nhà), thuộc trụ cột Tự dưỡng sinh.
 # Bài gốc là bài nói dài; ở đây soạn lại gọn, bỏ câu khẳng định công dụng và tuổi thọ truyền tụng. Thẻ chọn dùng chung [data-lop] trong main.js, CSS .cdt cuối style.css.
-# hình, tên, dòng phụ, tư thế, thời gian, [bước], [lưu ý], Theo Đông y, Ngày nay
+# THẦY NHƠN DẶN 31/12/2026: giữ đúng từ gốc trong bài Thầy gửi (tên động tác, số lần, cách làm), chỉ đổi câu công dụng chưa hợp chuẩn y tế và thêm lời dặn an toàn.
+# hình, tên, dòng phụ, tư thế, số lần, [bước], [lưu ý], Theo Đông y, Ngày nay
 CDT = [
-    ('chai-toc', 'Chải tóc', 'Thư giãn da đầu', 'Ngồi', '3 phút',
-     ['Dùng lược gỗ hoặc lược sừng, răng nhẵn, đầu tròn.', 'Chải từ chân tóc trước trán, qua đỉnh đầu, xuống gáy.', 'Chải từ trên hai tai lên đỉnh đầu. Chậm và đều.'],
-     'Vừa tay, không cào rát. Da đầu đang trầy, viêm thì nghỉ.',
-     'Đầu là nơi các kinh dương gặp nhau. Lược đi qua Bách Hội, Tứ Thần Thông, Phong Trì. Tóc là phần dư của huyết.',
-     'Chải chậm giúp da đầu dễ chịu, tóc bớt rối và là dấu hiệu báo cơ thể sắp nghỉ.'),
-    ('duong-mat', 'Dưỡng mắt', 'Cho mắt nghỉ sau một ngày nhìn màn hình', 'Ngồi', '2 phút',
-     ['Đảo mắt chậm theo vòng tròn: 8 vòng xuôi, 8 vòng ngược.', 'Nhắm mắt, nghỉ vài giây.', 'Xoa hai tay cho ấm, úp nhẹ lên mắt đang nhắm 1 đến 2 phút.'],
-     'Rửa tay trước, tháo kính áp tròng. Không đè lên nhãn cầu. Mới mổ mắt, đau mắt thì hỏi bác sĩ.',
-     'Can khai khiếu ra mắt. Mắt được huyết nuôi dưỡng. Giữa lòng bàn tay có huyệt Lao Cung.',
-     'Úp tay ấm là để mắt nghỉ. Hơi ấm bàn tay chưa đủ nóng để thay cho chườm ấm mà bác sĩ dặn người khô mắt.'),
-    ('go-rang', 'Gõ răng', 'Hai hàm chạm nhau thật nhẹ', 'Ngồi', '1 phút',
-     ['Khép môi, thả lỏng hàm.', 'Răng hàm chạm nhẹ vào nhau 36 lần.', 'Răng cửa chạm nhẹ vào nhau 36 lần.'],
-     'Đau răng, răng lung lay, răng giả, trồng răng, đau khớp hàm: bỏ qua động tác này.',
-     'Thận chủ cốt, răng là phần dư của xương.',
-     'Đây là động tác truyền thống. Răng chắc vẫn nhờ chải răng đúng cách và khám răng định kỳ.'),
-    ('ngoc-dich', 'Nuốt ngọc dịch', 'Nước bọt, người xưa gọi là “ngọc dịch”', 'Ngồi', '1 phút',
-     ['Khép miệng, đầu lưỡi chạm nhẹ lên vòm miệng.', 'Đưa lưỡi chậm quanh mặt trong, mặt ngoài của răng.', 'Khi nước bọt đã nhiều, chia ba ngụm nhỏ, nuốt từ từ.'],
-     'Hay bị sặc, khó nuốt thì bỏ qua. Khô miệng kéo dài nên đi khám.',
-     'Nước bọt là dịch quý của cơ thể, liên hệ với Tỳ và Thận, nên nuốt chứ không nhổ bỏ.',
-     'Nước bọt giữ ẩm, bảo vệ khoang miệng và bắt đầu tiêu hóa tinh bột.'),
-    ('trong-troi', 'Đánh trống trời', 'Tên xưa: Minh Thiên Cổ', 'Ngồi', '1 phút',
-     ['Hai lòng bàn tay úp nhẹ lên tai, ngón tay ôm sau đầu.', 'Ngón trỏ và ngón giữa gõ nhẹ sau đầu 36 lần, nghe tiếng vang như trống.', 'Từ từ buông tay, lắng nghe âm thanh trở lại. Làm 1 đến 3 lượt.'],
-     'Đau tai, chảy mủ tai, thủng màng nhĩ thì không làm. Bỗng nghe kém hoặc ù tai một bên: đi khám sớm.',
-     'Thận khai khiếu ra tai. Vùng sau đầu có huyệt Phong Trì và Não Hộ.',
-     'Một phút lắng nghe giúp tâm rời khỏi việc trong ngày. Đây không phải cách chữa bệnh về tai.'),
-    ('xoa-mat', 'Xoa mặt khô', 'Buông nét mặt căng', 'Ngồi', '2 phút',
-     ['Xoa hai tay cho ấm.', 'Vuốt từ trán, dọc hai bên mũi, xuống cằm.', 'Từ cằm vuốt lên má, tới thái dương. Làm 10 đến 20 vòng.'],
-     'Quanh mắt chỉ lướt thật nhẹ. Da đang viêm, trầy, nổi mụn mủ thì nghỉ.',
-     'Mặt có nhiều kinh lạc đi qua. Có thể day nhẹ Nghinh Hương ở hai bên cánh mũi, Thái Dương ở hai bên trán.',
-     'Ban ngày ta hay nhíu mày, nghiến răng mà không biết. Xoa mặt là lúc nhận ra và buông xuống.'),
-    ('xoay-co', 'Xoay cổ', 'Cho cổ và vai bớt cứng', 'Ngồi', '3 phút',
-     ['Ngồi thẳng, thả lỏng vai.', 'Quay đầu sang trái, dừng 2 đến 3 giây, trở về. Rồi sang phải.', 'Nhìn lên vừa phải, trở về, rồi cúi cằm xuống. Mỗi hướng 5 đến 10 lần.'],
-     'Không lắc nhanh, không bẻ cổ, không xoay tròn cả vòng. Chóng mặt, đau, tê tay: dừng ngay. Có bệnh cột sống cổ: hỏi bác sĩ trước.',
+    ('chai-toc', 'Chải tóc', 'Chăm sóc da đầu, thư giãn vùng đầu', 'Ngồi', '3–5 phút',
+     ['Dùng lược gỗ hoặc lược sừng được gia công nhẵn.', 'Chải từ đường chân tóc phía trước trán, chải dần ra phía sau đến vùng gáy.', 'Chải từ phía trên hai tai lên đỉnh đầu. Chải từ từ, không vội vàng, thả lỏng cơ thể.'],
+     'Dùng lực vừa phải, không gây đau. Chải quá mạnh, da đầu có thể bị trầy xước. Da đầu đang trầy, viêm thì nghỉ.',
+     '“Đầu là nơi hội tụ của các kinh dương”. Lược đi qua những vùng huyệt vị như Bách Hội, Tứ Thần Thông, Thái Dương và Phong Trì. Tóc là phần dư của huyết, được nuôi dưỡng nhờ huyết dịch.',
+     'Động tác này có thể giúp thư giãn da đầu và tạo cảm giác dễ chịu. Chải tóc cũng hỗ trợ phân bố dầu tự nhiên trên tóc và giúp tóc bớt rối.'),
+    ('duong-mat', 'Dưỡng mắt', 'Vận động mắt và làm ấm nhẹ nhàng vùng mắt', 'Ngồi', '8 vòng mỗi chiều',
+     ['<b>Xoay nhãn cầu:</b> mở hai mắt, nhìn thẳng, từ từ xoay theo chiều kim đồng hồ 8 vòng, rồi ngược chiều kim đồng hồ 8 vòng.', '<b>Nhắm mắt dưỡng thần:</b> nhắm mắt lại, nghỉ ngơi trong giây lát.', 'Xoa hai lòng bàn tay vào nhau cho nóng lên, nhẹ nhàng đặt lên hai mắt đang nhắm, giữ khoảng 1–2 phút.'],
+     'Không ấn hoặc đè lên nhãn cầu, không cố ép mắt đến mức gây đau. Rửa tay trước, tháo kính áp tròng. Mới mổ mắt, đau mắt thì hỏi bác sĩ.',
+     '“Can khai khiếu ra mắt”. Can tàng huyết, mắt cần huyết để được nuôi dưỡng. Trong lòng bàn tay có huyệt Lao Cung, thuộc kinh Tâm Bào.',
+     'Đôi mắt được nghỉ sau một ngày nhìn điện thoại, TV và máy tính. Chườm ấm đúng cách có thể giúp giảm một số triệu chứng khô mắt, nhưng hơi ấm bàn tay chưa đủ nóng để thay cho chườm ấm bác sĩ dặn.'),
+    ('go-rang', 'Gõ răng', 'Động tác dưỡng sinh truyền thống dành cho răng và vùng miệng', 'Ngồi', '36 lần + 36 lần',
+     ['Toàn thân thả lỏng, hai môi khép nhẹ.', 'Gõ răng hàm, tức những chiếc răng nghiền thức ăn ở hai bên, 36 lần.', 'Gõ răng cửa, hai hàm răng cửa trên và dưới chạm nhẹ vào nhau, 36 lần. Nhịp điệu đều đặn.'],
+     'Răng đang đau, lung lay hoặc có vấn đề về khớp hàm, không nên cố thực hiện. Có răng giả, trồng răng thì bỏ qua.',
+     '“Thận chủ cốt, răng là phần dư của xương”. Nước bọt tiết ra khi gõ răng được gọi là ngọc dịch.',
+     'Điều quan trọng nhất vẫn là giữ vệ sinh răng miệng, đánh răng đúng cách và khám nha khoa định kỳ. Gõ răng không thể thay thế những việc ấy.'),
+    ('ngoc-dich', 'Nuốt ngọc dịch', 'Dưỡng nước bọt, duy trì độ ẩm trong khoang miệng', 'Ngồi', '3 ngụm nhỏ',
+     ['Khép miệng lại, đầu lưỡi chạm nhẹ vào vòm miệng trên.', 'Từ từ dùng lưỡi khuấy động trong khoang miệng, di chuyển quanh mặt trong và mặt ngoài của răng.', 'Khi lượng nước bọt đã đủ, chia thành ba ngụm nhỏ và từ từ nuốt xuống.'],
+     'Tâm trí nên được thả lỏng, chỉ chú ý vào động tác nuốt. Hay bị sặc, khó nuốt thì bỏ qua. Khô miệng kéo dài nên đi khám.',
+     '“Ngọc” thể hiện sự quý giá, “dịch” chỉ chất lỏng. Nước bọt là một trong những dịch thể của cơ thể, có mối liên hệ với Tỳ và Thận, không nên tùy tiện nhổ bỏ.',
+     'Nước bọt chứa enzyme amylase hỗ trợ tiêu hóa tinh bột, cùng nhiều thành phần giúp bảo vệ khoang miệng, duy trì độ ẩm. Nuốt nước bọt không chữa bệnh Tỳ Vị, không thay điều trị tiêu hóa.'),
+    ('trong-troi', 'Đánh trống trời', 'Minh Thiên Cổ: bịt tai và gõ nhẹ vùng phía sau đầu', 'Ngồi', '36 lần',
+     ['Dùng lòng bàn tay của hai tay bịt nhẹ hai tai, các ngón tay đặt tự nhiên ở phía sau đầu.', 'Dùng ngón trỏ và ngón giữa nhẹ nhàng gõ vào vùng xương phía sau đầu, khoảng 36 lần. Âm thanh vang lên giống như tiếng trống.', 'Từ từ buông hai tay ra, cảm nhận sự thay đổi. Có thể lặp lại khoảng ba lần.'],
+     'Ù tai kéo dài, đột ngột giảm thính lực, chóng mặt hoặc đau tai, cần đi khám để tìm nguyên nhân. Chảy mủ tai, thủng màng nhĩ thì không làm.',
+     '“Thận khai khiếu ra tai”. Vùng phía sau đầu còn được người xưa liên hệ với huyệt Phong Trì và huyệt Não Hộ.',
+     'Một số người cảm thấy đầu óc thư thái hơn. Minh Thiên Cổ là một động tác dưỡng sinh, không phải phương pháp điều trị bệnh lý về tai.'),
+    ('xoa-mat', 'Xoa mặt khô', 'Massage nhẹ nhàng, thư giãn các cơ mặt', 'Ngồi', '10–20 lần',
+     ['Xoa hai lòng bàn tay vào nhau cho nóng lên.', 'Dùng lòng bàn tay ấm bắt đầu từ trán, men theo hai bên sống mũi đẩy xuống dưới đến cằm.', 'Từ cằm đẩy lên hai bên má đến vị trí huyệt Thái Dương. Xuống rồi lên là một lần, lặp lại khoảng 10–20 lần.'],
+     'Quanh mắt cần dùng lực thật nhẹ, tránh ấn trực tiếp lên nhãn cầu. Da đang viêm, trầy, nổi mụn mủ thì nghỉ.',
+     'Sắc khí trên khuôn mặt có liên quan đến tình trạng khí huyết lưu thông. Có thể xoa nhẹ thêm vài lần ở Toản Trúc, Nghinh Hương và Thái Dương.',
+     'Ban ngày nhiều người vô thức nhíu mày, nghiến chặt răng. Trước khi ngủ, một lượt xoa mặt khô có thể giúp các cơ được thả lỏng và tạo cảm giác thư thái.'),
+    ('xoay-co', 'Xoay cổ, lắc đầu', 'Vận động nhẹ nhàng vùng cổ', 'Ngồi hoặc đứng', '10 lần mỗi hướng',
+     ['Ngồi thẳng hoặc đứng, thả lỏng vùng cổ, không gồng cứng.', 'Từ từ xoay đầu sang bên trái, dừng lại khoảng 2–3 giây rồi trở về. Tiếp theo, xoay sang bên phải. Mỗi bên khoảng 10 lần.', 'Từ từ ngửa đầu ra phía sau, mắt nhìn lên trần nhà, dừng 2–3 giây. Sau đó cúi đầu xuống, đưa cằm lại gần ngực. Mỗi hướng khoảng 10 lần nếu cảm thấy thoải mái.'],
+     'Tất cả đều phải chậm rãi, không giật mạnh đầu, không cố xoay đến giới hạn, không xoay tròn cả vòng. Đau, chóng mặt, tê tay: dừng lại. Có bệnh cột sống cổ: hỏi bác sĩ trước.',
      'Các kinh dương và mạch Đốc đều đi qua cổ gáy để lên đầu.',
-     'Cúi nhìn điện thoại lâu làm cơ cổ phải gồng. Cử động chậm giúp cổ bớt cứng.'),
-    ('xoay-hong', 'Đưa thắt lưng', 'Đứng vững rồi mới lắc', 'Đứng', '2 phút',
-     ['Đứng hai chân rộng bằng vai, gối hơi chùng, tay chống hông.', 'Đưa thắt lưng sang trái rồi sang phải, 30 lượt nhẹ.', 'Xoay tròn 8 vòng, rồi đổi chiều 8 vòng.'],
-     'Dễ mất thăng bằng thì vịn tường hoặc lưng ghế. Đang đau lưng cấp, thoát vị đĩa đệm, loãng xương: hỏi bác sĩ trước.',
-     'Thắt lưng là phủ của Thận. Hai bên có huyệt Thận Du.',
-     'Cơ lưng co rồi giãn, vùng thắt lưng ấm dần và bớt cứng sau một ngày ngồi nhiều.'),
-    ('xoa-bung', 'Xoa bụng', 'Động tác cuối, làm ngay trên giường', 'Nằm', '5 phút',
-     ['Nằm ngửa, co hai gối, hai bàn tay chồng lên nhau đặt ở rốn.', 'Xoa vòng nhỏ quanh rốn theo chiều kim đồng hồ.', 'Mở dần ra khắp bụng: từ bụng dưới bên phải đi lên, sang trái, rồi đi xuống.'],
-     'Đợi ít nhất một giờ sau bữa ăn, xoa nhẹ. Đang mang thai, mới mổ, viêm ruột, đau bụng chưa rõ nguyên nhân: không xoa.',
-     'Tỳ Vị là gốc của hậu thiên, nơi sinh ra khí huyết. Người xưa để nam đặt tay trái ở dưới, nữ đặt tay phải ở dưới. Bạn thuận tay nào cũng được.',
-     'Đây là chiều đi của ruột già. Vài nghiên cứu nhỏ cho thấy xoa bụng có thể giúp người táo bón dễ chịu hơn.')]
-CDT_NHO = ['Trước ra sau', 'Úp tay ấm', '36 lần', '3 ngụm nhỏ', '36 lần', '10–20 vòng', '5–10 lần', '30 lượt', '5 phút']
+     'Cúi đầu nhìn điện thoại lâu khiến các cơ vùng cổ chịu áp lực liên tục. Vận động nhẹ nhàng có thể giúp thư giãn cơ cổ và vai. Đây không phải là phương pháp điều trị các bệnh lý cột sống cổ.'),
+    ('xoay-hong', 'Xoay vùng thắt lưng', 'Giúp vùng lưng và eo được vận động', 'Đứng', '30 lượt + 8 vòng',
+     ['Đứng thẳng, hai chân mở rộng bằng vai, đầu gối hơi cong. Hai tay buông tự nhiên hoặc chống vào thắt lưng.', 'Dùng vùng thắt lưng dẫn động phần thân giữa lắc sang bên trái, rồi sang bên phải. Khoảng 30 lượt.', 'Hai tay chống vào thắt lưng, xoay tròn theo chiều kim đồng hồ 8 vòng, sau đó có thể đổi chiều nếu cảm thấy phù hợp.'],
+     'Biên độ không cần quá lớn, đau hoặc khó chịu thì dừng lại. Dễ mất thăng bằng thì vịn tường hoặc lưng ghế. Đang đau lưng cấp, thoát vị đĩa đệm, loãng xương: hỏi bác sĩ trước.',
+     'Thắt lưng là phủ của thận. Thận khí giống như bộ rễ của một cái cây, rễ bám sâu thì cây đứng vững. Hai bên thắt lưng có huyệt Thận Du.',
+     'Các cơ ở hai bên thắt lưng liên tục co lại rồi giãn ra. Bạn có thể cảm thấy vùng thắt lưng ấm lên.'),
+    ('xoa-bung', 'Xoa bụng', 'Massage nhẹ nhàng vùng bụng, hỗ trợ thư giãn', 'Nằm', '5–10 phút',
+     ['Nằm trên giường, hai chân co tự nhiên. Hai lòng bàn tay chồng lên nhau: nam giới tay trái ở dưới, nữ giới tay phải ở dưới.', 'Lấy rốn làm trung tâm, từ từ xoa bụng theo chiều kim đồng hồ. Ban đầu xoa phạm vi nhỏ quanh rốn.', 'Từ từ mở rộng đến toàn bộ vùng bụng: trên đến bờ dưới xương sườn, dưới đến vùng trên xương mu, hai bên đến vùng hông.'],
+     'Lực nhẹ nhàng, đều đặn, không ấn sâu. Đợi ít nhất một giờ sau bữa ăn. Mới phẫu thuật bụng, đang mang thai, có bệnh lý tiêu hóa hoặc đau bụng không rõ nguyên nhân: không tự ý xoa.',
+     'Tỳ Vị được xem là gốc của hậu thiên và là nguồn sinh hóa khí huyết. Tám phương pháp trước như khơi thông đường ống, xoa bụng là chăm sóc nguồn nước.',
+     'Chiều kim đồng hồ đi theo hướng của đại tràng. Xoa bụng có thể hỗ trợ thư giãn và tạo cảm giác dễ chịu. Không nên xem đây là phương pháp điều trị táo bón hoặc các bệnh lý đường ruột.')]
+CDT_NHO = ['3–5 phút', '8 + 8 vòng', '36 lần', '3 ngụm nhỏ', '36 lần', '10–20 lần', '10 lần', '30 lượt', '5–10 phút']
 
 
 def cdt_anh(i, chu=True):
@@ -10932,18 +10933,20 @@ chin_dong_tac = f"""
 <section class="ntc-muc ntc-muc--sang ht-tru__lop" id="bai-tap" aria-labelledby="cdt-lam"><div class="khung">
   <h2 id="cdt-lam">Chạm vào hình để tập</h2>
   {cdt_bai()}
+  <h2 class="cdt-loi" id="loi-ich">Giá trị lợi ích</h2>
+  {luoi_hinh([('ngu', 'Dễ ngủ ngon hơn', ''), ('mau', 'Dưỡng khí huyết', ''), ('khien', 'Cải thiện sức đề kháng', ''), ('thu-gian', 'Thư giãn cơ thể', ''), ('sen', 'Giữ thân tâm an hòa', '')], 'ntc-lh cdt-loi__luoi', 60)}
+  <p class="bx-ket">Có được nhờ tập đều, ngủ đủ, ăn uống lành. Mỗi người mỗi khác.</p>
 </div></section>
 <section class="ntc-muc" aria-labelledby="cdt-moi"><div class="khung">
-  <h2 id="cdt-moi">Mới tập, bắt đầu từ ba</h2>
-  <p class="bx-ket">Chừng 10 phút mỗi tối. Đều đặn quan trọng hơn làm cho đủ.</p>
-  <ol class="cdt-tuan"><li><b>Tuần 1</b><span>Xoa mặt, dưỡng mắt, xoa bụng.</span></li><li><b>Tuần 2</b><span>Thêm chải tóc, gõ răng, nuốt ngọc dịch, đánh trống trời.</span></li><li><b>Tuần 3</b><span>Thêm xoay cổ, đưa thắt lưng. Đủ chín động tác.</span></li></ol>
-  <p class="bx-ket">Tối nào mệt, chỉ làm một động tác cũng được.</p>
+  <h2 id="cdt-moi">Quan trọng nhất là sự kiên trì</h2>
+  <p class="bx-ket">Không cần phải vội vàng. Hãy thực hiện nhẹ nhàng và điều chỉnh theo khả năng của bản thân.</p>
+  <p class="bx-ket">Hãy bắt đầu từ tối nay. Mỗi ngày dành một chút thời gian cho bản thân.</p>
 </div></section>
 <section class="ntc-muc ntc-muc--sang" aria-labelledby="cdt-at"><div class="khung">
   <h2 id="cdt-at">Tập sao cho an toàn</h2>
   {luoi_hinh([('ngat', 'Đau, chóng mặt: dừng', ''), ('thai', 'Mang thai, mới mổ: hỏi trước', ''), ('thuoc', 'Đang uống thuốc: vẫn uống đều', '')], 'ntc-lh ntc-lh--3', 60)}
-  <p class="cd-luu">Đang có bệnh cần điều trị, hãy gặp bác sĩ trước, rồi chọn động tác được phép làm. Dưỡng sinh đi cùng điều trị, không thay cho điều trị.</p>
-  {mo_them('Chín động tác này từ đâu mà có?', '<p>Người đời sau gắn các động tác này với <b>Tôn Tư Mạc</b>, danh y thời Đường, tác giả <i>Thiên Kim Yếu Phương</i>. Mỗi bản truyền lại có số động tác và cách làm hơi khác nhau. Vì vậy, xin xem đây là kinh nghiệm dưỡng sinh truyền thống, không phải công thức bắt buộc.</p><p>Điều đáng giữ là tinh thần: chăm mình từ khi chưa bệnh, bằng việc nhỏ, đều đặn mỗi ngày.</p>')}
+  <p class="cd-luu">Chín phương pháp này là phương pháp dưỡng sinh, chăm sóc sức khỏe, không phải phương pháp điều trị bệnh. Đã mắc một bệnh lý rõ ràng, bạn nhất định phải đi khám bác sĩ trước, rồi thực hiện trong phạm vi được bác sĩ cho phép.</p>
+  {mo_them('Chín động tác này từ đâu mà có?', '<p><b>Tôn Tư Mạc</b>, vị danh y thời nhà Đường, được hậu thế tôn xưng là Dược Vương, tác giả <i>Thiên Kim Yếu Phương</i> và <i>Thiên Kim Dực Phương</i>. Các nhà dưỡng sinh đời sau đã tổng hợp những ghi chép và phương pháp được truyền lại, hình thành một hệ thống các động tác thường được gọi là <b>Cửu Thường Pháp Dưỡng Sinh</b>.</p><p>Người giỏi dưỡng sinh là người biết chăm sóc cơ thể từ khi bệnh chưa phát sinh.</p>')}
   {mo_them('Nguồn đã đối chiếu', '<p>Xoa bụng và táo bón: <a href="https://www.aafp.org/afp/2026/0100/fpin-hda-abdnominal-massage-functional-constipation" target="_blank" rel="noopener">Hội Bác sĩ gia đình Hoa Kỳ</a>. Khi nào không nên xoa bụng: <a href="https://www.uhleicester.nhs.uk/wp-content/uploads/2025/06/1300_052022-Massaging-your-tummy-to-help-ease-constipation.pdf" target="_blank" rel="noopener">Bệnh viện Leicester, Anh</a>. Chườm ấm mắt: <a href="https://www.college-optometrists.org/professional-development/college-journals/acuity/all-issues/spring-2025/eye-compresses-hot-vs-cold" target="_blank" rel="noopener">Hội Khúc xạ nhãn khoa Anh</a>. Các trang bằng tiếng Anh.</p>')}
   <p class="ntc-nut ht-tru__cuoi"><a class="nut" href="suc-khoe-tu-than.html">Về bánh xe sức khỏe</a><a class="nut vien" href="st-hoi-tho.html">Quan sát hơi thở</a></p>
   {nut_tuong_tac('Bài học có ích cho bạn?')}
@@ -11336,7 +11339,7 @@ def cn_schema(ten):
             '@type': 'Product', 'name': n, 'image': f'{WEB}/assets/img/{a}', 'description': SP_NGAN[k], 'url': f'{url}#{k}', 'offers': {**gia(_so_tien(c[3])), 'url': f'{url}#{k}'}}} for i, (n, a, c, k) in enumerate(sp, 1)]}
     elif ten == CDT_TEN:
         ld = {'@type': 'HowTo', 'name': 'Chín động tác dưỡng sinh trước khi ngủ', 'description': CN_MO_TA[ten], 'totalTime': 'PT20M', 'inLanguage': 'vi', 'image': f'{WEB}/assets/img/{ANH_OG[ten]}',
-              'step': [{'@type': 'HowToStep', 'position': i, 'name': x[1], 'text': ' '.join(x[5]), 'image': f'{WEB}/assets/img/' + (f'hinh/{x[0]}.svg' if i == 5 else f'chin-dong-tac/{i}.webp')} for i, x in enumerate(CDT, 1)]}
+              'step': [{'@type': 'HowToStep', 'position': i, 'name': x[1], 'text': re.sub('<[^>]+>', '', ' '.join(x[5])), 'image': f'{WEB}/assets/img/' + (f'hinh/{x[0]}.svg' if i == 5 else f'chin-dong-tac/{i}.webp')} for i, x in enumerate(CDT, 1)]}
     else:
         for b in PE_HIEN:
             if b['id'] in PE_NGAN and pe_khoa(b) == ten:
