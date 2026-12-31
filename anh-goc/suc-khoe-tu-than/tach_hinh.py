@@ -175,19 +175,21 @@ l = co[..., :3].mean(2, keepdims=True) / max(co[..., :3][co[..., 3] > 200].mean(
 for ten, mau in (('co-do', (34, 30, 140)), ('co-la', (38, 78, 20))):
     cv2.imwrite(str(RA / f'{ten}.webp'), np.dstack([(np.array(mau, np.float32) * (.55 + .45 * l)).clip(0, 255), co[..., 3]]).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 80])
 
-# hình trang Vận động: ảnh người dang tay đón nắng (chin-dong-tac/ngoi-yen.webp) đặt trong đúng vòng nét cọ của hình trên
-v = cv2.imread(str(RA / 'tho.webp'), cv2.IMREAD_UNCHANGED)
-h, w = v.shape[:2]
-f = cv2.imread(str(RA.parent / 'chin-dong-tac/ngoi-yen.webp'))[:, :, :3]
-k = 540 / min(f.shape[:2])
-f = cv2.resize(f, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
-R = 262
-cx, cy = w // 2, h // 2
-nx, ny = (int(np.clip(f.shape[i] * t, R, f.shape[i] - R)) for i, t in ((1, .52), (0, .47)))
+# hình mặt trước các trụ cột: ảnh có sẵn đặt trong đúng vòng nét cọ của hình trên. (tên, ảnh, tâm ảnh theo % rộng, cao)
+nen = cv2.imread(str(RA / 'tho.webp'), cv2.IMREAD_UNCHANGED)
+h, w = nen.shape[:2]
+R, cx, cy = 262, w // 2, h // 2
 X, Y = np.meshgrid(np.arange(w), np.arange(h))
 r = np.hypot(X - cx, Y - cy)
-v[r < R + 2] = 0
-o = f[ny - R:ny + R, nx - R:nx + R]
+b_, g_, r_ = (nen[:, :, i].astype(int) for i in range(3))
+nen[(r > R) & ((b_ + g_ + r_ > 420) | (g_ < r_)) & (Y > h * .6)] = 0  # chỉ giữ nét cọ xanh, bỏ mép ảnh cũ
 trong = np.clip(R - r, 0, 2)[cy - R:cy + R, cx - R:cx + R] / 2
-v[cy - R:cy + R, cx - R:cx + R][trong > 0] = np.dstack([o, trong * 255])[trong > 0]
-cv2.imwrite(str(RA / 'van-dong.webp'), v, [cv2.IMWRITE_WEBP_QUALITY, 86])
+for ten, anh, tx, ty in (('van-dong', 'chin-dong-tac/ngoi-yen', .52, .47), ('an-uong', 'tru-cot/an-uong', .5, .5)):
+    v = nen.copy()
+    f = cv2.imread(str(RA.parent / f'{anh}.webp'))[:, :, :3]
+    k = 540 / min(f.shape[:2])
+    f = cv2.resize(f, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC if k > 1 else cv2.INTER_AREA)
+    nx, ny = (int(np.clip(f.shape[i] * t, R, f.shape[i] - R)) for i, t in ((1, tx), (0, ty)))
+    v[r < R + 2] = 0
+    v[cy - R:cy + R, cx - R:cx + R][trong > 0] = np.dstack([f[ny - R:ny + R, nx - R:nx + R], trong * 255])[trong > 0]
+    cv2.imwrite(str(RA / f'{ten}.webp'), v, [cv2.IMWRITE_WEBP_QUALITY, 86])
