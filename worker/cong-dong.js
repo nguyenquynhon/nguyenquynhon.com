@@ -287,6 +287,8 @@ function layCookie(req, ten) {
 
 // Đơn dự sự kiện (30/12/2026), trang /su-kien/<slug>/. Thông tin sự kiện: noi-dung/su-kien/*.json → su-kien-du-lieu.js.
 const DK_TRANG_THAI = ['Chờ xác nhận', 'Đã xác nhận', 'Không tham dự'];
+// So tên không kể dấu, chữ hoa, khoảng trắng: "Nguyen Van A" = "Nguyễn  Văn A".
+const boDau = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/đ/g, 'd').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const maDon = (x) => `${SU_KIEN[x.le]?.tien_to || 'SK'}-${String(x.so_thu || x.id).padStart(3, '0')}`;
 
 export class CongDong {
@@ -307,7 +309,7 @@ export class CongDong {
       dia_chi TEXT, vai_tro TEXT, don_vi TEXT DEFAULT '', phan TEXT, di_cung INTEGER DEFAULT 0, ghi_chu TEXT, luc TEXT)`);
     if (!this.sql.exec("SELECT 1 FROM pragma_table_info('dk_le') WHERE name='trang_thai'").toArray().length)
       this.sql.exec("ALTER TABLE dk_le ADD COLUMN trang_thai TEXT DEFAULT 'Chờ xác nhận'");
-    for (const c of ['ho_tro', 'gop_y', 'tinh', 'da_moi', 'chung_tay'])  // Thầy 31/12/2026: điều cần Ban tổ chức hỗ trợ, lời góp ý, tỉnh thành, đã gửi thư mời ('1'), chung tay bữa tiệc ('1'); đơn cũ giữ nguyên, cột mới để trống
+    for (const c of ['ho_tro', 'gop_y', 'tinh', 'da_moi', 'chung_tay', 'sua_luc', 'sua_truoc'])  // Thầy 31/12/2026: điều cần Ban tổ chức hỗ trợ, lời góp ý, tỉnh thành, đã gửi thư mời ('1'), chung tay bữa tiệc ('1'); lần sửa gần nhất và các bản trước khi sửa (JSON); đơn cũ giữ nguyên, cột mới để trống
       if (!this.sql.exec("SELECT 1 FROM pragma_table_info('dk_le') WHERE name=?", c).toArray().length)
         this.sql.exec(`ALTER TABLE dk_le ADD COLUMN ${c} TEXT DEFAULT ''`);
     // Số thứ tự thư mời, riêng từng sự kiện (Thầy 31/12/2026). Đơn có trước giữ đúng số trong mã đã cấp.
@@ -478,19 +480,56 @@ export class CongDong {
         const sk = Object.hasOwn(SU_KIEN, d.le) ? SU_KIEN[d.le] : null;
         if (!sk) return loi('Không tìm thấy sự kiện này.');
         if (homNay() > sk.han || Date.now() >= Date.parse(sk.ket_thuc)) return loi('Đã hết hạn đăng ký.');
-        const ho_ten = chu(d.ho_ten, 80), dt = chu(d.dien_thoai, 20).replace(/[\s.()-]/g, '').replace(/^\+?84/, '0');
+        if (this.vuotGioiHan('dkl:' + ip, 100, 3600)) return loi('Đã gửi nhiều lần quá, xin đợi một giờ.', 429);
+        const soDt = v => chu(v, 20).replace(/[\s.()-]/g, '').replace(/^\+?84/, '0');
+        const theoDt = v => this.sql.exec('SELECT * FROM dk_le WHERE le=? AND dien_thoai=? ORDER BY id', d.le, v).toArray();
+        const lichSu = x => { try { return JSON.parse(x.sua_truoc || '[]'); } catch { return []; } };
+        // Một người = trùng CẢ tên và số điện thoại (Thầy chốt 31/12/2026). Tên cũ trước khi sửa cũng nhận, vì khách đọc theo thiệp cũ.
+        const timDon = (so, ten) => { const t = boDau(ten), ds = t ? theoDt(so) : []; return ds.find(x => boDau(x.ho_ten) === t) || ds.find(x => lichSu(x).some(c => c.ho_ten && boDau(c.ho_ten) === t)) || null; };
+        // Sửa đơn cũ (Thầy 31/12/2026): chủ đơn là người ghi đúng CẢ tên và số điện thoại đã đăng ký. Không trả điện thoại, địa chỉ đã lưu về trang.
+        let cu = null;
+        if (d.cu && typeof d.cu === 'object') {
+          const dtCu = soDt(d.cu.dien_thoai);
+          if (this.vuotGioiHan('skl:' + ip, 15, 3600) || this.vuotGioiHan('skl-dt:' + dtCu, 15, 3600)) return loi('Đã thử nhiều lần quá, xin đợi một giờ.', 429);
+          cu = timDon(dtCu, chu(d.cu.ho_ten, 80));
+          if (!cu) return json({ loi: 'Chưa tìm thấy đơn nào có đúng tên và số điện thoại này. Xin xem lại hai ô ở đầu đơn.', ma: 'khong_khop' }, 404);
+          this.sql.exec('UPDATE gioi_han SET so=so-1 WHERE khoa IN (?,?)', 'skl:' + ip, 'skl-dt:' + dtCu);  // chỉ đếm lần ghi sai, khách chung mạng không bị chặn oan
+        }
+        const ho_ten = chu(d.ho_ten, 80) || (cu ? cu.ho_ten : ''), dt = soDt(d.dien_thoai) || (cu ? cu.dien_thoai : '');
         if (!ho_ten || !/^0\d{9}$/.test(dt)) return loi('Xin ghi họ tên và số điện thoại đúng, đủ 10 số.');
-        if (!sk.doi_tuong.includes(d.vai_tro)) return loi('Xin chọn quý vị là học viên hay khách mời.');
-        const phan = Object.keys(sk.hoat_dong).filter(x => Array.isArray(d.phan) && d.phan.includes(x));
-        if (!phan.length) return loi('Xin chọn ít nhất một hoạt động.');
         if (d.dong_y !== true) return loi('Xin đánh dấu ô đồng ý.');
-        if (this.vuotGioiHan('dkl:' + ip, 20, 3600)) return loi('Đã gửi nhiều lần quá, xin đợi một giờ.', 429);
-        const daCo = this.sql.exec('SELECT so_thu FROM dk_le WHERE le=? AND dien_thoai=?', d.le, dt).toArray()[0];
-        if (daCo) return json({ loi: 'Số điện thoại này đã xác nhận trước đó. Muốn đổi thông tin, xin nhắn Ban tổ chức.', so: daCo.so_thu }, 409);
-        const so = Math.min(Math.max(parseInt(d.so_nguoi, 10) || 1, 1), 11);  // gồm cả người đăng ký; bảng lưu số người đi cùng
-        const so_thu = this.sql.exec('INSERT INTO dk_le (le, ho_ten, dien_thoai, dia_chi, vai_tro, don_vi, phan, di_cung, ghi_chu, luc, ho_tro, gop_y, tinh, chung_tay, so_thu) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,(SELECT COALESCE(MAX(so_thu),0)+1 FROM dk_le WHERE le=?)) RETURNING so_thu',
-          d.le, ho_ten, dt, chu(d.dia_chi, 160), d.vai_tro, chu(d.don_vi, 120), phan.join(','), so - 1, chu(d.ghi_chu, 300), new Date().toISOString(), chu(d.ho_tro, 300), chu(d.gop_y, 500), chu(d.tinh, 40), d.chung_tay === true && phan.includes('tiec') && sk.duoc_moi.tiec !== d.vai_tro ? '1' : '', d.le).toArray()[0].so_thu;
-        return json({ ok: true, ma: maDon({ le: d.le, so_thu }), so: so_thu });
+        const trung = timDon(dt, ho_ten);
+        if (cu && trung && trung.id !== cu.id && boDau(trung.ho_ten) === boDau(ho_ten)) return loi('Tên và số điện thoại này đã có trong một đơn khác.');
+        if (!cu) cu = trung;  // cùng một người: cập nhật đơn cũ, không thêm đơn
+        // Chỉ trùng một trong hai thì có thể là hai người: hỏi khách trước khi cấp thiệp riêng
+        if (!cu && d.khac_nguoi !== true && theoDt(dt).length) return json({ loi: 'Số điện thoại này đã đăng ký với một tên khác.', ma: 'khac_ten' }, 409);
+        if (!cu && d.khac_nguoi !== true && this.sql.exec('SELECT ho_ten FROM dk_le WHERE le=?', d.le).toArray().some(x => boDau(x.ho_ten) && boDau(x.ho_ten) === boDau(ho_ten)))
+          return json({ loi: 'Tên này đã có trong danh sách đăng ký.', ma: 'trung_ten' }, 409);
+        // Sửa từ máy khác thì ô để trống nghĩa là giữ như cũ; sửa trên máy đã đăng ký (đơn điền sẵn đủ) thì để trống nghĩa là bỏ đi.
+        const giu = cu && d.day_du !== true, lay = (k, n) => chu(d[k], n) || (giu ? cu[k] || '' : '');
+        const vai_tro = d.vai_tro || (giu ? cu.vai_tro : '');
+        if (!sk.doi_tuong.includes(vai_tro)) return loi('Xin chọn quý anh chị là học viên hay khách mời.');
+        let phan = Object.keys(sk.hoat_dong).filter(x => Array.isArray(d.phan) && d.phan.includes(x)), chung_tay = d.chung_tay === true;
+        if (!phan.length && giu) { phan = cu.phan.split(',').filter(Boolean); chung_tay = !!cu.chung_tay; }
+        if (!phan.length) return loi('Xin chọn ít nhất một hoạt động.');
+        const so = Math.min(Math.max(parseInt(d.so_nguoi, 10) || (giu ? cu.di_cung + 1 : 1), 1), 11);  // gồm cả người đăng ký; bảng lưu số người đi cùng
+        const moi = { ho_ten, dien_thoai: dt, dia_chi: lay('dia_chi', 160), vai_tro, don_vi: lay('don_vi', 120), phan: phan.join(','), di_cung: so - 1, ghi_chu: lay('ghi_chu', 300) || (cu ? cu.ghi_chu || '' : ''),
+          ho_tro: lay('ho_tro', 300), gop_y: lay('gop_y', 500), tinh: lay('tinh', 40), chung_tay: chung_tay && phan.includes('tiec') && sk.duoc_moi.tiec !== vai_tro ? '1' : '' };
+        const cot = Object.keys(moi), luc = new Date().toISOString();
+        let so_thu;
+        if (cu) {  // giữ nguyên id, số thư, mã, trạng thái; nhớ bản trước để Ban tổ chức xem lại
+          so_thu = cu.so_thu;
+          const doi = cot.filter(k => String(cu[k] ?? '') !== String(moi[k]));
+          if (doi.length) {
+            const truoc = [...lichSu(cu), { luc, ...Object.fromEntries(doi.map(k => [k, cu[k]])) }].slice(-20);
+            const daMoi = doi.some(k => ['ho_ten', 'don_vi', 'tinh'].includes(k)) ? '' : cu.da_moi || '';  // chữ trên thiệp đổi thì cần gửi lại thư
+            this.sql.exec(`UPDATE dk_le SET ${cot.map(k => k + '=?').join(', ')}, sua_luc=?, sua_truoc=?, da_moi=? WHERE id=?`, ...cot.map(k => moi[k]), luc, JSON.stringify(truoc), daMoi, cu.id);
+          }
+        } else {
+          so_thu = this.sql.exec(`INSERT INTO dk_le (le, luc, ${cot.join(', ')}, so_thu) VALUES (?,?,${cot.map(() => '?').join(',')},(SELECT COALESCE(MAX(so_thu),0)+1 FROM dk_le WHERE le=?)) RETURNING so_thu`,
+            d.le, luc, ...cot.map(k => moi[k]), d.le).toArray()[0].so_thu;
+        }
+        return json({ ok: true, ma: maDon({ le: d.le, so_thu }), so: so_thu, da_sua: !!cu, thiep: { ten: moi.ho_ten, don_vi: moi.don_vi, tinh: moi.tinh } });
       }
 
       // ---------- Quản trị ----------
