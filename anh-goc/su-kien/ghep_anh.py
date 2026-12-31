@@ -50,3 +50,11 @@ roi('hoa-san.webp', 'an-binh-san-gach.jpeg', (0, .08, 1, .82), (1200, 1184))
 roi('hoa-suoi.webp', 'thien-ben-suoi.jpeg', (0, 0, 1, 1), (900, 1200))
 roi('hoa-san-2.webp', 'an-binh-thien-3.jpeg', (0, .12, 1, .75), (900, 1229), True)
 roi('hoa-tay.webp', 'tay-an-ben-suoi.jpeg', (0, .30, 1, .92), (1200, 992))
+
+# Ba ảnh nhỏ cho phần "Chuẩn bị cho ngày lễ" ở cuối đơn đăng ký (01/01/2027), cắt từ ảnh đã xuất ở trên
+def nho(ten, tu, khung):
+    im = Image.open(R / tu).convert('RGB'); w, h = im.size
+    ImageOps.fit(im.crop((round(khung[0] * w), round(khung[1] * h), round(khung[2] * w), round(khung[3] * h))), (288, 240), Image.LANCZOS).save(R / ten, quality=82)
+nho('cb-yoga.webp', 'hoa-yoga.webp', (.33, .38, 1, .86))
+nho('cb-le.webp', 'hoa-vinh-danh-3.webp', (.28, .14, .82, .80))
+nho('cb-hinh.webp', 'hoa-tiec.webp', (.14, .14, .84, .92))

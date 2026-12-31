@@ -37,7 +37,7 @@
       if (nay > HAN && don && don.isConnected) {
         don.hidden = true; don.querySelectorAll('input,select,textarea,button').forEach((x) => { x.disabled = true; });
         het.hidden = false; $$('[data-sk-con-han]').forEach((x) => { x.hidden = true; });
-        const cb = $('#chuan-bi'); if (cb) $('.skn-chia').before(cb);  // lời báo đứng trên, phần chuẩn bị xuống dưới
+        const cb = $('#chuan-bi'); if (cb) $('.skn-chia').before(cb);  // đơn ẩn thì đưa phần chuẩn bị ra ngoài để vẫn xem được
         $('[data-sk-tieu]').textContent = khi === 'sau' ? 'Buổi lễ đã khép lại' : 'Đăng ký đã đóng';
         $('[data-sk-tieu]').previousElementSibling.textContent = khi === 'sau' ? 'Cảm ơn quý anh chị' : 'Hẹn gặp quý anh chị';
       }
@@ -65,7 +65,7 @@
     n.dataset.khi = 'truoc trong'; n.hidden = Date.now() >= KT;  // thư mời mở lại được tới hết buổi lễ
     sua.dataset.skConHan = ''; sua.hidden = Date.now() > HAN;  // hết hạn đăng ký thì cũng không sửa được nữa
     mo.addEventListener('click', () => moThu(cho, daCo)); sua.addEventListener('click', () => moSua({ ten: daCo.ten, dt: daCo.dt, so: daCo.so, don: daCo.don }));
-    if (THU) hang.append(mo); hang.append(sua); n.append(hang, cho); ($('#chuan-bi') || don.closest('[data-khi]') || don).before(n);  // đặt lên đầu trang để người đã đăng ký thấy ngay
+    if (THU) hang.append(mo); hang.append(sua); n.append(hang, cho); (don.closest('[data-khi]') || don).before(n);  // đặt lên đầu trang để người đã đăng ký thấy ngay
   }
 
   // Phần tiệc theo thành phần (Thầy 31/12/2026): học viên tốt nghiệp được Ban tổ chức mời; thành phần khác mới thấy lời hoan hỷ đóng góp
