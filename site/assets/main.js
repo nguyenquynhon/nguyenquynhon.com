@@ -1055,39 +1055,6 @@ window.addEventListener('hashchange', moTheoDiaChi);
   k.showModal();
 })();
 
-/* Sức khỏe tự thân · Bánh xe năm trụ cột: chọn trụ cột nào thì bánh xe quay đưa trụ cột ấy lên đỉnh. Tắt JavaScript thì hiện đủ năm khung. */
-document.querySelectorAll('[data-bx]').forEach((bx) => {
-  const nut = [...bx.querySelectorAll('[role=tab]')], quay = bx.querySelector('.bx__quay');
-  let nay = 0, goc = 0;
-  const mo = (i) => {
-    const di = ((i - nay + 7) % 5) - 2; // đi đường gần nhất
-    goc -= di * 72; nay = i;
-    quay.style.setProperty('--g', `${goc}deg`);
-    nut.forEach((b, k) => {
-      b.setAttribute('aria-selected', String(k === i));
-      b.tabIndex = k === i ? 0 : -1;
-      document.getElementById(b.getAttribute('aria-controls')).classList.toggle('bx__o--tat', k !== i);
-    });
-  };
-  bx.classList.add('bx--chay');
-  nut.forEach((b, i) => {
-    b.addEventListener('click', () => {
-      mo(i);
-      document.getElementById(b.getAttribute('aria-controls')).scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
-    });
-    b.addEventListener('keydown', (e) => {
-      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (!d) return;
-      e.preventDefault();
-      const k = (i + d + 5) % 5;
-      mo(k); nut[k].focus({ preventScroll: true });
-    });
-  });
-  const theo = () => { const k = nut.findIndex((b) => '#' + b.getAttribute('aria-controls') === location.hash); mo(k < 0 ? nay : k); };
-  theo();
-  addEventListener('hashchange', theo);
-});
-
 /* Trang trụ cột · Đi vào ba lớp: mỗi bước mở một lớp vỏ Thân, Tâm, Trí. Không lưu lại điều người đọc chọn. */
 document.querySelectorAll('[data-lop]').forEach((k) => {
   const nut = [...k.querySelectorAll('[role=tab]')];
@@ -1115,4 +1082,33 @@ document.querySelectorAll('[data-lop]').forEach((k) => {
     });
   });
   k.querySelectorAll('[data-lop-toi]').forEach((b, i) => b.addEventListener('click', () => mo(i + 1, true)));
+});
+
+/* Sức khỏe tự thân · trang trong: mỗi thẻ một khung vừa một màn hình, địa chỉ có # thì mở đúng thẻ */
+document.querySelectorAll('[data-st]').forEach((k) => {
+  const nut = [...k.querySelectorAll('[role=tab]')];
+  const id = (b) => b.getAttribute('aria-controls');
+  const mo = (i, ghi) => {
+    nut.forEach((b, j) => {
+      b.setAttribute('aria-selected', String(i === j));
+      b.tabIndex = i === j ? 0 : -1;
+      document.getElementById(id(b)).classList.toggle('st-o--tat', i !== j);
+    });
+    if (ghi) { history.replaceState(null, '', `#${id(nut[i])}`); window.scrollTo(0, 0); }
+  };
+  const theoDiaChi = () => mo(Math.max(0, nut.findIndex((b) => `#${id(b)}` === location.hash)));
+  k.classList.add('st--chay');
+  theoDiaChi();
+  window.addEventListener('hashchange', theoDiaChi);
+  nut.forEach((b, i) => {
+    b.addEventListener('click', () => mo(i, true));
+    b.addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      const j = (i + d + nut.length) % nut.length;
+      mo(j, true); nut[j].focus({ preventScroll: true });
+    });
+  });
+  k.querySelectorAll('[data-st-toi]').forEach((b, i) => b.addEventListener('click', () => { mo(i + 1, true); nut[i + 1].focus({ preventScroll: true }); }));
 });

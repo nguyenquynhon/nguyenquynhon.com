@@ -196,11 +196,31 @@
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/hoi-tho/": {
-  "dau": "255da92f75d4",
-  "ngay": "2026-12-26"
+  "dau": "d72c7e31bb90",
+  "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/": {
-  "dau": "aef884d8955a",
+  "dau": "e53d7c68ad08",
+  "ngay": "2026-12-31"
+ },
+ "suc-khoe-tu-than/nam-tru-cot/": {
+  "dau": "8723f28520bb",
+  "ngay": "2026-12-31"
+ },
+ "suc-khoe-tu-than/than-tam-tri/": {
+  "dau": "8324c4ed6fc9",
+  "ngay": "2026-12-31"
+ },
+ "suc-khoe-tu-than/than-tam-tri/tim-hieu/": {
+  "dau": "f1e28910a9e6",
+  "ngay": "2026-12-31"
+ },
+ "suc-khoe-tu-than/hoi-tho/ba-lop/": {
+  "dau": "1764faf2c503",
+  "ngay": "2026-12-31"
+ },
+ "suc-khoe-tu-than/hoi-tho/thuc-hanh/": {
+  "dau": "08c5899f6b28",
   "ngay": "2026-12-31"
  },
  "cham-soc-duong-sinh/": {
