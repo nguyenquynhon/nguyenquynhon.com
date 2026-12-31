@@ -10099,18 +10099,18 @@ def _vn_cua(ten, d1, d2, h, ic, o, n):
 # Cả ba tin hiện cùng lúc: tin ĐẦU có hình to, các tin sau là hàng tiêu đề. Tin đầu hết giờ thì tự ẩn, tin kế tự lên chỗ hình to.
 # (nhãn, tên, dòng phụ, ảnh, mô tả ảnh, chữ trên nút, địa chỉ, giờ tự ẩn hoặc ''). Mỗi tin hai ảnh: <ảnh>.webp và <ảnh>-nho.webp, làm bằng anh-goc/tin-noi/cat.py.
 TIN_NOI = [
-    *[(f"Sắp diễn ra · Chủ nhật {e['ngay_ngan']}", 'Lễ tốt nghiệp Kỹ thuật viên', 'Giao lưu cộng đồng đầu năm tại Khu du lịch sinh thái An Bình, Quảng Ngãi.', 'le-tot-nghiep-2027', 'Thiệp mời Lễ tốt nghiệp bên hồ sen', 'Xem thư mời', f"su-kien-{e['slug']}.html", e['ket_thuc'])
+    *[(f"Sắp diễn ra · Chủ nhật {e['ngay_ngan']}", 'Lễ tốt nghiệp Kỹ thuật viên', 'Giao lưu cộng đồng đầu năm tại Khu du lịch sinh thái An Bình, Quảng Ngãi.', 'le-tot-nghiep-2027', 'Trân trọng kính mời: Lễ tốt nghiệp Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền, giao lưu cộng đồng đầu năm 2027', 'Xem thư mời', f"su-kien-{e['slug']}.html", e['ket_thuc'])
       for e in [json.loads((pathlib.Path(__file__).parent / 'noi-dung/su-kien/le-tot-nghiep-2027.json').read_text(encoding='utf-8'))]],
     ('Tự chăm sóc tại nhà', 'Chín động tác trước khi ngủ', 'Tự dưỡng sinh bằng đôi bàn tay, 15 đến 20 phút mỗi tối.', 'chin-dong-tac', 'Tranh chín động tác trước khi ngủ: chải tóc, dưỡng mắt, xoa mặt, xoa lưng, xoa bụng', 'Xem chín động tác', CDT_TEN, ''),
-    ('Đà Nẵng · 26/12/2026', 'Lễ tốt nghiệp Yoga trị liệu K01', 'Huấn luyện viên Yoga trị liệu 100 giờ.', 'tot-nghiep-k01', 'Học viên khóa K01 Yoga trị liệu cùng ngồi thiền tại lớp học Đà Nẵng', 'Xem bài viết', '/cong-dong/bai?id=24', ''),
+    ('Đà Nẵng · 26/12/2026', 'Lễ tốt nghiệp Yoga trị liệu K01', 'Huấn luyện viên Yoga trị liệu 100 giờ.', 'tot-nghiep-k01', 'Trao chứng nhận tại Lễ tốt nghiệp Yoga trị liệu K01, Đà Nẵng', 'Xem bài viết', '/cong-dong/bai?id=24', ''),
 ]
 
 
 def tin_noi():
     def o(nhan, ten, phu, anh, alt, nut, url, het):
         return (f'<li{f" data-het={chr(34)}{het}{chr(34)}" if het else ""}><a class="tin-noi__o" href="{url}">'
-                f'<img class="tin-noi__to" src="assets/img/tin-noi/{anh}.webp" alt="{alt}" width="1000" height="442" loading="lazy" decoding="async">'
-                f'<img class="tin-noi__nho" src="assets/img/tin-noi/{anh}-nho.webp" alt="" width="200" height="200" loading="lazy" decoding="async">'
+                f'<img class="tin-noi__to" src="assets/img/tin-noi/{anh}.webp" alt="{alt}" width="1199" height="620" loading="lazy" decoding="async">'
+                f'<img class="tin-noi__nho" src="assets/img/tin-noi/{anh}-nho.webp" alt="" width="288" height="288" loading="lazy" decoding="async">'
                 f'<span class="tin-noi__chu"><small>{nhan}</small><b>{ten}</b><span>{phu}</span></span>'
                 f'<span class="tin-noi__nut">{nut} <i aria-hidden="true">↗</i></span><i class="tin-noi__di" aria-hidden="true">↗</i></a></li>')
     return f'''<dialog class="tin-noi" data-tin-noi autofocus aria-labelledby="tin-noi-ten">
