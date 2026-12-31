@@ -154,6 +154,10 @@ const DOI_ANH = [
   { khoa: 'tot-nghiep-k01-anh-trao-chung-nhan', tieu_de: 'Gieo hạt yêu thương – Nở hoa an lạc: Lễ tốt nghiệp K01 Huấn luyện viên Yoga Trị liệu 100H tại Đà Nẵng',
     cu: ['thay-nhon', 'bich-phuong', 'pham-yen', 'thu-thuy', 'my-hanh', 'thu-huyen'].map(x => `/assets/img/cong-dong/tot-nghiep-k01-2026-${x}.webp`),
     moi: ['trao-chung-nhan', 'thay-nhon', 'bich-phuong', 'pham-yen', 'thu-thuy', 'my-hanh', 'thu-huyen'].map(x => `/assets/img/cong-dong/tot-nghiep-k01-2026-${x}.webp`) },
+  // Sáu thư mời in địa điểm cũ (Làng Mê), lễ đã đổi nơi: bài chỉ còn ảnh buổi lễ. Tệp thư mời vẫn giữ trong thư mục ảnh.
+  { khoa: 'tot-nghiep-k01-bo-thu-moi-cu', tieu_de: 'Gieo hạt yêu thương – Nở hoa an lạc: Lễ tốt nghiệp K01 Huấn luyện viên Yoga Trị liệu 100H tại Đà Nẵng',
+    cu: ['trao-chung-nhan', 'thay-nhon', 'bich-phuong', 'pham-yen', 'thu-thuy', 'my-hanh', 'thu-huyen'].map(x => `/assets/img/cong-dong/tot-nghiep-k01-2026-${x}.webp`),
+    moi: ['/assets/img/cong-dong/tot-nghiep-k01-2026-trao-chung-nhan.webp'] },
   // Poster chiêu sinh K02 (theo mẫu Thầy gửi 19/12/2026) + 6 ảnh lớp K01 Thầy gửi. Chạy sau CAP_NHAT nên dùng tiêu đề mới.
   { khoa: 'chieu-sinh-k02-poster-anh', cu: [], tieu_de: "Chiêu sinh K02 – Huấn luyện viên Yoga Trị liệu 100H tại Đà Nẵng · Khai giảng tháng 01/2027",
     moi: ["/assets/img/cong-dong/chieu-sinh-k02-2027-poster.webp", "/assets/img/cong-dong/lop-k01-yoga-tri-lieu-1.webp", "/assets/img/cong-dong/lop-k01-yoga-tri-lieu-2.webp", "/assets/img/cong-dong/lop-k01-yoga-tri-lieu-3.webp", "/assets/img/cong-dong/lop-k01-yoga-tri-lieu-4.webp", "/assets/img/cong-dong/lop-k01-yoga-tri-lieu-5.webp", "/assets/img/cong-dong/lop-k01-yoga-tri-lieu-6.webp"] },
@@ -215,6 +219,9 @@ Hiểu mình · Biết chăm sóc · Sống tỉnh thức.`,
 // Thay vài câu trong bài đã gieo (một lần mỗi khóa), phần còn lại giữ nguyên kể cả chỗ Thầy đã sửa tay.
 // 23/12/2026: Thầy dặn không công khai đơn vị cấp chứng nhận khóa xoa bóp trên web, ai quan tâm thì tư vấn riêng. Khóa Yoga vẫn ghi Yoga Alliance.
 const THAY_CAU = [
+  // Lễ K01 đổi nơi vì thời tiết (Thầy báo 31/12/2026).
+  { khoa: 'tot-nghiep-k01-dia-diem', tieu_de: 'Gieo hạt yêu thương – Nở hoa an lạc: Lễ tốt nghiệp K01 Huấn luyện viên Yoga Trị liệu 100H tại Đà Nẵng',
+    thay: [['Làng Mê, Hòa Bắc, Đà Nẵng', 'Nhà hàng Du Thuyền Marina Restaurant, đường Trần Hưng Đạo, Sơn Trà, Đà Nẵng']] },
   {"khoa": "le-tot-nghiep-2027-link", "tieu_de": "Lễ tốt nghiệp Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền · Giao lưu cộng đồng đầu năm 2027", "thay": [["[Đăng ký tham dự tại đây](/le-tot-nghiep/)", "[Xác nhận tham dự tại đây](/su-kien/le-tot-nghiep-2027/)"]]},
   {"khoa": "chung-nhan-tu-van-rieng-14", "tieu_de": "Chiêu sinh lớp học Xoa bóp bấm huyệt – Massage trị liệu theo Y học cổ truyền tại Quảng Ngãi · Khai giảng tháng 01/2027", "thay": [["* Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt.", "* Có cấp giấy chứng nhận. Chi tiết Thầy Nhơn tư vấn riêng."]]},
   {"khoa": "chung-nhan-tu-van-rieng-25", "tieu_de": "Chiêu sinh K2 – Kỹ thuật viên Xoa bóp Ấn huyệt theo Y học cổ truyền và Y học tự nhiên tại Đà Nẵng · Khai giảng tháng 03/2027", "thay": [["* Chứng nhận nghề: Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt.", "* Chứng nhận: Có cấp giấy chứng nhận. Chi tiết Thầy Nhơn tư vấn riêng."], ["Chứng nhận: Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt.", "Chứng nhận: Có cấp giấy chứng nhận. Chi tiết Thầy Nhơn tư vấn riêng."], ["* Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt.", "* Có cấp giấy chứng nhận. Chi tiết Thầy Nhơn tư vấn riêng."], ["chứng nhận nghề KTV", "có cấp giấy chứng nhận"]]},
@@ -348,8 +355,8 @@ export class CongDong {
       const k = 'thay-cau:' + d.khoa;
       if (this.sql.exec('SELECT v FROM cai_dat WHERE k=?', k).toArray().length) continue;
       for (const [cu, moi] of d.thay)
-        this.sql.exec('UPDATE bai SET tom_tat=REPLACE(tom_tat, ?, ?), noi_dung=REPLACE(noi_dung, ?, ?), sua_luc=? WHERE tieu_de=?',
-          cu, moi, cu, moi, new Date().toISOString(), d.tieu_de);
+        this.sql.exec('UPDATE bai SET tom_tat=REPLACE(tom_tat, ?, ?), noi_dung=REPLACE(noi_dung, ?, ?), dia_diem=REPLACE(dia_diem, ?, ?), sua_luc=? WHERE tieu_de=?',
+          cu, moi, cu, moi, cu, moi, new Date().toISOString(), d.tieu_de);
       this.sql.exec('INSERT INTO cai_dat (k, v) VALUES (?, ?)', k, '1');
     }
     for (const d of DOI_ANH) {
