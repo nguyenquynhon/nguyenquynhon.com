@@ -3,8 +3,8 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const RA = path.join(__dirname, '../../site/assets/img/og/');
-const O = {
-  'le-tot-nghiep': ['Lễ tốt nghiệp', 'Chủ nhật 10/01/2027 · An Bình, Quảng Ngãi', ['thien', 'tot-nghiep', 'com', 'yeu-thuong']],
+const O = {  // số thứ tư true = của Học viện, dùng logo Sức khỏe Tỉnh thức Việt
+  'le-tot-nghiep': ['Lễ tốt nghiệp', 'Chủ nhật 10/01/2027 · An Bình, Quảng Ngãi', ['thien', 'tot-nghiep', 'com', 'yeu-thuong'], true],
   'cham-soc': ['Xoa bóp bấm huyệt', 'Quảng Ngãi · đặt lịch trước', ['xoa-bop', 'bam-huyet', 'ngam-chan', 'xong-hoi']],
   'cham-soc-duong-sinh': ['Chăm sóc & Dưỡng sinh', 'Từ đôi tay Thầy, đến sự tự chăm sóc của bạn', ['xoa-bop', 'ngam-chan', 'la', 'sach']],
   'suc-khoe-tu-than': ['Sức khỏe tự thân', 'Năm trụ cột · đủ Thân, Tâm, Trí', ['tho-bung', 'vung-tay', 'com', 'ngam-chan', 'thien']],
@@ -29,14 +29,14 @@ const O = {
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 630 } });
   await p.goto('http://127.0.0.1:8000/404.html');
-  for (const [ten, [chu, phu, hinh]] of Object.entries(O)) {
+  for (const [ten, [chu, phu, hinh, hv]] of Object.entries(O)) {
     if (process.argv[2] && process.argv[2] !== ten) continue;
     await p.setContent(`<base href="http://127.0.0.1:8000/"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
 <style>*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:radial-gradient(circle at 50% 30%,#17492c,#0b2415);color:#fdf6e4;font-family:'Be Vietnam Pro',sans-serif;text-align:center;padding:44px 60px;display:flex;flex-direction:column;justify-content:space-between}
 .d{display:flex;align-items:center;justify-content:center;gap:16px;font-size:30px;font-weight:600;color:#f3cf73}.d img{width:64px}
 h1{font-size:76px;line-height:1.15;font-weight:700}p{font-size:36px;color:#e9dfc6;margin-top:12px}
 .h{display:flex;justify-content:center;gap:26px}.h span{width:196px;height:196px;border-radius:36px;background:#fbf4e2;display:grid;place-items:center}.h img{width:150px;height:150px}</style>
-<div class="d"><img src="assets/dau-nyd-192.png">Thầy Nhơn – Nhân Y Đạo</div><div><h1>${chu}</h1><p>${phu}</p></div>
+<div class="d">${hv ? '<img src="assets/logo-sktt-dia-192.webp" style="width:104px">Học viện Sức khỏe Tỉnh thức Việt' : '<img src="assets/dau-nyd-192.png">Thầy Nhơn – Nhân Y Đạo'}</div><div><h1>${chu}</h1><p>${phu}</p></div>
 <div class="h">${hinh.map(h => `<span><img src="assets/img/hinh/${h}.svg"></span>`).join('')}</div>`, { waitUntil: 'networkidle' });
     const hong = await p.evaluate(async () => { await document.fonts.ready; return [...document.images].filter(i => !i.naturalWidth).map(i => i.src).concat(document.fonts.size ? [] : ['thiếu phông']); });
     if (hong.length) console.log(ten, 'thiếu', hong);
