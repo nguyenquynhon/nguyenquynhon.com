@@ -10098,7 +10098,7 @@ def _vn_cua(ten, d1, d2, h, ic, o, n):
 # ---- Ba tin nổi trước khi vào trang chủ (Thầy giao 31/12/2026). Chỉ có ở trang chủ; mở link sự kiện hay bài viết thì vào thẳng. ----
 # (nhãn, tên, dòng phụ, ảnh 3:2 hoặc danh sách hình, chữ trên nút, địa chỉ, giờ tự ẩn hoặc ''). Ảnh: anh-goc/tin-noi/cat.py. JS [data-tin-noi] trong main.js, CSS .tin-noi.
 TIN_NOI = [
-    ('Tự chăm sóc tại nhà', 'Chín động tác dưỡng sinh', 'Trước khi ngủ · 15 đến 20 phút', ['chai-toc', 'duong-mat', 'xoa-mat', 'xoay-co', 'xoa-bung', 'ngu'], 'Xem chín động tác', CDT_TEN, ''),
+    ('Tự chăm sóc tại nhà', 'Chín động tác dưỡng sinh', 'Trước khi ngủ · 15 đến 20 phút', ('chin-dong-tac', 'Tranh chín động tác trước khi ngủ: chải tóc, dưỡng mắt, xoa mặt, xoa lưng, xoa bụng'), 'Xem chín động tác', CDT_TEN, ''),
     ('Đà Nẵng · 26/12/2026', 'Lễ tốt nghiệp Yoga trị liệu 100 giờ', 'Huấn luyện viên khóa K01', ('tot-nghiep-k01', 'Học viên khóa K01 Yoga trị liệu cùng ngồi thiền tại lớp học Đà Nẵng'), 'Xem bài viết', '/cong-dong/bai?id=24', ''),
     *[(f"Quảng Ngãi · {e['ngay_ngan']}", 'Lễ tốt nghiệp Kỹ thuật viên', 'Chăm sóc sức khỏe bằng Y học cổ truyền', ('le-tot-nghiep-2027', 'Buổi thiền tại Khu du lịch sinh thái An Bình'), 'Xem thư mời', f"su-kien-{e['slug']}.html", e['ket_thuc'])
       for e in [json.loads((pathlib.Path(__file__).parent / 'noi-dung/su-kien/le-tot-nghiep-2027.json').read_text(encoding='utf-8'))]],
