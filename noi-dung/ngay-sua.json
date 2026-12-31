@@ -12,7 +12,7 @@
   "ngay": "2026-12-31"
  },
  "thuc-hanh/": {
-  "dau": "fcfa4eab2254",
+  "dau": "fbbbd7402d6c",
   "ngay": "2026-12-31"
  },
  "thuc-hanh/an-toan/": {
@@ -204,11 +204,11 @@
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/": {
-  "dau": "27a76003b144",
+  "dau": "dbb78c9ce408",
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/nam-tru-cot/": {
-  "dau": "7c6d106caf9b",
+  "dau": "bc829bb8ed09",
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/than-tam-tri/": {
@@ -261,6 +261,14 @@
  },
  "suc-khoe-tu-than/ham-duong-tam-hon/moi-ngay/": {
   "dau": "c3b707de109a",
+  "ngay": "2026-12-31"
+ },
+ "suc-khoe-tu-than/tu-duong-sinh/": {
+  "dau": "08eba924bba4",
+  "ngay": "2026-12-31"
+ },
+ "suc-khoe-tu-than/duong-sinh-buoi-toi/": {
+  "dau": "48ae1f55609b",
   "ngay": "2026-12-31"
  },
  "cham-soc-duong-sinh/": {

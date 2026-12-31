@@ -6181,3 +6181,11 @@ body:has(.tta) .vet{display:none}
 @media(min-width:760px){.tta-cau h2{min-height:0}.tta{padding-top:84px;font-size:19px}.tta-khung{max-width:860px}.tta-ds{max-width:760px;grid-template-columns:1fr 1fr}.tta-chon--giua{grid-column:1/-1;justify-self:center;min-width:372px}.tta-o{grid-template-columns:repeat(4,1fr)}.tta-bon{grid-template-columns:1fr 1fr;gap:12px}.tta-net{grid-template-columns:repeat(3,1fr)}.tta-dan,.tta-loi{max-width:640px}.tta-ghi{max-width:700px}}
 @media(prefers-reduced-motion:reduce){.tta-tc{animation:none}.tta-chon{transition:none}}
 @media(max-width:374px) and (max-height:739px){.st-ba--4{gap:4px}.st-ba--4 a{min-height:45px;padding-block:0}.st .st-viet:not(.st-viet--dai){font-size:50px}}
+
+/* Dưỡng sinh buổi tối: dải cảnh đêm sau tiêu đề, bốn vùng làm ấm */
+.st--dem .st-goc--tre,.st--dem .st-goc--nui{display:none}.st--dem{position:relative;z-index:0}.st--dem::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:158px;background:#0C2B26 url(/assets/img/suc-khoe-tu-than/dem.webp) 50% 70px/100% auto;border-bottom:2px solid #C99A3D}
+.st.st--dem h1{color:#FFF8E1;text-shadow:0 1px 3px #04140E,0 0 14px #04140E}.st .st-lh.st-lh--4{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.st .st-lh.st-lh--4>*{padding:6px 2px}
+.st .st-hinh{display:flex;align-items:center;justify-content:center;gap:14px}.st .st-hinh h2{margin:0;text-align:left;font-size:23px}.st .st-nguon{font-size:15px}
+@media(min-width:900px){.st--dem::before{height:146px;background-image:linear-gradient(90deg,#0000 25%,#04140EB0 48%,#04140EB0 66%,#0000 76%),url(/assets/img/suc-khoe-tu-than/dem-ngang.webp)}}
+@media(max-width:599px){.st .st-lh.st-lh--4{grid-template-columns:1fr 1fr}.st .st-lh.st-lh--4>*{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;text-align:left;padding:4px 8px}.st-lh--4 span{grid-row:1/3}.st-lh--4 b:last-child{grid-row:1/3}.st-lh--4 b:not(:last-child){align-self:end}.st-lh--4 small{align-self:start}.st-hinh img{width:112px;height:112px}}
+@media(max-height:739px) and (max-width:899px){.st-hinh img{width:78px;height:78px}.st-lh--4 span img{width:44px;height:44px}.st--dem .st-nguon{display:none}.st--dem::before{height:154px}.st--dem .st-o{gap:5px;padding-block:7px}.st--dem .st-moi{font-size:15px;letter-spacing:-.02em}.st--dem .st-lh:not(.st-lh--4) img{width:36px;height:36px}}
