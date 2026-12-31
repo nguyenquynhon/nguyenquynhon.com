@@ -114,7 +114,7 @@
         const ds = tat.filter(x => !locLe || x.vai_tro === locLe || x.trang_thai === locLe);
         const taiVe = () => {
           const o1 = v => { v = String(v ?? ''); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };  // không để ô bảng tính thành công thức
-          const dong = [['Số thư', 'Mã', 'Thời gian', 'Sự kiện', 'Họ tên', 'Điện thoại', 'Đơn vị', 'Tỉnh', 'Địa chỉ', 'Đối tượng', 'Số người', 'Hoạt động', 'Chung tay bữa tiệc', 'Cần hỗ trợ', 'Góp ý', 'Ghi chú', 'Trạng thái', 'Đã gửi thư mời'],
+          const dong = [['Số thư', 'Mã', 'Thời gian', 'Sự kiện', 'Họ tên', 'Điện thoại', 'Doanh nghiệp, câu lạc bộ, khóa học', 'Tỉnh', 'Địa chỉ', 'Đối tượng', 'Số người', 'Hoạt động', 'Chung tay bữa tiệc', 'Cần hỗ trợ', 'Góp ý', 'Ghi chú', 'Trạng thái', 'Đã gửi thư mời'],
             ...[...ds].reverse().map(x => [x.so_thu, x.ma, new Date(x.luc).toLocaleString('vi-VN'), sk.ten, x.ho_ten, x.dien_thoai.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3'), x.don_vi, x.tinh, x.dia_chi, x.vai_tro, 1 + x.di_cung, phan(x), x.chung_tay ? 'Có' : '', x.ho_tro, x.gop_y, x.ghi_chu, x.trang_thai, x.da_moi ? 'Rồi' : ''])];
           const a = h('a', { href: URL.createObjectURL(new Blob(['\ufeff' + dong.map(d => d.map(o1).join(',')).join('\r\n')], { type: 'text/csv' })), download: `${k}.csv` });
           a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
@@ -123,7 +123,7 @@
           h('p', {}, Object.entries(sk.hoat_dong).map(([p, t]) => `${t}: ${nguoi(du.filter(x => co(x, p)))} người`).join(' · ')),
           sk.hoat_dong.tiec ? h('p', {}, h('b', {}, `Dự tiệc: ${nguoi(du.filter(x => co(x, 'tiec')))} người${sk.duoc_moi && sk.duoc_moi.tiec ? ` (${sk.duoc_moi.tiec}: ${nguoi(du.filter(x => co(x, 'tiec') && x.vai_tro === sk.duoc_moi.tiec))}, thành phần khác: ${nguoi(du.filter(x => co(x, 'tiec') && x.vai_tro !== sk.duoc_moi.tiec))})` : ''} · Hoan hỷ chung tay: ${du.filter(x => x.chung_tay).length} đơn`)) : '',
           bang('Thành phần', nhom, x => x.vai_tro),
-          bang('Đơn vị, lớp học', donVi, x => gon(x.don_vi)),
+          bang('Doanh nghiệp, câu lạc bộ, khóa học', donVi, x => gon(x.don_vi)),
           h('p', { class: 'qt__nut' }, h('select', { 'aria-label': 'Lọc đơn', onchange: e => { locLe = e.target.value; taiLe(); } }, h('option', { value: '' }, 'Xem tất cả'), ...[...nhom, ...trang_thai].map(n => h('option', n === locLe ? { value: n, selected: '' } : { value: n }, n))),
             h('button', { class: 'nut vien', type: 'button', onclick: taiVe }, `Tải danh sách (${ds.length} đơn)`)),
           h('ol', { class: 'qt__dk-ds', style: 'list-style:none;padding-left:0' }, ds.map(x => h('li', {}, h('b', {}, `Thư số ${String(x.so_thu).padStart(3, '0')} · ${x.ho_ten}`), ' · ',
