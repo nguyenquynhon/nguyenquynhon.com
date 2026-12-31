@@ -19,16 +19,16 @@
  "noi_phu": "Nghĩa Giang, Quảng Ngãi",
  "ban_do": "https://maps.app.goo.gl/Ai6B8aBVFSUdYyEUA?g_st=ic",
  "noi_anh": [
-  ["an-binh-san", "Sân gạch khu An Bình rợp bóng cây, hoa giấy tím và cầu thang tường đá", 1125, 900],
-  ["an-binh-suoi", "Một người ngồi thiền trên tảng đá bên dòng suối nhỏ ở khu An Bình", 720, 840],
-  ["an-binh-2", "Ba học viên ngồi thiền trên sân khu An Bình, phía trước là hoa giấy", 720, 840]
+  ["hoa-san", "Sân gạch khu An Bình rợp bóng cây, hoa giấy tím và cầu thang tường đá", 1200, 1184],
+  ["hoa-suoi", "Một người ngồi thiền trên tảng đá bên dòng suối nhỏ ở khu An Bình", 900, 1200],
+  ["hoa-san-2", "Ba học viên ngồi thiền trên sân khu An Bình, phía trước là hoa giấy", 900, 1229]
  ],
  "noi_anh_chu": "Sân vườn, bờ suối và một buổi thiền tại An Bình",
  "dien_thoai": "0915.472.315",
  "hoi_phan": "Quý anh chị sẽ góp mặt ở phần nào?",
  "dem_chu": "Hẹn gặp nhau trong ngày duyên lành",
  "poster": "assets/img/cong-dong/le-tot-nghiep-ktv-2027",
- "og": "le-tot-nghiep",
+ "og": "le-tot-nghiep-2027",
  "seo_tieu_de": "Lễ tốt nghiệp KTV chăm sóc sức khỏe YHCT 2027 | Thầy Nhơn",
  "seo_mo_ta": "Lễ tốt nghiệp Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền và giao lưu cộng đồng đầu năm 2027, ngày 10/01/2027 tại Khu du lịch sinh thái An Bình, Quảng Ngãi.",
  "chuan_bi": [
@@ -59,12 +59,12 @@
   ]
  },
  "hoat_dong": [
-  {"ma": "yoga", "gio": "07:30 – 09:00", "ten": "Yoga & Thiền", "ngan": "Yoga và Thiền", "the": "Yoga, Thiền", "nho": "Ban tổ chức trân trọng kính mời.", "hinh": "thien", "anh": "yoga-an-binh", "alt": "Thầy Nhơn cùng ba học viên ngồi thiền trên sân khu An Bình", "mo_ta": "Thả lỏng đôi vai, thở nhẹ, để cơ thể thức dậy cùng buổi sớm giữa thiên nhiên."},
-  {"ma": "le", "gio": "09:00 – 10:00", "ten": "Vinh danh & trao chứng nhận", "ngan": "Lễ vinh danh và trao chứng nhận", "the": "Vinh danh", "nho": "Sự có mặt của quý anh chị là niềm vui của các học viên.", "hinh": "tot-nghiep", "anh": "vinh-danh", "alt": "Ba tấm ảnh Thầy Nhơn cùng học viên các khóa trước cầm giấy chứng nhận", "mo_ta": "Trao chứng nhận, trao nhau lời cảm ơn cho một chặng đường bền bỉ."},
-  {"ma": "tiec", "gio": "10:00 – 11:30", "ten": "Tiệc trưa chay & giao lưu văn nghệ", "ngan": "Tiệc chay đầu năm và giao lưu", "the": "Tiệc chay", "duoc_moi": "Học viên tốt nghiệp", "loi_duoc_moi": "Bữa tiệc này là lời chúc mừng Ban tổ chức dành tặng các học viên tốt nghiệp.", "nho_chon": "Bữa cơm sum họp do Ban tổ chức cùng anh chị em chung tay vun đắp. Quý anh chị hoan hỷ góp phần tùy tâm, nhiều ít đều trân quý.", "chung_tay": "Tôi hoan hỷ chung tay cùng Ban tổ chức", "hinh": "com", "anh": "tiec-trua", "alt": "Thầy Nhơn cùng học viên trong những bữa cơm giao lưu trước đây", "mo_ta": "Cùng ăn một bữa chay với tâm hoan hỷ, gửi lòng thương đến muôn loài, rồi nghe nhau hát đầu năm mới."}
+  {"ma": "yoga", "gio": "07:30 – 09:00", "ten": "Yoga & Thiền", "ngan": "Yoga và Thiền", "the": "Yoga, Thiền", "nho": "Ban tổ chức trân trọng kính mời.", "hinh": "thien", "anh": [["hoa-yoga", "Thầy Nhơn cùng ba học viên ngồi thiền trên sân khu An Bình", 1080, 1100]], "mo_ta": "Thả lỏng đôi vai, thở nhẹ, để cơ thể thức dậy cùng buổi sớm giữa thiên nhiên."},
+  {"ma": "le", "gio": "09:00 – 10:00", "ten": "Vinh danh & trao chứng nhận", "ngan": "Lễ vinh danh và trao chứng nhận", "the": "Vinh danh", "nho": "Sự có mặt của quý anh chị là niềm vui của các học viên.", "hinh": "tot-nghiep", "anh": [["hoa-vinh-danh", "Học viên áo trắng nhận chứng nhận trong một khóa trước", 940, 645], ["hoa-vinh-danh-2", "Học viên áo cam cùng giấy chứng nhận trong một khóa trước", 480, 291], ["hoa-vinh-danh-3", "Thầy Nhơn cùng năm học viên nhận chứng nhận trong một khóa trước", 480, 341]], "mo_ta": "Trao chứng nhận, trao nhau lời cảm ơn cho một chặng đường bền bỉ."},
+  {"ma": "tiec", "gio": "10:00 – 11:30", "ten": "Tiệc trưa chay & giao lưu văn nghệ", "ngan": "Tiệc chay đầu năm và giao lưu", "the": "Tiệc chay", "duoc_moi": "Học viên tốt nghiệp", "loi_duoc_moi": "Bữa tiệc này là lời chúc mừng Ban tổ chức dành tặng các học viên tốt nghiệp.", "nho_chon": "Bữa cơm sum họp do Ban tổ chức cùng anh chị em chung tay vun đắp. Quý anh chị hoan hỷ góp phần tùy tâm, nhiều ít đều trân quý.", "chung_tay": "Tôi hoan hỷ chung tay cùng Ban tổ chức", "hinh": "com", "anh": [["hoa-tiec", "Thầy Nhơn cùng học viên chụp hình sau một bữa cơm trước đây", 1360, 1020], ["hoa-tiec-2", "Mâm cơm nhiều rau của một dịp trước", 760, 560], ["hoa-tiec-3", "Học viên quây quần bên bàn ăn trong một dịp trước", 760, 620]], "mo_ta": "Cùng ăn một bữa chay với tâm hoan hỷ, gửi lòng thương đến muôn loài, rồi nghe nhau hát đầu năm mới."}
  ],
  "anh_ghi_chu": "Ảnh buổi thiền chụp tại khu An Bình. Ảnh vinh danh và ảnh bữa cơm là của những dịp trước. Bữa trưa lần này là tiệc chay.",
- "nghi_anh": "lang",
+ "nghi_anh": ["hoa-tay", "Bàn tay thả lỏng trên gối khi ngồi thiền bên dòng suối", 1200, 992],
  "nghi": ["Mời quý anh chị dừng lại một chút.", "Chỉ cần biết mình đang thở."],
  "loi_moi_chao": "Quý học viên, quý thầy cô, quý anh chị thân mến,",
  "loi_moi_dau": "Có duyên mới gặp. Đủ thương mới ngồi lại bên nhau.",
