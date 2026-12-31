@@ -10958,13 +10958,14 @@ def skn_trang(e):
     chia = '''<button type="button" data-sk-chia="zalo">Zalo</button><button type="button" data-sk-chia="facebook">Facebook</button><button type="button" data-sk-chia="chep">Sao chép liên kết</button>'''
     return f"""
 <div class="skn" data-su-kien data-bat-dau="{e['bat_dau']}" data-ket-thuc="{e['ket_thuc']}" data-han="{e['han']}">
-<section class="skn-mo"><picture class="skn-nen"><source media="(min-width:700px)" srcset="assets/img/rung-tre-sang-ngang-1280.webp 1280w, assets/img/rung-tre-sang-ngang-1920.webp 1920w" sizes="100vw"><img src="assets/img/rung-tre-sang-dt-600.webp" alt="" width="600" height="1000" fetchpriority="high"></picture><i class="skn-nang" aria-hidden="true"></i><i class="skn-la" aria-hidden="true"></i><div class="khung">
-  <p class="skn-hv"><img src="{A}logo-hoc-vien.webp" alt="" width="174" height="126">{e['to_chuc']}</p>
+<section class="skn-mo"><picture class="skn-nen"><source media="(min-width:700px)" srcset="assets/img/rung-tre-sang-ngang-1280.webp 1280w, assets/img/rung-tre-sang-ngang-1920.webp 1920w" sizes="100vw"><img src="assets/img/rung-tre-sang-doc-900.webp" alt="" width="900" height="1125" fetchpriority="high"></picture><i class="skn-nang" aria-hidden="true"></i><i class="skn-la" aria-hidden="true"></i><div class="khung">
+  <p class="skn-vom"><img src="{A}logo-sktt.webp" alt="Sức khỏe Tỉnh thức Việt" width="560" height="536"></p>
+  <p class="skn-tay">Trân trọng kính mời</p>
   <h1>{e['ten']}</h1>
   <p class="skn-phu">{e['ten_phu']}</p>
   <p class="skn-kem">{e['ten_kem']}</p>
-  <p class="skn-khi"><b>{e['gio_chu']}</b>{e['ngay_chu']}</p>
-  <p class="skn-noi">{hinh('ban-do', 40)}<span><b>{e['noi']}</b>{e['noi_phu']}</span></p>
+  <div class="skn-ve"><p class="skn-khi"><b>{e['gio_chu']}</b>{e['ngay_chu']}</p>
+  <p class="skn-noi"><b>{e['noi']}</b>{e['noi_phu']}</p></div>
   <p class="skn-tt" data-khi="trong" hidden>Sự kiện đang diễn ra</p>
   <p class="skn-tt" data-khi="sau" hidden>Sự kiện đã kết thúc. Cảm ơn quý anh chị đã đồng hành.</p>
   <div class="skn-nut" data-khi="truoc"><a class="nut" href="#xac-nhan" data-sk-cta>Xác nhận tham dự</a></div>
@@ -10973,43 +10974,56 @@ def skn_trang(e):
     <ul>{''.join(f'<li><b data-sk-so="{k}">–</b>{t}</li>' for k, t in (('ngay', 'Ngày'), ('gio', 'Giờ'), ('phut', 'Phút'), ('giay', 'Giây')))}</ul></div>
 </div></section>
 {f'<section class="skn-muc skn-muc--nga" id="tong-ket"><div class="khung skn-rong"><h2>Nhìn lại buổi lễ</h2><ul class="skn-tk">{tk}</ul></div></section>' if tk else ''}
-<section class="skn-muc skn-muc--nga" id="y-nghia"><div class="khung skn-rong">
+<section class="skn-muc skn-muc--nga skn-yn" id="y-nghia"><div class="khung skn-rong">
+  <p class="skn-tay">{e['cau_mo']}</p>
   <h2>{y['tieu_de']}</h2>
-  {''.join(f'<p class="skn-loi">{x}</p>' for x in y['doan'])}
-  <ul class="skn-gt">{''.join(f'<li>{hinh(h, 84)}<b>{t}</b></li>' for h, t in y['gia_tri'])}</ul>
+  <p class="skn-trich">{y['doan'][0]}</p>
+  {''.join(f'<p class="skn-loi">{x}</p>' for x in y['doan'][1:])}
+  <ul class="skn-gt">{''.join(f'<li>{hinh(h, 84)}<div><p class="skn-tay">{tu}</p><h3>{t}</h3><p>{loi}</p></div></li>' for h, tu, t, loi in y['gia_tri'])}</ul>
 </div></section>
-<section class="skn-muc" id="lich-trinh"><div class="khung skn-rong">
+<section class="skn-muc skn-ltk" id="lich-trinh"><div class="khung skn-rong">
+  <p class="skn-tay">{e['lich_trinh_dan']}</p>
   <h2>Lịch trình trải nghiệm</h2>
-  <ol class="skn-lt">{''.join(f'<li><img src="{A}{h["anh"]}.webp" alt="{h["alt"]}" width="720" height="478" loading="lazy"><div>{hinh(h["hinh"], 56)}<p class="skn-gio">{h["gio"]}</p><h3>{g(h["ten"])}</h3><p>{h["mo_ta"]}</p></div></li>' for h in e['hoat_dong'])}</ol>
+  <ol class="skn-lt">{''.join(f'<li><img src="{A}{h["anh"]}.webp" alt="{h["alt"]}" width="720" height="478" loading="lazy"><p class="skn-gio">{h["gio"]}</p><div>{hinh(h["hinh"], 56)}<h3>{g(h["ten"])}</h3><p>{h["mo_ta"]}</p></div></li>' for h in e['hoat_dong'])}</ol>
   <p class="skn-ghi">{e['anh_ghi_chu']}</p>
 </div></section>
-<section class="skn-muc skn-muc--nga" id="dia-diem"><div class="khung skn-hep">
-  <h2>Hẹn gặp nhau giữa thiên nhiên</h2>
-  <div class="skn-dd"><img src="{A}qr-{e['slug']}.svg" alt="Mã QR mở Google Maps chỉ đường tới {e['noi']}" width="200" height="200" loading="lazy">
-    <div><p class="skn-dd__ten"><b>{e['noi']}</b>{e['noi_phu']}</p><p>Quét mã bằng máy ảnh điện thoại để xem đường đi.</p>
+<section class="skn-muc skn-dd" id="dia-diem"><img class="skn-dd__nen" src="assets/img/trang-chu/vuon-mt-1536.webp" srcset="assets/img/trang-chu/vuon-mt-1100.webp 1100w, assets/img/trang-chu/vuon-mt-1536.webp 1536w" sizes="100vw" alt="" width="1536" height="1024" loading="lazy"><div class="khung skn-hep">
+  <p class="skn-tay">Hẹn gặp nhau giữa thiên nhiên</p>
+  <h2>{e['noi']}</h2>
+  <p class="skn-dd__phu">{e['noi_phu']}</p>
+  <div class="skn-dd__the"><img src="{A}qr-{e['slug']}.svg" alt="Mã QR mở Google Maps chỉ đường tới {e['noi']}" width="200" height="200" loading="lazy">
+    <div><p>Bấm nút để xem đường đi, hoặc quét mã bằng một điện thoại khác.</p>
     <p class="skn-dd__nut"><a class="nut" {ban_do}>Mở Google Maps</a><a class="nut vien" href="{tel}">Gọi Ban tổ chức</a></p></div></div>
 </div></section>
-<section class="skn-muc" id="loi-moi"><div class="khung skn-hep skn-moi">
+<section class="skn-muc skn-nghi" aria-label="Một khoảng lặng"><i aria-hidden="true"></i><p>{'<br>'.join(e['nghi'])}</p></section>
+<section class="skn-muc skn-thu" id="loi-moi"><div class="khung skn-hep"><div class="skn-moi">
   <img src="assets/img/trang-chu/chan-dung-tron-400.webp" srcset="assets/img/trang-chu/chan-dung-tron-400.webp 400w, assets/img/trang-chu/chan-dung-tron-720.webp 720w" sizes="220px" alt="Chân dung Thầy Nhơn" width="400" height="400" loading="lazy">
-  <div><h2>Lời mời từ Thầy Nhơn</h2>
+  <h2>Lời mời từ Thầy Nhơn</h2>
+  <p class="skn-moi__chao">{e['loi_moi_chao']}</p>
+  <p class="skn-trich">{e['loi_moi_dau']}</p>
   {''.join(f'<p>{x}</p>' for x in e['loi_moi'])}
-  <p class="skn-ky"><b>Nguyễn Quý Nhơn</b>Y sĩ Y học cổ truyền<br>Đại diện Ban tổ chức</p></div>
+  <p class="skn-ky"><b class="skn-tay">Nguyễn Quý Nhơn</b>Y sĩ Y học cổ truyền<br>Đại diện Ban tổ chức<br>{e['to_chuc']}</p></div>
 </div></section>
 <section class="skn-muc skn-muc--nga" id="xac-nhan"><div class="khung skn-hep">
+  <img class="skn-dau" src="{A}logo-sktt-hinh.webp" alt="" width="320" height="279" loading="lazy">
+  <p class="skn-tay">Rất mong được đón quý anh chị</p>
   <h2>Xác nhận tham dự sự kiện</h2>
   <div data-khi="truoc">
-  <p class="skn-loi">Quý học viên và khách mời vui lòng xác nhận tham dự để Ban tổ chức chuẩn bị thiệp mời, đón tiếp và sắp xếp chương trình chu đáo.</p>
-  <p class="skn-han">Hạn xác nhận: <b>hết {e['han_chu']}</b><br>{e['dong_gop']}</p>
+  <p class="skn-loi">Quý anh chị báo trước một tiếng, để Ban tổ chức chuẩn bị thiệp mời và đón tiếp cho chu đáo.</p>
+  <p class="skn-han">Hạn xác nhận: <b>hết {e['han_chu']}</b><span>{e['dong_gop']}</span></p>
   <form class="form skn-don" data-sk-don data-cam-on="{e['loi_cam_on']}">
     <input type="hidden" name="le" value="{e['ma']}">
+    <div class="skn-buoc"><p class="skn-buoc__ten"><b>1</b>Cho Ban tổ chức biết quý anh chị</p>
     <label>Họ và tên<input name="ho_ten" required maxlength="80" autocomplete="name"></label>
     <label>Số điện thoại / Zalo<input name="dien_thoai" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="Ví dụ 0912 345 678"></label>
-    <label>Đơn vị hoặc lớp học <small>(không bắt buộc)</small><input name="don_vi" maxlength="120" autocomplete="organization"></label>
-    <label>Địa chỉ <small>(không bắt buộc, để gửi thiệp mời)</small><input name="dia_chi" maxlength="160" autocomplete="street-address"></label>
-    <fieldset><legend>Quý vị là</legend>{''.join(f'<label class="skn-chon"><input type="radio" name="vai_tro" value="{x}" required><span>{x}</span></label>' for x in e['doi_tuong'])}</fieldset>
-    <label>Số người tham dự, gồm cả quý vị<select name="so_nguoi">{''.join(f'<option value="{i}">{i} người</option>' for i in range(1, 12))}</select></label>
-    <fieldset><legend>Hoạt động dự kiến tham gia</legend>{''.join(f'<label class="skn-chon"><input type="checkbox" name="phan" value="{h["ma"]}" checked><span>{h["ngan"]}<small>{h["gio"]}</small></span></label>' for h in e['hoat_dong'])}</fieldset>
-    <label>Ghi chú cho Ban tổ chức <small>(không bắt buộc)</small><textarea name="ghi_chu" rows="2" maxlength="300" placeholder="Ví dụ: ăn chay, đi cùng trẻ nhỏ"></textarea></label>
+    <fieldset class="skn-doi"><legend>Quý anh chị là</legend>{''.join(f'<label class="skn-chon"><input type="radio" name="vai_tro" value="{x}" required><span>{x}</span></label>' for x in e['doi_tuong'])}</fieldset></div>
+    <div class="skn-buoc"><p class="skn-buoc__ten"><b>2</b>Ngày hôm ấy</p>
+    <label>Số người tham dự, gồm cả quý anh chị<select name="so_nguoi">{''.join(f'<option value="{i}">{i} người</option>' for i in range(1, 12))}</select></label>
+    <fieldset><legend>Hoạt động dự kiến tham gia</legend>{''.join(f'<label class="skn-chon"><input type="checkbox" name="phan" value="{h["ma"]}" checked><span>{h["ngan"]}<small>{h["gio"]}</small></span></label>' for h in e['hoat_dong'])}</fieldset></div>
+    <div class="skn-buoc"><p class="skn-buoc__ten"><b>3</b>Lời nhắn thêm, nếu có</p>
+    <label>Đơn vị hoặc lớp học<input name="don_vi" maxlength="120" autocomplete="organization"></label>
+    <label>Địa chỉ <small>(để gửi thiệp mời)</small><input name="dia_chi" maxlength="160" autocomplete="street-address"></label>
+    <label>Ghi chú cho Ban tổ chức<textarea name="ghi_chu" rows="2" maxlength="300" placeholder="Ví dụ: ăn chay, đi cùng trẻ nhỏ"></textarea></label></div>
     <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
     <label class="skn-dy"><input type="checkbox" name="dong_y" required><span>Tôi đồng ý cung cấp thông tin để Ban tổ chức liên hệ và chuẩn bị sự kiện. <a href="quyen-rieng-tu.html">Quyền riêng tư</a></span></label>
     <button class="nut" type="submit">Xác nhận tham dự</button>

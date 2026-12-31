@@ -7,6 +7,7 @@
  "ten": "Lễ tốt nghiệp",
  "ten_phu": "Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền",
  "ten_kem": "Giao lưu cộng đồng đầu năm 2027",
+ "cau_mo": "Một chặng đường vừa khép, một con đường vừa mở",
  "bat_dau": "2027-01-10T07:30:00+07:00",
  "ket_thuc": "2027-01-10T11:30:00+07:00",
  "han": "2027-01-07",
@@ -24,24 +25,32 @@
  "og": "le-tot-nghiep",
  "seo_tieu_de": "Lễ tốt nghiệp KTV chăm sóc sức khỏe YHCT 2027 | Thầy Nhơn",
  "seo_mo_ta": "Lễ tốt nghiệp Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền và giao lưu cộng đồng đầu năm 2027, ngày 10/01/2027 tại Khu du lịch sinh thái An Bình, Quảng Ngãi.",
+ "lich_trinh_dan": "Một buổi sáng, ba nhịp thong thả",
  "y_nghia": {
   "tieu_de": "Một hành trình – Một khởi đầu mới",
   "doan": [
-   "Lễ tốt nghiệp không chỉ là dấu mốc ghi nhận những nỗ lực học tập và thực hành của các học viên, mà còn là khởi đầu cho hành trình mang những giá trị chăm sóc sức khỏe tự nhiên đến với gia đình và cộng đồng.",
-   "Đây cũng là dịp để những người cùng chung duyên lành gặp gỡ, chia sẻ, học hỏi và kết nối trong tinh thần yêu thương, trách nhiệm và phụng sự."
+   "Có những đôi tay đã tập đi tập lại một động tác, cho tới khi biết lắng nghe.",
+   "Hôm nay, ta dừng lại một chút. Để nhìn nhau, cảm ơn nhau, rồi mang điều đã học về với gia đình và cộng đồng."
   ],
-  "gia_tri": [["tot-nghiep", "Vinh danh hành trình học tập"], ["nhom", "Kết nối cộng đồng"], ["sen", "Lan tỏa giá trị chăm sóc sức khỏe tỉnh thức"]]
+  "gia_tri": [
+   ["tot-nghiep", "Trân quý", "Vinh danh hành trình học tập", "Mỗi bước nhỏ đã đi đều đáng được ghi nhận."],
+   ["nhom", "Gặp gỡ", "Kết nối cộng đồng", "Ngồi lại bên nhau, nghe nhau bằng sự có mặt."],
+   ["yeu-thuong", "Trao đi", "Lan tỏa giá trị chăm sóc sức khỏe tỉnh thức", "Biết thương mình, rồi biết chăm người bên cạnh."]
+  ]
  },
  "hoat_dong": [
-  {"ma": "yoga", "gio": "07:30 – 09:00", "ten": "Yoga & Thiền", "ngan": "Yoga và Thiền", "hinh": "thien", "anh": "yoga", "alt": "Một buổi tập yoga của Thầy Nhơn cùng học viên", "mo_ta": "Khởi đầu ngày mới bằng vận động dưỡng sinh, hơi thở và sự tĩnh lặng giữa thiên nhiên."},
-  {"ma": "le", "gio": "09:00 – 10:00", "ten": "Vinh danh & trao chứng nhận", "ngan": "Lễ vinh danh", "hinh": "tot-nghiep", "anh": "hoc-vien", "alt": "Thầy Nhơn hướng dẫn học viên thực hành", "mo_ta": "Ghi nhận những nỗ lực học tập, thực hành và trưởng thành của các học viên."},
-  {"ma": "tiec", "gio": "10:00 – 11:30", "ten": "Tiệc trưa & giao lưu văn nghệ", "ngan": "Tiệc trưa và giao lưu", "hinh": "com", "anh": "vuon", "alt": "Tranh minh họa khu vườn có hồ sen", "mo_ta": "Không gian gặp gỡ, chia sẻ, kết nối và vun bồi tình thân trong cộng đồng."}
+  {"ma": "yoga", "gio": "07:30 – 09:00", "ten": "Yoga & Thiền", "ngan": "Yoga và Thiền", "hinh": "thien", "anh": "yoga", "alt": "Một buổi tập yoga của Thầy Nhơn cùng học viên", "mo_ta": "Thả lỏng đôi vai, thở nhẹ, để cơ thể thức dậy cùng buổi sớm giữa thiên nhiên."},
+  {"ma": "le", "gio": "09:00 – 10:00", "ten": "Vinh danh & trao chứng nhận", "ngan": "Lễ vinh danh", "hinh": "tot-nghiep", "anh": "hoc-vien", "alt": "Thầy Nhơn nắm tay hướng dẫn học viên trong lớp học", "mo_ta": "Trao chứng nhận, trao nhau lời cảm ơn cho một chặng đường bền bỉ."},
+  {"ma": "tiec", "gio": "10:00 – 11:30", "ten": "Tiệc trưa & giao lưu văn nghệ", "ngan": "Tiệc trưa và giao lưu", "hinh": "com", "anh": "vuon", "alt": "Tranh minh họa khu vườn có hồ sen", "mo_ta": "Cùng ngồi ăn một bữa, nghe nhau hát, cho tình thân thêm ấm."}
  ],
  "anh_ghi_chu": "Hai ảnh đầu chụp tại lớp học của Thầy Nhơn, hình khu vườn là tranh minh họa. Đây không phải ảnh của buổi lễ.",
+ "nghi": ["Mời quý anh chị dừng lại một chút.", "Chỉ cần biết mình đang thở."],
+ "loi_moi_chao": "Quý học viên, quý thầy cô, quý anh chị thân mến,",
+ "loi_moi_dau": "Có duyên mới gặp. Đủ thương mới ngồi lại bên nhau.",
  "loi_moi": [
-  "Trân trọng kính mời quý học viên, quý thầy cô, quý anh chị và những người hữu duyên cùng tham dự buổi lễ tốt nghiệp và giao lưu cộng đồng đầu năm 2027.",
-  "Mong rằng cuộc gặp gỡ này sẽ là một dịp để chúng ta cùng nhìn lại những giá trị đã vun bồi, chia sẻ những kinh nghiệm quý báu và tiếp tục đồng hành trên con đường chăm sóc sức khỏe tỉnh thức.",
-  "Hẹn gặp nhau trong một ngày thật nhiều niềm vui và duyên lành."
+  "Đầu năm 2027, Thầy Nhơn mời quý anh chị về dự lễ tốt nghiệp và giao lưu cùng cộng đồng. Không cần mang theo điều gì lớn lao, chỉ cần một tấm lòng thong thả.",
+  "Ta cùng nhìn lại những điều đã vun bồi, kể nhau nghe những điều đã học, rồi tiếp tục đồng hành trên con đường chăm sóc sức khỏe tỉnh thức.",
+  "Hẹn gặp nhau trong một ngày nhiều niềm vui và duyên lành."
  ],
  "doi_tuong": ["Học viên tốt nghiệp", "Học viên các lớp cộng đồng", "Khách mời", "Người quan tâm"],
  "loi_cam_on": "Cảm ơn quý anh chị đã xác nhận tham dự. Ban tổ chức sẽ liên hệ để xác nhận thông tin và chuẩn bị đón tiếp. Hẹn gặp nhau trong ngày 10/01/2027.",
