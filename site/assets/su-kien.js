@@ -22,23 +22,44 @@
   if (!nhip()) { const t = setInterval(() => { if (nhip()) clearInterval(t); }, 1000); }
 
   if (!don) return;  // từ đây chỉ dùng ở trang đăng ký
+  // Thư mời (thu-moi.js): nhớ trên máy này để mở lại
+  const THU = don.dataset.thuMoi, KHOA = 'sk-thu-moi-' + don.elements.le.value;
+  const moThu = (o, d, tep) => (THU && window.thuMoi ? window.thuMoi(o, THU, d, tep) : null);
+  let daCo = null; try { daCo = JSON.parse(localStorage.getItem(KHOA)); } catch { /* máy chặn lưu */ }
+  if (THU && daCo && daCo.ten) {
+    const n = document.createElement('div'), b = document.createElement('button');
+    n.className = 'skn-nut skn-mo-lai'; b.type = 'button'; b.className = 'nut vien'; b.textContent = 'Mở lại thư mời đã đăng ký';
+    b.addEventListener('click', () => moThu(n, daCo)); n.append(b); (don.closest('[data-khi]') || don).before(n);
+  }
+
   const bao = $('.skn-bao'), nut = don.querySelector('[type=submit]');
   const noi = (t, loi) => { bao.textContent = t; bao.classList.toggle('skn-bao--loi', !!loi); };
   don.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const du = Object.fromEntries(new FormData(don));
+    const du = Object.fromEntries(new FormData(don)), tep = don.elements.anh && don.elements.anh.files[0];
+    delete du.anh;  // ảnh cá nhân ở lại trên máy khách
+    const thu = { ten: du.ho_ten, don_vi: du.don_vi, tinh: du.tinh };
     du.dong_y = don.elements.dong_y.checked;
+    du.chung_tay = !!(don.elements.chung_tay && don.elements.chung_tay.checked);
     du.phan = [...don.querySelectorAll('[name=phan]:checked')].map((x) => x.value);
     if (!du.phan.length) return noi('Xin chọn ít nhất một hoạt động.', true);
     nut.disabled = true; noi('Đang gửi…');
     try {
       const r = await fetch('/api/cong-dong/dang-ky-su-kien', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(du) });
       const d = await r.json().catch(() => ({}));
+      if (r.status === 409) {  // đã xác nhận trước đó: vẫn làm thư mời cho khách, đơn cũ giữ nguyên
+        noi(d.loi); nut.disabled = false;
+        if (THU) { const o = document.createElement('div'); don.after(o); const cuO = o.nextElementSibling; if (cuO && cuO.dataset.thu) cuO.remove(); o.dataset.thu = 1; moThu(o, thu, tep); o.scrollIntoView({ block: 'start' }); }
+        return;
+      }
       if (!r.ok || !d.ok || !d.ma) throw new Error(d.loi || '');  // chỉ báo thành công khi máy chủ đã lưu và trả mã đăng ký
       const x = document.createElement('div'), p = document.createElement('p'), m = document.createElement('p'), b = document.createElement('b');
       x.className = 'skn-xong'; x.tabIndex = -1; x.setAttribute('role', 'status');
       p.textContent = don.dataset.camOn; b.textContent = d.ma; m.append('Mã đăng ký: ', b); x.append(p, m);
-      don.replaceWith(x); x.focus({ preventScroll: true }); x.scrollIntoView({ block: 'center' });
+      don.parentNode.classList.add('skn-roi'); don.replaceWith(x); const cu1 = $('.skn-mo-lai'), nhan = $('#chuan-bi'); if (cu1) cu1.remove(); if (nhan) x.parentNode.append(nhan);  // phần chuẩn bị xuống dưới thư mời
+      const o = document.createElement('div'); x.after(o); moThu(o, thu, tep);
+      try { if (THU) localStorage.setItem(KHOA, JSON.stringify(thu)); } catch { /* máy chặn lưu */ }
+      x.focus({ preventScroll: true }); x.scrollIntoView({ block: 'start' });
     } catch (err) {
       noi((err instanceof TypeError || !err.message ? 'Chưa gửi được, có thể do mạng. Xin thử lại.' : err.message) + ' Cần giúp, xin gọi 0915.472.315.', true);
       nut.disabled = false;
