@@ -39,14 +39,14 @@ da = G.copy(); vien = G[1108:1222, 4:166]; hang = np.concatenate([vien[:, ::-1],
 da[1108:1222, 168:558] = hang; da[1080:1108, 168:558] = hang[27::-1]
 S = lap(G, np.maximum(tren, duoi))
 x = np.arange(W)[None, :, None]; y = np.arange(H)[:, None, None]
-da[1222:1300, 270:558] = hang[::-1][:78, 102:390] * np.linspace(.8, .35, 78)[:, None, None]
-k = np.clip((545 - x - (y - 1080) * .15) / 60, 0, 1) * np.clip((y - 1078) / 10, 0, 1) * np.where(y < 1222, x >= 168, (x >= 276) & (y < 1292))
+k = np.clip((545 - x - (y - 1080) * .15) / 60, 0, 1) * np.clip((y - 1078) / 10, 0, 1) * np.clip((x - 164) / 14, 0, 1) * np.clip((1206 - y) / 46, 0, 1)  # chân đá tan dần xuống nước, không để lộ mép vuông
 S = S * (1 - k) + da * k
 # Gợn nước cho phần mặt hồ được lấp
 gon = on(H, W, 22, 1.6, 5) * 5 + on(H, W, 60, 4, 6) * 5
 nuoc = np.clip((y[..., 0] - 800) / 200, 0, 1) * np.maximum(tren, duoi) * (1 - k[..., 0])
 that = G[1086:1296, 1058:1194]; that = that - cv2.GaussianBlur(that, (0, 0), 26); o = np.concatenate([that, that[:, ::-1]] * 5, 1)[:, -(1194 - 300):]
 van = np.zeros_like(G); van[1086:1296, 300:1194] = o; van[876:1086, 300:1194] = o[::-1] * np.linspace(0, .8, 210)[:, None, None]
+van[:, 280:400] *= np.linspace(0, 1, 120)[None, :, None]  # vân nước hiện dần từ bờ đá ra
 S = S + van * cv2.GaussianBlur(nuoc.astype(np.float32), (0, 0), 8)[..., None] * .8  # vân nước thật lấy từ góc phải mặt hồ
 S = S + (gon * cv2.GaussianBlur(nuoc.astype(np.float32), (0, 0), 6))[..., None]
 m = cv2.GaussianBlur(np.maximum(tren, duoi), (0, 0), 1.5)[..., None]
@@ -74,6 +74,7 @@ o = np.interp(np.arange(W), [0, 470, 560, 690, 760, W], [1, 1, 5, 5, 1, 1]); o =
 thieu = CR * ti - W; o = 1 + (o - 1) * thieu / (o - 1).sum(); vt = np.concatenate([[0], np.cumsum(o)])[:-1]
 mx = np.interp(np.arange(CR) * ti, vt, np.arange(W)).astype(np.float32)
 Ng = cv2.remap(S.astype(np.float32), np.tile(mx, (CC, 1)), np.tile((np.arange(CC) * ti).astype(np.float32)[:, None], (1, CR)), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+if len(sys.argv) > 2: cv2.imwrite(sys.argv[2], np.clip(Ng, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 88])  # cảnh không sương, dùng cho ảnh chia sẻ
 luu('bia-ngang.webp', suong(np.clip(Ng, 0, 255), .5, .36, .40, .60, .88))
 
 
@@ -115,4 +116,3 @@ def vet_co(ten, rong, cao, mau, hat):
 
 
 vet_co('co-xanh.webp', 1200, 260, (52, 78, 22), 11); vet_co('co-vang.webp', 1200, 150, (150, 214, 240), 21)
-if len(sys.argv) > 2: cv2.imwrite(sys.argv[2], S.astype(np.uint8))

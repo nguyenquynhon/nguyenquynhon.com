@@ -45,6 +45,9 @@
   };
   don.addEventListener('change', theoVai); addEventListener('pageshow', theoVai); theoVai();
 
+  const tenTep = $('[data-sk-tep]');
+  if (tenTep) don.elements.anh.addEventListener('change', (e) => { tenTep.textContent = e.target.files[0] ? e.target.files[0].name : 'Chưa chọn ảnh'; });
+
   const bao = $('.skn-bao'), nut = don.querySelector('[type=submit]');
   const noi = (t, loi) => { bao.textContent = t; bao.classList.toggle('skn-bao--loi', !!loi); };
   don.addEventListener('submit', async (e) => {
@@ -80,7 +83,7 @@
     }
   });
 
-  const baoChia = $('[data-sk-chia-bao]'), url = location.origin + o.dataset.suKien;
+  const baoChia = $('[data-sk-chia-bao]'), url = location.origin + o.dataset.chia;  // địa chỉ ngắn để gửi đi, có ảnh chia sẻ mới
   const chep = async (t) => { try { await navigator.clipboard.writeText(url); baoChia.textContent = t; } catch { baoChia.textContent = url; } };
   $$('[data-sk-chia]').forEach((n) => n.addEventListener('click', () => {
     const k = n.dataset.skChia;
