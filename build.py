@@ -10021,7 +10021,8 @@ CHA_RIENG['suc-khoe-tu-than/hoi-tho/'] = 'suc-khoe-tu-than/'
 for _k, _d, _v, _c in (('st-nam-tru-cot.html', 'nam-tru-cot/', 'Năm trụ cột', ''), ('st-than-tam-tri.html', 'than-tam-tri/', 'Thân, Tâm, Trí', ''), ('st-than-tam-tri-hieu.html', 'than-tam-tri/tim-hieu/', 'Hiểu thêm', 'than-tam-tri/'),
                        ('st-hoi-tho-ba-lop.html', 'hoi-tho/ba-lop/', 'Ba lớp của hơi thở', 'hoi-tho/'), ('st-hoi-tho-thuc-hanh.html', 'hoi-tho/thuc-hanh/', 'Tập hơi thở mỗi ngày', 'hoi-tho/'),
                        ('st-van-dong.html', 'van-dong/', 'Vận động', ''), ('st-van-dong-quan-sat.html', 'van-dong/quan-sat/', 'Bốn điều quan sát', 'van-dong/'), ('st-van-dong-dang-dau.html', 'van-dong/khi-dang-dau/', 'Khi đang đau', 'van-dong/'),
-                       ('st-an-uong.html', 'an-uong/', 'Ăn uống', ''), ('st-an-uong-bua-an.html', 'an-uong/bua-an/', 'Một bữa ăn lành', 'an-uong/'), ('st-an-uong-it-lai.html', 'an-uong/an-it-lai/', 'Nên ăn ít lại', 'an-uong/')):
+                       ('st-an-uong.html', 'an-uong/', 'Ăn uống', ''), ('st-an-uong-bua-an.html', 'an-uong/bua-an/', 'Một bữa ăn lành', 'an-uong/'), ('st-an-uong-it-lai.html', 'an-uong/an-it-lai/', 'Nên ăn ít lại', 'an-uong/'),
+                       ('st-tam-hon.html', 'ham-duong-tam-hon/', 'Hàm dưỡng tâm hồn', ''), ('st-tam-hon-ba-buoc.html', 'ham-duong-tam-hon/ba-buoc/', 'Ba bước nuôi tâm', 'ham-duong-tam-hon/'), ('st-tam-hon-moi-ngay.html', 'ham-duong-tam-hon/moi-ngay/', 'Nuôi tâm mỗi ngày', 'ham-duong-tam-hon/')):
     DUONG[_k], TEN_DUONG['suc-khoe-tu-than/' + _d] = 'suc-khoe-tu-than/' + _d, _v
     CHA_RIENG['suc-khoe-tu-than/' + _d] = 'suc-khoe-tu-than/' + _c
     CN_GIU.add(_k)
@@ -10705,7 +10706,7 @@ TT_TRU = [  # thứ tự Thầy nêu 26/12/2026: hơi thở mở đầu, đi h�
     ('an-uong', 'Ăn uống', 'Ăn uống', 'com', 'Ăn vừa đủ, dễ tiêu, hợp với cơ thể.', 'Ăn chậm, biết ơn, không ăn vì buồn hay vội.', 'Hiểu món nào hợp với mình, lúc nào nên dừng.', 'Bữa tới, cất điện thoại và nhai chậm lại.'),
     ('duong-sinh', 'Tự dưỡng sinh', 'Dưỡng sinh', 'ngam-chan', 'Ngủ nghỉ điều độ, tự xoa bóp, ngâm chân.', 'Cho mình được chậm lại, biết thương thân.', 'Sống thuận ngày đêm và bốn mùa.', f'Tối nay, <a href="{CN_BAI[4]}">thả lỏng trước khi ngủ</a>, 7 phút.'),
     ('tam-hon', 'Hàm dưỡng tâm hồn', 'Tâm hồn', 'thien', 'Nét mặt, bờ vai được buông lỏng.', 'Ngồi thiền, biết ơn, buông xả.', 'Thấy rõ điều gì thật sự quan trọng.', 'Tối nay, ngồi yên và nhớ lại ba điều mình biết ơn.')]
-TT_CO_TRANG = {'hoi-tho': ('st-hoi-tho.html', 'Mở trang Hơi thở'), 'van-dong': ('st-van-dong.html', 'Mở trang Vận động'), 'an-uong': ('st-an-uong.html', 'Mở trang Ăn uống'), 'duong-sinh': (CDT_TEN, 'Học chín động tác buổi sáng')}  # trụ cột đã có trang: khung trên bánh xe hiện nút mở
+TT_CO_TRANG = {'hoi-tho': ('st-hoi-tho.html', 'Mở trang Hơi thở'), 'van-dong': ('st-van-dong.html', 'Mở trang Vận động'), 'an-uong': ('st-an-uong.html', 'Mở trang Ăn uống'), 'tam-hon': ('st-tam-hon.html', 'Mở trang Tâm hồn'), 'duong-sinh': (CDT_TEN, 'Học chín động tác buổi sáng')}  # trụ cột đã có trang: khung trên bánh xe hiện nút mở
 TT_NHIP = 'Lúc đầu, mỗi tuần chăm một trụ cột, còn hơi thở thì mỗi ngày. Về sau, cả năm hòa vào nhau.'  # Thầy Nhơn chốt 26/12/2026
 _BX_BA = [('than', 'Thân', 'Cơ thể'), ('tam', 'Tâm', 'Cảm xúc'), ('tri', 'Trí', 'Hiểu biết')]
 
@@ -10722,6 +10723,7 @@ _ST_NET = json.loads(pathlib.Path('anh-goc/suc-khoe-tu-than/net.json').read_text
 _ST_NET |= {'nang': (48, 48, 'M24 13a11 11 0 1 0 0 22 11 11 0 0 0 0-22zM24 16.5a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15zM22.2 2h3.6v7.5h-3.6zM22.2 38.5h3.6V46h-3.6zM2 22.2h7.5v3.6H2zM38.5 22.2H46v3.6h-7.5zM7.2 9.8l2.6-2.6 5.2 5.2-2.6 2.6zM33 35.6l2.6-2.6 5.2 5.2-2.6 2.6zM38.2 7.2l2.6 2.6-5.2 5.2-2.6-2.6zM12.4 33l2.6 2.6-5.2 5.2-2.6-2.6z'),
             'am-duong': (48, 48, 'M24 3a21 21 0 1 0 0 42 21 21 0 0 0 0-42zM24 6a9 9 0 0 1 0 18 9 9 0 0 0 0 18 18 18 0 0 1 0-36zM24 12.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6zM24 30.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z'),
             'gio-giac': (48, 48, 'M24 3a21 21 0 1 0 0 42 21 21 0 0 0 0-42zM24 6.6a17.4 17.4 0 1 1 0 34.8 17.4 17.4 0 0 1 0-34.8zM22.2 12h3.6v11.2l7.600 7.600-2.600 2.600-8.600-8.600z'),
+            'sach': (48, 48, 'M4 9c7-2 14-1 20 3 6-4 13-5 20-3v29c-7-2-14-1-20 3-6-4-13-5-20-3zM7.400 11.900v21.800c5-.900 10-.200 14.900 2.300V14.900c-4.500-2.800-9.600-3.900-14.900-3zM40.600 11.900c-5.300-.900-10.400.200-14.900 3V36c4.900-2.500 9.900-3.200 14.900-2.300z'),
             'nha': (48, 48, 'M24 5 3 22.5l2.4 2.8L9 22.3V43h12V30h6v13h12V22.3l3.6 3 2.4-2.8zM24 9.8l11.4 9.5V39.4H30.600V26.4H17.400V39.4H12.600V19.300z')}
 
 
@@ -10735,13 +10737,13 @@ _ST_LOGO = '<img class="st-logo" src="assets/img/su-kien/logo-sktt.webp" alt="S�
 _ST_GOC = ''.join(f'<img class="st-goc st-goc--{k}" src="{_ST_A}goc-{k}.webp" alt="" width="{r}" height="{c}">' for k, r, c in (('tre', 216, 245), ('nui', 279, 242), ('nui-duoi', 324, 71), ('sen', 140, 152)))
 _ST_GHI = '<p class="st-ghi">Không thay thế chẩn đoán và điều trị y khoa. <a href="phap-lanh/an-toan.html">Khi nào cần đi khám?</a></p>'
 _ST_DI = '<i class="st-di" aria-hidden="true"></i>'
-_st_link = lambda k: TT_CO_TRANG[k][0] if k in ('hoi-tho', 'van-dong', 'an-uong') else f'st-nam-tru-cot.html#{k}'
+_st_link = lambda k: TT_CO_TRANG[k][0] if k != 'duong-sinh' else f'st-nam-tru-cot.html#{k}'
 # trụ cột trên vòng: khóa, dòng phụ theo tranh Thầy
 ST_VONG = [('hoi-tho', 'Khởi đầu &amp; <br>nơi trở về'), ('van-dong', 'Vừa sức, <br>đúng cách'), ('an-uong', 'Vừa đủ, <br>hợp với mình'), ('duong-sinh', 'Nghỉ ngơi, <br><i>thuận tự nhiên, <br></i>xoa bóp'), ('tam-hon', 'Thiền, <i>biết ơn, </i><br>buông xả')]
-ST_GIA_TRI = [('khoe', 'Khỏe hơn <br>bền vững', 'st-than-tam-tri-hieu.html#du-nam'), ('an-tam', 'An tâm <br>thư thái', 'st-nam-tru-cot.html#tam-hon'), ('nang-luong', 'Nhiều <br>năng lượng', 'st-nam-tru-cot.html#van-dong'), ('chu-dong', 'Chủ động <br>chăm sóc bản thân', 'phap-lanh.html')]
+ST_GIA_TRI = [('khoe', 'Khỏe hơn <br>bền vững', 'st-than-tam-tri-hieu.html#du-nam'), ('an-tam', 'An tâm <br>thư thái', 'st-tam-hon.html'), ('nang-luong', 'Nhiều <br>năng lượng', 'st-van-dong.html'), ('chu-dong', 'Chủ động <br>chăm sóc bản thân', 'phap-lanh.html')]
 _st_ten = {k: t for k, t, *_ in TT_TRU}
 suc_khoe_tu_than = f"""
-<script>(k=>{{["#hoi-tho","#van-dong","#an-uong","#duong-sinh","#tam-hon"].includes(k)&&location.replace(["#hoi-tho","#van-dong","#an-uong"].includes(k)?"/suc-khoe-tu-than/"+k.slice(1)+"/":"/suc-khoe-tu-than/nam-tru-cot/"+k)}})(location.hash)</script>
+<script>(k=>{{["#hoi-tho","#van-dong","#an-uong","#duong-sinh","#tam-hon"].includes(k)&&location.replace(k!="#duong-sinh"?"/suc-khoe-tu-than/"+k.slice(1).replace("tam-hon","ham-duong-tam-hon")+"/":"/suc-khoe-tu-than/nam-tru-cot/"+k)}})(location.hash)</script>
 <div class="st st--tong"><picture class="st-nen"><source media="(min-aspect-ratio:1/1)" srcset="{_ST_A}canh-ngang.webp"><img src="{_ST_A}canh-doc.webp" alt="" width="1024" height="1536" fetchpriority="high"></picture>
 <div class="st-khung">
   <header class="st-dau">{_ST_LOGO}
@@ -10767,7 +10769,7 @@ def st_sau(ten, cha, the, ghi='', nhan='Chọn một mục'):
   <header class="st-sau__dau"><a class="st-ve" href="{cha[0]}">{_ST_DI}{cha[1]}</a><h1>{ten}</h1></header>
   <div class="st-the st-the--{len(the)}" role="tablist" aria-label="{nhan}">{nut}</div>
   <div class="st-cac">{o}</div>
-  <div class="st-chan">{ghi}{_ST_GHI}</div>
+  <div class="st-chan">{ghi}<p class="st-moi">Tìm hiểu riêng cho mình: <a href="dat-lich.html">đặt lịch gặp Thầy Nhơn</a></p>{_ST_GHI}</div>
 </div></div>
 """
 
@@ -10788,9 +10790,9 @@ def st_mat(k, ten, cau, anh, hang, tap, toi):
     k = khóa nét chữ tiêu đề 'td-…' trong net.json (chưa có nét thì tự dùng chữ viết tay); anh = (tên ảnh, alt, câu đặt cạnh ảnh nếu có); hang = [(nét, nhãn, câu, trang mở)]; tap = (câu, câu nhỏ, trang mở, nét cạnh tiêu đề, chữ trên dải đỏ); toi = [(trang, chữ)]"""
     return f"""
 <div class="st st--mat">{_ST_GOC}<div class="st-khung">
-  <header class="st-dau">{_ST_LOGO}<h1 class="st-ten">{st_net(tap[3], 'st-ten__dau')}{f'<span class="st-an">{ten}</span>' + st_net('td-' + k) if 'td-' + k in _ST_NET else f'<span class="st-viet">{ten}</span>'}</h1><p class="st-vang">{cau}</p></header>
+  <header class="st-dau">{_ST_LOGO}<h1 class="st-ten">{st_net(tap[3], 'st-ten__dau')}{f'<span class="st-an">{ten}</span>' + st_net('td-' + k) if 'td-' + k in _ST_NET else f'<span class="st-viet{" st-viet--dai" if len(ten) > 10 else ""}">{ten}</span>'}</h1><p class="st-vang">{cau}</p></header>
   <figure class="st-anh{' st-anh--loi' if anh[2:] else ''}"><img src="{_ST_A}{anh[0]}.webp" alt="{anh[1]}" width="630" height="627" fetchpriority="high">{f'<figcaption>{anh[2]}</figcaption>' if anh[2:] else ''}</figure>
-  <ul class="st-ba st-ba--{len(hang)}">{''.join(f'<li><a href="{h}">{st_net(n)}<b>{t}</b><span>{c}</span>{_ST_DI}</a></li>' for n, t, c, h in hang)}</ul>
+  <ul class="st-ba{' st-ba--4' if any(len(t) > 4 for _, t, *_ in hang) else ''}">{''.join(f'<li><a href="{h}">{st_net(n)}<b>{t}</b><span>{c}</span>{_ST_DI}</a></li>' for n, t, c, h in hang)}</ul>
   <a class="st-tap" href="{tap[2]}"><b>{tap[4]}</b><span><strong>{tap[0]}</strong>{tap[1]}</span>{_ST_DI}</a>
   <div class="st-chan"><p class="st-doi">{''.join(f'<a href="{h}"{" class=st-lui" if not i else ""}>{t}{_ST_DI}</a>' for i, (h, t) in enumerate(toi))}</p>{_ST_GHI}</div>
 </div></div>
@@ -10819,7 +10821,7 @@ than_tam_tri_hieu = st_sau('Hiểu thêm về ba phần', ('st-than-tam-tri.html
     ('noi-nhau', 'Nối nhau', '<h2>Ba phần nối liền nhau</h2><div class="st-noi"><p><b>Khi một phần mệt</b>Thân mệt thì tâm dễ bực. Tâm bực thì trí khó sáng. Trí chưa sáng, ta lại chọn điều làm thân mệt thêm.</p><p><b>Khi một phần được chăm</b>Thân nhẹ thì tâm dễ yên. Tâm yên thì trí sáng ra. Trí sáng, ta biết chọn điều lành cho thân.</p></div>'),
     ('du-nam', 'Đủ năm', f"""<h2>Vì sao phải chăm đủ cả năm?</h2><div class="st-xe"><figure>{_bx_tron}<figcaption><b>Chăm đồng bộ</b>Bánh xe tròn, lăn êm.</figcaption></figure><figure>{_bx_meo}<figcaption><b>Chỉ lo một góc</b>Bánh xe méo, đi hay xóc.</figcaption></figure></div>
 <p>Chăm góc này, bỏ góc kia thì <b>tương khắc</b>:</p><ul class="st-cham"><li><b>Món ăn lành</b> nhưng ăn trong lúc giận</li><li><b>Tập rất siêng</b> nhưng đêm nào cũng thiếu ngủ</li><li><b>Uống thuốc đều</b> nhưng nếp sống không đổi</li></ul>
-<p class="st-thu">Đang uống thuốc theo toa thì vẫn uống đều. Nếp sống lành đi cùng, không thay cho điều trị.</p>""")])
+<p class="st-thu">Đang uống thuốc theo toa thì vẫn uống đều, không tự bỏ.</p>""")])
 
 
 # ---- Trụ cột 1 · Hơi thở /suc-khoe-tu-than/hoi-tho/ (Thầy giao 26/12/2026): mỗi trụ cột đi cùng một nhịp
@@ -10927,6 +10929,29 @@ an_uong_it_lai = st_sau('Nên ăn ít lại', ('st-an-uong.html', 'Ăn uống'),
     ('khong-hop', 'Không <br>hợp', '<h2>Món nào không hợp với mình?</h2>' + _st_hang([('Dị ứng', 'Tôm, cua, cá, hải sản… Đã dị ứng thì tránh hẳn.'), ('Khó tiêu', 'Ăn xong đầy bụng, nặng người: ghi lại, lần sau bớt đi.')]) + '<p>Người khác ăn được, mình ăn vào khó chịu, thì món ấy chưa hợp với mình.</p><p class="st-thu"><b>Ăn xong sưng môi, nổi mề đay, khó thở:</b> gọi <a href="tel:115">115</a> ngay.</p>'),
     ('hoi-bac-si', 'Hỏi <br>bác sĩ', '<h2>Khi nào cần hỏi bác sĩ?</h2>' + luoi_hinh([('thuoc', 'Bệnh nền', 'tiểu đường, thận…'), ('thai', 'Mang thai', 'cho con bú'), ('kham', 'Ăn theo toa', 'giữ đúng lời dặn')], 'st-lh', 48) + '<p>Lời bác sĩ dặn riêng cho bạn luôn đi trước những gợi ý ở đây.</p><p class="st-thu"><b>Đau bụng, ợ nóng kéo dài, sụt cân:</b> nên đi khám. <a href="phap-lanh/an-toan.html">Xem thêm</a></p>')],
     '<p class="st-nhip">Ăn ít lại từng chút, không cần kiêng khắt khe.</p>', 'Những món nên ăn ít lại')
+
+
+# ---- Trụ cột 5 · Hàm dưỡng tâm hồn /suc-khoe-tu-than/ham-duong-tam-hon/ (Thầy Nhơn giảng 31/12/2026, tóm từ lời giảng): ngăn, nạp, chuyển hóa
+_thb, _thm = 'st-tam-hon-ba-buoc.html', 'st-tam-hon-moi-ngay.html'
+tam_hon_tru = st_mat('tam-hon', 'Hàm Dưỡng Tâm Hồn', 'Chọn điều lành để nuôi tâm', ('tam-hon', 'Trang sách mở bên cửa sổ xanh, bình hoa và chén trà', '<b>Ta chọn thức ăn cho thân.</b> Cũng cần chọn những gì đưa vào tâm.'), [
+    ('khoe', '1. Ngăn', 'Bớt tin bạo lực, <br>chuyện thị phi', _thb + '#ngan'), ('sach', '2. Nạp', 'Nghe pháp thoại, <br>đọc sách hay', _thb + '#nap'),
+    ('yen', '3. Lắng', 'Ngồi yên, ngẫm lại, <br>chuyển hóa', _thb + '#lang')],
+    ('Sáng: 10–15 phút</strong><strong>Tối: 5 phút trước khi ngủ', '', _thm, 'tam-hon', 'Mỗi ngày <br>một chút'), [('suc-khoe-tu-than.html', 'Năm trụ cột'), ('st-than-tam-tri.html', 'Thân – Tâm – Trí')])
+tam_hon_ba_buoc = st_sau('Ba bước nuôi tâm', ('st-tam-hon.html', 'Hàm dưỡng tâm hồn'), [
+    ('ngan', '1. Ngăn', f'<h2>{st_net("khoe")}Bớt điều độc hại</h2><ul class="st-moc"><li>Tin bạo lực, giật gân, lừa đảo</li><li>Chuyện ồn ào, độc hại trên mạng</li><li>Chuyện thị phi, kể qua kể lại</li></ul><p>Ta tưởng đó chỉ là thông tin. Nghe mãi, tâm mình vướng vào lúc nào không hay.</p>'
+     '<p class="st-thu"><b>Trước khi xem, tự hỏi:</b> điều này nuôi tâm mình, hay làm tâm mình nặng thêm?</p>'),
+    ('nap', '2. Nạp', f'<h2>{st_net("sach")}Đưa điều lành vào</h2>' + _st_ds([(st_net('sen'), 'Lời dạy', 'Pháp thoại, lời của những bậc có trí tuệ.'), (st_net('sach'), 'Sách', 'Sách thánh hiền, bài học cuộc sống.'), (st_net('an-tam'), 'Gương sống đẹp', 'Người tốt, việc tốt, những món quà của trái tim.')])
+     + '<p class="st-thu">Mỗi người chọn theo niềm tin và hoàn cảnh của mình.</p>'),
+    ('lang', '3. Lắng', f'<h2>{st_net("yen")}Lắng lại để chuyển hóa</h2><p>Nạp vào mà không có lúc lắng lại, điều hay khó thành của mình.</p>' + _st_hang([('Thở', 'Ngồi yên, thở nhẹ, cho tâm thảnh thơi.'), ('Ngẫm', 'Nhớ lại một điều mình tâm đắc.'), ('Thấm', 'Tự hỏi: hôm nay mình sống điều đó ra sao?')]) + _st_toi(_thm, 'Thực hành mỗi ngày'))],
+    '<p class="st-nhip">Làm đều ba bước, tâm hồn được gọt giũa mỗi ngày.</p>', 'Ba bước nuôi tâm')
+tam_hon_moi_ngay = st_sau('Nuôi tâm mỗi ngày', ('st-tam-hon.html', 'Hàm dưỡng tâm hồn'), [
+    ('sang-toi', 'Sáng, tối', '<h2>Hai khoảng lặng trong ngày</h2>' + luoi_hinh([('sang-som', 'Buổi sáng', '10 đến 15 phút'), ('trang', 'Trước khi ngủ', '5 phút')], 'st-lh st-lh--2', 52)
+     + _st_hang([('Sáng', 'Ngồi thở, chọn một điều tâm đắc để chiêm nghiệm.'), ('Tối', 'Lắng lại điều đã học, đã sống trong ngày.')]) + '<p class="st-thu"><b>Hôm nay:</b> bớt một tin xấu, thêm một điều lành.</p>'),
+    ('di-sau', 'Đi sâu', '<h2>Khi có điều kiện, đi sâu hơn</h2>' + _st_ds([(st_net('yen'), 'Thiền Vipassana', 'Dự khóa thiền có người hướng dẫn.'), (st_net('an-tam'), 'Thiền rải tâm từ', 'Gửi lời chúc lành đến mình và mọi người.'), (st_net('chu-dong'), 'Bạn lành', 'Kết bạn, đàm đạo với người có tu tập, hướng thiện.')])
+     + '<p class="st-thu">Chọn nơi có người hướng dẫn tu tập nghiêm túc. Chưa có duyên thì ba bước mỗi ngày đã đủ quý.</p>'),
+    ('loi-dan', 'Lời dặn', '<h2>Khi tâm nặng quá sức mình</h2>' + _st_hang([('Kéo dài', 'Buồn lo, mất ngủ nhiều ngày: nói với người thân, tìm chuyên gia tâm lý hoặc bác sĩ.'), ('Bất an', 'Ngồi thiền mà thấy bất an hơn: mở mắt, đứng dậy, đi lại.')])
+     + '<p class="st-thu"><b>Có ý nghĩ làm hại mình:</b> gọi người thân đến bên cạnh và gọi <a href="tel:115">115</a> ngay.</p>' + f'<p>Thiền hỗ trợ thư giãn, không thay thế điều trị. <a href="{NT_NGUON["thien"][1]}" target="_blank" rel="noopener">Nguồn: NCCIH</a></p>')],
+    '<p class="st-nhip">Mỗi ngày một chút, tâm hồn được gọt giũa.</p>', 'Nuôi tâm mỗi ngày')
 
 
 # ---- Bài học "Chín động tác buổi sáng" (Thầy Nhơn gửi bài 29/12/2026, dặn tinh chỉnh thành bài tự dưỡng sinh tại nhà), thuộc trụ cột Tự dưỡng sinh.
@@ -11458,9 +11483,9 @@ am_duong = f"""
 """
 
 
-ST_TRONG = {'st-nam-tru-cot.html': 'Năm trụ cột', 'st-than-tam-tri.html': 'Thân, Tâm, Trí', _tth: 'Hiểu thêm về Thân, Tâm, Trí', 'st-hoi-tho-ba-lop.html': 'Ba lớp của hơi thở', 'st-hoi-tho-thuc-hanh.html': 'Tập hơi thở mỗi ngày', 'st-van-dong.html': 'Vận động', _vqs: 'Bốn điều quan sát trước khi vận động', _vdd: 'Vận động khi đang đau', 'st-an-uong.html': 'Ăn uống', _aba: 'Một bữa ăn lành', _ait: 'Những món nên ăn ít lại'}
+ST_TRONG = {'st-nam-tru-cot.html': 'Năm trụ cột', 'st-than-tam-tri.html': 'Thân, Tâm, Trí', _tth: 'Hiểu thêm về Thân, Tâm, Trí', 'st-hoi-tho-ba-lop.html': 'Ba lớp của hơi thở', 'st-hoi-tho-thuc-hanh.html': 'Tập hơi thở mỗi ngày', 'st-van-dong.html': 'Vận động', _vqs: 'Bốn điều quan sát trước khi vận động', _vdd: 'Vận động khi đang đau', 'st-an-uong.html': 'Ăn uống', _aba: 'Một bữa ăn lành', _ait: 'Những món nên ăn ít lại', 'st-tam-hon.html': 'Hàm dưỡng tâm hồn', _thb: 'Ba bước nuôi tâm', _thm: 'Nuôi tâm mỗi ngày'}
 ST_MOT_MAN = {'suc-khoe-tu-than.html', 'st-hoi-tho.html', AD_TEN, *ST_TRONG}  # một màn hình: gỡ chân trang chung và nút nổi trong trang()
-CN_THAN = {LT_TEN: luu_tam, AD_TEN: am_duong, CDT_TEN: chin_dong_tac, 'st-hoi-tho.html': hoi_tho_tru, 'st-hoi-tho-ba-lop.html': hoi_tho_ba_lop, 'st-hoi-tho-thuc-hanh.html': hoi_tho_tap, 'st-nam-tru-cot.html': nam_tru_cot, 'st-van-dong.html': van_dong_tru, _vqs: van_dong_quan_sat, _vdd: van_dong_dang_dau, 'st-an-uong.html': an_uong_tru, _aba: an_uong_bua_an, _ait: an_uong_it_lai, 'st-than-tam-tri.html': than_tam_tri, _tth: than_tam_tri_hieu, 'suc-khoe-tu-than.html': suc_khoe_tu_than, 'nyd-gt.html': nyd_tranh, GM_TEN: phap_danh, 'bat-dau.html': bat_dau, 'phap-lanh/an-toan.html': an_toan, 'index.html': home, 'phap-lanh.html': phap_lanh, 'dong-hanh.html': dong_hanh, 'sk-san-pham.html': sk_san_pham, 'cham-soc.html': cham_soc, 'cham-soc-duong-sinh.html': cham_soc_duong_sinh}
+CN_THAN = {LT_TEN: luu_tam, AD_TEN: am_duong, CDT_TEN: chin_dong_tac, 'st-hoi-tho.html': hoi_tho_tru, 'st-hoi-tho-ba-lop.html': hoi_tho_ba_lop, 'st-hoi-tho-thuc-hanh.html': hoi_tho_tap, 'st-nam-tru-cot.html': nam_tru_cot, 'st-van-dong.html': van_dong_tru, _vqs: van_dong_quan_sat, _vdd: van_dong_dang_dau, 'st-an-uong.html': an_uong_tru, _aba: an_uong_bua_an, _ait: an_uong_it_lai, 'st-tam-hon.html': tam_hon_tru, _thb: tam_hon_ba_buoc, _thm: tam_hon_moi_ngay, 'st-than-tam-tri.html': than_tam_tri, _tth: than_tam_tri_hieu, 'suc-khoe-tu-than.html': suc_khoe_tu_than, 'nyd-gt.html': nyd_tranh, GM_TEN: phap_danh, 'bat-dau.html': bat_dau, 'phap-lanh/an-toan.html': an_toan, 'index.html': home, 'phap-lanh.html': phap_lanh, 'dong-hanh.html': dong_hanh, 'sk-san-pham.html': sk_san_pham, 'cham-soc.html': cham_soc, 'cham-soc-duong-sinh.html': cham_soc_duong_sinh}
 # Tiêu đề ≤ 65 ký tự, từ khóa đứng đầu; mô tả ≤ 155 ký tự, nói rõ được gì, ở đâu (Thầy giao chuẩn SEO 23/12/2026).
 _t = lambda x: f'{x} · {TEN_WEB}'
 CN_TIEU_DE = {**{k: e['seo_tieu_de'] for k, e in SKN.items()}, **{k: f"{SKN_MUC[m][2]} · {e['ten_ngan']} {e['ngay_ngan']}" for k, (e, m) in SKN_CON.items()}, 'index.html': f'{TEN_WEB} | Chăm sóc sức khỏe tự nhiên tỉnh thức',
@@ -11472,7 +11497,7 @@ CN_TIEU_DE = {**{k: e['seo_tieu_de'] for k, e in SKN.items()}, **{k: f"{SKN_MUC[
               'st-hoi-tho.html': _t('Hơi thở: đi vào Thân, Tâm, Trí'),
               'suc-khoe-tu-than.html': _t('Sức khỏe tự thân: 5 trụ cột'),
               'st-nam-tru-cot.html': _t('Năm trụ cột chăm mình mỗi ngày'), 'st-than-tam-tri.html': _t('Thân, Tâm, Trí không tách rời'), _tth: _t('Hiểu thêm: Thân, Tâm, Trí'),
-              'st-van-dong.html': _t('Vận động: hiểu mình trước khi tập'), _vqs: _t('Trước khi tập, quan sát 4 điều'), _vdd: _t('Đang đau, có nên tập không?'), 'st-an-uong.html': _t('Ăn uống: đủ lượng, đúng lúc'), _aba: _t('Sáng, trưa, tối nên ăn thế nào?'), _ait: _t('Những món nên ăn ít lại'),
+              'st-van-dong.html': _t('Vận động: hiểu mình trước khi tập'), _vqs: _t('Trước khi tập, quan sát 4 điều'), _vdd: _t('Đang đau, có nên tập không?'), 'st-an-uong.html': _t('Ăn uống: đủ lượng, đúng lúc'), _aba: _t('Sáng, trưa, tối nên ăn thế nào?'), _ait: _t('Những món nên ăn ít lại'), 'st-tam-hon.html': _t('Hàm dưỡng tâm hồn mỗi ngày'), _thb: _t('Ba bước nuôi tâm: ngăn, nạp, lắng'), _thm: _t('Nuôi tâm mỗi ngày: sáng và tối'),
               'st-hoi-tho-ba-lop.html': _t('Ba lớp của hơi thở'), 'st-hoi-tho-thuc-hanh.html': _t('Tập hơi thở mỗi ngày'),
               'phap-lanh.html': _t('5 bài tập dưỡng sinh ngắn tại nhà'),
               'phap-lanh/an-toan.html': _t('Khi nào gọi 115, khi nào cần đi khám'),
@@ -11495,6 +11520,9 @@ CN_MO_TA = {**{k: e['seo_mo_ta'] for k, e in SKN.items()}, **{k: e['mo_ta_trang'
             'st-an-uong.html': 'Không cần ăn quá nhiều. Ăn vừa đủ, đúng lúc, hợp mùa, hợp thể trạng, với tâm an. Bài học ăn uống dưỡng sinh tại nhà.',
             _aba: 'Sáng ăn đủ chất, trưa ăn đủ sức, tối ăn nhẹ. Hợp mùa, hợp thể trạng, nhai kỹ, cất điện thoại, và việc nên làm sau bữa ăn.',
             _ait: 'Đồ lạnh, dầu mỡ, nước ngọt, đồ đóng gói: vì sao nên bớt lại, cách nhận ra món không hợp với mình và khi nào cần hỏi bác sĩ.',
+            'st-tam-hon.html': 'Ta chọn thức ăn cho thân, cũng cần chọn những gì đưa vào tâm. Ba bước: ngăn điều độc hại, nạp điều lành, lắng lại để chuyển hóa.',
+            _thb: 'Bớt tin bạo lực và chuyện thị phi, nghe pháp thoại, đọc sách hay, rồi ngồi yên chiêm nghiệm để điều lành thành của mình.',
+            _thm: 'Buổi sáng 10 đến 15 phút, buổi tối 5 phút: hai khoảng lặng nuôi tâm. Cách đi sâu với thiền và lời dặn khi buồn lo kéo dài.',
             _vdd: 'Khớp, gân đang viêm thì giảm vận động, đi khám trước. Đau mỏi vì cơ yếu thì tập nhẹ, tăng dần. Và những dấu hiệu nên dừng tập.',
             'st-hoi-tho-ba-lop.html': 'Chọn bụng hoặc cánh mũi để cảm nhận hơi thở, rồi đi vào ba lớp Thân, Tâm, Trí. Dành cho người mới tập tại nhà.',
             'st-hoi-tho-thuc-hanh.html': 'Tập hơi thở sáng, trưa, tối, mỗi lần chừng một phút. Cách tập cho người mới, người đã quen và lời dặn an toàn.',
@@ -11518,7 +11546,7 @@ CN_MO_TA = {**{k: e['seo_mo_ta'] for k, e in SKN.items()}, **{k: e['mo_ta_trang'
             GM_TEN: 'Đức là chân thành, Nghiêm là cẩn trọng, Trí là hiểu biết: ba chữ 德嚴智 Nguyễn Quý Nhơn giữ khi học và làm nghề chăm sóc sức khỏe.',
             CC_TEN: 'Từ một kỹ sư đau bệnh nhiều năm đến Y sĩ Y học cổ truyền: bảy chặng đường của Nguyễn Quý Nhơn (Thầy Nhơn), người chăm sóc sức khỏe tự nhiên.'}
 # Ảnh hiện khi chia sẻ link lên Facebook, Zalo: anh-goc/og/tao.js vẽ ra site/assets/img/og/<tên>.jpg (1200×630)
-_og = {**{k: e['og'] for k, e in SKN.items()}, **{k: e['og'] for k, (e, m) in SKN_CON.items()}, LT_TEN: 'giai-ma', AD_TEN: 'am-duong', CDT_TEN: 'chin-dong-tac-don-nang', 'st-hoi-tho.html': 'hoi-tho', 'st-van-dong.html': 'van-dong', _vqs: 'van-dong', _vdd: 'van-dong', 'st-an-uong.html': 'an-uong', _aba: 'an-uong', _ait: 'an-uong', 'st-hoi-tho-ba-lop.html': 'hoi-tho', 'st-hoi-tho-thuc-hanh.html': 'hoi-tho', 'st-nam-tru-cot.html': 'suc-khoe-tu-than', 'st-than-tam-tri.html': 'suc-khoe-tu-than', _tth: 'suc-khoe-tu-than', 'suc-khoe-tu-than.html': 'suc-khoe-tu-than', 'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
+_og = {**{k: e['og'] for k, e in SKN.items()}, **{k: e['og'] for k, (e, m) in SKN_CON.items()}, LT_TEN: 'giai-ma', AD_TEN: 'am-duong', CDT_TEN: 'chin-dong-tac-don-nang', 'st-hoi-tho.html': 'hoi-tho', 'st-van-dong.html': 'van-dong', _vqs: 'van-dong', _vdd: 'van-dong', 'st-an-uong.html': 'an-uong', _aba: 'an-uong', _ait: 'an-uong', 'st-tam-hon.html': 'tam-hon', _thb: 'tam-hon', _thm: 'tam-hon', 'st-hoi-tho-ba-lop.html': 'hoi-tho', 'st-hoi-tho-thuc-hanh.html': 'hoi-tho', 'st-nam-tru-cot.html': 'suc-khoe-tu-than', 'st-than-tam-tri.html': 'suc-khoe-tu-than', _tth: 'suc-khoe-tu-than', 'suc-khoe-tu-than.html': 'suc-khoe-tu-than', 'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
        XB_TEN: 'hoc-xoa-bop', YT_TEN: 'hoc-yoga', 'dat-lich.html': 'dat-lich', 'hv-dang-ky.html': 'cong-viec',
        **{pe_khoa(b): b['slug'] for b in PE_HIEN if b['id'] in PE_NGAN}}
 ANH_OG.pop(CC_TEN, None)

@@ -183,8 +183,9 @@ X, Y = np.meshgrid(np.arange(w), np.arange(h))
 r = np.hypot(X - cx, Y - cy)
 b_, g_, r_ = (nen[:, :, i].astype(int) for i in range(3))
 nen[(r > R) & ((b_ + g_ + r_ > 420) | (g_ < r_)) & (Y > h * .6)] = 0  # chỉ giữ nét cọ xanh, bỏ mép ảnh cũ
+nen[..., 3] = (nen[..., 3] * np.where((r > R) & (X > cx), np.clip((h * .7 - Y) / 130, 0, 1), 1)).astype(np.uint8)  # nét cọ bên phải mờ dần, bỏ phần dính ảnh cũ
 trong = np.clip(R - r, 0, 2)[cy - R:cy + R, cx - R:cx + R] / 2
-for ten, anh, tx, ty in (('van-dong', 'chin-dong-tac/ngoi-yen', .52, .47), ('an-uong', 'tru-cot/an-uong', .5, .5)):
+for ten, anh, tx, ty in (('van-dong', 'chin-dong-tac/ngoi-yen', .52, .47), ('an-uong', 'tru-cot/an-uong', .5, .5), ('tam-hon', 'goc-thien-tap/bai-12-720', .5, .62)):
     v = nen.copy()
     f = cv2.imread(str(RA.parent / f'{anh}.webp'))[:, :, :3]
     k = 540 / min(f.shape[:2])
