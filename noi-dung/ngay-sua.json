@@ -12,7 +12,7 @@
   "ngay": "2026-12-31"
  },
  "thuc-hanh/": {
-  "dau": "56222473cf99",
+  "dau": "fcfa4eab2254",
   "ngay": "2026-12-31"
  },
  "thuc-hanh/an-toan/": {
@@ -191,6 +191,10 @@
   "dau": "031d7d460bf3",
   "ngay": "2026-12-30"
  },
+ "suc-khoe-tu-than/the-trang-am-duong/": {
+  "dau": "25a6299e9eaa",
+  "ngay": "2026-12-31"
+ },
  "suc-khoe-tu-than/chin-dong-tac-buoi-sang/": {
   "dau": "c7970e5122b6",
   "ngay": "2026-12-31"
@@ -200,11 +204,11 @@
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/": {
-  "dau": "654eb11f2a8a",
+  "dau": "e53d7c68ad08",
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/nam-tru-cot/": {
-  "dau": "c21fd2fbb0f7",
+  "dau": "8723f28520bb",
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/than-tam-tri/": {
@@ -221,18 +225,6 @@
  },
  "suc-khoe-tu-than/hoi-tho/thuc-hanh/": {
   "dau": "08c5899f6b28",
-  "ngay": "2026-12-31"
- },
- "suc-khoe-tu-than/van-dong/": {
-  "dau": "faa2f2d6d2e7",
-  "ngay": "2026-12-31"
- },
- "suc-khoe-tu-than/van-dong/quan-sat/": {
-  "dau": "16baf30514ca",
-  "ngay": "2026-12-31"
- },
- "suc-khoe-tu-than/van-dong/khi-dang-dau/": {
-  "dau": "9c9260f9d98f",
   "ngay": "2026-12-31"
  },
  "cham-soc-duong-sinh/": {
