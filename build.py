@@ -10945,7 +10945,7 @@ for _k, (_e, _m) in SKN_CON.items():
 CHUYEN_THEM['le-tot-nghiep/'] = 'su-kien/le-tot-nghiep-2027/'  # địa chỉ đầu tiên, đã chia sẻ ngày 30/12/2026
 (pathlib.Path(__file__).parent / 'worker/su-kien-du-lieu.js').write_text('// Tự sinh từ noi-dung/su-kien/*.json, đừng sửa tay.\nexport const SU_KIEN = ' + json.dumps({e['ma']: {
     'ten': f"{e['ten_ngan']} {e['ngay_ngan']}", 'tien_to': e['tien_to'], 'han': e['han'], 'ket_thuc': e['ket_thuc'], 'doi_tuong': e['doi_tuong'],
-    'hoat_dong': {h['ma']: h['ngan'] for h in e['hoat_dong']}} for e in SKN_DS}, ensure_ascii=False, indent=1) + ';\n', encoding='utf-8')
+    'hoat_dong': {h['ma']: h['ngan'] for h in e['hoat_dong']}, 'duoc_moi': {h['ma']: h['duoc_moi'] for h in e['hoat_dong'] if h.get('duoc_moi')}} for e in SKN_DS}, ensure_ascii=False, indent=1) + ';\n', encoding='utf-8')
 
 
 def skn_ics(e):
@@ -11083,7 +11083,7 @@ def skn_con(e, muc):
     {'<label>Ảnh của quý anh chị <small>(không bắt buộc, ghép ngay trên máy này vào thư mời)</small><input name="anh" type="file" accept="image/jpeg,image/png,image/webp"></label>' if e.get('thu_moi') else ''}</div>
     <div class="skn-buoc"><p class="skn-buoc__ten"><b>2</b>Ngày hôm ấy</p>
     <label>Số người tham dự, gồm cả quý anh chị<select name="so_nguoi">{''.join(f'<option value="{i}">{i} người</option>' for i in range(1, 12))}</select></label>
-    <fieldset class="skn-phan"><legend>{e['hoi_phan']}</legend>{''.join(f'<div class="skn-phan__o"><label class="skn-chon"><input type="checkbox" name="phan" value="{h["ma"]}"><span>{h["ngan"]}<small>{h["gio"]}</small>{f"<small>{h['nho']}</small>" if h.get("nho") else ""}</span></label>' + (f'<div class="skn-gop"><p>{h["nho_chon"]}</p><label class="skn-dy"><input type="checkbox" name="chung_tay"><span>{h["chung_tay"]} <small>(không bắt buộc)</small></span></label></div>' if h.get("nho_chon") else '') + '</div>' for h in e['hoat_dong'])}</fieldset></div>
+    <fieldset class="skn-phan"><legend>{e['hoi_phan']}</legend>{''.join(f'<div class="skn-phan__o"><label class="skn-chon"><input type="checkbox" name="phan" value="{h["ma"]}"><span>{h["ngan"]}<small>{h["gio"]}</small>{f"<small>{h['nho']}</small>" if h.get("nho") else ""}</span></label>' + (f'<div class="skn-gop" data-sk-moi="{h["duoc_moi"]}" hidden><p>{h["loi_duoc_moi"]}</p></div>' if h.get("duoc_moi") else '') + (f'<div class="skn-gop" data-sk-gop hidden><p>{h["nho_chon"]}</p><label class="skn-dy"><input type="checkbox" name="chung_tay"><span>{h["chung_tay"]} <small>(không bắt buộc)</small></span></label></div>' if h.get("nho_chon") else '') + '</div>' for h in e['hoat_dong'])}</fieldset></div>
     <div class="skn-buoc"><p class="skn-buoc__ten"><b>3</b>Lời nhắn thêm, nếu có</p>
     <label>Địa chỉ<input name="dia_chi" maxlength="160" autocomplete="street-address"></label>
     <label>Cần Ban tổ chức hỗ trợ gì<textarea name="ho_tro" rows="2" maxlength="300" placeholder="Ví dụ: chuẩn bị giúp thảm yoga, đi cùng trẻ nhỏ"></textarea></label>

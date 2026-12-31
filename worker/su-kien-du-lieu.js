@@ -15,6 +15,9 @@ export const SU_KIEN = {
    "yoga": "Yoga và Thiền",
    "le": "Lễ vinh danh và trao chứng nhận",
    "tiec": "Tiệc chay đầu năm và giao lưu"
+  },
+  "duoc_moi": {
+   "tiec": "Học viên tốt nghiệp"
   }
  }
 };

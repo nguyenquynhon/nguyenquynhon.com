@@ -418,7 +418,7 @@ export class CongDong {
         if (daCo) return json({ loi: 'Số điện thoại này đã xác nhận trước đó. Muốn đổi thông tin, xin nhắn Ban tổ chức.', so: daCo.so_thu }, 409);
         const so = Math.min(Math.max(parseInt(d.so_nguoi, 10) || 1, 1), 11);  // gồm cả người đăng ký; bảng lưu số người đi cùng
         const so_thu = this.sql.exec('INSERT INTO dk_le (le, ho_ten, dien_thoai, dia_chi, vai_tro, don_vi, phan, di_cung, ghi_chu, luc, ho_tro, gop_y, tinh, chung_tay, so_thu) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,(SELECT COALESCE(MAX(so_thu),0)+1 FROM dk_le WHERE le=?)) RETURNING so_thu',
-          d.le, ho_ten, dt, chu(d.dia_chi, 160), d.vai_tro, chu(d.don_vi, 120), phan.join(','), so - 1, chu(d.ghi_chu, 300), new Date().toISOString(), chu(d.ho_tro, 300), chu(d.gop_y, 500), chu(d.tinh, 40), d.chung_tay === true && phan.includes('tiec') ? '1' : '', d.le).toArray()[0].so_thu;
+          d.le, ho_ten, dt, chu(d.dia_chi, 160), d.vai_tro, chu(d.don_vi, 120), phan.join(','), so - 1, chu(d.ghi_chu, 300), new Date().toISOString(), chu(d.ho_tro, 300), chu(d.gop_y, 500), chu(d.tinh, 40), d.chung_tay === true && phan.includes('tiec') && sk.duoc_moi.tiec !== d.vai_tro ? '1' : '', d.le).toArray()[0].so_thu;
         return json({ ok: true, ma: maDon({ le: d.le, so_thu }), so: so_thu });
       }
 
