@@ -249,6 +249,9 @@ const THAY_CAU = [
   // Thầy chốt lại cùng ngày: giữ chữ "Chứng nhận nghề", không ghi đơn vị cấp.
   {"khoa": "giu-chung-nhan-nghe-14", "tieu_de": "Chiêu sinh lớp học Xoa bóp bấm huyệt – Massage trị liệu theo Y học cổ truyền tại Quảng Ngãi · Khai giảng tháng 01/2027", "thay": [["* Có cấp giấy chứng nhận. Chi tiết Thầy Nhơn tư vấn riêng.", "* Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt. Chi tiết Thầy Nhơn tư vấn riêng."]]},
   {"khoa": "giu-chung-nhan-nghe-25", "tieu_de": "Chiêu sinh K2 – Kỹ thuật viên Xoa bóp Ấn huyệt theo Y học cổ truyền và Y học tự nhiên tại Đà Nẵng · Khai giảng tháng 03/2027", "thay": [["* Chứng nhận: Có cấp giấy chứng nhận. Chi tiết Thầy Nhơn tư vấn riêng.", "* Chứng nhận nghề: Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt. Chi tiết Thầy Nhơn tư vấn riêng."], ["Chứng nhận: Có cấp giấy chứng nhận. Chi tiết Thầy Nhơn tư vấn riêng.", "Chứng nhận: Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt. Chi tiết Thầy Nhơn tư vấn riêng."], ["* Có cấp giấy chứng nhận. Chi tiết Thầy Nhơn tư vấn riêng.", "* Chứng nhận nghề Kỹ thuật viên xoa bóp ấn huyệt. Chi tiết Thầy Nhơn tư vấn riêng."], ["có cấp giấy chứng nhận, tặng", "chứng nhận nghề KTV, tặng"]]},
+  // Trang sự kiện giữ mãi để xem lại (Thầy 31/12/2026) nên lời dẫn dùng được cả trước và sau buổi lễ.
+  { khoa: 'le-tot-nghiep-2027-xem', tieu_de: 'Lễ tốt nghiệp Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền · Giao lưu cộng đồng đầu năm 2027',
+    thay: [['[Xác nhận tham dự tại đây]', '[Mở trang buổi lễ]']] },
 ];
 // Đổi loại bài đã gieo (một lần mỗi khóa; Thầy đã sửa tay thì để yên).
 const DOI_LOAI = [
