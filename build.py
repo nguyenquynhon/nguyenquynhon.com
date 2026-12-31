@@ -10958,6 +10958,7 @@ def skn_trang(e):
     ics = f"/su-kien/{e['slug']}.ics"
     ban_do = f'href="{g(e["ban_do"])}" target="_blank" rel="noopener"'
     tk = ''.join(f'<li><a href="{x["duong"]}"><img src="{x["anh"]}" alt="" loading="lazy"><b>{x["tieu_de"]}</b></a></li>' for x in e['tong_ket'])
+    anh_noi = ''.join(f'<img src="{A}{t}.webp" alt="{m}" width="720" height="840" loading="lazy">' for t, m in e.get('noi_anh', []))
     chia = '''<button type="button" data-sk-chia="zalo">Zalo</button><button type="button" data-sk-chia="facebook">Facebook</button><button type="button" data-sk-chia="chep">Sao chép liên kết</button>'''
     return f"""
 <div class="skn" data-su-kien data-bat-dau="{e['bat_dau']}" data-ket-thuc="{e['ket_thuc']}" data-han="{e['han']}">
@@ -10987,13 +10988,14 @@ def skn_trang(e):
 <section class="skn-muc skn-ltk" id="lich-trinh"><div class="khung skn-rong">
   <p class="skn-tay">{e['lich_trinh_dan']}</p>
   <h2>Lịch trình trải nghiệm</h2>
-  <ol class="skn-lt">{''.join(f'<li><img src="{A}{h["anh"]}.webp" alt="{h["alt"]}" width="720" height="478" loading="lazy"><p class="skn-gio">{h["gio"]}</p><div>{hinh(h["hinh"], 56)}<h3>{g(h["ten"])}</h3><p>{h["mo_ta"]}</p></div></li>' for h in e['hoat_dong'])}</ol>
+  <ol class="skn-lt">{''.join(f'<li><img src="{A}{h["anh"]}.webp" alt="{h["alt"]}" width="900" height="703" loading="lazy"><p class="skn-gio">{h["gio"]}</p><div>{hinh(h["hinh"], 56)}<h3>{g(h["ten"])}</h3><p>{h["mo_ta"]}</p></div></li>' for h in e['hoat_dong'])}</ol>
   <p class="skn-ghi">{e['anh_ghi_chu']}</p>
 </div></section>
 <section class="skn-muc skn-dd" id="dia-diem"><img class="skn-dd__nen" src="assets/img/trang-chu/vuon-mt-1536.webp" srcset="assets/img/trang-chu/vuon-mt-1100.webp 1100w, assets/img/trang-chu/vuon-mt-1536.webp 1536w" sizes="100vw" alt="" width="1536" height="1024" loading="lazy"><div class="khung skn-hep">
   <p class="skn-tay">Hẹn gặp nhau giữa thiên nhiên</p>
   <h2>{e['noi']}</h2>
   <p class="skn-dd__phu">{e['noi_phu']}</p>
+  {f'<figure class="skn-dd__anh">{anh_noi}<figcaption>{e["noi_anh_chu"]}</figcaption></figure>' if anh_noi else ''}
   <div class="skn-dd__the"><img src="{A}qr-{e['slug']}.svg" alt="Mã QR mở Google Maps chỉ đường tới {e['noi']}" width="200" height="200" loading="lazy">
     <div><p>Bấm nút để xem đường đi, hoặc quét mã bằng một điện thoại khác.</p>
     <p class="skn-dd__nut"><a class="nut" {ban_do}>Mở Google Maps</a><a class="nut vien" href="{tel}">Gọi Ban tổ chức</a></p></div></div>

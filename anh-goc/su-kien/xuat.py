@@ -16,10 +16,9 @@ for ten, khung, rong in (('logo-sktt', (255, 20, 1281, 1002), 560), ('logo-sktt-
         im.paste((0, 0, 0, 0), (0, 638, 560, 1024)); im.paste((0, 0, 0, 0), (1000, 622, 1536, 1024))
     im = im.crop(khung)
     im.resize((rong, round(rong * im.height / im.width)), Image.LANCZOS).save(R / f'{ten}.webp', quality=92)
-for ten, nguon, khung in (('yoga', 'cong-dong/fb-yoga-phuc-hoi-2026-05-1.webp', None), ('hoc-vien', 'cong-dong/fb-doi-ban-tay-2026-05-1.webp', None), ('vuon', 'trang-chu/vuon-mt-1536.webp', (816, 130, 1536, 608))):
-    im = Image.open(A / nguon).convert('RGB')
-    if khung: im = im.crop(khung)
-    im.resize((720, round(720 * im.height / im.width)), Image.LANCZOS).crop((0, 0, 720, 478)).save(R / f'{ten}.webp', quality=78)
+im = Image.open(A / 'trang-chu/vuon-mt-1536.webp').convert('RGB').crop((924, 130, 1536, 608))  # tranh tạm cho tiệc trưa
+im.resize((900, 703), Image.LANCZOS).save(R / 'vuon.webp', quality=78)
+# Ảnh thật (vinh danh, yoga, khu An Bình): anh-goc/su-kien/ghep_anh.py
 for f in (G / 'noi-dung/su-kien').glob('*.json'):
     e = json.loads(f.read_text(encoding='utf-8'))
     segno.make(e['ban_do'], error='m').save(str(R / f"qr-{e['slug']}.svg"), scale=8, border=3, dark='#073B28', light='#fff')

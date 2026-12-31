@@ -5891,12 +5891,13 @@ body:has(.skn) .chan2{padding-bottom:84px}}
 .skn-gt .hinh{flex:none;width:72px;height:72px;padding:12px;box-sizing:border-box;border-radius:50%;background:var(--nga)}.skn .skn-gt .skn-tay{text-align:left;font-size:32px;line-height:1.2;color:#FFD983}.skn .skn-gt h3{font-size:18px;line-height:1.35;color:#fff;margin:4px 0 6px}.skn-gt p{font-size:17px}
 .skn-ltk{background:radial-gradient(90% 40% at 50% 0,#1B6440,transparent),var(--rung)}
 .skn-lt{list-style:none;display:grid;gap:18px;margin:0;padding:0}
-.skn-lt li{--n:#B5651D;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:350px;margin:0;overflow:hidden;border-radius:24px;box-shadow:0 0 0 1.5px #D4B36A99}.skn-lt li:nth-child(2){--n:#1F6B3B}.skn-lt li:nth-child(3){--n:#9A2F23}
-.skn-lt li>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.skn-lt li::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 28%,#03180FD9 60%,#03180FF2)}
-.skn-lt li>:is(p,div){position:relative;z-index:1}.skn .skn-gio{align-self:flex-start;margin:0 0 -8px 20px;padding:7px 16px 8px;border-radius:14px;background:var(--n);color:#fff;font:400 24px/1.2 "Yeseva DNT",var(--serif)}
-.skn-lt div{padding:20px;text-shadow:0 1px 6px #000A}.skn-lt .hinh{position:absolute;right:18px;top:-54px;width:56px;height:56px;padding:8px;box-sizing:border-box;border-radius:50%;background:var(--nga)}.skn .skn-lt h3{font-size:25px;color:#FFDF9B}
+.skn-lt li{--n:#B5651D;position:relative;display:flex;flex-direction:column;margin:0;overflow:hidden;border-radius:24px;background:linear-gradient(180deg,var(--n) 55%,color-mix(in srgb,var(--n),#000 28%));box-shadow:0 0 0 1.5px #D4B36A99}.skn-lt li:nth-child(2){--n:#1F6B3B}.skn-lt li:nth-child(3){--n:#9A2F23}
+.skn-lt li>img{display:block;width:100%;height:auto}
+.skn-lt li>:is(p,div){position:relative;z-index:1}.skn .skn-gio{align-self:flex-start;margin:14px 0 -8px 18px;padding:7px 16px 8px;border-radius:14px;box-shadow:0 0 0 2px #EFD28E;background:var(--n);color:#fff;font:400 24px/1.2 "Yeseva DNT",var(--serif)}
+.skn-lt div{padding:20px}.skn-lt .hinh{position:absolute;right:18px;top:-50px;width:56px;height:56px;padding:8px;box-sizing:border-box;border-radius:50%;background:var(--nga)}.skn .skn-lt h3{font-size:25px;color:#FFDF9B}
 .skn-dd{position:relative;overflow:hidden;padding-top:clamp(56px,7vw,96px);text-align:center}.skn-dd__nen{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.skn-dd::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--rung),#04221599 22%,#04221566 60%,var(--rung))}.skn-dd .khung{position:relative;z-index:2}
 .skn .skn-dd h2{margin:0;color:#fff;text-shadow:0 2px 14px #000C}.skn .skn-dd__phu{font-size:20px;font-weight:600;text-shadow:0 1px 8px #000D}
+.skn-dd__anh{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0}.skn-dd__anh img{display:block;width:100%;height:auto;box-sizing:border-box;border:4px solid #F7F4E9;border-radius:20px;box-shadow:0 12px 30px #0007}.skn-dd__anh img:nth-of-type(2){margin-top:22px}.skn-dd__anh figcaption{grid-column:1/-1;font-size:17px;color:#fff;text-shadow:0 1px 8px #000D}
 .skn-dd__the{display:grid;gap:14px;justify-items:center;margin-top:22px;padding:20px 18px 22px;border-radius:24px;background:#F7F4E9F2;color:var(--muc);box-shadow:0 16px 44px #0008}.skn-dd__the>img{width:170px;height:170px;border-radius:12px}
 .skn .skn-dd__nut{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}.skn-dd__the .nut.vien{color:var(--rung);border-color:var(--reu)}
 .skn-nghi{display:grid;place-items:center;min-height:300px;text-align:center}.skn-nghi>*{grid-area:1/1}.skn-nghi i{width:270px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#F2B33D4D,#F2B33D1F 55%,transparent 70%);box-shadow:0 0 0 1px #D4B36A80,0 0 0 22px #D4B36A14,0 0 0 46px #D4B36A0D;animation:skn-nghi 10s ease-in-out infinite}@keyframes skn-nghi{0%,100%{transform:scale(.84);opacity:.6}40%{transform:scale(1.06);opacity:1}}
@@ -5912,7 +5913,7 @@ body:has(.skn) .vet{display:none}
 @media(prefers-reduced-motion:reduce){.skn-nghi i{animation:none}}
 @media(min-width:700px){.skn-ve{display:grid;grid-template-columns:auto 1fr;max-width:640px}.skn .skn-khi{padding:16px 28px}.skn .skn-noi{display:grid;align-content:center;padding:16px 28px;border-top:0;border-left:2px dashed #C9A85A}
 .skn-gt{grid-template-columns:repeat(3,minmax(0,1fr))}.skn-gt li{flex-direction:column;padding:26px 22px;text-align:center}.skn .skn-gt .skn-tay{text-align:center;font-size:38px}.skn-gt .hinh{width:92px;height:92px}
-.skn-lt{grid-template-columns:repeat(3,minmax(0,1fr))}.skn-lt li{min-height:460px}
+.skn-lt{grid-template-columns:repeat(3,minmax(0,1fr))}
 .skn-dd__the{grid-template-columns:auto 1fr;gap:28px;padding:26px 30px;text-align:left}.skn .skn-dd__nut{justify-content:flex-start}
 .skn-nghi{min-height:380px}.skn-nghi i{width:360px}.skn-moi{margin-top:110px;padding:0 60px 134px}.skn-moi>img{width:200px;height:200px;margin-top:-100px}.skn-buoc{padding:24px 28px 10px}}
 /* Thẻ sự kiện ở trang chủ */
