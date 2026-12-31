@@ -793,6 +793,8 @@ def trang(*a, **k):
         html = html[:i] + re.sub(r'(assets/)dau-nyd-(?:nen-)?96\.png', r'\1logo-sktt-dia-192.webp', html[i:j]) + html[j:]
     if a[0] in SKN or a[0] in SKN_CON:  # trang sự kiện: phông tải sau, chữ hiện ngay (đích Lighthouse 90 trong đặc tả 30/12/2026)
         html = re.sub(r'<link rel="stylesheet" (href="(?:https://fonts\.googleapis\.com/css2|/assets/font/noto-serif\.css)[^"]*")>', '<link rel="stylesheet" \\1 media="print" onload="this.media=&quot;all&quot;">', html)
+    if a[0] in SKN or a[0] in SKN_CON:  # Thầy 31/12/2026: trang sự kiện không dùng chữ "miễn phí", kể cả ở chân trang
+        html = re.sub(r'(<a [^>]*>[^<]*?) miễn phí', r'\1', html)
     html = html.replace('<!--SKN-->', doi_link(skn_the_trang_chu(), a[0]) if '<!--SKN-->' in html else '')
     if a[0] == 'index.html':  # trang chủ có phần kết nối riêng (vuon__cuoi); tên web nằm trong trang, nhạc và liên hệ vào menu
         html = re.sub(r'<a class="thuonghieu".*?</a>', '', html, flags=re.S)
@@ -9708,7 +9710,7 @@ QRT_MUC = [
         'Nếu bạn chọn "Nhớ thông tin cho lần sau", web tạo tài khoản bằng số điện thoại và lưu tên cùng tình trạng sức khỏe vào tài khoản đó để tự điền sẵn khi bạn đặt lịch lần sau. Bạn xóa được ngay ở trang Đặt lịch bằng nút "Xóa thông tin đã nhớ". Muốn xóa cả đơn đã gửi, bạn nhắn tôi.',
         'Khách khác chỉ thấy mỗi ngày còn mấy chỗ, không thấy ai đã đặt. Địa chỉ IP được dùng để giới hạn số lần gửi, chống gửi rác.',
         'Trang <a href="hv-dang-ky.html">Đăng ký học</a> lưu họ tên, số điện thoại, chương trình bạn chọn, lời nhắn và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ lại. Bạn nhắn tôi thì đơn được xóa.',
-        'Trang <a href="su-kien-le-tot-nghiep-2027.html">sự kiện</a> lưu họ tên, số điện thoại, đơn vị và địa chỉ (nếu có), bạn là học viên hay khách mời, hoạt động bạn tham gia, số người, điều cần hỗ trợ, lời góp ý hoặc ghi chú (nếu có) và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ, sắp chỗ. Bạn nhắn tôi thì đơn được xóa.',
+        'Trang <a href="su-kien-le-tot-nghiep-2027.html">sự kiện</a> lưu họ tên, số điện thoại, đơn vị, tỉnh thành và địa chỉ (nếu có), bạn là học viên hay khách mời, hoạt động bạn tham gia, bạn có chung tay bữa tiệc hay không, số người, điều cần hỗ trợ, lời góp ý hoặc ghi chú (nếu có) và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ, sắp chỗ. Ảnh bạn chọn cho thư mời chỉ được ghép trên máy của bạn, không gửi lên web; tên, đơn vị và tỉnh trên thư mời được nhớ trên máy của bạn để mở lại. Bạn nhắn tôi thì đơn được xóa.',
         'Tin nhắn qua Zalo và email đi theo chính sách của Zalo và Google. Tôi chỉ dùng những gì bạn gửi để trả lời, sắp lịch và chăm sóc, không dùng vào việc khác.']),
     (f'Khi bạn dùng trang {LT_TEN_TRANG}', [
         f'Khi bạn bấm giải mã ở trang {LT_TEN_TRANG}, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ của web để tính, rồi trả kết quả ngay. Khi bạn chưa bấm lưu, máy chủ không lưu những thông tin này. Địa chỉ IP được dùng tạm để giới hạn số lần tra liên tiếp. Những điều bạn đánh dấu ở phần câu hỏi ở lại trên máy của bạn, không gửi đi đâu.',
@@ -10962,6 +10964,9 @@ def skn_ics(e):
     return '\r\n'.join(map(gap, dong)) + '\r\n'
 
 
+SKN_TINH = ['Quảng Ngãi', 'Đà Nẵng'] + sorted([t for t in ['Hà Nội', 'Huế', 'Hải Phòng', 'Đà Nẵng', 'TP. Hồ Chí Minh', 'Cần Thơ', 'An Giang', 'Bắc Ninh', 'Cà Mau', 'Cao Bằng', 'Đắk Lắk', 'Điện Biên', 'Đồng Nai', 'Đồng Tháp', 'Gia Lai', 'Hà Tĩnh', 'Hưng Yên', 'Khánh Hòa', 'Lai Châu', 'Lâm Đồng', 'Lạng Sơn', 'Lào Cai', 'Nghệ An', 'Ninh Bình', 'Phú Thọ', 'Quảng Ngãi', 'Quảng Ninh', 'Quảng Trị', 'Sơn La', 'Tây Ninh', 'Thái Nguyên', 'Thanh Hóa', 'Tuyên Quang', 'Vĩnh Long'] if t not in ('Quảng Ngãi', 'Đà Nẵng')], key=lambda t: t.replace('Đ', 'Dz')) + ['Nước ngoài']  # 34 tỉnh thành từ 07/2025
+
+
 def _skn_chung(e):
     """Phần dùng chung: địa chỉ các trang, bản đồ, dữ liệu giờ cho su-kien.js."""
     return ('assets/img/su-kien/', 'tel:' + e['dien_thoai'].replace('.', ''), f"/su-kien/{e['slug']}/",
@@ -11053,20 +11058,22 @@ def skn_con(e, muc):
   <p class="skn-dd__phu">{e['ngay_chu']}<br>{e['gio_chu']}</p>{SKN_VACH}
   {f'<section class="skn-cb" id="chuan-bi" data-khi="truoc trong"><h2>Chuẩn bị cho ngày lễ</h2><ul>{"".join(f"<li>{hinh(a, 64)}<div><b>{b}</b><p>{c}</p></div></li>" for a, b, c in e["chuan_bi"])}</ul><p class="skn-cb__nhac">{e["chuan_bi_nhac"]}</p></section>' if e.get('chuan_bi') else ''}
   <div data-khi="truoc">
-  <p class="skn-loi">Quý anh chị báo trước một tiếng, để Ban tổ chức chuẩn bị thiệp mời và đón tiếp cho chu đáo.</p>
-  <p class="skn-han">Hạn xác nhận: <b>hết {e['han_chu']}</b><span>{e['dong_gop']}</span></p>
-  <form class="form skn-don" data-sk-don data-cam-on="{e['loi_cam_on']}">
+  <p class="skn-loi">Quý anh chị báo trước một tiếng, để Ban tổ chức đón tiếp cho chu đáo.{' Gửi đơn xong, thư mời có tên quý anh chị sẽ hiện ngay để lưu về máy.' if e.get('thu_moi') else ''}</p>
+  <p class="skn-han">Hạn xác nhận: <b>hết {e['han_chu']}</b></p>
+  <form class="form skn-don" data-sk-don data-cam-on="{e['loi_cam_on']}"{f' data-thu-moi="/assets/img/su-kien/{e["thu_moi"]}"' if e.get('thu_moi') else ''}>
     <input type="hidden" name="le" value="{e['ma']}">
     <div class="skn-buoc"><p class="skn-buoc__ten"><b>1</b>Cho Ban tổ chức biết quý anh chị</p>
     <label>Họ và tên<input name="ho_ten" required maxlength="80" autocomplete="name"></label>
     <label>Số điện thoại / Zalo<input name="dien_thoai" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="Ví dụ 0912 345 678"></label>
-    <fieldset class="skn-doi"><legend>Quý anh chị là</legend>{''.join(f'<label class="skn-chon"><input type="radio" name="vai_tro" value="{x}" required><span>{x}</span></label>' for x in e['doi_tuong'])}</fieldset></div>
+    <fieldset class="skn-doi"><legend>Quý anh chị là</legend>{''.join(f'<label class="skn-chon"><input type="radio" name="vai_tro" value="{x}" required><span>{x}</span></label>' for x in e['doi_tuong'])}</fieldset>
+    <label>Đơn vị hoặc lớp học <small>(không bắt buộc)</small><input name="don_vi" maxlength="60" autocomplete="organization"></label>
+    <label>Tỉnh, thành phố <small>(không bắt buộc)</small><select name="tinh"><option value="">Chọn tỉnh, thành phố</option>{''.join(f'<option>{t}</option>' for t in SKN_TINH)}</select></label>
+    {'<label>Ảnh của quý anh chị <small>(không bắt buộc, ghép ngay trên máy này vào thư mời)</small><input name="anh" type="file" accept="image/jpeg,image/png,image/webp"></label>' if e.get('thu_moi') else ''}</div>
     <div class="skn-buoc"><p class="skn-buoc__ten"><b>2</b>Ngày hôm ấy</p>
     <label>Số người tham dự, gồm cả quý anh chị<select name="so_nguoi">{''.join(f'<option value="{i}">{i} người</option>' for i in range(1, 12))}</select></label>
-    <fieldset><legend>Hoạt động dự kiến tham gia</legend>{''.join(f'<label class="skn-chon"><input type="checkbox" name="phan" value="{h["ma"]}" checked><span>{h["ngan"]}<small>{h["gio"]}</small></span></label>' for h in e['hoat_dong'])}</fieldset></div>
+    <fieldset class="skn-phan"><legend>{e['hoi_phan']}</legend>{''.join(f'<div class="skn-phan__o"><label class="skn-chon"><input type="checkbox" name="phan" value="{h["ma"]}"><span>{h["ngan"]}<small>{h["gio"]}</small>{f"<small>{h['nho']}</small>" if h.get("nho") else ""}</span></label>' + (f'<div class="skn-gop"><p>{h["nho_chon"]}</p><label class="skn-dy"><input type="checkbox" name="chung_tay"><span>{h["chung_tay"]} <small>(không bắt buộc)</small></span></label></div>' if h.get("nho_chon") else '') + '</div>' for h in e['hoat_dong'])}</fieldset></div>
     <div class="skn-buoc"><p class="skn-buoc__ten"><b>3</b>Lời nhắn thêm, nếu có</p>
-    <label>Đơn vị hoặc lớp học<input name="don_vi" maxlength="120" autocomplete="organization"></label>
-    <label>Địa chỉ <small>(để gửi thiệp mời)</small><input name="dia_chi" maxlength="160" autocomplete="street-address"></label>
+    <label>Địa chỉ<input name="dia_chi" maxlength="160" autocomplete="street-address"></label>
     <label>Cần Ban tổ chức hỗ trợ gì<textarea name="ho_tro" rows="2" maxlength="300" placeholder="Ví dụ: chuẩn bị giúp thảm yoga, đi cùng trẻ nhỏ"></textarea></label>
     <label>Lời góp ý cho Ban tổ chức<textarea name="gop_y" rows="2" maxlength="500"></textarea></label></div>
     <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
@@ -11090,7 +11097,7 @@ def skn_con(e, muc):
   {than}
 </article>{cuoi}</div>
 </div>
-<script src="assets/su-kien.js" defer></script>
+{'<script src="assets/thu-moi.js" defer></script>' if muc == 'dang-ky' and e.get('thu_moi') else ''}<script src="assets/su-kien.js" defer></script>
 """
 
 

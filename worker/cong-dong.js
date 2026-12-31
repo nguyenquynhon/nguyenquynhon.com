@@ -236,7 +236,7 @@ export class CongDong {
       dia_chi TEXT, vai_tro TEXT, don_vi TEXT DEFAULT '', phan TEXT, di_cung INTEGER DEFAULT 0, ghi_chu TEXT, luc TEXT)`);
     if (!this.sql.exec("SELECT 1 FROM pragma_table_info('dk_le') WHERE name='trang_thai'").toArray().length)
       this.sql.exec("ALTER TABLE dk_le ADD COLUMN trang_thai TEXT DEFAULT 'Chờ xác nhận'");
-    for (const c of ['ho_tro', 'gop_y'])  // Thầy 31/12/2026: điều cần Ban tổ chức hỗ trợ, lời góp ý; đơn cũ giữ nguyên, hai cột để trống
+    for (const c of ['ho_tro', 'gop_y', 'tinh', 'da_moi', 'chung_tay'])  // Thầy 31/12/2026: điều cần Ban tổ chức hỗ trợ, lời góp ý, tỉnh thành, đã gửi thư mời ('1'), chung tay bữa tiệc ('1'); đơn cũ giữ nguyên, cột mới để trống
       if (!this.sql.exec("SELECT 1 FROM pragma_table_info('dk_le') WHERE name=?", c).toArray().length)
         this.sql.exec(`ALTER TABLE dk_le ADD COLUMN ${c} TEXT DEFAULT ''`);
     this.sql.exec('CREATE TABLE IF NOT EXISTS phien (token TEXT PRIMARY KEY, tk TEXT, het_han INTEGER, dau TEXT)');
@@ -412,8 +412,8 @@ export class CongDong {
         if (this.sql.exec('SELECT 1 FROM dk_le WHERE le=? AND dien_thoai=?', d.le, dt).toArray().length)
           return loi('Số điện thoại này đã xác nhận trước đó. Muốn đổi thông tin, xin nhắn Ban tổ chức.', 409);
         const so = Math.min(Math.max(parseInt(d.so_nguoi, 10) || 1, 1), 11);  // gồm cả người đăng ký; bảng lưu số người đi cùng
-        const id = this.sql.exec('INSERT INTO dk_le (le, ho_ten, dien_thoai, dia_chi, vai_tro, don_vi, phan, di_cung, ghi_chu, luc, ho_tro, gop_y) VALUES (?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id',
-          d.le, ho_ten, dt, chu(d.dia_chi, 160), d.vai_tro, chu(d.don_vi, 120), phan.join(','), so - 1, chu(d.ghi_chu, 300), new Date().toISOString(), chu(d.ho_tro, 300), chu(d.gop_y, 500)).toArray()[0].id;
+        const id = this.sql.exec('INSERT INTO dk_le (le, ho_ten, dien_thoai, dia_chi, vai_tro, don_vi, phan, di_cung, ghi_chu, luc, ho_tro, gop_y, tinh, chung_tay) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id',
+          d.le, ho_ten, dt, chu(d.dia_chi, 160), d.vai_tro, chu(d.don_vi, 120), phan.join(','), so - 1, chu(d.ghi_chu, 300), new Date().toISOString(), chu(d.ho_tro, 300), chu(d.gop_y, 500), chu(d.tinh, 40), d.chung_tay === true && phan.includes('tiec') ? '1' : '').toArray()[0].id;
         return json({ ok: true, ma: maDon({ le: d.le, id }) });
       }
 
@@ -507,6 +507,10 @@ export class CongDong {
       }
       if (duong[1] === 'le' && duong[2] && m === 'PUT') {
         const d = await req.json().catch(() => ({}));
+        if (typeof d.da_moi === 'boolean') {
+          this.sql.exec('UPDATE dk_le SET da_moi=? WHERE id=?', d.da_moi ? '1' : '', parseInt(duong[2], 10));
+          return json({ ok: true });
+        }
         if (!DK_TRANG_THAI.includes(d.trang_thai)) return loi('Trạng thái không đúng.');
         this.sql.exec('UPDATE dk_le SET trang_thai=? WHERE id=?', d.trang_thai, parseInt(duong[2], 10));
         return json({ ok: true });

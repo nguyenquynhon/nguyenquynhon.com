@@ -13,8 +13,8 @@ export const SU_KIEN = {
   ],
   "hoat_dong": {
    "yoga": "Yoga và Thiền",
-   "le": "Lễ vinh danh",
-   "tiec": "Tiệc chay và giao lưu"
+   "le": "Lễ vinh danh và trao chứng nhận",
+   "tiec": "Tiệc chay đầu năm và giao lưu"
   }
  }
 };
