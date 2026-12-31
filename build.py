@@ -10887,40 +10887,50 @@ CDT = [
      'Đợi ít nhất một giờ sau bữa ăn, xoa nhẹ. Đang mang thai, mới mổ, viêm ruột, đau bụng chưa rõ nguyên nhân: không xoa.',
      'Tỳ Vị là gốc của hậu thiên, nơi sinh ra khí huyết. Người xưa để nam đặt tay trái ở dưới, nữ đặt tay phải ở dưới. Bạn thuận tay nào cũng được.',
      'Đây là chiều đi của ruột già. Vài nghiên cứu nhỏ cho thấy xoa bụng có thể giúp người táo bón dễ chịu hơn.')]
-CDT_NHO = ['Trước ra sau', '8 vòng, rồi úp tay', '36 lần, thật nhẹ', '3 ngụm nhỏ', '36 lần', '10–20 vòng', 'Mỗi hướng 5–10', '30 lượt, 8 vòng', '5 phút']
+CDT_NHO = ['Trước ra sau', 'Úp tay ấm', '36 lần', '3 ngụm nhỏ', '36 lần', '10–20 vòng', '5–10 lần', '30 lượt', '5 phút']
+
+
+def cdt_anh(i, chu=True):
+    """Hình cắt từ tranh Thầy Nhơn gửi 31/12/2026 (anh-goc/chin-dong-tac). Số 5: tranh vẽ day gáy, khác cách làm trong bài (úp tay lên tai) nên dùng hình vẽ."""
+    if i == 5:
+        return f'<img class="cdt__ve" src="assets/img/hinh/{CDT[4][0]}.svg" alt="{CDT[4][1] if chu else ""}" width="300" height="340">'
+    return f'<img src="assets/img/chin-dong-tac/{i}.webp" alt="{CDT[i - 1][1] if chu else ""}" width="300" height="340">'
 
 
 def cdt_bai():
     n = len(CDT)
-    the = ''.join(f'<button type="button" role="tab" id="lop-{i}-nut" aria-controls="lop-{i}" aria-selected="{"false" if i else "true"}"{" tabindex=-1" if i else ""} aria-label="{f"Động tác {i + 1}: {x[1]}" if i < n else "Khép lại buổi tập"}">'
-                  f'{hinh(x[0], 44).replace(" loading=" + chr(34) + "lazy" + chr(34), "")}<b>{i + 1 if i < n else "Nghỉ"}</b></button>' for i, x in enumerate(CDT + [('ngu', '')]))
+    the = ''.join(f'<button type="button" role="tab" id="lop-{i}-nut" aria-controls="lop-{i}" aria-selected="{"false" if i else "true"}"{" tabindex=-1" if i else ""}>'
+                  f'<span class="cdt__anh">{cdt_anh(i + 1, False)}<i>{i + 1}</i></span><b>{x[1]}</b><small>{m}</small></button>' for i, (x, m) in enumerate(zip(CDT, CDT_NHO)))
+    the += f'<button type="button" role="tab" id="lop-{n}-nut" aria-controls="lop-{n}" aria-selected="false" tabindex="-1" class="cdt__nghi"><img src="assets/img/chin-dong-tac/ngu.webp" alt="" width="136" height="110"><b>Khép lại buổi tập</b><small>Nằm yên, nhận ra vài hơi thở</small></button>'
+    ve = '<a class="cdt__ve-luoi" href="#bai-tap">Xem lại cả chín hình</a>'
     o = ''
     for i, (h, ten, phu, tu_the, lau, buoc, luu, xua, nay) in enumerate(CDT):
         toi = f'Tiếp: {CDT[i + 1][1]}' if i < n - 1 else 'Khép lại buổi tập'
         o += f"""<article class="lop__o cdt__o" role="tabpanel" id="lop-{i}" aria-labelledby="lop-{i}-nut">
-  <div class="cdt__dau"><span class="cdt__hinh">{hinh(h, 160)}</span><div><p class="cdt__nhan">{i + 1}/{n} · {tu_the} · {lau}</p><h3>{ten}</h3><p>{phu}</p></div></div>
+  <div class="cdt__dau"><span class="cdt__hinh">{cdt_anh(i + 1)}</span><div><p class="cdt__nhan">{i + 1}/{n} · {tu_the} · {lau}</p><h3>{ten}</h3><p>{phu}</p></div></div>
   <ol class="cdt__buoc">{''.join(f'<li>{b}</li>' for b in buoc)}</ol>
   <p class="cdt__luu"><b>Lưu ý:</b> {luu}</p>
   {mo_them('Vì sao có động tác này?', f'<p><b>Theo Đông y:</b> {xua}</p><p><b>Hiểu theo ngày nay:</b> {nay}</p>')}
-  <p class="lop__toi"><button type="button" class="nut" data-lop-toi>{toi}</button></p></article>"""
+  <p class="lop__toi"><button type="button" class="nut" data-lop-toi>{toi}</button>{ve}</p></article>"""
     o += f"""<article class="lop__o cdt__o" role="tabpanel" id="lop-{n}" aria-labelledby="lop-{n}-nut">
-  <div class="cdt__dau"><span class="cdt__hinh">{hinh('ngu', 160)}</span><div><p class="cdt__nhan">Khép lại</p><h3>Nằm yên, nhận ra vài hơi thở</h3><p>Chỉ quan sát, không điều chỉnh.</p></div></div>
+  <div class="cdt__dau"><span class="cdt__hinh"><img src="assets/img/chin-dong-tac/ngu.webp" alt="Người nằm ngủ yên bên cửa sổ" width="300" height="243"></span><div><p class="cdt__nhan">Khép lại</p><h3>Nằm yên, nhận ra vài hơi thở</h3><p>Chỉ quan sát, không điều chỉnh.</p></div></div>
   <dl class="cdt__ba"><div class="bx__d bx__d--than"><dt>Thân</dt><dd>Chỗ nào vừa ấm lên, nhẹ đi?</dd></div><div class="bx__d bx__d--tam"><dt>Tâm</dt><dd>Lòng đang yên, hay còn vội?</dd></div><div class="bx__d bx__d--tri"><dt>Trí</dt><dd>Động tác nào hợp với mình nhất?</dd></div></dl>
-  <p>Không cần trả lời cho đúng. Nhận ra là đủ. Chúc bạn ngủ ngon.</p></article>"""
+  <p>Không cần trả lời cho đúng. Nhận ra là đủ. Chúc bạn ngủ ngon.</p><p class="lop__toi">{ve}</p></article>"""
     return f'<div class="lop cdt" data-lop><div class="lop__the" role="tablist" aria-label="Chọn động tác">{the}</div><div class="lop__khung">{o}</div></div>'
 
 
 CDT_MO_TA = 'Chín động tác dưỡng sinh 15–20 phút trước khi ngủ, có hình từng bước: chải tóc, dưỡng mắt, xoa mặt, xoay cổ, xoa bụng. Tự làm tại nhà, kèm lưu ý an toàn.'
 chin_dong_tac = f"""
 <div class="ntc bx-trang ht-tru cdt-trang">
-<section class="ntc-tr khung"><span class="ntc-tr__anh cd-tr__hinh">{hinh('xoa-mat', 160)}</span><div>
-  <p class="ntc-tr__loai">Tự dưỡng sinh tại nhà</p>
-  <h1>Chín động tác trước khi ngủ</h1>
-  <p class="ntc-tr__en">15 đến 20 phút, từ đầu xuống bụng</p>
-  <p class="ntc-tr__cau">Chỉ cần đôi bàn tay và một chiếc lược. Làm chậm, nhẹ, vừa sức mình.</p></div>
+<section class="cdt-bia" aria-labelledby="cdt-ten">
+  <picture><source media="(max-width:899px)" srcset="assets/img/chin-dong-tac/bia-dt.webp" width="835" height="832"><img src="assets/img/chin-dong-tac/bia.webp" alt="Buổi tối yên tĩnh: người ngủ ngon bên đèn lồng tre, chén trà ấm và trăng sáng" width="1619" height="624" fetchpriority="high"></picture>
+  <div class="cdt-bia__chu"><p class="cdt-bia__nhan">Tự dưỡng sinh tại nhà</p>
+    <h1 id="cdt-ten"><span class="cdt-bia__9" aria-hidden="true">9</span><span class="an-chu">Chín </span><span class="cdt-bia__ten">động tác <em>trước khi ngủ</em></span></h1>
+    <ul><li>{hinh('dong-ho', 26)}15–20 phút</li><li>{hinh('nha', 26)}Làm tại nhà</li><li>{hinh('ban-tay', 26)}Dễ thực hành</li></ul>
+    <p>Chỉ cần đôi bàn tay và một chiếc lược. Làm chậm, nhẹ, vừa sức mình.</p></div>
 </section>
 <section class="ntc-muc ntc-muc--sang ht-tru__lop" id="bai-tap" aria-labelledby="cdt-lam"><div class="khung">
-  <h2 id="cdt-lam">Làm theo từng động tác</h2>
+  <h2 id="cdt-lam">Chạm vào hình để tập</h2>
   {cdt_bai()}
 </div></section>
 <section class="ntc-muc" aria-labelledby="cdt-moi"><div class="khung">
@@ -10929,12 +10939,7 @@ chin_dong_tac = f"""
   <ol class="cdt-tuan"><li><b>Tuần 1</b><span>Xoa mặt, dưỡng mắt, xoa bụng.</span></li><li><b>Tuần 2</b><span>Thêm chải tóc, gõ răng, nuốt ngọc dịch, đánh trống trời.</span></li><li><b>Tuần 3</b><span>Thêm xoay cổ, đưa thắt lưng. Đủ chín động tác.</span></li></ol>
   <p class="bx-ket">Tối nào mệt, chỉ làm một động tác cũng được.</p>
 </div></section>
-<section class="ntc-muc ntc-muc--sang" aria-labelledby="cdt-nho"><div class="khung">
-  <h2 id="cdt-nho">Nhớ nhanh chín động tác</h2>
-  <p class="bx-ket">Chụp màn hình phần này, để cạnh giường.</p>
-  {luoi_hinh([(x[0], f'{i}. {x[1]}', m) for i, (x, m) in enumerate(zip(CDT, CDT_NHO), 1)], 'ntc-lh ntc-lh--3 cdt-nho', 60)}
-</div></section>
-<section class="ntc-muc" aria-labelledby="cdt-at"><div class="khung">
+<section class="ntc-muc ntc-muc--sang" aria-labelledby="cdt-at"><div class="khung">
   <h2 id="cdt-at">Tập sao cho an toàn</h2>
   {luoi_hinh([('ngat', 'Đau, chóng mặt: dừng', ''), ('thai', 'Mang thai, mới mổ: hỏi trước', ''), ('thuoc', 'Đang uống thuốc: vẫn uống đều', '')], 'ntc-lh ntc-lh--3', 60)}
   <p class="cd-luu">Đang có bệnh cần điều trị, hãy gặp bác sĩ trước, rồi chọn động tác được phép làm. Dưỡng sinh đi cùng điều trị, không thay cho điều trị.</p>
@@ -11283,7 +11288,7 @@ CN_MO_TA = {**{k: e['seo_mo_ta'] for k, e in SKN.items()}, **{k: e['mo_ta_trang'
             GM_TEN: 'Đức là chân thành, Nghiêm là cẩn trọng, Trí là hiểu biết: ba chữ 德嚴智 Nguyễn Quý Nhơn giữ khi học và làm nghề chăm sóc sức khỏe.',
             CC_TEN: 'Từ một kỹ sư đau bệnh nhiều năm đến Y sĩ Y học cổ truyền: bảy chặng đường của Nguyễn Quý Nhơn (Thầy Nhơn), người chăm sóc sức khỏe tự nhiên.'}
 # Ảnh hiện khi chia sẻ link lên Facebook, Zalo: anh-goc/og/tao.js vẽ ra site/assets/img/og/<tên>.jpg (1200×630)
-_og = {**{k: e['og'] for k, e in SKN.items()}, **{k: e['og'] for k, (e, m) in SKN_CON.items()}, LT_TEN: 'giai-ma', CDT_TEN: 'chin-dong-tac', 'st-hoi-tho.html': 'hoi-tho', 'suc-khoe-tu-than.html': 'suc-khoe-tu-than', 'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
+_og = {**{k: e['og'] for k, e in SKN.items()}, **{k: e['og'] for k, (e, m) in SKN_CON.items()}, LT_TEN: 'giai-ma', CDT_TEN: 'chin-dong-tac-bia', 'st-hoi-tho.html': 'hoi-tho', 'suc-khoe-tu-than.html': 'suc-khoe-tu-than', 'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
        XB_TEN: 'hoc-xoa-bop', YT_TEN: 'hoc-yoga', 'dat-lich.html': 'dat-lich', 'hv-dang-ky.html': 'cong-viec',
        **{pe_khoa(b): b['slug'] for b in PE_HIEN if b['id'] in PE_NGAN}}
 ANH_OG.pop(CC_TEN, None)
@@ -11323,7 +11328,7 @@ def cn_schema(ten):
             '@type': 'Product', 'name': n, 'image': f'{WEB}/assets/img/{a}', 'description': SP_NGAN[k], 'url': f'{url}#{k}', 'offers': {**gia(_so_tien(c[3])), 'url': f'{url}#{k}'}}} for i, (n, a, c, k) in enumerate(sp, 1)]}
     elif ten == CDT_TEN:
         ld = {'@type': 'HowTo', 'name': 'Chín động tác dưỡng sinh trước khi ngủ', 'description': CN_MO_TA[ten], 'totalTime': 'PT20M', 'inLanguage': 'vi', 'image': f'{WEB}/assets/img/{ANH_OG[ten]}',
-              'step': [{'@type': 'HowToStep', 'position': i, 'name': x[1], 'text': ' '.join(x[5]), 'image': f'{WEB}/assets/img/hinh/{x[0]}.svg'} for i, x in enumerate(CDT, 1)]}
+              'step': [{'@type': 'HowToStep', 'position': i, 'name': x[1], 'text': ' '.join(x[5]), 'image': f'{WEB}/assets/img/' + (f'hinh/{x[0]}.svg' if i == 5 else f'chin-dong-tac/{i}.webp')} for i, x in enumerate(CDT, 1)]}
     else:
         for b in PE_HIEN:
             if b['id'] in PE_NGAN and pe_khoa(b) == ten:
