@@ -10080,6 +10080,7 @@ def _vn_ic(d):
 _VN_GOI = _vn_ic('<path d="M11 8h7l4 10-5 3a21 21 0 0 0 10 10l3-5 10 4v7a4 4 0 0 1-4 4A32 32 0 0 1 7 12a4 4 0 0 1 4-4"/>')
 _VN_SEN = ('<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M2 25c6-1 10 2 12 6 2 5 5 8 9 10C12 44 3 37 2 25zM46 25c-6-1-10 2-12 6-2 5-5 8-9 10 11 3 20-4 21-16z"/>'
            '<path d="M12 13c5 3 8 8 9 14l2 14C12 38 7 27 12 13zM36 13c-5 3-8 8-9 14l-2 14c11-3 16-14 11-28z"/><path d="M24 5c6 7 9 13 9 20 0 6-4 12-9 16-5-4-9-10-9-16 0-7 3-13 9-20z" stroke="#EBC66F" stroke-width="2"/></svg>')
+_VN_MU = '<svg class="hinh" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4 1 9l11 5 9-4.100V16h1.600V9z"/><path d="M5.500 12.600V16c0 1.500 3 3 6.500 3s6.500-1.500 6.500-3v-3.400L12 15.600z"/></svg>'
 _VN_LA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3C10 3 4 8 4 15c0 1.200.2 2.300.6 3.300C7 13 11 10 16 8c-5 3-9 7-11.500 13l1.800.8c.6-1.300 1.200-2.400 1.900-3.500C16 20 21 13 21 3z"/></svg>'
 # (hình, dòng 1, dòng 2, trang mở ra, biểu tượng, ô cổng x y rộng cao, ô nhãn x y rộng cao) — tọa độ trên tranh máy tính
 VN_CUA = [
@@ -10092,11 +10093,17 @@ VN_CUA = [
 ]
 
 
+# Ba cổng có người: ảnh khung rộng phủ cả ô (anh-goc/trang-chu/cong_nguoi.py)
+VN_XA = {'dao-tao': ('dao-tao', 'Thầy Nhơn ngồi giảng bài trước lớp học'), 'phung-su': ('nhat-ky', 'Thầy Nhơn cùng mọi người ngồi thiền ở An Bình, Quảng Ngãi'),
+         'tu-cham-soc': ('tu-cham-soc', 'Người tập nghiêng mình trên thảm ngoài hiên nhà gỗ')}
+
+
 def _vn_cua(ten, d1, d2, h, ic, o, n):
     vt = f'--x:{o[0]};--y:{o[1]};--w:{o[2]};--h:{o[3]};--nx:{n[0] - o[0]};--ny:{n[1] - o[1]};--nw:{n[2]};--nh:{n[3]}'
-    anh = (f'<img src="assets/img/trang-chu/cong-{ten}-420.webp" alt="" width="420" height="180" loading="lazy" decoding="async">' if ten != 'dao-tao' else
-           '<img class="vuon__bang" src="assets/img/trang-chu/cong-dao-tao-bang-300.webp" srcset="assets/img/trang-chu/cong-dao-tao-bang-300.webp 300w, assets/img/trang-chu/cong-dao-tao-bang-640.webp 640w" '
-           'sizes="(min-width:1000px) 24vh, (min-width:600px) 266px, 147px" alt="Thầy Nhơn đang viết bảng trong giờ dạy" width="640" height="554" loading="lazy" decoding="async">')
+    xa = VN_XA.get(ten)
+    anh = (f'<img src="assets/img/trang-chu/cong-{ten}-420.webp" alt="" width="420" height="180" loading="lazy" decoding="async">' if not xa else
+           f'<img class="vuon__xa" src="assets/img/trang-chu/cong-{xa[0]}-xa-300.webp" srcset="assets/img/trang-chu/cong-{xa[0]}-xa-300.webp 300w, assets/img/trang-chu/cong-{xa[0]}-xa-640.webp 640w" '
+           f'sizes="(min-width:1000px) 24vh, (min-width:600px) 266px, 147px" alt="{xa[1]}" width="640" height="554" loading="lazy" decoding="async">')
     return (f'<li style="{vt}"><a href="{h}">{anh}'
             f'<span class="vuon__nhan">{_vn_ic(ic)}<b>{d1} <br>{d2}</b></span></a></li>')
 
@@ -11193,7 +11200,7 @@ def skn_the_trang_chu():
     nay = __import__('datetime').datetime.now(__import__('datetime').timezone.utc)
     for k, e in SKN.items():
         if __import__('datetime').datetime.fromisoformat(e['ket_thuc']) > nay:
-            return f'<a class="vuon__sk" href="{k}" data-het="{e["ket_thuc"]}">{hinh("tot-nghiep", 48)}<span><b>{e["ten"]}</b> <small>{e["ngay_chu"]}</small></span><i aria-hidden="true">›</i></a>'
+            return f'<a class="vuon__sk" href="{k}" data-het="{e["ket_thuc"]}">{_VN_MU}<span><b>{e["ten"]}</b> <small>{e["ngay_chu"]}</small></span><i aria-hidden="true">›</i></a>'
     return ''
 
 
