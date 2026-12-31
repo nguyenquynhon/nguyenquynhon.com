@@ -5996,3 +5996,7 @@ body:has(.skn1){overflow-x:hidden}body:has(.skn) .vet{display:none}
 .skn.skn *{font-variant-numeric:lining-nums}.skn.skn .skb__dem b{font-variant-numeric:lining-nums tabular-nums}
 .skb .skn-tt{box-sizing:border-box;max-width:min(88vw,560px)}
 .qt__tk th[scope=row]{min-width:150px}
+/* Bài Cộng đồng · bộ ảnh lớn có chú thích */
+.cd-bo{display:grid;gap:24px;margin:24px 0}.cd-bo figure{margin:0!important}.cd-bo a{display:block}.cd-bo img{display:block;width:100%;height:auto;margin:0!important;border-radius:12px}
+.cd-bo figcaption{margin:8px 0 0!important;padding:0!important;font:500 16px/1.45 var(--sans);color:var(--chu);text-align:center}
+@media(min-width:760px){.cd-bo{grid-template-columns:1fr 1fr;align-items:start}.cd-bo figure:first-child:nth-last-child(odd){grid-column:1/-1}.cd-bo figure:nth-child(2) img,.cd-bo figure:nth-child(3) img{aspect-ratio:1;object-fit:cover;object-position:50% 70%}.cd-bo figure:nth-child(n+4) img{aspect-ratio:4/3;object-fit:cover}}
