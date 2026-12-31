@@ -11001,11 +11001,22 @@ def skn_ics(e):
 SKN_TINH = ['Quảng Ngãi', 'Đà Nẵng'] + sorted([t for t in ['Hà Nội', 'Huế', 'Hải Phòng', 'Đà Nẵng', 'TP. Hồ Chí Minh', 'Cần Thơ', 'An Giang', 'Bắc Ninh', 'Cà Mau', 'Cao Bằng', 'Đắk Lắk', 'Điện Biên', 'Đồng Nai', 'Đồng Tháp', 'Gia Lai', 'Hà Tĩnh', 'Hưng Yên', 'Khánh Hòa', 'Lai Châu', 'Lâm Đồng', 'Lạng Sơn', 'Lào Cai', 'Nghệ An', 'Ninh Bình', 'Phú Thọ', 'Quảng Ngãi', 'Quảng Ninh', 'Quảng Trị', 'Sơn La', 'Tây Ninh', 'Thái Nguyên', 'Thanh Hóa', 'Tuyên Quang', 'Vĩnh Long'] if t not in ('Quảng Ngãi', 'Đà Nẵng')], key=lambda t: t.replace('Đ', 'Dz')) + ['Nước ngoài']  # 34 tỉnh thành từ 07/2025
 
 
+def _skn_lich(e):
+    """Giờ và tên từng phần cho su-kien.js tính tiến trình: "07:30|09:00|Yoga và Thiền;…" (cùng ngày với giờ bắt đầu)."""
+    return ';'.join('|'.join(h['gio'].split(' – ') + [h['ngan']]) for h in e['hoat_dong'])
+
+
+# Tiến trình trong buổi lễ (Thầy 31/12/2026): phần trăm cả buổi, phần đang diễn ra, phần tiếp theo; su-kien.js điền theo giờ Việt Nam.
+SKN_TIEN = ('<div class="skn-tien" data-khi="trong" hidden><p class="skn-tien__dau"><span>Buổi lễ đang diễn ra</span><b data-tt-so>0%</b></p>'
+            '<div class="skn-tien__vach" role="progressbar" aria-label="Tiến trình buổi lễ" aria-valuemin="0" aria-valuemax="100" data-tt-vach><i></i></div>'
+            '<p class="skn-tien__nay" data-tt-nay></p><p class="skn-tien__ke" data-tt-ke></p></div>')
+
+
 def _skn_chung(e):
     """Phần dùng chung: địa chỉ các trang, bản đồ, dữ liệu giờ cho su-kien.js."""
     return ('assets/img/su-kien/', 'tel:' + e['dien_thoai'].replace('.', ''), f"/su-kien/{e['slug']}/",
             f'href="{e["ban_do"].replace("&", "&amp;")}" target="_blank" rel="noopener"',
-            f'data-su-kien="/su-kien/{e["slug"]}/" data-chia="/{e["chia_se"]}/" data-ten="{e["ten"]} {e["ngay_ngan"]}" data-bat-dau="{e["bat_dau"]}" data-ket-thuc="{e["ket_thuc"]}" data-han="{e["han"]}"')
+            f'data-su-kien="/su-kien/{e["slug"]}/" data-chia="/{e["chia_se"]}/" data-ten="{e["ten"]} {e["ngay_ngan"]}" data-bat-dau="{e["bat_dau"]}" data-ket-thuc="{e["ket_thuc"]}" data-han="{e["han"]}" data-ma="{e["ma"]}" data-lich="{_skn_lich(e)}"')
 
 
 def skn_hoa(ds, lop='', uu_tien=False):
@@ -11044,8 +11055,8 @@ def skn_trang(e):
     <p class="skb__luc"><span>{net(lich + '<path d="M7.500 14h1.500M11.200 14h1.500M15 14h1.500M7.500 17.300h1.500M11.200 17.300h1.500"/>')}<b>{thu},<br>{ngay}</b></span><span>{net('<circle cx="12" cy="12" r="9.300"/><path d="M12 6.500V12l3.800 2.200"/>')}<b>{e['gio_chu']}</b></span></p>
     <a class="skb__noi" {ban_do} aria-label="{e['noi']}, {e['noi_phu']}. Mở Google Maps chỉ đường">{net(ghim)}<span><b>{e['noi']}</b>{e['noi_phu']}</span></a>
   </div>
-  <p class="skn-tt" data-khi="trong" hidden>Sự kiện đang diễn ra</p>
-  <p class="skn-tt" data-khi="sau" hidden>Sự kiện đã kết thúc. Cảm ơn quý anh chị đã đồng hành.</p>
+  {SKN_TIEN}
+  <p class="skn-tt" data-khi="sau" hidden>Buổi lễ đã kết thúc. Mời quý anh chị xem lại nội dung bên dưới.</p>
   <a class="nut skb__nut" href="{G}dang-ky/" data-khi="truoc" data-sk-cta>Xác nhận tham dự</a>{lai}
   <p class="skb__dem" data-khi="truoc" role="timer" aria-label="Thời gian còn lại đến giờ khai mạc">Còn {' '.join(f'<b data-sk-so="{k}">–</b> {t}' for k, t in (('ngay', 'ngày'), ('gio', 'giờ'), ('phut', 'phút'), ('giay', 'giây')))}</p>
   <ul class="skb__muc">{o}</ul>
@@ -11082,9 +11093,10 @@ def skn_con(e, muc):
     elif muc == 'lich-trinh':
         than = f"""<p class="skn-tay">{e['lich_trinh_dan']}</p>
   <h1>Lịch trình buổi lễ</h1>{SKN_VACH}
+  {SKN_TIEN}<p class="skn-tt" data-khi="sau" hidden>Buổi lễ đã kết thúc</p>
   <div class="skn-lt"><div class="skn-lt__chon" role="radiogroup" aria-label="Chọn giờ để xem">{''.join(f'<label><input type="radio" name="skn-gio" value="{i}"{" checked" if i == 1 else ""}><b>{h["gio"].split(" – ")[0]}</b><span>{h.get("the", h["ngan"])}</span></label>' for i, h in enumerate(e['hoat_dong'], 1))}</div>
-  <ol>{''.join(f'<li>{skn_hoa(h["anh"], "skn-hoa--la" if not i else "", uu_tien=i == 0)}<div class="skn-lt__chu"><p class="skn-gio"><b>{h["gio"].split(" – ")[0]}</b> đến {h["gio"].split(" – ")[1]}</p><h2>{h["ten"].replace("&", "&amp;")}</h2><p>{h["mo_ta"]}</p></div></li>' for i, h in enumerate(e['hoat_dong']))}</ol></div>
-  <p class="skn-ghi">{e['anh_ghi_chu']}</p>{f'<p class="skn-ghi"><a href="{G}dang-ky/#chuan-bi">Trang phục và đồ cần mang ›</a></p>' if e.get('chuan_bi') else ''}"""
+  <ol>{''.join(f'<li data-tt-phan>{skn_hoa(h["anh"], "skn-hoa--la" if not i else "", uu_tien=i == 0)}<div class="skn-lt__chu"><p class="skn-tt-nhan" data-tt-nhan hidden></p><p class="skn-gio"><b>{h["gio"].split(" – ")[0]}</b> đến {h["gio"].split(" – ")[1]}</p><h2>{h["ten"].replace("&", "&amp;")}</h2><p>{h["mo_ta"]}</p></div></li>' for i, h in enumerate(e['hoat_dong']))}</ol></div>
+  <p class="skn-ghi">{e['anh_ghi_chu']}</p>{f'<p class="skn-ghi" data-khi="truoc trong"><a href="{G}dang-ky/#chuan-bi">Trang phục và đồ cần mang ›</a></p>' if e.get('chuan_bi') else ''}"""
     elif muc == 'dia-diem':
         a = e.get('noi_anh', [])
         than = f"""<p class="skn-tay">Hẹn gặp nhau giữa thiên nhiên</p>
@@ -11108,12 +11120,12 @@ def skn_con(e, muc):
     else:
         than = f"""<img class="skn-dau" src="{A}logo-sktt-hinh.webp" alt="" width="320" height="279">
   <p class="skn-tay">Rất mong được đón quý anh chị</p>
-  <h1>Xác nhận tham dự</h1>
+  <h1 data-sk-tieu>Xác nhận tham dự</h1>
   <p class="skn-dd__phu">{e['ngay_chu']}<br>{e['gio_chu']}</p>{SKN_VACH}
   {f'<section class="skn-cb" id="chuan-bi" data-khi="truoc trong"><h2>Chuẩn bị cho ngày lễ</h2><ul>{"".join(f"<li>{hinh(a, 64)}<div><b>{b}</b><p>{c}</p></div></li>" for a, b, c in e["chuan_bi"])}</ul><p class="skn-cb__nhac">{e["chuan_bi_nhac"]}</p></section>' if e.get('chuan_bi') else ''}
   <div data-khi="truoc">
-  <p class="skn-loi">Quý anh chị báo trước một tiếng, để Ban tổ chức đón tiếp cho chu đáo.{' Gửi đơn xong, thư mời có tên quý anh chị sẽ hiện ngay để lưu về máy.' if e.get('thu_moi') else ''}</p>
-  <p class="skn-han">Hạn chót đăng ký: <b>{e['han_chu']}</b></p>
+  <p class="skn-loi" data-sk-con-han>Quý anh chị báo trước một tiếng, để Ban tổ chức đón tiếp cho chu đáo.{' Gửi đơn xong, thư mời có tên quý anh chị sẽ hiện ngay để lưu về máy.' if e.get('thu_moi') else ''}</p>
+  <p class="skn-han" data-sk-con-han>Hạn chót đăng ký: <b>{e['han_chu']}</b></p>
   <form class="form skn-don" data-sk-don data-cam-on="{e['loi_cam_on']}"{f' data-thu-moi="/assets/img/su-kien/{e["thu_moi"]}"' if e.get('thu_moi') else ''}>
     <input type="hidden" name="le" value="{e['ma']}">
     <div class="skn-buoc"><p class="skn-buoc__ten"><b>1</b>Cho Ban tổ chức biết quý anh chị</p>
@@ -11135,11 +11147,12 @@ def skn_con(e, muc):
     <button class="nut" type="submit">Xác nhận tham dự</button>
     <p class="skn-bao" role="status" aria-live="polite"></p>
   </form>
-  <div class="skn-xong" data-sk-het hidden><p><b>Đã hết hạn đăng ký trên web.</b></p><p>Quý anh chị muốn tham dự, xin gọi <a href="{tel}">{e['dien_thoai']}</a> hoặc <a href="{ZALO}" target="_blank" rel="noopener">nhắn Zalo</a> cho Ban tổ chức.</p></div>
+  <div class="skn-xong" data-sk-het hidden><p><b>Đã hết hạn đăng ký</b></p><p>Hạn chót là {e['han_chu']}. Mời quý anh chị xem <a href="{G}lich-trinh/">lịch trình buổi lễ</a>. Cần hỏi thêm, xin gọi <a href="{tel}">{e['dien_thoai']}</a>.</p></div>
   </div>
-  <p class="skn-xong" data-khi="trong" hidden>Sự kiện đang diễn ra. Mời quý anh chị đến trực tiếp hoặc gọi <a href="{tel}">{e['dien_thoai']}</a>.</p>
-  <p class="skn-xong" data-khi="sau" hidden>Sự kiện đã kết thúc, đơn xác nhận đã đóng.</p>
-  <div class="skn-chia">{SKN_VACH}<b id="skn-chia">Lưu lại, mời người thân</b><div class="skn-chia__hang" role="group" aria-labelledby="skn-chia">{skn_bieu_tuong(e)}</div><p data-sk-chia-bao role="status" aria-live="polite"></p></div>"""
+  {SKN_TIEN}
+  <p class="skn-xong" data-khi="trong" hidden>Đơn đăng ký đã đóng. Mời quý anh chị xem <a href="{G}lich-trinh/">lịch trình buổi lễ</a>. Cần hỏi đường, xin gọi <a href="{tel}">{e['dien_thoai']}</a>.</p>
+  <p class="skn-xong" data-khi="sau" hidden>Buổi lễ đã kết thúc, đơn đăng ký đã đóng. Mời quý anh chị xem lại <a href="{G}">thiệp mời và nội dung buổi lễ</a>.</p>
+  <div class="skn-chia">{SKN_VACH}<b id="skn-chia"><span data-khi="truoc">Lưu lại, mời người thân</span><span data-khi="trong sau" hidden>Chia sẻ trang này</span></b><div class="skn-chia__hang" role="group" aria-labelledby="skn-chia">{skn_bieu_tuong(e)}</div><p data-sk-chia-bao role="status" aria-live="polite"></p></div>"""
     thu_tu = ['y-nghia', 'lich-trinh', 'dia-diem', 'loi-moi']
     ke = thu_tu[(thu_tu.index(muc) + 1) % 4] if muc in thu_tu else ''
     cuoi = '' if muc == 'dang-ky' else f"""<nav class="skn-tiep" aria-label="Xem tiếp"><a class="nut" href="{G}dang-ky/" data-khi="truoc" data-sk-cta>Xác nhận tham dự</a>{f'<a class="nut vien" href="{G}{ke}/">Xem {SKN_MUC[ke][0].lower()} ›</a>' if ke else ''}</nav>"""
