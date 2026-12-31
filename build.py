@@ -11122,9 +11122,9 @@ def skn_con(e, muc):
   <p class="skn-tay">Rất mong được đón quý anh chị</p>
   <h1 data-sk-tieu>Xác nhận tham dự</h1>
   <p class="skn-dd__phu">{e['ngay_chu']}<br>{e['gio_chu']}</p>{SKN_VACH}
-  {f'<section class="skn-cb" id="chuan-bi" data-khi="truoc trong"><h2>Chuẩn bị cho ngày lễ</h2><ul>{"".join(f"<li>{hinh(a, 64)}<div><b>{b}</b><p>{c}</p></div></li>" for a, b, c in e["chuan_bi"])}</ul><p class="skn-cb__nhac">{e["chuan_bi_nhac"]}</p></section>' if e.get('chuan_bi') else ''}
+  {f'<section class="skn-cb" id="chuan-bi" data-khi="truoc trong"><h2>Chuẩn bị cho ngày lễ</h2><ul>{"".join(f"<li>{hinh(a, 64)}<div><b>{b}</b><p>{c}</p></div></li>" for a, b, c in e["chuan_bi"])}</ul><p class="skn-cb__nhac" data-sk-con-han>{e["chuan_bi_nhac"]}</p></section>' if e.get('chuan_bi') else ''}
   <div data-khi="truoc">
-  <p class="skn-loi" data-sk-con-han>Quý anh chị báo trước một tiếng, để Ban tổ chức đón tiếp cho chu đáo.{' Gửi đơn xong, thư mời có tên quý anh chị sẽ hiện ngay để lưu về máy.' if e.get('thu_moi') else ''}</p>
+  <p class="skn-loi" data-sk-con-han>Quý anh chị báo trước, để Ban tổ chức đón tiếp cho chu đáo.{' Gửi đơn xong, thư mời có tên quý anh chị sẽ hiện ngay để lưu về máy.' if e.get('thu_moi') else ''}</p>
   <p class="skn-han" data-sk-con-han>Hạn chót đăng ký: <b>{e['han_chu']}</b></p>
   <form class="form skn-don" data-sk-don data-cam-on="{e['loi_cam_on']}"{f' data-thu-moi="/assets/img/su-kien/{e["thu_moi"]}"' if e.get('thu_moi') else ''}>
     <input type="hidden" name="le" value="{e['ma']}">
