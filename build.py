@@ -11004,7 +11004,7 @@ def _skn_chung(e):
     """Phần dùng chung: địa chỉ các trang, bản đồ, dữ liệu giờ cho su-kien.js."""
     return ('assets/img/su-kien/', 'tel:' + e['dien_thoai'].replace('.', ''), f"/su-kien/{e['slug']}/",
             f'href="{e["ban_do"].replace("&", "&amp;")}" target="_blank" rel="noopener"',
-            f'data-su-kien="/su-kien/{e["slug"]}/" data-ten="{e["ten"]} {e["ngay_ngan"]}" data-bat-dau="{e["bat_dau"]}" data-ket-thuc="{e["ket_thuc"]}" data-han="{e["han"]}"')
+            f'data-su-kien="/su-kien/{e["slug"]}/" data-chia="/{e["chia_se"]}/" data-ten="{e["ten"]} {e["ngay_ngan"]}" data-bat-dau="{e["bat_dau"]}" data-ket-thuc="{e["ket_thuc"]}" data-han="{e["han"]}"')
 
 
 def skn_hoa(ds, lop='', uu_tien=False):
@@ -11121,7 +11121,7 @@ def skn_con(e, muc):
     <fieldset class="skn-doi"><legend>Quý anh chị là</legend>{''.join(f'<label class="skn-chon"><input type="radio" name="vai_tro" value="{x}" required><span>{x}</span></label>' for x in e['doi_tuong'])}</fieldset>
     <label>Đơn vị hoặc lớp học <small>(không bắt buộc)</small><input name="don_vi" maxlength="60" autocomplete="organization"></label>
     <label>Tỉnh, thành phố <small>(không bắt buộc)</small><select name="tinh"><option value="">Chọn tỉnh, thành phố</option>{''.join(f'<option>{t}</option>' for t in SKN_TINH)}</select></label>
-    {'<label>Ảnh của quý anh chị <small>(không bắt buộc, ghép ngay trên máy này vào thư mời)</small><input name="anh" type="file" accept="image/jpeg,image/png,image/webp"></label>' if e.get('thu_moi') else ''}</div>
+    {'<label>Ảnh của quý anh chị <small>(không bắt buộc, ghép ngay trên máy này vào thư mời)</small><span class="skn-tep"><input name="anh" type="file" accept="image/jpeg,image/png,image/webp"><b>Chọn ảnh</b><span data-sk-tep>Chưa chọn ảnh</span></span></label>' if e.get('thu_moi') else ''}</div>
     <div class="skn-buoc"><p class="skn-buoc__ten"><b>2</b>Ngày hôm ấy</p>
     <label>Số người tham dự, gồm cả quý anh chị<select name="so_nguoi">{''.join(f'<option value="{i}">{i} người</option>' for i in range(1, 12))}</select></label>
     <fieldset class="skn-phan"><legend>{e['hoi_phan']}</legend>{''.join(f'<div class="skn-phan__o"><label class="skn-chon"><input type="checkbox" name="phan" value="{h["ma"]}"><span>{h["ngan"]}<small>{h["gio"]}</small>{f"<small>{h['nho']}</small>" if h.get("nho") else ""}</span></label>' + (f'<div class="skn-gop" data-sk-moi="{h["duoc_moi"]}" hidden><p>{h["loi_duoc_moi"]}</p></div>' if h.get("duoc_moi") else '') + (f'<div class="skn-gop" data-sk-gop hidden><p>{h["nho_chon"]}</p><label class="skn-dy"><input type="checkbox" name="chung_tay"><span>{h["chung_tay"]} <small>(không bắt buộc)</small></span></label></div>' if h.get("nho_chon") else '') + '</div>' for h in e['hoat_dong'])}</fieldset></div>
@@ -11134,9 +11134,9 @@ def skn_con(e, muc):
     <button class="nut" type="submit">Xác nhận tham dự</button>
     <p class="skn-bao" role="status" aria-live="polite"></p>
   </form>
-  <div class="skn-xong" data-sk-het hidden><p><b>Đã hết hạn xác nhận trên web.</b></p><p>Quý vị muốn tham dự, xin gọi <a href="{tel}">{e['dien_thoai']}</a> hoặc <a href="{ZALO}" target="_blank" rel="noopener">nhắn Zalo</a> cho Ban tổ chức.</p></div>
+  <div class="skn-xong" data-sk-het hidden><p><b>Đã hết hạn xác nhận trên web.</b></p><p>Quý anh chị muốn tham dự, xin gọi <a href="{tel}">{e['dien_thoai']}</a> hoặc <a href="{ZALO}" target="_blank" rel="noopener">nhắn Zalo</a> cho Ban tổ chức.</p></div>
   </div>
-  <p class="skn-xong" data-khi="trong" hidden>Sự kiện đang diễn ra. Mời quý vị đến trực tiếp hoặc gọi <a href="{tel}">{e['dien_thoai']}</a>.</p>
+  <p class="skn-xong" data-khi="trong" hidden>Sự kiện đang diễn ra. Mời quý anh chị đến trực tiếp hoặc gọi <a href="{tel}">{e['dien_thoai']}</a>.</p>
   <p class="skn-xong" data-khi="sau" hidden>Sự kiện đã kết thúc, đơn xác nhận đã đóng.</p>
   <div class="skn-chia">{SKN_VACH}<b id="skn-chia">Lưu lại, mời người thân</b><div class="skn-chia__hang" role="group" aria-labelledby="skn-chia">{skn_bieu_tuong(e)}</div><p data-sk-chia-bao role="status" aria-live="polite"></p></div>"""
     thu_tu = ['y-nghia', 'lich-trinh', 'dia-diem', 'loi-moi']
@@ -11472,6 +11472,11 @@ if __name__ == '__main__':
     (SITE / 'tim-kiem' / 'chi-muc.json').write_text(json.dumps(chi_muc_tim_kiem(), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     for e in SKN_DS:
         (SITE / 'su-kien' / f"{e['slug']}.ics").write_bytes(skn_ics(e).encode())
+        # Địa chỉ ngắn để gửi đi ("chia_se"): cùng trang bìa, thẻ chia sẻ trỏ về chính nó. Zalo nhớ ảnh theo địa chỉ, nên đổi bìa thì đổi "og"; ảnh cũ còn bám thì đổi luôn "chia_se".
+        _b = (SITE / 'su-kien' / e['slug'] / 'index.html').read_text(encoding='utf-8')
+        _c, _m = f"{WEB}/su-kien/{e['slug']}/", f"{WEB}/{e['chia_se']}/"
+        _b = _b.replace(f'<link rel="canonical" href="{_c}">', f'<meta name="robots" content="noindex, follow">\n<link rel="canonical" href="{_m}">').replace(f'<meta property="og:url" content="{_c}">', f'<meta property="og:url" content="{_m}">')
+        (SITE / e['chia_se']).mkdir(exist_ok=True); (SITE / e['chia_se'] / 'index.html').write_text(_b, encoding='utf-8')
     # Chuyển hướng địa chỉ cũ (.html) sang địa chỉ mới, giữ link đã chia sẻ không bị hỏng
     dong = ['# Sinh tự động bởi build.py. Địa chỉ cũ → địa chỉ mới (301).']
     for cu, moi in list(DUONG.items()) + list(CHUYEN_THEM.items()):
