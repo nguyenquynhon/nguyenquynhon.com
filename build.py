@@ -10109,7 +10109,7 @@ def _vn_cua(ten, d1, d2, h, ic, o, n):
 TIN_NOI = [
     *[(f"Sắp diễn ra · Chủ nhật {e['ngay_ngan']}", 'Lễ tốt nghiệp Kỹ thuật viên', 'Giao lưu cộng đồng đầu năm tại Khu du lịch sinh thái An Bình, Quảng Ngãi.', 'le-tot-nghiep-2027', 'Trân trọng kính mời: Lễ tốt nghiệp Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền, giao lưu cộng đồng đầu năm 2027', 'Xem thư mời', f"su-kien-{e['slug']}.html", e['ket_thuc'])
       for e in [json.loads((pathlib.Path(__file__).parent / 'noi-dung/su-kien/le-tot-nghiep-2027.json').read_text(encoding='utf-8'))]],
-    ('Tự chăm sóc tại nhà', '9 động tác dưỡng sinh buổi sáng', 'Tự dưỡng sinh bằng đôi bàn tay, 15 đến 20 phút mỗi sáng.', 'chin-dong-tac-sang', 'Các động tác dưỡng sinh buổi sáng: chải tóc, dưỡng mắt, gõ răng, nuốt ngọc dịch, xoa mặt, vận động cổ, thắt lưng, xoa bụng', 'Xem chín động tác', CDT_TEN, ''),
+    ('Tự chăm sóc tại nhà', '9 động tác dưỡng sinh buổi sáng', 'Tự dưỡng sinh bằng đôi bàn tay, 15 đến 20 phút mỗi sáng.', 'chin-dong-tac-don-nang', '9 động tác dưỡng sinh buổi sáng: người ngồi dang tay đón nắng sớm', 'Xem chín động tác', CDT_TEN, ''),
     ('Đà Nẵng · 26/12/2026', 'Lễ tốt nghiệp Yoga trị liệu K01', 'Huấn luyện viên Yoga trị liệu 100 giờ.', 'tot-nghiep-k01', 'Trao chứng nhận tại Lễ tốt nghiệp Yoga trị liệu K01, Đà Nẵng', 'Xem bài viết', '/cong-dong/bai?id=24', ''),
 ]
 
