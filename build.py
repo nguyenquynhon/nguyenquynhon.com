@@ -11119,7 +11119,7 @@ def skn_con(e, muc):
     <label>Họ và tên<input name="ho_ten" required maxlength="80" autocomplete="name"></label>
     <label>Số điện thoại / Zalo<input name="dien_thoai" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="Ví dụ 0912 345 678"></label>
     <fieldset class="skn-doi"><legend>Quý anh chị là</legend>{''.join(f'<label class="skn-chon"><input type="radio" name="vai_tro" value="{x}" required><span>{x}</span></label>' for x in e['doi_tuong'])}</fieldset>
-    <label>Đơn vị hoặc lớp học <small>(không bắt buộc)</small><input name="don_vi" maxlength="60" autocomplete="organization"></label>
+    <label>Tên doanh nghiệp&nbsp;/ câu&nbsp;lạc&nbsp;bộ, hoặc khóa học số <small>(nếu có)</small><input name="don_vi" maxlength="60" autocomplete="organization" placeholder="CLB Yoga, hoặc Khóa 2"></label>
     <label>Tỉnh, thành phố <small>(không bắt buộc)</small><select name="tinh"><option value="">Chọn tỉnh, thành phố</option>{''.join(f'<option>{t}</option>' for t in SKN_TINH)}</select></label>
     {'<label>Ảnh của quý anh chị <small>(không bắt buộc, ghép ngay trên máy này vào thư mời)</small><span class="skn-tep"><input name="anh" type="file" accept="image/jpeg,image/png,image/webp"><b>Chọn ảnh</b><span data-sk-tep>Chưa chọn ảnh</span></span></label>' if e.get('thu_moi') else ''}</div>
     <div class="skn-buoc"><p class="skn-buoc__ten"><b>2</b>Ngày hôm ấy</p>

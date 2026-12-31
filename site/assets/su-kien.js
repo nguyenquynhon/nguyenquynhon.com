@@ -54,6 +54,7 @@
     e.preventDefault();
     const du = Object.fromEntries(new FormData(don)), tep = don.elements.anh && don.elements.anh.files[0];
     delete du.anh;  // ảnh cá nhân ở lại trên máy khách
+    if (/^\s*\d{1,3}\s*$/.test(du.don_vi)) du.don_vi = 'Khóa ' + du.don_vi.trim();  // chỉ gõ số thì hiểu là khóa học số mấy
     const thu = { ten: du.ho_ten, don_vi: du.don_vi, tinh: du.tinh };
     du.dong_y = don.elements.dong_y.checked;
     du.chung_tay = !!(don.elements.chung_tay && don.elements.chung_tay.checked);
