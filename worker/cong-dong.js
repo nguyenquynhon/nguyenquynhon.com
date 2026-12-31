@@ -216,7 +216,7 @@ function layCookie(req, ten) {
 
 // Đơn dự sự kiện (30/12/2026), trang /su-kien/<slug>/. Thông tin sự kiện: noi-dung/su-kien/*.json → su-kien-du-lieu.js.
 const DK_TRANG_THAI = ['Chờ xác nhận', 'Đã xác nhận', 'Không tham dự'];
-const maDon = (x) => `${SU_KIEN[x.le]?.tien_to || 'SK'}-${String(x.id).padStart(3, '0')}`;
+const maDon = (x) => `${SU_KIEN[x.le]?.tien_to || 'SK'}-${String(x.so_thu || x.id).padStart(3, '0')}`;
 
 export class CongDong {
   constructor(ctx, env) {
@@ -239,6 +239,11 @@ export class CongDong {
     for (const c of ['ho_tro', 'gop_y', 'tinh', 'da_moi', 'chung_tay'])  // Thầy 31/12/2026: điều cần Ban tổ chức hỗ trợ, lời góp ý, tỉnh thành, đã gửi thư mời ('1'), chung tay bữa tiệc ('1'); đơn cũ giữ nguyên, cột mới để trống
       if (!this.sql.exec("SELECT 1 FROM pragma_table_info('dk_le') WHERE name=?", c).toArray().length)
         this.sql.exec(`ALTER TABLE dk_le ADD COLUMN ${c} TEXT DEFAULT ''`);
+    // Số thứ tự thư mời, riêng từng sự kiện (Thầy 31/12/2026). Đơn có trước giữ đúng số trong mã đã cấp.
+    if (!this.sql.exec("SELECT 1 FROM pragma_table_info('dk_le') WHERE name='so_thu'").toArray().length) {
+      this.sql.exec('ALTER TABLE dk_le ADD COLUMN so_thu INTEGER');
+      this.sql.exec('UPDATE dk_le SET so_thu=id');
+    }
     this.sql.exec('CREATE TABLE IF NOT EXISTS phien (token TEXT PRIMARY KEY, tk TEXT, het_han INTEGER, dau TEXT)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS gioi_han (khoa TEXT PRIMARY KEY, so INTEGER, tu INTEGER)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS cai_dat (k TEXT PRIMARY KEY, v TEXT)');
@@ -409,12 +414,12 @@ export class CongDong {
         if (!phan.length) return loi('Xin chọn ít nhất một hoạt động.');
         if (d.dong_y !== true) return loi('Xin đánh dấu ô đồng ý.');
         if (this.vuotGioiHan('dkl:' + ip, 20, 3600)) return loi('Đã gửi nhiều lần quá, xin đợi một giờ.', 429);
-        if (this.sql.exec('SELECT 1 FROM dk_le WHERE le=? AND dien_thoai=?', d.le, dt).toArray().length)
-          return loi('Số điện thoại này đã xác nhận trước đó. Muốn đổi thông tin, xin nhắn Ban tổ chức.', 409);
+        const daCo = this.sql.exec('SELECT so_thu FROM dk_le WHERE le=? AND dien_thoai=?', d.le, dt).toArray()[0];
+        if (daCo) return json({ loi: 'Số điện thoại này đã xác nhận trước đó. Muốn đổi thông tin, xin nhắn Ban tổ chức.', so: daCo.so_thu }, 409);
         const so = Math.min(Math.max(parseInt(d.so_nguoi, 10) || 1, 1), 11);  // gồm cả người đăng ký; bảng lưu số người đi cùng
-        const id = this.sql.exec('INSERT INTO dk_le (le, ho_ten, dien_thoai, dia_chi, vai_tro, don_vi, phan, di_cung, ghi_chu, luc, ho_tro, gop_y, tinh, chung_tay) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id',
-          d.le, ho_ten, dt, chu(d.dia_chi, 160), d.vai_tro, chu(d.don_vi, 120), phan.join(','), so - 1, chu(d.ghi_chu, 300), new Date().toISOString(), chu(d.ho_tro, 300), chu(d.gop_y, 500), chu(d.tinh, 40), d.chung_tay === true && phan.includes('tiec') ? '1' : '').toArray()[0].id;
-        return json({ ok: true, ma: maDon({ le: d.le, id }) });
+        const so_thu = this.sql.exec('INSERT INTO dk_le (le, ho_ten, dien_thoai, dia_chi, vai_tro, don_vi, phan, di_cung, ghi_chu, luc, ho_tro, gop_y, tinh, chung_tay, so_thu) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,(SELECT COALESCE(MAX(so_thu),0)+1 FROM dk_le WHERE le=?)) RETURNING so_thu',
+          d.le, ho_ten, dt, chu(d.dia_chi, 160), d.vai_tro, chu(d.don_vi, 120), phan.join(','), so - 1, chu(d.ghi_chu, 300), new Date().toISOString(), chu(d.ho_tro, 300), chu(d.gop_y, 500), chu(d.tinh, 40), d.chung_tay === true && phan.includes('tiec') ? '1' : '', d.le).toArray()[0].so_thu;
+        return json({ ok: true, ma: maDon({ le: d.le, so_thu }), so: so_thu });
       }
 
       // ---------- Quản trị ----------

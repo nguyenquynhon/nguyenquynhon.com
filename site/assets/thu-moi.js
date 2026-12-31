@@ -8,7 +8,7 @@
   async function ve(goc, d, tep) {
     const [nen, sen, mo] = await Promise.all(['nen', 'sen', 'mo'].map((t) => tai(`${goc}-${t}.webp`)));
     const ten = d.ten.normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleUpperCase('vi'), dv = (d.don_vi || '').normalize('NFC').trim().replace(/\s+/g, ' '), tinh = tinhChu(d.tinh);
-    await Promise.all([document.fonts.load(`700 40px ${PHONG}`, ten + 'ÂÊÔƯ'), document.fonts.load(`600 28px ${PHONG}`, dv + tinh + 'aâ')]).catch(() => {});
+    await Promise.all([document.fonts.load(`700 40px ${PHONG}`, ten + 'ÂÊÔƯSố 0123456789'), document.fonts.load(`600 28px ${PHONG}`, dv + tinh + 'aâ')]).catch(() => {});
     const c = document.createElement('canvas'); c.width = nen.naturalWidth; c.height = nen.naturalHeight;
     const v = c.getContext('2d'); v.drawImage(nen, 0, 0); v.scale(K, K);
     if (tep) {
@@ -25,6 +25,11 @@
     v.textAlign = 'center'; v.textBaseline = 'alphabetic';
     const vua = (chu, dam, to, rong) => { let s = to; do { v.font = `${dam} ${s}px ${PHONG}`; } while (v.measureText(chu).width > rong && --s > 10); return s; };
     const haiDong = (chu) => { const u = chu.split(' '); let k = 1, it = 1e9; for (let i = 1; i < u.length; i++) { const l = Math.max(u.slice(0, i).join(' ').length, u.slice(i).join(' ').length); if (l < it) { it = l; k = i; } } return [u.slice(0, k).join(' '), u.slice(k).join(' ')]; };
+    if (d.so) {  // số thứ tự do máy chủ cấp
+      const chu = 'Số ' + String(d.so).padStart(3, '0'); vua(chu, 700, 23, 100);
+      v.fillStyle = '#FFF9E6'; v.strokeStyle = '#C9922E'; v.lineWidth = 2; v.beginPath(); v.rect(386, 84, 100, 36); v.fill(); v.stroke(); v.lineWidth = 1; v.strokeRect(390, 88, 92, 28);
+      v.fillStyle = '#B80F0F'; v.fillText(chu, 436, 110);
+    }
     // Tên: một dòng nếu còn đủ lớn, dài quá thì hai dòng cân nhau
     v.fillStyle = '#B80F0F';
     const co = vua(ten, 700, 50, 400), tu = ten.split(' ');

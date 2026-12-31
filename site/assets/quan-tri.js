@@ -102,21 +102,31 @@
         const nguoi = l => l.reduce((s, x) => s + 1 + x.di_cung, 0), co = (x, p) => x.phan.split(',').includes(p);
         const phan = x => Object.entries(sk.hoat_dong).filter(([p]) => co(x, p)).map(([, t]) => t).join(', ');
         const nhom = [...new Set([...sk.doi_tuong, ...tat.map(x => x.vai_tro)])];
+        // Bảng thống kê (Thầy 31/12/2026): số thư đã phát, số người dự, từng phần. Đơn "Không tham dự" không tính vào số người.
+        const gon = v => (v || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('vi') || '(chưa ghi)';
+        const donVi = [...new Set(tat.map(x => gon(x.don_vi)))].sort((a, b) => tat.filter(x => gon(x.don_vi) === b).length - tat.filter(x => gon(x.don_vi) === a).length);
+        const bang = (ten, muc, lay) => {
+          const dong = (t, l) => { const c = l.filter(x => x.trang_thai !== 'Không tham dự'); return [t, l.length, nguoi(c), ...Object.keys(sk.hoat_dong).map(p => nguoi(c.filter(x => co(x, p))))]; };
+          const tenDung = k => (tat.find(x => lay(x) === k && gon(x.don_vi) === k) || {}).don_vi || k;
+          return h('div', { class: 'qt__tk' }, h('table', {}, h('thead', {}, h('tr', {}, [ten, 'Thư mời', 'Số người', ...Object.values(sk.hoat_dong)].map(t => h('th', { scope: 'col' }, t)))),
+            h('tbody', {}, [...muc.map(k => dong(tenDung(k), tat.filter(x => lay(x) === k))), dong('Tổng cộng', tat)].map(r => h('tr', {}, r.map((v, i) => h(i ? 'td' : 'th', i ? {} : { scope: 'row' }, String(v))))))));
+        };
         const ds = tat.filter(x => !locLe || x.vai_tro === locLe || x.trang_thai === locLe);
         const taiVe = () => {
           const o1 = v => { v = String(v ?? ''); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };  // không để ô bảng tính thành công thức
-          const dong = [['Mã', 'Thời gian', 'Sự kiện', 'Họ tên', 'Điện thoại', 'Đơn vị', 'Tỉnh', 'Địa chỉ', 'Đối tượng', 'Số người', 'Hoạt động', 'Chung tay bữa tiệc', 'Cần hỗ trợ', 'Góp ý', 'Ghi chú', 'Trạng thái', 'Đã gửi thư mời'],
-            ...[...ds].reverse().map(x => [x.ma, new Date(x.luc).toLocaleString('vi-VN'), sk.ten, x.ho_ten, x.dien_thoai.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3'), x.don_vi, x.tinh, x.dia_chi, x.vai_tro, 1 + x.di_cung, phan(x), x.chung_tay ? 'Có' : '', x.ho_tro, x.gop_y, x.ghi_chu, x.trang_thai, x.da_moi ? 'Rồi' : ''])];
+          const dong = [['Số thư', 'Mã', 'Thời gian', 'Sự kiện', 'Họ tên', 'Điện thoại', 'Đơn vị', 'Tỉnh', 'Địa chỉ', 'Đối tượng', 'Số người', 'Hoạt động', 'Chung tay bữa tiệc', 'Cần hỗ trợ', 'Góp ý', 'Ghi chú', 'Trạng thái', 'Đã gửi thư mời'],
+            ...[...ds].reverse().map(x => [x.so_thu, x.ma, new Date(x.luc).toLocaleString('vi-VN'), sk.ten, x.ho_ten, x.dien_thoai.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3'), x.don_vi, x.tinh, x.dia_chi, x.vai_tro, 1 + x.di_cung, phan(x), x.chung_tay ? 'Có' : '', x.ho_tro, x.gop_y, x.ghi_chu, x.trang_thai, x.da_moi ? 'Rồi' : ''])];
           const a = h('a', { href: URL.createObjectURL(new Blob(['\ufeff' + dong.map(d => d.map(o1).join(',')).join('\r\n')], { type: 'text/csv' })), download: `${k}.csv` });
           a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
         };
-        return [h('h2', {}, `${sk.ten}: ${tat.length} đơn, dự kiến ${nguoi(du)} người`),
+        return [h('h2', {}, `${sk.ten}: đã phát ${tat.length} thư mời, dự kiến ${nguoi(du)} người`),
           h('p', {}, Object.entries(sk.hoat_dong).map(([p, t]) => `${t}: ${nguoi(du.filter(x => co(x, p)))} người`).join(' · ')),
           sk.hoat_dong.tiec ? h('p', {}, h('b', {}, `Dự tiệc: ${nguoi(du.filter(x => co(x, 'tiec')))} người · Hoan hỷ chung tay: ${du.filter(x => x.chung_tay).length} đơn`)) : '',
-          h('p', { class: 'mo' }, nhom.map(n => `${n}: ${du.filter(x => x.vai_tro === n).length} đơn`).join(' · ')),
+          bang('Thành phần', nhom, x => x.vai_tro),
+          bang('Đơn vị, lớp học', donVi, x => gon(x.don_vi)),
           h('p', { class: 'qt__nut' }, h('select', { 'aria-label': 'Lọc đơn', onchange: e => { locLe = e.target.value; taiLe(); } }, h('option', { value: '' }, 'Xem tất cả'), ...[...nhom, ...trang_thai].map(n => h('option', n === locLe ? { value: n, selected: '' } : { value: n }, n))),
             h('button', { class: 'nut vien', type: 'button', onclick: taiVe }, `Tải danh sách (${ds.length} đơn)`)),
-          h('ol', { class: 'qt__dk-ds' }, ds.map(x => h('li', {}, h('b', {}, x.ho_ten), ' · ',
+          h('ol', { class: 'qt__dk-ds', style: 'list-style:none;padding-left:0' }, ds.map(x => h('li', {}, h('b', {}, `Thư số ${String(x.so_thu).padStart(3, '0')} · ${x.ho_ten}`), ' · ',
             h('a', { href: 'https://zalo.me/' + x.dien_thoai, target: '_blank', rel: 'noopener' }, x.dien_thoai), ` · ${x.vai_tro}${x.don_vi ? ' · ' + x.don_vi : ''}${x.tinh ? ' · ' + x.tinh : ''} · ${1 + x.di_cung} người`,
             h('small', {}, phan(x) + (x.chung_tay ? ' · Hoan hỷ chung tay' : '')), x.dia_chi ? h('small', {}, x.dia_chi) : '', x.ho_tro ? h('small', {}, h('b', {}, 'Cần hỗ trợ: '), x.ho_tro) : '', x.gop_y ? h('small', {}, h('b', {}, 'Góp ý: '), x.gop_y) : '', x.ghi_chu ? h('small', {}, x.ghi_chu) : '', h('small', {}, `${x.ma} · ${new Date(x.luc).toLocaleString('vi-VN')}`),
             h('select', { 'aria-label': `Trạng thái đơn của ${x.ho_ten}`, onchange: e => goi('le/' + x.id, { method: 'PUT', json: { trang_thai: e.target.value } }).then(taiLe).catch(err => { alert(err.message); taiLe(); }) }, trang_thai.map(t => h('option', t === x.trang_thai ? { selected: '' } : {}, t))),
