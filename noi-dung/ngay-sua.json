@@ -192,7 +192,7 @@
   "ngay": "2026-12-30"
  },
  "suc-khoe-tu-than/the-trang-am-duong/": {
-  "dau": "25a6299e9eaa",
+  "dau": "70fa86e515b2",
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/chin-dong-tac-buoi-sang/": {
@@ -204,11 +204,11 @@
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/": {
-  "dau": "e53d7c68ad08",
+  "dau": "654eb11f2a8a",
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/nam-tru-cot/": {
-  "dau": "8723f28520bb",
+  "dau": "c21fd2fbb0f7",
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/than-tam-tri/": {
@@ -225,6 +225,18 @@
  },
  "suc-khoe-tu-than/hoi-tho/thuc-hanh/": {
   "dau": "08c5899f6b28",
+  "ngay": "2026-12-31"
+ },
+ "suc-khoe-tu-than/van-dong/": {
+  "dau": "faa2f2d6d2e7",
+  "ngay": "2026-12-31"
+ },
+ "suc-khoe-tu-than/van-dong/quan-sat/": {
+  "dau": "128df051e684",
+  "ngay": "2026-12-31"
+ },
+ "suc-khoe-tu-than/van-dong/khi-dang-dau/": {
+  "dau": "9c9260f9d98f",
   "ngay": "2026-12-31"
  },
  "cham-soc-duong-sinh/": {
