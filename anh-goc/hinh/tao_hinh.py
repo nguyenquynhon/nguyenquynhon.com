@@ -105,6 +105,13 @@ def mat_nguoi(them=''):
     return f'<g transform="translate(0 1)">{dat("man-light", 32, 32, 1.95)}</g>' + them
 
 
+def may_say(x, y, xoay=0, co=1.0, lat=False):
+    """Máy sấy tóc, miệng gió hướng sang phải ở (x, y), kèm ba luồng gió ấm."""
+    return (f'<g transform="translate({x} {y}) rotate({xoay}) scale({co} {-co if lat else co})">'
+            + net('M4-5.500c3-2 5 2 8 0M4 0c3-2 5 2 8 0M4 5.500c3-2 5 2 8 0', '#F08A3A', 2.4)
+            + '<path d="M-17 5h8l-2 17c-.3 2.500-6.400 2.500-6.700 0z" fill="#2F7F78"/><circle cx="-13" cy="0" r="9.500" fill="#3FA79B"/><path d="M-12-9.500 0-6V6l-12 3.500z" fill="#3FA79B"/><path d="M-2.500-7H1.500V7h-4z" fill="#24524E"/><circle cx="-14" cy="0" r="4.300" fill="#24524E"/></g>')
+
+
 TAY = 'raised-back-of-hand-light'
 NGON = 'backhand-index-pointing-down-light'
 # gương mặt lớn nhìn từ trước, mắt nhắm
@@ -183,6 +190,20 @@ VE = {
     'vuon-tay': dung_truoc(tay_net('M26 25 20 4') + tay_net('M38 25 44 4')) + mui_ten('M10 26V8', 'M6 12l4-5 4 5') + mui_ten('M54 26V8', 'M50 12l4-5 4 5'),
     'vung-tay': dung_truoc(tay_net('M26 25 10 32') + tay_net('M38 25l6 8-9 5'), '<path d="M25 40h14l4 9-3 12h-6l2-11-4-4-4 4 2 11h-6l-3-12z" fill="#3E6FA8"/>') + mui_ten('M6 44c5 9 20 10 26 9', 'M27 49l5.500 4-4.500 5') + mui_ten('M58 26c-2-5-6-8-10-9', 'M53 14l-5.500 2.500 3 5'),
     'nam-ngua': nam(),
+    # Dưỡng sinh buổi tối (Thầy Nhơn 31/12/2026): sấy ấm bốn vùng, kéo gối về ngực
+    'say-chan': f'<ellipse cx="32" cy="54" rx="24" ry="8" fill="{VANG}" opacity=".45"/>' + dat('foot-light', 40, 37, 1.45) + may_say(19, 20, 38, .72),
+    'say-lung': LUNG + KHAN_HONG + f'<ellipse cx="32" cy="38" rx="7" ry="15" fill="{VANG}" opacity=".7"/>' + net('M32 25v26', '#F08A3A', 2.4, 'stroke-dasharray="1 5"') + may_say(46, 40, 180, .74, True),
+    'say-gay': LUNG + KHAN_HONG + f'<ellipse cx="32" cy="24" rx="12" ry="7" fill="{VANG}" opacity=".75"/>' + may_say(46, 24, 176, .74, True),
+    'say-bung': f'<path d="M10 0h44c-3 12-4 22-2 32 2 11 4 21 3 32H9c-1-11 1-21 3-32C14 22 13 12 10 0z" fill="{DA}"/><path d="M8.500 54h47l.3 10H8.200z" fill="{KHAN}"/><circle cx="32" cy="32" r="16" fill="{VANG}" opacity=".5"/><ellipse cx="32" cy="35" rx="1.600" ry="2.300" fill="{DA_TOI}"/>' + may_say(46, 33, 178, .74, True),
+    # nằm sấp: Nhân sư chống cẳng tay, Hổ mang thấp chống bàn tay
+    'nhan-su': '<path d="M3 50h58v5H3zM7 55h4v7H7zM53 55h4v7h-4z" fill="#B9824F"/>' + f'<path d="M4 45h56v5H4z" fill="{KEM}"/>' + f'<path d="M57 43.500 38 42" stroke="#3E6FA8" stroke-width="6" stroke-linecap="round"/><path d="M41 45c-7 0-12-3-15-8l-5-9c2-4 8-5 11-1 2 6 5 10 12 12z" fill="{KHAN}"/>'
+               f'<path d="M25 30l-3 13H11" fill="none" stroke="{DA_TOI}" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="18" r="7" fill="{DA}"/><path d="M17.500 12.500c4-5 13-3 13 4 0 4-2 6-5 7 0-4-2-7-8-11z" fill="{TOC}"/>'
+               + mui_ten('M8 30c-1-7 1-13 5-18', 'M7 14.500l6.500-3 1 7'),
+    'keo-goi': (f'<path d="M3 47h58v5H3zM7 52h4v9H7zM53 52h4v9h-4z" fill="#B9824F"/><path d="M4 41h56v6H4z" fill="{KEM}"/><path d="M4 36c0-3 12-3 13 0l1 5H4z" fill="#C9DDEE"/>'
+                f'<path d="M34 38.500h23" stroke="#3E6FA8" stroke-width="5" stroke-linecap="round"/><path d="M57 38v-4" stroke="{DA}" stroke-width="4" stroke-linecap="round"/>'
+                f'<path d="M16 41c0-6 4-9 10-9 5 0 9 2 12 5v4z" fill="{KHAN}"/><path d="M35 37 29 20" stroke="#3E6FA8" stroke-width="7" stroke-linecap="round"/><path d="M29 20l14 8" stroke="#3E6FA8" stroke-width="6" stroke-linecap="round"/><path d="M43 28l4-1" stroke="{DA}" stroke-width="4.500" stroke-linecap="round"/>'
+                f'<path d="M22 34l3-11 7 1" fill="none" stroke="{DA_TOI}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+                f'<circle cx="12" cy="31" r="6.500" fill="{DA}"/><path d="M6 33c-2-6 1-10 6-9-1 2-3 3-3.500 5-.4 2-1 3-2.500 4z" fill="{TOC}"/>' + mui_ten('M44 17C39 9 30 7 21 11', 'M26.500 6.500 20.500 11l6 3.500')),
     'tha-long': nam(f'<path d="M2 26C12 14 30 18 62 32v11H2z" fill="{VANG}" opacity=".32"/>') + mui_ten('M20 20c12-1 24 2 34 7', 'M50 21.500l5 5.500-7 1.500'),
     'dau-nguc': nua_nguoi('#6FA6C9') + f'<circle cx="37" cy="36" r="10" fill="{DO}" opacity=".35"/><circle cx="37" cy="36" r="5.500" fill="{DO}"/>' + dat('rightwards-hand-light', 26, 39, .68, -8) + net('M54 24l5-3M55 34h6', DO, 2.8),
     'meo-mieng': f'<ellipse cx="32" cy="34" rx="20" ry="24" fill="{DA}"/><path d="M32 10c11 0 20 11 20 24S43 58 32 58z" fill="{DO}" opacity=".3"/><path d="M11 32C7 12 20 4 32 4s25 8 21 28c-2-8-5-11-8-14-9 3-20 3-27 0-3 4-5 7-7 14z" fill="{TOC}"/><circle cx="24" cy="33" r="2.600" fill="#3A2A22"/><path d="M38 36c2-1.500 4.500-1 6 1" fill="none" stroke="#3A2A22" stroke-width="2.600" stroke-linecap="round"/><path d="M22 46c6 0 11 0 14 1.500 2.500 1 4 3 5 5.500" fill="none" stroke="#8C2F22" stroke-width="3.200" stroke-linecap="round"/>' + mui_ten('M59 34v14', 'M55.500 44l3.500 4.500 3.500-4.500', DO, 2.6),

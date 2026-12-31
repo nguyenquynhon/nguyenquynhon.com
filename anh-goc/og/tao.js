@@ -13,6 +13,8 @@ const O = {  // số thứ tư true = của Học viện, dùng logo Sức khỏ
   'van-dong': ['Vận động', 'Hiểu mình trước khi tập', ['kham', 'nang', 'am-duong', 'nha']],
   'an-uong': ['Ăn uống', 'Đủ lượng · Đúng lúc · Đúng tâm', ['com', 'dong-ho', 'rau', 'chap-tay']],
   'tam-hon': ['Hàm dưỡng tâm hồn', 'Chọn điều lành để nuôi tâm', ['khien', 'sach', 'thien', 'yeu-thuong']],
+  'tu-duong-sinh': ['Tự dưỡng sinh', 'Sáng đánh thức · Tối lắng yên', ['sang-som', 'xoa-mat', 'ngam-chan', 'trang']],
+  'duong-sinh-buoi-toi': ['Dưỡng sinh buổi tối', 'Làm ấm · Kéo giãn · Ngồi yên 5 phút', ['say-chan', 'keo-goi', 'nhan-su', 'thien', 'trang']],
   'triet-ly': ['Triết lý Nhân Y Đạo', 'Con người · Tri thức · Lối sống hòa hợp', ['yeu-thuong', 'sach', 'thien', 'la']],
   'nen-tang': ['Nền tảng chuyên môn', 'Y học cổ truyền và Yoga trị liệu làm gốc', ['kinh-lac', 'gian-co', 'tho-bung', 'la']],
   'thuc-hanh': ['Tự chăm sóc tại nhà', 'Bài tập 3 đến 8 phút', ['nang', 'thu-cam', 'tho-bung', 'thien', 'trang']],
