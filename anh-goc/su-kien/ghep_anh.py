@@ -13,13 +13,16 @@ def cat(ten, khung, co, diu=False):
     if diu:  # nắng gắt: hạ nhẹ phần quá sáng
         im = im.point([round(255 * (i / 255) ** 1.18 * .97) for i in range(256)] * 3)
     return im
-# Lễ vinh danh: một ảnh lớn ở trên, hai ảnh nhỏ ở dưới, viền ngà
 W, H, V = 900, 703, 8
-g = Image.new('RGB', (W, H), '#F6EBD2')
-g.paste(cat('vinh-danh-ao-trang.jpeg', (.055, .255, .985, .915), (W, 425)), (0, 0))
-g.paste(cat('vinh-danh-ao-cam.jpeg', (.103, .235, .937, .991), (446, H - 425 - V)), (0, 425 + V))
-g.paste(cat('vinh-danh-sau-nguoi.jpeg', (.172, .522, .984, .89), (446, H - 425 - V)), (W - 446, 425 + V))
-g.save(R / 'vinh-danh.webp', quality=80)
+def ghep(ten, *o):
+    """Một ảnh lớn ở trên, hai ảnh nhỏ ở dưới, viền ngà."""
+    g = Image.new('RGB', (W, H), '#F6EBD2')
+    for (nguon, khung), (x, y, w, h) in zip(o, ((0, 0, W, 425), (0, 425 + V, 446, H - 425 - V), (W - 446, 425 + V, 446, H - 425 - V))):
+        g.paste(cat(nguon, khung, (w, h)), (x, y))
+    g.save(R / ten, quality=80)
+ghep('vinh-danh.webp', ('vinh-danh-ao-trang.jpeg', (.055, .255, .985, .915)), ('vinh-danh-ao-cam.jpeg', (.103, .235, .937, .991)), ('vinh-danh-sau-nguoi.jpeg', (.172, .522, .984, .89)))
+# Ảnh bàn ăn cắt bên trái để tránh bảng quảng cáo phía sau
+ghep('tiec-trua.webp', ('tiec-nhom.jpeg', (0, .15, 1, .78)), ('tiec-ban-2.jpeg', (0, .35, .655, .648)), ('tiec-mon-1.jpeg', (.05, .165, .85, .81)))
 cat('an-binh-thien-1.png', (0, .39, 1, .75), (900, 703)).save(R / 'yoga-an-binh.webp', quality=80)
 cat('an-binh-thien-2.jpeg', (0, .18, 1, .72), (720, 840), True).save(R / 'an-binh-1.webp', quality=78)
 cat('an-binh-thien-3.jpeg', (0, .15, 1, .69), (720, 840), True).save(R / 'an-binh-2.webp', quality=78)
