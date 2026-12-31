@@ -80,8 +80,8 @@
   "ngay": "2026-12-23"
  },
  "quyen-rieng-tu/": {
-  "dau": "840195db8282",
-  "ngay": "2026-12-30"
+  "dau": "8ee410208774",
+  "ngay": "2026-12-31"
  },
  "thuc-hanh/bat-dau/": {
   "dau": "57f0aa8b8288",
@@ -164,7 +164,27 @@
   "ngay": "2026-12-25"
  },
  "su-kien/le-tot-nghiep-2027/": {
-  "dau": "3debfd90acc8",
+  "dau": "e9385804a216",
+  "ngay": "2026-12-31"
+ },
+ "su-kien/le-tot-nghiep-2027/y-nghia/": {
+  "dau": "d138bd571280",
+  "ngay": "2026-12-31"
+ },
+ "su-kien/le-tot-nghiep-2027/lich-trinh/": {
+  "dau": "84ebbec35dc3",
+  "ngay": "2026-12-31"
+ },
+ "su-kien/le-tot-nghiep-2027/dia-diem/": {
+  "dau": "a060dda355f1",
+  "ngay": "2026-12-31"
+ },
+ "su-kien/le-tot-nghiep-2027/loi-moi/": {
+  "dau": "21a80d5c78f3",
+  "ngay": "2026-12-31"
+ },
+ "su-kien/le-tot-nghiep-2027/dang-ky/": {
+  "dau": "88d1b51d3329",
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/suc-khoe-luu-tam/": {

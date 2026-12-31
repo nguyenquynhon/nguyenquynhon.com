@@ -31,6 +31,20 @@
  "og": "le-tot-nghiep",
  "seo_tieu_de": "Lễ tốt nghiệp KTV chăm sóc sức khỏe YHCT 2027 | Thầy Nhơn",
  "seo_mo_ta": "Lễ tốt nghiệp Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền và giao lưu cộng đồng đầu năm 2027, ngày 10/01/2027 tại Khu du lịch sinh thái An Bình, Quảng Ngãi.",
+ "chuan_bi": [
+  ["thien", "Yoga và Thiền", "Quý anh chị chủ động mang theo thảm. Mặc đồ yoga thun co giãn tốt, ưu tiên màu sáng hoặc màu trắng."],
+  ["tot-nghiep", "Vinh danh và tiệc trưa chay", "Mặc đồ thanh lịch, phù hợp với buổi trao chứng nhận và bữa tiệc. Bữa trưa là tiệc chay."],
+  ["may-anh", "Có quay phim, chụp hình", "Toàn bộ buổi lễ được quay phim, chụp hình. Quý anh chị chủ động trang điểm, để hình ảnh thêm xinh tươi, rạng rỡ. Ai không muốn lên hình, xin ghi vào ô góp ý."]
+ ],
+ "chuan_bi_nhac": "Cần Ban tổ chức hỗ trợ điều gì, ví dụ chuẩn bị giúp thảm yoga, hoặc có lời góp ý, xin ghi ở bước 3 của đơn bên dưới.",
+ "mo_ta_trang": {
+  "y-nghia": "Ý nghĩa Lễ tốt nghiệp Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền: vinh danh, gặp gỡ và lan tỏa sức khỏe tỉnh thức.",
+  "lich-trinh": "Lịch trình ngày 10/01/2027: 07:30 Yoga và Thiền, 09:00 vinh danh và trao chứng nhận, 10:00 tiệc trưa chay và giao lưu văn nghệ.",
+  "dia-diem": "Khu du lịch sinh thái An Bình, Nghĩa Giang, Quảng Ngãi: hình ảnh, mã QR và nút chỉ đường bằng Google Maps.",
+  "loi-moi": "Lời mời của Thầy Nhơn gửi học viên và cộng đồng về dự lễ tốt nghiệp, giao lưu đầu năm 2027 tại khu An Bình, Quảng Ngãi.",
+  "dang-ky": "Xác nhận tham dự Lễ tốt nghiệp ngày 10/01/2027 tại khu An Bình, Quảng Ngãi. Hạn xác nhận hết thứ Năm, 07/01/2027.",
+  "nhin-lai": "Hình ảnh và ghi chép sau Lễ tốt nghiệp ngày 10/01/2027 tại khu An Bình, Quảng Ngãi."
+ },
  "lich_trinh_dan": "Một buổi sáng, ba nhịp thong thả",
  "y_nghia": {
   "tieu_de": "Một hành trình – Một khởi đầu mới",
@@ -45,11 +59,11 @@
   ]
  },
  "hoat_dong": [
-  {"ma": "yoga", "gio": "07:30 – 09:00", "ten": "Yoga & Thiền", "ngan": "Yoga và Thiền", "hinh": "thien", "anh": "yoga-an-binh", "alt": "Thầy Nhơn cùng ba học viên ngồi thiền trên sân khu An Bình", "mo_ta": "Thả lỏng đôi vai, thở nhẹ, để cơ thể thức dậy cùng buổi sớm giữa thiên nhiên."},
-  {"ma": "le", "gio": "09:00 – 10:00", "ten": "Vinh danh & trao chứng nhận", "ngan": "Lễ vinh danh", "hinh": "tot-nghiep", "anh": "vinh-danh", "alt": "Ba tấm ảnh Thầy Nhơn cùng học viên các khóa trước cầm giấy chứng nhận", "mo_ta": "Trao chứng nhận, trao nhau lời cảm ơn cho một chặng đường bền bỉ."},
-  {"ma": "tiec", "gio": "10:00 – 11:30", "ten": "Tiệc trưa & giao lưu văn nghệ", "ngan": "Tiệc trưa và giao lưu", "hinh": "com", "anh": "tiec-trua", "alt": "Thầy Nhơn cùng học viên trong những bữa cơm giao lưu trước đây", "mo_ta": "Cùng ngồi ăn một bữa, nghe nhau hát, cho tình thân thêm ấm."}
+  {"ma": "yoga", "gio": "07:30 – 09:00", "ten": "Yoga & Thiền", "ngan": "Yoga và Thiền", "the": "Yoga, Thiền", "hinh": "thien", "anh": "yoga-an-binh", "alt": "Thầy Nhơn cùng ba học viên ngồi thiền trên sân khu An Bình", "mo_ta": "Thả lỏng đôi vai, thở nhẹ, để cơ thể thức dậy cùng buổi sớm giữa thiên nhiên."},
+  {"ma": "le", "gio": "09:00 – 10:00", "ten": "Vinh danh & trao chứng nhận", "ngan": "Lễ vinh danh", "the": "Vinh danh", "hinh": "tot-nghiep", "anh": "vinh-danh", "alt": "Ba tấm ảnh Thầy Nhơn cùng học viên các khóa trước cầm giấy chứng nhận", "mo_ta": "Trao chứng nhận, trao nhau lời cảm ơn cho một chặng đường bền bỉ."},
+  {"ma": "tiec", "gio": "10:00 – 11:30", "ten": "Tiệc trưa chay & giao lưu văn nghệ", "ngan": "Tiệc chay và giao lưu", "the": "Tiệc chay", "hinh": "com", "anh": "tiec-trua", "alt": "Thầy Nhơn cùng học viên trong những bữa cơm giao lưu trước đây", "mo_ta": "Cùng ăn một bữa chay với tâm hoan hỷ, gửi lòng thương đến muôn loài, rồi nghe nhau hát đầu năm mới."}
  ],
- "anh_ghi_chu": "Ảnh buổi thiền chụp tại khu An Bình. Ảnh vinh danh và ảnh bữa cơm là của những dịp trước.",
+ "anh_ghi_chu": "Ảnh buổi thiền chụp tại khu An Bình. Ảnh vinh danh và ảnh bữa cơm là của những dịp trước. Bữa trưa lần này là tiệc chay.",
  "nghi_anh": "lang",
  "nghi": ["Mời quý anh chị dừng lại một chút.", "Chỉ cần biết mình đang thở."],
  "loi_moi_chao": "Quý học viên, quý thầy cô, quý anh chị thân mến,",
@@ -59,6 +73,7 @@
   "Ta cùng nhìn lại những điều đã vun bồi, kể nhau nghe những điều đã học, rồi tiếp tục đồng hành trên con đường chăm sóc sức khỏe tỉnh thức.",
   "Hẹn gặp nhau trong một ngày nhiều niềm vui và duyên lành."
  ],
+ "loi_nguyen": "Nguyện đất nước an lành, nhà nhà ấm no hạnh phúc, chúng sanh được an lạc.",
  "doi_tuong": ["Học viên tốt nghiệp", "Học viên các lớp cộng đồng", "Khách mời", "Người quan tâm"],
  "loi_cam_on": "Cảm ơn quý anh chị đã xác nhận tham dự. Ban tổ chức sẽ liên hệ để xác nhận thông tin và chuẩn bị đón tiếp. Hẹn gặp nhau trong ngày 10/01/2027.",
  "tong_ket": []

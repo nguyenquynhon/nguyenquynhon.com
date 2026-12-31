@@ -236,6 +236,9 @@ export class CongDong {
       dia_chi TEXT, vai_tro TEXT, don_vi TEXT DEFAULT '', phan TEXT, di_cung INTEGER DEFAULT 0, ghi_chu TEXT, luc TEXT)`);
     if (!this.sql.exec("SELECT 1 FROM pragma_table_info('dk_le') WHERE name='trang_thai'").toArray().length)
       this.sql.exec("ALTER TABLE dk_le ADD COLUMN trang_thai TEXT DEFAULT 'Chờ xác nhận'");
+    for (const c of ['ho_tro', 'gop_y'])  // Thầy 31/12/2026: điều cần Ban tổ chức hỗ trợ, lời góp ý; đơn cũ giữ nguyên, hai cột để trống
+      if (!this.sql.exec("SELECT 1 FROM pragma_table_info('dk_le') WHERE name=?", c).toArray().length)
+        this.sql.exec(`ALTER TABLE dk_le ADD COLUMN ${c} TEXT DEFAULT ''`);
     this.sql.exec('CREATE TABLE IF NOT EXISTS phien (token TEXT PRIMARY KEY, tk TEXT, het_han INTEGER, dau TEXT)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS gioi_han (khoa TEXT PRIMARY KEY, so INTEGER, tu INTEGER)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS cai_dat (k TEXT PRIMARY KEY, v TEXT)');
@@ -409,8 +412,8 @@ export class CongDong {
         if (this.sql.exec('SELECT 1 FROM dk_le WHERE le=? AND dien_thoai=?', d.le, dt).toArray().length)
           return loi('Số điện thoại này đã xác nhận trước đó. Muốn đổi thông tin, xin nhắn Ban tổ chức.', 409);
         const so = Math.min(Math.max(parseInt(d.so_nguoi, 10) || 1, 1), 11);  // gồm cả người đăng ký; bảng lưu số người đi cùng
-        const id = this.sql.exec('INSERT INTO dk_le (le, ho_ten, dien_thoai, dia_chi, vai_tro, don_vi, phan, di_cung, ghi_chu, luc) VALUES (?,?,?,?,?,?,?,?,?,?) RETURNING id',
-          d.le, ho_ten, dt, chu(d.dia_chi, 160), d.vai_tro, chu(d.don_vi, 120), phan.join(','), so - 1, chu(d.ghi_chu, 300), new Date().toISOString()).toArray()[0].id;
+        const id = this.sql.exec('INSERT INTO dk_le (le, ho_ten, dien_thoai, dia_chi, vai_tro, don_vi, phan, di_cung, ghi_chu, luc, ho_tro, gop_y) VALUES (?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id',
+          d.le, ho_ten, dt, chu(d.dia_chi, 160), d.vai_tro, chu(d.don_vi, 120), phan.join(','), so - 1, chu(d.ghi_chu, 300), new Date().toISOString(), chu(d.ho_tro, 300), chu(d.gop_y, 500)).toArray()[0].id;
         return json({ ok: true, ma: maDon({ le: d.le, id }) });
       }
 

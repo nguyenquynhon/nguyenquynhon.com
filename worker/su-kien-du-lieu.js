@@ -14,7 +14,7 @@ export const SU_KIEN = {
   "hoat_dong": {
    "yoga": "Yoga và Thiền",
    "le": "Lễ vinh danh",
-   "tiec": "Tiệc trưa và giao lưu"
+   "tiec": "Tiệc chay và giao lưu"
   }
  }
 };
