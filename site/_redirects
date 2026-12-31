@@ -580,8 +580,8 @@
 /suc-khoe-tu-than /suc-khoe-tu-than/ 301
 /st-hoi-tho.html /suc-khoe-tu-than/hoi-tho/ 301
 /st-hoi-tho /suc-khoe-tu-than/hoi-tho/ 301
-/st-chin-dong-tac.html /suc-khoe-tu-than/chin-dong-tac-truoc-khi-ngu/ 301
-/st-chin-dong-tac /suc-khoe-tu-than/chin-dong-tac-truoc-khi-ngu/ 301
+/st-chin-dong-tac.html /suc-khoe-tu-than/chin-dong-tac-buoi-sang/ 301
+/st-chin-dong-tac /suc-khoe-tu-than/chin-dong-tac-buoi-sang/ 301
 /su-kien-le-tot-nghiep-2027.html /su-kien/le-tot-nghiep-2027/ 301
 /su-kien-le-tot-nghiep-2027 /su-kien/le-tot-nghiep-2027/ 301
 /su-kien-le-tot-nghiep-2027--y-nghia.html /su-kien/le-tot-nghiep-2027/y-nghia/ 301
@@ -919,6 +919,8 @@
 /hoc-vien/xoa-bop-bam-huyet /cong-viec/xoa-bop-bam-huyet/ 301
 /hoc-vien/dang-ky-hoc/ /cong-viec/dang-ky-hoc/ 301
 /hoc-vien/dang-ky-hoc /cong-viec/dang-ky-hoc/ 301
+/suc-khoe-tu-than/chin-dong-tac-truoc-khi-ngu/ /suc-khoe-tu-than/chin-dong-tac-buoi-sang/ 301
+/suc-khoe-tu-than/chin-dong-tac-truoc-khi-ngu /suc-khoe-tu-than/chin-dong-tac-buoi-sang/ 301
 /le-tot-nghiep/ /su-kien/le-tot-nghiep-2027/ 301
 /le-tot-nghiep /su-kien/le-tot-nghiep-2027/ 301
 /le-tot-nghiep.html /su-kien/le-tot-nghiep-2027/ 301

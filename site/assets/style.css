@@ -5985,7 +5985,7 @@ body:has(.skn1){overflow-x:hidden}body:has(.skn) .vet{display:none}
 .cdt-bia__9{font:italic 700 118px/.95 var(--serif);background:linear-gradient(160deg,#FFF3BF,#E9B63F 45%,#B97F1E 75%,#FFE08A);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:6px}
 .cdt-bia__ten{font:700 40px/1.12 var(--serif);color:#F9DA84;text-shadow:0 2px 10px #0009}.cdt-bia__ten em{display:block;margin-top:6px;padding:2px 14px 4px;border-radius:10px 22px 8px 20px;background:linear-gradient(95deg,#F6E3AE,#FFF6DA 40%,#E9CE8C);color:#3A2412;font-size:28px;font-style:italic;text-shadow:none;white-space:nowrap}
 .cdt-bia ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 0;padding:0}.cdt-bia li{display:flex;align-items:center;gap:7px;margin:0;padding:5px 13px 5px 9px;border:1.5px solid #E3C47F;border-radius:99px;background:#0E3320;color:#FFF6DC;font-size:16px}
-@media(max-width:899px){.cdt-bia{padding-top:72px}.cdt-bia picture{display:block;position:relative}.cdt-bia picture::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 74% at 0 72%,#0C2A18 62%,transparent)}body:has(.cdt-bia) .vet{text-shadow:0 1px 4px #000,0 0 8px #000}}
+@media(max-width:899px){.cdt-bia{padding-top:72px}body:has(.cdt-bia) .vet{text-shadow:0 1px 4px #000,0 0 8px #000}}
 @media(min-width:900px){.cdt-bia picture img{height:min(640px,41vw);object-fit:cover;object-position:80% 100%}.cdt-bia__chu{position:absolute;left:22%;right:27%;bottom:0;top:72px;display:flex;flex-direction:column;justify-content:center;margin:0;padding:0;background:none}.cdt-bia__9{font-size:clamp(130px,14vw,190px)}.cdt-bia__ten{font-size:clamp(46px,5vw,68px)}.cdt-bia__ten em{font-size:clamp(32px,3.5vw,46px)}}
 
 /* Chín động tác: năm lợi ích (chữ theo tranh Thầy Nhơn) */
@@ -6014,3 +6014,8 @@ body:has(.skn1){overflow-x:hidden}body:has(.skn) .vet{display:none}
 .skn .skb .skn-tien{width:calc(var(--u)*90);max-width:none;padding:calc(var(--u)*1.8) calc(var(--u)*4.5)}.skn .skb .skn-tien__dau{font-size:max(15px,calc(var(--u)*4.2))}.skb .skn-tien__dau b{font-size:calc(var(--u)*6.800)}.skb .skn-tien__vach{height:calc(var(--u)*2.4);margin:calc(var(--u)*1.2) 0}.skn .skb .skn-tien .skn-tien__nay{font-size:max(16px,calc(var(--u)*4.800));white-space:nowrap}.skb .skn-tien__ke{display:none}
 @media(min-width:900px){.skn .skb .skn-tien{width:calc(var(--u)*84)}}
 .skn .skn-xong{margin-bottom:18px}
+/* Chín động tác buổi sáng: bìa rừng tre nắng sớm (tạm, chờ tranh Thầy Nhơn gửi) */
+@media(max-width:899px){.cdt-bia{padding-top:0}.cdt-bia picture img{aspect-ratio:4/3.3;object-fit:cover}}
+@media(min-width:900px){.cdt-bia picture{display:block;position:relative}.cdt-bia picture img{transform:scaleX(-1);object-position:50% 60%}.cdt-bia picture::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0A2415F2 8%,#0A2415D9 42%,#0A241500 72%)}.cdt-bia .cdt-bia__chu{left:8%;right:48%}}
+.cdt__nghi img,.cdt__hinh img[src*=rung-tre]{object-fit:cover}
+.cdt-bia__ten em{font-size:clamp(20px,6vw,24px);text-align:center}@media(min-width:900px){.cdt-bia__ten em{font-size:clamp(26px,2.7vw,36px)}}
