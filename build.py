@@ -10018,10 +10018,11 @@ CN_GIU.add('suc-khoe-tu-than.html')
 DUONG['st-hoi-tho.html'], TEN_DUONG['suc-khoe-tu-than/hoi-tho/'] = 'suc-khoe-tu-than/hoi-tho/', 'Hơi thở'
 CN_GIU.add('st-hoi-tho.html')
 CHA_RIENG['suc-khoe-tu-than/hoi-tho/'] = 'suc-khoe-tu-than/'
-CDT_TEN = 'st-chin-dong-tac.html'  # bài học chín động tác trước khi ngủ, thuộc trụ cột Tự dưỡng sinh (29/12/2026)
-DUONG[CDT_TEN], TEN_DUONG['suc-khoe-tu-than/chin-dong-tac-truoc-khi-ngu/'] = 'suc-khoe-tu-than/chin-dong-tac-truoc-khi-ngu/', 'Chín động tác trước khi ngủ'
+CDT_TEN = 'st-chin-dong-tac.html'  # bài học chín động tác buổi sáng, thuộc trụ cột Tự dưỡng sinh (29/12/2026)
+DUONG[CDT_TEN], TEN_DUONG['suc-khoe-tu-than/chin-dong-tac-buoi-sang/'] = 'suc-khoe-tu-than/chin-dong-tac-buoi-sang/', 'Chín động tác buổi sáng'
 CN_GIU.add(CDT_TEN)
-CHA_RIENG['suc-khoe-tu-than/chin-dong-tac-truoc-khi-ngu/'] = 'suc-khoe-tu-than/'
+CHA_RIENG['suc-khoe-tu-than/chin-dong-tac-buoi-sang/'] = 'suc-khoe-tu-than/'
+CHUYEN_THEM['suc-khoe-tu-than/chin-dong-tac-truoc-khi-ngu/'] = 'suc-khoe-tu-than/chin-dong-tac-buoi-sang/'  # Thầy 31/12/2026: bài này làm buổi sáng, không phải trước khi ngủ
 CHA_RIENG['suc-khoe-tu-than/'], CHA_RIENG['thuc-hanh/'] = '', 'suc-khoe-tu-than/'
 TEN_DUONG.update({'thuc-hanh/bat-dau/': 'Bắt đầu', 'nhan-y-dao/triet-ly-nhan-y-dao/': 'Triết lý Nhân Y Đạo'})
 CHA_RIENG['thuc-hanh/bat-dau/'] = 'thuc-hanh/'
@@ -10101,7 +10102,7 @@ def _vn_cua(ten, d1, d2, h, ic, o, n):
 TIN_NOI = [
     *[(f"Sắp diễn ra · Chủ nhật {e['ngay_ngan']}", 'Lễ tốt nghiệp Kỹ thuật viên', 'Giao lưu cộng đồng đầu năm tại Khu du lịch sinh thái An Bình, Quảng Ngãi.', 'le-tot-nghiep-2027', 'Trân trọng kính mời: Lễ tốt nghiệp Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền, giao lưu cộng đồng đầu năm 2027', 'Xem thư mời', f"su-kien-{e['slug']}.html", e['ket_thuc'])
       for e in [json.loads((pathlib.Path(__file__).parent / 'noi-dung/su-kien/le-tot-nghiep-2027.json').read_text(encoding='utf-8'))]],
-    ('Tự chăm sóc tại nhà', 'Chín động tác trước khi ngủ', 'Tự dưỡng sinh bằng đôi bàn tay, 15 đến 20 phút mỗi tối.', 'chin-dong-tac', 'Tranh chín động tác trước khi ngủ: chải tóc, dưỡng mắt, xoa mặt, xoa lưng, xoa bụng', 'Xem chín động tác', CDT_TEN, ''),
+    ('Tự chăm sóc tại nhà', 'Chín động tác buổi sáng', 'Tự dưỡng sinh bằng đôi bàn tay, 15 đến 20 phút mỗi sáng.', 'chin-dong-tac-sang', '9 động tác dưỡng sinh buổi sáng, 15 đến 20 phút, làm tại nhà', 'Xem chín động tác', CDT_TEN, ''),
     ('Đà Nẵng · 26/12/2026', 'Lễ tốt nghiệp Yoga trị liệu K01', 'Huấn luyện viên Yoga trị liệu 100 giờ.', 'tot-nghiep-k01', 'Trao chứng nhận tại Lễ tốt nghiệp Yoga trị liệu K01, Đà Nẵng', 'Xem bài viết', '/cong-dong/bai?id=24', ''),
 ]
 
@@ -10183,7 +10184,7 @@ phap_lanh = f'''
   <p class="nt-dan">Năm bài ngắn 3 đến 8 phút, và một bài dưỡng sinh buổi tối.</p>
 </div></section>
 <section class="nt-khoi" style="padding-top:0"><div class="khung">
-  <div class="tc-bai-luoi">{''.join(f'<a class="tc-bai tc-bai--hinh" href="{k}">{hinh(h, 84)}<span class="tc-bai__chu"><b>{t}</b><small>{m}</small></span></a>' for k, (h, t, m) in zip([*CN_BAI, CDT_TEN], [*TH_NGAN, ('trang', 'Chín động tác buổi tối', '15–20 phút · dưỡng sinh trước khi ngủ')]))}</div>
+  <div class="tc-bai-luoi">{''.join(f'<a class="tc-bai tc-bai--hinh" href="{k}">{hinh(h, 84)}<span class="tc-bai__chu"><b>{t}</b><small>{m}</small></span></a>' for k, (h, t, m) in zip([*CN_BAI, CDT_TEN], [*TH_NGAN, ('sang-som', 'Chín động tác buổi sáng', '15–20 phút · tự dưỡng sinh tại nhà')]))}</div>
   <p class="nt-mo nt-nho cn-giua">Dừng ngay nếu chóng mặt, khó thở hay đau tăng. <a class="nt-lien" href="phap-lanh/an-toan.html">An toàn khi thực hành</a></p>
 </div></section>
 <section class="nt-khoi nt-ket"><div class="khung">
@@ -10686,7 +10687,7 @@ TT_TRU = [  # thứ tự Thầy nêu 26/12/2026: hơi thở mở đầu, đi h�
     ('an-uong', 'Ăn uống', 'Ăn uống', 'com', 'Ăn vừa đủ, dễ tiêu, hợp với cơ thể.', 'Ăn chậm, biết ơn, không ăn vì buồn hay vội.', 'Hiểu món nào hợp với mình, lúc nào nên dừng.', 'Bữa tới, cất điện thoại và nhai chậm lại.'),
     ('duong-sinh', 'Tự dưỡng sinh', 'Dưỡng sinh', 'ngam-chan', 'Ngủ nghỉ điều độ, tự xoa bóp, ngâm chân.', 'Cho mình được chậm lại, biết thương thân.', 'Sống thuận ngày đêm và bốn mùa.', f'Tối nay, <a href="{CN_BAI[4]}">thả lỏng trước khi ngủ</a>, 7 phút.'),
     ('tam-hon', 'Hàm dưỡng tâm hồn', 'Tâm hồn', 'thien', 'Nét mặt, bờ vai được buông lỏng.', 'Ngồi thiền, biết ơn, buông xả.', 'Thấy rõ điều gì thật sự quan trọng.', 'Tối nay, ngồi yên và nhớ lại ba điều mình biết ơn.')]
-TT_CO_TRANG = {'hoi-tho': ('st-hoi-tho.html', 'Đi sâu vào Hơi thở'), 'duong-sinh': (CDT_TEN, 'Học chín động tác buổi tối')}  # trụ cột đã có trang: khung trên bánh xe hiện nút mở
+TT_CO_TRANG = {'hoi-tho': ('st-hoi-tho.html', 'Đi sâu vào Hơi thở'), 'duong-sinh': (CDT_TEN, 'Học chín động tác buổi sáng')}  # trụ cột đã có trang: khung trên bánh xe hiện nút mở
 TT_NHIP = 'Lúc đầu, mỗi tuần chăm một trụ cột, còn hơi thở thì mỗi ngày. Về sau, cả năm hòa vào nhau.'  # Thầy Nhơn chốt 26/12/2026
 _BX_BA = [('than', 'Thân', 'Cơ thể'), ('tam', 'Tâm', 'Cảm xúc'), ('tri', 'Trí', 'Hiểu biết')]
 
@@ -10838,7 +10839,7 @@ hoi_tho_tru = f"""
 """
 
 
-# ---- Bài học "Chín động tác trước khi ngủ" (Thầy Nhơn gửi bài 29/12/2026, dặn tinh chỉnh thành bài tự dưỡng sinh tại nhà), thuộc trụ cột Tự dưỡng sinh.
+# ---- Bài học "Chín động tác buổi sáng" (Thầy Nhơn gửi bài 29/12/2026, dặn tinh chỉnh thành bài tự dưỡng sinh tại nhà), thuộc trụ cột Tự dưỡng sinh.
 # Bài gốc là bài nói dài; ở đây soạn lại gọn, bỏ câu khẳng định công dụng và tuổi thọ truyền tụng. Thẻ chọn dùng chung [data-lop] trong main.js, CSS .cdt cuối style.css.
 # THẦY NHƠN DẶN 31/12/2026: giữ đúng từ gốc trong bài Thầy gửi (tên động tác, số lần, cách làm), chỉ đổi câu công dụng chưa hợp chuẩn y tế và thêm lời dặn an toàn.
 # hình, tên, dòng phụ, tư thế, số lần, [bước], [lưu ý], Theo Đông y, Ngày nay
@@ -10852,7 +10853,7 @@ CDT = [
      ['<b>Xoay nhãn cầu:</b> mở hai mắt, nhìn thẳng, từ từ xoay theo chiều kim đồng hồ 8 vòng, rồi ngược chiều kim đồng hồ 8 vòng.', '<b>Nhắm mắt dưỡng thần:</b> nhắm mắt lại, nghỉ ngơi trong giây lát.', 'Xoa hai lòng bàn tay vào nhau cho nóng lên, nhẹ nhàng đặt lên hai mắt đang nhắm, giữ khoảng 1–2 phút.'],
      'Không ấn hoặc đè lên nhãn cầu, không cố ép mắt đến mức gây đau. Rửa tay trước, tháo kính áp tròng. Mới mổ mắt, đau mắt thì hỏi bác sĩ.',
      '“Can khai khiếu ra mắt”. Can tàng huyết, mắt cần huyết để được nuôi dưỡng. Trong lòng bàn tay có huyệt Lao Cung, thuộc kinh Tâm Bào.',
-     'Đôi mắt được nghỉ sau một ngày nhìn điện thoại, TV và máy tính. Chườm ấm đúng cách có thể giúp giảm một số triệu chứng khô mắt, nhưng hơi ấm bàn tay chưa đủ nóng để thay cho chườm ấm bác sĩ dặn.'),
+     'Từ sáng đến tối, đôi mắt gần như không có thời gian nghỉ vì điện thoại, TV và máy tính. Chườm ấm đúng cách có thể giúp giảm một số triệu chứng khô mắt, nhưng hơi ấm bàn tay chưa đủ nóng để thay cho chườm ấm bác sĩ dặn.'),
     ('go-rang', 'Gõ răng', 'Động tác dưỡng sinh truyền thống dành cho răng và vùng miệng', 'Ngồi', '36 lần + 36 lần',
      ['Toàn thân thả lỏng, hai môi khép nhẹ.', 'Gõ răng hàm, tức những chiếc răng nghiền thức ăn ở hai bên, 36 lần.', 'Gõ răng cửa, hai hàm răng cửa trên và dưới chạm nhẹ vào nhau, 36 lần. Nhịp điệu đều đặn.'],
      'Răng đang đau, lung lay hoặc có vấn đề về khớp hàm, không nên cố thực hiện. Có răng giả, trồng răng thì bỏ qua.',
@@ -10867,12 +10868,12 @@ CDT = [
      ['Dùng lòng bàn tay của hai tay bịt nhẹ hai tai, các ngón tay đặt tự nhiên ở phía sau đầu.', 'Dùng ngón trỏ và ngón giữa nhẹ nhàng gõ vào vùng xương phía sau đầu, khoảng 36 lần. Âm thanh vang lên giống như tiếng trống.', 'Từ từ buông hai tay ra, cảm nhận sự thay đổi. Có thể lặp lại khoảng ba lần.'],
      'Ù tai kéo dài, đột ngột giảm thính lực, chóng mặt hoặc đau tai, cần đi khám để tìm nguyên nhân. Chảy mủ tai, thủng màng nhĩ thì không làm.',
      '“Thận khai khiếu ra tai”. Vùng phía sau đầu còn được người xưa liên hệ với huyệt Phong Trì và huyệt Não Hộ.',
-     'Một số người cảm thấy đầu óc thư thái hơn. Minh Thiên Cổ là một động tác dưỡng sinh, không phải phương pháp điều trị bệnh lý về tai.'),
+     'Một số người cảm thấy đầu óc thư thái và tỉnh táo hơn. Minh Thiên Cổ là một động tác dưỡng sinh, không phải phương pháp điều trị bệnh lý về tai.'),
     ('xoa-mat', 'Xoa mặt khô', 'Massage nhẹ nhàng, thư giãn các cơ mặt', 'Ngồi', '10–20 lần',
      ['Xoa hai lòng bàn tay vào nhau cho nóng lên.', 'Dùng lòng bàn tay ấm bắt đầu từ trán, men theo hai bên sống mũi đẩy xuống dưới đến cằm.', 'Từ cằm đẩy lên hai bên má đến vị trí huyệt Thái Dương. Xuống rồi lên là một lần, lặp lại khoảng 10–20 lần.'],
      'Quanh mắt cần dùng lực thật nhẹ, tránh ấn trực tiếp lên nhãn cầu. Da đang viêm, trầy, nổi mụn mủ thì nghỉ.',
      'Sắc khí trên khuôn mặt có liên quan đến tình trạng khí huyết lưu thông. Có thể xoa nhẹ thêm vài lần ở Toản Trúc, Nghinh Hương và Thái Dương.',
-     'Ban ngày nhiều người vô thức nhíu mày, nghiến chặt răng. Trước khi ngủ, một lượt xoa mặt khô có thể giúp các cơ được thả lỏng và tạo cảm giác thư thái.'),
+     'Ban ngày nhiều người vô thức nhíu mày, nghiến chặt răng. Một lượt xoa mặt khô có thể giúp các cơ được thả lỏng và tạo cảm giác thư thái.'),
     ('xoay-co', 'Xoay cổ, lắc đầu', 'Vận động nhẹ nhàng vùng cổ', 'Ngồi hoặc đứng', '10 lần mỗi hướng',
      ['Ngồi thẳng hoặc đứng, thả lỏng vùng cổ, không gồng cứng.', 'Từ từ xoay đầu sang bên trái, dừng lại khoảng 2–3 giây rồi trở về. Tiếp theo, xoay sang bên phải. Mỗi bên khoảng 10 lần.', 'Từ từ ngửa đầu ra phía sau, mắt nhìn lên trần nhà, dừng 2–3 giây. Sau đó cúi đầu xuống, đưa cằm lại gần ngực. Mỗi hướng khoảng 10 lần nếu cảm thấy thoải mái.'],
      'Tất cả đều phải chậm rãi, không giật mạnh đầu, không cố xoay đến giới hạn, không xoay tròn cả vòng. Đau, chóng mặt, tê tay: dừng lại. Có bệnh cột sống cổ: hỏi bác sĩ trước.',
@@ -10902,7 +10903,7 @@ def cdt_bai():
     n = len(CDT)
     the = ''.join(f'<button type="button" role="tab" id="lop-{i}-nut" aria-controls="lop-{i}" aria-selected="{"false" if i else "true"}"{" tabindex=-1" if i else ""}>'
                   f'<span class="cdt__anh">{cdt_anh(i + 1, False)}<i>{i + 1}</i></span><b>{x[1]}</b><small>{m}</small></button>' for i, (x, m) in enumerate(zip(CDT, CDT_NHO)))
-    the += f'<button type="button" role="tab" id="lop-{n}-nut" aria-controls="lop-{n}" aria-selected="false" tabindex="-1" class="cdt__nghi"><img src="assets/img/chin-dong-tac/ngu.webp" alt="" width="136" height="110"><b>Khép lại buổi tập</b><small>Nằm yên, nhận ra vài hơi thở</small></button>'
+    the += f'<button type="button" role="tab" id="lop-{n}-nut" aria-controls="lop-{n}" aria-selected="false" tabindex="-1" class="cdt__nghi"><img src="assets/img/rung-tre-sang-640.webp" alt="" width="136" height="110"><b>Khép lại buổi tập</b><small>Ngồi yên, nhận ra vài hơi thở</small></button>'
     ve = '<a class="cdt__ve-luoi" href="#bai-tap">Xem lại cả chín hình</a>'
     o = ''
     for i, (h, ten, phu, tu_the, lau, buoc, luu, xua, nay) in enumerate(CDT):
@@ -10914,19 +10915,19 @@ def cdt_bai():
   {mo_them('Vì sao có động tác này?', f'<p><b>Theo Đông y:</b> {xua}</p><p><b>Hiểu theo ngày nay:</b> {nay}</p>')}
   <p class="lop__toi"><button type="button" class="nut" data-lop-toi>{toi}</button>{ve}</p></article>"""
     o += f"""<article class="lop__o cdt__o" role="tabpanel" id="lop-{n}" aria-labelledby="lop-{n}-nut">
-  <div class="cdt__dau"><span class="cdt__hinh"><img src="assets/img/chin-dong-tac/ngu.webp" alt="Người nằm ngủ yên bên cửa sổ" width="300" height="243"></span><div><p class="cdt__nhan">Khép lại</p><h3>Nằm yên, nhận ra vài hơi thở</h3><p>Chỉ quan sát, không điều chỉnh.</p></div></div>
+  <div class="cdt__dau"><span class="cdt__hinh"><img src="assets/img/rung-tre-sang-640.webp" alt="Nắng sớm trong rừng tre" width="300" height="243"></span><div><p class="cdt__nhan">Khép lại</p><h3>Ngồi yên, nhận ra vài hơi thở</h3><p>Chỉ quan sát, không điều chỉnh.</p></div></div>
   <dl class="cdt__ba"><div class="bx__d bx__d--than"><dt>Thân</dt><dd>Chỗ nào vừa ấm lên, nhẹ đi?</dd></div><div class="bx__d bx__d--tam"><dt>Tâm</dt><dd>Lòng đang yên, hay còn vội?</dd></div><div class="bx__d bx__d--tri"><dt>Trí</dt><dd>Động tác nào hợp với mình nhất?</dd></div></dl>
-  <p>Không cần trả lời cho đúng. Nhận ra là đủ. Chúc bạn ngủ ngon.</p><p class="lop__toi">{ve}</p></article>"""
+  <p>Không cần trả lời cho đúng. Nhận ra là đủ. Chúc bạn một ngày an lành.</p><p class="lop__toi">{ve}</p></article>"""
     return f'<div class="lop cdt" data-lop><div class="lop__the" role="tablist" aria-label="Chọn động tác">{the}</div><div class="lop__khung">{o}</div></div>'
 
 
-CDT_MO_TA = 'Chín động tác dưỡng sinh 15–20 phút trước khi ngủ, có hình từng bước: chải tóc, dưỡng mắt, xoa mặt, xoay cổ, xoa bụng. Tự làm tại nhà, kèm lưu ý an toàn.'
+CDT_MO_TA = 'Chín động tác dưỡng sinh buổi sáng, 15–20 phút, có hình từng bước: chải tóc, dưỡng mắt, xoa mặt, xoay cổ, xoa bụng. Tự làm tại nhà, kèm lưu ý an toàn.'
 chin_dong_tac = f"""
 <div class="ntc bx-trang ht-tru cdt-trang">
 <section class="cdt-bia" aria-labelledby="cdt-ten">
-  <picture><source media="(max-width:899px)" srcset="assets/img/chin-dong-tac/bia-dt.webp" width="835" height="832"><img src="assets/img/chin-dong-tac/bia.webp" alt="Buổi tối yên tĩnh: người ngủ ngon bên đèn lồng tre, chén trà ấm và trăng sáng" width="1619" height="624" fetchpriority="high"></picture>
+  <picture><source media="(max-width:899px)" srcset="assets/img/rung-tre-sang-dt-900.webp" width="900" height="675"><img src="assets/img/rung-tre-sang-ngang-1920.webp" alt="Buổi sáng yên tĩnh: nắng sớm xuyên qua rừng tre" width="1920" height="1080" fetchpriority="high"></picture>
   <div class="cdt-bia__chu"><p class="cdt-bia__nhan">Tự dưỡng sinh tại nhà</p>
-    <h1 id="cdt-ten"><span class="cdt-bia__9" aria-hidden="true">9</span><span class="an-chu">Chín </span><span class="cdt-bia__ten">động tác <em>trước khi ngủ</em></span></h1>
+    <h1 id="cdt-ten"><span class="cdt-bia__9" aria-hidden="true">9</span><span class="an-chu">Chín </span><span class="cdt-bia__ten">động tác <em>dưỡng sinh buổi sáng</em></span></h1>
     <ul><li>{hinh('dong-ho', 26)}15–20 phút</li><li>{hinh('nha', 26)}Làm tại nhà</li><li>{hinh('ban-tay', 26)}Dễ thực hành</li></ul>
     <p>Chỉ cần đôi bàn tay và một chiếc lược. Làm chậm, nhẹ, vừa sức mình.</p></div>
 </section>
@@ -10934,13 +10935,13 @@ chin_dong_tac = f"""
   <h2 id="cdt-lam">Chạm vào hình để tập</h2>
   {cdt_bai()}
   <h2 class="cdt-loi" id="loi-ich">Giá trị lợi ích</h2>
-  {luoi_hinh([('ngu', 'Dễ ngủ ngon hơn', ''), ('mau', 'Dưỡng khí huyết', ''), ('khien', 'Cải thiện sức đề kháng', ''), ('thu-gian', 'Thư giãn cơ thể', ''), ('sen', 'Giữ thân tâm an hòa', '')], 'ntc-lh cdt-loi__luoi', 60)}
+  {luoi_hinh([('sang-som', 'Tinh thần tỉnh táo', ''), ('mau', 'Dưỡng khí huyết', ''), ('khien', 'Cải thiện sức đề kháng', ''), ('thu-gian', 'Thư giãn cơ thể', ''), ('sen', 'Giữ thân tâm an hòa', '')], 'ntc-lh cdt-loi__luoi', 60)}
   <p class="bx-ket">Có được nhờ tập đều, ngủ đủ, ăn uống lành. Mỗi người mỗi khác.</p>
 </div></section>
 <section class="ntc-muc" aria-labelledby="cdt-moi"><div class="khung">
   <h2 id="cdt-moi">Quan trọng nhất là sự kiên trì</h2>
   <p class="bx-ket">Không cần phải vội vàng. Hãy thực hiện nhẹ nhàng và điều chỉnh theo khả năng của bản thân.</p>
-  <p class="bx-ket">Hãy bắt đầu từ tối nay. Mỗi ngày dành một chút thời gian cho bản thân.</p>
+  <p class="bx-ket">Hãy bắt đầu từ sáng mai. Mỗi ngày dành một chút thời gian cho bản thân.</p>
 </div></section>
 <section class="ntc-muc ntc-muc--sang" aria-labelledby="cdt-at"><div class="khung">
   <h2 id="cdt-at">Tập sao cho an toàn</h2>
@@ -11263,7 +11264,7 @@ CN_TIEU_DE = {**{k: e['seo_tieu_de'] for k, e in SKN.items()}, **{k: f"{SKN_MUC[
               'bat-dau.html': _t('Hôm nay bạn cần gì? Bài tập ngắn'), 'nyd-gt.html': _t('Triết lý Nhân Y Đạo'),
               'nen-tang.html': _t('Nền tảng chuyên môn'), 'cham-soc-duong-sinh.html': _t('Chăm sóc & Dưỡng sinh'),
               LT_TEN: _t(LT_TEN_TRANG),
-              CDT_TEN: _t('9 động tác dưỡng sinh trước khi ngủ'),
+              CDT_TEN: _t('9 động tác dưỡng sinh buổi sáng'),
               'st-hoi-tho.html': _t('Hơi thở: đi vào Thân, Tâm, Trí'),
               'suc-khoe-tu-than.html': _t('Sức khỏe tự thân: 5 trụ cột'),
               'phap-lanh.html': _t('5 bài tập dưỡng sinh ngắn tại nhà'),
@@ -11299,7 +11300,7 @@ CN_MO_TA = {**{k: e['seo_mo_ta'] for k, e in SKN.items()}, **{k: e['mo_ta_trang'
             GM_TEN: 'Đức là chân thành, Nghiêm là cẩn trọng, Trí là hiểu biết: ba chữ 德嚴智 Nguyễn Quý Nhơn giữ khi học và làm nghề chăm sóc sức khỏe.',
             CC_TEN: 'Từ một kỹ sư đau bệnh nhiều năm đến Y sĩ Y học cổ truyền: bảy chặng đường của Nguyễn Quý Nhơn (Thầy Nhơn), người chăm sóc sức khỏe tự nhiên.'}
 # Ảnh hiện khi chia sẻ link lên Facebook, Zalo: anh-goc/og/tao.js vẽ ra site/assets/img/og/<tên>.jpg (1200×630)
-_og = {**{k: e['og'] for k, e in SKN.items()}, **{k: e['og'] for k, (e, m) in SKN_CON.items()}, LT_TEN: 'giai-ma', CDT_TEN: 'chin-dong-tac-bia', 'st-hoi-tho.html': 'hoi-tho', 'suc-khoe-tu-than.html': 'suc-khoe-tu-than', 'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
+_og = {**{k: e['og'] for k, e in SKN.items()}, **{k: e['og'] for k, (e, m) in SKN_CON.items()}, LT_TEN: 'giai-ma', CDT_TEN: 'chin-dong-tac-buoi-sang', 'st-hoi-tho.html': 'hoi-tho', 'suc-khoe-tu-than.html': 'suc-khoe-tu-than', 'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
        XB_TEN: 'hoc-xoa-bop', YT_TEN: 'hoc-yoga', 'dat-lich.html': 'dat-lich', 'hv-dang-ky.html': 'cong-viec',
        **{pe_khoa(b): b['slug'] for b in PE_HIEN if b['id'] in PE_NGAN}}
 ANH_OG.pop(CC_TEN, None)
@@ -11338,7 +11339,7 @@ def cn_schema(ten):
         ld = {'@type': 'ItemList', 'name': 'Sản phẩm dưỡng sinh', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'item': {
             '@type': 'Product', 'name': n, 'image': f'{WEB}/assets/img/{a}', 'description': SP_NGAN[k], 'url': f'{url}#{k}', 'offers': {**gia(_so_tien(c[3])), 'url': f'{url}#{k}'}}} for i, (n, a, c, k) in enumerate(sp, 1)]}
     elif ten == CDT_TEN:
-        ld = {'@type': 'HowTo', 'name': 'Chín động tác dưỡng sinh trước khi ngủ', 'description': CN_MO_TA[ten], 'totalTime': 'PT20M', 'inLanguage': 'vi', 'image': f'{WEB}/assets/img/{ANH_OG[ten]}',
+        ld = {'@type': 'HowTo', 'name': 'Chín động tác dưỡng sinh buổi sáng', 'description': CN_MO_TA[ten], 'totalTime': 'PT20M', 'inLanguage': 'vi', 'image': f'{WEB}/assets/img/{ANH_OG[ten]}',
               'step': [{'@type': 'HowToStep', 'position': i, 'name': x[1], 'text': re.sub('<[^>]+>', '', ' '.join(x[5])), 'image': f'{WEB}/assets/img/' + (f'hinh/{x[0]}.svg' if i == 5 else f'chin-dong-tac/{i}.webp')} for i, x in enumerate(CDT, 1)]}
     else:
         for b in PE_HIEN:
@@ -11402,7 +11403,7 @@ for _i, _x in enumerate(NYT_PHAN):
     PAGES.append((_kh, _x['t'], '', tl_trang(_i), ''))
 PAGES += [(k, e['ten_ngan'], '', skn_trang(e), '') for k, e in SKN.items()] + [(k, SKN_MUC[m][2], '', skn_con(e, m), '') for k, (e, m) in SKN_CON.items()]
 PAGES.append((LT_TEN, LT_TEN_TRANG, '', luu_tam, ''))
-PAGES.append((CDT_TEN, 'Chín động tác trước khi ngủ', '', chin_dong_tac, ''))
+PAGES.append((CDT_TEN, 'Chín động tác buổi sáng', '', chin_dong_tac, ''))
 PAGES.append(('st-hoi-tho.html', 'Hơi thở', '', hoi_tho_tru, ''))
 PAGES.append(('suc-khoe-tu-than.html', 'Sức khỏe tự thân', '', suc_khoe_tu_than, ''))
 PAGES.append(('cham-soc-duong-sinh.html', 'Chăm sóc & Dưỡng sinh', '', cham_soc_duong_sinh, ''))
