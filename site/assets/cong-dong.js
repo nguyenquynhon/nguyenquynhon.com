@@ -28,7 +28,7 @@
   };
   const anh = id => id.startsWith('/') ? id : `${API}anh/${id}`;
   const linkBai = b => `${goc}cong-dong/bai?id=${b.id}`;
-  const sapToi = (b, homNay) => b.ngay && b.ngay >= homNay;
+  const sapToi = (b, homNay) => b.ngay && (b.ngay > homNay || (b.ngay === homNay && !!(b.gio || b.dang_ky || b.dia_diem))); /* bài chia sẻ viết trong ngày, không giờ, không nơi hẹn: vào thẳng Nhật ký */
 
   function hoaVan() { // khi bài chưa có ảnh
     return h('span', { class: 'cd-anh cd-anh--trong', 'aria-hidden': 'true' }, h('img', { src: `${goc}assets/logo-nyd-160.png`, alt: '', width: 56, height: 56 }));

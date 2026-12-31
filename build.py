@@ -10903,7 +10903,7 @@ def cdt_bai():
     n = len(CDT)
     the = ''.join(f'<button type="button" role="tab" id="lop-{i}-nut" aria-controls="lop-{i}" aria-selected="{"false" if i else "true"}"{" tabindex=-1" if i else ""}>'
                   f'<span class="cdt__anh">{cdt_anh(i + 1, False)}<i>{i + 1}</i></span><b>{x[1]}</b><small>{m}</small></button>' for i, (x, m) in enumerate(zip(CDT, CDT_NHO)))
-    the += f'<button type="button" role="tab" id="lop-{n}-nut" aria-controls="lop-{n}" aria-selected="false" tabindex="-1" class="cdt__nghi"><img src="assets/img/rung-tre-sang-640.webp" alt="" width="136" height="110"><b>Khép lại buổi tập</b><small>Ngồi yên, nhận ra vài hơi thở</small></button>'
+    the += f'<button type="button" role="tab" id="lop-{n}-nut" aria-controls="lop-{n}" aria-selected="false" tabindex="-1" class="cdt__nghi"><img src="assets/img/chin-dong-tac/ngoi-yen.webp" alt="" width="136" height="110"><b>Khép lại buổi tập</b><small>Ngồi yên, nhận ra vài hơi thở</small></button>'
     ve = '<a class="cdt__ve-luoi" href="#bai-tap">Xem lại cả chín hình</a>'
     o = ''
     for i, (h, ten, phu, tu_the, lau, buoc, luu, xua, nay) in enumerate(CDT):
@@ -10915,7 +10915,7 @@ def cdt_bai():
   {mo_them('Vì sao có động tác này?', f'<p><b>Theo Đông y:</b> {xua}</p><p><b>Hiểu theo ngày nay:</b> {nay}</p>')}
   <p class="lop__toi"><button type="button" class="nut" data-lop-toi>{toi}</button>{ve}</p></article>"""
     o += f"""<article class="lop__o cdt__o" role="tabpanel" id="lop-{n}" aria-labelledby="lop-{n}-nut">
-  <div class="cdt__dau"><span class="cdt__hinh"><img src="assets/img/rung-tre-sang-640.webp" alt="Nắng sớm trong rừng tre" width="300" height="243"></span><div><p class="cdt__nhan">Khép lại</p><h3>Ngồi yên, nhận ra vài hơi thở</h3><p>Chỉ quan sát, không điều chỉnh.</p></div></div>
+  <div class="cdt__dau"><span class="cdt__hinh"><img src="assets/img/chin-dong-tac/ngoi-yen.webp" alt="Người ngồi yên đón nắng sớm" width="300" height="243"></span><div><p class="cdt__nhan">Khép lại</p><h3>Ngồi yên, nhận ra vài hơi thở</h3><p>Chỉ quan sát, không điều chỉnh.</p></div></div>
   <dl class="cdt__ba"><div class="bx__d bx__d--than"><dt>Thân</dt><dd>Chỗ nào vừa ấm lên, nhẹ đi?</dd></div><div class="bx__d bx__d--tam"><dt>Tâm</dt><dd>Lòng đang yên, hay còn vội?</dd></div><div class="bx__d bx__d--tri"><dt>Trí</dt><dd>Động tác nào hợp với mình nhất?</dd></div></dl>
   <p>Không cần trả lời cho đúng. Nhận ra là đủ. Chúc bạn một ngày an lành.</p><p class="lop__toi">{ve}</p></article>"""
     return f'<div class="lop cdt" data-lop><div class="lop__the" role="tablist" aria-label="Chọn động tác">{the}</div><div class="lop__khung">{o}</div></div>'
@@ -10925,7 +10925,7 @@ CDT_MO_TA = 'Chín động tác dưỡng sinh buổi sáng, 15–20 phút, có h
 chin_dong_tac = f"""
 <div class="ntc bx-trang ht-tru cdt-trang">
 <section class="cdt-bia" aria-labelledby="cdt-ten">
-  <picture><source media="(max-width:899px)" srcset="assets/img/rung-tre-sang-dt-900.webp" width="900" height="675"><img src="assets/img/rung-tre-sang-ngang-1920.webp" alt="Buổi sáng yên tĩnh: nắng sớm xuyên qua rừng tre" width="1920" height="1080" fetchpriority="high"></picture>
+  <picture><source media="(max-width:899px)" srcset="assets/img/chin-dong-tac/bia-sang-dt.webp" width="882" height="836"><img src="assets/img/chin-dong-tac/bia-sang.webp" alt="Buổi sáng trong lành: người ngồi xếp bằng, dang rộng hai tay đón nắng bên hiên gỗ, ấm trà và hoa sen" width="1798" height="660" fetchpriority="high"></picture>
   <div class="cdt-bia__chu"><p class="cdt-bia__nhan">Tự dưỡng sinh tại nhà</p>
     <h1 id="cdt-ten"><span class="cdt-bia__9" aria-hidden="true">9</span><span class="an-chu">Chín </span><span class="cdt-bia__ten">động tác <em>dưỡng sinh buổi sáng</em></span></h1>
     <ul><li>{hinh('dong-ho', 26)}15–20 phút</li><li>{hinh('nha', 26)}Làm tại nhà</li><li>{hinh('ban-tay', 26)}Dễ thực hành</li></ul>
@@ -11313,7 +11313,7 @@ CN_MO_TA = {**{k: e['seo_mo_ta'] for k, e in SKN.items()}, **{k: e['mo_ta_trang'
             GM_TEN: 'Đức là chân thành, Nghiêm là cẩn trọng, Trí là hiểu biết: ba chữ 德嚴智 Nguyễn Quý Nhơn giữ khi học và làm nghề chăm sóc sức khỏe.',
             CC_TEN: 'Từ một kỹ sư đau bệnh nhiều năm đến Y sĩ Y học cổ truyền: bảy chặng đường của Nguyễn Quý Nhơn (Thầy Nhơn), người chăm sóc sức khỏe tự nhiên.'}
 # Ảnh hiện khi chia sẻ link lên Facebook, Zalo: anh-goc/og/tao.js vẽ ra site/assets/img/og/<tên>.jpg (1200×630)
-_og = {**{k: e['og'] for k, e in SKN.items()}, **{k: e['og'] for k, (e, m) in SKN_CON.items()}, LT_TEN: 'giai-ma', CDT_TEN: 'chin-dong-tac-buoi-sang', 'st-hoi-tho.html': 'hoi-tho', 'suc-khoe-tu-than.html': 'suc-khoe-tu-than', 'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
+_og = {**{k: e['og'] for k, e in SKN.items()}, **{k: e['og'] for k, (e, m) in SKN_CON.items()}, LT_TEN: 'giai-ma', CDT_TEN: 'chin-dong-tac-don-nang', 'st-hoi-tho.html': 'hoi-tho', 'suc-khoe-tu-than.html': 'suc-khoe-tu-than', 'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
        XB_TEN: 'hoc-xoa-bop', YT_TEN: 'hoc-yoga', 'dat-lich.html': 'dat-lich', 'hv-dang-ky.html': 'cong-viec',
        **{pe_khoa(b): b['slug'] for b in PE_HIEN if b['id'] in PE_NGAN}}
 ANH_OG.pop(CC_TEN, None)
