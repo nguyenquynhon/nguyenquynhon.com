@@ -1044,37 +1044,15 @@ window.addEventListener('hashchange', moTheoDiaChi);
   if (document.readyState === 'complete') mo(); else addEventListener('load', mo);
 })();
 
-/* Trang chủ · Ba tin nổi: hiện khi khách mở nguyenquynhon.com, tự chạy lần lượt, chạm vào thì dừng.
+/* Trang chủ · Ba tin nổi: khung đứng yên, hiện khi khách mở nguyenquynhon.com.
    Khách đang xem trang khác trong web rồi về trang chủ (hoặc bấm nút lùi) thì không hiện lại. */
 (() => {
   const k = document.querySelector('[data-tin-noi]');
-  if (!k || !k.showModal) return;
+  if (!k || !k.showModal || !k.querySelector('li')) return;
   const tu = performance.getEntriesByType('navigation')[0];
   if (document.referrer.startsWith(location.origin + '/') || (tu && tu.type === 'back_forward')) return;
-  const o = [...k.querySelectorAll('.tin-noi__o')], cham = k.querySelector('.tin-noi__cham');
-  let i = 0, dong = 0, x0 = null;
-  const mo = (n) => {
-    i = (n + o.length) % o.length;
-    o.forEach((e, j) => e.classList.toggle('tin-noi__o--mo', j === i));
-    [...cham.children].forEach((b, j) => b.setAttribute('aria-current', String(j === i)));
-  };
-  const dung = () => clearInterval(dong);
-  o.forEach((e, j) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('aria-label', `Tin ${j + 1}: ${e.querySelector('h2').textContent}`);
-    b.addEventListener('click', () => mo(j));
-    cham.append(b);
-  });
-  mo(0);
-  k.addEventListener('pointerdown', (e) => { dung(); x0 = e.clientX; });
-  k.addEventListener('keydown', (e) => { dung(); const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) mo(i + d); });
-  k.addEventListener('pointerup', (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 45) mo(i + (e.clientX < x0 ? 1 : -1)); x0 = null; });
-  k.addEventListener('dragstart', (e) => e.preventDefault());
   k.addEventListener('click', (e) => { if (e.target === k || e.target.closest('[data-tin-dong]')) k.close(); });
-  k.addEventListener('close', dung);
   k.showModal();
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) dong = setInterval(() => mo(i + 1), 5000);
 })();
 
 /* Sức khỏe tự thân · Bánh xe năm trụ cột: chọn trụ cột nào thì bánh xe quay đưa trụ cột ấy lên đỉnh. Tắt JavaScript thì hiện đủ năm khung. */
