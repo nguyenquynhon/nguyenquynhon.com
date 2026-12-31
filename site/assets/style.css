@@ -5981,3 +5981,7 @@ body:has(.skn1){overflow-x:hidden}body:has(.skn) .vet{display:none}
 .cdt-bia ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 0;padding:0}.cdt-bia li{display:flex;align-items:center;gap:7px;margin:0;padding:5px 13px 5px 9px;border:1.5px solid #E3C47F;border-radius:99px;background:#0E3320;color:#FFF6DC;font-size:16px}
 @media(max-width:899px){.cdt-bia{padding-top:72px}.cdt-bia picture{display:block;position:relative}.cdt-bia picture::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 74% at 0 72%,#0C2A18 62%,transparent)}body:has(.cdt-bia) .vet{text-shadow:0 1px 4px #000,0 0 8px #000}}
 @media(min-width:900px){.cdt-bia picture img{height:min(640px,41vw);object-fit:cover;object-position:80% 100%}.cdt-bia__chu{position:absolute;left:22%;right:27%;bottom:0;top:72px;display:flex;flex-direction:column;justify-content:center;margin:0;padding:0;background:none}.cdt-bia__9{font-size:clamp(130px,14vw,190px)}.cdt-bia__ten{font-size:clamp(46px,5vw,68px)}.cdt-bia__ten em{font-size:clamp(32px,3.5vw,46px)}}
+
+/* Chín động tác: năm lợi ích (chữ theo tranh Thầy Nhơn) */
+.ntc .ntc-muc h2.cdt-loi{margin-top:44px}.ntc .cdt-loi__luoi{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:none}.cdt-loi__luoi>*{flex:0 1 calc(33.333% - 8px);margin:0}
+@media(min-width:900px){.cdt-loi__luoi>*{flex-basis:calc(20% - 10px)}}
