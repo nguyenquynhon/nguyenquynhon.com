@@ -10958,7 +10958,8 @@ def skn_trang(e):
     ics = f"/su-kien/{e['slug']}.ics"
     ban_do = f'href="{g(e["ban_do"])}" target="_blank" rel="noopener"'
     tk = ''.join(f'<li><a href="{x["duong"]}"><img src="{x["anh"]}" alt="" loading="lazy"><b>{x["tieu_de"]}</b></a></li>' for x in e['tong_ket'])
-    anh_noi = ''.join(f'<img src="{A}{t}.webp" alt="{m}" width="720" height="840" loading="lazy">' for t, m in e.get('noi_anh', []))
+    lang = f'<picture><source media="(min-width:700px)" srcset="{A}{e["nghi_anh"]}-ngang.webp"><img src="{A}{e["nghi_anh"]}-dung.webp" alt="" width="780" height="960" loading="lazy"></picture>' if e.get('nghi_anh') else ''
+    anh_noi = ''.join(f'<img src="{A}{t}.webp" alt="{m}" width="{r}" height="{c}" loading="lazy">' for t, m, r, c in e.get('noi_anh', []))
     chia = '''<button type="button" data-sk-chia="zalo">Zalo</button><button type="button" data-sk-chia="facebook">Facebook</button><button type="button" data-sk-chia="chep">Sao chép liên kết</button>'''
     return f"""
 <div class="skn" data-su-kien data-bat-dau="{e['bat_dau']}" data-ket-thuc="{e['ket_thuc']}" data-han="{e['han']}">
@@ -11000,7 +11001,7 @@ def skn_trang(e):
     <div><p>Bấm nút để xem đường đi, hoặc quét mã bằng một điện thoại khác.</p>
     <p class="skn-dd__nut"><a class="nut" {ban_do}>Mở Google Maps</a><a class="nut vien" href="{tel}">Gọi Ban tổ chức</a></p></div></div>
 </div></section>
-<section class="skn-muc skn-nghi" aria-label="Một khoảng lặng"><i aria-hidden="true"></i><p>{'<br>'.join(e['nghi'])}</p></section>
+<section class="skn-muc skn-nghi{" skn-nghi--anh" if lang else ""}" aria-label="Một khoảng lặng">{lang}<i aria-hidden="true"></i><p>{'<br>'.join(e['nghi'])}</p></section>
 <section class="skn-muc skn-thu" id="loi-moi"><div class="khung skn-hep"><div class="skn-moi">
   <img src="assets/img/trang-chu/chan-dung-tron-400.webp" srcset="assets/img/trang-chu/chan-dung-tron-400.webp 400w, assets/img/trang-chu/chan-dung-tron-720.webp 720w" sizes="220px" alt="Chân dung Thầy Nhơn" width="400" height="400" loading="lazy">
   <h2>Lời mời từ Thầy Nhơn</h2>

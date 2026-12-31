@@ -24,5 +24,9 @@ ghep('vinh-danh.webp', ('vinh-danh-ao-trang.jpeg', (.055, .255, .985, .915)), ('
 # Ảnh bàn ăn cắt bên trái để tránh bảng quảng cáo phía sau
 ghep('tiec-trua.webp', ('tiec-nhom.jpeg', (0, .15, 1, .78)), ('tiec-ban-2.jpeg', (0, .35, .655, .648)), ('tiec-mon-1.jpeg', (.05, .165, .85, .81)))
 cat('an-binh-thien-1.png', (0, .39, 1, .75), (900, 703)).save(R / 'yoga-an-binh.webp', quality=80)
-cat('an-binh-thien-2.jpeg', (0, .18, 1, .72), (720, 840), True).save(R / 'an-binh-1.webp', quality=78)
+cat('thien-ben-suoi.jpeg', (0, .1, 1, .975), (720, 840)).save(R / 'an-binh-suoi.webp', quality=74)
 cat('an-binh-thien-3.jpeg', (0, .15, 1, .69), (720, 840), True).save(R / 'an-binh-2.webp', quality=78)
+cat('an-binh-san-gach.jpeg', (0, .15, 1, .75), (1125, 900)).point([round(255 * (i / 255) ** .74) for i in range(256)] * 3).save(R / 'an-binh-san.webp', quality=66)  # sáng nhẹ vùng bóng cây
+# Khoảng lặng: bàn tay bên suối, bản ngang cho máy tính, bản đứng cho điện thoại (bàn tay ở nửa dưới)
+cat('tay-an-ben-suoi.jpeg', (0, .47, 1, .83), (1500, 720)).save(R / 'lang-ngang.webp', quality=74)
+cat('tay-an-ben-suoi.jpeg', (.3, .24, .95, .84), (780, 960)).save(R / 'lang-dung.webp', quality=74)
