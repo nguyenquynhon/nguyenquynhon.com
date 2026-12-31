@@ -6,13 +6,44 @@
   const don = $('[data-sk-don]'), het = $('[data-sk-het]');
   const so = Object.fromEntries([...$$('[data-sk-so]')].map((x) => [x.dataset.skSo, x]));
   let cu = '';
+  // Tiến trình theo giờ Việt Nam: data-lich = "07:30|09:00|tên;…"
+  const LICH = (o.dataset.lich || '').split(';').filter(Boolean).map((x) => { const [a, b, ten] = x.split('|'), luc = (g) => Date.parse(o.dataset.batDau.slice(0, 11) + g + ':00+07:00'); return { tu: luc(a), den: luc(b), gio: a, ten }; });
+  let phanCu = -2;
+  const tien = (nay) => {
+    const i = LICH.findIndex((x) => nay >= x.tu && nay < x.den), pt = Math.min(100, Math.max(0, Math.floor((nay - BD) / (KT - BD) * 100)));
+    $$('[data-tt-so]').forEach((x) => { x.textContent = pt + '%'; });
+    $$('[data-tt-vach]').forEach((x) => { x.setAttribute('aria-valuenow', pt); x.firstElementChild.style.width = pt + '%'; });
+    if (i === phanCu) return;
+    phanCu = i;
+    $$('[data-tt-nay]').forEach((x) => { x.textContent = LICH[i] ? LICH[i].ten : ''; });
+    $$('[data-tt-ke]').forEach((x) => { const k = LICH[i + 1]; x.textContent = i < 0 ? '' : k ? `Tiếp theo, ${k.gio}: ${k.ten}` : 'Phần cuối của buổi lễ'; });
+    $$('[data-tt-phan]').forEach((x, n) => {
+      const xong = nay >= LICH[n].den, dang = n === i, t = x.querySelector('[data-tt-nhan]');
+      const gio = $$('.skn-lt__chon label')[n]; if (gio) gio.classList.toggle('xong', xong);
+      x.classList.toggle('dang', dang); t.hidden = !xong && !dang; t.classList.toggle('dang', dang); t.textContent = dang ? 'Đang diễn ra' : '✓ Đã xong';
+    });
+    const chon = $$('[name=skn-gio]')[i]; if (chon) chon.checked = true;  // điện thoại: mở sẵn phần đang diễn ra
+  };
+  let thuCu = null; try { thuCu = JSON.parse(localStorage.getItem('sk-thu-moi-' + o.dataset.ma)); } catch { /* máy chặn lưu */ }
   const nhip = () => {
     const nay = Date.now(), khi = nay < BD ? 'truoc' : nay < KT ? 'trong' : 'sau', khoa = khi + (nay > HAN);
     if (khoa !== cu) {
       cu = khoa;
+      if (nay > HAN) $$('[data-sk-cta]').forEach((x) => {  // hết hạn: nút thành lời báo; ai đã đăng ký trên máy này thì mở lại thư mời
+        if (thuCu && thuCu.ten) { x.textContent = 'Mở thư mời của tôi'; if (!x.classList.contains('skb__nut')) x.dataset.khi = 'truoc trong'; }
+        else { x.textContent = 'Đã hết hạn đăng ký'; x.removeAttribute('href'); x.classList.add('skn-khoa'); }
+      });
       $$('[data-khi]').forEach((x) => { x.hidden = !x.dataset.khi.split(' ').includes(khi); });
-      if (nay > HAN) { if (don && don.isConnected) don.hidden = true; if (het) het.hidden = false; $$('[data-sk-cta]').forEach((x) => { x.textContent = 'Liên hệ tham dự'; }); }
+      if (nay > HAN && don && don.isConnected) {
+        don.hidden = true; don.querySelectorAll('input,select,textarea,button').forEach((x) => { x.disabled = true; });
+        het.hidden = false; $$('[data-sk-con-han]').forEach((x) => { x.hidden = true; });
+        const cb = $('#chuan-bi'); if (cb) $('.skn-chia').before(cb);  // lời báo đứng trên, phần chuẩn bị xuống dưới
+        $('[data-sk-tieu]').textContent = khi === 'sau' ? 'Buổi lễ đã khép lại' : 'Đăng ký đã đóng';
+        $('[data-sk-tieu]').previousElementSibling.textContent = khi === 'sau' ? 'Cảm ơn quý anh chị' : 'Hẹn gặp quý anh chị';
+      }
     }
+    if (khi === 'trong') tien(nay);
+    if (khi === 'sau') $$('[data-tt-nhan]').forEach((x) => { x.hidden = true; }), $$('.skn-lt__chon .xong').forEach((x) => x.classList.remove('xong'));
     if (khi !== 'truoc') return khi === 'sau';
     if (!so.ngay) return false;
     const s = Math.max(0, Math.floor((BD - nay) / 1000));
@@ -29,6 +60,7 @@
   if (THU && daCo && daCo.ten) {
     const n = document.createElement('div'), b = document.createElement('button');
     n.className = 'skn-nut skn-mo-lai'; b.type = 'button'; b.className = 'nut vien'; b.textContent = 'Mở lại thư mời đã đăng ký';
+    n.dataset.khi = 'truoc trong'; n.hidden = Date.now() >= KT;  // thư mời mở lại được tới hết buổi lễ
     b.addEventListener('click', () => moThu(n, daCo)); n.append(b); (don.closest('[data-khi]') || don).before(n);
   }
 

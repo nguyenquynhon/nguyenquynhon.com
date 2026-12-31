@@ -6001,3 +6001,16 @@ body:has(.skn1){overflow-x:hidden}body:has(.skn) .vet{display:none}
 .cd-bo{display:grid;gap:24px;margin:24px 0}.cd-bo figure{margin:0!important}.cd-bo a{display:block}.cd-bo img{display:block;width:100%;height:auto;margin:0!important;border-radius:12px}
 .cd-bo figcaption{margin:8px 0 0!important;padding:0!important;font:500 16px/1.45 var(--sans);color:var(--chu);text-align:center}
 @media(min-width:760px){.cd-bo{grid-template-columns:1fr 1fr;align-items:start}.cd-bo figure:first-child:nth-last-child(odd){grid-column:1/-1}.cd-bo figure:nth-child(2) img,.cd-bo figure:nth-child(3) img{aspect-ratio:1;object-fit:cover;object-position:50% 70%}.cd-bo figure:nth-child(n+4) img{aspect-ratio:4/3;object-fit:cover}}
+
+/* Tiến trình buổi lễ, nút khi hết hạn (31/12/2026) */
+.skn-tien{box-sizing:border-box;width:100%;max-width:min(92vw,560px);margin:0 auto;padding:12px 16px;border-radius:18px;background:linear-gradient(180deg,#1F4D33,#0D3322);box-shadow:inset 0 0 0 1.5px #E2BE6B,0 8px 20px #0D332255;color:#FFFBEA;text-align:center}
+.skn-tien[hidden]{display:none}.skn .skn-tien p{margin:0;color:#FFFBEA;line-height:1.3}.skn .skn-tien__dau{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:17px;font-weight:600}.skn-tien__dau b{font:700 28px/1 "Playfair DNT",var(--serif);color:#FFD983}
+.skn-tien__vach{height:12px;margin:8px 0 10px;border-radius:99px;background:#FFFBEA2E;overflow:hidden}.skn-tien__vach i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#E2A93B,#FFE08A);transition:width .6s}
+.skn .skn-tien .skn-tien__nay{font:700 clamp(20px,5.4vw,24px)/1.25 var(--serif);color:#FFD983;text-wrap:balance}.skn .skn-tien .skn-tien__ke{margin-top:4px;font-size:15.5px;text-wrap:balance}
+.skn2 .skn-tien{margin-block:18px}.skn2 .skn-tt{width:fit-content;margin:14px auto}
+.skn .skn-tt-nhan{width:fit-content;margin:0 0 8px;padding:4px 14px;border-radius:99px;background:#E3EEDF;color:#1B5A34;font-size:16px;font-weight:700}.skn .skn-tt-nhan.dang{background:#A3191A;color:#fff}.skn-tt-nhan[hidden],.skn [data-sk-con-han][hidden]{display:none}
+.skn .skn-khoa{background:#E9E4D3;color:#4A4A38;box-shadow:inset 0 0 0 1.5px #A89B74;cursor:default;pointer-events:none}.skb__nut.skn-khoa::before,.skb__nut.skn-khoa::after{display:none}
+.skn-lt__chon .xong::after{content:"✓";position:absolute;top:-6px;right:-2px;width:24px;height:24px;border-radius:50%;background:#1B6B3A;color:#fff;font-size:15px;line-height:24px}
+.skn .skb .skn-tien{width:calc(var(--u)*90);max-width:none;padding:calc(var(--u)*1.8) calc(var(--u)*4.5)}.skn .skb .skn-tien__dau{font-size:max(15px,calc(var(--u)*4.2))}.skb .skn-tien__dau b{font-size:calc(var(--u)*6.800)}.skb .skn-tien__vach{height:calc(var(--u)*2.4);margin:calc(var(--u)*1.2) 0}.skn .skb .skn-tien .skn-tien__nay{font-size:max(16px,calc(var(--u)*4.800));white-space:nowrap}.skb .skn-tien__ke{display:none}
+@media(min-width:900px){.skn .skb .skn-tien{width:calc(var(--u)*84)}}
+.skn .skn-xong{margin-bottom:18px}
