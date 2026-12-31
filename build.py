@@ -10096,26 +10096,26 @@ def _vn_cua(ten, d1, d2, h, ic, o, n):
 
 
 # ---- Ba tin nổi trước khi vào trang chủ (Thầy giao 31/12/2026). Chỉ có ở trang chủ; mở link sự kiện hay bài viết thì vào thẳng. ----
-# (nhãn, tên, dòng phụ, ảnh 3:2 hoặc danh sách hình, chữ trên nút, địa chỉ, giờ tự ẩn hoặc ''). Ảnh: anh-goc/tin-noi/cat.py. JS [data-tin-noi] trong main.js, CSS .tin-noi.
+# Cả ba tin hiện cùng lúc: tin ĐẦU có hình to, các tin sau là hàng tiêu đề. Tin đầu hết giờ thì tự ẩn, tin kế tự lên chỗ hình to.
+# (nhãn, tên, dòng phụ, ảnh, mô tả ảnh, chữ trên nút, địa chỉ, giờ tự ẩn hoặc ''). Mỗi tin hai ảnh: <ảnh>.webp và <ảnh>-nho.webp, làm bằng anh-goc/tin-noi/cat.py.
 TIN_NOI = [
-    ('Tự chăm sóc tại nhà', 'Chín động tác dưỡng sinh', 'Trước khi ngủ · 15 đến 20 phút', ('chin-dong-tac', 'Tranh chín động tác trước khi ngủ: chải tóc, dưỡng mắt, xoa mặt, xoa lưng, xoa bụng'), 'Xem chín động tác', CDT_TEN, ''),
-    ('Đà Nẵng · 26/12/2026', 'Lễ tốt nghiệp Yoga trị liệu 100 giờ', 'Huấn luyện viên khóa K01', ('tot-nghiep-k01', 'Học viên khóa K01 Yoga trị liệu cùng ngồi thiền tại lớp học Đà Nẵng'), 'Xem bài viết', '/cong-dong/bai?id=24', ''),
-    *[(f"Quảng Ngãi · {e['ngay_ngan']}", 'Lễ tốt nghiệp Kỹ thuật viên', 'Chăm sóc sức khỏe bằng Y học cổ truyền', ('le-tot-nghiep-2027', 'Buổi thiền tại Khu du lịch sinh thái An Bình'), 'Xem thư mời', f"su-kien-{e['slug']}.html", e['ket_thuc'])
+    *[(f"Sắp diễn ra · Chủ nhật {e['ngay_ngan']}", 'Lễ tốt nghiệp Kỹ thuật viên', 'Giao lưu cộng đồng đầu năm tại Khu du lịch sinh thái An Bình, Quảng Ngãi.', 'le-tot-nghiep-2027', 'Thiệp mời Lễ tốt nghiệp bên hồ sen', 'Xem thư mời', f"su-kien-{e['slug']}.html", e['ket_thuc'])
       for e in [json.loads((pathlib.Path(__file__).parent / 'noi-dung/su-kien/le-tot-nghiep-2027.json').read_text(encoding='utf-8'))]],
+    ('Tự chăm sóc tại nhà', 'Chín động tác trước khi ngủ', 'Tự dưỡng sinh bằng đôi bàn tay, 15 đến 20 phút mỗi tối.', 'chin-dong-tac', 'Tranh chín động tác trước khi ngủ: chải tóc, dưỡng mắt, xoa mặt, xoa lưng, xoa bụng', 'Xem chín động tác', CDT_TEN, ''),
+    ('Đà Nẵng · 26/12/2026', 'Lễ tốt nghiệp Yoga trị liệu K01', 'Huấn luyện viên Yoga trị liệu 100 giờ.', 'tot-nghiep-k01', 'Học viên khóa K01 Yoga trị liệu cùng ngồi thiền tại lớp học Đà Nẵng', 'Xem bài viết', '/cong-dong/bai?id=24', ''),
 ]
 
 
 def tin_noi():
-    def o(nhan, ten, phu, anh, nut, url, het):
-        h = (f'<span class="tin-noi__hinh" aria-hidden="true">{"".join(hinh(x, 96) for x in anh)}</span>' if isinstance(anh, list) else
-             f'<img class="tin-noi__anh" src="assets/img/tin-noi/{anh[0]}.webp" alt="{anh[1]}" width="840" height="560" loading="lazy" decoding="async">')
-        return (f'<article class="tin-noi__o"{f" data-het={chr(34)}{het}{chr(34)}" if het else ""}>{h}<div class="tin-noi__chu"><p>{nhan}</p><h2>{ten}</h2><p>{phu}</p>'
-                f'<a class="tin-noi__nut" href="{url}">{nut} <i aria-hidden="true">›</i></a></div></article>')
-    return f'''<dialog class="tin-noi" data-tin-noi autofocus aria-label="Tin mới từ Thầy Nhơn">
-<button class="tin-noi__x" type="button" data-tin-dong aria-label="Đóng tin">×</button>
-<div class="tin-noi__ds">{''.join(o(*t) for t in TIN_NOI)}</div>
-<div class="tin-noi__cham" role="group" aria-label="Chọn tin"></div>
-<button class="tin-noi__vao" type="button" data-tin-dong>Vào trang chủ</button>
+    def o(nhan, ten, phu, anh, alt, nut, url, het):
+        return (f'<li{f" data-het={chr(34)}{het}{chr(34)}" if het else ""}><a class="tin-noi__o" href="{url}">'
+                f'<img class="tin-noi__to" src="assets/img/tin-noi/{anh}.webp" alt="{alt}" width="1000" height="442" loading="lazy" decoding="async">'
+                f'<img class="tin-noi__nho" src="assets/img/tin-noi/{anh}-nho.webp" alt="" width="200" height="200" loading="lazy" decoding="async">'
+                f'<span class="tin-noi__chu"><small>{nhan}</small><b>{ten}</b><span>{phu}</span></span>'
+                f'<span class="tin-noi__nut">{nut} <i aria-hidden="true">↗</i></span><i class="tin-noi__di" aria-hidden="true">↗</i></a></li>')
+    return f'''<dialog class="tin-noi" data-tin-noi autofocus aria-labelledby="tin-noi-ten">
+<div class="tin-noi__dau"><h2 id="tin-noi-ten">Tin từ Thầy Nhơn</h2><button type="button" data-tin-dong aria-label="Đóng tin, vào trang chủ">×</button></div>
+<ul>{''.join(o(*t) for t in TIN_NOI)}</ul>
 </dialog>'''
 
 
