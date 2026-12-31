@@ -5937,6 +5937,27 @@ body:has(.skn1){overflow-x:hidden}body:has(.skn) .vet{display:none}
 .skn-lt__chon{display:none}.skn-lt li{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:20px}.skn-lt li:nth-child(2){grid-template-columns:1fr 1.25fr}.skn-lt li:nth-child(2) .skn-hoa{order:2}.skn-lt li+li{margin-top:-10px}.skn-lt__chu{margin-top:0}.skn-lt li:nth-child(odd) .skn-gio{margin-left:-26px!important}.skn-hoa span:nth-child(n+2){--tan:linear-gradient(transparent,#000 16%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}.skn-lt li:nth-child(1) .skn-hoa img{aspect-ratio:5/4}
 .skn2--y-nghia .skn-lang{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:20px}.skn-dd__anh .skn-hoa{grid-template-columns:1.5fr 1fr 1fr}.skn-dd__anh .skn-hoa span{grid-column:auto!important;margin-top:0!important;aspect-ratio:auto!important;height:470px}}
 @media(prefers-reduced-motion:reduce){.skn-hoa img,.skn-hoa--la::before,.skb__nut::after{animation:none}}
+/* Ba tin nổi trước khi vào trang chủ (Thầy 31/12/2026) */
+.tin-noi{box-sizing:border-box;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 20px);margin:auto;padding:0 0 14px;border:2px solid #D4B36A;border-radius:22px;background:#FBF4E2;color:#12301F;overflow:hidden auto;box-shadow:0 24px 70px #000A;text-align:center}
+.tin-noi[open]{animation:tin-noi-len .45s ease-out}.tin-noi::backdrop{background:#02150EC7}
+@keyframes tin-noi-len{from{opacity:0;transform:translateY(26px)}}
+.tin-noi:focus{outline:0}.tin-noi__ds{display:grid;touch-action:pan-y;overflow:hidden}.tin-noi__o{display:flex;flex-direction:column;grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transform:translateX(22px);transition:opacity .5s,transform .5s,visibility .5s}
+.tin-noi__o--mo{opacity:1;visibility:visible;transform:none}
+.tin-noi__anh,.tin-noi__hinh{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 0}
+.tin-noi__hinh{box-sizing:border-box;display:grid;grid-template:1fr 1fr/repeat(3,1fr);gap:10px;padding:18px 58px;background:radial-gradient(circle at 50% 30%,#17573A,#073B28)}
+.tin-noi__hinh .hinh{width:100%;height:100%;min-height:0;box-sizing:border-box;padding:6px;border-radius:16px;background:#FBF4E2;object-fit:contain}
+.tin-noi__chu{flex:1;display:flex;flex-direction:column;padding:14px 18px 4px}.tin-noi__chu p{margin:0;font:500 17px/1.4 var(--sans);color:#33473A}
+.tin-noi__chu p:first-child{font-weight:700;color:#8A5A0B}
+.tin-noi__chu p:nth-of-type(2){margin-bottom:14px}.tin-noi__chu h2{margin:4px 0 6px;font:700 27px/1.2 var(--serif);color:#0B3D27;text-wrap:balance}
+.tin-noi__nut{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin:auto 0 0;border-radius:26px;background:#0F4A2F;color:#FFF4D2!important;font:700 19px/1.2 var(--sans);text-decoration:none}
+.tin-noi__cham{display:flex;justify-content:center}.tin-noi__cham button{width:44px;height:36px;padding:0;border:0;background:none;cursor:pointer}
+.tin-noi__cham button::before{content:"";display:block;width:12px;height:12px;margin:auto;border-radius:6px;background:#B9AE8C;transition:width .3s}
+.tin-noi__cham [aria-current=true]::before{width:30px;background:#0F4A2F}
+.tin-noi__vao{min-height:46px;padding:0 26px;border:1.5px solid #0F4A2F;border-radius:23px;background:none;color:#0F4A2F;font:600 18px/1.2 var(--sans);cursor:pointer}
+.tin-noi__x{position:absolute;z-index:2;right:10px;top:10px;width:46px;height:46px;padding:0;border:2px solid #FBF4E2;border-radius:50%;background:#073B28E6;color:#FFF4D2;font:400 30px/1 var(--sans);cursor:pointer}
+.tin-noi :is(a,button):focus-visible{outline:3px solid #C8860D;outline-offset:2px}
+@media(max-height:660px){.tin-noi :is(.tin-noi__anh,.tin-noi__hinh){aspect-ratio:2/1}.tin-noi__chu{padding-top:10px}.tin-noi__chu h2{font-size:24px}.tin-noi__nut{min-height:48px}}
+@media(prefers-reduced-motion:reduce){.tin-noi,.tin-noi__o{animation:none!important;transition:none}}
 /* Thẻ sự kiện ở trang chủ */
 .vuon__sk{display:flex;align-items:center;gap:10px;min-height:48px;margin:0 14px;padding:4px 14px;border-radius:14px;border:1.5px solid #D4B36A;background:#073B28E6;color:#F7F4E9!important;text-decoration:none;line-height:1.25}
 .vuon__sk .hinh{flex:none;width:34px;height:34px}.vuon__sk span{flex:1}.vuon__sk b{font:700 18px/1.2 var(--serif);color:#EFD28E}.vuon__sk small{font-size:16px;white-space:nowrap}.vuon__sk i{font:400 28px/1 var(--serif);color:#EFD28E}

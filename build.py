@@ -10095,6 +10095,30 @@ def _vn_cua(ten, d1, d2, h, ic, o, n):
             f'<span class="vuon__nhan">{_vn_ic(ic)}<b>{d1} <br>{d2}</b></span></a></li>')
 
 
+# ---- Ba tin nổi trước khi vào trang chủ (Thầy giao 31/12/2026). Chỉ có ở trang chủ; mở link sự kiện hay bài viết thì vào thẳng. ----
+# (nhãn, tên, dòng phụ, ảnh 3:2 hoặc danh sách hình, chữ trên nút, địa chỉ, giờ tự ẩn hoặc ''). Ảnh: anh-goc/tin-noi/cat.py. JS [data-tin-noi] trong main.js, CSS .tin-noi.
+TIN_NOI = [
+    ('Tự chăm sóc tại nhà', 'Chín động tác dưỡng sinh', 'Trước khi ngủ · 15 đến 20 phút', ('chin-dong-tac', 'Tranh chín động tác trước khi ngủ: chải tóc, dưỡng mắt, xoa mặt, xoa lưng, xoa bụng'), 'Xem chín động tác', CDT_TEN, ''),
+    ('Đà Nẵng · 26/12/2026', 'Lễ tốt nghiệp Yoga trị liệu 100 giờ', 'Huấn luyện viên khóa K01', ('tot-nghiep-k01', 'Học viên khóa K01 Yoga trị liệu cùng ngồi thiền tại lớp học Đà Nẵng'), 'Xem bài viết', '/cong-dong/bai?id=24', ''),
+    *[(f"Quảng Ngãi · {e['ngay_ngan']}", 'Lễ tốt nghiệp Kỹ thuật viên', 'Chăm sóc sức khỏe bằng Y học cổ truyền', ('le-tot-nghiep-2027', 'Buổi thiền tại Khu du lịch sinh thái An Bình'), 'Xem thư mời', f"su-kien-{e['slug']}.html", e['ket_thuc'])
+      for e in [json.loads((pathlib.Path(__file__).parent / 'noi-dung/su-kien/le-tot-nghiep-2027.json').read_text(encoding='utf-8'))]],
+]
+
+
+def tin_noi():
+    def o(nhan, ten, phu, anh, nut, url, het):
+        h = (f'<span class="tin-noi__hinh" aria-hidden="true">{"".join(hinh(x, 96) for x in anh)}</span>' if isinstance(anh, list) else
+             f'<img class="tin-noi__anh" src="assets/img/tin-noi/{anh[0]}.webp" alt="{anh[1]}" width="840" height="560" loading="lazy" decoding="async">')
+        return (f'<article class="tin-noi__o"{f" data-het={chr(34)}{het}{chr(34)}" if het else ""}>{h}<div class="tin-noi__chu"><p>{nhan}</p><h2>{ten}</h2><p>{phu}</p>'
+                f'<a class="tin-noi__nut" href="{url}">{nut} <i aria-hidden="true">›</i></a></div></article>')
+    return f'''<dialog class="tin-noi" data-tin-noi autofocus aria-label="Tin mới từ Thầy Nhơn">
+<button class="tin-noi__x" type="button" data-tin-dong aria-label="Đóng tin">×</button>
+<div class="tin-noi__ds">{''.join(o(*t) for t in TIN_NOI)}</div>
+<div class="tin-noi__cham" role="group" aria-label="Chọn tin"></div>
+<button class="tin-noi__vao" type="button" data-tin-dong>Vào trang chủ</button>
+</dialog>'''
+
+
 home = f"""
 <div class="vuon">
 <picture class="vuon__nen"><source media="(min-width:1000px) and (min-height:560px) and (min-aspect-ratio:5/4)" type="image/webp" srcset="assets/img/trang-chu/vuon-mt-1100.webp 1100w, assets/img/trang-chu/vuon-mt-1536.webp 1536w" sizes="min(100vw, 150vh)"><img src="assets/img/trang-chu/vuon-dt-tren-640.webp" srcset="assets/img/trang-chu/vuon-dt-tren-640.webp 640w, assets/img/trang-chu/vuon-dt-tren-1024.webp 1024w" sizes="100vw" alt="" width="1024" height="900" fetchpriority="high" decoding="async"></picture>
@@ -10124,6 +10148,7 @@ home = f"""
     <p>{' · '.join(f'<a href="{u}">{t}</a>' for u, t in VN_CHINH_SACH)} · <button type="button" data-noi aria-pressed="true">Hình nổi: <b>Bật</b></button></p></div>
 </section>
 </div>
+{tin_noi()}
 """
 # Menu trang chủ: thêm liên hệ, chính sách (đầu trang còn nút nhạc và nút menu)
 VN_MENU_THEM = (f'<li class="menu__lh"><a href="tel:0915472315">Gọi 0915.472.315</a><a href="{ZALO}" target="_blank" rel="noopener">Nhắn Zalo</a>'
