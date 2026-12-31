@@ -2,9 +2,9 @@
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 630 } });
-  await p.goto('http://127.0.0.1:8000/suc-khoe-tu-than/chin-dong-tac-truoc-khi-ngu/');
-  await p.addStyleTag({ content: 'body>*:not(main){display:none!important}.vet,.noi{display:none!important}.cdt-bia picture img{height:630px!important;object-position:88% 100%!important}.cdt-bia__chu{top:0!important;left:16%!important;right:34%!important}.cdt-bia__9{font-size:220px!important}.cdt-bia__ten{font-size:78px!important}.cdt-bia__ten em{font-size:54px!important}.cdt-bia li{font-size:23px!important}.cdt-bia__nhan{font-size:32px!important}.cdt-bia__chu>p:last-child{display:none}' });
+  await p.goto('http://127.0.0.1:8000/suc-khoe-tu-than/chin-dong-tac-buoi-sang/');
+  await p.addStyleTag({ content: 'body>*:not(main){display:none!important}.vet,.noi{display:none!important}.cdt-bia picture img{height:630px!important;object-position:50% 60%!important}.cdt-bia__chu{top:0!important;left:5%!important;right:38%!important}.cdt-bia__9{font-size:220px!important}.cdt-bia__ten{font-size:78px!important}.cdt-bia__ten em{font-size:44px!important}.cdt-bia li{font-size:23px!important}.cdt-bia__nhan{font-size:32px!important}.cdt-bia__chu>p:last-child{display:none}' });
   await p.waitForTimeout(600);
-  await p.locator('.cdt-bia').screenshot({ path: __dirname + '/../../site/assets/img/og/chin-dong-tac-bia.jpg', type: 'jpeg', quality: 86 });
+  await p.locator('.cdt-bia').screenshot({ path: __dirname + '/../../site/assets/img/og/chin-dong-tac-buoi-sang.jpg', type: 'jpeg', quality: 86 });
   await b.close();
 })();
