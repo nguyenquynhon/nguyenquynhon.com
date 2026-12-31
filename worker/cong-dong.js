@@ -223,6 +223,9 @@ Hiểu mình · Biết chăm sóc · Sống tỉnh thức.`,
 // Thay vài câu trong bài đã gieo (một lần mỗi khóa), phần còn lại giữ nguyên kể cả chỗ Thầy đã sửa tay.
 // 23/12/2026: Thầy dặn không công khai đơn vị cấp chứng nhận khóa xoa bóp trên web, ai quan tâm thì tư vấn riêng. Khóa Yoga vẫn ghi Yoga Alliance.
 const THAY_CAU = [
+  // Thầy đổi hạn chót đăng ký 31/12/2026.
+  { khoa: 'le-tot-nghiep-2027-han', tieu_de: 'Lễ tốt nghiệp Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền · Giao lưu cộng đồng đầu năm 2027',
+    thay: [['Hạn đăng ký: thứ Năm 07/01/2027', 'Hạn chót đăng ký: 23h59 thứ Năm, ngày 07/01/2027'], ['Hạn đăng ký: thứ Năm, 07/01/2027', 'Hạn chót đăng ký: 23h59 thứ Năm, ngày 07/01/2027']] },
   { khoa: 'tot-nghiep-k01-le-chung', tieu_de: 'Gieo hạt yêu thương – Nở hoa an lạc: Lễ tốt nghiệp K01 Huấn luyện viên Yoga Trị liệu 100H tại Đà Nẵng',
     thay: [['đã diễn ra tại Đà Nẵng. Các học viên', 'đã diễn ra tại Đà Nẵng, trong buổi lễ chung với khóa HLV Yoga 200H và Sound Healer. Các học viên']] },
   // Lễ K01 đổi nơi vì thời tiết (Thầy báo 31/12/2026).
@@ -459,7 +462,7 @@ export class CongDong {
         if (d.website) return json({ ok: true });
         const sk = Object.hasOwn(SU_KIEN, d.le) ? SU_KIEN[d.le] : null;
         if (!sk) return loi('Không tìm thấy sự kiện này.');
-        if (homNay() > sk.han || Date.now() >= Date.parse(sk.ket_thuc)) return loi('Đã hết hạn xác nhận.');
+        if (homNay() > sk.han || Date.now() >= Date.parse(sk.ket_thuc)) return loi('Đã hết hạn đăng ký.');
         const ho_ten = chu(d.ho_ten, 80), dt = chu(d.dien_thoai, 20).replace(/[\s.()-]/g, '').replace(/^\+?84/, '0');
         if (!ho_ten || !/^0\d{9}$/.test(dt)) return loi('Xin ghi họ tên và số điện thoại đúng, đủ 10 số.');
         if (!sk.doi_tuong.includes(d.vai_tro)) return loi('Xin chọn quý vị là học viên hay khách mời.');
