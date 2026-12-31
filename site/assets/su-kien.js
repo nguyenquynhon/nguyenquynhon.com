@@ -48,11 +48,12 @@
       const r = await fetch('/api/cong-dong/dang-ky-su-kien', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(du) });
       const d = await r.json().catch(() => ({}));
       if (r.status === 409) {  // đã xác nhận trước đó: vẫn làm thư mời cho khách, đơn cũ giữ nguyên
-        noi(d.loi); nut.disabled = false;
+        noi(d.loi); nut.disabled = false; thu.so = d.so;
         if (THU) { const o = document.createElement('div'); don.after(o); const cuO = o.nextElementSibling; if (cuO && cuO.dataset.thu) cuO.remove(); o.dataset.thu = 1; moThu(o, thu, tep); o.scrollIntoView({ block: 'start' }); }
         return;
       }
       if (!r.ok || !d.ok || !d.ma) throw new Error(d.loi || '');  // chỉ báo thành công khi máy chủ đã lưu và trả mã đăng ký
+      thu.so = d.so;
       const x = document.createElement('div'), p = document.createElement('p'), m = document.createElement('p'), b = document.createElement('b');
       x.className = 'skn-xong'; x.tabIndex = -1; x.setAttribute('role', 'status');
       p.textContent = don.dataset.camOn; b.textContent = d.ma; m.append('Mã đăng ký: ', b); x.append(p, m);
