@@ -18,6 +18,14 @@
   }
   function ngayVN(s) { if (!s) return ''; const [y, m, d] = s.split('-'); return `${d}/${m}/${y}`; }
   function thu(s) { const [y, m, d] = s.split('-').map(Number); return THU[new Date(y, m - 1, d).getDay()]; }
+  // Chú thích ảnh theo tên tệp (bài nào đủ chú thích cho mọi ảnh thì hiện thành bộ ảnh lớn).
+  const CHU_THICH = {
+    'tot-nghiep-k01-2026-anh-chung.webp': 'Ảnh chung của buổi lễ: HLV Yoga 200H, HLV Yoga trị liệu và Sound Healer',
+    'tot-nghiep-k01-2026-nhan-chung-nhan.webp': 'Học viên nhận chứng nhận trên sân khấu',
+    'tot-nghiep-k01-2026-trao-chung-nhan.webp': 'Trao chứng nhận khóa học',
+    'tot-nghiep-k01-2026-chia-se.webp': 'Lời chia sẻ tại buổi lễ',
+    'tot-nghiep-k01-2026-khach-du-le.webp': 'Thầy cô, học viên và khách mời dự lễ',
+  };
   const anh = id => id.startsWith('/') ? id : `${API}anh/${id}`;
   const linkBai = b => `${goc}cong-dong/bai?id=${b.id}`;
   const sapToi = (b, homNay) => b.ngay && b.ngay >= homNay;
@@ -107,7 +115,12 @@
         return;
       }
       const doan = veNoiDung(b.noi_dung || '', b.tom_tat);
-      const hinh = b.anh.length ? h('div', { class: 'cd-hinh' + (b.anh.length === 1 ? ' cd-hinh--mot' : ' cd-hinh--day') },
+      // Mọi ảnh đều có chú thích thì xếp thành bộ ảnh lớn, không phải lướt ngang.
+      const bo = b.anh.length > 1 && b.anh.every(a => CHU_THICH[a.split('/').pop()]);
+      const hinh = bo ? h('div', { class: 'cd-bo' }, b.anh.map((a, i) => {
+        const chu = CHU_THICH[a.split('/').pop()];
+        return h('figure', {}, h('a', { href: anh(a), target: '_blank', rel: 'noopener', 'aria-label': `Xem ảnh lớn: ${chu}` }, h('img', { src: anh(a), alt: chu, loading: i ? 'lazy' : 'eager' })), h('figcaption', {}, chu));
+      })) : b.anh.length ? h('div', { class: 'cd-hinh' + (b.anh.length === 1 ? ' cd-hinh--mot' : ' cd-hinh--day') },
         b.anh.map((a, i) => h('a', { href: anh(a), target: '_blank', rel: 'noopener' }, h('img', { src: anh(a), alt: `${b.tieu_de} · ảnh ${i + 1}`, loading: i ? 'lazy' : 'eager' })))) : '';
       const ds = [veCD, h('p', { class: 'cd-bai__loai' }, h('span', { class: 'nhan' }, b.loai), sap ? h('span', { class: 'nhan cd-nhan-sap' }, 'Sắp diễn ra') : ''),
         h('h1', { style: 'font-size:clamp(32px,4.6vw,50px)' }, b.tieu_de), meta ? h('p', { class: 'meta' }, meta) : '', hinh, ...doan];

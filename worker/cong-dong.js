@@ -158,6 +158,10 @@ const DOI_ANH = [
   { khoa: 'tot-nghiep-k01-bo-thu-moi-cu', tieu_de: 'Gieo hạt yêu thương – Nở hoa an lạc: Lễ tốt nghiệp K01 Huấn luyện viên Yoga Trị liệu 100H tại Đà Nẵng',
     cu: ['trao-chung-nhan', 'thay-nhon', 'bich-phuong', 'pham-yen', 'thu-thuy', 'my-hanh', 'thu-huyen'].map(x => `/assets/img/cong-dong/tot-nghiep-k01-2026-${x}.webp`),
     moi: ['/assets/img/cong-dong/tot-nghiep-k01-2026-trao-chung-nhan.webp'] },
+  // Bốn ảnh buổi lễ Thầy gửi 31/12/2026. Chú thích từng ảnh: CHU_THICH trong site/assets/cong-dong.js.
+  { khoa: 'tot-nghiep-k01-bo-anh-buoi-le', tieu_de: 'Gieo hạt yêu thương – Nở hoa an lạc: Lễ tốt nghiệp K01 Huấn luyện viên Yoga Trị liệu 100H tại Đà Nẵng',
+    cu: ['/assets/img/cong-dong/tot-nghiep-k01-2026-trao-chung-nhan.webp'],
+    moi: ['anh-chung', 'nhan-chung-nhan', 'trao-chung-nhan', 'chia-se', 'khach-du-le'].map(x => `/assets/img/cong-dong/tot-nghiep-k01-2026-${x}.webp`) },
   // Poster chiêu sinh K02 (theo mẫu Thầy gửi 19/12/2026) + 6 ảnh lớp K01 Thầy gửi. Chạy sau CAP_NHAT nên dùng tiêu đề mới.
   { khoa: 'chieu-sinh-k02-poster-anh', cu: [], tieu_de: "Chiêu sinh K02 – Huấn luyện viên Yoga Trị liệu 100H tại Đà Nẵng · Khai giảng tháng 01/2027",
     moi: ["/assets/img/cong-dong/chieu-sinh-k02-2027-poster.webp", "/assets/img/cong-dong/lop-k01-yoga-tri-lieu-1.webp", "/assets/img/cong-dong/lop-k01-yoga-tri-lieu-2.webp", "/assets/img/cong-dong/lop-k01-yoga-tri-lieu-3.webp", "/assets/img/cong-dong/lop-k01-yoga-tri-lieu-4.webp", "/assets/img/cong-dong/lop-k01-yoga-tri-lieu-5.webp", "/assets/img/cong-dong/lop-k01-yoga-tri-lieu-6.webp"] },
@@ -219,6 +223,8 @@ Hiểu mình · Biết chăm sóc · Sống tỉnh thức.`,
 // Thay vài câu trong bài đã gieo (một lần mỗi khóa), phần còn lại giữ nguyên kể cả chỗ Thầy đã sửa tay.
 // 23/12/2026: Thầy dặn không công khai đơn vị cấp chứng nhận khóa xoa bóp trên web, ai quan tâm thì tư vấn riêng. Khóa Yoga vẫn ghi Yoga Alliance.
 const THAY_CAU = [
+  { khoa: 'tot-nghiep-k01-le-chung', tieu_de: 'Gieo hạt yêu thương – Nở hoa an lạc: Lễ tốt nghiệp K01 Huấn luyện viên Yoga Trị liệu 100H tại Đà Nẵng',
+    thay: [['đã diễn ra tại Đà Nẵng. Các học viên', 'đã diễn ra tại Đà Nẵng, trong buổi lễ chung với khóa HLV Yoga 200H và Sound Healer. Các học viên']] },
   // Lễ K01 đổi nơi vì thời tiết (Thầy báo 31/12/2026).
   { khoa: 'tot-nghiep-k01-dia-diem', tieu_de: 'Gieo hạt yêu thương – Nở hoa an lạc: Lễ tốt nghiệp K01 Huấn luyện viên Yoga Trị liệu 100H tại Đà Nẵng',
     thay: [['Làng Mê, Hòa Bắc, Đà Nẵng', 'Nhà hàng Du Thuyền Marina Restaurant, đường Trần Hưng Đạo, Sơn Trà, Đà Nẵng']] },
