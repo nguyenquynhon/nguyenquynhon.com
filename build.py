@@ -11264,9 +11264,8 @@ def skn_con(e, muc):
   <p class="skn-tay">Rất mong được đón quý anh chị</p>
   <h1 data-sk-tieu>Xác nhận tham dự</h1>
   <p class="skn-dd__phu">{e['ngay_chu']}<br>{e['gio_chu']}</p>{SKN_VACH}
-  {f'<section class="skn-cb" id="chuan-bi" data-khi="truoc trong"><h2>Chuẩn bị cho ngày lễ</h2><ul>{"".join(f"<li>{hinh(a, 64)}<div><b>{b}</b><p>{c}</p></div></li>" for a, b, c in e["chuan_bi"])}</ul><p class="skn-cb__nhac" data-sk-con-han>{e["chuan_bi_nhac"]}</p></section>' if e.get('chuan_bi') else ''}
   <div data-khi="truoc">
-  <p class="skn-loi" data-sk-con-han>Quý anh chị báo trước, để Ban tổ chức đón tiếp cho chu đáo.{' Gửi đơn xong, thư mời có tên quý anh chị sẽ hiện ngay để lưu về máy.' if e.get('thu_moi') else ''}</p>
+  <p class="skn-loi" data-sk-con-han>{'Điền xong, thư mời có tên quý anh chị sẽ hiện ngay.' if e.get('thu_moi') else 'Quý anh chị báo trước, để Ban tổ chức đón tiếp cho chu đáo.'}</p>
   <p class="skn-han" data-sk-con-han>Hạn chót đăng ký: <b>{e['han_chu']}</b></p>
   <p class="skn-sua-mo" data-sk-con-han><button type="button" data-sk-mo-sua>Đã đăng ký rồi? Sửa thông tin thiệp</button></p>
   <form class="form skn-don" data-sk-don data-cam-on="{e['loi_cam_on']}"{f' data-thu-moi="/assets/img/su-kien/{e["thu_moi"]}"' if e.get('thu_moi') else ''}>
@@ -11289,6 +11288,7 @@ def skn_con(e, muc):
     <label>Địa chỉ<input name="dia_chi" maxlength="160" autocomplete="street-address"></label>
     <label>Cần Ban tổ chức hỗ trợ gì<textarea name="ho_tro" rows="2" maxlength="300" placeholder="Ví dụ: chuẩn bị giúp thảm yoga, đi cùng trẻ nhỏ"></textarea></label>
     <label>Lời góp ý cho Ban tổ chức<textarea name="gop_y" rows="2" maxlength="500"></textarea></label></div>
+    {f'<section class="skn-cb" id="chuan-bi" data-khi="truoc trong"><h2>Chuẩn bị cho ngày lễ</h2><ul>{"".join(f"""<li><span class="skn-cb__anh"><img src="{A}{d}.webp" alt="" width="288" height="240" loading="lazy">{hinh(a, 40)}</span><div><b>{b}</b><p>{c}</p></div></li>""" for a, b, c, d in e["chuan_bi"])}</ul></section>' if e.get('chuan_bi') else ''}
     <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
     <label class="skn-dy"><input type="checkbox" name="dong_y" required><span>Tôi đồng ý cung cấp thông tin để Ban tổ chức liên hệ và chuẩn bị sự kiện. <a href="quyen-rieng-tu.html">Quyền riêng tư</a></span></label>
     <button class="nut" type="submit">Xác nhận tham dự</button>

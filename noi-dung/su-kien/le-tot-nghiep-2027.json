@@ -33,11 +33,10 @@
  "seo_tieu_de": "Lễ tốt nghiệp KTV chăm sóc sức khỏe YHCT 2027 | Thầy Nhơn",
  "seo_mo_ta": "Lễ tốt nghiệp Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền và giao lưu cộng đồng đầu năm 2027, ngày 10/01/2027 tại Khu du lịch sinh thái An Bình, Quảng Ngãi.",
  "chuan_bi": [
-  ["thien", "Yoga và Thiền", "Quý anh chị chủ động mang theo thảm. Mặc đồ yoga thun co giãn tốt, ưu tiên màu sáng hoặc màu trắng."],
-  ["tot-nghiep", "Vinh danh và tiệc trưa chay", "Mặc đồ thanh lịch, phù hợp với buổi trao chứng nhận và bữa tiệc. Bữa trưa là tiệc chay."],
-  ["may-anh", "Có quay phim, chụp hình", "Toàn bộ buổi lễ được quay phim, chụp hình. Quý anh chị chủ động trang điểm, để hình ảnh thêm xinh tươi, rạng rỡ. Ai không muốn lên hình, xin báo Ban tổ chức."]
- ],
- "chuan_bi_nhac": "Cần Ban tổ chức hỗ trợ điều gì, ví dụ chuẩn bị giúp thảm yoga, hoặc có lời góp ý, xin ghi ở bước 3 của đơn bên dưới.",
+    ["thien", "Yoga và Thiền", "Mang theo thảm. Mặc đồ yoga co giãn, màu sáng hoặc trắng.", "cb-yoga"],
+    ["tot-nghiep", "Vinh danh, tiệc trưa chay", "Mặc đồ thanh lịch, phù hợp buổi lễ.", "cb-le"],
+    ["may-anh", "Có quay phim, chụp hình", "Trang điểm cho thêm rạng rỡ. Không muốn lên hình, xin báo Ban tổ chức.", "cb-hinh"]
+  ],
  "mo_ta_trang": {
   "y-nghia": "Ý nghĩa Lễ tốt nghiệp Kỹ thuật viên chăm sóc sức khỏe bằng Y học cổ truyền: vinh danh, gặp gỡ và lan tỏa sức khỏe tỉnh thức.",
   "lich-trinh": "Lịch trình ngày 10/01/2027: 07:30 Yoga và Thiền, 09:00 vinh danh và trao chứng nhận, 10:00 tiệc trưa chay và giao lưu văn nghệ.",
