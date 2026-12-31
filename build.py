@@ -791,7 +791,7 @@ def trang(*a, **k):
     if DUONG.get(a[0], '').startswith(('hoc-vien/', 'dang-ky/')):  # trang của Học viện: logo Sức khỏe Tỉnh thức Việt (Thầy chốt 31/12/2026)
         i, j = html.find('<main'), html.find('</main>')
         html = html[:i] + re.sub(r'(assets/)dau-nyd-(?:nen-)?96\.png', r'\1logo-sktt-dia-192.webp', html[i:j]) + html[j:]
-    if a[0] in SKN:  # trang sự kiện: phông tải sau, chữ hiện ngay (đích Lighthouse 90 trong đặc tả 30/12/2026)
+    if a[0] in SKN or a[0] in SKN_CON:  # trang sự kiện: phông tải sau, chữ hiện ngay (đích Lighthouse 90 trong đặc tả 30/12/2026)
         html = re.sub(r'<link rel="stylesheet" (href="(?:https://fonts\.googleapis\.com/css2|/assets/font/noto-serif\.css)[^"]*")>', '<link rel="stylesheet" \\1 media="print" onload="this.media=&quot;all&quot;">', html)
     html = html.replace('<!--SKN-->', doi_link(skn_the_trang_chu(), a[0]) if '<!--SKN-->' in html else '')
     if a[0] == 'index.html':  # trang chủ có phần kết nối riêng (vuon__cuoi); tên web nằm trong trang, nhạc và liên hệ vào menu
@@ -800,6 +800,8 @@ def trang(*a, **k):
         html = re.sub(r'<footer class="chan2">.*?</footer>\s*<div class="noi".*?</div>', '', html, flags=re.S)
         if 'data-mo-tho' not in html:  # không có nút nào mở hộp thở thì khỏi tải ảnh bìa video
             html = re.sub(r'<div class="hop" id="hop-tho".*?(?=<script|<footer)', '', html, flags=re.S)
+    if a[0] in SKN:  # tấm thiệp một màn hình: chân trang nằm ở các trang chi tiết
+        html = re.sub(r'<footer class="chan2">.*?</footer>\s*<div class="noi".*?</div>', '', html, flags=re.S)
     html = an_nhan_noi_bo(html, a[0])
     return html if a[0] in GIU_ANH_THAY else an_anh_thay(html)
 
@@ -9668,7 +9670,7 @@ PE_PAGES = [('pe/index.html', 'Chương trình thực hành · Tự đánh giá,
 QRT_TEN = 'quyen-rieng-tu.html'
 LT_TEN = 'st-luu-tam.html'
 LT_TEN_TRANG = 'Giải Mã Bản Đồ Sức Khỏe'  # tên trang, Thầy chốt 29/12/2026; đổi ở đây là đổi khắp web
-QRT_CAP_NHAT = '30/12/2026'
+QRT_CAP_NHAT = '31/12/2026'
 QRT_TOM = [
     ('sach', 'Đọc và tập', 'Không cần cho thông tin'), ('khien', 'Hỏi rất ít', 'Chỉ hỏi điều cần cho việc bạn chọn'),
     ('khoa', 'Không bán dữ liệu', 'Không quảng cáo, không theo dõi'), ('chia-khoa', 'Bạn làm chủ', 'Tự tải về, tự xóa, hoặc nhắn tôi')]
@@ -9706,7 +9708,7 @@ QRT_MUC = [
         'Nếu bạn chọn "Nhớ thông tin cho lần sau", web tạo tài khoản bằng số điện thoại và lưu tên cùng tình trạng sức khỏe vào tài khoản đó để tự điền sẵn khi bạn đặt lịch lần sau. Bạn xóa được ngay ở trang Đặt lịch bằng nút "Xóa thông tin đã nhớ". Muốn xóa cả đơn đã gửi, bạn nhắn tôi.',
         'Khách khác chỉ thấy mỗi ngày còn mấy chỗ, không thấy ai đã đặt. Địa chỉ IP được dùng để giới hạn số lần gửi, chống gửi rác.',
         'Trang <a href="hv-dang-ky.html">Đăng ký học</a> lưu họ tên, số điện thoại, chương trình bạn chọn, lời nhắn và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ lại. Bạn nhắn tôi thì đơn được xóa.',
-        'Trang <a href="su-kien-le-tot-nghiep-2027.html">sự kiện</a> lưu họ tên, số điện thoại, đơn vị và địa chỉ (nếu có), bạn là học viên hay khách mời, hoạt động bạn tham gia, số người, ghi chú và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ, sắp chỗ. Bạn nhắn tôi thì đơn được xóa.',
+        'Trang <a href="su-kien-le-tot-nghiep-2027.html">sự kiện</a> lưu họ tên, số điện thoại, đơn vị và địa chỉ (nếu có), bạn là học viên hay khách mời, hoạt động bạn tham gia, số người, điều cần hỗ trợ, lời góp ý hoặc ghi chú (nếu có) và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ, sắp chỗ. Bạn nhắn tôi thì đơn được xóa.',
         'Tin nhắn qua Zalo và email đi theo chính sách của Zalo và Google. Tôi chỉ dùng những gì bạn gửi để trả lời, sắp lịch và chăm sóc, không dùng vào việc khác.']),
     (f'Khi bạn dùng trang {LT_TEN_TRANG}', [
         f'Khi bạn bấm giải mã ở trang {LT_TEN_TRANG}, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ của web để tính, rồi trả kết quả ngay. Khi bạn chưa bấm lưu, máy chủ không lưu những thông tin này. Địa chỉ IP được dùng tạm để giới hạn số lần tra liên tiếp. Những điều bạn đánh dấu ở phần câu hỏi ở lại trên máy của bạn, không gửi đi đâu.',
@@ -10930,6 +10932,14 @@ for _k, _e in SKN.items():
     _d = f"su-kien/{_e['slug']}/"
     DUONG[_k], TEN_DUONG[_d], CHA_RIENG[_d] = _d, _e['ten_ngan'], 'cong-viec/'
     CN_GIU.add(_k)
+# Thầy 31/12/2026: trang chính gói trong một màn hình, chi tiết mở từng trang riêng.
+SKN_MUC = {'y-nghia': ('Ý nghĩa', 'yeu-thuong', 'Ý nghĩa buổi lễ'), 'lich-trinh': ('Lịch trình', 'lich', 'Lịch trình buổi lễ'), 'dia-diem': ('Địa điểm', 'ban-do', 'Địa điểm và đường đi'),
+           'loi-moi': ('Lời mời', 'noi-chuyen', 'Lời mời từ Thầy Nhơn'), 'dang-ky': ('Đăng ký', 'tot-nghiep', 'Xác nhận tham dự'), 'nhin-lai': ('Nhìn lại', 'nhom', 'Nhìn lại buổi lễ')}
+SKN_CON = {f"su-kien-{e['slug']}--{m}.html": (e, m) for e in SKN_DS for m in SKN_MUC if m != 'nhin-lai' or e['tong_ket']}
+for _k, (_e, _m) in SKN_CON.items():
+    _d = f"su-kien/{_e['slug']}/{_m}/"
+    DUONG[_k], TEN_DUONG[_d], CHA_RIENG[_d] = _d, SKN_MUC[_m][0], f"su-kien/{_e['slug']}/"
+    CN_GIU.add(_k)
 CHUYEN_THEM['le-tot-nghiep/'] = 'su-kien/le-tot-nghiep-2027/'  # địa chỉ đầu tiên, đã chia sẻ ngày 30/12/2026
 (pathlib.Path(__file__).parent / 'worker/su-kien-du-lieu.js').write_text('// Tự sinh từ noi-dung/su-kien/*.json, đừng sửa tay.\nexport const SU_KIEN = ' + json.dumps({e['ma']: {
     'ten': f"{e['ten_ngan']} {e['ngay_ngan']}", 'tien_to': e['tien_to'], 'han': e['han'], 'ket_thuc': e['ket_thuc'], 'doi_tuong': e['doi_tuong'],
@@ -10952,67 +10962,96 @@ def skn_ics(e):
     return '\r\n'.join(map(gap, dong)) + '\r\n'
 
 
+def _skn_chung(e):
+    """Phần dùng chung: địa chỉ các trang, bản đồ, dữ liệu giờ cho su-kien.js."""
+    return ('assets/img/su-kien/', 'tel:' + e['dien_thoai'].replace('.', ''), f"/su-kien/{e['slug']}/",
+            f'href="{e["ban_do"].replace("&", "&amp;")}" target="_blank" rel="noopener"',
+            f'data-su-kien="/su-kien/{e["slug"]}/" data-ten="{e["ten"]} {e["ngay_ngan"]}" data-bat-dau="{e["bat_dau"]}" data-ket-thuc="{e["ket_thuc"]}" data-han="{e["han"]}"')
+
+
+def skn_tranh(anh, alt, rong, cao, lop='', nguon='', uu_tien=False):
+    """Ảnh thật đặt trong khung chạm (khung-tranh.webp)."""
+    return f'<span class="skn-tranh {lop}"><picture>{nguon}<img src="assets/img/su-kien/{anh}.webp" alt="{alt}" width="{rong}" height="{cao}"{"" if uu_tien else " loading=\'lazy\'"}></picture></span>'
+
+
+SKN_NEN = '<picture class="skn-nen"><source media="(min-width:700px)" srcset="assets/img/rung-tre-sang-ngang-1280.webp 1280w, assets/img/rung-tre-sang-ngang-1920.webp 1920w" sizes="100vw"><img src="assets/img/rung-tre-sang-doc-900.webp" alt="" width="900" height="1125" fetchpriority="high"></picture>'
+
+
 def skn_trang(e):
-    g = lambda s: s.replace('&', '&amp;')
-    A, tel, y = 'assets/img/su-kien/', 'tel:' + e['dien_thoai'].replace('.', ''), e['y_nghia']
-    ics = f"/su-kien/{e['slug']}.ics"
-    ban_do = f'href="{g(e["ban_do"])}" target="_blank" rel="noopener"'
-    tk = ''.join(f'<li><a href="{x["duong"]}"><img src="{x["anh"]}" alt="" loading="lazy"><b>{x["tieu_de"]}</b></a></li>' for x in e['tong_ket'])
-    anh_noi = ''.join(f'<img src="{A}{t}.webp" alt="{m}" width="720" height="840" loading="lazy">' for t, m in e.get('noi_anh', []))
-    chia = '''<button type="button" data-sk-chia="zalo">Zalo</button><button type="button" data-sk-chia="facebook">Facebook</button><button type="button" data-sk-chia="chep">Sao chép liên kết</button>'''
+    """Trang chính: một tấm thiệp gói trong một màn hình (Thầy 31/12/2026), bốn ô mở trang chi tiết."""
+    A, tel, G, ban_do, dl = _skn_chung(e)
+    h = e['hoat_dong'][0]
+    neo = json.dumps({'#xac-nhan': 'dang-ky/', **{f'#{m}': f'{m}/' for m in SKN_MUC}})
+    o = ''.join(f'<li><a href="{G}{m}/">{hinh(SKN_MUC[m][1], 48)}<b>{SKN_MUC[m][0]}</b></a></li>' for m in ('y-nghia', 'lich-trinh', 'dia-diem', 'loi-moi'))
+    lai = f'<a class="nut" data-khi="sau" href="{G}nhin-lai/" hidden>Nhìn lại buổi lễ</a>' if e['tong_ket'] else ''
     return f"""
-<div class="skn" data-su-kien data-bat-dau="{e['bat_dau']}" data-ket-thuc="{e['ket_thuc']}" data-han="{e['han']}">
-<section class="skn-mo"><picture class="skn-nen"><source media="(min-width:700px)" srcset="assets/img/rung-tre-sang-ngang-1280.webp 1280w, assets/img/rung-tre-sang-ngang-1920.webp 1920w" sizes="100vw"><img src="assets/img/rung-tre-sang-doc-900.webp" alt="" width="900" height="1125" fetchpriority="high"></picture><i class="skn-nang" aria-hidden="true"></i><i class="skn-la" aria-hidden="true"></i><div class="khung">
-  <p class="skn-vom"><img src="{A}logo-sktt.webp" alt="Sức khỏe Tỉnh thức Việt" width="560" height="536"></p>
-  <p class="skn-tay">Trân trọng kính mời</p>
-  <h1>{e['ten']}</h1>
-  <p class="skn-phu">{e['ten_phu']}</p>
-  <p class="skn-kem">{e['ten_kem']}</p>
-  <div class="skn-ve"><p class="skn-khi"><b>{e['gio_chu']}</b>{e['ngay_chu']}</p>
-  <p class="skn-noi"><b>{e['noi']}</b>{e['noi_phu']}</p></div>
-  <p class="skn-tt" data-khi="trong" hidden>Sự kiện đang diễn ra</p>
-  <p class="skn-tt" data-khi="sau" hidden>Sự kiện đã kết thúc. Cảm ơn quý anh chị đã đồng hành.</p>
-  <div class="skn-nut" data-khi="truoc"><a class="nut" href="#xac-nhan" data-sk-cta>Xác nhận tham dự</a></div>
-  <div class="skn-nut skn-nut--phu"><a class="nut vien" href="#lich-trinh">Xem lịch trình</a><a class="nut vien" data-khi="truoc trong" {ban_do}>Chỉ đường</a></div>
-  <div class="skn-dem" data-khi="truoc" role="timer" aria-label="Thời gian còn lại đến giờ khai mạc"><p>{e['dem_chu']}</p>
-    <ul>{''.join(f'<li><b data-sk-so="{k}">–</b>{t}</li>' for k, t in (('ngay', 'Ngày'), ('gio', 'Giờ'), ('phut', 'Phút'), ('giay', 'Giây')))}</ul></div>
-</div></section>
-{f'<section class="skn-muc skn-muc--nga" id="tong-ket"><div class="khung skn-rong"><h2>Nhìn lại buổi lễ</h2><ul class="skn-tk">{tk}</ul></div></section>' if tk else ''}
-<section class="skn-muc skn-muc--nga skn-yn" id="y-nghia"><div class="khung skn-rong">
-  <p class="skn-tay">{e['cau_mo']}</p>
-  <h2>{y['tieu_de']}</h2>
+<script>(m=>{{m=m[location.hash];m&&location.replace("{G}"+m)}})({neo})</script>
+<div class="skn skn1" {dl}>{SKN_NEN}
+<article class="skn1__the skn-giay">
+  <div class="skn1__chinh">
+    <img class="skn1__logo" src="{A}logo-sktt.webp" alt="Sức khỏe Tỉnh thức Việt" width="560" height="536">
+    <p class="skn-tay">Trân trọng kính mời</p>
+    <h1>{e['ten']}</h1>
+    <p class="skn1__phu">{e['ten_phu']}</p>
+    <p class="skn1__kem">{e['ten_kem']}</p>
+    <div class="skn1__ve"><p><b>{e['gio_chu']}</b> <span>{e['ngay_chu']}</span></p><p><b>{e['noi']}</b> <span>{e['noi_phu']}</span></p></div>
+    <p class="skn-tt" data-khi="trong" hidden>Sự kiện đang diễn ra</p>
+    <p class="skn-tt" data-khi="sau" hidden>Sự kiện đã kết thúc. Cảm ơn quý anh chị đã đồng hành.</p>
+    <a class="nut" href="{G}dang-ky/" data-khi="truoc" data-sk-cta>Xác nhận tham dự</a>{lai}
+    <p class="skn1__dem" data-khi="truoc" role="timer" aria-label="Thời gian còn lại đến giờ khai mạc">Còn {' '.join(f'<b data-sk-so="{k}">–</b> {t}' for k, t in (('ngay', 'ngày'), ('gio', 'giờ'), ('phut', 'phút'), ('giay', 'giây')))}</p>
+  </div>
+  <div class="skn1__ben">{skn_tranh(h['anh'], h['alt'], 900, 703, uu_tien=True)}
+  <ul class="skn1__o">{o}</ul></div>
+</article>
+<p class="skn1__luu">Không thay thế chẩn đoán và điều trị y khoa.</p>
+</div>
+<script src="assets/su-kien.js" defer></script>
+"""
+
+
+def skn_con(e, muc):
+    """Trang chi tiết của sự kiện: mỗi trang một tấm giấy có khung hoa văn."""
+    A, tel, G, ban_do, dl = _skn_chung(e)
+    y = e['y_nghia']
+    if muc == 'y-nghia':
+        than = f"""<p class="skn-tay">{e['cau_mo']}</p>
+  <h1>{y['tieu_de']}</h1>{SKN_VACH}
   <p class="skn-trich">{y['doan'][0]}</p>
   {''.join(f'<p class="skn-loi">{x}</p>' for x in y['doan'][1:])}
-  <ul class="skn-gt">{''.join(f'<li>{hinh(h, 84)}<div><p class="skn-tay">{tu}</p><h3>{t}</h3><p>{loi}</p></div></li>' for h, tu, t, loi in y['gia_tri'])}</ul>
-</div></section>
-<section class="skn-muc skn-ltk" id="lich-trinh"><div class="khung skn-rong">
-  <p class="skn-tay">{e['lich_trinh_dan']}</p>
-  <h2>Lịch trình trải nghiệm</h2>
-  <ol class="skn-lt">{''.join(f'<li><img src="{A}{h["anh"]}.webp" alt="{h["alt"]}" width="900" height="703" loading="lazy"><p class="skn-gio">{h["gio"]}</p><div>{hinh(h["hinh"], 56)}<h3>{g(h["ten"])}</h3><p>{h["mo_ta"]}</p></div></li>' for h in e['hoat_dong'])}</ol>
-  <p class="skn-ghi">{e['anh_ghi_chu']}</p>
-</div></section>
-<section class="skn-muc skn-dd" id="dia-diem"><img class="skn-dd__nen" src="assets/img/trang-chu/vuon-mt-1536.webp" srcset="assets/img/trang-chu/vuon-mt-1100.webp 1100w, assets/img/trang-chu/vuon-mt-1536.webp 1536w" sizes="100vw" alt="" width="1536" height="1024" loading="lazy"><div class="khung skn-hep">
-  <p class="skn-tay">Hẹn gặp nhau giữa thiên nhiên</p>
-  <h2>{e['noi']}</h2>
-  <p class="skn-dd__phu">{e['noi_phu']}</p>
-  {f'<figure class="skn-dd__anh">{anh_noi}<figcaption>{e["noi_anh_chu"]}</figcaption></figure>' if anh_noi else ''}
-  <div class="skn-dd__the"><img src="{A}qr-{e['slug']}.svg" alt="Mã QR mở Google Maps chỉ đường tới {e['noi']}" width="200" height="200" loading="lazy">
-    <div><p>Bấm nút để xem đường đi, hoặc quét mã bằng một điện thoại khác.</p>
-    <p class="skn-dd__nut"><a class="nut" {ban_do}>Mở Google Maps</a><a class="nut vien" href="{tel}">Gọi Ban tổ chức</a></p></div></div>
-</div></section>
-<section class="skn-muc skn-nghi" aria-label="Một khoảng lặng"><i aria-hidden="true"></i><p>{'<br>'.join(e['nghi'])}</p></section>
-<section class="skn-muc skn-thu" id="loi-moi"><div class="khung skn-hep"><div class="skn-moi">
-  <img src="assets/img/trang-chu/chan-dung-tron-400.webp" srcset="assets/img/trang-chu/chan-dung-tron-400.webp 400w, assets/img/trang-chu/chan-dung-tron-720.webp 720w" sizes="220px" alt="Chân dung Thầy Nhơn" width="400" height="400" loading="lazy">
-  <h2>Lời mời từ Thầy Nhơn</h2>
-  <p class="skn-moi__chao">{e['loi_moi_chao']}</p>
+  <ul class="skn-gt">{''.join(f'<li>{hinh(h, 84)}<div><p class="skn-tay">{tu}</p><h2>{t}</h2><p>{loi}</p></div></li>' for h, tu, t, loi in y['gia_tri'])}</ul>
+  <figure class="skn-lang">{skn_tranh(e['nghi_anh'] + '-ngang', 'Bàn tay thả lỏng trên gối khi ngồi thiền bên dòng suối', 1500, 720, 'skn-tranh--sen')}<figcaption>{'<br>'.join(e['nghi'])}</figcaption></figure>"""
+    elif muc == 'lich-trinh':
+        than = f"""<p class="skn-tay">{e['lich_trinh_dan']}</p>
+  <h1>Lịch trình buổi lễ</h1>{SKN_VACH}
+  <div class="skn-lt"><div class="skn-lt__chon" role="radiogroup" aria-label="Chọn giờ để xem">{''.join(f'<label><input type="radio" name="skn-gio" value="{i}"{" checked" if i == 1 else ""}><b>{h["gio"].split(" – ")[0]}</b><span>{h.get("the", h["ngan"])}</span></label>' for i, h in enumerate(e['hoat_dong'], 1))}</div>
+  <ol>{''.join(f'<li>{skn_tranh(h["anh"], h["alt"], 900, 703, uu_tien=i == 0)}<p class="skn-gio">{h["gio"]}</p><h2>{h["ten"].replace("&", "&amp;")}</h2><p>{h["mo_ta"]}</p></li>' for i, h in enumerate(e['hoat_dong']))}</ol></div>
+  <p class="skn-ghi">{e['anh_ghi_chu']}</p>{f'<p class="skn-ghi"><a href="{G}dang-ky/#chuan-bi">Trang phục và đồ cần mang ›</a></p>' if e.get('chuan_bi') else ''}"""
+    elif muc == 'dia-diem':
+        a = e.get('noi_anh', [])
+        than = f"""<p class="skn-tay">Hẹn gặp nhau giữa thiên nhiên</p>
+  <h1>{e['noi']}</h1>
+  <p class="skn-dd__phu">{e['noi_phu']}</p>{SKN_VACH}
+  {f'<figure class="skn-dd__anh">{"".join(skn_tranh(*x, uu_tien=i == 0) for i, x in enumerate(a))}<figcaption>{e["noi_anh_chu"]}</figcaption></figure>' if a else ''}
+  <div class="skn-dd__the"><img src="{A}qr-{e['slug']}.svg" alt="Mã QR mở Google Maps chỉ đường tới {e['noi']}" width="200" height="200" loading="lazy"><p>Bấm nút để xem đường đi, hoặc quét mã bằng một điện thoại khác.</p></div>
+  <div class="skn-nut"><a class="nut" {ban_do}>Mở Google Maps</a><a class="nut vien" href="{tel}">Gọi Ban tổ chức</a></div>"""
+    elif muc == 'loi-moi':
+        than = f"""<img class="skn-moi__anh" src="assets/img/trang-chu/chan-dung-tron-400.webp" srcset="assets/img/trang-chu/chan-dung-tron-400.webp 400w, assets/img/trang-chu/chan-dung-tron-720.webp 720w" sizes="200px" alt="Chân dung Thầy Nhơn" width="400" height="400">
+  <h1>Lời mời từ Thầy Nhơn</h1>{SKN_VACH}
+  <div class="skn-moi"><p><b>{e['loi_moi_chao']}</b></p>
   <p class="skn-trich">{e['loi_moi_dau']}</p>
   {''.join(f'<p>{x}</p>' for x in e['loi_moi'])}
-  <p class="skn-ky"><b class="skn-tay">Nguyễn Quý Nhơn</b>Y sĩ Y học cổ truyền<br>Đại diện Ban tổ chức<br>{e['to_chuc']}</p></div>
-</div></section>
-<section class="skn-muc skn-muc--nga" id="xac-nhan"><div class="khung skn-hep">
-  <img class="skn-dau" src="{A}logo-sktt-hinh.webp" alt="" width="320" height="279" loading="lazy">
+  {f'<p class="skn-nguyen">{e["loi_nguyen"]}</p>' if e.get('loi_nguyen') else ''}
+  <p class="skn-ky"><b class="skn-tay">Nguyễn Quý Nhơn</b>Y sĩ Y học cổ truyền<br>Đại diện Ban tổ chức<br>{e['to_chuc']}</p></div>"""
+    elif muc == 'nhin-lai':
+        than = f"""<p class="skn-tay">Cảm ơn quý anh chị</p>
+  <h1>Nhìn lại buổi lễ</h1>{SKN_VACH}
+  <ul class="skn-tk">{''.join(f'<li><a href="{x["duong"]}"><img src="{x["anh"]}" alt="" loading="lazy"><b>{x["tieu_de"]}</b></a></li>' for x in e['tong_ket'])}</ul>"""
+    else:
+        than = f"""<img class="skn-dau" src="{A}logo-sktt-hinh.webp" alt="" width="320" height="279">
   <p class="skn-tay">Rất mong được đón quý anh chị</p>
-  <h2>Xác nhận tham dự sự kiện</h2>
+  <h1>Xác nhận tham dự</h1>
+  <p class="skn-dd__phu">{e['ngay_chu']}<br>{e['gio_chu']}</p>{SKN_VACH}
+  {f'<section class="skn-cb" id="chuan-bi" data-khi="truoc trong"><h2>Chuẩn bị cho ngày lễ</h2><ul>{"".join(f"<li>{hinh(a, 64)}<div><b>{b}</b><p>{c}</p></div></li>" for a, b, c in e["chuan_bi"])}</ul><p class="skn-cb__nhac">{e["chuan_bi_nhac"]}</p></section>' if e.get('chuan_bi') else ''}
   <div data-khi="truoc">
   <p class="skn-loi">Quý anh chị báo trước một tiếng, để Ban tổ chức chuẩn bị thiệp mời và đón tiếp cho chu đáo.</p>
   <p class="skn-han">Hạn xác nhận: <b>hết {e['han_chu']}</b><span>{e['dong_gop']}</span></p>
@@ -11028,7 +11067,8 @@ def skn_trang(e):
     <div class="skn-buoc"><p class="skn-buoc__ten"><b>3</b>Lời nhắn thêm, nếu có</p>
     <label>Đơn vị hoặc lớp học<input name="don_vi" maxlength="120" autocomplete="organization"></label>
     <label>Địa chỉ <small>(để gửi thiệp mời)</small><input name="dia_chi" maxlength="160" autocomplete="street-address"></label>
-    <label>Ghi chú cho Ban tổ chức<textarea name="ghi_chu" rows="2" maxlength="300" placeholder="Ví dụ: ăn chay, đi cùng trẻ nhỏ"></textarea></label></div>
+    <label>Cần Ban tổ chức hỗ trợ gì<textarea name="ho_tro" rows="2" maxlength="300" placeholder="Ví dụ: chuẩn bị giúp thảm yoga, đi cùng trẻ nhỏ"></textarea></label>
+    <label>Lời góp ý cho Ban tổ chức<textarea name="gop_y" rows="2" maxlength="500"></textarea></label></div>
     <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
     <label class="skn-dy"><input type="checkbox" name="dong_y" required><span>Tôi đồng ý cung cấp thông tin để Ban tổ chức liên hệ và chuẩn bị sự kiện. <a href="quyen-rieng-tu.html">Quyền riêng tư</a></span></label>
     <button class="nut" type="submit">Xác nhận tham dự</button>
@@ -11038,13 +11078,23 @@ def skn_trang(e):
   </div>
   <p class="skn-xong" data-khi="trong" hidden>Sự kiện đang diễn ra. Mời quý vị đến trực tiếp hoặc gọi <a href="{tel}">{e['dien_thoai']}</a>.</p>
   <p class="skn-xong" data-khi="sau" hidden>Sự kiện đã kết thúc, đơn xác nhận đã đóng.</p>
-  <div class="skn-them"><a class="nut vien" data-khi="truoc" href="{ics}">Thêm vào lịch</a><a class="nut vien" href="{e['poster']}.jpg" target="_blank">Xem poster chính thức</a></div>
-  <div class="skn-chia"><b id="skn-chia">Chia sẻ sự kiện</b><div role="group" aria-labelledby="skn-chia">{chia}</div><p data-sk-chia-bao role="status" aria-live="polite"></p></div>
-</div></section>
-<nav class="skn-day" data-khi="truoc trong" aria-label="Thao tác nhanh"><a class="nut" href="#xac-nhan" data-khi="truoc" data-sk-cta>Xác nhận tham dự</a><a class="nut vien" {ban_do}>Chỉ đường</a></nav>
+  <div class="skn-them"><a class="nut vien" data-khi="truoc" href="/su-kien/{e['slug']}.ics">Thêm vào lịch</a><a class="nut vien" href="{e['poster']}.jpg" target="_blank">Xem poster chính thức</a></div>
+  <div class="skn-chia"><b id="skn-chia">Mời thêm người thân</b><div role="group" aria-labelledby="skn-chia"><button type="button" data-sk-chia="zalo">Zalo</button><button type="button" data-sk-chia="facebook">Facebook</button><button type="button" data-sk-chia="chep">Sao chép liên kết</button></div><p data-sk-chia-bao role="status" aria-live="polite"></p></div>"""
+    thu_tu = ['y-nghia', 'lich-trinh', 'dia-diem', 'loi-moi']
+    ke = thu_tu[(thu_tu.index(muc) + 1) % 4] if muc in thu_tu else ''
+    cuoi = '' if muc == 'dang-ky' else f"""<nav class="skn-tiep" aria-label="Xem tiếp"><a class="nut" href="{G}dang-ky/" data-khi="truoc" data-sk-cta>Xác nhận tham dự</a>{f'<a class="nut vien" href="{G}{ke}/">Xem {SKN_MUC[ke][0].lower()} ›</a>' if ke else ''}</nav>"""
+    return f"""
+<div class="skn skn2 skn2--{muc}" {dl}>{SKN_NEN}<i class="skn-tre" aria-hidden="true"></i><i class="skn-sen" aria-hidden="true"></i>
+<div class="khung skn2__khung"><a class="skn-ve-the" href="{G}">‹ Về thiệp mời</a>
+<article class="skn-giay">
+  {than}
+</article>{cuoi}</div>
 </div>
 <script src="assets/su-kien.js" defer></script>
 """
+
+
+SKN_VACH = '<i class="skn-vach" aria-hidden="true"></i>'
 
 
 def skn_the_trang_chu():
@@ -11150,7 +11200,7 @@ luu_tam = f"""
 CN_THAN = {LT_TEN: luu_tam, CDT_TEN: chin_dong_tac, 'st-hoi-tho.html': hoi_tho_tru, 'suc-khoe-tu-than.html': suc_khoe_tu_than, 'nyd-gt.html': nyd_tranh, GM_TEN: phap_danh, 'bat-dau.html': bat_dau, 'phap-lanh/an-toan.html': an_toan, 'index.html': home, 'phap-lanh.html': phap_lanh, 'dong-hanh.html': dong_hanh, 'sk-san-pham.html': sk_san_pham, 'cham-soc.html': cham_soc, 'cham-soc-duong-sinh.html': cham_soc_duong_sinh}
 # Tiêu đề ≤ 65 ký tự, từ khóa đứng đầu; mô tả ≤ 155 ký tự, nói rõ được gì, ở đâu (Thầy giao chuẩn SEO 23/12/2026).
 _t = lambda x: f'{x} · {TEN_WEB}'
-CN_TIEU_DE = {**{k: e['seo_tieu_de'] for k, e in SKN.items()}, 'index.html': f'{TEN_WEB} | Chăm sóc sức khỏe tự nhiên tỉnh thức',
+CN_TIEU_DE = {**{k: e['seo_tieu_de'] for k, e in SKN.items()}, **{k: f"{SKN_MUC[m][2]} · {e['ten_ngan']} {e['ngay_ngan']}" for k, (e, m) in SKN_CON.items()}, 'index.html': f'{TEN_WEB} | Chăm sóc sức khỏe tự nhiên tỉnh thức',
               'bat-dau.html': _t('Hôm nay bạn cần gì? Bài tập ngắn'), 'nyd-gt.html': _t('Triết lý Nhân Y Đạo'),
               'nen-tang.html': _t('Nền tảng chuyên môn'), 'cham-soc-duong-sinh.html': _t('Chăm sóc & Dưỡng sinh'),
               LT_TEN: _t(LT_TEN_TRANG),
@@ -11169,7 +11219,7 @@ CN_TIEU_DE = {**{k: e['seo_tieu_de'] for k, e in SKN.items()}, 'index.html': f'{
               XB_TEN: _t('Học xoa bóp ấn huyệt Quảng Ngãi, Đà Nẵng'), YT_TEN: _t('Khóa học Yoga trị liệu 100 giờ Đà Nẵng'),
               GM_TEN: _t('Ý nghĩa pháp danh Đức Nghiêm Trí'), QRT_TEN: _t('Quyền riêng tư'),
               CC_TEN: _t('Hành trình của Nguyễn Quý Nhơn')}
-CN_MO_TA = {**{k: e['seo_mo_ta'] for k, e in SKN.items()}, LT_TEN: 'Tên và ngày sinh kể gì về thân tâm bạn? Giải mã theo thần số học và ngũ hành để biết vùng nên lưu tâm. Góc nhìn văn hóa, không thay việc khám bệnh.', CDT_TEN: CDT_MO_TA, 'st-hoi-tho.html': 'Quan sát hơi thở ở bụng hoặc cánh mũi, rồi đi vào ba lớp Thân, Tâm, Trí. Bài cho người mới, tự làm tại nhà, có cột mốc để tự nhận biết.',
+CN_MO_TA = {**{k: e['seo_mo_ta'] for k, e in SKN.items()}, **{k: e['mo_ta_trang'][m] for k, (e, m) in SKN_CON.items()}, LT_TEN: 'Tên và ngày sinh kể gì về thân tâm bạn? Giải mã theo thần số học và ngũ hành để biết vùng nên lưu tâm. Góc nhìn văn hóa, không thay việc khám bệnh.', CDT_TEN: CDT_MO_TA, 'st-hoi-tho.html': 'Quan sát hơi thở ở bụng hoặc cánh mũi, rồi đi vào ba lớp Thân, Tâm, Trí. Bài cho người mới, tự làm tại nhà, có cột mốc để tự nhận biết.',
             'suc-khoe-tu-than.html': 'Ăn uống, vận động, hơi thở, tự dưỡng sinh, hàm dưỡng tâm hồn: năm trụ cột tự chăm sóc tại nhà, trong mỗi trụ cột có đủ Thân, Tâm, Trí.',
             'cham-soc-duong-sinh.html': 'Thầy Nhơn chăm sóc trực tiếp tại Quảng Ngãi, sản phẩm dưỡng sinh dùng tại nhà và bài tập tự chăm sóc. Mỗi mục có giá, bấm vào để xem chi tiết.',
             'index.html': 'Thầy Nhơn (Nguyễn Quý Nhơn), Y sĩ Y học cổ truyền tại Quảng Ngãi. Hiểu mình, học cách tự chăm sóc, thực hành dưỡng sinh và sống tỉnh thức mỗi ngày.',
@@ -11190,7 +11240,7 @@ CN_MO_TA = {**{k: e['seo_mo_ta'] for k, e in SKN.items()}, LT_TEN: 'Tên và ng�
             GM_TEN: 'Đức là chân thành, Nghiêm là cẩn trọng, Trí là hiểu biết: ba chữ 德嚴智 Nguyễn Quý Nhơn giữ khi học và làm nghề chăm sóc sức khỏe.',
             CC_TEN: 'Từ một kỹ sư đau bệnh nhiều năm đến Y sĩ Y học cổ truyền: bảy chặng đường của Nguyễn Quý Nhơn (Thầy Nhơn), người chăm sóc sức khỏe tự nhiên.'}
 # Ảnh hiện khi chia sẻ link lên Facebook, Zalo: anh-goc/og/tao.js vẽ ra site/assets/img/og/<tên>.jpg (1200×630)
-_og = {**{k: e['og'] for k, e in SKN.items()}, LT_TEN: 'giai-ma', CDT_TEN: 'chin-dong-tac', 'st-hoi-tho.html': 'hoi-tho', 'suc-khoe-tu-than.html': 'suc-khoe-tu-than', 'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
+_og = {**{k: e['og'] for k, e in SKN.items()}, **{k: e['og'] for k, (e, m) in SKN_CON.items()}, LT_TEN: 'giai-ma', CDT_TEN: 'chin-dong-tac', 'st-hoi-tho.html': 'hoi-tho', 'suc-khoe-tu-than.html': 'suc-khoe-tu-than', 'cham-soc-duong-sinh.html': 'cham-soc-duong-sinh', 'nyd-gt.html': 'triet-ly', 'cham-soc.html': 'cham-soc', 'nen-tang.html': 'nen-tang', 'phap-lanh.html': 'thuc-hanh', 'phap-lanh/an-toan.html': 'an-toan', 'sk-san-pham.html': 'san-pham', 'dong-hanh.html': 'cong-viec',
        XB_TEN: 'hoc-xoa-bop', YT_TEN: 'hoc-yoga', 'dat-lich.html': 'dat-lich', 'hv-dang-ky.html': 'cong-viec',
        **{pe_khoa(b): b['slug'] for b in PE_HIEN if b['id'] in PE_NGAN}}
 ANH_OG.pop(CC_TEN, None)
@@ -11291,7 +11341,7 @@ for _i, _x in enumerate(NYT_PHAN):
     CN_MO_TA[_kh] = f"{_x['t']} trong triết lý Nhân Y Đạo của Thầy Nhơn. {_x['cau']} Làm thử: {_x['thu'][0][0].lower() + _x['thu'][0][1:]}."
     ANH_OG[_kh] = 'og/triet-ly.jpg'
     PAGES.append((_kh, _x['t'], '', tl_trang(_i), ''))
-PAGES += [(k, e['ten_ngan'], '', skn_trang(e), '') for k, e in SKN.items()]
+PAGES += [(k, e['ten_ngan'], '', skn_trang(e), '') for k, e in SKN.items()] + [(k, SKN_MUC[m][2], '', skn_con(e, m), '') for k, (e, m) in SKN_CON.items()]
 PAGES.append((LT_TEN, LT_TEN_TRANG, '', luu_tam, ''))
 PAGES.append((CDT_TEN, 'Chín động tác trước khi ngủ', '', chin_dong_tac, ''))
 PAGES.append(('st-hoi-tho.html', 'Hơi thở', '', hoi_tho_tru, ''))
