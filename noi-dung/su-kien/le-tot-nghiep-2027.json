@@ -46,9 +46,9 @@
  "hoat_dong": [
   {"ma": "yoga", "gio": "07:30 – 09:00", "ten": "Yoga & Thiền", "ngan": "Yoga và Thiền", "hinh": "thien", "anh": "yoga-an-binh", "alt": "Thầy Nhơn cùng ba học viên ngồi thiền trên sân khu An Bình", "mo_ta": "Thả lỏng đôi vai, thở nhẹ, để cơ thể thức dậy cùng buổi sớm giữa thiên nhiên."},
   {"ma": "le", "gio": "09:00 – 10:00", "ten": "Vinh danh & trao chứng nhận", "ngan": "Lễ vinh danh", "hinh": "tot-nghiep", "anh": "vinh-danh", "alt": "Ba tấm ảnh Thầy Nhơn cùng học viên các khóa trước cầm giấy chứng nhận", "mo_ta": "Trao chứng nhận, trao nhau lời cảm ơn cho một chặng đường bền bỉ."},
-  {"ma": "tiec", "gio": "10:00 – 11:30", "ten": "Tiệc trưa & giao lưu văn nghệ", "ngan": "Tiệc trưa và giao lưu", "hinh": "com", "anh": "vuon", "alt": "Tranh minh họa khu vườn có hồ sen", "mo_ta": "Cùng ngồi ăn một bữa, nghe nhau hát, cho tình thân thêm ấm."}
+  {"ma": "tiec", "gio": "10:00 – 11:30", "ten": "Tiệc trưa & giao lưu văn nghệ", "ngan": "Tiệc trưa và giao lưu", "hinh": "com", "anh": "tiec-trua", "alt": "Thầy Nhơn cùng học viên trong những bữa cơm giao lưu trước đây", "mo_ta": "Cùng ngồi ăn một bữa, nghe nhau hát, cho tình thân thêm ấm."}
  ],
- "anh_ghi_chu": "Ảnh buổi thiền chụp tại khu An Bình. Ảnh vinh danh là của các khóa trước. Hình khu vườn là tranh minh họa.",
+ "anh_ghi_chu": "Ảnh buổi thiền chụp tại khu An Bình. Ảnh vinh danh và ảnh bữa cơm là của những dịp trước.",
  "nghi": ["Mời quý anh chị dừng lại một chút.", "Chỉ cần biết mình đang thở."],
  "loi_moi_chao": "Quý học viên, quý thầy cô, quý anh chị thân mến,",
  "loi_moi_dau": "Có duyên mới gặp. Đủ thương mới ngồi lại bên nhau.",
