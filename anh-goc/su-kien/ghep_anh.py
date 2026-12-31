@@ -36,3 +36,17 @@ cat('an-binh-san-gach.jpeg', (0, .15, 1, .75), (1125, 900)).point([round(255 * (
 # Khoảng lặng: bàn tay bên suối, bản ngang cho máy tính, bản đứng cho điện thoại (bàn tay ở nửa dưới)
 cat('tay-an-ben-suoi.jpeg', (0, .47, 1, .83), (1500, 720)).save(R / 'lang-ngang.webp', quality=78)
 cat('tay-an-ben-suoi.jpeg', (.3, .24, .95, .84), (780, 960)).save(R / 'lang-dung.webp', quality=78)
+
+# Thầy dặn 31/12/2026: bỏ khung, ảnh hòa vào cảnh. Từng ảnh rời, chừa rộng trên dưới để mép tan vào nền (CSS .skn-hoa), người trong ảnh giữ nguyên
+def roi(ten, nguon, khung, co, diu=False): cat(nguon, khung, co, diu).save(R / ten, quality=80)
+roi('hoa-yoga.webp', 'an-binh-thien-1.png', (0, .33, 1, .80), (1080, 1100))
+roi('hoa-vinh-danh.webp', 'vinh-danh-ao-trang.jpeg', (.03, .0, 1, 1), (940, 645))
+roi('hoa-vinh-danh-2.webp', 'vinh-danh-ao-cam.jpeg', (.06, .16, .985, 1), (480, 291))
+roi('hoa-vinh-danh-3.webp', 'vinh-danh-sau-nguoi.jpeg', (.10, .44, 1, .92), (480, 341))
+roi('hoa-tiec.webp', 'tiec-nhom.jpeg', (0, 0, 1, 1), (1360, 1020))
+roi('hoa-tiec-2.webp', 'tiec-mon-1.jpeg', (.02, .0, .92, 1), (760, 560))
+roi('hoa-tiec-3.webp', 'tiec-ban-2.jpeg', (0, .30, .655, .70), (760, 620))
+roi('hoa-san.webp', 'an-binh-san-gach.jpeg', (0, .08, 1, .82), (1200, 1184))
+roi('hoa-suoi.webp', 'thien-ben-suoi.jpeg', (0, 0, 1, 1), (900, 1200))
+roi('hoa-san-2.webp', 'an-binh-thien-3.jpeg', (0, .12, 1, .75), (900, 1229), True)
+roi('hoa-tay.webp', 'tay-an-ben-suoi.jpeg', (0, .30, 1, .92), (1200, 992))

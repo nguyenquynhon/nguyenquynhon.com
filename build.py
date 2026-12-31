@@ -11004,12 +11004,13 @@ def _skn_chung(e):
             f'data-su-kien="/su-kien/{e["slug"]}/" data-ten="{e["ten"]} {e["ngay_ngan"]}" data-bat-dau="{e["bat_dau"]}" data-ket-thuc="{e["ket_thuc"]}" data-han="{e["han"]}"')
 
 
-def skn_tranh(anh, alt, rong, cao, lop='', nguon='', uu_tien=False):
-    """Ảnh thật đặt trong khung chạm (khung-tranh.webp)."""
-    return f'<span class="skn-tranh {lop}"><picture>{nguon}<img src="assets/img/su-kien/{anh}.webp" alt="{alt}" width="{rong}" height="{cao}"{"" if uu_tien else " loading=\'lazy\'"}></picture></span>'
+def skn_hoa(ds, lop='', uu_tien=False):
+    """Ảnh thật hòa vào cảnh, không đóng khung (Thầy 31/12/2026): mép tan vào nền, ảnh đầu lớn, các ảnh sau nằm chồng nhẹ ở dưới.
+    ds = [[ảnh, chữ mô tả, rộng, cao], …]"""
+    return f'<div class="skn-hoa {lop}">' + ''.join(f'<span><img src="assets/img/su-kien/{x[0]}.webp" alt="{x[1]}" width="{x[2]}" height="{x[3]}"{"" if uu_tien and not i else " loading=\'lazy\'"}></span>' for i, x in enumerate(ds)) + '</div>'
 
 
-SKN_NEN = '<picture class="skn-nen"><source media="(min-width:700px)" srcset="assets/img/rung-tre-sang-ngang-1280.webp 1280w, assets/img/rung-tre-sang-ngang-1920.webp 1920w" sizes="100vw"><img src="assets/img/rung-tre-sang-doc-900.webp" alt="" width="900" height="1125" fetchpriority="high"></picture>'
+SKN_NEN = '<picture class="skn-nen"><source media="(min-aspect-ratio:1/1)" srcset="assets/img/su-kien/bia-ngang.webp"><img src="assets/img/su-kien/bia-doc.webp" alt="" width="1080" height="2024" fetchpriority="high"></picture>'
 
 
 def skn_trang(e):
@@ -11017,28 +11018,35 @@ def skn_trang(e):
     A, tel, G, ban_do, dl = _skn_chung(e)
     h = e['hoat_dong'][0]
     neo = json.dumps({'#xac-nhan': 'dang-ky/', **{f'#{m}': f'{m}/' for m in SKN_MUC}})
-    o = ''.join(f'<li><a href="{G}{m}/">{hinh(SKN_MUC[m][1], 48)}<b>{SKN_MUC[m][0]}</b></a></li>' for m in ('y-nghia', 'lich-trinh', 'dia-diem', 'loi-moi'))
+    net = lambda d, m='': f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"{m}>{d}</svg>'
+    sen = '<path d="M12 4c2.600 2.700 3.500 5.600 3.500 8.200 0 2.700-1.400 5-3.500 6.300-2.100-1.300-3.500-3.600-3.500-6.300C8.500 9.600 9.400 6.700 12 4z"/><path d="M8.600 10.200C6.900 9 5.300 8.500 4.300 8.500c-.2 4.600 2.400 8.700 7.700 10M15.400 10.200c1.700-1.200 3.300-1.700 4.300-1.700.2 4.600-2.400 8.700-7.700 10M4.300 13.200c-1.200.1-2.100.4-2.800.9 1.800 3.200 5.600 4.900 10.500 4.400M19.700 13.200c1.200.1 2.100.4 2.800.9-1.800 3.200-5.600 4.900-10.500 4.400"/>'
+    lich = '<rect x="3" y="4.800" width="18" height="16.200" rx="2.600"/><path d="M3 10h18M8 2.600v4M16 2.600v4"/>'
+    ghim = '<path d="M12 21.500S5 14.600 5 9.300a7 7 0 0 1 14 0c0 5.300-7 12.200-7 12.200z"/><circle cx="12" cy="9.300" r="2.700"/>'
+    nguoi = '<circle cx="12" cy="7.500" r="3.400"/><path d="M5.800 20c0-4.300 2.500-6.800 6.200-6.800s6.200 2.500 6.200 6.800z"/><path d="M7.200 5.600a2.600 2.600 0 1 0-1.700 4.900M16.800 5.600a2.600 2.600 0 1 1 1.700 4.900M4.200 18.600H1.800c0-3 1-5 3.200-5.700M19.800 18.600h2.400c0-3-1-5-3.200-5.700"/>'
+    o = ''.join(f'<li><a href="{G}{m}/">{net(d)}<b>{SKN_MUC[m][0]}</b></a></li>' for m, d in (('y-nghia', sen), ('lich-trinh', lich + '<path d="M7.500 14h2M12 14h2M7.500 17.300h2M12 17.300h2M16 14h.5"/>'), ('dia-diem', ghim), ('loi-moi', nguoi)))
     lai = f'<a class="nut" data-khi="sau" href="{G}nhin-lai/" hidden>Nhìn lại buổi lễ</a>' if e['tong_ket'] else ''
+    thu, ngay = e['ngay_chu'].split(', ', 1)
+    vat = lambda ten, r, c: f'<img class="skb__{ten[1]}" src="{A}{ten[0]}.webp" alt="" width="{r}" height="{c}">'
     return f"""
 <script>(m=>{{m=m[location.hash];m&&location.replace("{G}"+m)}})({neo})</script>
 <div class="skn skn1" {dl}>{SKN_NEN}
-<article class="skn1__the skn-giay">
-  <div class="skn1__chinh">
-    <img class="skn1__logo" src="{A}logo-sktt.webp" alt="Sức khỏe Tỉnh thức Việt" width="560" height="536">
-    <p class="skn-tay">Trân trọng kính mời</p>
-    <h1>{e['ten']}</h1>
-    <p class="skn1__phu">{e['ten_phu']}</p>
-    <p class="skn1__kem">{e['ten_kem']}</p>
-    <div class="skn1__ve"><p><b>{e['gio_chu']}</b> <span>{e['ngay_chu']}</span></p><p><b>{e['noi']}</b> <span>{e['noi_phu']}</span></p></div>
-    <p class="skn-tt" data-khi="trong" hidden>Sự kiện đang diễn ra</p>
-    <p class="skn-tt" data-khi="sau" hidden>Sự kiện đã kết thúc. Cảm ơn quý anh chị đã đồng hành.</p>
-    <a class="nut" href="{G}dang-ky/" data-khi="truoc" data-sk-cta>Xác nhận tham dự</a>{lai}
-    <p class="skn1__dem" data-khi="truoc" role="timer" aria-label="Thời gian còn lại đến giờ khai mạc">Còn {' '.join(f'<b data-sk-so="{k}">–</b> {t}' for k, t in (('ngay', 'ngày'), ('gio', 'giờ'), ('phut', 'phút'), ('giay', 'giây')))}</p>
+<article class="skb">
+  <img class="skb__logo" src="{A}logo-sktt.webp" alt="Sức khỏe Tỉnh thức Việt" width="560" height="536">
+  <p class="skb__moi">Trân trọng kính mời</p>
+  <div class="skb__ten">{vat(('la-vang-trai', 'la1'), 208, 312)}<h1>{e['ten']}</h1>{vat(('mu', 'mu'), 348, 312)}</div>
+  <p class="skb__phu">{vat(('coi-thuoc', 'coi'), 364, 256)}<span>{e['ten_phu']}</span>{vat(('la-vang-phai', 'la2'), 172, 312)}</p>
+  <p class="skb__kem">{e['ten_kem']}</p>
+  <div class="skb__tin">
+    <p class="skb__luc"><span>{net(lich + '<path d="M7.500 14h1.500M11.200 14h1.500M15 14h1.500M7.500 17.300h1.500M11.200 17.300h1.500"/>')}<b>{thu},<br>{ngay}</b></span><span>{net('<circle cx="12" cy="12" r="9.300"/><path d="M12 6.500V12l3.800 2.200"/>')}<b>{e['gio_chu']}</b></span></p>
+    <a class="skb__noi" {ban_do} aria-label="{e['noi']}, {e['noi_phu']}. Mở Google Maps chỉ đường">{net(ghim)}<span><b>{e['noi']}</b>{e['noi_phu']}</span></a>
   </div>
-  <div class="skn1__ben">{skn_tranh(h['anh'], h['alt'], 900, 703, uu_tien=True)}
-  <ul class="skn1__o">{o}</ul></div>
+  <p class="skn-tt" data-khi="trong" hidden>Sự kiện đang diễn ra</p>
+  <p class="skn-tt" data-khi="sau" hidden>Sự kiện đã kết thúc. Cảm ơn quý anh chị đã đồng hành.</p>
+  <a class="nut skb__nut" href="{G}dang-ky/" data-khi="truoc" data-sk-cta>Xác nhận tham dự</a>{lai}
+  <p class="skb__dem" data-khi="truoc" role="timer" aria-label="Thời gian còn lại đến giờ khai mạc">Còn {' '.join(f'<b data-sk-so="{k}">–</b> {t}' for k, t in (('ngay', 'ngày'), ('gio', 'giờ'), ('phut', 'phút'), ('giay', 'giây')))}</p>
+  <ul class="skb__muc">{o}</ul>
+  <p class="skb__luu">Không thay thế chẩn đoán và điều trị y khoa.</p>
 </article>
-<p class="skn1__luu">Không thay thế chẩn đoán và điều trị y khoa.</p>
 </div>
 <script src="assets/su-kien.js" defer></script>
 """
@@ -11066,19 +11074,19 @@ def skn_con(e, muc):
   <p class="skn-trich">{y['doan'][0]}</p>
   {''.join(f'<p class="skn-loi">{x}</p>' for x in y['doan'][1:])}
   <ul class="skn-gt">{''.join(f'<li>{hinh(h, 84)}<div><p class="skn-tay">{tu}</p><h2>{t}</h2><p>{loi}</p></div></li>' for h, tu, t, loi in y['gia_tri'])}</ul>
-  <figure class="skn-lang">{skn_tranh(e['nghi_anh'] + '-ngang', 'Bàn tay thả lỏng trên gối khi ngồi thiền bên dòng suối', 1500, 720, 'skn-tranh--sen')}<figcaption>{'<br>'.join(e['nghi'])}</figcaption></figure>"""
+  <figure class="skn-lang">{skn_hoa([e['nghi_anh']], 'skn-hoa--la')}<figcaption>{'<br>'.join(e['nghi'])}</figcaption></figure>"""
     elif muc == 'lich-trinh':
         than = f"""<p class="skn-tay">{e['lich_trinh_dan']}</p>
   <h1>Lịch trình buổi lễ</h1>{SKN_VACH}
   <div class="skn-lt"><div class="skn-lt__chon" role="radiogroup" aria-label="Chọn giờ để xem">{''.join(f'<label><input type="radio" name="skn-gio" value="{i}"{" checked" if i == 1 else ""}><b>{h["gio"].split(" – ")[0]}</b><span>{h.get("the", h["ngan"])}</span></label>' for i, h in enumerate(e['hoat_dong'], 1))}</div>
-  <ol>{''.join(f'<li>{skn_tranh(h["anh"], h["alt"], 900, 703, uu_tien=i == 0)}<p class="skn-gio">{h["gio"]}</p><h2>{h["ten"].replace("&", "&amp;")}</h2><p>{h["mo_ta"]}</p></li>' for i, h in enumerate(e['hoat_dong']))}</ol></div>
+  <ol>{''.join(f'<li>{skn_hoa(h["anh"], "skn-hoa--la" if not i else "", uu_tien=i == 0)}<div class="skn-lt__chu"><p class="skn-gio"><b>{h["gio"].split(" – ")[0]}</b> đến {h["gio"].split(" – ")[1]}</p><h2>{h["ten"].replace("&", "&amp;")}</h2><p>{h["mo_ta"]}</p></div></li>' for i, h in enumerate(e['hoat_dong']))}</ol></div>
   <p class="skn-ghi">{e['anh_ghi_chu']}</p>{f'<p class="skn-ghi"><a href="{G}dang-ky/#chuan-bi">Trang phục và đồ cần mang ›</a></p>' if e.get('chuan_bi') else ''}"""
     elif muc == 'dia-diem':
         a = e.get('noi_anh', [])
         than = f"""<p class="skn-tay">Hẹn gặp nhau giữa thiên nhiên</p>
   <h1>{e['noi']}</h1>
   <p class="skn-dd__phu">{e['noi_phu']}</p>{SKN_VACH}
-  {f'<figure class="skn-dd__anh">{"".join(skn_tranh(*x, uu_tien=i == 0) for i, x in enumerate(a))}<figcaption>{e["noi_anh_chu"]}</figcaption></figure>' if a else ''}
+  {f'<figure class="skn-dd__anh">{skn_hoa(a, 'skn-hoa--la', uu_tien=True)}<figcaption>{e["noi_anh_chu"]}</figcaption></figure>' if a else ''}
   <div class="skn-dd__the"><img src="{A}qr-{e['slug']}.svg" alt="Mã QR mở Google Maps chỉ đường tới {e['noi']}" width="200" height="200" loading="lazy"><p>Bấm nút để xem đường đi, hoặc quét mã bằng một điện thoại khác.</p></div>
   <div class="skn-nut"><a class="nut" {ban_do}>Mở Google Maps</a><a class="nut vien" href="{tel}">Gọi Ban tổ chức</a></div>"""
     elif muc == 'loi-moi':
