@@ -11112,7 +11112,7 @@ def skn_con(e, muc):
   {f'<section class="skn-cb" id="chuan-bi" data-khi="truoc trong"><h2>Chuẩn bị cho ngày lễ</h2><ul>{"".join(f"<li>{hinh(a, 64)}<div><b>{b}</b><p>{c}</p></div></li>" for a, b, c in e["chuan_bi"])}</ul><p class="skn-cb__nhac">{e["chuan_bi_nhac"]}</p></section>' if e.get('chuan_bi') else ''}
   <div data-khi="truoc">
   <p class="skn-loi">Quý anh chị báo trước một tiếng, để Ban tổ chức đón tiếp cho chu đáo.{' Gửi đơn xong, thư mời có tên quý anh chị sẽ hiện ngay để lưu về máy.' if e.get('thu_moi') else ''}</p>
-  <p class="skn-han">Hạn xác nhận: <b>hết {e['han_chu']}</b></p>
+  <p class="skn-han">Hạn chót đăng ký: <b>{e['han_chu']}</b></p>
   <form class="form skn-don" data-sk-don data-cam-on="{e['loi_cam_on']}"{f' data-thu-moi="/assets/img/su-kien/{e["thu_moi"]}"' if e.get('thu_moi') else ''}>
     <input type="hidden" name="le" value="{e['ma']}">
     <div class="skn-buoc"><p class="skn-buoc__ten"><b>1</b>Cho Ban tổ chức biết quý anh chị</p>
@@ -11134,7 +11134,7 @@ def skn_con(e, muc):
     <button class="nut" type="submit">Xác nhận tham dự</button>
     <p class="skn-bao" role="status" aria-live="polite"></p>
   </form>
-  <div class="skn-xong" data-sk-het hidden><p><b>Đã hết hạn xác nhận trên web.</b></p><p>Quý anh chị muốn tham dự, xin gọi <a href="{tel}">{e['dien_thoai']}</a> hoặc <a href="{ZALO}" target="_blank" rel="noopener">nhắn Zalo</a> cho Ban tổ chức.</p></div>
+  <div class="skn-xong" data-sk-het hidden><p><b>Đã hết hạn đăng ký trên web.</b></p><p>Quý anh chị muốn tham dự, xin gọi <a href="{tel}">{e['dien_thoai']}</a> hoặc <a href="{ZALO}" target="_blank" rel="noopener">nhắn Zalo</a> cho Ban tổ chức.</p></div>
   </div>
   <p class="skn-xong" data-khi="trong" hidden>Sự kiện đang diễn ra. Mời quý anh chị đến trực tiếp hoặc gọi <a href="{tel}">{e['dien_thoai']}</a>.</p>
   <p class="skn-xong" data-khi="sau" hidden>Sự kiện đã kết thúc, đơn xác nhận đã đóng.</p>
