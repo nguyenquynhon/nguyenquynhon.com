@@ -788,6 +788,9 @@ def trang(*a, **k):
         html = html.replace('<!--HT_NOI_BAT-->', doi_link(ht_noi_bat(), a[0]))
     if '<!--TIN_MOI-->' in html:
         html = html.replace('<!--TIN_MOI-->', doi_link(tin_moi(), a[0]))
+    if DUONG.get(a[0], '').startswith(('hoc-vien/', 'dang-ky/')):  # trang của Học viện: logo Sức khỏe Tỉnh thức Việt (Thầy chốt 31/12/2026)
+        i, j = html.find('<main'), html.find('</main>')
+        html = html[:i] + re.sub(r'(assets/)dau-nyd-(?:nen-)?96\.png', r'\1logo-sktt-dia-192.webp', html[i:j]) + html[j:]
     if a[0] in SKN:  # trang sự kiện: phông tải sau, chữ hiện ngay (đích Lighthouse 90 trong đặc tả 30/12/2026)
         html = re.sub(r'<link rel="stylesheet" (href="(?:https://fonts\.googleapis\.com/css2|/assets/font/noto-serif\.css)[^"]*")>', '<link rel="stylesheet" \\1 media="print" onload="this.media=&quot;all&quot;">', html)
     html = html.replace('<!--SKN-->', doi_link(skn_the_trang_chu(), a[0]) if '<!--SKN-->' in html else '')
