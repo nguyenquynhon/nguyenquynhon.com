@@ -204,11 +204,11 @@
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/": {
-  "dau": "9c9a9bc244ee",
+  "dau": "27a76003b144",
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/nam-tru-cot/": {
-  "dau": "a7c7c797c52e",
+  "dau": "7c6d106caf9b",
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/than-tam-tri/": {
@@ -216,15 +216,15 @@
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/than-tam-tri/tim-hieu/": {
-  "dau": "f1e28910a9e6",
+  "dau": "0189176eeb33",
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/hoi-tho/ba-lop/": {
-  "dau": "1764faf2c503",
+  "dau": "87d744073286",
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/hoi-tho/thuc-hanh/": {
-  "dau": "08c5899f6b28",
+  "dau": "ebc4c228e497",
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/van-dong/": {
@@ -232,11 +232,11 @@
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/van-dong/quan-sat/": {
-  "dau": "128df051e684",
+  "dau": "be2b74738bbc",
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/van-dong/khi-dang-dau/": {
-  "dau": "9c9260f9d98f",
+  "dau": "501eb2f2ed33",
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/an-uong/": {
@@ -244,11 +244,23 @@
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/an-uong/bua-an/": {
-  "dau": "3690a3979f14",
+  "dau": "42f364bb404e",
   "ngay": "2026-12-31"
  },
  "suc-khoe-tu-than/an-uong/an-it-lai/": {
-  "dau": "6fd5ef29fcf9",
+  "dau": "5697b4b471d8",
+  "ngay": "2026-12-31"
+ },
+ "suc-khoe-tu-than/ham-duong-tam-hon/": {
+  "dau": "0219a46ddd59",
+  "ngay": "2026-12-31"
+ },
+ "suc-khoe-tu-than/ham-duong-tam-hon/ba-buoc/": {
+  "dau": "14001cc2536a",
+  "ngay": "2026-12-31"
+ },
+ "suc-khoe-tu-than/ham-duong-tam-hon/moi-ngay/": {
+  "dau": "c3b707de109a",
   "ngay": "2026-12-31"
  },
  "cham-soc-duong-sinh/": {
