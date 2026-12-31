@@ -49,6 +49,18 @@ const BAI_MO_DAU = [
 // Bài thêm sau (mỗi bài có khóa riêng, gieo đúng một lần; Thầy sửa hay xóa trong trang quản trị thì không gieo lại).
 // Ảnh dạng '/assets/img/cong-dong/…' là ảnh tĩnh nằm trong site/, không qua bảng anh.
 const BAI_THEM = [
+  // Thầy giao 31/12/2026: bài Nhật ký giới thiệu chín động tác buổi sáng, dẫn về trang bài. Viết dưới 120 chữ để hiện hết, không gập; tên và số lần đã có trong hình.
+  { khoa: 'chin-dong-tac-buoi-sang-2026-12-31', loai: 'Học tập', ngay: '2026-12-31',
+    tieu_de: '9 động tác dưỡng sinh buổi sáng: chăm sóc sức khỏe tự thân tại nhà',
+    anh: ['/assets/img/cong-dong/chin-dong-tac-buoi-sang.webp'],
+    tom_tat: 'Mỗi sáng dành 15 đến 20 phút cho chính mình. Chín động tác nhẹ, chỉ cần đôi bàn tay và một chiếc lược, làm được ngay tại nhà.',
+    noi_dung: `Mỗi sáng thức dậy, trước khi bận rộn với công việc, hãy dành 15 đến 20 phút cho chính mình. Chỉ cần đôi bàn tay và một chiếc lược.
+
+[Mở bài hướng dẫn từng bước →](/suc-khoe-tu-than/chin-dong-tac-buoi-sang/)
+
+Làm chậm, nhẹ, vừa sức mình. Thấy đau hay chóng mặt thì dừng lại. Đang mang thai, mới mổ hoặc có bệnh nền, bạn hỏi bác sĩ trước khi tập. Bài tập giúp chăm sóc sức khỏe hằng ngày, không thay thế thăm khám và điều trị.
+
+> Không cần vội vàng. Mỗi sáng một chút, đều đặn là quý.` },
   { khoa: 'son-chau-2026-08', loai: 'Phụng sự Tam Bảo', dia_diem: 'Chùa Sơn Châu',
     tieu_de: 'Hành trình phụng sự – Hướng dẫn chăm sóc sức khỏe thuận tự nhiên cho Phật tử tại chùa Sơn Châu (08/2026)',
     anh: ['/assets/img/cong-dong/son-chau-2026-08-poster.webp'],
