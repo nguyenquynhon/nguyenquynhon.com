@@ -1113,6 +1113,7 @@ document.querySelectorAll('[data-bx]').forEach((bx) => {
 /* Trang trụ cột · Đi vào ba lớp: mỗi bước mở một lớp vỏ Thân, Tâm, Trí. Không lưu lại điều người đọc chọn. */
 document.querySelectorAll('[data-lop]').forEach((k) => {
   const nut = [...k.querySelectorAll('[role=tab]')];
+  const toiKhung = () => k.querySelector('.lop__khung').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   const mo = (i, keo) => {
     k.dataset.b = i;
     nut.forEach((b, j) => {
@@ -1120,12 +1121,13 @@ document.querySelectorAll('[data-lop]').forEach((k) => {
       b.tabIndex = i === j ? 0 : -1;
       document.getElementById(b.getAttribute('aria-controls')).classList.toggle('lop__o--tat', i !== j);
     });
-    if (keo) { nut[i].focus({ preventScroll: true }); k.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+    if (keo && k.matches('.cdt')) toiKhung();  // chín động tác: lưới hình cao, nên đưa thẳng tới phần hướng dẫn
+    else if (keo) { nut[i].focus({ preventScroll: true }); k.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
   };
   k.classList.add('lop--chay');
   mo(0);
   nut.forEach((b, i) => {
-    b.addEventListener('click', () => mo(i));
+    b.addEventListener('click', () => { mo(i); if (k.matches('.cdt')) toiKhung(); });
     b.addEventListener('keydown', (e) => {
       const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (!d) return;
