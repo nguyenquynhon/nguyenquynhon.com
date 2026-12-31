@@ -10945,7 +10945,7 @@ for _k, (_e, _m) in SKN_CON.items():
 CHUYEN_THEM['le-tot-nghiep/'] = 'su-kien/le-tot-nghiep-2027/'  # địa chỉ đầu tiên, đã chia sẻ ngày 30/12/2026
 (pathlib.Path(__file__).parent / 'worker/su-kien-du-lieu.js').write_text('// Tự sinh từ noi-dung/su-kien/*.json, đừng sửa tay.\nexport const SU_KIEN = ' + json.dumps({e['ma']: {
     'ten': f"{e['ten_ngan']} {e['ngay_ngan']}", 'tien_to': e['tien_to'], 'han': e['han'], 'ket_thuc': e['ket_thuc'], 'doi_tuong': e['doi_tuong'],
-    'hoat_dong': {h['ma']: h['ngan'] for h in e['hoat_dong']}} for e in SKN_DS}, ensure_ascii=False, indent=1) + ';\n', encoding='utf-8')
+    'hoat_dong': {h['ma']: h['ngan'] for h in e['hoat_dong']}, 'duoc_moi': {h['ma']: h['duoc_moi'] for h in e['hoat_dong'] if h.get('duoc_moi')}} for e in SKN_DS}, ensure_ascii=False, indent=1) + ';\n', encoding='utf-8')
 
 
 def skn_ics(e):
@@ -11014,6 +11014,18 @@ def skn_trang(e):
 """
 
 
+def skn_bieu_tuong(e):
+    """Một hàng biểu tượng tròn bằng nhau cuối trang đăng ký, mỗi cái một chữ ngắn bên dưới."""
+    net = lambda d: f'<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">{d}</g>'
+    zalo, fb = VN_MXH[1], VN_MXH[2]
+    ds = [('Lịch', 'Thêm vào lịch', '#1F5A3A', net('<rect x="3.5" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 2.800V6.500M16 2.800V6.500M12 12.500v5M9.500 15h5"/>'), f'a data-khi="truoc" href="/su-kien/{e["slug"]}.ics"'),
+          ('Poster', 'Xem poster chính thức', '#9A2A1A', net('<rect x="3.500" y="3.500" width="17" height="17" rx="2.500"/><circle cx="8.800" cy="8.800" r="1.700"/><path d="M4 17l4.800-4.500 3.400 3 3.300-3.700 4.700 4.700"/>'), f'a href="{e["poster"]}.jpg" target="_blank" rel="noopener"'),
+          ('Zalo', 'Gửi qua Zalo', zalo[2], zalo[3], 'button type="button" data-sk-chia="zalo"'),
+          ('Facebook', 'Chia sẻ lên Facebook', fb[2], fb[3], 'button type="button" data-sk-chia="facebook"'),
+          ('Link', 'Chép link trang này', '#8A6114', net('<path d="M10 14a4.200 4.200 0 0 0 6 0l3.200-3.200a4.200 4.200 0 0 0-6-6L12 6M14 10a4.200 4.200 0 0 0-6 0l-3.200 3.200a4.200 4.200 0 0 0 6 6L12 18"/>'), 'button type="button" data-sk-chia="chep"')]
+    return ''.join(f'<{the} style="--mau:{mau}" aria-label="{day_du}" title="{day_du}"><i><svg viewBox="0 0 24 24" aria-hidden="true">{hinh}</svg></i><span>{ten}</span></{the.split()[0]}>' for ten, day_du, mau, hinh, the in ds)
+
+
 def skn_con(e, muc):
     """Trang chi tiết của sự kiện: mỗi trang một tấm giấy có khung hoa văn."""
     A, tel, G, ban_do, dl = _skn_chung(e)
@@ -11071,7 +11083,7 @@ def skn_con(e, muc):
     {'<label>Ảnh của quý anh chị <small>(không bắt buộc, ghép ngay trên máy này vào thư mời)</small><input name="anh" type="file" accept="image/jpeg,image/png,image/webp"></label>' if e.get('thu_moi') else ''}</div>
     <div class="skn-buoc"><p class="skn-buoc__ten"><b>2</b>Ngày hôm ấy</p>
     <label>Số người tham dự, gồm cả quý anh chị<select name="so_nguoi">{''.join(f'<option value="{i}">{i} người</option>' for i in range(1, 12))}</select></label>
-    <fieldset class="skn-phan"><legend>{e['hoi_phan']}</legend>{''.join(f'<div class="skn-phan__o"><label class="skn-chon"><input type="checkbox" name="phan" value="{h["ma"]}"><span>{h["ngan"]}<small>{h["gio"]}</small>{f"<small>{h['nho']}</small>" if h.get("nho") else ""}</span></label>' + (f'<div class="skn-gop"><p>{h["nho_chon"]}</p><label class="skn-dy"><input type="checkbox" name="chung_tay"><span>{h["chung_tay"]} <small>(không bắt buộc)</small></span></label></div>' if h.get("nho_chon") else '') + '</div>' for h in e['hoat_dong'])}</fieldset></div>
+    <fieldset class="skn-phan"><legend>{e['hoi_phan']}</legend>{''.join(f'<div class="skn-phan__o"><label class="skn-chon"><input type="checkbox" name="phan" value="{h["ma"]}"><span>{h["ngan"]}<small>{h["gio"]}</small>{f"<small>{h['nho']}</small>" if h.get("nho") else ""}</span></label>' + (f'<div class="skn-gop" data-sk-moi="{h["duoc_moi"]}" hidden><p>{h["loi_duoc_moi"]}</p></div>' if h.get("duoc_moi") else '') + (f'<div class="skn-gop" data-sk-gop hidden><p>{h["nho_chon"]}</p><label class="skn-dy"><input type="checkbox" name="chung_tay"><span>{h["chung_tay"]} <small>(không bắt buộc)</small></span></label></div>' if h.get("nho_chon") else '') + '</div>' for h in e['hoat_dong'])}</fieldset></div>
     <div class="skn-buoc"><p class="skn-buoc__ten"><b>3</b>Lời nhắn thêm, nếu có</p>
     <label>Địa chỉ<input name="dia_chi" maxlength="160" autocomplete="street-address"></label>
     <label>Cần Ban tổ chức hỗ trợ gì<textarea name="ho_tro" rows="2" maxlength="300" placeholder="Ví dụ: chuẩn bị giúp thảm yoga, đi cùng trẻ nhỏ"></textarea></label>
@@ -11085,8 +11097,7 @@ def skn_con(e, muc):
   </div>
   <p class="skn-xong" data-khi="trong" hidden>Sự kiện đang diễn ra. Mời quý vị đến trực tiếp hoặc gọi <a href="{tel}">{e['dien_thoai']}</a>.</p>
   <p class="skn-xong" data-khi="sau" hidden>Sự kiện đã kết thúc, đơn xác nhận đã đóng.</p>
-  <div class="skn-them"><a class="nut vien" data-khi="truoc" href="/su-kien/{e['slug']}.ics">Thêm vào lịch</a><a class="nut vien" href="{e['poster']}.jpg" target="_blank">Xem poster chính thức</a></div>
-  <div class="skn-chia"><b id="skn-chia">Mời thêm người thân</b><div role="group" aria-labelledby="skn-chia"><button type="button" data-sk-chia="zalo">Zalo</button><button type="button" data-sk-chia="facebook">Facebook</button><button type="button" data-sk-chia="chep">Sao chép liên kết</button></div><p data-sk-chia-bao role="status" aria-live="polite"></p></div>"""
+  <div class="skn-chia">{SKN_VACH}<b id="skn-chia">Lưu lại, mời người thân</b><div class="skn-chia__hang" role="group" aria-labelledby="skn-chia">{skn_bieu_tuong(e)}</div><p data-sk-chia-bao role="status" aria-live="polite"></p></div>"""
     thu_tu = ['y-nghia', 'lich-trinh', 'dia-diem', 'loi-moi']
     ke = thu_tu[(thu_tu.index(muc) + 1) % 4] if muc in thu_tu else ''
     cuoi = '' if muc == 'dang-ky' else f"""<nav class="skn-tiep" aria-label="Xem tiếp"><a class="nut" href="{G}dang-ky/" data-khi="truoc" data-sk-cta>Xác nhận tham dự</a>{f'<a class="nut vien" href="{G}{ke}/">Xem {SKN_MUC[ke][0].lower()} ›</a>' if ke else ''}</nav>"""

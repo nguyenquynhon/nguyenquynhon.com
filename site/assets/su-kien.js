@@ -32,6 +32,19 @@
     b.addEventListener('click', () => moThu(n, daCo)); n.append(b); (don.closest('[data-khi]') || don).before(n);
   }
 
+  // Phần tiệc theo thành phần (Thầy 31/12/2026): học viên tốt nghiệp được Ban tổ chức mời; thành phần khác mới thấy lời hoan hỷ đóng góp
+  const theoVai = () => {
+    const vai = don.elements.vai_tro.value;
+    $$('.skn-phan__o').forEach((n) => {
+      const moi = n.querySelector('[data-sk-moi]'), gop = n.querySelector('[data-sk-gop]'), duoc = !!moi && moi.dataset.skMoi === vai;
+      if (moi) moi.hidden = !duoc;
+      if (!gop) return;
+      gop.hidden = !vai || duoc;
+      if (gop.hidden) gop.querySelector('input').checked = false;
+    });
+  };
+  don.addEventListener('change', theoVai); addEventListener('pageshow', theoVai); theoVai();
+
   const bao = $('.skn-bao'), nut = don.querySelector('[type=submit]');
   const noi = (t, loi) => { bao.textContent = t; bao.classList.toggle('skn-bao--loi', !!loi); };
   don.addEventListener('submit', async (e) => {

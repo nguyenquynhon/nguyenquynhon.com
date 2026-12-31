@@ -121,7 +121,7 @@
         };
         return [h('h2', {}, `${sk.ten}: đã phát ${tat.length} thư mời, dự kiến ${nguoi(du)} người`),
           h('p', {}, Object.entries(sk.hoat_dong).map(([p, t]) => `${t}: ${nguoi(du.filter(x => co(x, p)))} người`).join(' · ')),
-          sk.hoat_dong.tiec ? h('p', {}, h('b', {}, `Dự tiệc: ${nguoi(du.filter(x => co(x, 'tiec')))} người · Hoan hỷ chung tay: ${du.filter(x => x.chung_tay).length} đơn`)) : '',
+          sk.hoat_dong.tiec ? h('p', {}, h('b', {}, `Dự tiệc: ${nguoi(du.filter(x => co(x, 'tiec')))} người${sk.duoc_moi && sk.duoc_moi.tiec ? ` (${sk.duoc_moi.tiec}: ${nguoi(du.filter(x => co(x, 'tiec') && x.vai_tro === sk.duoc_moi.tiec))}, thành phần khác: ${nguoi(du.filter(x => co(x, 'tiec') && x.vai_tro !== sk.duoc_moi.tiec))})` : ''} · Hoan hỷ chung tay: ${du.filter(x => x.chung_tay).length} đơn`)) : '',
           bang('Thành phần', nhom, x => x.vai_tro),
           bang('Đơn vị, lớp học', donVi, x => gon(x.don_vi)),
           h('p', { class: 'qt__nut' }, h('select', { 'aria-label': 'Lọc đơn', onchange: e => { locLe = e.target.value; taiLe(); } }, h('option', { value: '' }, 'Xem tất cả'), ...[...nhom, ...trang_thai].map(n => h('option', n === locLe ? { value: n, selected: '' } : { value: n }, n))),
