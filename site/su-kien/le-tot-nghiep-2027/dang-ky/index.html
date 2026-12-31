@@ -53,8 +53,13 @@
   <div data-khi="truoc">
   <p class="skn-loi" data-sk-con-han>Quý anh chị báo trước, để Ban tổ chức đón tiếp cho chu đáo. Gửi đơn xong, thư mời có tên quý anh chị sẽ hiện ngay để lưu về máy.</p>
   <p class="skn-han" data-sk-con-han>Hạn chót đăng ký: <b>23h59 thứ Năm, ngày 07/01/2027</b></p>
+  <p class="skn-sua-mo" data-sk-con-han><button type="button" data-sk-mo-sua>Đã đăng ký rồi? Sửa thông tin thiệp</button></p>
   <form class="form skn-don" data-sk-don data-cam-on="Cảm ơn quý anh chị đã xác nhận tham dự. Ban tổ chức sẽ liên hệ để xác nhận thông tin và chuẩn bị đón tiếp. Hẹn gặp nhau trong ngày 10/01/2027." data-thu-moi="/assets/img/su-kien/thu-moi">
     <input type="hidden" name="le" value="ktv-2027-01">
+    <div class="skn-sua" data-sk-sua hidden><h2>Sửa thông tin đã đăng ký</h2><p data-sk-sua-loi></p>
+    <label>Tên đã ghi trên thiệp cũ<input name="cu_ten" maxlength="80" autocomplete="off"></label>
+    <label>Số điện thoại đã đăng ký<input name="cu_dt" type="tel" inputmode="tel" maxlength="20" autocomplete="off"></label>
+    <button type="button" class="skn-sua__thoi" data-sk-thoi-sua>Không sửa nữa, về đơn đăng ký mới</button></div>
     <div class="skn-buoc"><p class="skn-buoc__ten"><b>1</b>Cho Ban tổ chức biết quý anh chị</p>
     <label>Họ và tên<input name="ho_ten" required maxlength="80" autocomplete="name"></label>
     <label>Số điện thoại / Zalo<input name="dien_thoai" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="Ví dụ 0912 345 678"></label>
@@ -73,6 +78,7 @@
     <label class="skn-dy"><input type="checkbox" name="dong_y" required><span>Tôi đồng ý cung cấp thông tin để Ban tổ chức liên hệ và chuẩn bị sự kiện. <a href="/quyen-rieng-tu/">Quyền riêng tư</a></span></label>
     <button class="nut" type="submit">Xác nhận tham dự</button>
     <p class="skn-bao" role="status" aria-live="polite"></p>
+    <div class="skn-hoi" data-sk-hoi hidden></div>
   </form>
   <div class="skn-xong" data-sk-het hidden><p><b>Đã hết hạn đăng ký</b></p><p>Hạn chót là 23h59 thứ Năm, ngày 07/01/2027. Mời quý anh chị xem <a href="/su-kien/le-tot-nghiep-2027/lich-trinh/">lịch trình buổi lễ</a>. Cần hỏi thêm, xin gọi <a href="tel:0915472315">0915.472.315</a>.</p></div>
   </div>

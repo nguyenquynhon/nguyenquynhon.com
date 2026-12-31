@@ -9710,7 +9710,7 @@ QRT_MUC = [
         'Nếu bạn chọn "Nhớ thông tin cho lần sau", web tạo tài khoản bằng số điện thoại và lưu tên cùng tình trạng sức khỏe vào tài khoản đó để tự điền sẵn khi bạn đặt lịch lần sau. Bạn xóa được ngay ở trang Đặt lịch bằng nút "Xóa thông tin đã nhớ". Muốn xóa cả đơn đã gửi, bạn nhắn tôi.',
         'Khách khác chỉ thấy mỗi ngày còn mấy chỗ, không thấy ai đã đặt. Địa chỉ IP được dùng để giới hạn số lần gửi, chống gửi rác.',
         'Trang <a href="hv-dang-ky.html">Đăng ký học</a> lưu họ tên, số điện thoại, chương trình bạn chọn, lời nhắn và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ lại. Bạn nhắn tôi thì đơn được xóa.',
-        'Trang <a href="su-kien-le-tot-nghiep-2027.html">sự kiện</a> lưu họ tên, số điện thoại, đơn vị, tỉnh thành và địa chỉ (nếu có), bạn là học viên hay khách mời, hoạt động bạn tham gia, bạn có chung tay bữa tiệc hay không, số người, điều cần hỗ trợ, lời góp ý hoặc ghi chú (nếu có) và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ, sắp chỗ. Ảnh bạn chọn cho thư mời chỉ được ghép trên máy của bạn, không gửi lên web; tên, đơn vị và tỉnh trên thư mời được nhớ trên máy của bạn để mở lại. Bạn nhắn tôi thì đơn được xóa.',
+        'Trang <a href="su-kien-le-tot-nghiep-2027.html">sự kiện</a> lưu họ tên, số điện thoại, đơn vị, tỉnh thành và địa chỉ (nếu có), bạn là học viên hay khách mời, hoạt động bạn tham gia, bạn có chung tay bữa tiệc hay không, số người, điều cần hỗ trợ, lời góp ý hoặc ghi chú (nếu có) và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ, sắp chỗ. Ảnh bạn chọn cho thư mời chỉ được ghép trên máy của bạn, không gửi lên web; thông tin trong đơn được nhớ trên máy của bạn để mở lại thư mời và sửa khi cần. Khi bạn sửa đơn, chúng tôi giữ thêm bản trước khi sửa để đối chiếu. Bạn nhắn tôi thì đơn được xóa.',
         'Tin nhắn qua Zalo và email đi theo chính sách của Zalo và Google. Tôi chỉ dùng những gì bạn gửi để trả lời, sắp lịch và chăm sóc, không dùng vào việc khác.']),
     (f'Khi bạn dùng trang {LT_TEN_TRANG}', [
         f'Khi bạn bấm giải mã ở trang {LT_TEN_TRANG}, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ của web để tính, rồi trả kết quả ngay. Khi bạn chưa bấm lưu, máy chủ không lưu những thông tin này. Địa chỉ IP được dùng tạm để giới hạn số lần tra liên tiếp. Những điều bạn đánh dấu ở phần câu hỏi ở lại trên máy của bạn, không gửi đi đâu.',
@@ -11268,8 +11268,13 @@ def skn_con(e, muc):
   <div data-khi="truoc">
   <p class="skn-loi" data-sk-con-han>Quý anh chị báo trước, để Ban tổ chức đón tiếp cho chu đáo.{' Gửi đơn xong, thư mời có tên quý anh chị sẽ hiện ngay để lưu về máy.' if e.get('thu_moi') else ''}</p>
   <p class="skn-han" data-sk-con-han>Hạn chót đăng ký: <b>{e['han_chu']}</b></p>
+  <p class="skn-sua-mo" data-sk-con-han><button type="button" data-sk-mo-sua>Đã đăng ký rồi? Sửa thông tin thiệp</button></p>
   <form class="form skn-don" data-sk-don data-cam-on="{e['loi_cam_on']}"{f' data-thu-moi="/assets/img/su-kien/{e["thu_moi"]}"' if e.get('thu_moi') else ''}>
     <input type="hidden" name="le" value="{e['ma']}">
+    <div class="skn-sua" data-sk-sua hidden><h2>Sửa thông tin đã đăng ký</h2><p data-sk-sua-loi></p>
+    <label>Tên đã ghi trên thiệp cũ<input name="cu_ten" maxlength="80" autocomplete="off"></label>
+    <label>Số điện thoại đã đăng ký<input name="cu_dt" type="tel" inputmode="tel" maxlength="20" autocomplete="off"></label>
+    <button type="button" class="skn-sua__thoi" data-sk-thoi-sua>Không sửa nữa, về đơn đăng ký mới</button></div>
     <div class="skn-buoc"><p class="skn-buoc__ten"><b>1</b>Cho Ban tổ chức biết quý anh chị</p>
     <label>Họ và tên<input name="ho_ten" required maxlength="80" autocomplete="name"></label>
     <label>Số điện thoại / Zalo<input name="dien_thoai" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="Ví dụ 0912 345 678"></label>
@@ -11288,6 +11293,7 @@ def skn_con(e, muc):
     <label class="skn-dy"><input type="checkbox" name="dong_y" required><span>Tôi đồng ý cung cấp thông tin để Ban tổ chức liên hệ và chuẩn bị sự kiện. <a href="quyen-rieng-tu.html">Quyền riêng tư</a></span></label>
     <button class="nut" type="submit">Xác nhận tham dự</button>
     <p class="skn-bao" role="status" aria-live="polite"></p>
+    <div class="skn-hoi" data-sk-hoi hidden></div>
   </form>
   <div class="skn-xong" data-sk-het hidden><p><b>Đã hết hạn đăng ký</b></p><p>Hạn chót là {e['han_chu']}. Mời quý anh chị xem <a href="{G}lich-trinh/">lịch trình buổi lễ</a>. Cần hỏi thêm, xin gọi <a href="{tel}">{e['dien_thoai']}</a>.</p></div>
   </div>

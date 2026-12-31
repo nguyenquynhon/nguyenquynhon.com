@@ -6189,3 +6189,11 @@ body:has(.tta) .vet{display:none}
 @media(min-width:900px){.st--dem::before{height:146px;background-image:linear-gradient(90deg,#0000 25%,#04140EB0 48%,#04140EB0 66%,#0000 76%),url(/assets/img/suc-khoe-tu-than/dem-ngang.webp)}}
 @media(max-width:599px){.st .st-lh.st-lh--4{grid-template-columns:1fr 1fr}.st .st-lh.st-lh--4>*{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;text-align:left;padding:4px 8px}.st-lh--4 span{grid-row:1/3}.st-lh--4 b:last-child{grid-row:1/3}.st-lh--4 b:not(:last-child){align-self:end}.st-lh--4 small{align-self:start}.st-hinh img{width:112px;height:112px}}
 @media(max-height:739px) and (max-width:899px){.st-hinh img{width:78px;height:78px}.st-lh--4 span img{width:44px;height:44px}.st--dem .st-nguon{display:none}.st--dem::before{height:154px}.st--dem .st-o{gap:5px;padding-block:7px}.st--dem .st-moi{font-size:15px;letter-spacing:-.02em}.st--dem .st-lh:not(.st-lh--4) img{width:36px;height:36px}}
+
+/* Sửa thông tin thiệp, hỏi khi trùng tên (31/12/2026) */
+.skn-sua-mo{text-align:center;margin:0 0 16px}.skn-sua-mo button,.skn-sua__thoi{min-height:44px;padding:6px 10px;border:0;background:none;color:#8E2418;font:600 17px/1.4 var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.skn-sua,.skn-hoi{box-sizing:border-box;margin:0 0 18px;padding:18px 16px;border-radius:18px;background:#FFF6DC;box-shadow:inset 0 0 0 1.5px #D9AE55;scroll-margin-top:90px}.skn-sua[hidden],.skn-hoi[hidden],.skn-don label[hidden],.skn-mo-lai [hidden]{display:none!important}.skn .skn-sua h2{margin:0 0 6px;font-size:26px}
+.skn-hoi{display:grid;gap:12px;margin:16px 0 0}.skn .skn-hoi p{margin:0;font-weight:600}.skn-hoi .nut{text-transform:none!important;letter-spacing:0!important;line-height:1.35;padding-inline:12px}.skn .skn-sua p{margin:0 0 14px}
+.skn-mo-lai{text-align:center;margin:0 0 20px}.skn-mo-lai>p{font-weight:600}.skn-roi>.skn-sua-mo{display:none}
+.qt__trung{color:#FFD983!important;font-weight:700}.qt__dk-ds details summary{min-height:36px;cursor:pointer;font-size:15px}
+@media(max-width:350px){.skn h1[data-sk-tieu]{font-size:28px}}
