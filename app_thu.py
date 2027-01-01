@@ -45,6 +45,20 @@ def bai(b):
         dict(anh=H('thien'), ten='Ngồi thảnh thơi', lieu='5 phút', y=['Quan sát hơi thở vào, ra. Không cần sửa.', 'Buông lỏng trán, hàm, vai, bụng, bàn tay.', 'Hôm nay mình đã sống ra sao?'], giay=300, dem='Đếm 5 phút')],
         truoc=['Dùng máy sấy ở nơi khô ráo, không để trong chăn.', 'Tiểu đường, da mất cảm giác, đang mang thai: hỏi bác sĩ trước khi sấy.', 'Nóng rát, đỏ da hay buồn ngủ thì tắt máy ngay.'], nhac='Sấy xong: tắt, rút phích cắm, để nguội.'))
     ds.append(ngan('TT-002', 'toi', 'nam-ngua'))
+    # Ăn uống, tóm từ trang Một bữa ăn lành (Thầy Nhơn giảng 31/12/2026)
+    ds.append(dict(id='bua-an', nhom='ngay', ten='Một bữa ăn tỉnh thức', phut='Trong một bữa ăn', anh=H('com'), nhac='Dị ứng món nào thì tránh hẳn. Ăn theo lời bác sĩ dặn thì giữ đúng lời dặn ấy.', buoc=[
+        dict(anh=H('thien'), ten='Lắng lại trước bữa', lieu='Một hơi thở', y=['Trước khi cầm đũa, nhận ra một hơi thở.', 'Đang giận, đang buồn nhiều thì ngồi yên vài phút rồi hãy ăn.']),
+        dict(anh='/assets/img/suc-khoe-tu-than/an-uong.webp', ten='Ăn chậm, nhai kỹ', lieu='Cất điện thoại, tắt tivi', y=['Nhai kỹ, cảm nhận vị của món ăn.', 'Chuyện căng thẳng để sau bữa.', 'Không vừa ăn vừa uống nước lạnh.']),
+        dict(anh=H('com'), ten='Dừng khi vừa đủ', lieu='Đừng để quá no', y=['Thấy vừa bụng thì dừng đũa.', 'Buổi tối ăn nhẹ, không ăn sát giờ ngủ.']),
+        dict(anh=H('di-bo'), ten='Sau bữa ăn', lieu='Ngồi yên, rồi đi thong thả', y=['Ngồi yên, thở nhẹ cho cả người thư giãn.', 'Đi thong thả vài vòng quanh nhà.', 'Không nằm ngay, không làm việc ngay.'])],
+        truoc=['Chọn một bữa trong ngày, sáng, trưa hay tối đều được.', 'Đọc qua bốn bước, rồi cất điện thoại và ngồi vào bàn.']))
+    ds.append(dict(id='biet-on', nhom='toi', ten='Ba điều biết ơn', phut='3–5 phút', anh='/assets/img/app/chap-tay.svg', ghi=1, truoc=['Ngồi yên một chút, nhớ lại ngày hôm nay.', 'Ghi ba điều mình biết ơn. Điều nhỏ cũng quý.'], nhac='Buồn lo kéo dài nhiều ngày thì nói với người thân, tìm chuyên gia tâm lý hoặc bác sĩ.'))
+    tru = {'hoi-tho': ('quan-sat-tho', 'KH-002'), 'van-dong': ('NS-001', 'TH-002'), 'an-uong': ('bua-an',), 'duong-sinh': ('chin-dong-tac', 'buoi-toi', 'TT-002'), 'tam-hon': ('biet-on', 'TT-003')}
+    for t, ids in tru.items():
+        for x in ds:
+            if x['id'] in ids:
+                x['tru'] = t
+    assert all('tru' in x for x in ds)
     return ds
 
 
@@ -63,7 +77,7 @@ def xuat(b):
     TT = b['TT_TRU']
     du_lieu = dict(
         bai=bai(b), web=b['WEB'],
-        tru=[dict(ten=x[1], anh=f'/assets/img/hinh/{x[3]}.svg', thu=re.sub(r'<[^>]+>', '', x[7]), url='/' + b['DUONG'][b['TT_CO_TRANG'][x[0]][0]]) for x in TT],
+        tru=[dict(id=x[0], ten=x[1], ngan=x[2], ba=list(x[4:7]), to=f"/assets/img/suc-khoe-tu-than/{dict(zip(('hoi-tho', 'van-dong', 'an-uong', 'duong-sinh', 'tam-hon'), ('tho', 'van-dong', 'an-uong', 'sang-toi', 'tam-hon')))[x[0]]}.webp", anh=f'/assets/img/hinh/{x[3]}.svg', thu=re.sub(r'<[^>]+>', '', x[7]), url='/' + b['DUONG'][b['TT_CO_TRANG'][x[0]][0]]) for x in TT],
         ad=dict(cau=[dict(anh=f'/assets/img/hinh3d/{h[2:]}.webp' if h.startswith('3:') else f'/assets/img/hinh/{h}.svg', hoi=q, am=_tran(a), duong=_tran(d), lanh=l) for h, _, q, a, d, l in b['AD_CAU']],
                 kq=b['AD_KQ'], vd={k: [v[0], [x[1:] for x in v[1]]] for k, v in b['AD_VD'].items()}, au={k: [v[0], [x[1:] for x in v[1]]] for k, v in b['AD_AU'].items()}),
         gap=[[t, m] for _, t, m in b['AT_115']], hoi=[t for _, t, _ in b['AT_HOI']],
@@ -72,7 +86,7 @@ def xuat(b):
         for g in ds:
             (ra / 'nhac' / f"{k}-{g.replace(':', '')}.ics").write_bytes(_ics(k, g).encode())
     js = (GOC / 'app-thu/app.js').read_text(encoding='utf-8').replace('__DU_LIEU__', json.dumps(du_lieu, ensure_ascii=False, separators=(',', ':')))
-    for c in ('động tác', 'buổi sáng', 'buổi tối', 'bản đồ', 'Bản đồ', 'sức khỏe', 'Sức khỏe', 'hơi thở', 'một bên', 'dữ dội', 'thắt lưng', 'vai gáy', 'âm dương', 'chăm mình', 'căng thẳng', 'Thầy Nhơn', 'Trong ngày', 'thêm một', 'bác sĩ', 'hiểu mình'):
+    for c in ('động tác', 'buổi sáng', 'buổi tối', 'bản đồ', 'Bản đồ', 'sức khỏe', 'Sức khỏe', 'hơi thở', 'một bên', 'dữ dội', 'thắt lưng', 'vai gáy', 'âm dương', 'chăm mình', 'căng thẳng', 'Thầy Nhơn', 'Trong ngày', 'thêm một', 'bác sĩ', 'hiểu mình', 'tu tập', 'trụ cột', 'dưỡng sinh', 'Dưỡng sinh', 'ngồi yên', 'tỉnh thức', 'biết ơn', 'chuỗi hạt', 'tâm hồn'):
         js = js.replace(c, c.replace(' ', '\u00a0'))  # từ ghép không bị tách đôi khi xuống dòng
     css = (GOC / 'app-thu/app.css').read_text(encoding='utf-8')
     html = (GOC / 'app-thu/app.html').read_text(encoding='utf-8')
@@ -87,7 +101,7 @@ def xuat(b):
     (ra / 'app.css').write_text(css, encoding='utf-8')
     (ra / 'sw.js').write_text((GOC / 'app-thu/sw.js').read_text(encoding='utf-8').replace('__V__', dau).replace('__TEP__', json.dumps(['/app/', f'/app/app.js?v={dau}', f'/app/app.css?v={dau}', '/app/manifest.webmanifest'] + anh)), encoding='utf-8')
     (ra / 'manifest.webmanifest').write_text(json.dumps({
-        'id': '/app/', 'name': TEN, 'short_name': TEN_NGAN, 'description': 'Mỗi ngày vài phút tự chăm mình, cùng Thầy Nhơn.', 'lang': 'vi', 'start_url': '/app/', 'scope': '/app/', 'display': 'standalone', 'orientation': 'portrait',
+        'id': '/app/', 'name': TEN, 'short_name': TEN_NGAN, 'description': 'Mỗi ngày tu tập và thực hành để tự chăm sức khỏe của mình, cùng Thầy Nhơn.', 'lang': 'vi', 'start_url': '/app/', 'scope': '/app/', 'display': 'standalone', 'orientation': 'portrait',
         'background_color': '#0F3225', 'theme_color': '#0F3225', 'categories': ['health', 'lifestyle'],
         'icons': [{'src': '/assets/img/app/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/assets/icon-512.png?v=nyd2', 'sizes': '512x512', 'type': 'image/png'},
                   {'src': '/assets/img/app/icon-512-tron.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, ensure_ascii=False), encoding='utf-8')
