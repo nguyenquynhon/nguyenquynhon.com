@@ -36,11 +36,12 @@
     }
     // Tên: một dòng nếu còn đủ lớn, dài quá thì hai dòng cân nhau
     v.fillStyle = '#B80F0F';
+    const ha = dv || tinh ? 0 : 36;  // chỉ có tên: đặt tên vào giữa khoảng trống
     const co = vua(ten, 700, 50, 400), tu = ten.split(' ');
-    if (co >= 31 || tu.length < 2) v.fillText(ten, X, 1236 + co * 0.36);
+    if (co >= 31 || tu.length < 2) v.fillText(ten, X, 1236 + ha + co * 0.36);
     else {
       const [a, b] = haiDong(ten), s = Math.min(vua(a, 700, 31, 400), vua(b, 700, 31, 400));
-      v.font = `700 ${s}px ${PHONG}`; v.fillText(a, X, 1228); v.fillText(b, X, 1261);
+      v.font = `700 ${s}px ${PHONG}`; v.fillText(a, X, 1228 + ha); v.fillText(b, X, 1261 + ha);
     }
     if (dv) {  // thẻ đơn vị màu vàng nhạt
       v.beginPath();
