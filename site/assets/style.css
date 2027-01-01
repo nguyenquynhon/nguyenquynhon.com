@@ -5766,6 +5766,10 @@ body.ivory main .the-tab__nut b small{color:#7A5410}
 @media(max-width:760px){.lt-mo__tre{width:15.5vw}.lt-chu{max-width:440px;margin:auto}.lt-mo{background:radial-gradient(75% 300px at 50% 445px,#1D7A4E,transparent),radial-gradient(130% 620px at 50% 430px,#0B4A34,transparent),linear-gradient(#01130F,#032019 55%,#021A14)}
 .lt .lt-bd::before{top:330px}}
 @media(prefers-reduced-motion:no-preference){.lt-chim{animation:lt-xoay 240s linear infinite}@keyframes lt-xoay{to{rotate:360deg}}}
+/* Giải mã: màn đầu chỉ có tiêu đề và ô nhập, không hình năm quả cầu (Thầy 01/01/2027: "gây choáng màn hình chính"). Bản đồ chỉ hiện sau khi nhập */
+.lt-dau>.lt-chim{--dam:.13;z-index:-1}
+@media(max-width:760px){.lt .lt-mo .lt-dau{padding-top:102px;gap:10px}.lt-chu{max-width:310px}#lt-f .dl-o,#lt-f .dl-nhom{margin-bottom:10px}#lt-f .dl-o__nhan{margin-bottom:5px}.lt-dau__chu .lt-moi{display:none}.lt .lt-mo h1{margin-bottom:4px}.lt-mo{background:radial-gradient(130% 620px at 50% 300px,#0E4F38,transparent),linear-gradient(#01130F,#032019 55%,#021A14)}}
+@media(min-width:761px){.lt-dau{grid-template-rows:none;min-height:min(680px,calc(100vh - 40px))}.lt-dau__o{grid-column:2}.lt-dau__chu{text-align:center}}
 /* Giải mã: phần kết quả là các TRANG SÁCH (Thầy chọn mẫu 1, 30/12/2026): băng tiêu đề màu riêng từng phần + hình lớn, ruột giấy ngà chữ đậm,
    tiêu đề phụ luôn có hình đứng trước. --m1, --m2: màu băng; --m: màu tiêu đề phụ; --m0: màu nền nhạt cùng tông */
 .lt-to{--m1:#1F4D24;--m2:#4F7F2F;--m:#2C6A2C;--m0:#E4EBC4;max-width:1000px;margin:0 auto;border-radius:22px;background:#FBF4DF;color:#2B2A20;box-shadow:0 0 0 2px #E3B65B,0 0 0 6px #05291E,0 0 0 7px #E3B65B88,0 14px 30px #0008}
