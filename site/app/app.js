@@ -23,6 +23,8 @@
   const bai = (id) => D.bai.find((b) => b.id === id);
   const THU = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
   const doiNgay = (k) => { const [y, m, d] = k.split('-').map(Number), t = new Date(y, m - 1, d); return `${THU[t.getDay()]}, ${d}/${m}`; };
+  const rong = () => matchMedia('(min-width:800px)').matches;
+  const veWeb = () => (caiRoi() || rong() ? '' : '<a class="ve-web" href="/">‹ Trang web</a>');
   const caiRoi = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), trongMang = /Zalo|FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly/i.test(ua);
   let moiCai = null;
@@ -45,9 +47,9 @@
   const AN = '<p class="an">Không thay thế khám và điều trị. Nguy cấp: gọi <a href="tel:115">115</a>.</p>';
 
   /* ---- Màn chào, cài app ---- */
-  const chao = () => `<section class="chao"><img src="/assets/logo-nyd-320.png" alt="Thầy Nhơn · Nhân Y Đạo" width="132" height="132">
+  const chao = () => `<section class="chao">${veWeb()}<img src="/assets/logo-nyd-320.png" alt="Thầy Nhơn · Nhân Y Đạo" width="132" height="132">
     <h1>Mỗi ngày tu tập, <br>tự chăm thân tâm</h1><ul><li>${im(HINH.tap, 44)}<span>Năm việc mỗi ngày, <b>làm theo từng bước</b></span></li><li>${im(HINH.thien, 44)}<span>Ngồi yên, <b>có chuông và nhạc nhẹ</b></span></li><li>${im(HINH.khien, 44)}<span>Ghi chép <b>chỉ nằm trên máy bạn</b></span></li></ul>
-    <p class="an">App không khám bệnh, không thay thuốc đang dùng. Nguy cấp: gọi <a href="tel:115">115</a>.</p><button class="nut" data-vao>Bắt đầu</button></section>`;
+    <p class="an">App không khám bệnh, không thay thuốc đang dùng. Nguy cấp: gọi <a href="tel:115">115</a>.</p><button class="nut" data-vao>${caiRoi() ? 'Bắt đầu' : 'Dùng ngay, không cần cài'}</button></section>`;
   const buoc = (ds) => `<ol class="buoc">${ds.map((x) => `<li>${x}</li>`).join('')}</ol>`;
   const CHIA = '<svg class="ky" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="biểu tượng ô vuông có mũi tên lên"><path d="M8 9H5.500v12h13V9H16M12 15V3M8.500 6.500 12 3l3.500 3.500"/></svg>';
   const cai = () => {
@@ -94,12 +96,12 @@
   const homNay = () => {
     const b = buoi(), c = goiYBai(), d = new Date(), al = AL(d), so = D.tru.filter((t) => noTru(t.id)).length, ngayThu = Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12) / 864e5);
     const loi = { sang: 'Chào buổi sáng', ngay: 'Chào bạn', toi: 'Chào buổi tối' }[b];
-    return `<div class="bia bia--${b}"><p>${THU[d.getDay()]}, ${d.getDate()}/${d.getMonth() + 1} <br>${chuAL(d)}</p><h1>${loi}</h1></div><div class="ruot">
+    return `<div class="bia bia--${b}">${veWeb()}<p>${THU[d.getDay()]}, ${d.getDate()}/${d.getMonth() + 1} <br>${chuAL(d)}</p><h1>${loi}</h1></div><div class="ruot">
       <section class="the senngay"><h2>${so === 5 ? 'Hôm nay sen đã nở trọn' : so ? `Hôm nay sen nở ${so} cánh` : 'Hôm nay, chạm một cánh sen'}</h2>${hoaSen()}</section>
       ${c ? `<a class="chinh" href="#tap/${c.id}"><span><small>${so ? 'Việc tiếp theo' : 'Bắt đầu từ đây'}</small><b>${c.ten}</b><em>${c.phut}</em></span><i>Tập</i></a>` : '<p class="du">Đủ năm việc rồi. Bạn nghỉ ngơi cho thảnh thơi nhé.</p>'}
       <ul class="cu">${CU.map(([u, t, h]) => `<li><a href="#${u}">${im(HINH[h], 44)}<b>${t}</b></a></li>`).join('')}</ul>
       <figure class="loinhac"><figcaption>${al.d === 15 || al.d === 1 ? `Hôm nay ${al.d === 1 ? 'mùng một' : 'rằm'}, ngồi yên lâu thêm một chút` : 'Lời nhắc hôm nay'}</figcaption><blockquote>${LOINHAC[ngayThu % LOINHAC.length]}</blockquote></figure>
-      ${caiRoi() ? '' : `<a class="nhac-cai" href="#cai">${im(HINH.dt, 34)}<span>Đưa app ra màn hình chính</span><i>›</i></a>`}${AN}</div>`;
+      ${caiRoi() || rong() ? '' : `<a class="nhac-cai" href="#cai">${im(HINH.dt, 34)}<span>Đưa app ra màn hình chính</span><i>›</i></a>`}${AN}</div>`;
   };
 
   /* ---- Tu tập ---- */
@@ -288,7 +290,7 @@
   let chac = 0;
   man.addEventListener('click', async (e) => {
     const o = e.target.closest('button,a'); if (!o) return; const d = o.dataset;
-    if ('vao' in d) { kho.xem = 1; luu(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); location.hash = caiRoi() ? '#hom-nay' : '#cai'; }
+    if ('vao' in d) { kho.xem = 1; luu(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); location.hash = '#hom-nay'; }
     else if ('cai' in d && moiCai) { const m = moiCai; m.prompt(); await m.userChoice; moiCai = null; ve(); }
     else if ('chepLink' in d) thongBao(await chep(`${D.web}/app/`) ? 'Đã chép. Dán vào Safari hoặc Chrome.' : `Địa chỉ: nguyenquynhon.com/app`);
     else if (d.long) giuCho(() => { nay().long = nay().long === d.long ? '' : d.long; luu(); });

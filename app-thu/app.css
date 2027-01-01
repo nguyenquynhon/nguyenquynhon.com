@@ -114,3 +114,5 @@ legend{margin-bottom:5px}::placeholder{color:#6F7768;font-weight:400}.ba-o{displ
 .ruot--ngoi .an,.tapman--tho p,.loinhac figcaption,.nho{text-wrap:balance}
 .ruot{padding-bottom:44px}.ttt div{grid-template-columns:72px 1fr}.ttt dd{text-wrap:balance}
 @media(max-height:760px) and (max-width:699px){.ngoianh{display:none}.ruot--ngoi{gap:9px;padding-top:12px}.chonk button,.chonp button{min-height:50px}}
+.bia,.chao{position:relative}.bia .ve-web,.chao .ve-web{position:absolute;left:14px;top:calc(12px + var(--tren));min-height:44px;display:flex;align-items:center;padding:0 16px 0 12px;border-radius:99px;background:#0B2419b8;color:#FFF6DC;font-size:16px;font-weight:600;text-decoration:none;text-shadow:none}.may-tinh .ve-web{margin-top:8px;color:var(--v2);font-weight:600;font-size:18px;padding:10px}
+.bia:has(.ve-web){min-height:208px}
