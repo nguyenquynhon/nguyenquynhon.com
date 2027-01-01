@@ -9672,7 +9672,7 @@ PE_PAGES = [('pe/index.html', 'Chương trình thực hành · Tự đánh giá,
 QRT_TEN = 'quyen-rieng-tu.html'
 LT_TEN = 'st-luu-tam.html'
 LT_TEN_TRANG = 'Giải Mã Bản Đồ Sức Khỏe'  # tên trang, Thầy chốt 29/12/2026; đổi ở đây là đổi khắp web
-QRT_CAP_NHAT = '31/12/2026'
+QRT_CAP_NHAT = '01/01/2027'
 QRT_TOM = [
     ('sach', 'Đọc và tập', 'Không cần cho thông tin'), ('khien', 'Hỏi rất ít', 'Chỉ hỏi điều cần cho việc bạn chọn'),
     ('khoa', 'Không bán dữ liệu', 'Không quảng cáo, không theo dõi'), ('chia-khoa', 'Bạn làm chủ', 'Tự tải về, tự xóa, hoặc nhắn tôi')]
@@ -9712,6 +9712,9 @@ QRT_MUC = [
         'Trang <a href="hv-dang-ky.html">Đăng ký học</a> lưu họ tên, số điện thoại, chương trình bạn chọn, lời nhắn và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ lại. Bạn nhắn tôi thì đơn được xóa.',
         'Trang <a href="su-kien-le-tot-nghiep-2027.html">sự kiện</a> lưu họ tên, số điện thoại, đơn vị, tỉnh thành và địa chỉ (nếu có), bạn là học viên hay khách mời, hoạt động bạn tham gia, bạn có chung tay bữa tiệc hay không, số người, điều cần hỗ trợ, lời góp ý hoặc ghi chú (nếu có) và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ, sắp chỗ. Ảnh bạn chọn cho thư mời chỉ được ghép trên máy của bạn, không gửi lên web; thông tin trong đơn được nhớ trên máy của bạn để mở lại thư mời và sửa khi cần. Khi bạn sửa đơn, chúng tôi giữ thêm bản trước khi sửa để đối chiếu. Bạn nhắn tôi thì đơn được xóa.',
         'Tin nhắn qua Zalo và email đi theo chính sách của Zalo và Google. Tôi chỉ dùng những gì bạn gửi để trả lời, sắp lịch và chăm sóc, không dùng vào việc khác.']),
+    ('Khi bạn dùng app trên điện thoại', [
+        'App Tỉnh Thức không cần tài khoản. Các lần tập, cảm nhận, dòng ghi trong sổ tay, kết quả tạng thể âm dương và giờ nhắc chỉ nằm trên điện thoại của bạn, không gửi về máy chủ. Gỡ app hoặc xóa dữ liệu trình duyệt thì những thông tin này mất theo.',
+        'Khi bạn bấm giải mã trong app, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ để tính rồi trả kết quả, máy chủ không lưu. Nếu bạn chọn "Nhớ bản đồ trên điện thoại này", tên và kết quả được giữ trên máy của bạn, xóa được ngay trong app. Góp ý chỉ được gửi khi bạn tự dán và gửi qua Zalo.']),
     (f'Khi bạn dùng trang {LT_TEN_TRANG}', [
         f'Khi bạn bấm giải mã ở trang {LT_TEN_TRANG}, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ của web để tính, rồi trả kết quả ngay. Khi bạn chưa bấm lưu, máy chủ không lưu những thông tin này. Địa chỉ IP được dùng tạm để giới hạn số lần tra liên tiếp. Những điều bạn đánh dấu ở phần câu hỏi ở lại trên máy của bạn, không gửi đi đâu.',
         'Nếu bạn đánh dấu đồng ý và bấm lưu, web lưu họ tên, pháp danh, ngày sinh, giới tính và số điện thoại vào tài khoản của bạn, để lần sau mở lại được bảng. Web không lưu kết quả tra cứu.',
@@ -11806,6 +11809,7 @@ if __name__ == '__main__':
     _so_ngay.write_text(json.dumps(_moi, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     (SITE / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /quan-tri\nDisallow: /api/\nSitemap: {WEB}/sitemap.xml\nSitemap: {WEB}/sitemap-nhat-ky.xml\n', encoding='utf-8')
     print('đã tạo tim-kiem/chi-muc.json, _redirects, sitemap.xml, robots.txt')
+    import app_thu; app_thu.xuat(globals())  # app thử trên điện thoại /app/ (01/01/2027), mã ở app_thu.py và app-thu/
     # Các Góc bài đọc: hồ sơ quản trị từng bài (Thầy 11/12/2026). Từ khóa lấy từ tên chủ đề + tên bài; Thầy sửa thêm được sau.
     for _g in GOC_DS:
         (pathlib.Path(__file__).parent / 'noi-dung' / f"{_g['khoa']}.json").write_text(json.dumps([{

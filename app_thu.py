@@ -1,0 +1,94 @@
+"""App thử trên điện thoại /app/ (Thầy Nhơn chọn "Bản thử trước, app thật sau", 01/01/2027).
+build.py gọi xuat(globals()) ở cuối. Nội dung bài lấy thẳng từ các hằng trong build.py (CDT, PE_NGAN, AD_*, TT_TRU): sửa ở đó, app tự theo.
+Giao diện: app-thu/app.css, app-thu/app.js. Mọi ghi chép chỉ nằm trên máy người dùng; chỉ phần Bản đồ cần gọi máy chủ."""
+import hashlib, json, pathlib, re
+
+GOC = pathlib.Path(__file__).parent
+TEN, TEN_NGAN = 'Giải Mã Sức Khỏe Tỉnh Thức', 'Tỉnh Thức'
+GIO_NHAC = {'sang': ('05:00', '05:30', '06:00', '06:30', '07:00'), 'toi': ('20:00', '20:30', '21:00', '21:30', '22:00')}
+
+
+def _tran(s):  # bỏ <br> đặt riêng cho trang web
+    return re.sub(r'\s*<br>\s*', ' ', s)
+
+
+def bai(b):
+    H = lambda t: f'/assets/img/hinh/{t}.svg'
+    cdt = [dict(anh=H(x[0]) if i == 4 else f'/assets/img/chin-dong-tac/{i + 1}.webp', ten=x[1], lieu=f'{x[3]} · {x[4]}', y=x[5], luu=x[6]) for i, x in enumerate(b['CDT'])]
+    for i, g, t in ((0, 180, 'Đếm 3 phút'), (1, 60, 'Đếm 1 phút áp tay'), (8, 300, 'Đếm 5 phút')):
+        cdt[i].update(giay=g, dem=t)
+    cdt.append(dict(anh='/assets/img/chin-dong-tac/ngoi-yen.webp', ten='Ngồi yên, nhận ra vài hơi thở', lieu='Khép lại', y=['Chỗ nào trên người vừa ấm lên, nhẹ đi?', 'Lòng đang yên, hay còn vội?', 'Chỉ quan sát, không điều chỉnh.']))
+    ds = [dict(id='chin-dong-tac', nhom='sang', ten='Chín động tác buổi sáng', phut='15–20 phút', anh='/assets/img/chin-dong-tac/1.webp', buoc=cdt,
+               truoc=['Chuẩn bị một chiếc lược. Làm chậm, nhẹ, vừa sức mình.', 'Đau, chóng mặt, khó chịu thì dừng.', 'Động tác nào không hợp thì bỏ qua.'])]
+
+    def ngan(ma, nhom, anh, dem={}, them=()):
+        n = b['PE_NGAN'][ma]
+        phut, _, dung_cho = n['phu'].partition(' · ')
+        bu = [dict(anh=H(h), ten=t, lieu=m) for h, t, m in n['buoc']]
+        for i, (g, t) in dem.items():
+            bu[i].update(giay=g, dem=t)
+        return dict(id=ma, nhom=nhom, ten=n['ten'], phut=phut, cho=dung_cho[:1].upper() + dung_cho[1:], anh=H(anh), buoc=bu, nhac=n['nhac'],
+                    truoc=list(them), dung=[t for _, t in n['dung']], khan=n['khan'])
+    ds.append(ngan('NS-001', 'sang', 'vung-tay', {4: (60, 'Đếm 1 phút')}))
+    ds.append(dict(id='quan-sat-tho', nhom='ngay', ten='Quan sát hơi thở', phut='1–5 phút', anh='/assets/img/suc-khoe-tu-than/tho.webp', tho=1,
+                   truoc=['Ngồi hoặc nằm cho thoải mái.', 'Để ý hơi thở ở bụng hoặc ở cánh mũi. Chỗ nào rõ hơn thì theo chỗ đó.', 'Chỉ nhìn hơi thở, không sửa, không kéo dài.'],
+                   nhac='Nếu càng để ý hơi thở càng thấy lo, hãy mở mắt, nhìn quanh phòng và làm việc khác.'))
+    ds.append(ngan('TH-002', 'ngay', 'gian-co', {2: (20, 'Đếm 20 giây'), 4: (20, 'Đếm 20 giây')}))
+    ds.append(ngan('TT-003', 'ngay', 'tho-phao'))
+    ds.append(ngan('KH-002', 'ngay', 'tho-bung', them=['Bài này dành cho người đã quen quan sát hơi thở.']))
+    say = lambda h, t, m: dict(anh=H(h), ten=t, lieu=m, y=['Máy sấy để mức ấm nhẹ, thử trên tay trước.', 'Cách da một gang tay, đưa qua đưa lại tới khi ấm dễ chịu.'])
+    ds.append(dict(id='buoi-toi', nhom='toi', ten='Dưỡng sinh buổi tối', phut='20–25 phút', anh='/assets/img/suc-khoe-tu-than/sang-toi.webp', buoc=[
+        {**say('say-chan', 'Sấy ấm bàn chân', 'Kỹ hơn một chút · cả kẽ ngón chân'), 'luu': 'Tiểu đường, chân tê: đừng sấy chân, nên đi tất.'},
+        say('say-lung', 'Sấy ấm lưng', 'Kỹ hơn một chút · dọc cột sống'), say('say-gay', 'Sấy ấm cổ gáy', 'Tới khi ấm dễ chịu'), say('say-bung', 'Sấy ấm bụng', 'Tới khi ấm dễ chịu'),
+        dict(anh=H('keo-goi'), ten='Kéo gối về ngực', lieu='Mỗi chân 2–4 lần', y=['Nằm ngửa trên giường, co một gối.', 'Hai tay ôm gối, kéo nhẹ về ngực. Thở đều.', 'Giữ 15 đến 30 giây, rồi đổi chân.'], luu='Mới mổ, đang đau nhiều hoặc mang thai: hỏi bác sĩ trước.', giay=20, dem='Đếm 20 giây'),
+        dict(anh=H('nhan-su'), ten='Tư thế Nhân sư', lieu='Làm 2 lần', y=['Nằm sấp trên nệm phẳng, hai chân duỗi.', 'Khuỷu tay dưới vai, nhấc nhẹ ngực, bụng áp nệm.', 'Giữ 5 đến 10 nhịp thở, hạ xuống nghỉ.'], luu='Mang thai, mới mổ bụng, gãy xương: không tập.'),
+        dict(anh=H('thien'), ten='Ngồi thảnh thơi', lieu='5 phút', y=['Quan sát hơi thở vào, ra. Không cần sửa.', 'Buông lỏng trán, hàm, vai, bụng, bàn tay.', 'Hôm nay mình đã sống ra sao?'], giay=300, dem='Đếm 5 phút')],
+        truoc=['Dùng máy sấy ở nơi khô ráo, không để trong chăn.', 'Tiểu đường, da mất cảm giác, đang mang thai: hỏi bác sĩ trước khi sấy.', 'Nóng rát, đỏ da hay buồn ngủ thì tắt máy ngay.'], nhac='Sấy xong: tắt, rút phích cắm, để nguội.'))
+    ds.append(ngan('TT-002', 'toi', 'nam-ngua'))
+    return ds
+
+
+def _ics(buoi, gio):
+    h, m = gio.split(':')
+    ten, toi = ('Chăm mình buổi sáng', 'chín động tác buổi sáng') if buoi == 'sang' else ('Chăm mình buổi tối', 'dưỡng sinh buổi tối')
+    d = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//nguyenquynhon.com//App//VI', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', f'UID:nhac-{buoi}-{h}{m}@nguyenquynhon.com', 'DTSTAMP:20270101T000000Z',
+         f'DTSTART:20270101T{h}{m}00', 'DURATION:PT15M', 'RRULE:FREQ=DAILY', f'SUMMARY:{ten}', f'DESCRIPTION:Mở app Tỉnh Thức\\, tập bài {toi}.', 'TRANSP:TRANSPARENT',
+         'BEGIN:VALARM', 'ACTION:DISPLAY', f'DESCRIPTION:{ten}', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR']
+    return '\r\n'.join(d) + '\r\n'
+
+
+def xuat(b):
+    ra = b['SITE'] / 'app'
+    (ra / 'nhac').mkdir(parents=True, exist_ok=True)
+    TT = b['TT_TRU']
+    du_lieu = dict(
+        bai=bai(b), web=b['WEB'],
+        tru=[dict(ten=x[1], anh=f'/assets/img/hinh/{x[3]}.svg', thu=re.sub(r'<[^>]+>', '', x[7]), url='/' + b['DUONG'][b['TT_CO_TRANG'][x[0]][0]]) for x in TT],
+        ad=dict(cau=[dict(anh=f'/assets/img/hinh3d/{h[2:]}.webp' if h.startswith('3:') else f'/assets/img/hinh/{h}.svg', hoi=q, am=_tran(a), duong=_tran(d), lanh=l) for h, _, q, a, d, l in b['AD_CAU']],
+                kq=b['AD_KQ'], vd={k: [v[0], [x[1:] for x in v[1]]] for k, v in b['AD_VD'].items()}, au={k: [v[0], [x[1:] for x in v[1]]] for k, v in b['AD_AU'].items()}),
+        gap=[[t, m] for _, t, m in b['AT_115']], hoi=[t for _, t, _ in b['AT_HOI']],
+        gio=GIO_NHAC, link=dict(an_toan='/' + b['DUONG']['phap-lanh/an-toan.html'], rieng='/' + b['DUONG']['quyen-rieng-tu.html'], ban_do='/' + b['DUONG'][b['LT_TEN']], dat_lich='/' + b['DUONG']['dat-lich.html'], zalo=b['ZALO']))
+    for k, ds in GIO_NHAC.items():
+        for g in ds:
+            (ra / 'nhac' / f"{k}-{g.replace(':', '')}.ics").write_bytes(_ics(k, g).encode())
+    js = (GOC / 'app-thu/app.js').read_text(encoding='utf-8').replace('__DU_LIEU__', json.dumps(du_lieu, ensure_ascii=False, separators=(',', ':')))
+    for c in ('động tác', 'buổi sáng', 'buổi tối', 'bản đồ', 'Bản đồ', 'sức khỏe', 'Sức khỏe', 'hơi thở', 'một bên', 'dữ dội', 'thắt lưng', 'vai gáy', 'âm dương', 'chăm mình', 'căng thẳng', 'Thầy Nhơn', 'Trong ngày', 'thêm một', 'bác sĩ', 'hiểu mình'):
+        js = js.replace(c, c.replace(' ', '\u00a0'))  # từ ghép không bị tách đôi khi xuống dòng
+    css = (GOC / 'app-thu/app.css').read_text(encoding='utf-8')
+    html = (GOC / 'app-thu/app.html').read_text(encoding='utf-8')
+    # Danh sách tệp cần có sẵn để dùng khi mất mạng; đổi bất cứ tệp nào thì tên kho đổi, máy khách tự lấy bản mới
+    anh = sorted(set(re.findall(r'/assets/[\w./-]+\.(?:svg|webp|png|woff2)', js + css + html)))
+    for a in anh:
+        assert (b['SITE'] / a[1:]).exists(), f'App thiếu tệp {a}'
+    dau = hashlib.sha256((js + css + html + ''.join(hashlib.sha256((b['SITE'] / a[1:]).read_bytes()).hexdigest() for a in anh)).encode()).hexdigest()[:10]
+    html = html.replace('__V__', dau)
+    (ra / 'index.html').write_text(html, encoding='utf-8')
+    (ra / 'app.js').write_text(js, encoding='utf-8')
+    (ra / 'app.css').write_text(css, encoding='utf-8')
+    (ra / 'sw.js').write_text((GOC / 'app-thu/sw.js').read_text(encoding='utf-8').replace('__V__', dau).replace('__TEP__', json.dumps(['/app/', f'/app/app.js?v={dau}', f'/app/app.css?v={dau}', '/app/manifest.webmanifest'] + anh)), encoding='utf-8')
+    (ra / 'manifest.webmanifest').write_text(json.dumps({
+        'id': '/app/', 'name': TEN, 'short_name': TEN_NGAN, 'description': 'Mỗi ngày vài phút tự chăm mình, cùng Thầy Nhơn.', 'lang': 'vi', 'start_url': '/app/', 'scope': '/app/', 'display': 'standalone', 'orientation': 'portrait',
+        'background_color': '#0F3225', 'theme_color': '#0F3225', 'categories': ['health', 'lifestyle'],
+        'icons': [{'src': '/assets/img/app/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/assets/icon-512.png?v=nyd2', 'sizes': '512x512', 'type': 'image/png'},
+                  {'src': '/assets/img/app/icon-512-tron.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, ensure_ascii=False), encoding='utf-8')
+    print('đã tạo app/ ·', dau)
