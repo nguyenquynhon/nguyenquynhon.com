@@ -25,10 +25,14 @@
     v.textAlign = 'center'; v.textBaseline = 'alphabetic';
     const vua = (chu, dam, to, rong) => { let s = to; do { v.font = `${dam} ${s}px ${PHONG}`; } while (v.measureText(chu).width > rong && --s > 10); return s; };
     const haiDong = (chu) => { const u = chu.split(' '); let k = 1, it = 1e9; for (let i = 1; i < u.length; i++) { const l = Math.max(u.slice(0, i).join(' ').length, u.slice(i).join(' ').length); if (l < it) { it = l; k = i; } } return [u.slice(0, k).join(' '), u.slice(k).join(' ')]; };
-    if (d.so) {  // số thứ tự do máy chủ cấp
-      const chu = 'Số ' + String(d.so).padStart(3, '0'); vua(chu, 700, 23, 100);
-      v.fillStyle = '#FFF9E6'; v.strokeStyle = '#C9922E'; v.lineWidth = 2; v.beginPath(); v.rect(386, 84, 100, 36); v.fill(); v.stroke(); v.lineWidth = 1; v.strokeRect(390, 88, 92, 28);
-      v.fillStyle = '#B80F0F'; v.fillText(chu, 436, 110);
+    if (d.so) {  // số thứ tự do máy chủ cấp: góc dưới bên phải, trên mặt trời mọc, hai vạch vàng như các tiêu đề khác của thư (Thầy 01/01/2027)
+      const chu = 'Số ' + String(d.so).padStart(3, '0'), x = 861, y = 1366; vua(chu, 700, 28, 130);
+      const n = v.measureText(chu).width / 2 + 14; v.lineWidth = 1.6;
+      for (const p of [-1, 1]) {
+        const g = v.createLinearGradient(x + p * n, 0, x + p * 106, 0); g.addColorStop(0, '#C9922E'); g.addColorStop(1, '#C9922E00');
+        v.strokeStyle = g; v.beginPath(); v.moveTo(x + p * n, y - 9); v.lineTo(x + p * 106, y - 9); v.stroke();
+      }
+      v.fillStyle = '#B80F0F'; v.fillText(chu, x, y);
     }
     // Tên: một dòng nếu còn đủ lớn, dài quá thì hai dòng cân nhau
     v.fillStyle = '#B80F0F';

@@ -46,6 +46,11 @@ m[ay0:ay1, ax0:ax1] = m[ay0:ay1, ax0:ax1] * (1 - f) + nen * f
 # 3. Xóa tên, đơn vị, tỉnh ví dụ; dòng tiệc trưa; mã QR
 xoa(68, 1200, 460, 1268); xoa(68, 1266, 460, 1318, phai=True); xoa(110, 1317, 440, 1357, phai=True); xoa(698, 562, 940, 625)
 cv2.rectangle(m, (565, 1254), (729, 1405), (255, 255, 255), -1)
+# 4. Nâng nút "Quét mã chỉ đường" lên ngang mép trên khung QR, chừa khoảng trời phía trên mặt trời cho số thứ tự (Thầy 01/01/2027)
+bx0, by0, bx1, by1, len_ = 750, 1268, 973, 1359, 26
+nut = m[by0:by1, bx0:bx1].copy(); xoa(bx0, by0, bx1, by1)
+ria = np.clip(np.minimum.reduce(np.broadcast_arrays(np.arange(by1 - by0)[:, None], np.arange(by1 - by0)[::-1, None], np.arange(bx1 - bx0)[None], np.arange(bx1 - bx0)[None, ::-1])) / 2.5, 0, 1)[:, :, None]
+v = m[by0 - len_:by1 - len_, bx0:bx1]; v[:] = v * (1 - ria) + nut * ria
 lon = cv2.resize(m, None, fx=K, fy=K, interpolation=cv2.INTER_LANCZOS4); lon = lon + .5 * (lon - cv2.GaussianBlur(lon, (0, 0), 1.6))
 T = pathlib.Path(tempfile.mkdtemp()); cv2.imwrite(str(T / 'nen.png'), np.clip(lon, 0, 255).astype(np.uint8))
 u = lambda f, k: f'data:{k};base64,' + base64.b64encode(pathlib.Path(f).read_bytes()).decode()
