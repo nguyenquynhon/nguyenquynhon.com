@@ -1,0 +1,141 @@
+{
+ "ghi_chu": "Lời trên thẻ bìa mỗi ngày của app. 35 câu mẫu do Claude soạn 01/01/2027, CHỜ THẦY NHƠN DUYỆT giọng văn, không ghi là lời Thầy. Thầy ưng thì viết đủ 73 câu mỗi trụ cột = 365 ngày; app tự xoay đủ vòng. Trích dẫn phải có nguồn đã đọc: Pháp Cú theo quangduc.com/a27809; Lãn Ông theo baohatinh.vn post150331; Tuệ Tĩnh theo hoidongytrunguong.vn.",
+ "loi": {
+  "hoi-tho": [
+   "Một hơi thở được nhận biết là một lần trở về nhà.",
+   "Không cần thở cho hay, chỉ cần biết mình đang thở.",
+   "Việc thì còn nhiều, nhưng hơi thở này chỉ có một lần.",
+   "Hơi thở theo ta từ thuở lọt lòng, mà ta ít khi hỏi thăm.",
+   "Buồn đến, thở cùng buồn. Vui đến, thở cùng vui.",
+   "Lòng đang vội, hãy ngồi xuống nghe vài hơi thở rồi hẵng đi.",
+   "Yên không ở đâu xa, yên ở giữa một hơi vào và một hơi ra."
+  ],
+  "van-dong": [
+   "Đi chậm một vòng sân, nghe bàn chân chào mặt đất.",
+   "Thân này không cần ta giỏi, chỉ cần ta đều đặn.",
+   "Hôm nay tập vừa sức, để ngày mai còn muốn tập tiếp.",
+   "Căng nhẹ là lời mời, đau là lời nhắc dừng lại.",
+   "Ngồi đã lâu, đứng dậy vươn vai cho thân được thở.",
+   "Hiểu mình trước rồi hãy tập, mỗi người một thân, một nhịp.",
+   "Mười phút trọn lòng với thân, quý hơn một giờ tập cho xong."
+  ],
+  "an-uong": [
+   "Trong bát cơm này có nắng, có mưa, có bàn tay bao người.",
+   "Nhai chậm một chút, để biết mình đang ăn gì.",
+   "Ăn khi đói, dừng khi vừa, ấy là biết thương mình.",
+   "Cất điện thoại đi, bữa cơm tự nhiên đông vui trở lại.",
+   "Trước khi hỏi món nào tốt, hãy hỏi mình có đang đói không.",
+   "Người nấu gửi thương vào món ăn, người ăn nhận bằng lòng biết ơn.",
+   "Mâm cơm giản dị, lòng người thong thả, thế đã là lành."
+  ],
+  "duong-sinh": [
+   "Xoa ấm đôi tay, rồi đặt lên chỗ mình hay quên chăm.",
+   "Chăm thân khi còn khỏe, như lợp lại mái nhà khi trời còn nắng.",
+   "Đôi tay đã lo cho bao người, tối nay hãy lo cho chính mình.",
+   "Mỗi sáng vài động tác nhỏ, như mở cửa đón nắng vào nhà.",
+   "Tắt bớt đèn, nói khẽ lại, cho đêm được là đêm.",
+   "Thân thường nói khẽ trước khi kêu to, mình có đang nghe không?",
+   "Việc hôm nay xin gửi lại cho ngày, đêm nay ta chỉ nghỉ."
+  ],
+  "tam-hon": [
+   "Ngồi xuống không để thành ai, chỉ để gặp lại mình.",
+   "Buông được một điều nhỏ, lòng rộng thêm một chút.",
+   "Hôm nay, hãy nói với một người lời cảm ơn mình còn nợ.",
+   "Nước lắng thì trong, lòng lắng thì sáng.",
+   "Giận đến thì biết là đang giận, chưa cần làm gì vội.",
+   "Bớt một lần nhìn màn hình, thêm một lần nhìn ra cửa sổ.",
+   "Biết đủ rồi, ngày thường cũng hóa ngày lành."
+  ]
+ },
+ "trich": [
+  {
+   "loi": [
+    "Nếu với ý thanh tịnh,",
+    "Nói lên hay hành động,",
+    "An lạc bước theo sau,",
+    "Như bóng, không rời hình."
+   ],
+   "nguon": "Kinh Pháp Cú, kệ 2 (Phẩm Song Yếu), Hòa thượng Thích Minh Châu dịch"
+  },
+  {
+   "loi": [
+    "Bỏ giận để nuôi dưỡng tính,",
+    "ít lo nghĩ để nuôi dưỡng thần."
+   ],
+   "nguon": "Hải Thượng Lãn Ông, Vệ sinh yếu quyết"
+  },
+  {
+   "loi": [
+    "Với hận diệt hận thù,",
+    "Đời này không có được.",
+    "Không hận diệt hận thù,",
+    "Là định luật ngàn thu."
+   ],
+   "nguon": "Kinh Pháp Cú, kệ 5 (Phẩm Song Yếu), Hòa thượng Thích Minh Châu dịch"
+  },
+  {
+   "loi": [
+    "Lành thay, điều phục tâm;",
+    "Tâm điều, an lạc đến."
+   ],
+   "nguon": "Kinh Pháp Cú, kệ 35 (Phẩm Tâm), Hòa thượng Thích Minh Châu dịch"
+  },
+  {
+   "loi": [
+    "Bế tinh, dưỡng khí, tồn thần,",
+    "Thanh tâm, quả dục, thủ chân, luyện hình."
+   ],
+   "nguon": "Tuệ Tĩnh, khẩu quyết dưỡng sinh"
+  },
+  {
+   "loi": [
+    "Dầu tại bãi chiến trường",
+    "Thắng ngàn ngàn quân địch,",
+    "Tự thắng mình tốt hơn,",
+    "Thật chiến thắng tối thượng."
+   ],
+   "nguon": "Kinh Pháp Cú, kệ 103 (Phẩm Ngàn), Hòa thượng Thích Minh Châu dịch"
+  },
+  {
+   "loi": [
+    "Nếu người làm điều thiện,",
+    "Nên tiếp tục làm thêm.",
+    "Hãy ước muốn điều thiện,",
+    "Chứa thiện, được an lạc."
+   ],
+   "nguon": "Kinh Pháp Cú, kệ 118 (Phẩm Ác), Hòa thượng Thích Minh Châu dịch"
+  },
+  {
+   "loi": [
+    "Thọ hay yểu đừng đổ cho “số mệnh”,",
+    "tu dưỡng được vốn do ở mình."
+   ],
+   "nguon": "Hải Thượng Lãn Ông, Vệ sinh yếu quyết"
+  },
+  {
+   "loi": [
+    "Chớ chê khinh điều thiện",
+    "Cho rằng “chưa đến mình”,",
+    "Như nước nhỏ từng giọt,",
+    "Rồi bình cũng đầy tràn."
+   ],
+   "nguon": "Kinh Pháp Cú, kệ 122 (Phẩm Ác), Hòa thượng Thích Minh Châu dịch"
+  },
+  {
+   "loi": [
+    "Tự mình y chỉ mình,",
+    "Nào có y chỉ khác.",
+    "Nhờ khéo điều phục mình,",
+    "Được y chỉ khó được."
+   ],
+   "nguon": "Kinh Pháp Cú, kệ 160 (Phẩm Tự Ngã), Hòa thượng Thích Minh Châu dịch"
+  },
+  {
+   "loi": [
+    "Lấy không giận thắng giận,",
+    "Lấy thiện thắng không thiện."
+   ],
+   "nguon": "Kinh Pháp Cú, kệ 223 (Phẩm Phẫn Nộ), Hòa thượng Thích Minh Châu dịch"
+  }
+ ]
+}

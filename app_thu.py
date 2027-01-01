@@ -2,9 +2,10 @@
 build.py gọi xuat(globals()) ở cuối. Nội dung bài lấy thẳng từ các hằng trong build.py (CDT, PE_NGAN, AD_*, TT_TRU): sửa ở đó, app tự theo.
 Giao diện: app-thu/app.css, app-thu/app.js. Mọi ghi chép chỉ nằm trên máy người dùng; chỉ phần Bản đồ cần gọi máy chủ."""
 import hashlib, json, pathlib, re
+import runpy
 
 GOC = pathlib.Path(__file__).parent
-TEN, TEN_NGAN = 'Giải Mã Sức Khỏe Tỉnh Thức', 'Tỉnh Thức'
+TEN, TEN_NGAN = 'Sức Khỏe Tự Thân · Thầy Nhơn', 'Tỉnh Thức'
 GIO_NHAC = {'sang': ('05:00', '05:30', '06:00', '06:30', '07:00'), 'toi': ('20:00', '20:30', '21:00', '21:30', '22:00')}
 
 
@@ -62,6 +63,15 @@ def bai(b):
     return ds
 
 
+def DOC(D_, b):
+    S = '/assets/img/suc-khoe-tu-than/'
+    return [('Hơi thở: ngồi xuống, chỉ quan sát', 'Ba bước làm quen với hơi thở, từ người mới bắt đầu.', S + 'tho.webp', D_('st-hoi-tho.html')),
+            ('Vận động: hiểu mình trước khi tập', 'Nhìn sức hôm nay, thời tiết, thể trạng rồi hãy tập.', S + 'van-dong.webp', D_('st-van-dong.html')),
+            ('Ăn uống: đúng lúc, hợp mình, đúng tâm', 'Một bữa ăn chậm rãi, vừa đủ.', S + 'an-uong.webp', D_('st-an-uong.html')),
+            ('Tự dưỡng sinh: buổi sáng và buổi tối', 'Những việc nhỏ làm được tại nhà bằng đôi bàn tay.', S + 'sang-toi.webp', D_('st-duong-sinh.html')),
+            ('Hàm dưỡng tâm hồn mỗi ngày', 'Bớt điều nặng lòng, thêm điều lành, lắng lại.', S + 'tam-hon.webp', D_('st-tam-hon.html'))]
+
+
 def _ics(buoi, gio):
     h, m = gio.split(':')
     ten, toi = ('Chăm mình buổi sáng', 'chín động tác buổi sáng') if buoi == 'sang' else ('Chăm mình buổi tối', 'dưỡng sinh buổi tối')
@@ -75,23 +85,31 @@ def xuat(b):
     ra = b['SITE'] / 'app'
     (ra / 'nhac').mkdir(parents=True, exist_ok=True)
     TT = b['TT_TRU']
+    LT = json.loads((GOC / 'noi-dung/loi-tinh-thuc.json').read_text(encoding='utf-8'))
+    bia = runpy.run_path(str(GOC / 'anh-goc/app/bia.py'))['BIA'] if (GOC / 'anh-goc/app/bia.py').exists() else []
+    for x in bia:
+        assert (b['SITE'] / f'assets/img/app/bia/{x[0]}.webp').exists(), f'Thiếu ảnh bìa số {x[0]}, chạy anh-goc/app/bia.py'
+    D_ = lambda k: '/' + b['DUONG'][k]
+    # Bài đọc về năm trụ cột (trang có sẵn trên web); bài Nhật ký mới thì app tự lấy từ /api/cong-dong/bai
+    doc = [dict(ten=t, tom=m, anh=a, url=u) for t, m, a, u in DOC(D_, b)]
     du_lieu = dict(
+        loi=LT['loi'], trich=LT['trich'], bia={t: [x[0] for x in bia if x[1] == t] for t in LT['loi']}, doc=doc,
         bai=bai(b), web=b['WEB'],
         tru=[dict(id=x[0], ten=x[1], ngan=x[2], ba=list(x[4:7]), to=f"/assets/img/suc-khoe-tu-than/{dict(zip(('hoi-tho', 'van-dong', 'an-uong', 'duong-sinh', 'tam-hon'), ('tho', 'van-dong', 'an-uong', 'sang-toi', 'tam-hon')))[x[0]]}.webp", anh=f'/assets/img/hinh/{x[3]}.svg', thu=re.sub(r'<[^>]+>', '', x[7]), url='/' + b['DUONG'][b['TT_CO_TRANG'][x[0]][0]]) for x in TT],
         ad=dict(cau=[dict(anh=f'/assets/img/hinh3d/{h[2:]}.webp' if h.startswith('3:') else f'/assets/img/hinh/{h}.svg', hoi=q, am=_tran(a), duong=_tran(d), lanh=l) for h, _, q, a, d, l in b['AD_CAU']],
                 kq=b['AD_KQ'], vd={k: [v[0], [x[1:] for x in v[1]]] for k, v in b['AD_VD'].items()}, au={k: [v[0], [x[1:] for x in v[1]]] for k, v in b['AD_AU'].items()}),
         gap=[[t, m] for _, t, m in b['AT_115']], hoi=[t for _, t, _ in b['AT_HOI']],
-        gio=GIO_NHAC, link=dict(an_toan='/' + b['DUONG']['phap-lanh/an-toan.html'], rieng='/' + b['DUONG']['quyen-rieng-tu.html'], ban_do='/' + b['DUONG'][b['LT_TEN']], dat_lich='/' + b['DUONG']['dat-lich.html'], zalo=b['ZALO']))
+        gio=GIO_NHAC, link=dict(an_toan='/' + b['DUONG']['phap-lanh/an-toan.html'], rieng='/' + b['DUONG']['quyen-rieng-tu.html'], ban_do='/' + b['DUONG'][b['LT_TEN']], dat_lich='/' + b['DUONG']['dat-lich.html'], zalo=b['ZALO'], fb=b['LINK_FACEBOOK'], tiktok=b['LINK_TIKTOK'], nhat_ky='/cong-viec/nhat-ky/'))
     for k, ds in GIO_NHAC.items():
         for g in ds:
             (ra / 'nhac' / f"{k}-{g.replace(':', '')}.ics").write_bytes(_ics(k, g).encode())
     js = (GOC / 'app-thu/app.js').read_text(encoding='utf-8').replace('__DU_LIEU__', json.dumps(du_lieu, ensure_ascii=False, separators=(',', ':')))
-    for c in ('động tác', 'buổi sáng', 'buổi tối', 'bản đồ', 'Bản đồ', 'sức khỏe', 'Sức khỏe', 'hơi thở', 'một bên', 'dữ dội', 'thắt lưng', 'vai gáy', 'âm dương', 'chăm mình', 'căng thẳng', 'Thầy Nhơn', 'Trong ngày', 'thêm một', 'bác sĩ', 'hiểu mình', 'tu tập', 'trụ cột', 'dưỡng sinh', 'Dưỡng sinh', 'ngồi yên', 'tỉnh thức', 'biết ơn', 'chuỗi hạt', 'tâm hồn'):
+    for c in ('động tác', 'buổi sáng', 'buổi tối', 'bản đồ', 'Bản đồ', 'sức khỏe', 'Sức khỏe', 'hơi thở', 'một bên', 'dữ dội', 'thắt lưng', 'vai gáy', 'âm dương', 'chăm mình', 'căng thẳng', 'Thầy Nhơn', 'Trong ngày', 'thêm một', 'bác sĩ', 'hiểu mình', 'tu tập', 'trụ cột', 'dưỡng sinh', 'Dưỡng sinh', 'ngồi yên', 'tỉnh thức', 'biết ơn', 'chuỗi hạt', 'tâm hồn', 'tài khoản', 'mật khẩu', 'nhật ký', 'Nhật ký', 'hành trình', 'Hành trình', 'câu hỏi', 'tự thân', 'tiến bộ', 'bài viết'):
         js = js.replace(c, c.replace(' ', '\u00a0'))  # từ ghép không bị tách đôi khi xuống dòng
     css = (GOC / 'app-thu/app.css').read_text(encoding='utf-8')
     html = (GOC / 'app-thu/app.html').read_text(encoding='utf-8')
     # Danh sách tệp cần có sẵn để dùng khi mất mạng; đổi bất cứ tệp nào thì tên kho đổi, máy khách tự lấy bản mới
-    anh = sorted(set(re.findall(r'/assets/[\w./-]+\.(?:svg|webp|png|woff2)', js + css + html)))
+    anh = sorted(set(x for x in re.findall(r'/assets/[\w./-]+\.(?:svg|webp|png|woff2)', js + css + html) if '/app/bia/' not in x))
     for a in anh:
         assert (b['SITE'] / a[1:]).exists(), f'App thiếu tệp {a}'
     dau = hashlib.sha256((js + css + html + ''.join(hashlib.sha256((b['SITE'] / a[1:]).read_bytes()).hexdigest() for a in anh)).encode()).hexdigest()[:10]
@@ -101,7 +119,7 @@ def xuat(b):
     (ra / 'app.css').write_text(css, encoding='utf-8')
     (ra / 'sw.js').write_text((GOC / 'app-thu/sw.js').read_text(encoding='utf-8').replace('__V__', dau).replace('__TEP__', json.dumps(['/app/', f'/app/app.js?v={dau}', f'/app/app.css?v={dau}', '/app/manifest.webmanifest'] + anh)), encoding='utf-8')
     (ra / 'manifest.webmanifest').write_text(json.dumps({
-        'id': '/app/', 'name': TEN, 'short_name': TEN_NGAN, 'description': 'Mỗi ngày tu tập và thực hành để tự chăm sức khỏe của mình, cùng Thầy Nhơn.', 'lang': 'vi', 'start_url': '/app/', 'scope': '/app/', 'display': 'standalone', 'orientation': 'portrait',
+        'id': '/app/', 'name': TEN, 'short_name': TEN_NGAN, 'description': 'Mỗi ngày thực hành, ghi nhật ký và tự chăm sức khỏe của mình, cùng Thầy Nhơn.', 'lang': 'vi', 'start_url': '/app/', 'scope': '/app/', 'display': 'standalone', 'orientation': 'portrait',
         'background_color': '#0F3225', 'theme_color': '#0F3225', 'categories': ['health', 'lifestyle'],
         'icons': [{'src': '/assets/img/app/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/assets/icon-512.png?v=nyd2', 'sizes': '512x512', 'type': 'image/png'},
                   {'src': '/assets/img/app/icon-512-tron.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, ensure_ascii=False), encoding='utf-8')
