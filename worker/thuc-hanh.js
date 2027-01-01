@@ -11,9 +11,10 @@
 import { SCHEMA_SQL } from './thuc-hanh-schema.js';
 import { datLich, qtDatLich, xuatDatLich, xoaDatLich } from './dat-lich.js';
 import { giaiLuuTam, gopY, luuTam, qtLuuTam, xuatLuuTam, xoaLuuTam } from './luu-tam.js';
+import { appTuThan, xuatApp, xoaApp } from './app-tu-than.js';
 
 const BANG = { session: 'practice_sessions', journal: 'practice_journals', assessment: 'assessment_results', quiz: 'quiz_attempts', challenge: 'challenge_participants' };
-const PHIEN_NGAY = 60, SAI_TOI_DA = 6, KHOA_PHUT = 15, VONG = 100000, LO_TOI_DA = 200, DU_LIEU_TOI_DA = 16000;
+const PHIEN_NGAY = 60, SAI_TOI_DA = 6, KHOA_PHUT = 15, DANG_KY_TOI_DA = 30, VONG = 100000, LO_TOI_DA = 200, DU_LIEU_TOI_DA = 16000;
 const RE_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const RE_ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
 
@@ -111,6 +112,7 @@ export async function xuLy(req, kho, { ip = '' } = {}) {
     if (duong === 'toi' && req.method === 'GET') return json({ nguoi: congKhai(nguoi) });
     if (duong === 'dang-xuat' && req.method === 'POST') { await kho.run('DELETE FROM auth_sessions WHERE token_hash=?', nguoi._phien); return json({ ok: true }, 200, { 'set-cookie': cookie('', 0) }); }
     if (duong === 'dong-bo' && req.method === 'POST') return await dongBo(kho, nguoi, than);
+    if (duong.startsWith('app/')) { const r = await appTuThan(kho, nguoi, duong.slice(4), req.method, than); r.headers.set('set-cookie', await giaHan(kho, req, nguoi)); return r; }
     if (duong === 'khach' && req.method === 'POST') return await ghiKhach(kho, nguoi, than);
     if (duong === 'xuat' && req.method === 'GET') return await xuat(kho, nguoi);
     if (duong === 'cai-dat' && req.method === 'GET') { const r = (await kho.all('SELECT data FROM user_settings WHERE user_id=?', nguoi.id))[0]; return json({ cai_dat: r ? JSON.parse(r.data) : {} }); }
@@ -155,10 +157,10 @@ async function giaHan(kho, req, u) {
   return cookie(req.headers.get('cookie').match(/(?:^|;\s*)pe_tk=([0-9a-f]{64})/)[1], PHIEN_NGAY * 86400);
 }
 async function biKhoa(kho, khoa) { const r = (await kho.all('SELECT so,khoa_den FROM login_attempts WHERE khoa=?', khoa))[0]; return r && r.khoa_den > Date.now(); }
-async function ghiSai(kho, khoa) {
+async function ghiSai(kho, khoa, toiDa = SAI_TOI_DA) {
   const r = (await kho.all('SELECT so FROM login_attempts WHERE khoa=?', khoa))[0];
   const so = (r ? r.so : 0) + 1;
-  await kho.run('INSERT INTO login_attempts(khoa,so,khoa_den) VALUES(?,?,?) ON CONFLICT(khoa) DO UPDATE SET so=excluded.so, khoa_den=excluded.khoa_den', khoa, so >= SAI_TOI_DA ? 0 : so, so >= SAI_TOI_DA ? Date.now() + KHOA_PHUT * 60000 : 0);
+  await kho.run('INSERT INTO login_attempts(khoa,so,khoa_den) VALUES(?,?,?) ON CONFLICT(khoa) DO UPDATE SET so=excluded.so, khoa_den=excluded.khoa_den', khoa, so >= toiDa ? 0 : so, so >= toiDa ? Date.now() + KHOA_PHUT * 60000 : 0);
 }
 async function xoaSai(kho, khoa) { await kho.run('DELETE FROM login_attempts WHERE khoa=?', khoa); }
 
@@ -172,7 +174,7 @@ async function dangKy(kho, t, ip) {
   const id = crypto.randomUUID(), muoi = b64(ngauNhien(16)), muoi2 = b64(ngauNhien(16)), ma = maKhoiPhuc(), t0 = bayGio();
   await kho.run('INSERT INTO users(id,ten_dang_nhap,ten_hien_thi,mat_khau_hash,mat_khau_salt,khoi_phuc_hash,khoi_phuc_salt,dong_y_luc,seq,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,0,?,?)',
     id, ten, chu(t.ten_hien_thi, 60), await bam(mk, muoi), muoi, await bam(ma, muoi2), muoi2, t0, t0, t0);
-  if (ip) await ghiSai(kho, 'dk:' + ip); // đếm số lần tạo tài khoản từ một IP (chống tạo hàng loạt)
+  if (ip) await ghiSai(kho, 'dk:' + ip, DANG_KY_TOI_DA); // đếm số lần tạo tài khoản từ một IP (chống tạo hàng loạt)
   const u = (await kho.all('SELECT * FROM users WHERE id=?', id))[0];
   return json({ nguoi: congKhai(u), ma_khoi_phuc: ma }, 201, { 'set-cookie': await moPhien(kho, id) });
 }
@@ -290,7 +292,7 @@ async function xuat(kho, u) {
   for (const [kind, bang] of Object.entries(BANG)) for (const r of await kho.all(`SELECT * FROM ${bang} WHERE user_id=? AND deleted_at IS NULL ORDER BY created_at`, u.id)) ban_ghi.push(raNgoai(kind, r));
   const cd = (await kho.all('SELECT data FROM user_settings WHERE user_id=?', u.id))[0];
   const bai_da_luu = await kho.all('SELECT url, title, saved_at FROM saved_articles WHERE user_id=? ORDER BY saved_at DESC', u.id);
-  return json({ dinh_dang: 'duc-nghiem-tri-thuc-hanh', schema_version: 1, xuat_luc: bayGio(), nguoi: congKhai(u), cai_dat: cd ? JSON.parse(cd.data) : {}, ban_ghi, bai_da_luu, ...await xuatDatLich(kho, u.id), ...await xuatLuuTam(kho, u.id) });
+  return json({ dinh_dang: 'duc-nghiem-tri-thuc-hanh', schema_version: 1, xuat_luc: bayGio(), nguoi: congKhai(u), cai_dat: cd ? JSON.parse(cd.data) : {}, ban_ghi, bai_da_luu, ...await xuatDatLich(kho, u.id), ...await xuatLuuTam(kho, u.id), ...await xuatApp(kho, u.id) });
 }
 async function xoaDuLieu(kho, uid) {
   let n = 0;
@@ -298,6 +300,7 @@ async function xoaDuLieu(kho, uid) {
   for (const b of ['progress_records', 'achievements', 'sync_logs', 'saved_articles']) await kho.run(`DELETE FROM ${b} WHERE user_id=?`, uid);
   await xoaDatLich(kho, uid);
   await xoaLuuTam(kho, uid);
+  await xoaApp(kho, uid);
   return n;
 }
 

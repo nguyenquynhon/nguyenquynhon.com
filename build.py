@@ -9713,7 +9713,9 @@ QRT_MUC = [
         'Trang <a href="su-kien-le-tot-nghiep-2027.html">sự kiện</a> lưu họ tên, số điện thoại, đơn vị, tỉnh thành và địa chỉ (nếu có), bạn là học viên hay khách mời, hoạt động bạn tham gia, bạn có chung tay bữa tiệc hay không, số người, điều cần hỗ trợ, lời góp ý hoặc ghi chú (nếu có) và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ, sắp chỗ. Ảnh bạn chọn cho thư mời chỉ được ghép trên máy của bạn, không gửi lên web; thông tin trong đơn được nhớ trên máy của bạn để mở lại thư mời và sửa khi cần. Khi bạn sửa đơn, chúng tôi giữ thêm bản trước khi sửa để đối chiếu. Bạn nhắn tôi thì đơn được xóa.',
         'Tin nhắn qua Zalo và email đi theo chính sách của Zalo và Google. Tôi chỉ dùng những gì bạn gửi để trả lời, sắp lịch và chăm sóc, không dùng vào việc khác.']),
     ('Khi bạn dùng app trên điện thoại', [
-        'App Tỉnh Thức không cần tài khoản. Các lần tập, cảm nhận, dòng ghi trong phần Hành trình, kết quả tạng thể âm dương và giờ nhắc chỉ nằm trên điện thoại của bạn, không gửi về máy chủ. Gỡ app hoặc xóa dữ liệu trình duyệt thì những thông tin này mất theo.',
+        'Bạn dùng app Sức khỏe tự thân được ngay, không cần tài khoản. Khi chưa có tài khoản, các lần tập, tự đánh giá, nhật ký, hồ sơ và giờ nhắc chỉ nằm trên điện thoại của bạn. Gỡ app hoặc xóa dữ liệu trình duyệt thì những thông tin này mất theo.',
+        'Khi bạn tạo tài khoản trong app và đánh dấu đồng ý, web lưu vào tài khoản ấy: họ tên, ngày sinh, pháp danh, tỉnh thành và lời tự nhắc (nếu bạn ghi); các lần tập (bài, giờ, số phút, nơi tập, cảm nhận); phần tự đánh giá giấc ngủ, sức khỏe, tinh thần; và nhật ký bạn viết. Mục đích là giữ lâu dài và mở được trên nhiều máy. Ảnh đại diện chỉ nằm trên máy, không gửi đi.',
+        'Trang quản trị không có chức năng xem lịch tập hay nhật ký của bạn. Tôi chỉ biết những gì bạn tự gửi, ví dụ khi bạn gửi câu hỏi qua Zalo và chọn kèm tóm tắt. Trong app, ở Hồ sơ của tôi, bạn tải được một bản nhật ký, xóa hết nhật ký hoặc xóa cả tài khoản. Xóa tài khoản cũng xóa thông tin đã nhớ cho Đặt lịch.',
         'Khi bạn bấm giải mã trong app, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ để tính rồi trả kết quả, máy chủ không lưu. Nếu bạn chọn "Nhớ bản đồ trên điện thoại này", tên và kết quả được giữ trên máy của bạn, xóa được ngay trong app. Góp ý chỉ được gửi khi bạn tự dán và gửi qua Zalo.']),
     (f'Khi bạn dùng trang {LT_TEN_TRANG}', [
         f'Khi bạn bấm giải mã ở trang {LT_TEN_TRANG}, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ của web để tính, rồi trả kết quả ngay. Khi bạn chưa bấm lưu, máy chủ không lưu những thông tin này. Địa chỉ IP được dùng tạm để giới hạn số lần tra liên tiếp. Những điều bạn đánh dấu ở phần câu hỏi ở lại trên máy của bạn, không gửi đi đâu.',
@@ -10162,7 +10164,7 @@ home = f"""
   </div>
  <div class="vuon__doi">
   <!--SKN-->
-  <a class="vuon__sk vuon__app" href="/app/"><img src="/assets/img/app/man-app.webp" alt="" width="76" height="148"><img src="/assets/img/app/dien-thoai.svg" alt="" width="34" height="34"><span><b>Vào app tu tập</b> <small>Dùng ngay, <u>không cần cài</u></small></span><i aria-hidden="true">›</i></a>
+  <a class="vuon__sk vuon__app" href="/app/"><img src="/assets/img/app/man-app.webp" alt="" width="76" height="148"><img src="/assets/img/app/dien-thoai.svg" alt="" width="34" height="34"><span><b>App Sức khỏe<em> tự thân</em></b> <small>Dùng ngay, <u>không cần cài</u></small></span><i aria-hidden="true">›</i></a>
  </div>
   <a class="vuon__nut" href="{LT_TEN}">{_VN_SEN}<b>Giải mã <br>bản đồ sức khỏe</b><i aria-hidden="true">›</i></a>
 </div>
