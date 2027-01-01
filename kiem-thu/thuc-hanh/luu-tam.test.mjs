@@ -78,3 +78,17 @@ test('thư mục site/ không chứa bảng số hay phép tính', () => {
   assert.deepEqual(fs.readdirSync(new URL('../../site/assets/luu-tam/', import.meta.url)), ['trang.js']);
   assert.doesNotMatch(fs.readFileSync(new URL('../../site/assets/luu-tam/trang.js', import.meta.url), 'utf8'), /AJS|soRaHanh|nguyenAm/);
 });
+
+test('"Đúng với bạn không?": chỉ cộng tổng số, đổi ý thì chuyển phiếu, chỉ Admin xem', async () => {
+  const { kho } = await taoKho(), a = may(kho), ql = may(kho, { 'x-quyen': '*' }), p = { phan: 'hauThien', hanh: 'Kim' };
+  for (const x of [{ ...p, muc: 'x' }, { ...p, hanh: 'x', muc: 'dung' }, { phan: 'x', hanh: 'Kim', muc: 'dung' }]) assert.equal((await a('luu-tam/gop-y', x)).s, 400);
+  await a('luu-tam/gop-y', { ...p, muc: 'dung' }); await a('luu-tam/gop-y', { ...p, muc: 'dung' });
+  await a('luu-tam/gop-y', { ...p, muc: 'chua', cu: 'dung' });
+  assert.deepEqual((await ql('qt/luu-tam')).j.gop_y.map((r) => [r.muc, r.so]).sort(), [['chua', 1], ['dung', 1]]);
+  assert.equal((await a('qt/luu-tam')).s, 403);
+  assert.deepEqual(Object.keys((await kho.all('SELECT * FROM luu_tam_phan_hoi'))[0]), ['phan', 'hanh', 'muc', 'so']);
+});
+test('việc hôm nay có cho cả năm hành và lấy nguyên từ gợi ý đã duyệt', () => {
+  const N = JSON.parse(fs.readFileSync(new URL('../../noi-dung/luu-tam.json', import.meta.url), 'utf8'));
+  for (const h of ['Mộc', 'Hỏa', 'Thổ', 'Kim', 'Thủy']) assert.ok(Object.values(N.goiY[h]).some((g) => g.lam.includes(N.viecHomNay[h])), h);
+});

@@ -41,13 +41,17 @@
   // Người tra "Sức khỏe lưu tâm" và đã đồng ý được liên hệ (worker/luu-tam.js)
   const lt = h('div', { class: 'the' });
   function taiLT() {
-    return fetch('/api/thuc-hanh/qt/luu-tam', { credentials: 'same-origin' }).then(r => (r.ok ? r.json() : { ds: [] })).then(({ ds }) => {
-      lt.hidden = !ds.length;
+    return fetch('/api/thuc-hanh/qt/luu-tam', { credentials: 'same-origin' }).then(r => (r.ok ? r.json() : { ds: [] })).then(({ ds, gop_y = [] }) => {
+      lt.hidden = !ds.length && !gop_y.length;
+      const cong = (o) => gop_y.filter(r => Object.keys(o).every(k => r[k] === o[k])).reduce((t, r) => t + r.so, 0);
+      const dong = (ten, o) => h('li', {}, h('b', {}, ten), `: ${cong({ ...o, muc: 'dung' })} đúng, ${cong({ ...o, muc: 'mot-phan' })} một phần, ${cong({ ...o, muc: 'chua' })} chưa đúng`);
       lt.replaceChildren(h('details', {}, h('summary', {}, `Muốn được tư vấn, từ trang giải mã sức khỏe (${ds.length})`),
         h('ul', { class: 'qt-dl' }, ds.map(r => h('li', { class: 'qt-dl__don' },
           h('p', { class: 'qt-dl__ten' }, h('b', {}, r.ten), r.phapDanh ? ` · pháp danh ${r.phapDanh}` : ''),
           h('p', {}, `Sinh ${r.d}/${r.m}/${r.y} · ${r.gioi === 'nu' ? 'Nữ' : 'Nam'} · `, h('a', { href: 'tel:' + r.sdt }, r.sdt), ' · ', h('a', { href: 'https://zalo.me/' + r.sdt, target: '_blank', rel: 'noopener' }, 'Nhắn Zalo')),
-          h('p', { class: 'qt__meta' }, `Lưu ngày ${new Date(r.luc).toLocaleDateString('vi-VN')}`))))));
+          h('p', { class: 'qt__meta' }, `Lưu ngày ${new Date(r.luc).toLocaleDateString('vi-VN')}`))))),
+        gop_y.length ? h('details', {}, h('summary', {}, `Người xem thấy lời giải mã đúng không (${cong({})} lượt bấm, không ghi tên)`),
+          h('ul', {}, [['tienThien', 'Tiên thiên'], ['hauThien', 'Hậu thiên'], ['namNay', 'Năm nay']].flatMap(([phan, ten]) => [...new Set(gop_y.filter(r => r.phan === phan).map(r => r.hanh))].map(hanh => dong(`${ten}, hành ${hanh}`, { phan, hanh }))))) : '');
     }).catch(() => { lt.hidden = true; });
   }
   function tai() {

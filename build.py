@@ -9717,6 +9717,8 @@ QRT_MUC = [
         'Khi bạn bấm giải mã trong app, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ để tính rồi trả kết quả, máy chủ không lưu. Nếu bạn chọn "Nhớ bản đồ trên điện thoại này", tên và kết quả được giữ trên máy của bạn, xóa được ngay trong app. Góp ý chỉ được gửi khi bạn tự dán và gửi qua Zalo.']),
     (f'Khi bạn dùng trang {LT_TEN_TRANG}', [
         f'Khi bạn bấm giải mã ở trang {LT_TEN_TRANG}, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ của web để tính, rồi trả kết quả ngay. Khi bạn chưa bấm lưu, máy chủ không lưu những thông tin này. Địa chỉ IP được dùng tạm để giới hạn số lần tra liên tiếp. Những điều bạn đánh dấu ở phần câu hỏi ở lại trên máy của bạn, không gửi đi đâu.',
+        'Để tải lại trang không bị mất, trình duyệt trên máy bạn tạm giữ những gì bạn đã nhập và đánh dấu. Bấm "Giải mã cho người khác" hoặc đóng hẳn thẻ trang này thì phần tạm giữ được xóa. Ảnh bản đồ được tạo ngay trên máy của bạn, không gửi lên web.',
+        'Khi bạn bấm trả lời "Đúng với bạn không?", web chỉ cộng thêm một vào tổng số câu trả lời của phần đó và hành tương ứng, không ghi tên, ngày sinh hay tài khoản.',
         'Nếu bạn đánh dấu đồng ý và bấm lưu, web lưu họ tên, pháp danh, ngày sinh, giới tính và số điện thoại vào tài khoản của bạn, để lần sau mở lại được bảng. Web không lưu kết quả tra cứu.',
         'Trang quản trị chỉ hiện những người đã chọn thêm ô "muốn được liên hệ tư vấn", và chỉ tài khoản Admin của tôi xem được. Bạn xóa được ngay bằng nút "Xóa thông tin đã lưu" trên trang.']),
     ('Thông tin sức khỏe', [
@@ -11373,13 +11375,14 @@ luu_tam = f"""
     <fieldset class="dl-nhom"><legend class="dl-o__nhan">{_LT_HAI}Giới tính</legend><div class="lt-gioi"><label><input type="radio" name="gioi" id="lt-nu" value="nu"><span>Nữ</span></label><label><input type="radio" name="gioi" id="lt-nam" value="nam"><span>Nam</span></label></div></fieldset>
     <p class="lt-loi" id="lt-loi" role="alert"></p>
     <button class="nut lt-xem lt-xem--sen">{_VN_SEN}<b>Mở bản đồ của tôi</b><i aria-hidden="true">›</i></button>
-    <p class="lt-ghi">Web chỉ lưu khi bạn đồng ý.</p>
+    <p class="lt-ghi">Web chỉ lưu vào tài khoản khi bạn đồng ý.</p>
   </form>
   <div class="dl-tk" id="lt-chao" hidden></div></div>
 </div></section>
 <div id="lt-kq" hidden>
 <section class="ntc-muc lt-bd" aria-labelledby="lt-tieu"><div class="khung">
   <h2 id="lt-tieu" tabindex="-1"></h2>
+  <div id="lt-tom"></div>
   <p class="bx-ket">Bốn cánh sen là bốn chỉ số của bạn, nhụy vàng là bài học sức khỏe. Chạm vào từng số để mở lời giải.</p>
   <div class="lt-bd__hai"><div class="lt-hoa" id="lt-hoa"></div><article class="lt-giai" id="lt-giai" role="tabpanel" tabindex="0" aria-live="polite"></article></div>
   <p class="lt-nhac">Đây là lời nhắc để tự quan sát, không phải kết quả khám bệnh.</p>
@@ -11415,6 +11418,11 @@ luu_tam = f"""
   <p class="ntc-nut"><button type="button" class="nut vien" id="lt-lai">Giải mã cho người khác</button></p>
 </div></section>
 </div>
+<dialog class="lt-hopanh" id="lt-hopanh" aria-labelledby="lt-anhtieu"><h2 id="lt-anhtieu">Ảnh bản đồ của bạn</h2>
+  <img id="lt-anh" alt="Ảnh tóm tắt ba vùng nên lưu tâm và một việc nên làm hôm nay" width="1080" height="1440">
+  <label class="lt-tich"><input type="checkbox" id="lt-anhten"><span>Ghi tên tôi lên ảnh</span></label>
+  <div class="lt-hopanh__nut"><a class="nut" id="lt-anhluu" download="ban-do-suc-khoe.png">Lưu ảnh về máy</a><button type="button" class="nut vien" id="lt-anhgui" hidden>Gửi cho người thân</button><button type="button" class="nut vien" id="lt-anhdong">Đóng</button></div>
+  <p>Nếu bấm lưu không được, chạm giữ vào ảnh rồi chọn Lưu. Ảnh tạo ngay trên máy của bạn, không gửi lên web.</p></dialog>
 <section class="lt-chan"><img class="lt-chan__da" src="assets/img/giai-ma/da-reu.webp" alt="" width="235" height="366" loading="lazy"><img class="lt-chan__sen" src="assets/img/giai-ma/sen.webp" alt="" width="289" height="371" loading="lazy"><div class="lt-chan__chu">
   <p>Công cụ khám phá bản thân, không thay thế khám và điều trị y khoa. Nguy cấp: gọi <a href="tel:115">115</a>. <a href="phap-lanh/an-toan.html">Khi nào cần đi khám?</a></p>
   <details><summary>Về thần số học, ngũ hành</summary><p>Thần số học và ngũ hành ở đây là cách gợi nhắc theo truyền thống. Chưa có bằng chứng khoa học cho thấy họ tên hay ngày sinh dự đoán được bệnh.</p></details>

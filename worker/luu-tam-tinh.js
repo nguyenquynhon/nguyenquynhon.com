@@ -132,6 +132,6 @@ export function giaiMa(v, nay) {
     nam5, nam, tuoi: k.tuoi, moc: k.moc, mocToi: k.mocToi || null, sangLoc: k.sangLoc, vung: k.vung,
     tang: k.tang.map((x) => ({ ma: x.ma, ten: x.ten, hanh: x.hanh })), hanh: lay(QUY_TAC.hanh),
     tienThien: N.tienThien[k.tang[0].hanh], hauThien: N.hauThien[k.tang[1].hanh],
-    danhGia: { ...danhGia, noiBat: lay(noiBat) }, goiY: lay(N.goiY), lichNgay: N.lichNgay || null
+    danhGia: { ...danhGia, noiBat: lay(noiBat) }, goiY: lay(N.goiY), viec: lay(N.viecHomNay), lichNgay: N.lichNgay || null
   };
 }

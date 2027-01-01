@@ -189,6 +189,13 @@ CREATE TABLE IF NOT EXISTS bookings (
 );
 CREATE INDEX IF NOT EXISTS idx_bookings_ngay ON bookings(ngay);
 CREATE INDEX IF NOT EXISTS idx_bookings_user ON bookings(user_id);
+CREATE TABLE IF NOT EXISTS luu_tam_phan_hoi (
+  phan TEXT NOT NULL,
+  hanh TEXT NOT NULL,
+  muc TEXT NOT NULL,
+  so INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (phan, hanh, muc)
+);
 CREATE TABLE IF NOT EXISTS luu_tam_profiles (
   user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
   data TEXT NOT NULL,

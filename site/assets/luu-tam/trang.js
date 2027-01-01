@@ -1,5 +1,6 @@
 /* Trang Giải Mã Bản Đồ Sức Khỏe: chỉ vẽ giao diện. Máy chủ trả kết quả (/api/thuc-hanh/luu-tam/giai-ma) và không lưu lại;
-   chỉ lưu khi người xem đánh dấu đồng ý và bấm lưu. Điều đánh dấu ở phần câu hỏi không gửi đi đâu. */
+   chỉ lưu khi người xem đánh dấu đồng ý và bấm lưu. Điều đánh dấu ở phần câu hỏi không gửi đi đâu, chỉ tạm giữ trong sessionStorage
+   để tải lại trang không mất. "Đúng với bạn không?" chỉ gửi phần, hành và câu trả lời để cộng vào tổng số. */
 (() => {
   const goc = document.querySelector('[data-luu-tam]');
   if (!goc) return;
@@ -55,11 +56,16 @@
     return null;
   };
   /* ---------- Kết quả ---------- */
-  let kq = null, chon = '', tuChon = false, namXem = 0, dauNam = {};  // dauNam: điều đã đánh dấu của từng năm
+  let kq = null, chon = '', tuChon = false, namXem = 0, dauNam = {}, gopY = {};  // dauNam: điều đã đánh dấu của từng năm
   const TANG = {
     tienThien: ['Sức khỏe tiên thiên', 'Bài học từ quá khứ', 'Vốn liếng bạn mang theo từ ngày sinh ra.', 'Bạn đã từng gặp điều nào?'],
     hauThien: ['Sức khỏe hậu thiên', 'Cách sống tạo nên', 'Phần đổi thay theo ăn, ngủ, làm việc và cảm xúc mỗi ngày.', 'Gần đây bạn có gặp không?']
   };
+  // "Đúng với bạn không?": ba mức, chỉ cộng vào tổng số ẩn danh
+  const MUC_DUNG = [['dung', 'Đúng với tôi'], ['mot-phan', 'Đúng một phần'], ['chua', 'Chưa đúng']];
+  const hoiDung = (phan, hanh) => { const k = phan === 'namNay' ? phan + namXem : phan;
+    return `<div class="lt-dung" role="group" aria-label="Phần này đúng với bạn không?" data-phan="${phan}" data-hanh="${hanh}" data-khoa="${k}"><p><b>Phần này đúng với bạn không?</b></p><div>${MUC_DUNG.map(([m, t]) => `<button type="button" data-muc="${m}" aria-pressed="${gopY[k] === m}">${t}</button>`).join('')}</div><p class="lt-to__nho" role="status">${gopY[k] ? CAM_ON : 'Web chỉ đếm số lượt bấm, không ghi tên bạn.'}</p></div>`; };
+  const CAM_ON = 'Cảm ơn bạn. Câu trả lời giúp lời giải mã sát với mọi người hơn.';
   const tich = (tang, a) => (a || []).map((q) => `<label class="lt-tich"><input type="checkbox" data-tang="${tang}"><span>${esc(q)}</span></label>`).join('');
   const giai = (ma, dua = false) => {
     const o = kq.nam5[ma], n = o.noi, ten = ma === 'baiHoc' ? 'Bài học sức khỏe' : O.find((x) => x[0] === ma)[1];
@@ -75,7 +81,7 @@
     $(ma).innerHTML = `<div class="khung"><article class="lt-to lt-to--${ma}">${bang(t[1], t[0], hinhAnh(ma === 'tienThien' ? '3:cay' : '3:nang', 120))}<div class="lt-to__ruot">
       <p class="lt-to__y">${t[2]}</p><div class="lt-tg__luoi"><div class="lt-tg__hinh">${veNguoi(h)}<p>Hành <b>${h}</b>: ${kq.hanh[h].tang}</p></div>
       <div><div class="lt-to__vung"><b>${kq.hanh[h].vung}</b>${esc(n.baiHoc)}</div><ul class="lt-ds">${n.phan.map((x) => dong(HINH_PHAN[x.ten] || HINH_HANH[h], x.ten, esc(x.noi))).join('')}</ul></div></div>
-      <div class="lt-hoihan"><div>${muc('3:but', t[3])}<p>Chạm vào điều đúng với bạn.</p>${tich(ma, n.hoi)}</div><div class="lt-kham">${muc('3:kham', 'Nên đi khám khi có')}<p>Chạm vào nếu bạn đang gặp.</p>${tich('kham', n.kham)}</div></div></div></article></div>`;
+      <div class="lt-hoihan"><div>${muc('3:but', t[3])}<p>Chạm vào điều đúng với bạn.</p>${tich(ma, n.hoi)}</div><div class="lt-kham">${muc('3:kham', 'Nên đi khám khi có')}<p>Chạm vào nếu bạn đang gặp.</p>${tich('kham', n.kham)}</div></div>${hoiDung(ma, h)}</div></article></div>`;
   };
   // Tháng 12 cho xem thêm năm kế tiếp
   const veNam = (k, sau = false) => {
@@ -84,7 +90,7 @@
       <div class="lt-to__vung"><b>${esc(n.tieuDe)}</b>Năm ${nam.y} với bạn là năm số ${nam.so}, hành ${nam.hanh}. ${esc(n.tomTat)}</div>
       <div class="lt-nam__luoi"><div>${muc('3:chuong', `Năm ${nam.y} nên chú ý`)}<ol class="lt-so-ds">${ds(n.chuY)}</ol></div><div>${muc('3:but', 'Bạn thấy mình có')}${tich('namNay', n.hoi)}</div></div>
       <div class="lt-nam__luoi lt-nam__tuoi"><div>${muc('3:kim', 'Theo tuổi của bạn')}<p>Sách Tố Vấn viết về tuổi này: ${k.moc[1]}. Nên để ý ${k.moc[2]}.</p>${k.mocToi ? `<p>Mốc kế tiếp là ${k.mocToi.tuoi} tuổi, năm ${k.mocToi.nam}: chuẩn bị trước cho ${k.mocToi.y}.</p>` : ''}</div>
-      <div>${muc('3:kham', 'Nên hỏi bác sĩ về sàng lọc')}<ul class="lt-sl">${['Đo huyết áp', ...k.sangLoc].map((x) => `<li>${x}</li>`).join('')}</ul><p>Mục này chỉ dựa vào tuổi và giới tính, không dựa vào con số.</p></div></div></div></article></div>`;
+      <div>${muc('3:kham', 'Nên hỏi bác sĩ về sàng lọc')}<ul class="lt-sl">${['Đo huyết áp', ...k.sangLoc].map((x) => `<li>${x}</li>`).join('')}</ul><p>Mục này chỉ dựa vào tuổi và giới tính, không dựa vào con số.</p></div></div>${hoiDung('namNay', nam.hanh)}</div></article></div>`;
     $('namNay').querySelectorAll('input[data-tang]').forEach((x, i) => { x.checked = !!(dauNam[nam.y] || [])[i]; });
   };
   // Đánh giá cuối: gom những điều đã đánh dấu, tính trên máy người xem, không gửi đi đâu
@@ -111,7 +117,7 @@
   const theoDau = () => {
     if (tuChon) return;
     const [tt, ht] = kq.tang.map((t) => t.hanh), dem = (m) => goc.querySelectorAll(`input[data-tang=${m}]:checked`).length, moi = dem('tienThien') > dem('hauThien') ? tt : ht;
-    if (moi !== chon) { chon = moi; veGoiY(); }
+    if (moi !== chon) { chon = moi; veGoiY(); veTom(); }
   };
   // Mỗi mục một màu, một cách trình bày: mâm món ăn, đường tập, sóng thở, lời nhắn, thẻ nhắc, bầu trời một ngày (CSS .lt-gy--…)
   const MUC = [['anUong', 'Ăn uống', '3:noi'], ['baiTap', 'Bài tập', 'vung-tay'], ['hitTho', 'Hít thở', '3:gio'], ['tamTri', 'Tâm trí', '3:thien'], ['loiSong', 'Lối sống', '3:dongho']];
@@ -127,16 +133,86 @@
       return the(m, t, a, `${g.ten ? `<h3 class="lt-gy__ten">${esc(g.ten)}</h3>` : ''}${ruot}${d ? `<h3 class="lt-gy__ten">Một ngày ăn thử</h3>${troi([['Sáng', d.sang], ['Trưa', d.trua], ['Chiều', d.chieu]])}` : ''}`, g.luuY, !i);
     }).join('') + (L ? the('nepSong', 'Nếp sống một ngày', '3:nui', troi(L.viec.map((x) => [x.gio, x.viec])), L.luuY) : '');
   };
+  /* ---------- Tóm tắt ở đầu kết quả và ảnh để lưu ---------- */
+  const BA = [['Từ ngày sinh', 'tiên thiên'], ['Từ cách sống', 'hậu thiên'], ['Bài học sức khỏe', '']];
+  const baVung = () => kq.tang.map((t, i) => ({ h: t.hanh, ten: BA[i][0], phu: BA[i][1], vung: kq.hanh[t.hanh].vung }));
+  const veTom = () => {
+    const kham = goc.querySelector('input[data-tang=kham]:checked'), trung = kq.vung.length < 3;
+    $('tom').innerHTML = `<article class="lt-to lt-tom">${bang('Xem nhanh', 'Ba vùng của bạn', hinhAnh('3:sen', 110))}<div class="lt-to__ruot"><ul class="lt-ds">${baVung().map((x) => `<li>${hinhAnh(HINH_HANH[x.h])}<div><p>${x.ten}${x.phu ? ` <small>(${x.phu})</small>` : ''}</p><h3>${x.vung}</h3></div></li>`).join('')}</ul>
+      ${trung ? '<p class="lt-to__nho">Có vùng được nhắc nhiều lần: đó là nơi nên để tâm trước, không có nghĩa là bệnh nặng hơn.</p>' : ''}
+      <div class="lt-tom__viec">${hinhAnh(kham ? '3:kham' : '3:nang', 52)}<p><b>Một việc nên làm hôm nay</b>${kham ? 'Sắp xếp đi khám, vì bạn đã đánh dấu điều nên đi khám. Nếu đang nguy cấp, xin gọi <a href="tel:115">115</a>.' : esc(kq.viec[chon]) + '.'}</p></div>
+      <div class="lt-tom__nut"><button type="button" class="nut" data-anh>Lưu ảnh bản đồ</button><a href="#lt-gytieu">Xem gợi ý đầy đủ</a></div></div></article>`;
+  };
+  const taiAnh = (src) => new Promise((ok) => { const a = new Image(); a.onload = () => ok(a); a.onerror = () => ok(null); a.src = src; });
+  // Ảnh 1080 × 1440 vẽ trên máy người xem. Không ghi ngày sinh, con số hay điều đã đánh dấu.
+  const veAnh = async (coTen) => {
+    const W = 1080, H = 1440, c = document.createElement('canvas'), x = c.getContext('2d'), s = getComputedStyle(goc), nghiem = s.getPropertyValue('--nghiem'), sans = getComputedStyle(document.body).fontFamily; c.width = W; c.height = H;
+    const chuTo = (n) => `400 ${n}px ${nghiem}`, chuThuong = (n, d = 500) => `${d} ${n}px ${sans}`, ba = baVung();
+    const [vong, ...hinh] = await Promise.all([taiAnh('/assets/img/giai-ma/vong-nam-so.webp'), ...ba.map((v) => taiAnh(`/assets/img/hinh3d/${(v.h === 'Thổ' ? '3:noi' : HINH_HANH[v.h]).slice(2)}.webp`)), ...[chuTo(60), chuThuong(34), chuThuong(34, 700)].map((f) => document.fonts.load(f, 'Bản đồ sức khỏe').catch(() => {}))]);
+    const viet = (t, y, font, mau, rong = W - 140, giua = W / 2, can = 'center', cach = 1.3) => {  // tự xuống dòng, trả về y của dòng kế
+      x.font = font; x.fillStyle = mau; x.textAlign = can; const co = +font.match(/(\d+)px/)[1]; let d = '';
+      for (const w of t.split(' ')) { if (d && x.measureText(d + ' ' + w).width > rong) { x.fillText(d, giua, y); y += co * cach; d = w; } else d = d ? d + ' ' + w : w; }
+      x.fillText(d, giua, y); return y + co * cach;
+    };
+    const o = (a, b, w, h, r, mau, vien) => { x.beginPath(); x.roundRect(a, b, w, h, r); x.fillStyle = mau; x.fill(); if (vien) { x.strokeStyle = vien; x.lineWidth = 4; x.stroke(); } };
+    const nen = x.createRadialGradient(W / 2, 330, 60, W / 2, 500, 1000); nen.addColorStop(0, '#1D7A4E'); nen.addColorStop(0.5, '#07402D'); nen.addColorStop(1, '#021A14'); x.fillStyle = nen; x.fillRect(0, 0, W, H);
+    x.strokeStyle = '#E3B65B'; x.lineWidth = 4; x.strokeRect(28, 28, W - 56, H - 56);
+    x.textBaseline = 'alphabetic';
+    viet('GIẢI MÃ BẢN ĐỒ SỨC KHỎE', 112, chuTo(54), '#F3D386');
+    viet('Góc nhìn văn hóa · tâm linh', 164, chuThuong(30), '#F4E9CC');
+    if (vong) x.drawImage(vong, W / 2 - 181, 184, 362, 300);
+    let y = 540; const ten = cuoi.ten.trim();
+    if (coTen) { let n = 46; x.font = chuTo(n); while (n > 26 && x.measureText(ten).width > W - 160) x.font = chuTo(--n); viet(ten, y, chuTo(n), '#FFF0C4', 9999); } else viet('Ba vùng nên lưu tâm của tôi', y, chuTo(46), '#FFF0C4');
+    y = 568;
+    ba.forEach((v, i) => { o(70, y, W - 140, 152, 30, '#FBF4DF', '#E3B65B'); if (hinh[i]) x.drawImage(hinh[i], 100, y + 24, 104, 104);
+      viet(v.ten + (v.phu ? ` (${v.phu})` : ''), y + 56, chuThuong(30, 600), '#5D5642', 740, 236, 'left');
+      let n = 44; x.font = chuTo(n); while (n > 28 && x.measureText(v.vung).width > 750) x.font = chuTo(--n); viet(v.vung, y + 110, chuTo(n), '#14493A', 9999, 236, 'left'); y += 170; });
+    x.font = chuThuong(34, 600); const haiDong = x.measureText(kq.viec[chon] + '.').width > W - 220, cao = haiDong ? 190 : 146; y += 4 + (haiDong ? 0 : 20);
+    o(70, y, W - 140, cao, 30, '#F3D386');
+    viet('Một việc nên làm hôm nay', y + 58, chuTo(36), '#5A3510');
+    viet(kq.viec[chon] + '.', y + 110, chuThuong(34, 600), '#2B2A20', W - 220);
+    viet('Lời nhắc để tự quan sát, không thay thế khám và điều trị y khoa.', 1326, chuThuong(27), '#F4E9CC');
+    viet('nguyenquynhon.com', 1376, chuThuong(30, 700), '#F3D386');
+    return new Promise((ok, hong) => c.toBlob((b) => (b ? ok(b) : hong(new Error('anh'))), 'image/png'));
+  };
+  let tep = null, lanAnh = 0;
+  const moAnh = async () => {
+    const lan = ++lanAnh, b = await veAnh($('anhten').checked); if (lan !== lanAnh) return;
+    if (tep) URL.revokeObjectURL($('anh').src);
+    tep = new File([b], 'ban-do-suc-khoe.png', { type: 'image/png' }); $('anh').src = $('anhluu').href = URL.createObjectURL(tep);
+    $('anhgui').hidden = !(navigator.canShare && navigator.canShare({ files: [tep] })); if (!$('hopanh').open) $('hopanh').showModal();
+  };
+  $('tom').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-anh]'); if (!b) return;
+    b.disabled = true; b.textContent = 'Đang vẽ ảnh…'; moAnh().then(() => { b.textContent = 'Lưu ảnh bản đồ'; }, () => { b.textContent = 'Chưa vẽ được, bấm lại'; }).finally(() => { b.disabled = false; });
+  });
+  $('anhten').addEventListener('change', () => moAnh().catch(() => {}));
+  $('anhdong').addEventListener('click', () => $('hopanh').close());
+  $('anhgui').addEventListener('click', () => navigator.share({ files: [tep] }).catch(() => {}));
+
+  /* ---------- Tạm giữ trên máy để tải lại trang không mất (sessionStorage: đóng thẻ là hết) ---------- */
+  const KHO = 'lt-tam', dauRieng = () => danhDau().filter((x) => x.dataset.tang !== 'namNay');
+  const giu = () => { if (!cuoi || $('kq').hidden) return; try { sessionStorage.setItem(KHO, JSON.stringify({ v: cuoi, dau: dauRieng().map((x) => x.checked), dauNam, namXem, gopY, chon, tuChon, cuon: scrollY })); } catch { /* trình duyệt chặn thì thôi */ } };
+  const boGiu = () => { try { sessionStorage.removeItem(KHO); } catch { /* như trên */ } };
+  const moLai = async () => {
+    let t = null; try { t = JSON.parse(sessionStorage.getItem(KHO)); } catch { /* như trên */ }
+    if (!t || !t.v || kiem(t.v)) return;
+    dien(t.v); await hien(t.v, false, t);
+    if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') scrollTo({ top: t.cuon || 0, behavior: 'instant' });
+  };
+  addEventListener('pagehide', giu);
   let luot = 0;
-  const hien = async (v, cuon = true) => {
+  const hien = async (v, cuon = true, cu = null) => {
     const lan = ++luot, k = await goi('luu-tam/giai-ma', { ten: v.ten, phapDanh: v.phapDanh, d: v.d, m: v.m, y: v.y, gioi: v.gioi });
     if (lan !== luot) return;  // đã bấm giải mã người khác trong lúc chờ
-    kq = k; cuoi = v; dauNam = {}; tuChon = false;
+    kq = k; cuoi = v; dauNam = cu?.dauNam || {}; gopY = cu?.gopY || {}; tuChon = false;
     $('kq').hidden = false; $('tieu').textContent = `Bản đồ sức khỏe của ${v.ten}`;
     $('hoa').innerHTML = `${veHoa()}<div role="tablist" aria-label="Năm chỉ số">${O.map(([ma, t, , x, y], i) => `<button type="button" role="tab" id="lt-tab-${ma}" aria-controls="lt-giai" data-ma="${ma}" class="lt-so${ma === 'baiHoc' ? ' lt-so--giua' : ''}" style="left:${x}%;top:${y}%;--i:${i}"><b>${k.nam5[ma].so || '–'}</b><span>${t}</span></button>`).join('')}</div>`;
     $('hoa').classList.remove('no'); void $('hoa').offsetWidth; $('hoa').classList.add('no');
-    giai('baiHoc'); veTang('tienThien', k.tang[0].hanh); veTang('hauThien', k.tang[1].hanh); veNam(k); danhGia();
-    chon = k.tang[1].hanh; veGoiY(); veLuu();
+    giai('baiHoc'); veTang('tienThien', k.tang[0].hanh); veTang('hauThien', k.tang[1].hanh); veNam(k, !!cu && k.nam[1]?.y === cu.namXem);
+    if (cu) dauRieng().forEach((x, i) => { x.checked = !!cu.dau[i]; if (x.checked && x.dataset.tang === 'kham') baoKham(x); });
+    danhGia(); chon = k.tang[1].hanh; if (cu?.tuChon && k.vung.includes(cu.chon)) { chon = cu.chon; tuChon = true; }
+    veGoiY(); theoDau(); veTom(); veLuu(); giu();
     if (cuon) { $('tieu').focus({ preventScroll: true }); $('kq').scrollIntoView({ behavior: diu }); }
   };
   $('hoa').addEventListener('click', (e) => { const b = e.target.closest('[role=tab]'); if (b) giai(b.dataset.ma); });
@@ -144,13 +220,20 @@
     const b = e.target.closest('[role=tab]'), d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
     if (b && d) { e.preventDefault(); giai(O[(O.findIndex((x) => x[0] === b.dataset.ma) + d + 5) % 5][0], true); }
   });
-  $('gyvung').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { chon = b.dataset.h; tuChon = true; veGoiY(); $('gyvung').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } });
-  $('namNay').addEventListener('click', (e) => { const b = e.target.closest('[data-nam]'); if (b) { veNam(kq, +b.dataset.nam !== kq.nam[0].y); danhGia(); $('namNay').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } });
+  $('gyvung').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { chon = b.dataset.h; tuChon = true; veGoiY(); veTom(); giu(); $('gyvung').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } });
+  $('namNay').addEventListener('click', (e) => { const b = e.target.closest('[data-nam]'); if (b) { veNam(kq, +b.dataset.nam !== kq.nam[0].y); danhGia(); giu(); $('namNay').querySelector('[data-nam][aria-pressed=true]').focus({ preventScroll: true }); } });
+  $('kq').addEventListener('click', (e) => {
+    const b = e.target.closest('.lt-dung [data-muc]'); if (!b) return;
+    const o = b.closest('.lt-dung'), { phan, hanh, khoa } = o.dataset, cu = gopY[khoa], muc = b.dataset.muc, loi = o.querySelector('[role=status]'), nut = [...o.querySelectorAll('button')]; if (cu === muc) return;
+    const to = (m) => nut.forEach((n) => n.setAttribute('aria-pressed', n.dataset.muc === m));
+    to(muc); nut.forEach((n) => { n.disabled = true; });
+    goi('luu-tam/gop-y', { phan, hanh, muc, cu }).then(() => { gopY[khoa] = muc; loi.textContent = CAM_ON; giu(); }, () => { to(cu); loi.textContent = 'Chưa gửi được, xin bấm lại.'; }).finally(() => { nut.forEach((n) => { n.disabled = false; }); });
+  });
   $('kq').addEventListener('change', (e) => {
     const t = e.target.dataset.tang; if (!t) return;
     if (t === 'namNay') dauNam[namXem] = [...$('namNay').querySelectorAll('input[data-tang]')].map((x) => x.checked);
     if (t === 'kham') baoKham(e.target);
-    danhGia(); theoDau();
+    danhGia(); theoDau(); veTom(); giu();
   });
   $('f').addEventListener('submit', (e) => {
     e.preventDefault(); const v = doc(), l = kiem(v); $('loi').textContent = l ? l[1] : '';
@@ -159,7 +242,7 @@
     hien(v).catch((x) => { $('kq').hidden = true; $('loi').textContent = x.message; }).finally(() => { nut.disabled = false; chu.textContent = cu; });
   });
   const dien = (v) => { for (const [i, x] of Object.entries({ ten: v.ten, phap: v.phapDanh, d: v.d, m: v.m, y: v.y })) $(i).value = x; $(v.gioi).checked = true; };
-  $('lai').addEventListener('click', () => { $('f').reset(); $('kq').hidden = true; cuoi = null; luot++; $('f').scrollIntoView({ behavior: diu, block: 'center' }); $('ten').focus({ preventScroll: true }); });
+  $('lai').addEventListener('click', () => { $('f').reset(); $('kq').hidden = true; cuoi = null; luot++; boGiu(); $('f').scrollIntoView({ behavior: diu, block: 'center' }); $('ten').focus({ preventScroll: true }); });
 
   /* ---------- Tài khoản: chung với Thực hành và Đặt lịch (cookie 60 ngày) ---------- */
   const goi = (duong, than) => fetch('/api/thuc-hanh/' + duong, { method: than ? 'POST' : 'GET', credentials: 'same-origin', cache: 'no-store', headers: { 'content-type': 'application/json', 'x-pe': '1' }, body: than ? JSON.stringify(than) : undefined })
@@ -224,5 +307,5 @@
     if (!b.dataset.chac) { b.dataset.chac = '1'; const cu = b.textContent; b.textContent = 'Bấm lần nữa để xóa'; setTimeout(() => { delete b.dataset.chac; b.textContent = cu; }, 5000); return; }
     goi('luu-tam/xoa', {}).then(() => { khach.ho_so = null; khach.lien_he = false; $('mahop').hidden = true; veChao(); veLuu(); }).catch((x) => { $('daghi').textContent = x.message; });
   });
-  taiKhach().catch(() => {});
+  moLai().catch((x) => { $('loi').textContent = x.message; }).finally(() => taiKhach().catch(() => {}));
 })();

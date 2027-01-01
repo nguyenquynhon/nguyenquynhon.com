@@ -36,6 +36,17 @@ export function giaiLuuTam(t, ip) {
   return k ? json(k) : loi('Xin ghi họ và tên bằng chữ cái.');
 }
 
+// "Đúng với bạn không?": chỉ cộng vào tổng số của từng phần, từng hành. Không ghi tên, tài khoản, IP hay giờ bấm.
+const PHAN = ['tienThien', 'hauThien', 'namNay'], HANH = ['Mộc', 'Hỏa', 'Thổ', 'Kim', 'Thủy'], MUC = ['dung', 'mot-phan', 'chua'];
+export async function gopY(kho, t, ip) {
+  if (!PHAN.includes(t.phan) || !HANH.includes(t.hanh) || !MUC.includes(t.muc)) return loi('Góp ý chưa đúng.');
+  if (quaNhieu(ip && 'gy:' + ip)) return loi('Xin nghỉ một lúc rồi thử lại.', 429);
+  if (t.cu === t.muc) return json({ ok: true });
+  await kho.run('INSERT INTO luu_tam_phan_hoi(phan,hanh,muc,so) VALUES(?,?,?,1) ON CONFLICT(phan,hanh,muc) DO UPDATE SET so=so+1', t.phan, t.hanh, t.muc);
+  if (MUC.includes(t.cu)) await kho.run('UPDATE luu_tam_phan_hoi SET so=MAX(so-1,0) WHERE phan=? AND hanh=? AND muc=?', t.phan, t.hanh, t.cu);
+  return json({ ok: true });
+}
+
 export async function luuTam(kho, u, viec, phuong, t) {
   if (viec === 'ho-so' && phuong === 'GET') {
     if (!u) return json({ dang_nhap: false });
@@ -58,7 +69,7 @@ export async function luuTam(kho, u, viec, phuong, t) {
 export async function qtLuuTam(kho, phuong) {
   if (phuong !== 'GET') return loi('Không có chức năng này.', 404);
   const ds = await kho.all('SELECT data, updated_at FROM luu_tam_profiles WHERE lien_he=1 ORDER BY updated_at DESC LIMIT 500');
-  return json({ ds: ds.map(r => ({ ...JSON.parse(r.data), luc: r.updated_at })) });
+  return json({ ds: ds.map(r => ({ ...JSON.parse(r.data), luc: r.updated_at })), gop_y: await kho.all('SELECT phan, hanh, muc, so FROM luu_tam_phan_hoi WHERE so>0') });
 }
 
 export async function xuatLuuTam(kho, uid) {
