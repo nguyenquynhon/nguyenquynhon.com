@@ -89,6 +89,8 @@ def xuat(b):
     bia = runpy.run_path(str(GOC / 'anh-goc/app/bia.py'))['BIA'] if (GOC / 'anh-goc/app/bia.py').exists() else []
     for x in bia:
         assert (b['SITE'] / f'assets/img/app/bia/{x[0]}.webp').exists(), f'Thiếu ảnh bìa số {x[0]}, chạy anh-goc/app/bia.py'
+    NT = json.loads((GOC / 'noi-dung/nam-tang.json').read_text(encoding='utf-8'))  # câu hỏi Đông y năm tạng, mo=false thì chỉ thấy ở #xem-thu
+    LU = json.loads((GOC / 'noi-dung/luu-tam.json').read_text(encoding='utf-8'))   # gợi ý chăm sóc Thầy Nhơn đã duyệt 30/12/2026
     D_ = lambda k: '/' + b['DUONG'][k]
     # Bài đọc về năm trụ cột (trang có sẵn trên web); bài Nhật ký mới thì app tự lấy từ /api/cong-dong/bai
     doc = [dict(ten=t, tom=m, anh=a, url=u) for t, m, a, u in DOC(D_, b)]
@@ -98,13 +100,16 @@ def xuat(b):
         tru=[dict(id=x[0], ten=x[1], ngan=x[2], ba=list(x[4:7]), to=f"/assets/img/suc-khoe-tu-than/{dict(zip(('hoi-tho', 'van-dong', 'an-uong', 'duong-sinh', 'tam-hon'), ('tho', 'van-dong', 'an-uong', 'sang-toi', 'tam-hon')))[x[0]]}.webp", anh=f'/assets/img/hinh/{x[3]}.svg', thu=re.sub(r'<[^>]+>', '', x[7]), url='/' + b['DUONG'][b['TT_CO_TRANG'][x[0]][0]]) for x in TT],
         ad=dict(cau=[dict(anh=f'/assets/img/hinh3d/{h[2:]}.webp' if h.startswith('3:') else f'/assets/img/hinh/{h}.svg', hoi=q, am=_tran(a), duong=_tran(d), lanh=l) for h, _, q, a, d, l in b['AD_CAU']],
                 kq=b['AD_KQ'], vd={k: [v[0], [x[1:] for x in v[1]]] for k, v in b['AD_VD'].items()}, au={k: [v[0], [x[1:] for x in v[1]]] for k, v in b['AD_AU'].items()}),
+        tang=[dict({k: x[k] for k in ('ma', 'hanh', 'ten', 'vung', 'man', 'anh', 'noi', 'cau', 'bao', 'bai')}, hoi=LU['hauThien'][x['hanh']]['hoi'], viec=LU['viecHomNay'][x['hanh']],
+                   gy={k: {z: v for z, v in LU['goiY'][x['hanh']][k].items() if z in ('ten', 'lam', 'luuY')} for k in ('anUong', 'baiTap', 'hitTho', 'tamTri', 'loiSong')}) for x in NT['tang']],
+        do=NT['do'], dy=NT['mo'], tinh=b['TINH_THANH'],
         gap=[[t, m] for _, t, m in b['AT_115']], hoi=[t for _, t, _ in b['AT_HOI']],
         gio=GIO_NHAC, link=dict(an_toan='/' + b['DUONG']['phap-lanh/an-toan.html'], rieng='/' + b['DUONG']['quyen-rieng-tu.html'], ban_do='/' + b['DUONG'][b['LT_TEN']], dat_lich='/' + b['DUONG']['dat-lich.html'], zalo=b['ZALO'], fb=b['LINK_FACEBOOK'], tiktok=b['LINK_TIKTOK'], nhat_ky='/cong-viec/nhat-ky/'))
     for k, ds in GIO_NHAC.items():
         for g in ds:
             (ra / 'nhac' / f"{k}-{g.replace(':', '')}.ics").write_bytes(_ics(k, g).encode())
-    js = (GOC / 'app-thu/app.js').read_text(encoding='utf-8').replace('__DU_LIEU__', json.dumps(du_lieu, ensure_ascii=False, separators=(',', ':')))
-    for c in ('động tác', 'buổi sáng', 'buổi tối', 'bản đồ', 'Bản đồ', 'sức khỏe', 'Sức khỏe', 'hơi thở', 'một bên', 'dữ dội', 'thắt lưng', 'vai gáy', 'âm dương', 'chăm mình', 'căng thẳng', 'Thầy Nhơn', 'Trong ngày', 'thêm một', 'bác sĩ', 'hiểu mình', 'tu tập', 'trụ cột', 'dưỡng sinh', 'Dưỡng sinh', 'ngồi yên', 'tỉnh thức', 'biết ơn', 'chuỗi hạt', 'tâm hồn', 'tài khoản', 'mật khẩu', 'nhật ký', 'Nhật ký', 'hành trình', 'Hành trình', 'câu hỏi', 'tự thân', 'tiến bộ', 'bài viết'):
+    js = (GOC / 'app-thu/app.js').read_text(encoding='utf-8').replace('__DU_LIEU__', re.sub(r'(\d+) giờ (\d+)', '\\1\u00a0giờ\u00a0\\2', json.dumps(du_lieu, ensure_ascii=False, separators=(',', ':'))))
+    for c in ('động tác', 'buổi sáng', 'buổi tối', 'bản đồ', 'Bản đồ', 'sức khỏe', 'Sức khỏe', 'hơi thở', 'một bên', 'dữ dội', 'thắt lưng', 'vai gáy', 'âm dương', 'chăm mình', 'căng thẳng', 'Thầy Nhơn', 'Trong ngày', 'thêm một', 'bác sĩ', 'hiểu mình', 'tu tập', 'trụ cột', 'dưỡng sinh', 'Dưỡng sinh', 'ngồi yên', 'tỉnh thức', 'biết ơn', 'chuỗi hạt', 'tâm hồn', 'tài khoản', 'mật khẩu', 'nhật ký', 'Nhật ký', 'hành trình', 'Hành trình', 'câu hỏi', 'tự thân', 'tiến bộ', 'bài viết', 'năm tạng', 'Đông y', 'thần số', 'Thần số', 'số học', 'dạ dày', 'giải mã', 'Giải mã', 'tư vấn', 'chia sẻ', 'Chia sẻ', 'đăng ký', 'Đăng ký', 'lưu tâm', 'lưng gối', 'ngủ dậy', 'Ngủ dậy', 'tuần trước', 'điện thoại'):
         js = js.replace(c, c.replace(' ', '\u00a0'))  # từ ghép không bị tách đôi khi xuống dòng
     css = (GOC / 'app-thu/app.css').read_text(encoding='utf-8')
     html = (GOC / 'app-thu/app.html').read_text(encoding='utf-8')

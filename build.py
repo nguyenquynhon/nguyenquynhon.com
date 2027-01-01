@@ -4708,7 +4708,7 @@ quan_tri = f'''
     <p class="thong-bao" role="status"></p>
   </form>
   <div class="qt__thanh" data-qt-thanh hidden><span>Xin chào <b data-qt-ten></b></span>
-    <span class="qt__tab" role="tablist"><button type="button" role="tab" data-qt-tab="dl" hidden>Đặt lịch</button><button type="button" role="tab" data-qt-tab="cd">Cộng đồng</button><button type="button" role="tab" data-qt-tab="pl">Pháp Lành</button><button type="button" role="tab" data-qt-tab="as" hidden>84 Asana</button></span>
+    <span class="qt__tab" role="tablist"><button type="button" role="tab" data-qt-tab="dl" hidden>Đặt lịch</button><button type="button" role="tab" data-qt-tab="app" hidden>App</button><button type="button" role="tab" data-qt-tab="cd">Cộng đồng</button><button type="button" role="tab" data-qt-tab="pl">Pháp Lành</button><button type="button" role="tab" data-qt-tab="as" hidden>84 Asana</button></span>
     <button class="nut vien" type="button" data-qt-thoat>Đăng xuất</button></div>
   <div data-qt-chinh hidden>
     <section class="the qt__hoc" data-qt-le hidden></section>
@@ -4719,6 +4719,7 @@ quan_tri = f'''
   <div data-pl-qt hidden></div>
   <div data-as-qt hidden></div>
   <div data-dl-qt hidden></div>
+  <div data-app-qt hidden></div>
   <form class="form the qt__sua" data-qt-sua hidden>
     <h2 data-qt-sua-tieu-de>Bài mới</h2>
     <div class="hai">
@@ -4750,6 +4751,7 @@ quan_tri = f'''
 <script src="assets/quan-tri-pl.js" defer></script>
 <script src="assets/quan-tri-asana.js" defer></script>
 <script src="assets/quan-tri-dl.js" defer></script>
+<script src="assets/quan-tri-app.js" defer></script>
 <p class="giua nho"><a href="pe/soan.html">Soạn bài thực hành (Practice Engine) →</a></p>
 '''
 
@@ -9713,10 +9715,12 @@ QRT_MUC = [
         'Trang <a href="su-kien-le-tot-nghiep-2027.html">sự kiện</a> lưu họ tên, số điện thoại, đơn vị, tỉnh thành và địa chỉ (nếu có), bạn là học viên hay khách mời, hoạt động bạn tham gia, bạn có chung tay bữa tiệc hay không, số người, điều cần hỗ trợ, lời góp ý hoặc ghi chú (nếu có) và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ, sắp chỗ. Ảnh bạn chọn cho thư mời chỉ được ghép trên máy của bạn, không gửi lên web; thông tin trong đơn được nhớ trên máy của bạn để mở lại thư mời và sửa khi cần. Khi bạn sửa đơn, chúng tôi giữ thêm bản trước khi sửa để đối chiếu. Bạn nhắn tôi thì đơn được xóa.',
         'Tin nhắn qua Zalo và email đi theo chính sách của Zalo và Google. Tôi chỉ dùng những gì bạn gửi để trả lời, sắp lịch và chăm sóc, không dùng vào việc khác.']),
     ('Khi bạn dùng app trên điện thoại', [
-        'Bạn dùng app Sức khỏe tự thân được ngay, không cần tài khoản. Khi chưa có tài khoản, các lần tập, tự đánh giá, nhật ký, hồ sơ và giờ nhắc chỉ nằm trên điện thoại của bạn. Gỡ app hoặc xóa dữ liệu trình duyệt thì những thông tin này mất theo.',
-        'Khi bạn tạo tài khoản trong app và đánh dấu đồng ý, web lưu vào tài khoản ấy: họ tên, ngày sinh, pháp danh, tỉnh thành và lời tự nhắc (nếu bạn ghi); các lần tập (bài, giờ, số phút, nơi tập, cảm nhận); phần tự đánh giá giấc ngủ, sức khỏe, tinh thần; và nhật ký bạn viết. Mục đích là giữ lâu dài và mở được trên nhiều máy. Ảnh đại diện chỉ nằm trên máy, không gửi đi.',
-        'Trang quản trị không có chức năng xem lịch tập hay nhật ký của bạn. Tôi chỉ biết những gì bạn tự gửi, ví dụ khi bạn gửi câu hỏi qua Zalo và chọn kèm tóm tắt. Trong app, ở Hồ sơ của tôi, bạn tải được một bản nhật ký, xóa hết nhật ký hoặc xóa cả tài khoản. Xóa tài khoản cũng xóa thông tin đã nhớ cho Đặt lịch.',
-        'Khi bạn bấm giải mã trong app, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ để tính rồi trả kết quả, máy chủ không lưu. Nếu bạn chọn "Nhớ bản đồ trên điện thoại này", tên và kết quả được giữ trên máy của bạn, xóa được ngay trong app. Góp ý chỉ được gửi khi bạn tự dán và gửi qua Zalo.']),
+        'App Sức khỏe tự thân cần đăng ký trước khi dùng, để mỗi người có một nhật ký riêng. Bạn ghi họ tên, số điện thoại, địa chỉ, tỉnh thành, ngày tháng năm sinh, và pháp danh, giới tính, lời tự nhắc nếu muốn. Mục đích là lập tài khoản, tính phần giải mã, và để Thầy Nhơn liên hệ khi bạn hỏi.',
+        'Khi bạn đánh dấu đồng ý, web lưu thêm vào tài khoản: kết quả giải mã (ngày làm, lối đã chọn, các tạng nên chăm, mức của từng tạng, có đánh dấu dấu hiệu cần đi khám hay không); phần ghi mỗi sáng (giấc ngủ, trong người, chỗ chưa ổn); tự đánh giá cuối ngày; các lần tập (bài, giờ, số phút, nơi tập, cảm nhận); và nhật ký bạn viết. Đây là thông tin về sức khỏe, nên được giữ riêng theo từng tài khoản. Từng câu trả lời Đông y không được lưu; những điều bạn đánh dấu ở lối thần số học và ảnh đại diện chỉ nằm trên máy của bạn.',
+        'Chỉ tài khoản Admin của Thầy Nhơn xem được danh sách người đăng ký (họ tên, số điện thoại, địa chỉ, ngày sinh, ngày đăng ký). Kết quả giải mã và tự đánh giá 30 ngày gần đây chỉ hiện với Thầy Nhơn khi bạn tự bấm chia sẻ để được tư vấn. Những dòng nhật ký bạn viết chỉ hiện khi bạn chọn thêm ô riêng cho phần ấy. Bạn ngừng chia sẻ lúc nào cũng được, ở mục Chia sẻ với Thầy Nhơn.',
+        'Câu hỏi bạn gửi trong app được lưu để Thầy Nhơn trả lời. Ô "Báo cho tôi khi có buổi chia sẻ" là tùy chọn, bỏ được trong Hồ sơ của tôi.',
+        'Khi bạn giải mã theo thần số học, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ để tính. Xem cho người khác thì kết quả không lưu lại. Góp ý cho app chỉ được gửi khi bạn tự dán và gửi qua Zalo.',
+        'Trong Hồ sơ của tôi, bạn tải được một bản nhật ký, xóa hết nhật ký cùng kết quả giải mã, hoặc xóa cả tài khoản. Xóa tài khoản thì mọi thông tin trên cũng được xóa, kể cả thông tin đã nhớ cho Đặt lịch.']),
     (f'Khi bạn dùng trang {LT_TEN_TRANG}', [
         f'Khi bạn bấm giải mã ở trang {LT_TEN_TRANG}, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ của web để tính, rồi trả kết quả ngay. Khi bạn chưa bấm lưu, máy chủ không lưu những thông tin này. Địa chỉ IP được dùng tạm để giới hạn số lần tra liên tiếp. Những điều bạn đánh dấu ở phần câu hỏi ở lại trên máy của bạn, không gửi đi đâu.',
         'Để tải lại trang không bị mất, trình duyệt trên máy bạn tạm giữ những gì bạn đã nhập và đánh dấu. Bấm "Giải mã cho người khác" hoặc đóng hẳn thẻ trang này thì phần tạm giữ được xóa. Ảnh bản đồ được tạo ngay trên máy của bạn, không gửi lên web.',
