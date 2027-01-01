@@ -10158,7 +10158,10 @@ home = f"""
     <a class="vuon__thay" href="{CC_TEN}" title="Về Thầy Nhơn"><img src="assets/img/trang-chu/chan-dung-tron-400.webp" srcset="assets/img/trang-chu/chan-dung-tron-400.webp 400w, assets/img/trang-chu/chan-dung-tron-720.webp 720w" sizes="(min-width:1000px) 19vh, (min-width:600px) 220px, 125px" alt="Về Thầy Nhơn: Thầy Nhơn mặc áo blouse trắng, khoanh tay mỉm cười" width="400" height="400" fetchpriority="high" decoding="async"></a>
     <nav aria-label="Sáu cánh cửa"><ul class="vuon__cua">{''.join(_vn_cua(*c) for c in VN_CUA)}</ul></nav>
   </div>
+ <div class="vuon__doi">
   <!--SKN-->
+  <a class="vuon__sk vuon__app" href="/app/"><img src="/assets/img/app/man-app.webp" alt="" width="76" height="148"><img src="/assets/img/app/dien-thoai.svg" alt="" width="34" height="34"><span><b>Vào app tu tập</b> <small>Dùng ngay, <u>không cần cài</u></small></span><i aria-hidden="true">›</i></a>
+ </div>
   <a class="vuon__nut" href="{LT_TEN}">{_VN_SEN}<b>Giải mã <br>bản đồ sức khỏe</b><i aria-hidden="true">›</i></a>
 </div>
 <section class="vuon__cuoi" aria-label="Kết nối với Thầy Nhơn">
@@ -11326,7 +11329,7 @@ def skn_the_trang_chu():
     nay = __import__('datetime').datetime.now(__import__('datetime').timezone.utc)
     for k, e in SKN.items():
         if __import__('datetime').datetime.fromisoformat(e['ket_thuc']) > nay:
-            return f'<a class="vuon__sk" href="{k}" data-het="{e["ket_thuc"]}">{_VN_MU}<span><b>{e["ten"]}</b> <small>{e["ngay_chu"]}</small></span><i aria-hidden="true">›</i></a>'
+            return f'<a class="vuon__sk" href="{k}" data-het="{e["ket_thuc"]}">{_VN_MU}<span><b>{e["ten"]}</b> <small>{re.sub(r"(/20[0-9][0-9])$", r"<u>\1</u>", e["ngay_chu"])}</small></span><i aria-hidden="true">›</i></a>'
     return ''
 
 

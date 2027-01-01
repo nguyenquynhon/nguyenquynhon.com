@@ -6203,3 +6203,16 @@ body:has(.tta) .vet{display:none}
 /* Trang đăng ký: đầu trang gọn để thấy ngay ô điền (Thầy 01/01/2027) */
 .skn2--dang-ky .skn-dau{width:66px}.skn2--dang-ky .skn-vach{margin:2px auto 6px}.skn2--dang-ky .skn-han{margin:8px auto 6px;padding:8px 14px;font-size:17px}.skn2--dang-ky .skn-sua-mo{margin:0 0 6px}.skn2--dang-ky .skn-chia .skn-vach{margin:10px auto 18px}
 @media(max-width:350px){.skn2--dang-ky .skn-tay{font-size:23px}}
+
+/* ---- Cổng vào app ở trang chủ (Thầy Nhơn giao 01/01/2027): đi đôi với thẻ sự kiện; hết sự kiện thì đứng một mình ---- */
+.vuon__sk u{text-decoration:none}.vuon__app img{flex:none;width:34px;height:34px}.vuon__app img:first-child{display:none}
+@media(max-width:999px),(max-height:559px),(max-aspect-ratio:5/4){
+  .vuon__doi{display:flex;gap:8px;margin:0 14px}.vuon__doi .vuon__sk{flex:1 1 0;min-width:0;margin:0;padding:5px 10px;gap:8px;min-height:50px}
+  .vuon__doi .vuon__sk :is(b,small){display:block;white-space:nowrap}.vuon__doi .vuon__sk b{font-size:16px}.vuon__doi .vuon__sk small{font-size:15px}.vuon__doi .vuon__sk .hinh,.vuon__app img:nth-child(2){width:30px;height:30px}
+  .vuon__sk:not(:only-child) :is(i,u){display:none}.vuon__app:not(:only-child) small{font-size:0!important}.vuon__app:not(:only-child) u{display:block!important;font-size:15px}.vuon__app:not(:only-child) u::first-letter{text-transform:uppercase}
+}
+@media(min-width:1000px) and (min-height:560px) and (min-aspect-ratio:5/4){
+  .vuon__app{left:auto;right:24px;top:auto;bottom:calc(var(--chan) + 18px);width:282px;padding:10px 14px 10px 10px;gap:14px}.vuon__app img:first-child{display:block;width:76px;height:148px;object-fit:cover;object-position:top;border-radius:12px;border:3px solid #06150e;box-shadow:0 0 0 1px #D4B36A}.vuon__app img:nth-child(2){display:none}.vuon__app b{font-size:21px}.vuon__app small{margin-top:5px;white-space:normal}.vuon__app u{display:block}.vuon__app:hover{background:#0B4C34}
+}
+@media(max-width:999px) and (max-height:719px){.vuon:has(.vuon__sk) .vuon__canh{flex-basis:236px}.vuon__doi .vuon__sk{min-height:44px;padding:3px 9px}}
+@media(max-width:379px){.vuon__doi{gap:6px;margin:0 12px}.vuon__doi .vuon__sk{padding-inline:8px;gap:6px}.vuon__doi .vuon__sk .hinh,.vuon__app img:nth-child(2){width:26px;height:26px}.vuon__doi .vuon__sk:not(:only-child) small,.vuon__app:not(:only-child) u{letter-spacing:-.02em}}
