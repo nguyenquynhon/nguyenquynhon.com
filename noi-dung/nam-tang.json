@@ -1,0 +1,135 @@
+{
+ "ghiChu": "Bộ câu hỏi năm tạng theo y học cổ truyền (Thầy Nhơn giao 01/01/2027). CLAUDE SOẠN NHÁP từ các trang ghi ở 'nguon', CHỜ THẦY DUYỆT. mo=false: chỉ ai mở địa chỉ nguyenquynhon.com/app/#xem-thu mới thấy; Thầy duyệt thì đổi mo=true rồi chạy build.py. Mỗi câu chấm 0 (ít khi), 1 (đôi khi), 2 (thường xuyên) trong bốn tuần; mỗi tạng 0-8. Từ 5 điểm trở lên, hoặc từ 3 điểm và gần cao nhất (kém không quá 1), thì gọi là nơi nên chăm, tối đa ba. Không có bảng hỏi năm tạng nào được công nhận là đủ tin cậy để chẩn đoán, nên chỉ gợi ý chăm sóc.",
+ "mo": false,
+ "nguon": [
+  "https://www.vinmec.com/vi/y-hoc-co-truyen/suc-khoe-thuong-thuc/moi-quan-he-giua-cac-tang-phu-trong-dong-y/",
+  "https://www.vinmec.com/vi/y-hoc-co-truyen/suc-khoe-thuong-thuc/chuc-nang-tang-phe-trong-dong-y",
+  "https://nhathuoclongchau.com.vn/bai-viet/hoc-thuyet-tang-phu-la-gi-mot-so-benh-ly-lien-quan-den-hoc-thuyet-tang-phu.html",
+  "https://nhathuoclongchau.com.vn/bai-viet/tang-can-la-gi-chuc-nang-va-cac-benh-ve-tang-can-thuong-gap.html",
+  "https://nhathuoclongchau.com.vn/bai-viet/tang-ty-la-gi-chuc-nang-va-cac-benh-ly-thuong-gap-o-tang-ty.html",
+  "https://nhathuoclongchau.com.vn/bai-viet/chuc-nang-cua-tang-than-la-gi-moi-quan-he-giua-tang-than-voi-cac-tang-phu-khac.html",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC7903347"
+ ],
+ "tang": [
+  {
+   "ma": "hoa",
+   "hanh": "Hỏa",
+   "ten": "Tâm",
+   "vung": "Tim mạch, giấc ngủ",
+   "man": "Giấc ngủ và tinh thần",
+   "anh": "/assets/img/hinh3d/tim.webp",
+   "noi": "Y học cổ truyền nói tâm chủ huyết, chủ thần. Tâm yên thì ngủ ngon, đầu óc sáng.",
+   "cau": [
+    "Khó ngủ, hay thức giữa đêm",
+    "Hồi hộp, dễ giật mình",
+    "Hay quên, khó tập trung",
+    "Mơ nhiều, sáng dậy còn mệt"
+   ],
+   "bao": "Bác sĩ từng báo tôi cao huyết áp, mỡ máu cao hoặc rối loạn nhịp tim",
+   "bai": [
+    "TT-002",
+    "biet-on"
+   ]
+  },
+  {
+   "ma": "moc",
+   "hanh": "Mộc",
+   "ten": "Can",
+   "vung": "Gan mật, gân cơ, mắt",
+   "man": "Tính khí, mắt và gân cơ",
+   "anh": "/assets/img/app/tang-can.svg",
+   "noi": "Y học cổ truyền nói can giữ cho khí huyết lưu thông, nuôi gân và mắt. Can thư thái thì người mềm, lòng nhẹ.",
+   "cau": [
+    "Dễ cáu gắt, bực bội",
+    "Căng tức hai bên sườn, hay thở dài",
+    "Mắt khô, mỏi hoặc nhìn mờ",
+    "Chuột rút, gân cơ căng cứng"
+   ],
+   "bao": "Bác sĩ từng báo tôi men gan cao, gan nhiễm mỡ, sỏi mật hoặc đau đầu kéo dài",
+   "bai": [
+    "TH-002",
+    "TT-003"
+   ]
+  },
+  {
+   "ma": "tho",
+   "hanh": "Thổ",
+   "ten": "Tỳ",
+   "vung": "Dạ dày, đường ruột",
+   "man": "Ăn uống và tiêu hóa",
+   "anh": "/assets/img/app/tang-ty.svg",
+   "noi": "Y học cổ truyền nói tỳ lo việc tiêu hóa, nuôi cơ thịt. Tỳ khỏe thì ăn ngon, tay chân có sức.",
+   "cau": [
+    "Ăn kém ngon, miệng nhạt",
+    "Đầy bụng, lâu tiêu",
+    "Đi tiêu lỏng hoặc phân nát",
+    "Tay chân mỏi, người uể oải"
+   ],
+   "bao": "Bác sĩ từng báo tôi viêm dạ dày, trào ngược hoặc viêm đại tràng",
+   "bai": [
+    "bua-an"
+   ]
+  },
+  {
+   "ma": "kim",
+   "hanh": "Kim",
+   "ten": "Phế",
+   "vung": "Phổi, mũi họng, da",
+   "man": "Hơi thở, mũi họng và da",
+   "anh": "/assets/img/hinh3d/phoi.webp",
+   "noi": "Y học cổ truyền nói phế chủ khí, thông ra mũi, nuôi da lông. Phế khỏe thì hơi dài, ít cảm lạnh.",
+   "cau": [
+    "Hơi ngắn, nói nhiều thì hụt hơi",
+    "Dễ cảm lạnh, nghẹt mũi",
+    "Hay ho hoặc khản tiếng",
+    "Da khô, dễ ngứa"
+   ],
+   "bao": "Bác sĩ từng báo tôi viêm xoang, viêm mũi dị ứng hoặc hen",
+   "bai": [
+    "quan-sat-tho"
+   ]
+  },
+  {
+   "ma": "thuy",
+   "hanh": "Thủy",
+   "ten": "Thận",
+   "vung": "Thận, tiết niệu, lưng gối",
+   "man": "Lưng gối, tai và sức bền",
+   "anh": "/assets/img/app/tang-than.svg",
+   "noi": "Y học cổ truyền nói thận nuôi xương tủy, thông ra tai, lưng là nhà của thận. Thận vững thì lưng gối khỏe.",
+   "cau": [
+    "Mỏi lưng, mỏi gối",
+    "Đêm dậy đi tiểu nhiều lần",
+    "Ù tai hoặc nghe kém",
+    "Sợ lạnh, tay chân lạnh"
+   ],
+   "bao": "Bác sĩ từng báo tôi sỏi thận, viêm đường tiểu, thoái hóa khớp hoặc thoát vị đĩa đệm",
+   "bai": [
+    "buoi-toi",
+    "chin-dong-tac"
+   ]
+  }
+ ],
+ "do": [
+  [
+   "115",
+   "Đau ngực, khó thở, méo miệng, yếu liệt hoặc tê một bên người, đau đầu dữ dội đột ngột"
+  ],
+  [
+   "115",
+   "Nôn ra máu, đi tiêu phân đen hoặc ra máu"
+  ],
+  [
+   "kham",
+   "Sụt cân không rõ lý do, hoặc sốt kéo dài"
+  ],
+  [
+   "kham",
+   "Ho trên hai tuần, ho ra máu hoặc nuốt nghẹn"
+  ],
+  [
+   "kham",
+   "Tiểu ra máu, phù chân, phù mặt hoặc vàng da"
+  ]
+ ]
+}
