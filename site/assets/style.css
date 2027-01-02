@@ -6316,7 +6316,7 @@ body.ivory main .dx-moi__hoa{background:none}
 @media(hover:hover){.tin-noi li:not(:first-child) .tin-noi__o:hover{background:#EFE9E0}}
 
 /* THẺ DO HỌC VIỆN CẤP (02/01/2027): trang /the/ nền giấy ngà; mục Thẻ trong quản trị. Khung thẻ: assets/the/the.css */
-.trang-the{background:#F7F4EF;min-height:70vh;padding-top:130px!important}body:has(.trang-the) .vet,body:has(.trang-the) .vet *{color:#4A594F!important}.trang-the h1{max-width:640px;margin:0 auto 20px;font-size:30px;color:#1F4730;text-align:left;text-shadow:none}
+.trang-the{background:#F7F4EF;min-height:70vh;padding-top:150px!important}body:has(.trang-the) .vet,body:has(.trang-the) .vet *{color:#4A594F!important}.trang-the h1{max-width:640px;margin:0 auto 20px;font-size:30px;color:#1F4730;text-align:left;text-shadow:none}
 .qt-the h2{margin:0 0 14px}.qt-the__loc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.qt-the__loc .nut{padding:10px 14px;font-size:16px}.qt-the__tim{margin-bottom:16px}
 .qt-the input:not([type=checkbox]),.qt-the select{width:100%;box-sizing:border-box;min-height:48px;padding:8px 12px;border:1px solid var(--soi-vang);border-radius:10px;background:#0b1f1c;color:var(--chu);font:inherit;font-size:17px;color-scheme:dark}
 .qt-the__form{display:grid;gap:12px;max-width:460px;padding-bottom:10px}.qt-the__form .nut{justify-self:start}.qt-the__nhan{display:grid;gap:4px;font-size:16px}.qt-the__nhan[hidden]{display:none}

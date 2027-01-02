@@ -41,7 +41,7 @@ test('chữ ký khớp tệp tham chiếu Thầy gửi; sửa bất cứ điều
   for (const s of [{ name: 'Người Khác' }, { programName: 'Khóa khác' }, { completedOn: '2026-12-25' }, { theme: 'YHCT' }, { avatarDigest: 'a'.repeat(64) }, { revision: 3 }, { keyId: 'la' }, { tokenHash: 'b'.repeat(64) }, { state: 'REVOKED' }]) { await ghi({ ...c, ...s }); assert.equal((await traThe(m.kho, kh, ma)).tt, 'INVALID', JSON.stringify(s)); }
   await ghi(c, 'A'.repeat(86)); assert.equal((await traThe(m.kho, kh, ma)).tt, 'INVALID'); await ghi(c);
   assert.equal((await traThe(m.kho, docKhoa(taoKhoa('thu-1')), ma)).tt, 'INVALID', 'khóa khác cùng tên');
-  const moi = taoKhoa('thu-2'), xoay = { ...K, hien: 'thu-2', ds: { ...K.ds, ...moi.ds } }; m.moi.khoaThe = JSON.stringify(xoay); assert.match((await m.quet(url)).t, /Thẻ hợp lệ/, 'đổi khóa thì thẻ cũ vẫn dùng được');
+  const moi = taoKhoa('thu-2'), xoay = { ...K, hien: 'thu-2', ds: { ...K.ds, ...moi.ds } }; m.moi.khoaThe = JSON.stringify(xoay); assert.match((await m.quet(url)).t, /Thẻ mẫu/, 'đổi khóa thì thẻ cũ vẫn dùng được');
   m.moi.khoaThe = JSON.stringify({ ...xoay, ds: { ...xoay.ds, 'thu-1': { ...K.ds['thu-1'], thu_hoi: true } } }); assert.equal((await m.quet(url)).s, 404, 'khóa bị thu hồi'); assert.equal((await m.qt('ky-lai', { the, ly_do: 'Đổi khóa' })).s, 200); assert.equal((await m.quet(url)).s, 200);
 });
 
@@ -58,8 +58,8 @@ test('tốt nghiệp: chỉ quản trị có quyền, chưa xác nhận thì kh�
 });
 
 test('thu hồi, hết hạn, đổi mã: mã QR cũ luôn cho thấy tình trạng mới nhất', async () => {
-  const m = await dung(), { the } = (await m.cap(m.a)).d, url = (await m.cua(m.a))[0].url; assert.match((await m.quet(url)).t, /Thẻ hợp lệ/);
-  await m.qt('sua', { the, han: nay, ly_do: 'thử hạn' }); assert.match((await m.quet(url)).t, /Thẻ hợp lệ/, 'hết ngày mới hết hạn');
+  const m = await dung(), { the } = (await m.cap(m.a)).d, url = (await m.cua(m.a))[0].url; assert.match((await m.quet(url)).t, /Thẻ mẫu/);
+  await m.qt('sua', { the, han: nay, ly_do: 'thử hạn' }); assert.match((await m.quet(url)).t, /Thẻ mẫu/, 'hết ngày mới hết hạn');
   await m.qt('sua', { the, han: ngayVN(new Date(Date.now() - 864e5)), ly_do: 'thử hạn' }); assert.match((await m.quet(url)).t, /Thẻ đã hết hạn/);
   await m.qt('sua', { the, han: null, ly_do: 'bỏ hạn' }); await m.qt('doi-ma', { the, ly_do: 'Lộ hình thẻ' }); assert.equal((await m.quet(url)).s, 404, 'mã cũ hết dùng'); const moi = (await m.cua(m.a))[0].url; assert.notEqual(moi, url); assert.equal((await m.quet(moi)).s, 200);
   assert.equal((await m.qt('thu-hoi', { the, ly_do: 'Cấp nhầm' }, 'the_cap')).s, 403); assert.equal((await m.qt('thu-hoi', { the, ly_do: 'Cấp nhầm' })).s, 200); const r = await m.quet(moi); assert.match(r.t, /ngừng hiệu lực/); assert.ok(!r.t.includes('Cấp nhầm'));
@@ -106,4 +106,10 @@ test('màu chưa duyệt thì chưa cấp; thẻ thành viên không có tốt n
 test('ngày Việt Nam: xác nhận tốt nghiệp lúc 1 giờ sáng vẫn đúng', () => {
   const c = { schemaVersion: 1, issuer: 'SKTT-VIET', keyId: 'k', cardId: 'SKTT-HV-000001', revision: 1, kind: 'STUDENT', theme: 'YOGA', name: 'A', programId: 'p', programName: 'P', startedOn: '2026-07-01', completedOn: '2027-01-03', validUntil: null, graduation: 'GRADUATED', state: 'ACTIVE', issuedAt: '2027-01-02T18:00:00.000Z', tokenHash: 'a'.repeat(64), avatarDigest: null };
   assert.equal(kiemThe(c), ''); assert.notEqual(kiemThe({ ...c, issuedAt: '2027-01-02T16:59:00.000Z' }), '');
+});
+
+test('trang quét mã: thẻ thật ghi hợp lệ, thẻ mẫu không bao giờ ghi hợp lệ', async () => {
+  const { trangXacThuc: trang } = await import('../../worker/the.js'), d = { tt: 'VALID', the: 'SKTT-HV-000001', loai: 'Thẻ học viên' };
+  const lay = async (r) => typeof r === 'string' ? r : r.text();
+  assert.match(await lay(trang({ ...d, mau: false })), /Thẻ hợp lệ/); assert.doesNotMatch(await lay(trang({ ...d, mau: true })), /Thẻ hợp lệ/);
 });
