@@ -112,11 +112,12 @@ def xuat(b):
         nep=LU['lichNgay'], moi=LU['moiGap'], hp={k: _hinh(v) for k, v in HINH_PHAN.items()},
         do=NT['do'], dy=NT['mo'], tinh=b['TINH_THANH'],
         gap=[[t, m] for _, t, m in b['AT_115']], hoi=[t for _, t, _ in b['AT_HOI']],
+        uh=next(({'qr': f'/assets/img/app/{f.name}'} for f in sorted((GOC / 'site/assets/img/app').glob('ung-ho-qr.*'))), None),  # chưa có mã Thầy Nhơn gửi thì mục Ủng hộ ẩn
         gio=GIO_NHAC, link=dict(an_toan='/' + b['DUONG']['phap-lanh/an-toan.html'], rieng='/' + b['DUONG']['quyen-rieng-tu.html'], dat_lich='/' + b['DUONG']['dat-lich.html'], zalo=b['ZALO'], fb=b['LINK_FACEBOOK'], tiktok=b['LINK_TIKTOK'], nhat_ky='/cong-viec/nhat-ky/'))
     for k, ds in GIO_NHAC.items():
         for g in ds:
             (ra / 'nhac' / f"{k}-{g.replace(':', '')}.ics").write_bytes(_ics(k, g).encode())
-    js = (GOC / 'app-thu/app.js').read_text(encoding='utf-8').replace('__DU_LIEU__', re.sub(r'(\d+) giờ (\d+)', '\\1\u00a0giờ\u00a0\\2', json.dumps(du_lieu, ensure_ascii=False, separators=(',', ':'))))
+    js = (GOC / 'app-thu/app.js').read_text(encoding='utf-8').replace('/*__THE__*/', (GOC / 'app-thu/the.js').read_text(encoding='utf-8')).replace('__DU_LIEU__', re.sub(r'(\d+) giờ (\d+)', '\\1\u00a0giờ\u00a0\\2', json.dumps(du_lieu, ensure_ascii=False, separators=(',', ':'))))
     for c in ('động tác', 'buổi sáng', 'buổi tối', 'bản đồ', 'Bản đồ', 'sức khỏe', 'Sức khỏe', 'hơi thở', 'một bên', 'dữ dội', 'thắt lưng', 'vai gáy', 'âm dương', 'chăm mình', 'căng thẳng', 'Thầy Nhơn', 'Trong ngày', 'thêm một', 'bác sĩ', 'hiểu mình', 'tu tập', 'trụ cột', 'dưỡng sinh', 'Dưỡng sinh', 'ngồi yên', 'tỉnh thức', 'biết ơn', 'chuỗi hạt', 'tâm hồn', 'tài khoản', 'mật khẩu', 'nhật ký', 'Nhật ký', 'hành trình', 'Hành trình', 'câu hỏi', 'tự thân', 'tiến bộ', 'bài viết', 'năm tạng', 'Đông y', 'thần số', 'Thần số', 'số học', 'dạ dày', 'giải mã', 'Giải mã', 'tư vấn', 'chia sẻ', 'Chia sẻ', 'đăng ký', 'Đăng ký', 'lưu tâm', 'lưng gối', 'ngủ dậy', 'Ngủ dậy', 'tuần trước', 'điện thoại'):
         js = js.replace(c, c.replace(' ', '\u00a0'))  # từ ghép không bị tách đôi khi xuống dòng
     css = (GOC / 'app-thu/app.css').read_text(encoding='utf-8')

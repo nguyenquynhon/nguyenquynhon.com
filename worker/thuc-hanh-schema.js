@@ -274,4 +274,13 @@ CREATE TABLE IF NOT EXISTS app_cap_quyen (
   boi TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_app_cap_quyen_user ON app_cap_quyen(user_id, vai, id);
+CREATE TABLE IF NOT EXISTS app_gop_y (
+  id INTEGER PRIMARY KEY,
+  sao INTEGER NOT NULL CHECK (sao BETWEEN 1 AND 5),
+  noi_dung TEXT NOT NULL DEFAULT '',
+  ten TEXT NOT NULL DEFAULT '',
+  lien_he TEXT NOT NULL DEFAULT '',
+  doc INTEGER NOT NULL DEFAULT 0,
+  luc TEXT NOT NULL
+);
 `;
