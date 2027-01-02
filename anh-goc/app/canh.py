@@ -10,5 +10,5 @@ for f in sorted(GOC.glob('*')) if GOC.exists() else []:
     m = re.match(r'(sang|trua|chieu|toi)[-_ ]*(\d+)', f.stem)
     if not m: print('bỏ qua, tên chưa đúng:', f.name); continue
     i = Image.open(f).convert('RGB'); 
-    if i.width < 1600 or not 1.4 < i.width / i.height < 1.6: print('xem lại cỡ', f.name, i.size)
+    if i.width < 1500 or not 1.4 < i.width / i.height < 1.6: print('xem lại cỡ', f.name, i.size)
     i.thumbnail((1600, 1100), Image.LANCZOS); o = RA / f'{m[1]}-{int(m[2]):02d}.webp'; i.save(o, quality=80, method=6); print(o.name, i.size, o.stat().st_size // 1024, 'KB')

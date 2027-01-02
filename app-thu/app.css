@@ -564,3 +564,8 @@ html[data-nen=toi]{--le1:#2B3A35;--le3:#F4E8D4}
 html:is([data-chu="140"],[data-chuto]) .vetinh--tru .vt-nh{width:100%!important}html:is([data-chu="140"],[data-chuto]) .vetinh--tru .vt-nh b{font-size:15px!important}
 html[data-chu="140"] .vt-giua b{font-size:12px}html[data-chu="140"] .vt-giua small{font-size:10px}html[data-chuto] .vt-giua :is(b,small){font-size:15px}
 html:is([data-chu="140"],[data-chuto]) .vetinh--tru{margin-bottom:18px}
+/* Cảnh Thầy Nhơn dựng (canh/…): góc trên bên trái đã chừa trống, nên lớp phủ chỉ dày bên trái, mỗi dòng chữ có một lớp sương riêng ở sau; cảnh bên phải hiện rõ */
+.tinh--thu:before{background:linear-gradient(180deg,color-mix(in srgb,var(--m-nen) 50%,#0000) 0,#0000 34%),linear-gradient(97deg,color-mix(in srgb,var(--m-nen) 84%,#0000) 0,color-mix(in srgb,var(--m-nen) 72%,#0000) 42%,#0000 80%);-webkit-mask-image:linear-gradient(#000 58%,#0000 92%);mask-image:linear-gradient(#000 58%,#0000 92%)}
+.tinh--thu .tinh__chao :is(h1,p){position:relative;width:fit-content}.tinh--thu .tinh__chao :is(h1,p):before{content:"";position:absolute;z-index:-1;inset:-8px -14px;border-radius:20px;background:color-mix(in srgb,var(--m-nen) 80%,#0000);filter:blur(9px)}
+.tinh--thu .tinh__chao h1{max-width:15.5rem}.tinh--thu header>a[href="#tin"] svg{box-sizing:content-box;padding:8px;border-radius:50%;background:color-mix(in srgb,var(--m-nen) 78%,#0000)}
+@media(min-width:600px){.tinh--thu .tinh__chao h1{max-width:none}}
