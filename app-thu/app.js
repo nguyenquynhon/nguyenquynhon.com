@@ -1,4 +1,4 @@
-/* App "Sức khỏe Tỉnh thức" (Thầy Nhơn giao 01/01/2027). Ghi chép nằm ở localStorage 'app-tt'; có tài khoản thì đồng bộ qua /api/thuc-hanh/app/dong-bo (worker/app-tu-than.js).
+/* App "Sức khỏe Tỉnh thức Việt" (Thầy Nhơn giao 01/01/2027). Ghi chép nằm ở localStorage 'app-tt'; có tài khoản thì đồng bộ qua /api/thuc-hanh/app/dong-bo (worker/app-tu-than.js).
    Mỗi màn một địa chỉ # để nút Quay lại của điện thoại chạy đúng. */
 (() => {
   const D = __DU_LIEU__;
@@ -67,7 +67,7 @@
   // Thương hiệu Thầy Nhơn luôn đứng trên, Không gian nằm dưới (Thầy chốt 02/01/2027). Chạm vào thì về trang chủ.
   // Cổng chào V2.0 (Thầy giao 02/01/2027, 16:27): trên là cảnh và lời chào, dưới là tên gọi. Không hỏi ngày sinh, địa chỉ, điện thoại, email.
   const chao = () => { const g = kho.goi || {}, x0 = xhCua(g), rieng = !XH.includes(x0); return `<form class="cong" id="fgoi" novalidate><div class="cong__canh"><img class="cong__nen" src="/assets/img/app/tru/hoi-tho-2.webp" alt="">
-    <p class="cong__moi"><img src="/assets/an-tam-tai-nho-192.png" alt="Ấn triện Nguyễn Quý Nhơn" width="46" height="46">Chào mừng đến với</p><h1><span>Không gian</span> <img src="/assets/img/app/ten-tinh-thuc.svg" alt="Sức khỏe Tỉnh thức" width="260" height="157"></h1><p class="cong__loi">Một nơi để trở về, lắng nghe <br>và chăm sóc chính mình.</p></div>
+    <p class="cong__moi"><img src="/assets/an-tam-tai-nho-192.png" alt="Ấn triện Nguyễn Quý Nhơn" width="46" height="46">Chào mừng đến với</p><h1><span>Không gian</span> <img src="/assets/img/app/ten-tinh-thuc.svg" alt="Sức khỏe Tỉnh thức Việt" width="396" height="180"></h1><p class="cong__loi">Một nơi để trở về, lắng nghe <br>và chăm sóc chính mình.</p></div>
     <div class="cong__hoi"><div class="cong__thay"><figure><img src="/assets/img/trang-chu/chan-dung-an-trien-480.webp" alt="Chân dung Thầy Nhơn" width="480" height="480"><figcaption>Nguyễn Quý Nhơn</figcaption></figure><p><b>Thầy Nhơn</b><span>Yoga Trị liệu <br>&amp; Y học cổ truyền</span><small>Người sáng lập và <br>đồng hành chuyên môn</small></p></div>
     <h2 id="cong-h">Nên xưng hô với Anh/Chị thế nào?</h2><div class="cong__ten" role="group" aria-labelledby="cong-h"><label><span class="an-chu">Xưng hô</span><select name="xh">${XH.map((x) => `<option${x0 === x ? ' selected' : ''}>${x}</option>`).join('')}<option value="*"${rieng ? ' selected' : ''}>Khác</option></select></label><label><span class="an-chu">Tên hoặc pháp danh</span><input name="goi" maxlength="40" autocomplete="nickname" placeholder="Tên hoặc pháp danh" value="${esc(g.t)}"></label></div><input name="xhr" maxlength="20" aria-label="Xưng hô khác" placeholder="Ví dụ: Ông, Bà, Sư cô"${rieng ? '' : ' hidden'} value="${rieng ? esc(g.x) : ''}">
     <button class="nut">Bắt đầu hành trình</button><a class="cong__tudo" href="#hom-nay" data-boqua>Khám phá tự do, không cần đăng ký</a>
@@ -455,7 +455,7 @@
     const ten = anhTen ? bd.v.ten : 'Ba vùng nên lưu tâm của tôi'; viet(ten, 540, vua(ten, 46, to, W - 160), '#FFF0C4', 9999);
     let y = 568; ba.forEach((v, i) => { o(70, y, W - 140, 152, '#FBF4DF', '#E3B65B'); if (hinh[i]) x.drawImage(hinh[i], 100, y + 24, 104, 104); viet(v.ten, y + 56, thuong(30, 600), '#5D5642', 740, 236, 'left'); viet(v.vung, y + 112, vua(v.vung, 44, to, 750), '#14493A', 9999, 236, 'left'); y += 170; });
     const viec = `${tangCua(vungTruoc(bd)).viec}.`; x.font = thuong(34, 600); const hai = x.measureText(viec).width > W - 220; y += hai ? 4 : 24; o(70, y, W - 140, hai ? 190 : 146, '#F3D386'); viet('Một việc nên làm hôm nay', y + 58, to(36), '#5A3510'); viet(viec, y + 110, thuong(34, 600), '#2B2A20', W - 220);
-    viet('Lời nhắc để tự quan sát, không thay thế khám và điều trị y khoa.', 1326, thuong(27), '#F4E9CC'); viet('App Sức khỏe Tỉnh thức · nguyenquynhon.com/app', 1376, thuong(30, 700), '#F3D386');
+    viet('Lời nhắc để tự quan sát, không thay thế khám và điều trị y khoa.', 1326, thuong(27), '#F4E9CC'); viet('App Sức khỏe Tỉnh thức Việt · nguyenquynhon.com/app', 1376, thuong(30, 700), '#F3D386');
     const b = await new Promise((ok) => { c.toBlob(ok, 'image/png'); }); if (lan !== anhLan || !hop.isConnected) return; if (!b) { $('[role=status]', hop).textContent = 'Chưa vẽ được ảnh. Xin thử lại.'; return; }
     const i = $('img', hop); if (i.src) URL.revokeObjectURL(i.src); anhTep = new File([b], 'ban-do-suc-khoe.png', { type: 'image/png' }); i.src = URL.createObjectURL(anhTep); i.hidden = false; $('[role=status]', hop).textContent = ''; const l = $('[data-anhluu]', hop); l.href = i.src; l.hidden = false; $('[data-anhgui]', hop).hidden = !(navigator.canShare && navigator.canShare({ files: [anhTep] }));
   };
@@ -622,7 +622,7 @@
     if (hocB.cho) return dau('Tài liệu chuyên sâu', 'hoc') + CHO_TAI;
     if (hocB.loi) return dau('Tài liệu chuyên sâu', 'hoc') + `<div class="ruot">${hocLoi(hocB.loi)}</div>`;
     const t = dau(esc(hocB.ten), 'hoc') + `<div class="ruot"><p class="nhan">${esc(hocB.ten_nhom)} · ${esc(hocB.phan)}</p>`;
-    if (!hocB.cau) return t + `<article class="the baihoc"><div class="baihoc__dau"><img src="/assets/img/app/logo-sktt-hinh.webp" alt="" width="360" height="347"><b>Sức khỏe Tỉnh thức</b></div>${vietBai(hocB.noi_dung)}</article><button class="nut" data-hocxong>Tôi đã học xong bài này</button></div>`;
+    if (!hocB.cau) return t + `<article class="the baihoc"><div class="baihoc__dau"><img src="/assets/img/app/logo-sktt-hinh.webp" alt="" width="360" height="347"><b>Sức khỏe Tỉnh thức Việt</b></div>${vietBai(hocB.noi_dung)}</article><button class="nut" data-hocxong>Tôi đã học xong bài này</button></div>`;
     return t + (hocKQ ? `<section class="the giua"><h2>Đúng ${hocKQ.dung}/${hocKQ.tong} câu</h2><p>${hocKQ.dat ? 'Bạn đã đạt. Bài tiếp theo đã mở.' : `Cần đúng từ ${hocKQ.can}% số câu để mở bài tiếp theo. Bạn xem lại bài học rồi làm lại nhé.`}</p><a class="nut${hocKQ.dat ? '' : ' vien'}" href="#hoc">${hocKQ.dat ? 'Học tiếp' : 'Xem lại bài học'}</a></section>` : `<p class="nho">Cần đúng từ ${hocB.can}% số câu để mở bài tiếp theo.</p>`) + hocB.cau.map((c, i) => { const k = hocKQ && hocKQ.cau[i]; return `<fieldset class="the tn"><legend>Câu ${i + 1}. ${esc(c.h)}</legend>${c.ds.map((x, j) => `<button data-tn="${i}|${j}" aria-pressed="${hocTL[i] === j}"${k ? ` disabled class="${hocKQ.dat ? (j === k.d ? 'dung' : hocTL[i] === j ? 'sai' : '') : hocTL[i] === j ? (k.sai ? 'sai' : 'dung') : ''}"` : ''}>${esc(x)}${!k ? '' : hocKQ.dat ? (j === k.d ? ' <small>Đáp án đúng</small>' : '') : hocTL[i] === j ? ` <small>${k.sai ? 'Chưa đúng' : 'Đúng'}</small>` : ''}</button>`).join('')}${k && k.vi ? `<p class="nho">${esc(k.vi)}</p>` : ''}</fieldset>`; }).join('') + `<button class="nut" ${hocKQ ? 'data-tnlai>Làm lại' : `data-tnxong${hocB.cau.some((_, i) => hocTL[i] == null) ? ' disabled' : ''}>Xem kết quả`}</button></div>`;
   };
   // Bài viết bằng chữ thường: "# " tiêu đề, "- " gạch đầu dòng, "! " lời dặn an toàn, dòng là địa chỉ web thì thành nút mở
@@ -733,7 +733,7 @@
       try { await goi('dang-xuat'); } catch (e) { if (e.ma !== 401) { thongBao('Cần có mạng để đăng xuất.'); ve(); return true; } }
       kho.ngay = {}; kho.ban = {}; for (const k of ['tk', 'hs', 'hsBan', 'anh', 'moc', 'bd', 'ad', 'vai', 'xinVai']) delete kho[k]; hocDL = hocB = null; delete tamBD.bd; cauHoi.y = ''; luu(); thongBao('Đã đăng xuất, máy này không còn giữ nhật ký.'); history.replaceState(null, '', '#chao'); ve();
     }
-    else if ('xuat' in d) { const t = chuSo(); if (navigator.share) navigator.share({ title: 'Nhật ký Sức khỏe Tỉnh thức', text: t }).catch(() => {}); else thongBao(await chep(t) ? 'Đã chép. Dán vào Zalo hoặc Ghi chú.' : 'Chưa chép được, xin thử lại.'); }
+    else if ('xuat' in d) { const t = chuSo(); if (navigator.share) navigator.share({ title: 'Nhật ký Sức khỏe Tỉnh thức Việt', text: t }).catch(() => {}); else thongBao(await chep(t) ? 'Đã chép. Dán vào Zalo hoặc Ghi chú.' : 'Chưa chép được, xin thử lại.'); }
     else if ('xoa' in d || 'xoatk' in d) {
       if (Date.now() - chac > 5000) { chac = Date.now(); o.textContent = 'xoa' in d ? 'Chạm lần nữa để xóa hết nhật ký và kết quả giải mã' : 'Chạm lần nữa để xóa tài khoản và mọi dữ liệu'; return true; } chac = 0;
       try { if (kho.tk) await goi('xoatk' in d ? 'xoa-tai-khoan' : 'app/xoa', { xac_nhan: 'XOA' }); } catch (e) { thongBao(e.ma === 401 ? 'Xin đăng nhập lại rồi xóa.' : 'Chưa xóa được. Xin thử lại khi có mạng.'); ve(); return true; }
@@ -755,7 +755,7 @@
       } catch (x) { ve(); thongBao(x instanceof TypeError ? 'Cần có mạng để gửi. Câu hỏi vẫn còn đây.' : x.ma === 401 ? 'Xin đăng nhập lại rồi gửi.' : x.message); }
     }
     else if ('guihoi' in d) { if (!cauHoi.y.trim()) { thongBao('Xin ghi câu hỏi trước.'); return true; } const t = `HỎI THẦY NHƠN${tenGoi() ? `\nTên: ${tenGoi()}` : ''}${cauHoi.c ? `\nVề: ${cauHoi.c}` : ''}\n\n${cauHoi.y.trim()}${cauHoi.dh || (kho.hs && kho.hs.dh) ? `\n\n${tomTat()}` : ''}`, w = open('', '_blank'), r = await chep(t); if (w) w.location = D.link.zalo; else location.href = D.link.zalo; if (!r) thongBao('Chưa chép được, bạn nhắn thẳng cho Thầy Nhơn nhé.'); }
-    else if ('guihinh' in d) { if (!hinh) { thongBao('Hình đang vẽ, xin chờ một chút.'); return true; } const s = { files: [hinh], title: 'Sức khỏe Tỉnh thức', text: `${D.web}/app/` }; if (navigator.canShare && navigator.canShare(s)) navigator.share(s).catch(() => {}); else { taiHinh(); thongBao('Đã lưu hình. Mở Zalo hoặc Facebook để gửi.'); } }
+    else if ('guihinh' in d) { if (!hinh) { thongBao('Hình đang vẽ, xin chờ một chút.'); return true; } const s = { files: [hinh], title: 'Sức khỏe Tỉnh thức Việt', text: `${D.web}/app/` }; if (navigator.canShare && navigator.canShare(s)) navigator.share(s).catch(() => {}); else { taiHinh(); thongBao('Đã lưu hình. Mở Zalo hoặc Facebook để gửi.'); } }
     else if ('taihinh' in d) { if (hinh) { taiHinh(); thongBao('Đã lưu hình.'); } }
     else if ('chepapp' in d) thongBao(await chep(`${D.web}/app/`) ? 'Đã chép link app.' : 'nguyenquynhon.com/app');
     else return false;

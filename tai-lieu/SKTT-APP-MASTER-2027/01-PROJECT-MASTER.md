@@ -1,4 +1,4 @@
-# 01 · PROJECT MASTER · Không gian Sức khỏe Tỉnh thức
+# 01 · PROJECT MASTER · Không gian Sức khỏe Tỉnh thức Việt
 
 Mã: **SKTT-APP-MASTER-2027 v1.0** · lập 02/01/2027 · trạng thái: **KIẾN TRÚC ĐÃ DUYỆT 02/01/2027, đang làm bản xem thử chặng 2; chưa duyệt đưa lên web**. Đây là quy chuẩn gốc; chín tệp còn lại diễn giải chi tiết.
 
@@ -20,7 +20,7 @@ Mã: **SKTT-APP-MASTER-2027 v1.0** · lập 02/01/2027 · trạng thái: **KIẾ
 | | |
 |---|---|
 | Thương hiệu nền tảng | Sức khỏe Tỉnh thức Việt |
-| Tên ứng dụng trong đề án | Không gian Sức khỏe Tỉnh thức (Thầy chốt chiều 02/01/2027, thay "Đồng Hành Sức Khỏe"); tên ngắn "Sức khỏe Tỉnh thức" |
+| Tên ứng dụng trong đề án | Không gian Sức khỏe Tỉnh thức Việt (Thầy chốt chiều 02/01/2027, thay "Đồng Hành Sức Khỏe"); tên ngắn "Tỉnh thức Việt" |
 | Người sáng lập, đồng hành chuyên môn | Y sĩ Nguyễn Quý Nhơn, trong giao diện gọi "Thầy Nhơn" |
 | Thương hiệu chuyên môn, tên web | Thầy Nhơn – Yoga & Y học cổ truyền |
 | Triết lý | Hiểu mình · Biết chăm sóc · Sống tỉnh thức |
@@ -77,7 +77,7 @@ Mã: **SKTT-APP-MASTER-2027 v1.0** · lập 02/01/2027 · trạng thái: **KIẾ
 | Năm mục dưới màn hình | Có: Hôm nay · Lịch · Tự thân · Ngồi yên · Cá nhân | Đổi thành Hôm nay · Khám phá · Thực hành · Nhật ký · Của tôi |
 | Dùng không cần đăng nhập | **Chưa.** App đang bắt đăng ký họ tên, điện thoại, địa chỉ, ngày sinh | Mở (Q2) |
 | Lời chào theo giờ, theo tên | Có chào theo giờ và tên | Thêm xưng hô, hồ sơ thân mật trên máy |
-| Câu tỉnh thức mỗi ngày | Có khung, ngày âm dương; bộ 365 câu Thầy gửi 02/01/2027, dùng 363, 11 trích dẫn có nguồn | Chờ Thầy quyết 2 câu để ngoài |
+| Câu tỉnh thức mỗi ngày | Có khung, ngày âm dương; bộ 365 câu Thầy gửi 02/01/2027, dùng 350, 11 trích dẫn có nguồn | Đã lọc câu gây nặng lòng |
 | Bài đề xuất | Có, theo buổi và trụ cột chưa tập | Dùng lại |
 | Năm trụ cột | Có ở web và app | Dùng lại |
 | Đồng hồ thiền | Có 1, 3, 5, 10, 15, 20 phút, chuông đầu cuối | Thêm 30, 45, 60, tùy chỉnh, tạm dừng, chuông định kỳ |
@@ -144,7 +144,7 @@ Nguồn: [Email Service](https://developers.cloudflare.com/email-service/platfor
 
 | | Câu | Đề nghị |
 |---|---|---|
-| Q1 | Tên: "Đồng Hành Sức Khỏe" hay "Không gian Sức khỏe Tỉnh thức"? | ĐÃ CHỐT 02/01/2027: Không gian Sức khỏe Tỉnh thức, tên ngắn "Sức khỏe Tỉnh thức" |
+| Q1 | Tên: "Đồng Hành Sức Khỏe" hay "Không gian Sức khỏe Tỉnh thức"? | ĐÃ CHỐT 02/01/2027: Không gian Sức khỏe Tỉnh thức Việt, tên ngắn "Tỉnh thức Việt" |
 | Q2 | Mở app cho dùng tự do, thay việc bắt đăng ký từ sáng 02/01? | ĐÃ CHỐT 02/01/2027: mở tự do. Nhóm học chuyên sâu vẫn cần tài khoản và Thầy duyệt |
 | Q3 | Trang chủ web và màn hình chính app là một hay hai? | ĐÃ CHỐT 02/01/2027 16:01: một cửa. Lần đầu gõ tên miền thấy cổng chào, các lần sau vào thẳng Hôm nay; trang chủ cũ thành trang giới thiệu Thầy Nhơn (xem 02, mục 1) |
 | Q4 | Phông: hai họ hay mỗi chủ đề một phông? | ĐÃ CHỐT 02/01/2027: app dùng hai họ; trang đọc trên web giữ phông hoài cổ |

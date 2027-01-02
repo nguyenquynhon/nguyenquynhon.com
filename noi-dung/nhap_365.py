@@ -6,8 +6,12 @@ Chạy: python3 noi-dung/nhap_365.py rồi python3 build.py"""
 import json, pathlib, re
 G = pathlib.Path(__file__).resolve().parent
 M = json.loads(pathlib.Path('/mnt/project-files/SKTT-365/SKTT-365_Master_v1.0.json').read_text(encoding='utf-8'))
-CHO = {'DN001': 'câu "không đáng sống" có thể làm người đang buồn nặng lòng, chờ Thầy Nhơn quyết',
-       'DN035': 'nguồn mâu thuẫn: bản thư đối chiếu không có câu này, không gán cho Einstein'}
+# Thầy Nhơn dặn 02/01/2027 (17:56): câu nào gây nặng lòng, khó chịu thì bỏ ra. Thầy muốn lấy lại câu nào thì xóa dòng ấy rồi chạy lại.
+CHO = {
+    'DN001': 'nặng lời với người đang buồn', 'DN018': 'dễ làm người lớn tuổi thấy tiếc nuối', 'DN011': 'nghe như lời trách', 'DN014': 'dễ làm người đang đau thấy không được hiểu',
+    'DN023': 'nhắc đời ngắn ngủi, giọng nặng', 'DN046': 'nhắc đời hữu hạn, người đang bệnh dễ chạnh lòng', 'DN047': 'nhắc đời hữu hạn, người đang bệnh dễ chạnh lòng', 'DN049': 'gây lo lắng',
+    'DH041': 'nghe như lời trách', 'DS008': 'người đang bệnh dễ thấy bị trách', 'DS023': 'nghe như lời trách', 'AU041': 'nghe như lời trách', 'TH038': 'nghe như lời trách', 'TH044': 'chạm vào vết thương cũ',
+    'DN035': 'nguồn mâu thuẫn: bản thư đối chiếu không có câu này, không gán cho Einstein'}
 TRU = dict(HT='hoi-tho', VD='van-dong', AU='an-uong', DS='duong-sinh', TH='tam-hon', DH='tam-hon', DN='tam-hon')
 RIENG = dict(DH012='hoi-tho', DH043='van-dong', DH044='van-dong', DH046='van-dong', DH050='van-dong', DH053='an-uong', DN027='an-uong', DH054='duong-sinh', DH055='duong-sinh', DN022='duong-sinh', DN023='duong-sinh')
 BUOI = {  # buổi hợp theo nội dung; câu chỉ đích danh buổi nào thì chỉ hiện buổi ấy

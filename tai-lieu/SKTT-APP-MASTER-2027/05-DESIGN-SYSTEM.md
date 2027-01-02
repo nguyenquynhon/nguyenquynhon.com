@@ -63,7 +63,7 @@ Một điểm khác đề án: hàng "Cảm nhận nhanh" (F) đưa lên trướ
 
 ```
 ┌──────────────────────────────┐
-│ ◍ Sức khỏe Tỉnh thức    🔔 ◯ │
+│ ◍ Sức khỏe Tỉnh thức Việt 🔔 ◯ │
 │ Thứ bảy 2/1 · 25 tháng 11 âm │
 │ Ngày mới an lành, chị An!    │
 │ ┌──────────────────────────┐ │

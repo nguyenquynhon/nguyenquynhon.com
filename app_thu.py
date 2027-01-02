@@ -5,7 +5,7 @@ import hashlib, json, pathlib, re
 import runpy
 
 GOC = pathlib.Path(__file__).parent
-TEN, TEN_NGAN = 'Không gian Sức khỏe Tỉnh thức', 'Sức khỏe Tỉnh thức'
+TEN, TEN_NGAN = 'Không gian Sức khỏe Tỉnh thức Việt', 'Tỉnh thức Việt'
 GIO_NHAC = {'sang': ('05:00', '05:30', '06:00', '06:30', '07:00'), 'toi': ('20:00', '20:30', '21:00', '21:30', '22:00')}
 
 
