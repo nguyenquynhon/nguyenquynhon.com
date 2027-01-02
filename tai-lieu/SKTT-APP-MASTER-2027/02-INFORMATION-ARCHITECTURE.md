@@ -14,7 +14,7 @@ flowchart TD
   H -->|Khám phá| T
 ```
 
-- **Cổng chào (V2.0, 16:27):** ấn triện nhỏ, tên Không gian lớn nhất, chân dung Thầy Nhơn thu nhỏ, hỏi xưng hô và tên. Không hỏi ngày sinh, địa chỉ, điện thoại, email. Ba lối: "Bắt đầu hành trình", "Khám phá tự do, không cần đăng ký", "Kết nối thành viên".
+- **Cổng chào (bản chỉnh 17:23):** ấn triện góc trên, tên Không gian lớn nhất, chân dung tròn bên phải kèm lời giới thiệu, hỏi xưng hô (mặc định Anh/Chị) và tên. Không hỏi ngày sinh, địa chỉ, điện thoại, email. Ba lối: "Bắt đầu hành trình", "Khám phá tự do, không cần đăng ký", "Kết nối thành viên".
 - **Nhớ khách** trên chính máy đó. Xóa dữ liệu trình duyệt hoặc mở ẩn danh thì thấy lại cổng chào.
 - **Trang chủ hiện nay** giữ trọn nội dung và hình thức, chuyển thành trang giới thiệu có địa chỉ riêng.
 - **Google.** `/` có chữ sẵn: giới thiệu, dịch vụ, liên hệ, dữ liệu địa phương. Thứ hạng vẫn có thể thay đổi, nên đo trước và sau.

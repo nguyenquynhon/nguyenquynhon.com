@@ -134,7 +134,7 @@ def xuat(b):
     (ra / 'sw.js').write_text((GOC / 'app-thu/sw.js').read_text(encoding='utf-8').replace('__V__', dau).replace('__TEP__', json.dumps(['/app/', f'/app/app.js?v={dau}', f'/app/app.css?v={dau}', '/app/manifest.webmanifest'] + anh)), encoding='utf-8')
     (ra / 'manifest.webmanifest').write_text(json.dumps({
         'id': '/app/', 'name': TEN, 'short_name': TEN_NGAN, 'description': 'Mỗi ngày thực hành, ghi nhật ký và tự chăm sức khỏe của mình, cùng Thầy Nhơn.', 'lang': 'vi', 'start_url': '/app/', 'scope': '/', 'display': 'standalone', 'orientation': 'portrait',
-        'background_color': '#F7F3EB', 'theme_color': '#F7F3EB', 'categories': ['health', 'lifestyle'],
+        'background_color': '#F6F3EC', 'theme_color': '#F6F3EC', 'categories': ['health', 'lifestyle'],
         'icons': [{'src': '/assets/img/app/icon-an-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/assets/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
                   {'src': '/assets/img/app/icon-an-512-tron.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, ensure_ascii=False), encoding='utf-8')
     print('đã tạo app/ ·', dau)

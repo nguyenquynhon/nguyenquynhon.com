@@ -95,6 +95,6 @@ Từ 768: hai cột, thanh dưới vẫn giữ. Từ 1024: thanh chuyển sang c
 
 Đích WCAG 2.2 AA: đủ bàn phím, viền focus 2px, không chỉ dùng màu để báo nghĩa, phóng chữ 200% không vỡ, tôn trọng `prefers-reduced-motion` (vòng thở đổi thành chữ và số), biểu đồ có bảng chữ thay thế.
 
-## Bộ thông số V2.0 (Thầy Nhơn giao 02/01/2027, 16:27)
+## Bộ thông số V2.0 (Thầy Nhơn giao 02/01/2027, 16:27; bốn màu đầu chỉnh lại 17:23)
 
-Nền #F7F3EB · Mặt #FFFCF6 · Chính #263E32 · Phụ #68866A · Xanh nhạt #E2E9DF · Be #E9DFCF · Vàng #D6B784 (nét mảnh, không viết chữ) · Đỏ #963D32 · Chữ #303530. Lora cho tiêu đề, Be Vietnam Pro cho phần còn lại. Tiêu đề chính 30–34px, lời chào 26px, tiêu đề khu 18–20px, nội dung 15–16px, nút chính từ 52px, chạm từ 44px, lề 16–20px, giữa khu 24px, bo 16–24px. Chữ chú thích và thanh dưới 14px. Nút Thực hành 48px, nhô 12px.
+Nền #F6F3EC · Mặt #FCFBF8 · Chính #233D32 · Phụ #68866A · Xanh nhạt #E2E9DF · Be #E9DFCF · Vàng #C8A96E (nét mảnh, không viết chữ) · Đỏ #963D32 · Chữ #303530. Lora cho tiêu đề, Be Vietnam Pro cho phần còn lại. Tiêu đề chính 30–34px, lời chào 26px, tiêu đề khu 18–20px, nội dung 15–16px, nút chính từ 52px, chạm từ 44px, lề 16–20px, giữa khu 24px, bo 16–24px. Chữ chú thích và thanh dưới 14px. Nút Thực hành 48px, nhô 12px.
