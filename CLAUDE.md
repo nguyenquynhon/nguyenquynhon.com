@@ -91,4 +91,5 @@ Chuyển web và app hiện có thành ứng dụng năm khu: Hôm nay · Khám 
 - Không chấm điểm sức khỏe, không chuỗi ngày, không xếp hạng, không kết luận nguyên nhân bệnh.
 - Không audio, bài viết, số liệu, chứng chỉ giả. Chưa có hoặc chưa duyệt thì không hiện.
 - Giữ nguyên 438 địa chỉ (03a-BANG-URL.csv); buộc đổi thì 301. Chưa thu tiền, chưa khóa nội dung.
-- Các câu Q1–Q5 (tên app, dùng tự do, trang chủ, phông, duyệt kiến trúc) chưa có lời Thầy thì làm theo các mục 1–4 ở trên.
+- Thầy chốt chiều 02/01/2027: tên app "Không gian Sức khỏe Tỉnh thức" (ngắn: "Sức khỏe Tỉnh thức"), thay "Đồng Hành Sức Khỏe"; mở app dùng tự do, chỉ nhóm học chuyên sâu cần tài khoản. Cả hai đổi trên web cùng bản xem thử được duyệt.
+- Các câu Q3–Q5 (trang chủ, phông, duyệt kiến trúc) chưa có lời Thầy thì làm theo các mục 1–4 ở trên.

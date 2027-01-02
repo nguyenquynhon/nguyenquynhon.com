@@ -20,7 +20,7 @@ Mã: **SKTT-APP-MASTER-2027 v1.0** · lập 02/01/2027 · trạng thái: **CHỜ
 | | |
 |---|---|
 | Thương hiệu nền tảng | Sức khỏe Tỉnh thức Việt |
-| Tên ứng dụng trong đề án | Không gian Sức khỏe Tỉnh thức (câu Q1: trưa 02/01/2027 đã chốt "Đồng Hành Sức Khỏe") |
+| Tên ứng dụng trong đề án | Không gian Sức khỏe Tỉnh thức (Thầy chốt chiều 02/01/2027, thay "Đồng Hành Sức Khỏe"); tên ngắn "Sức khỏe Tỉnh thức" |
 | Người sáng lập, đồng hành chuyên môn | Y sĩ Nguyễn Quý Nhơn, trong giao diện gọi "Thầy Nhơn" |
 | Thương hiệu chuyên môn, tên web | Thầy Nhơn – Yoga & Y học cổ truyền |
 | Triết lý | Hiểu mình · Biết chăm sóc · Sống tỉnh thức |
@@ -144,8 +144,8 @@ Nguồn: [Email Service](https://developers.cloudflare.com/email-service/platfor
 
 | | Câu | Đề nghị |
 |---|---|---|
-| Q1 | Tên: "Đồng Hành Sức Khỏe" hay "Không gian Sức khỏe Tỉnh thức"? | Không gian Sức khỏe Tỉnh thức, tên ngắn dưới biểu tượng "Sức khỏe Tỉnh thức" |
-| Q2 | Mở app cho dùng tự do, thay việc bắt đăng ký từ sáng 02/01? | Mở. Nhóm học chuyên sâu vẫn cần tài khoản và Thầy duyệt |
+| Q1 | Tên: "Đồng Hành Sức Khỏe" hay "Không gian Sức khỏe Tỉnh thức"? | ĐÃ CHỐT 02/01/2027: Không gian Sức khỏe Tỉnh thức, tên ngắn "Sức khỏe Tỉnh thức" |
+| Q2 | Mở app cho dùng tự do, thay việc bắt đăng ký từ sáng 02/01? | ĐÃ CHỐT 02/01/2027: mở tự do. Nhóm học chuyên sâu vẫn cần tài khoản và Thầy duyệt |
 | Q3 | Trang chủ web và màn hình chính app là một hay hai? | Hai nơi: `/` giới thiệu, `/app/` để dùng hằng ngày |
 | Q4 | Phông: hai họ hay mỗi chủ đề một phông? | App dùng hai họ; trang đọc trên web giữ phông hoài cổ |
 | Q5 | Duyệt kiến trúc, cho làm bản xem thử chặng 2? | Duyệt |
