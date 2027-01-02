@@ -1,6 +1,7 @@
 """Bộ 7 khung Thầy Nhơn gửi 02/01/2027 → các khuôn dùng để dựng ảnh. Chạy: python3 anh-goc/khung-anh/chuan_bi_khung.py <thư mục 7 hình gốc>
 Mỗi khung ra ba bản, KHÔNG kéo méo hình Thầy: <mã>-goc (như Thầy gửi, TikTok) · <mã>-doc (4:5, Facebook: nối thêm giấy trơn dưới đầu khung)
 · <mã>-ngang (3:2, Google và ảnh đầu bài web: bớt giấy ở giữa, đầu khung thu nhỏ bên phải, bỏ số điện thoại vì Google không nhận).
+· <mã>-the (1200×630, ảnh chia sẻ link: từ bản ngang, kéo cả phần dưới lên 170px).
 Mỗi bản có thêm tệp -tren: cành lá, hoa, viền, dải màu tách nền, để đặt chồng lên ảnh. Cần numpy, scipy, pillow."""
 import sys, glob, os
 import numpy as np
@@ -67,4 +68,9 @@ for ma, (tep, (g1, g2), dau, lh, chia) in K.items():
     xoa(ly1, ly2, w1 - 5, d2 + 6); xoa(yg - 8, yg + 9, lx1, w1); xoa(yg - 8, yg + 9, d2, lx2)
     x = (W - web.shape[1]) // 2; n[ly1:ly2, x:x + web.shape[1]] = web
     luu(np.clip(n, 0, 255).astype('uint8'), ma + '-ngang')
+    # bản thẻ chia sẻ link: phần dưới (sóng, hoa, viền) trượt lên, chồng lên nền giấy nên cành lá không bị cắt
+    n = np.clip(n, 0, 255).astype('uint8'); al = tach(n)[..., 3] / 255.; Ht = round(W * 630 / 1200); s = Hn - Ht
+    y = np.arange(Ht); w = np.clip((y - 185) / 90, 0, 1)[:, None] * np.ones((1, W)); tr = al[:Ht].copy(); tr[300:] = 0; du = al[s:].copy(); du *= np.clip((y - 125) / 55, 0, 1)[:, None]
+    w = np.maximum(w * (1 - tr), du)[..., None]
+    luu(np.clip(n[:Ht] * (1 - w) + n[s:] * w, 0, 255).astype('uint8'), ma + '-the')
     print(ma, W, H, '→', noi.shape[:2][::-1], (W, Hn))
