@@ -17,3 +17,4 @@
 .cacbai i{background:var(--xn);color:var(--on)}.cacbai li i{white-space:nowrap}
 u.c-sang{background:var(--vc)}u.c-toi{background:#625B9A}.nay u.c-sang{background:#E3C48F}.nay u.c-ngay{background:#DFE5D8}.nay u.c-toi{background:#B9BEEA}
 .sao5 label.co{color:var(--vc)}.sao5 label.co svg{fill:var(--vc)}.sao5 label:focus-within{outline-color:var(--focus)}
+:is(.cot14,.chuthich--s) u.m1{box-shadow:inset 0 0 0 1.5px var(--vc)}
