@@ -51,7 +51,7 @@ Chế độ tối (màn thiền, tập, và tùy chọn chung): nền `#16231D`,
 | B | Ngày dương, âm · lời chào | 76 | |
 | C | Thông điệp: ảnh thiên nhiên, một câu | 168 | Nút nghe chỉ khi có audio |
 | D | **Một ngày tỉnh thức**: bài, phút, Bắt đầu | 112 | Nút đậm duy nhất |
-| F' | Cảm nhận nhanh: một hàng năm mức | 84 | |
+| F' | Cảm nhận nhanh: một hàng ba mức (khỏe, vừa, mệt) | 110 | Ba mức để dữ liệu cũ vẫn đọc được |
 | — | *Hết màn đầu ở 390×844* | | |
 | E | Năm trụ cột: một hàng ngang | 120 | |
 | F | Mở rộng nhật ký | — | |
