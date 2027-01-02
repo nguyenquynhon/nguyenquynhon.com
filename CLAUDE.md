@@ -80,3 +80,15 @@ Khi Thầy đổi ý: sửa hoặc xóa dòng cũ ngay, đừng chỉ thêm dòn
 - QUY CHUẨN "TN – TĨNH MỘC 2027" (định hướng Thầy Nhơn giao 02/01/2027, 70% Tĩnh An, 30% Tĩnh Mặc): biến --tn-* cuối style.css. Giấy #F7F4EF 65%, cát #DED5C8 20%, tùng #38463F (chữ, nút) 10%, gỗ #AD9279 (chỉ trang trí, không đủ tương phản để viết chữ; chữ nâu dùng --tn-go-dam #6B523D) 4%, son #943C32 1%. Lora (--tn-lora) cho tên và tiêu đề, Be Vietnam Pro cho phần còn lại. Khoảng cách 4, 8, 16, 24, 32; bo góc 12–16px; chạm từ 44px; viền mảnh. Không hoa văn, khung vàng, bóng chữ, chữ in hoa dài, nét quá đậm. Hiện mới áp cho trang chủ và khung tin nổi; làm lại trang nào thì chuyển trang đó sang các biến này, phông tiêu đề theo chủ đề ở trang trong vẫn giữ.
 - TRANG CHỦ (Thầy Nhơn 02/01/2027): một người thầy, hai trụ cột, sáu cánh cửa, một hành trình đồng hành. home và TM_CUA trong build.py, CSS .tm, .trang-nha cuối style.css. Một màn hình, không cuộn, từ 360×640, máy tính từ 1000×620. Điện thoại thấp dưới 780px: ảnh Thầy bên trái, tên và hai trụ cột bên phải; cao hơn thì ảnh ở giữa. SÁU CỬA CHỈ CÓ CHỮ, không hình, không biểu tượng: mỗi tên một phông đúng nội dung, cùng phông với trang mở ra, hai màu tùng và nâu gỗ xen kẽ. Ảnh Thầy: anh-goc/trang-chu/chan_dung_tinh_moc.py (bản Thầy gửi, giữ nguyên khuôn, không chỉnh mặt). Nút chính "Đồng hành sức khỏe · Bắt đầu chăm sóc chính mình" → /app/. Ảnh chia sẻ: anh-goc/trang-chu/anh_chia_se.js → img/og-tinh-moc.jpg. Nhạc chỉ phát khi khách bấm. Sản phẩm, tìm kiếm, liên hệ nằm trong menu.
 - PHÔNG TIÊU ĐỀ CHUNG TRANG TRONG: EB Garamond (--serif, site/assets/font/tieu-de.css), nét từ 600, mềm mà không mỏng.
+
+## 5. Đề án SKTT-APP-MASTER-2027 · Không gian Sức khỏe Tỉnh thức (Thầy Nhơn giao 02/01/2027)
+
+Chuyển web và app hiện có thành ứng dụng năm khu: Hôm nay · Khám phá · Thực hành · Nhật ký · Của tôi. Đọc `tai-lieu/SKTT-APP-MASTER-2027/01-PROJECT-MASTER.md` trước khi làm phần nào thuộc đề án; trạng thái duyệt ghi ở đầu tệp ấy. Đây không phải web thứ hai.
+
+- KHÔNG gộp thay đổi lớn của đề án lên web khi Thầy chưa duyệt bản xem thử. Câu này chỉ áp cho đề án; việc thường vẫn làm xong là gộp.
+- Người dùng là trung tâm: nội dung miễn phí dùng ngay, không ép đăng ký, không quảng cáo, không lấy chân dung Thầy làm màn chính của app.
+- Nhật ký nằm trên máy người dùng, đồng bộ là tự chọn. Người quản trị nội dung không xem được nhật ký. Mỗi mục đích một ô đồng ý, không tích sẵn.
+- Không chấm điểm sức khỏe, không chuỗi ngày, không xếp hạng, không kết luận nguyên nhân bệnh.
+- Không audio, bài viết, số liệu, chứng chỉ giả. Chưa có hoặc chưa duyệt thì không hiện.
+- Giữ nguyên 438 địa chỉ (03a-BANG-URL.csv); buộc đổi thì 301. Chưa thu tiền, chưa khóa nội dung.
+- Các câu Q1–Q5 (tên app, dùng tự do, trang chủ, phông, duyệt kiến trúc) chưa có lời Thầy thì làm theo các mục 1–4 ở trên.
