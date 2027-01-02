@@ -52,7 +52,7 @@ def ld_nhan_dien():
     lien = [u for u in [LINK_FACEBOOK, LINK_TIKTOK, LINK_GOOGLE_MAPS, *LIEN_KET_KHAC] if u]
     nguoi = {'@type': 'Person', '@id': WEB + '/#nguoi', 'name': 'Nguyễn Quý Nhơn',
              'alternateName': ['Thầy Nhơn', 'Đức Nghiêm Trí', 'Thầy Nhơn Trị Liệu'],
-             'jobTitle': 'Y sĩ Y học cổ truyền', 'url': WEB + '/ve-toi/', 'image': WEB + '/assets/img/og-an-tam-tai.jpg',
+             'jobTitle': 'Y sĩ Y học cổ truyền', 'url': WEB + '/ve-toi/', 'image': WEB + '/assets/img/og-yoga-yhct.jpg',
              'description': 'Người thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.',
              'knowsAbout': ['Y học cổ truyền', 'Xoa bóp bấm huyệt', 'Yoga trị liệu', 'Dưỡng sinh', 'Hơi thở và thiền'],
              'telephone': '+84915472315', 'email': 'ducnghiemtri@gmail.com', 'address': DIA_CHI_SEO,
@@ -61,7 +61,7 @@ def ld_nhan_dien():
              'alternateName': ['Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt', 'Thầy Nhơn', 'Nguyễn Quý Nhơn'],
              'description': 'Chăm sóc sức khỏe theo Y học cổ truyền: xoa bóp, bấm huyệt, Yoga trị liệu, dưỡng sinh tại Quảng Ngãi. Giấy phép hành nghề ' + GPHN + '.',
              'url': WEB + '/', 'telephone': '+84915472315', 'email': 'ducnghiemtri@gmail.com', 'address': DIA_CHI_SEO,
-             'image': WEB + '/assets/img/og-an-tam-tai.jpg', 'logo': WEB + '/assets/icon-512.png',
+             'image': WEB + '/assets/img/og-yoga-yhct.jpg', 'logo': WEB + '/assets/icon-512.png',
              'openingHours': 'Mo-Su 08:00-19:00', 'priceRange': '150.000đ – 750.000đ',
              'areaServed': 'Quảng Ngãi', 'founder': {'@id': WEB + '/#nguoi'},
              'potentialAction': {'@type': 'ReserveAction', 'target': WEB + '/dat-lich/'}}
@@ -86,7 +86,7 @@ def mxh_bieu_tuong():
     return f'<dt>Kết nối</dt><dd class="mxh">{nut}</dd>' if nut else ''
 
 # Tên web hiện ở thẻ trình duyệt, Google, khi chia sẻ link, đầu trang (Thầy dặn 23/12/2026)
-TEN_WEB = 'Thầy Nhơn – Nhân Y Đạo'
+TEN_WEB = 'Thầy Nhơn – Yoga & YHCT'
 
 
 def gon_tieu_de(t, toi_da=65):
@@ -835,7 +835,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{tieu_de}">
 <meta property="og:description" content="{mo_ta}">
-<meta property="og:image" content="{WEB}/assets/img/{ANH_OG.get(ten, 'og-an-tam-tai.jpg')}">
+<meta property="og:image" content="{WEB}/assets/img/{ANH_OG.get(ten, 'og-yoga-yhct.jpg')}">
 {'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if ten != 'cong-dong/bai.html' and ANH_OG.get(ten, 'og/').startswith('og/') else ''}
 <meta name="twitter:card" content="summary_large_image">
 {schema_trang(ten, tieu_de, mo_ta, url)}{ld_nhan_dien() if ten in ('index.html', 'dat-lich.html', 'cham-soc.html') else ''}
@@ -10142,7 +10142,7 @@ home = f"""
 <picture class="vuon__nen"><source media="(min-width:1000px) and (min-height:560px) and (min-aspect-ratio:5/4)" type="image/webp" srcset="assets/img/trang-chu/vuon-mt-sang-1100.webp 1100w, assets/img/trang-chu/vuon-mt-sang-1536.webp 1536w" sizes="min(100vw, 150vh)"><img src="assets/img/trang-chu/vuon-dt-tren-sang-640.webp" srcset="assets/img/trang-chu/vuon-dt-tren-sang-640.webp 640w, assets/img/trang-chu/vuon-dt-tren-sang-1024.webp 1024w" sizes="100vw" alt="" width="1024" height="900" fetchpriority="high" decoding="async"></picture>
 <i class="vuon__la" aria-hidden="true"></i>
 <div class="vuon__san">
-  <h1 class="vuon__ten"><img src="assets/an-tam-tai-nho-192.png" alt="" width="64" height="64">Thầy Nhơn – Nhân Y Đạo</h1>
+  <h1 class="vuon__ten"><img src="assets/an-tam-tai-nho-192.png" alt="" width="64" height="64">{TEN_WEB}</h1>
   <div class="vuon__danh">
     <p class="vuon__cau">Hiểu mình <i>·</i> Biết chăm sóc <i>·</i> Sống tỉnh thức</p>
     <p class="vuon__nghe">{_VN_LA}Y sĩ Y học cổ truyền</p>
@@ -11568,7 +11568,7 @@ def _cn_doi(t, td, mt, than, goc):
 
 
 # Tên và biểu tượng khi khách lưu web ra màn hình điện thoại (25/12/2026)
-(SITE / 'manifest.webmanifest').write_text(json.dumps({'name': TEN_WEB, 'short_name': 'Thầy Nhơn', 'start_url': '/', 'display': 'browser', 'lang': 'vi', 'background_color': '#0F3225', 'theme_color': '#0F3D1F',
+(SITE / 'manifest.webmanifest').write_text(json.dumps({'name': TEN_WEB, 'short_name': TEN_WEB, 'start_url': '/', 'display': 'browser', 'lang': 'vi', 'background_color': '#0F3225', 'theme_color': '#0F3D1F',
                'icons': [{'src': '/assets/icon-512.png?v=att1', 'sizes': '512x512', 'type': 'image/png'}, {'src': '/assets/apple-touch-icon.png?v=att1', 'sizes': '180x180', 'type': 'image/png'}]}, ensure_ascii=False), encoding='utf-8')
 
 # Trang gõ sai địa chỉ (22/12/2026): Cloudflare trả site/404.html kèm mã 404 (wrangler.jsonc: not_found_handling)
@@ -11606,7 +11606,7 @@ PAGES += [(k, t, '', CN_THAN[k], '') for k, t in ST_TRONG.items()]
 PAGES.append(('cham-soc-duong-sinh.html', 'Chăm sóc & Dưỡng sinh', '', cham_soc_duong_sinh, ''))
 for _i, _x in enumerate(CD_PHAN):
     _kh = f"cd-{_x['k']}.html"
-    CN_TIEU_DE[_kh] = _t(f"{_x['t']} tại Quảng Ngãi, {_x['gia']}" if _i < 4 else f"{_x['t']} {_x['gia']}" if _x.get('anh') else 'Sách Âm dương Yoga trị liệu ứng dụng')
+    CN_TIEU_DE[_kh] = _t(f"{_x['t']} Quảng Ngãi, {_x['gia']}" if _i < 4 else f"{_x['t']} {_x['gia']}" if _x.get('anh') else 'Sách Âm dương Yoga trị liệu ứng dụng')
     CN_MO_TA[_kh] = f"{_x['t']}: {_x['gia']}, {_x['kem']}. {_x['cau']} " + ('Tư vấn, kiểm tra miễn phí.' if _i < 4 else 'Xem cách dùng và lưu ý.' if _x.get('anh') else '')
     ANH_OG[_kh] = 'og/cham-soc-duong-sinh.jpg'
     PAGES.append((_kh, _x['t'], '', cd_trang(_i), ''))

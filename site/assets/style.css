@@ -6120,3 +6120,9 @@ body:has(.cdt-bia) .vet li[aria-current]{display:none}}
 .dx-moi__hoa{background:none;border-radius:0}
 body.ivory main .dx-moi__hoa{background:none}
 .dx-moi__hoa img{width:40px;height:40px}
+/* Tên web "Thầy Nhơn – Yoga & YHCT" dài hơn tên cũ: chừa chỗ cho nút nhạc và menu */
+@media(max-width:599px){.vuon__ten{font-size:clamp(14.5px,4.15vw,19px);gap:7px}}
+@media(min-width:1000px) and (max-width:1199px) and (min-height:560px) and (min-aspect-ratio:5/4){.vuon__ten{font-size:clamp(15px,1.5vw,17px)}.vuon__ten img{width:38px;height:38px}}
+@media(max-width:349px){.vuon__ten{font-size:13px;padding-left:8px!important}.vuon__ten img{width:34px;height:34px}}
+@media(min-width:1000px) and (max-width:1039px) and (min-height:560px) and (min-aspect-ratio:5/4){.trang-nha .menu a,.trang-nha .menu a[aria-current]{padding-inline:5px}}
+@media(min-width:1200px) and (max-width:1239px) and (min-height:560px) and (min-aspect-ratio:5/4){.vuon__ten{font-size:18.5px}}
