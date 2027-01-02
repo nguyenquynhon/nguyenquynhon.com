@@ -9,7 +9,7 @@ from PIL import Image
 from scipy.ndimage import gaussian_filter, maximum_filter
 GOC = pathlib.Path(__file__).resolve().parents[2]
 RA = GOC / 'site/assets/the'
-MAU = {'yoga': None, 'cong-dong': ('#233D2C', '#72845C')}   # None: giữ màu master. cong-dong: màu Thầy đề xuất trong đặc tả, CHỜ DUYỆT
+MAU = {'yoga': None, 'cong-dong': ('#233D2C', '#72845C'), 'yhct': ('#17483B', '#679077'), 'giang-vien': ('#502730', '#9A6260')}   # None: giữ màu master. Bảng màu theo đặc tả Thầy gửi; yoga, cong-dong đã duyệt, hai màu sau CHỜ DUYỆT
 
 def mo(a, r):  # làm mờ từng kênh
     return np.stack([gaussian_filter(a[..., k].astype('float32'), r) for k in range(a.shape[2])], -1)
