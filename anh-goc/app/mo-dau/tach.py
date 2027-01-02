@@ -21,10 +21,10 @@ def lap(img, mask):  # làm phẳng vùng có chữ: nội suy mượt từ vi�
     for _ in range(40):
         u = np.where(mask[..., None] > 0, cv2.blur(u, (3, 3)), img)
     return u.astype(np.float32)
-# chữ "Bền vững" sát mép đá: lúc nội suy coi cả mép đá là chưa biết để đá không hắt sáng lên, xong trả đá về
+# chữ "Bền vững" sát mép đá: lúc nội suy thay mép đá bằng màu nền tối để đá không hắt sáng lên, xong trả đá về
 cv2.fillPoly(m, [np.array([(736, 1228), (784, 1228), (784, 1232), (776, 1235), (756, 1241), (736, 1242)])], 1)
-da = m.copy(); da[1225:1264, 690:800] = 1
-nen = lap(g, da); nen[da > m] = g[da > m]
+g2 = g.copy(); v = np.zeros_like(m); v[1222:1300, 680:810] = 1; v = (v > 0) & (m == 0); g2[v] = np.median(g[1150:1200, 690:736].reshape(-1, 3), axis=0)
+nen = lap(g2, m); nen[v] = g[v]
 nen += np.random.default_rng(1).normal(0, 1.2, (H, W, 1)) * m[..., None]
 # điện thoại hẹp hơn hình gốc: kéo hai bên vào, hòa nhau ở dải giữa (chỗ vốn là sương và nền trơn)
 N, T = 730, 220; bo = W - N; a = np.clip((np.arange(N) - (N - T) / 2) / T, 0, 1); a = (a * a * (3 - 2 * a))[None, :, None]
