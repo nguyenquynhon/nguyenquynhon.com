@@ -663,3 +663,67 @@ Tạm dừng	Pause
 Tiếp tục	Resume
 Kết thúc	Finish
 Chưa tới nửa phút nên app không ghi lại.	Under half a minute, so nothing was recorded.
+# Nhật ký: nhìn lại, xóa, xuất
+Chưa ghi	Not noted yet
+Cuối ngày, trong người	End of day, in my body
+Điều mình biết ơn	Something I am grateful for
+Một người, một việc nhỏ	A person, a small thing
+Điều mình nhận ra	Something I noticed
+Một điều cơ thể hay cuộc sống vừa nhắc mình	Something my body or life reminded me of
+Hôm nay mình đã làm gì?	What did I do today?
+Viết tới đâu, app lưu tới đó trên máy này.	Saved on this device as you write.
+Chưa lưu xuống máy.	Not saved on this device.
+Chưa lưu xuống máy. Bạn chọn giữ hay không ở đầu trang.	Not saved yet. Choose whether to keep it at the top of the page.
+Đang không lưu xuống máy.	Not being saved on this device.
+Máy đang chặn lưu. Chữ vẫn còn trên màn hình.	This device is blocking storage. Your words are still on screen.
+Đang không lưu. Đóng app thì những điều vừa ghi sẽ mất.	Not saving. What you just wrote is lost when you close the app.
+Chỉ nằm trên máy này. Ai dùng chung máy có thể mở xem. Bạn đổi ý lúc nào cũng được.	It stays on this device only. Anyone sharing the device can open it. You can change your mind at any time.
+Không lưu xuống máy.	Not saved on this device.
+Máy này đang chặn lưu. Những điều vừa ghi vẫn còn trên màn hình.	This device is blocking storage. What you wrote is still on screen.
+Xóa ngày này	Delete this day
+Xóa lần tập này?	Delete this practice?
+Xóa mọi điều đã ghi trong ngày này?	Delete everything noted on this day?
+Xóa rồi không lấy lại được.	This cannot be undone.
+Xác nhận xóa	Confirm deletion
+Giữ lại	Keep
+Xóa	Delete
+Sửa	Edit
+Đã xóa.	Deleted.
+Máy này đang chặn lưu, chưa xóa được.	This device is blocking storage, so nothing was deleted.
+Nhìn lại	Look back
+Lọc, sửa, xóa ngày đã ghi	Filter, edit, delete past days
+Xuất nhật ký	Export journal
+Khoảng thời gian	Time range
+Phần muốn xem	What to show
+Một năm	One year
+Ghi chép	Notes
+Sáng dậy	On waking
+Ngủ	Sleep
+Chỗ chưa ổn	Discomfort
+Nhận ra	Noticed
+Thân, sáng ngủ dậy	Body, on waking
+ngày có ghi	days with notes
+ngày có ghi trong 7 ngày	days with notes in the last 7 days
+ngày có ghi trong 30 ngày	days with notes in the last 30 days
+ngày có ghi trong 90 ngày	days with notes in the last 90 days
+ngày có ghi trong 365 ngày	days with notes in the last 365 days
+Chỉ đếm điều bạn đã ghi. Ngày không ghi thì để trống, không phải đánh giá sức khỏe.	Only what you noted is counted. Days without notes stay empty. This is not a health assessment.
+Bạn chưa có ghi nhận nào. Có thể bắt đầu từ một điều nhỏ hôm nay.	You have no notes yet. You can start with one small thing today.
+Ghi nhận hôm nay	Note today
+Khoảng này chưa có ghi nhận nào.	No notes in this range yet.
+Xem thêm ngày cũ hơn	Show older days
+Tệp chữ thường, mở được trên mọi máy. Gồm cả những dòng bạn viết.	A plain text file that opens on any device. It includes what you wrote.
+Trong tệp có thông tin sức khỏe của bạn. Chỉ gửi cho người bạn tin.	The file contains your health information. Send it only to people you trust.
+Lưu tệp	Save file
+Chép chữ	Copy text
+Đang tải tệp về máy. Nếu không thấy, bạn dùng nút Chép chữ.	Downloading the file. If you do not see it, use Copy text.
+Nhật ký chỉ lưu trên máy này.	Your journal is saved on this device only.
+Chưa lưu gì xuống máy. App hỏi bạn trước khi giữ.	Nothing is saved yet. The app asks before keeping anything.
+Nhật ký chưa được giữ trên máy. Tên gọi và kết quả thể trạng nằm trong trình duyệt của máy này.	Your journal is not kept on this device. Your name and body-type result live in this device's browser.
+Thôi giữ nhật ký trên máy này	Stop keeping my journal on this device
+Giữ nhật ký trên máy này	Keep my journal on this device
+Chạm lần nữa để thôi giữ và xóa bản trên máy	Tap again to stop keeping it and delete this device's copy
+Có ghi	Has notes
+, có tập	, practised
+, có ghi	, has notes
+, có tập, có ghi	, practised, has notes

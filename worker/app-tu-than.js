@@ -26,7 +26,7 @@ export function sachNgay(n) {
   for (const k of ['ngu', 'nguoi', 'long', 'day']) if (RE_MA.test(n[k] || '')) ra[k] = n[k];
   ra.noi = (Array.isArray(n.noi) ? n.noi : []).filter((x) => RE_MA.test(x || '')).slice(0, 8);
   ra.cho = (Array.isArray(n.cho) ? n.cho : []).filter((x) => RE_MA.test(x || '')).slice(0, 12);
-  if (n.ghi) ra.ghi = chu(n.ghi, 2000);
+  for (const k of ['ghi', 'tri', 'on']) if (n[k]) ra[k] = chu(n[k], 2000);  // tri: điều nhận ra, on: điều biết ơn; quản trị không xem được hai ô này
   return ra;
 }
 // Hai máy cùng ghi một ngày: gộp các lần tập, ô khác lấy bản sửa sau
