@@ -553,3 +553,5 @@ html[data-nen=toi]{--le1:#2B3A35;--le3:#F4E8D4}
 .vetinh--tru{height:450px}.vetinh--tru .vt-tam{width:112px;height:112px;top:43.5%}.vetinh--tru svg{height:440px}.vetinh .vt-nh{width:108px}
 .vetinh--tru{margin-bottom:-22px}.tuan7 li.nay:last-child a :is(small,b){color:#FFF6DC}
 .haiNut .nut{display:flex;align-items:center;justify-content:center;gap:8px}
+/* Chữ giới thiệu dưới cổng chào, chỉ có ở địa chỉ gốc */
+.cgioi{background:var(--giay);color:var(--chu);padding:44px 20px calc(44px + env(safe-area-inset-bottom))}.cgioi>div{max-width:760px;margin:0 auto;display:grid;gap:18px}.cgioi h2{font:600 22px/1.35 var(--tieu);color:var(--x);text-wrap:balance}.cgioi p{font-size:16px;line-height:1.65}.cgioi ul{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}.cgioi li a{display:grid;gap:3px;height:100%;padding:14px 16px;border-radius:16px;background:var(--nga);border:1px solid var(--vien);color:var(--x);text-decoration:none}.cgioi li b{font:600 16px/1.35 var(--tieu)}.cgioi li span{font-size:14px;color:var(--mo)}.cgioi p a{color:var(--x)}.cgioi__nho{font-size:14px!important;color:var(--mo)}

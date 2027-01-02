@@ -203,6 +203,36 @@ _hinh = lambda h: f'/assets/img/hinh3d/{h[2:]}.webp' if h.startswith('3:') else 
 HINH_PHAN = {'Gan mật': '3:gan', 'Gân cơ, cổ vai gáy': '3:taytren', 'Mắt và đầu': '3:mat', 'Tim mạch': '3:tim', 'Giấc ngủ': '3:trang', 'Tinh thần': '3:sen', 'Dạ dày': 'bung', 'Ruột và ăn uống': '3:salad', 'Cơ bắp và cân nặng': '3:taytren', 'Phổi, mũi họng': '3:phoi', 'Da': '3:nuoc', 'Đại tràng': 'xoa-bung', 'Thận, tiết niệu': '3:nuocly', 'Xương khớp, lưng gối': '3:xuong', 'Tai và sức bền': '3:tai'}
 
 
+def cong_chao(b, html):
+    """Địa chỉ gốc nguyenquynhon.com: cổng chào của Không gian (Thầy Nhơn chốt 02/01/2027, 16:01). Lần đầu thì chào; đã qua cổng thì vào thẳng /app/.
+    Dưới cổng có sẵn chữ giới thiệu, dịch vụ, liên hệ cho người đọc và cho Google. Trang chủ cũ giữ trọn ở /thay-nhon/."""
+    D, W = lambda k: '/' + b['DUONG'][k], b['WEB']
+    ten, mo = f"{b['TEN_WEB']} | Quảng Ngãi", 'Không gian Sức khỏe Tỉnh thức Việt cùng Thầy Nhơn, Y sĩ Y học cổ truyền tại Quảng Ngãi: bài tập, hơi thở, nhật ký chăm mình miễn phí, chăm sóc và đào tạo.'
+    dau = f'''<title>{ten.replace('&', '&amp;')}</title>
+<meta name="description" content="{mo}">
+<link rel="canonical" href="{W}/">'''
+    html = re.sub(r'<title>.*?<meta name="robots" content="noindex">', lambda m: dau, html, flags=re.S)
+    html = re.sub(r'<meta property="og:(title|description|image|url)" content="[^"]*">\n', '', html).replace('<meta property="og:type"', f'''<meta property="og:title" content="{ten.replace('&', '&amp;')}">
+<meta property="og:description" content="{mo}">
+<meta property="og:image" content="{W}/assets/img/og-nui-som.jpg">
+<meta property="og:url" content="{W}/">
+<meta property="og:type"''')
+    vao = '''<script>(function(){var h=location.hash,d='';try{d=localStorage.getItem('app-tt')||''}catch(e){}if(h.length>1)location.replace('/thay-nhon/'+h);else if(/"daChao":1/.test(d))location.replace('/app/')})()</script>'''
+    html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + vao, 1).replace('</head>', b['ld_nhan_dien']() + '\n</head>')
+    muc = [('/ve-toi/', 'Về Thầy Nhơn', 'Con đường làm nghề, chứng nhận'), ('/cham-soc/', 'Chăm sóc sức khỏe tại Quảng Ngãi', 'Xoa bóp, ấn huyệt, Yoga trị liệu, hẹn trước'),
+           ('/thuc-hanh/', 'Thực hành tại nhà', 'Bài tập ngắn cho cổ vai gáy, giấc ngủ, hơi thở'), ('/cong-viec/', 'Khóa học và hoạt động', 'Yoga trị liệu, xoa bóp ấn huyệt, workshop'),
+           ('/san-pham/', 'Sản phẩm và sách', 'Rượu xoa bóp, siro dưỡng sinh, sách'), ('/thay-nhon/', 'Trang giới thiệu đầy đủ', 'Sự kiện sắp tới, liên hệ')]
+    for u, *_ in muc:
+        assert (b['SITE'] / u[1:] / 'index.html').exists(), f'Cổng chào dẫn tới trang không có: {u}'
+    gioi = f'''<section id="gioi-thieu" class="cgioi"><div><h2>Thầy Nhơn – Yoga trị liệu và Y học cổ truyền</h2>
+<p>Thầy Nhơn (Nguyễn Quý Nhơn) là Y sĩ Y học cổ truyền tại Quảng Ngãi, giấy phép hành nghề số 802/QNG-GPHN. Không gian Sức khỏe Tỉnh thức Việt là nơi Thầy chia sẻ cách tự chăm sóc sức khỏe mỗi ngày qua năm việc: hơi thở, vận động, ăn uống, tự dưỡng sinh và hàm dưỡng tâm hồn.</p>
+<ul>{''.join(f'<li><a href="{u}"><b>{t}</b><span>{m}</span></a></li>' for u, t, m in muc)}</ul>
+<p>Điện thoại, Zalo: <a href="tel:0915472315">0915.472.315</a><br>Địa chỉ: 5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi</p>
+<p class="cgioi__nho">Nội dung không thay thế chẩn đoán và điều trị y khoa. <a href="{D('quyen-rieng-tu.html')}">Quyền riêng tư</a></p></div></section>'''
+    html = html.replace('<noscript>', gioi + '\n<noscript>')
+    (b['SITE'] / 'index.html').write_text(html, encoding='utf-8')
+
+
 def xuat(b):
     ra = b['SITE'] / 'app'
     (ra / 'nhac').mkdir(parents=True, exist_ok=True)
@@ -249,6 +279,7 @@ def xuat(b):
     dau = hashlib.sha256((js + css + html + ''.join(hashlib.sha256((b['SITE'] / a[1:]).read_bytes()).hexdigest() for a in anh)).encode()).hexdigest()[:10]
     html = html.replace('__V__', dau)
     (ra / 'index.html').write_text(html, encoding='utf-8')
+    cong_chao(b, html)
     (ra / 'app.js').write_text(js, encoding='utf-8')
     (ra / 'app.css').write_text(css, encoding='utf-8')
     (ra / 'sw.js').write_text((GOC / 'app-thu/sw.js').read_text(encoding='utf-8').replace('__V__', dau).replace('__TEP__', json.dumps(['/app/', f'/app/app.js?v={dau}', f'/app/app.css?v={dau}', '/app/manifest.webmanifest'] + anh)), encoding='utf-8')
