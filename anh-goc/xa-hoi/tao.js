@@ -27,7 +27,7 @@ h1{font-size:78px;line-height:1.15;font-weight:700;text-wrap:balance}p{font-size
 .h i{position:absolute;left:16px;top:16px;width:50px;height:50px;border-radius:50%;background:#0f3d1f;color:#fff;font:700 28px/50px 'Be Vietnam Pro'}
 .h .lon{width:860px;height:auto}.nh{display:table;margin:0 auto 22px;padding:8px 28px;border:2px solid #f3cf73;border-radius:40px;font-size:32px}
 .n{font-size:34px;font-weight:600;color:#f3cf73;text-wrap:balance}</style>
-<div class="d"><img src="assets/dau-nyd-192.png">Thầy Nhơn – Nhân Y Đạo</div><div><h1>${chu}</h1><p>${phu}</p></div>
+<div class="d"><img src="assets/an-tam-tai-nho-192.png">Thầy Nhơn – Nhân Y Đạo</div><div><h1>${chu}</h1><p>${phu}</p></div>
 <div class="h">${typeof o === 'string' ? `<img class="lon" src="${o}">` : o.map(([h, t, n], k) => `<div><i>${k + 1}</i><img src="assets/img/hinh/${h}.svg"><b>${t}</b><small>${n}</small></div>`).join('')}</div><div class="n">${nhan ? `<span class="nh">${nhan}</span>` : ''}${dan}</div>`, { waitUntil: 'networkidle' });
     const hong = await p.evaluate(async () => { await document.fonts.ready; return [...document.images].filter(i => !i.naturalWidth).map(i => i.src).concat(document.fonts.size ? [] : ['thiếu phông'], document.body.scrollHeight > 1350 ? ['tràn khung'] : []); });
     if (hong.length) console.log(ten, 'lỗi', hong);

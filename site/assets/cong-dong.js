@@ -31,7 +31,7 @@
   const sapToi = (b, homNay) => b.ngay && (b.ngay > homNay || (b.ngay === homNay && !!(b.gio || b.dang_ky || b.dia_diem))); /* bài chia sẻ viết trong ngày, không giờ, không nơi hẹn: vào thẳng Nhật ký */
 
   function hoaVan() { // khi bài chưa có ảnh
-    return h('span', { class: 'cd-anh cd-anh--trong', 'aria-hidden': 'true' }, h('img', { src: `${goc}assets/logo-nyd-160.png`, alt: '', width: 56, height: 56 }));
+    return h('span', { class: 'cd-anh cd-anh--trong', 'aria-hidden': 'true' }, h('img', { src: `${goc}assets/an-tam-tai-nho-192.png`, alt: '', width: 56, height: 56 }));
   }
   function anhBia(b) {
     return b.anh.length ? h('span', { class: 'cd-anh' }, h('img', { src: anh(b.anh[0]), alt: b.tieu_de, loading: 'lazy' })) : hoaVan();
