@@ -5355,7 +5355,7 @@ body.ivory main .the-tab__nut b small{color:#7A5410}
   .ntc-cay{grid-template-columns:minmax(0,1fr) minmax(280px,.8fr) minmax(0,1fr);grid-template-rows:repeat(3,minmax(148px,1fr));gap:16px 52px;margin-top:20px}
   .ntc-goc{grid-area:1/2/3/3;flex-direction:column;justify-content:center;gap:10px;margin:0;padding:14px 18px 20px;border-radius:40px}
   .ntc-goc>img{width:min(180px,58%);margin:-6px 0 0}.ntc-goc>span{flex:none}
-  .ntc-goc b{font-size:clamp(25px,2.4vw,32px)}.ntc-goc>span i,.ntc-goc em{font-size:17px}.ntc-goc small{font-size:16px;line-height:1.45}
+  .ntc-goc b{font-size:clamp(19px,1.95vw,27px)}.ntc-goc>span i,.ntc-goc em{font-size:17px}.ntc-goc small{font-size:16px;line-height:1.45}
   .ntc-goc .ntc-mui{width:36px;height:36px}
   .ntc-o:nth-child(1){grid-area:1/1}.ntc-o:nth-child(2){grid-area:1/3}.ntc-o:nth-child(3){grid-area:2/1}.ntc-o:nth-child(4){grid-area:2/3}.ntc-o:nth-child(5){grid-area:3/1}.ntc-o:nth-child(6){grid-area:3/3}
   .ntc-o:last-child{grid-area:3/2;margin:0}
@@ -6284,3 +6284,6 @@ body:has(.tta) .vet{display:none}
 /* Quản trị · cấp quyền có thời hạn, sửa nhóm học (02/01/2027) */
 .qt-cap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}.qt-cap select,.qt-cap input{min-height:46px;padding:8px 12px;border:1px solid var(--soi-vang);border-radius:10px;background:#0b1f1c;color:var(--chu);font:inherit;font-size:16px;color-scheme:dark;max-width:100%;box-sizing:border-box}.qt-cap input:not([type=date]){flex:1 1 260px;min-width:0}.qt-quyen{padding:10px 0;border-top:1px solid var(--soi-vang)}.qt-phan{display:grid;gap:10px;padding-left:28px}.qt-phan li>div{display:flex;gap:6px;align-items:center}.qt-phan input{flex:1;min-width:0;min-height:46px}.qt-phan .nut{min-width:44px;min-height:44px;padding:0;justify-content:center;flex:none}.qt-phan .nut:disabled{opacity:.35}
 .qt-dl,.qt-dl__don>div,.qt-hoc,.qt-hoc__o{grid-template-columns:minmax(0,1fr)}.qt-dl__don{min-width:0;overflow-wrap:anywhere}.qt-hoc__o input:not([type=checkbox]){width:100%;box-sizing:border-box;min-height:46px;padding:8px 12px;border:1px solid var(--soi-vang);border-radius:10px;background:#0b1f1c;color:var(--chu);font:inherit;font-size:16px}.qt-phan{margin:0}.qt-phan li>div .nut{width:40px;min-width:40px}
+/* Chữ in hoa của phông mới rộng hơn một chút: tiêu đề màn chương trên điện thoại thu vừa khung; bài chín động tác bớt bậc cuối của đường dẫn để chữ không đè lên hình */
+@media(max-width:599px){.chuong .chuong__ten{font-size:clamp(28px,9vw,40px);letter-spacing:.02em}
+body:has(.cdt-bia) .vet li[aria-current]{display:none}}
