@@ -4591,7 +4591,7 @@ xoa_bop = f"""
 {khoi_hinh('thong-tin', 'Lời nhắn và đăng ký', mo_them('Lời nhắn gửi người học', ''.join(f'<p>{p}</p>' for p in XB_HOI + XB_LOI_NHAN) + '<p><b>Học một kỹ năng – Trao một giá trị – Gieo một duyên lành.</b></p>', 'loi-nhan')
   + f'<p class="kh-phap">{HV_PHAP_LY} Không thanh toán trực tuyến.</p>'
   + '<div class="nhom-nut" style="justify-content:center"><a class="nut" href="tel:0915472315">Gọi 0915 472 315</a><a class="nut vien" href="hv-dang-ky.html#dang-ky">Để lại số, tôi gọi lại</a></div>'
-  + '<p class="kh-xem"><a href="cd-nhat-ky.html#nhat-ky">Xem hình khóa đã học tại Quảng Ngãi →</a></p>')}
+  + '<p class="kh-xem"><a href="cd-nhat-ky.html#nhat-ky">Xem hình khóa đã học tại Quảng Ngãi →</a></p><p class="kh-xem"><a href="on-xoa-bop.html">Dành cho học viên: ôn tập lý thuyết →</a></p>')}
 """
 
 # ================= ĐỒNG HÀNH =================
@@ -4745,6 +4745,7 @@ quan_tri = f'''
 </div></section>
 <script src="assets/quan-tri.js" defer></script>
 <script src="assets/quan-tri-pl.js" defer></script>
+<p class="giua nho"><a href="quan-tri-ngan-hang.html">Ngân hàng đề, duyệt câu hỏi ôn tập →</a></p>
 <script src="assets/quan-tri-asana.js" defer></script>
 <script src="assets/quan-tri-dl.js" defer></script>
 <script src="assets/quan-tri-app.js" defer></script>
@@ -9753,6 +9754,10 @@ QRT_MUC = [
         'Nếu bạn đánh dấu đồng ý và bấm lưu, web lưu họ tên, pháp danh, ngày sinh, giới tính và số điện thoại vào tài khoản của bạn, để lần sau mở lại được bảng. Web không lưu kết quả tra cứu.',
         'Trang quản trị chỉ hiện những người đã chọn thêm ô "muốn được liên hệ tư vấn", và chỉ tài khoản Admin của Thầy Nhơn xem được. Bạn xóa được ngay bằng nút "Xóa thông tin đã lưu" trên trang. Xóa nhật ký hoặc xóa tài khoản trong app Không gian Sức khỏe Tỉnh thức Việt cũng xóa luôn bảng này.',
         'Phần giải mã trong app dùng cùng cách tính: kết quả và những điều bạn đánh dấu nằm trên máy của bạn, ảnh bản đồ tạo ngay trên máy, không gửi lên web.']),
+    ('Khi bạn ôn tập và làm bài tự đánh giá', [
+        'Phần ôn tập dành cho học viên lớp Kỹ thuật viên đã đăng nhập. Web lưu vào tài khoản của bạn: lượt làm (ngày giờ, số câu, thứ tự câu), lựa chọn bạn đã xác nhận ở từng câu và điểm. Mục đích là để bạn làm tiếp bài dở, xem lại kết quả và luyện lại câu chưa đúng.',
+        'Kết quả không xếp hạng, không công khai, học viên khác không thấy. Trang quản trị không có chức năng xem kết quả của từng người. Phần này không hỏi gì về sức khỏe của bạn.',
+        'Dùng "Xóa dữ liệu trên máy chủ" hoặc "Xóa tài khoản" trong <a href="pe/so-tay.html">Sổ tay thực hành</a> thì mọi lượt làm cũng được xóa.']),
     ('Thông tin sức khỏe', [
         'Thông tin về tình trạng sức khỏe là dữ liệu cá nhân nhạy cảm. Vì vậy web không có ô nào bắt buộc bạn khai bệnh lý, và nhật ký sức khỏe chỉ được lưu khi bạn cho phép.',
         'Khi bạn chủ động kể về sức khỏe trong lúc trao đổi hay khi đến chăm sóc trực tiếp, Thầy Nhơn chỉ dùng để chăm sóc bạn, giữ kín, không chia sẻ cho ai khi bạn chưa đồng ý, trừ khi pháp luật buộc phải cung cấp.',
@@ -10057,6 +10062,18 @@ for _k, _v in CD_TRANG:
     CHA_RIENG[f'cham-soc-duong-sinh/{_k}/'] = 'cham-soc-duong-sinh/'
     CN_GIU.add(f'cd-{_k}.html')
 CHA_RIENG['cham-soc/'] = CHA_RIENG['dat-lich/'] = 'cham-soc-duong-sinh/'
+# Ngân hàng đề của Học viện (Thầy giao 02/01/2027): trang ôn tập cho học viên và trang duyệt câu cho Admin. Câu hỏi nằm trên máy chủ, không nằm trong kho.
+# Thêm ngân hàng khác: thêm một dòng vào OT_BO, rồi nhập tệp ở /quan-tri/ngan-hang/.
+OT_BO = [('on-xoa-bop.html', 'xoa-bop-bam-huyet', 'Ôn tập Xoa bóp Bấm huyệt', 'SKTT-XBBH-100', XB_TEN)]
+NH_TEN = 'quan-tri-ngan-hang.html'
+DUONG[NH_TEN], TEN_DUONG['quan-tri/ngan-hang/'] = 'quan-tri/ngan-hang/', 'Ngân hàng đề'
+CHA_RIENG['quan-tri/ngan-hang/'] = 'quan-tri/'
+for _k, _d, _v, _bo, _khoa in OT_BO:
+    DUONG[_k], TEN_DUONG[f'hoc-vien/on-tap/{_d}/'] = f'hoc-vien/on-tap/{_d}/', _v
+    CHA_RIENG[f'hoc-vien/on-tap/{_d}/'] = DUONG[_khoa]
+    CN_GIU.add(_k)
+NOINDEX_THEM |= {NH_TEN, *(x[0] for x in OT_BO)}  # dành cho học viên đã đăng nhập: không đưa lên Google
+KHONG_CHI_MUC |= {NH_TEN, *(x[0] for x in OT_BO)}
 # Sức khỏe tự thân: trang tổng "bánh xe năm trụ cột" (nội dung ở TT_TRU); năm bài thực hành nằm dưới trang này
 DUONG['suc-khoe-tu-than.html'], TEN_DUONG['suc-khoe-tu-than/'] = 'suc-khoe-tu-than/', 'Sức khỏe tự thân'
 CN_GIU.add('suc-khoe-tu-than.html')
@@ -11780,6 +11797,15 @@ for _i, _x in enumerate(CD_PHAN):
     CN_MO_TA[_kh] = f"{_x['t']}: {_x['gia']}, {_x['kem']}. {_x['cau']} " + ('Tư vấn, kiểm tra miễn phí.' if _i < 4 else 'Xem cách dùng và lưu ý.' if _x.get('anh') else '')
     ANH_OG[_kh] = 'og/cham-soc-duong-sinh.jpg'
     PAGES.append((_kh, _x['t'], '', cd_trang(_i), ''))
+_OT_CSS = '<link rel="stylesheet" href="assets/on-tap.css?v=1">'
+def on_tap_trang(bo, khoa, ten):
+    return (_OT_CSS + f'<section class="ot"><div class="ot__khung" data-on-tap="{bo}" data-ten="{ten}" data-ve="/{DUONG[khoa]}" aria-busy="true"><h1 class="ot-h1">{ten}</h1><p>Đang mở…</p>'
+            f'<noscript><p>Trang này cần bật JavaScript để làm bài.</p></noscript></div></section><script src="assets/on-tap.js?v=1" defer></script>')
+for _k, _d, _v, _bo, _khoa in OT_BO:
+    CN_TIEU_DE[_k] = _t(_v)
+    CN_MO_TA[_k] = f'{_v} cho học viên lớp Kỹ thuật viên của Thầy Nhơn: làm từng câu, xem ngay lời giải thích, biết phần nào cần học thêm.'
+    PAGES.append((_k, _v, '', on_tap_trang(_bo, _khoa, _v), ''))
+PAGES.append((NH_TEN, 'Ngân hàng đề · Quản trị · Đức Nghiêm Trí', 'Nhập và duyệt câu hỏi ôn tập.', _OT_CSS + '<section class="ot"><div class="ot__khung" data-ngan-hang aria-busy="true"><p>Đang mở…</p></div></section><script src="assets/quan-tri-ngan-hang.js?v=1" defer></script>', ''))
 PAGES.append(('404.html', 'Không tìm thấy trang · Đức Nghiêm Trí', 'Trang bạn tìm không còn ở địa chỉ này.', lac_duong, ''))
 
 PAGES = [_cn_doi(*p) for p in PAGES if p[0] not in CN_GOP]
