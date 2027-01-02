@@ -6,9 +6,9 @@ Bảng đủ từng địa chỉ: [03a-BANG-URL.csv](03a-BANG-URL.csv), 438 dòn
 
 | Loại | Số trang | Gồm |
 |---|---|---|
-| Giữ nguyên | 87 (77 mở, 10 ẩn) | Trang web đang chạy |
+| Giữ nguyên | 86 (76 mở, 10 ẩn) | Trang web đang chạy |
 | Chuyển vị trí | 277 (đều ẩn) | 166 trang thư viện, 111 trang lời nguyện |
-| Cần chỉnh sửa | 18 (1 mở, 17 ẩn) | App, quản trị, sổ tay, Một ngày tỉnh thức, quyền riêng tư… |
+| Cần chỉnh sửa | 19 (2 mở, 17 ẩn) | Trang chủ, app, quản trị, sổ tay, Một ngày tỉnh thức, quyền riêng tư… |
 | Chưa đủ dữ liệu | 34 (ẩn) | 108 huyệt, 84 asana, 108 pháp lành, Bản đồ năng lượng |
 | Để trong kho | 22 (ẩn) | Trang nhận diện cũ, thư mục tạm, thải độc |
 

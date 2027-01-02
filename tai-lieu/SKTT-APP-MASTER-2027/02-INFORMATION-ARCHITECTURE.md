@@ -1,21 +1,29 @@
 # 02 · KIẾN TRÚC THÔNG TIN
 
-## 1. Hai mặt của một hệ thống (đề nghị, chờ Q3)
+## 1. Một cửa vào (Thầy chốt 02/01/2027)
+
+Gõ nguyenquynhon.com là vào thẳng màn **Hôm nay**. Không còn trang chủ giới thiệu riêng.
 
 ```mermaid
 flowchart LR
-  G[Google, Facebook, Zalo] --> W["nguyenquynhon.com/ (trang web)"]
-  G --> T[78 trang nội dung đang mở]
-  W -->|nút chính| A["/app/ (ứng dụng)"]
+  G[Google, Facebook, Zalo] --> A["nguyenquynhon.com/ (màn Hôm nay, năm khu)"]
+  G --> T[Các trang nội dung đang mở]
   T -->|Lưu, Thực hành bài này| A
   A -->|Khám phá mở bài| T
+  I[App đã cài ra màn hình chính] --> P["/app/ (cùng năm khu)"]
   A --> M[Máy chủ dùng chung: bài, đặt lịch, tài khoản]
-  W --> M
+  P --> M
 ```
 
-Vì sao giữ hai: trang `/` và 77 địa chỉ đang được Google đọc; app cần màn hình cá nhân, không có gì cho Google đọc. Bài viết chỉ có **một bản** ở địa chỉ web; Khám phá dẫn tới bản ấy, không chép lại.
+Để gộp mà không mất gì:
 
-Nếu Thầy chọn một nơi: `/` vẫn phải giữ chữ giới thiệu, dữ liệu địa phương và liên kết, phần cá nhân hóa hiện sau trên máy khách.
+- **Google.** `/` là HTML có chữ sẵn: tên "Thầy Nhơn – Yoga & Y học cổ truyền", hai chuyên môn, địa chỉ, điện thoại, liên kết tới các trang chính, dữ liệu địa phương. Lời chào và phần cá nhân hóa do máy khách điền sau. Tiêu đề và mô tả trang giữ như hiện nay. Thứ hạng vẫn có thể thay đổi, nên đo trước và sau.
+- **Khách mới.** Màn Hôm nay có một khối ngắn "Về Thầy Nhơn" và lối Đặt lịch, dẫn tới `/ve-toi/` và `/dat-lich/`. Không dùng chân dung làm bìa.
+- **Các phần của trang chủ cũ** (hai trụ cột, sáu cửa, sự kiện, chứng nhận, liên hệ) chia về năm khu, không bỏ phần nào. Mã trang chủ cũ giữ trong kho để quay lại được.
+- **App đã cài** vẫn mở ở `/app/`, không hỏng biểu tượng hay dữ liệu trên máy; cùng tên miền nên `/` và `/app/` dùng chung dữ liệu ấy.
+- Bài viết chỉ có **một bản** ở địa chỉ web; Khám phá dẫn tới bản ấy, không chép lại.
+
+Trang chủ đang chạy giữ nguyên cho tới khi Thầy duyệt bản xem thử.
 
 ## 2. Năm khu
 
@@ -80,8 +88,8 @@ Giữ kiểu `#` đang chạy để không hỏng liên kết đã chia sẻ và
 ## 4. Sitemap
 
 ```
-/                         Trang chủ web (luồng riêng đang làm)
-/app/                     Ứng dụng, năm khu
+/                         Màn Hôm nay, năm khu
+/app/                     Cùng ứng dụng, cho bản đã cài
 /suc-khoe-tu-than/        Năm trụ cột, tự đánh giá           → Khám phá, Thực hành
 /nen-tang-chuyen-mon/     Chuyên ngành                       → Khám phá
 /nhan-y-dao/triet-ly-…/   Triết lý                           → Khám phá
@@ -94,7 +102,7 @@ Giữ kiểu `#` đang chạy để không hỏng liên kết đã chia sẻ và
 /quan-tri/                Quản trị (không hiện, không lập chỉ mục)
 ```
 
-`sitemap.xml` giữ 77 địa chỉ. Bài ẩn chỉ vào sitemap sau khi Thầy duyệt mở lại. `/app/` vẫn để ngoài Google cho tới khi phát hành.
+`sitemap.xml` giữ 77 địa chỉ. Bài ẩn chỉ vào sitemap sau khi Thầy duyệt mở lại. `/app/` để ngoài Google, vì `/` đã là bản cho Google đọc.
 
 ## 5. Quy tắc
 

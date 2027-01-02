@@ -37,7 +37,7 @@ L = [
  ('/cong-viec/','Của tôi','Học viện, khóa học',GIU,''), ('/hoc-vien/','Của tôi','Học viện, khóa học',SUA,'Đang ẩn; nối với tài liệu chuyên sâu trong app'),
  ('/su-kien/','Hôm nay','Thông tin mới',GIU,''), ('/le-tot-nghiep-2027/','Hôm nay','Thông tin mới',GIU,'Trang chuyển tiếp'),
  ('/dang-ky/','Của tôi','Hồ sơ thành viên',SUA,'Trang cũ đang ẩn; dùng hồ sơ trong app'),
- ('/ve-toi/','Của tôi','Người sáng lập, chuyên môn',GIU,''), ('/quyen-rieng-tu/','Của tôi','Quyền riêng tư',SUA,'Cập nhật khi đổi cách lưu dữ liệu'), ('/tim-kiem/','Khám phá','Tìm kiếm',GIU,''), ('/','Trang chủ web','—',GIU,'Luồng trang chủ đang làm, không sửa ở đây')]
+ ('/ve-toi/','Của tôi','Người sáng lập, chuyên môn',GIU,''), ('/quyen-rieng-tu/','Của tôi','Quyền riêng tư',SUA,'Cập nhật khi đổi cách lưu dữ liệu'), ('/tim-kiem/','Khám phá','Tìm kiếm',GIU,''), ('/','Hôm nay','Màn chính',SUA,'Thành màn Hôm nay (Thầy chốt 02/01/2027); giữ tiêu đề, chữ giới thiệu, dữ liệu địa phương')]
 ds = []
 for f in sorted(S.rglob('*.html')):
     h = f.read_text(encoding='utf-8'); u = '/' + str(f.relative_to(S)).replace('index.html', '')

@@ -17,7 +17,7 @@
 
 Giữ `id`, `start_url`, địa chỉ `sw.js` là `/app/…`. Đổi tên, logo chỉ đổi chữ và hình; iPhone giữ tên và biểu tượng cũ tới khi người dùng thêm lại, phải ghi trong lời hướng dẫn.
 
-Mở bài từ Khám phá: mở rộng `scope` thành `/` để trang bài vẫn nằm trong app, kèm nút quay lại Khám phá. Service worker **không** mở rộng theo: vẫn chỉ quản `/app/`, nên trang web và SEO không bị ảnh hưởng.
+Mở bài từ Khám phá: mở rộng `scope` thành `/` để trang bài vẫn nằm trong app, kèm nút quay lại Khám phá. Service worker **không** mở rộng theo: vẫn chỉ quản `/app/`, nên trang web và SEO không bị ảnh hưởng. Trang `/` (màn Hôm nay) cần có mạng; muốn dùng khi mất mạng thì cài app, bản cài mở ở `/app/`.
 
 ## 3. Giữ gì khi mất mạng
 

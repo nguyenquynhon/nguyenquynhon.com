@@ -1,6 +1,6 @@
 # 05 · HỆ THỐNG THIẾT KẾ
 
-Áp cho `/app/`. Trang chủ web đang theo "TN – Tĩnh Mộc 2027" và do luồng khác làm; hai bảng màu cùng họ giấy ngà, xanh tùng, son nên đi liền nhau được.
+Áp cho `/` và `/app/` (gộp làm một, Thầy chốt 02/01/2027). Các trang nội dung theo "TN – Tĩnh Mộc 2027"; hai bảng màu cùng họ giấy ngà, xanh tùng, son nên đi liền nhau được.
 
 ## 1. Màu
 
