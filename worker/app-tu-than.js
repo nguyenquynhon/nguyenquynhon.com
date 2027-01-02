@@ -3,6 +3,7 @@
 // Mọi truy vấn lọc theo user_id của phiên. Quản trị (qtApp, chỉ Admin) thấy thông tin đăng ký; kết quả giải mã, tự đánh giá và số ngày tập CHỈ hiện
 // khi người ấy tự bấm chia sẻ để được tư vấn (dh). Chữ viết tay (ghi) chỉ hiện khi người ấy bật thêm ô riêng (dg).
 import { nhomApp, vaiCua, xinVai, chuyenSau, qtChuyenSau } from './chuyen-sau.js';
+import { xoaLuuTam } from './luu-tam.js';
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const RE_NGAY = /^20\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, RE_MA = /^[a-z0-9-]{1,40}$/i, LAM_TOI_DA = 80, NGAY_MOI_LAN = 400;
 const chu = (v, n) => String(v ?? '').replace(/[\u0000-\u0009\u000b-\u001f]/g, '').slice(0, n);
@@ -51,7 +52,7 @@ function sachHoSo(h, cu = {}) {
 }
 export async function appTuThan(kho, u, viec, phuong, t) {
   if (phuong !== 'POST') return json({ loi: 'Không có chức năng này.' }, 404);
-  if (viec === 'xoa') { if (t.xac_nhan !== 'XOA') return json({ loi: 'Thiếu xác nhận.' }, 400); await kho.run('DELETE FROM app_ngay WHERE user_id=?', u.id); const h = (await kho.all('SELECT data FROM app_ho_so WHERE user_id=?', u.id))[0]; if (h) await kho.run('UPDATE app_ho_so SET data=? WHERE user_id=?', JSON.stringify({ ...JSON.parse(h.data), gm: [] }), u.id); return json({ ok: true }); }
+  if (viec === 'xoa') { if (t.xac_nhan !== 'XOA') return json({ loi: 'Thiếu xác nhận.' }, 400); await kho.run('DELETE FROM app_ngay WHERE user_id=?', u.id); await xoaLuuTam(kho, u.id); const h = (await kho.all('SELECT data FROM app_ho_so WHERE user_id=?', u.id))[0]; if (h) await kho.run('UPDATE app_ho_so SET data=? WHERE user_id=?', JSON.stringify({ ...JSON.parse(h.data), gm: [] }), u.id); return json({ ok: true }); }
   if (viec === 'hoi') {
     const nd = chu(t.noi_dung, 900).trim(); if (!nd) return json({ loi: 'Xin ghi câu hỏi trước.' }, 400);
     if ((await kho.all('SELECT COUNT(*) AS n FROM app_hoi WHERE user_id=? AND created_at>?', u.id, gio() - 864e5))[0].n >= 5) return json({ loi: 'Hôm nay bạn đã gửi 5 câu. Xin gửi tiếp vào ngày mai, hoặc gọi 0915.472.315.' }, 429);
