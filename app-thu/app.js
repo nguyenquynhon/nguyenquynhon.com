@@ -383,7 +383,7 @@
   const veAnhBD = async () => {
     const lan = ++anhLan, bd = kqBD(), hop = $('.hopanh'); if (!bd || !hop) return;
     const k = bd.kq, W = 1080, H = 1440, c = document.createElement('canvas'), x = c.getContext('2d'); c.width = W; c.height = H;
-    const ba = k.tang.map((t, i) => ({ ten: BABD[i], vung: k.hanh[t.hanh].vung, anh: tangCua(t.hanh).anh })), to = (n) => `700 ${n}px Noto, Georgia, serif`, thuong = (n, d = 500) => `${d} ${n}px system-ui, sans-serif`;
+    const ba = k.tang.map((t, i) => ({ ten: BABD[i], vung: k.hanh[t.hanh].vung, anh: tangCua(t.hanh).anh })), to = (n) => `700 ${n}px Co, Noto, Georgia, serif`, thuong = (n, d = 500) => `${d} ${n}px system-ui, sans-serif`;
     const [vong, ...hinh] = await Promise.all([taiAnh('/assets/img/giai-ma/vong-nam-so.webp'), ...ba.map((v) => taiAnh(v.anh)), document.fonts.load(to(54), 'GIẢI MÃ BẢN ĐỒ SỨC KHỎE').catch(() => {})]);
     const viet = (t, y, font, mau, rong = W - 140, giua = W / 2, can = 'center') => { x.font = font; x.fillStyle = mau; x.textAlign = can; const co = +font.match(/(\d+)px/)[1]; let d = ''; for (const w of t.split(' ')) { if (d && x.measureText(`${d} ${w}`).width > rong) { x.fillText(d, giua, y); y += co * 1.3; d = w; } else d = d ? `${d} ${w}` : w; } x.fillText(d, giua, y); };
     const vua = (t, n, f, rong) => { x.font = f(n); while (n > 26 && x.measureText(t).width > rong) x.font = f(--n); return f(n); };

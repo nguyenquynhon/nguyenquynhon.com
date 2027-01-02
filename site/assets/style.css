@@ -6126,3 +6126,21 @@ body.ivory main .dx-moi__hoa{background:none}
 @media(max-width:349px){.vuon__ten{font-size:13px;padding-left:8px!important}.vuon__ten img{width:34px;height:34px}}
 @media(min-width:1000px) and (max-width:1039px) and (min-height:560px) and (min-aspect-ratio:5/4){.trang-nha .menu a,.trang-nha .menu a[aria-current]{padding-inline:5px}}
 @media(min-width:1200px) and (max-width:1239px) and (min-height:560px) and (min-aspect-ratio:5/4){.vuon__ten{font-size:18.5px}}
+
+/* ==== HAI GIỌNG CHỮ HOÀI CỔ (Thầy Nhơn giao 02/01/2027). Chỉ tiêu đề, câu trích; chữ đọc dài, nút, biểu mẫu giữ nguyên.
+   --co   Texturina, dáng chữ khắc gỗ, sách in xưa: phần cổ học (Tạng thể âm dương; Giải mã nằm trong app). Xanh rừng, đỏ son.
+   --hoai Bona Nova, dáng chữ sách báo thập niên 1970, chữ nghiêng như viết tay: bài viết, chiêm nghiệm, bài sức khỏe. Nâu gụ trên giấy ngà, vàng đồng trên nền xanh.
+   Cả hai theo giấy phép SIL OFL. Không thêm phông thứ ba vào web. ==== */
+@font-face{font-family:"Co DNT";font-style:normal;font-weight:600 800;font-display:swap;src:url(/assets/font/texturina-vietnamese.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Co DNT";font-style:normal;font-weight:600 800;font-display:swap;src:url(/assets/font/texturina-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hoai DNT";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/font/bona-nova-vietnamese.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Hoai DNT";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/font/bona-nova-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hoai DNT";font-style:italic;font-weight:400 700;font-display:swap;src:url(/assets/font/bona-nova-nghieng-vietnamese.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Hoai DNT";font-style:italic;font-weight:400 700;font-display:swap;src:url(/assets/font/bona-nova-nghieng-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--co:"Co DNT","Garamond DNT",Georgia,serif;--hoai:"Hoai DNT","Garamond DNT",Georgia,serif;--gu:#6A2F1B;--dong:#F0CD93}
+.tta :is(h1,h2),.tta-kq h2 b,.tta-doi b{font-variant-numeric:lining-nums;font-family:var(--co);letter-spacing:0}
+.st--sau h1,.st .st-o h2{font-family:var(--hoai);font-weight:700;color:var(--gu)}.st--sau h1{font-size:clamp(28px,7.8vw,40px);line-height:1.16}.st .st-o h2{font-size:24px;line-height:1.2}.st.st--dem h1{color:#FFF1CF}
+.cd-bai h1:not(.ndn__tieu),.cd-bai :is(h2,h3){font-family:var(--hoai);font-weight:700;letter-spacing:0;line-height:1.22;color:var(--dong)}
+.cd-bai .cd-trich{font:italic 400 clamp(24px,2.7vw,30px)/1.45 var(--hoai);color:var(--dong)}
+.cd-bai .ndn .ndn__tieu,.cd-bai .ndn p:is(.ndn__trich,.ndn__nguyen,.ndn__ky){font-family:var(--hoai);font-weight:700}
+@media(max-height:700px) and (max-width:699px){.st--sau h1{font-size:26px}.st .st-o h2{font-size:21px}}
