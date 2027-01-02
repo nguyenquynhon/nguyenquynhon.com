@@ -554,6 +554,15 @@ html[data-nen=toi]{--le1:#2B3A35;--le3:#F4E8D4}
 
 .cgioi{background:var(--giay);color:var(--chu);padding:44px 20px calc(44px + env(safe-area-inset-bottom))}.cgioi>div{max-width:760px;margin:0 auto;display:grid;gap:18px}.cgioi h2{font:600 1.375rem/1.35 var(--tieu);color:var(--x);text-wrap:balance}.cgioi p{font-size:1rem;line-height:1.65}.cgioi ul{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}.cgioi li a{display:grid;gap:3px;height:100%;padding:14px 16px;border-radius:16px;background:var(--nga);border:1px solid var(--vien);color:var(--x);text-decoration:none}.cgioi li b{font:600 1rem/1.35 var(--tieu)}.cgioi li span{font-size:0.875rem;color:var(--mo)}.cgioi p a{color:var(--x)}.cgioi__nho{font-size:0.875rem!important;color:var(--mo)}
 
+
+@media (max-width:374px){.vetinh--tru .vt-nh{width:94px!important}.vetinh--tru .vt-nh b{font-size:0.8125rem!important}}
+@media (min-width:860px){.cgioi{border-top:1px solid var(--vien);padding-block:64px}.cgioi>div{max-width:960px;text-align:center}.cgioi p{max-width:44rem;margin-inline:auto}.cgioi li{text-align:left}}
+.cgioi li a{align-content:start}
+
+html:is([data-chu="140"],[data-chuto]) .vetinh--tru .vt-nh{width:100%!important}html:is([data-chu="140"],[data-chuto]) .vetinh--tru .vt-nh b{font-size:0.9375rem!important}
+html[data-chu="140"] .vt-giua b{font-size:0.75rem}html[data-chu="140"] .vt-giua small{font-size:0.625rem}html[data-chuto] .vt-giua :is(b,small){font-size:0.9375rem}
+html:is([data-chu="140"],[data-chuto]) .vetinh--tru{margin-bottom:18px}
+
 :root{--nga:#F7F1E6;--giay:#FFFCF6;--x:#244537;--x2:#244537;--v:#BD9454;--v2:#F4E8D4;--vang:#BD9454;--vc:#855B26;--be:#EAD8B7;--nhat:#DFE5D8;--chu:#36362E;--mo:#625B4E;--do:#963D32;--tren-o:#8B8171;--vien:#8B817138;--phu:#625B4E;--focus:#244537;--m-nen:#F7F1E6;--m-chu:#244537}
 
 .tinh__loi{background:var(--be)}.tinh__loi small,.tinh__loi p small{color:var(--mo)}
@@ -600,3 +609,4 @@ html[data-nen=toi] :is(.cot14,.chuthich--s) u.m0{background:#8DB79C}html[data-ne
 html[data-nen=toi] :is(.tudg,.chosang .noi) button[aria-pressed=true]{background:#EAD8B7!important;border-color:#EAD8B7!important;color:#244537!important}
 
 html[data-nen=toi] .ngoac:before,html[data-nen=toi] .ngoac:after{color:#E3C48F}
+html[data-nen=toi] :is(.hm--ad,.hm--tv) .bt{background:#FFFCF6!important;color:#4A3A12!important}html[data-nen=toi] .hm--tv .bt{color:#6E2B20!important}

@@ -555,3 +555,12 @@ html[data-nen=toi]{--le1:#2B3A35;--le3:#F4E8D4}
 .haiNut .nut{display:flex;align-items:center;justify-content:center;gap:8px}
 /* Chữ giới thiệu dưới cổng chào, chỉ có ở địa chỉ gốc */
 .cgioi{background:var(--giay);color:var(--chu);padding:44px 20px calc(44px + env(safe-area-inset-bottom))}.cgioi>div{max-width:760px;margin:0 auto;display:grid;gap:18px}.cgioi h2{font:600 22px/1.35 var(--tieu);color:var(--x);text-wrap:balance}.cgioi p{font-size:16px;line-height:1.65}.cgioi ul{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}.cgioi li a{display:grid;gap:3px;height:100%;padding:14px 16px;border-radius:16px;background:var(--nga);border:1px solid var(--vien);color:var(--x);text-decoration:none}.cgioi li b{font:600 16px/1.35 var(--tieu)}.cgioi li span{font-size:14px;color:var(--mo)}.cgioi p a{color:var(--x)}.cgioi__nho{font-size:14px!important;color:var(--mo)}
+
+/* Máy rất hẹp: tên nhánh quanh vòng thu lại cho khỏi chạm mép */
+@media (max-width:374px){.vetinh--tru .vt-nh{width:94px!important}.vetinh--tru .vt-nh b{font-size:13px!important}}
+@media (min-width:860px){.cgioi{border-top:1px solid var(--vien);padding-block:64px}.cgioi>div{max-width:960px;text-align:center}.cgioi p{max-width:44rem;margin-inline:auto}.cgioi li{text-align:left}}
+.cgioi li a{align-content:start}
+/* Cỡ chữ lớn: nhánh xếp thành danh sách rộng đủ dòng, chữ giữa vòng thu vừa khung */
+html:is([data-chu="140"],[data-chuto]) .vetinh--tru .vt-nh{width:100%!important}html:is([data-chu="140"],[data-chuto]) .vetinh--tru .vt-nh b{font-size:15px!important}
+html[data-chu="140"] .vt-giua b{font-size:12px}html[data-chu="140"] .vt-giua small{font-size:10px}html[data-chuto] .vt-giua :is(b,small){font-size:15px}
+html:is([data-chu="140"],[data-chuto]) .vetinh--tru{margin-bottom:18px}

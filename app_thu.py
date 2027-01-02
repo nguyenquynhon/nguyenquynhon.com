@@ -229,6 +229,7 @@ def cong_chao(b, html):
 <ul>{''.join(f'<li><a href="{u}"><b>{t}</b><span>{m}</span></a></li>' for u, t, m in muc)}</ul>
 <p>Điện thoại, Zalo: <a href="tel:0915472315">0915.472.315</a><br>Địa chỉ: 5/5/3 Lê Lợi, P. Cẩm Thành, Quảng Ngãi</p>
 <p class="cgioi__nho">Nội dung không thay thế chẩn đoán và điều trị y khoa. <a href="{D('quyen-rieng-tu.html')}">Quyền riêng tư</a></p></div></section>'''
+    gioi = b['ngat_dong'](gioi)
     html = html.replace('<noscript>', gioi + '\n<noscript>')
     (b['SITE'] / 'index.html').write_text(html, encoding='utf-8')
 

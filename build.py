@@ -578,7 +578,7 @@ def chuoi_cha(d):
 
 def vet(d):
     """Breadcrumb hiện trên trang + JSON-LD BreadcrumbList."""
-    if d == '' or d == 'quan-tri/':
+    if d in ('', 'quan-tri/', 'thay-nhon/'):
         return ''
     ds = chuoi_cha(d)
     the = ''.join((f'<li><a href="/{x}">{t}</a></li>' if i < len(ds) - 1 else f'<li aria-current="page">{t}</li>') for i, (x, t) in enumerate(ds))
