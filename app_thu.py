@@ -1,12 +1,75 @@
 """App thử trên điện thoại /app/ (Thầy Nhơn chọn "Bản thử trước, app thật sau", 01/01/2027).
 build.py gọi xuat(globals()) ở cuối. Nội dung bài lấy thẳng từ các hằng trong build.py (CDT, PE_NGAN, AD_*, TT_TRU): sửa ở đó, app tự theo.
 Giao diện: app-thu/app.css, app-thu/app.js. Mọi ghi chép chỉ nằm trên máy người dùng; chỉ phần Bản đồ cần gọi máy chủ."""
-import hashlib, json, pathlib, re
+import colorsys, hashlib, json, pathlib, re
 import runpy
 
 GOC = pathlib.Path(__file__).parent
 TEN, TEN_NGAN = 'Không gian Sức khỏe Tỉnh thức Việt', 'Tỉnh thức Việt'
 GIO_NHAC = {'sang': ('05:00', '05:30', '06:00', '06:30', '07:00'), 'toi': ('20:00', '20:30', '21:00', '21:30', '22:00')}
+
+
+def tieng_anh():
+    """Từ điển giao diện app-thu/tieng-anh.tsv: tiếng Việt <Tab> tiếng Anh."""
+    ra = {}
+    for i, d in enumerate((GOC / 'app-thu/tieng-anh.tsv').read_text(encoding='utf-8').splitlines(), 1):
+        if d and not d.startswith('#'):
+            v, e = d.split('\t')
+            assert v not in ra or ra[v] == e, f'tieng-anh.tsv dòng {i}: trùng {v}'
+            ra[v] = e
+    return ra
+
+
+# Những khối vẽ sẵn trên ảnh hoặc trên nền tối riêng: giữ nguyên màu ở nền tối
+GIU_MAU = re.compile(r'tapman--tho|ngoi|chuong|chuoi|hat|chonk|chonp|cong__|\.cong|troi|nguoibd|thebia|trulon|\.thd|ct__bia|\.canh|daidien|\.chao|vetinh|vongtho|tinh--|maqr|ma-qr|thetoi|giua-t|chinh i|:root|luoi \.nay|tuan7 \.nay')
+
+
+def nen_toi(css):
+    """Nền tối: đổi mọi màu cứng sáng/tối thành biến, tự tính màu cho nền tối; bảng màu chính viết tay ở cuối."""
+    sang, toi = {}, {}
+
+    def doi(kieu, h):
+        x = h[1:]
+        x = ''.join(c * 2 for c in x) if len(x) in (3, 4) else x
+        mau, mo = x[:6].upper(), x[6:]
+        r, g, b = (int(mau[i:i + 2], 16) / 255 for i in (0, 2, 4))
+        hh, l, s = colorsys.rgb_to_hls(r, g, b)
+        y = .3 * r + .59 * g + .11 * b
+        if mau in ('F6D98C', 'E1B65B', '16231D', 'EFE9DC'):
+            return h
+        if kieu == 'n' and y > .6:
+            l2, s2 = .135 + (1 - y) * .32, min(s, .24) if s > .05 and y < .97 else .18
+            hh = hh if y < .97 else .41
+        elif kieu == 'c' and y < .5:
+            l2, s2 = .80 - y * .22, min(s, .42)
+        elif kieu == 'v' and y > .62:
+            l2, s2 = .33, min(s, .28)
+        elif kieu == 'v' and y < .3:
+            l2, s2 = .8, .2
+        else:
+            return h
+        t = '{:02X}{:02X}{:02X}'.format(*(round(v * 255) for v in colorsys.hls_to_rgb(hh, l2, s2)))
+        ten = f'--{kieu}{mau}{mo}'
+        sang[ten], toi[ten] = f'#{mau}{mo}', f'#{t}{mo}'
+        return f'var({ten})'
+
+    def luat(m):
+        chon, than = m[1], m[2]
+        if GIU_MAU.search(chon):
+            return f'{chon}{{' + re.sub(r'(background(?:-color)?:[^;]*?)var\(--x2?\)', r'\1var(--xn)', re.sub(r'(?<![-\w])color:var\(--x2?\)', 'color:#203C30', than)) + '}'
+        ra = []
+        for d in than.split(';'):
+            k, c, v = d.partition(':')
+            loai = 'n' if 'background' in k else 'c' if k.strip() == 'color' else 'v' if 'border' in k or 'outline' in k else ''
+            if c and loai and 'url(' not in v:
+                v = re.sub(r'#[0-9A-Fa-f]{3,8}\b', lambda x: x[0] if x[0] == '#1D1606' and ('#F6D98C' in than or '#E1B65B' in than) else doi(loai, x[0]), v)
+                if loai == 'n':
+                    v = re.sub(r'var\(--x2?\)', 'var(--xn)', v).replace('var(--do)', 'var(--don)')
+            ra.append(k + c + v)
+        return f'{chon}{{{";".join(ra)}}}'
+    css = re.sub(r'([^{};]+)\{([^{}]*)\}', luat, re.sub(r'/\*.*?\*/', '', css, flags=re.S))
+    b = lambda d: ';'.join(f'{k}:{v}' for k, v in d.items())
+    return f':root{{--xn:#203C30;--don:#963D32;{b(sang)}}}' + css + 'html[data-nen=toi]{' + b(toi) + '}' + (GOC / 'app-thu/toi.css').read_text(encoding='utf-8')
 
 
 def _tran(s):  # bỏ <br> đặt riêng cho trang web
@@ -120,9 +183,11 @@ def xuat(b):
     js = (GOC / 'app-thu/app.js').read_text(encoding='utf-8').replace('/*__THE__*/', (GOC / 'app-thu/the.js').read_text(encoding='utf-8')).replace('__DU_LIEU__', re.sub(r'(\d+) giờ (\d+)', '\\1\u00a0giờ\u00a0\\2', json.dumps(du_lieu, ensure_ascii=False, separators=(',', ':'))))
     for c in ('động tác', 'buổi sáng', 'buổi tối', 'bản đồ', 'Bản đồ', 'sức khỏe', 'Sức khỏe', 'hơi thở', 'một bên', 'dữ dội', 'thắt lưng', 'vai gáy', 'âm dương', 'chăm mình', 'căng thẳng', 'Thầy Nhơn', 'Trong ngày', 'thêm một', 'bác sĩ', 'hiểu mình', 'tu tập', 'trụ cột', 'dưỡng sinh', 'Dưỡng sinh', 'ngồi yên', 'tỉnh thức', 'biết ơn', 'chuỗi hạt', 'tâm hồn', 'tài khoản', 'mật khẩu', 'nhật ký', 'Nhật ký', 'hành trình', 'Hành trình', 'câu hỏi', 'tự thân', 'tiến bộ', 'bài viết', 'năm tạng', 'Đông y', 'thần số', 'Thần số', 'số học', 'dạ dày', 'giải mã', 'Giải mã', 'tư vấn', 'chia sẻ', 'Chia sẻ', 'đăng ký', 'Đăng ký', 'lưu tâm', 'lưng gối', 'ngủ dậy', 'Ngủ dậy', 'tuần trước', 'điện thoại'):
         js = js.replace(c, c.replace(' ', '\u00a0'))  # từ ghép không bị tách đôi khi xuống dòng
+    js = js.replace('/*__DICH__*/', (GOC / 'app-thu/dich.js').read_text(encoding='utf-8')).replace('__EN__', json.dumps(tieng_anh(), ensure_ascii=False, separators=(',', ':')))  # sau bước nối từ ghép, để mẫu câu không bị đổi dấu cách
     css = (GOC / 'app-thu/app.css').read_text(encoding='utf-8')
     # Viết px cho dễ đọc, khi dựng đổi cỡ chữ sang rem để mục Cỡ chữ và cài đặt chữ của trình duyệt phóng được mọi chỗ
     css = re.sub(r'(font(?:-size)?:[^;{}]*)', lambda m: re.sub(r'(?<![\w.-])(\d*\.?\d+)px', lambda x: f'{float(x[1]) / 16:.5g}rem', m[0]), css)
+    css = nen_toi(css)
     html = (GOC / 'app-thu/app.html').read_text(encoding='utf-8')
     # Danh sách tệp cần có sẵn để dùng khi mất mạng; đổi bất cứ tệp nào thì tên kho đổi, máy khách tự lấy bản mới
     anh = sorted(set(x for x in re.findall(r'/assets/[\w./-]+\.(?:svg|webp|png|woff2)', js + css + html) if '/app/bia/' not in x))  # hình năm trụ cột: bản nhỏ giữ sẵn, bản lớn xem tới đâu giữ tới đó (sw.js)

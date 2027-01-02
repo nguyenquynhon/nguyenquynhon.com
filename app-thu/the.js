@@ -24,7 +24,7 @@
     /* một cánh sen mọc từ (x,y), nghiêng góc q */
     const canh = (g, x, y, q, dai, rong) => { g.save(); g.translate(x, y); g.rotate(q); g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-rong, -dai * .28, -rong * .95, -dai * .68, 0, -dai); g.bezierCurveTo(rong * .95, -dai * .68, rong, -dai * .28, 0, 0); g.closePath(); g.fill(); g.stroke(); g.restore(); };
     const sen = (g, x, y, r, mau) => { [[1.28, .86, .17], [.98, .93, .2], [.66, .98, .22], [.33, 1, .23]].forEach(([q, l, w], i) => [-1, 1].forEach((d) => { g.fillStyle = mau(i); canh(g, x, y, d * q, r * l, r * w); })); g.fillStyle = mau(4); canh(g, x, y, 0, r, r * .25); [[.95, .6, .19], [.5, .66, .21]].forEach(([q, l, w]) => [-1, 1].forEach((d) => { g.fillStyle = mau(5); canh(g, x, y, d * q, r * l, r * w); })); g.fillStyle = mau(6); canh(g, x, y, 0, r * .66, r * .22); };
-    const dongHanh = (d) => `Đồng hành từ tháng ${+d.tu.slice(5, 7)} năm ${d.tu.slice(0, 4)}`, MOI = 'Tên của bạn';
+    const dongHanh = (d) => chuV(`Đồng hành từ tháng ${+d.tu.slice(5, 7)} năm ${d.tu.slice(0, 4)}`), MOI = chuV('Tên của bạn');
     const trieng = (g, d, x, y, c) => { if (d.an) g.drawImage(d.an, x, y, c, c); };
 
     const sonMai = (g, d) => {
@@ -50,8 +50,8 @@
       m = g.createLinearGradient(0, 0, W, H); m.addColorStop(.28, '#FFF0'); m.addColorStop(.4, '#FFFFFF12'); m.addColorStop(.47, '#FFF0'); g.fillStyle = m; g.fillRect(0, 0, W, H); g.restore();
       g.strokeStyle = '#D2AA63'; g.lineWidth = 4; bo(g, 26, 26, W - 52, H - 52, 42); g.stroke(); g.lineWidth = 1.5; g.globalAlpha = .6; bo(g, 38, 38, W - 76, H - 76, 32); g.stroke(); g.globalAlpha = 1;
       g.beginPath(); g.arc(214, 226, 112, 0, 7); g.strokeStyle = '#D2AA63'; g.lineWidth = 4; g.stroke(); anhTron(g, d, 214, 226, 100, '#EFE6D0', '#203C30');
-      ghi(g, 'Thẻ đồng hành', 366, 214, `600 56px ${S}`, '#EBCF8E'); ghi(g, 'Sức khỏe Tỉnh thức Việt', 366, 278, `400 42px ${V}`, '#E3E6D8');
-      const y = ghiTen(g, d.ten || MOI, 102, d.phap ? 540 : 570, 790, 118, S, d.ten ? '#FFF8E6' : '#FFF8E699', 'left'); if (d.phap) ghiTen(g, `Pháp danh ${d.phap}`, 104, y + 98, 760, 52, V, '#EBCF8E', 'left', '400');
+      ghi(g, chuV('Thẻ đồng hành'), 366, 214, `600 56px ${S}`, '#EBCF8E'); ghi(g, 'Sức khỏe Tỉnh thức Việt', 366, 278, `400 42px ${V}`, '#E3E6D8');
+      const y = ghiTen(g, d.ten || MOI, 102, d.phap ? 540 : 570, 790, 118, S, d.ten ? '#FFF8E6' : '#FFF8E699', 'left'); if (d.phap) ghiTen(g, chuV(`Pháp danh ${d.phap}`), 104, y + 98, 760, 52, V, '#EBCF8E', 'left', '400');
       g.fillStyle = '#D2AA63'; g.fillRect(104, 800, 96, 4); ghi(g, dongHanh(d), 104, 880, `400 46px ${V}`, '#F1ECDA'); trieng(g, d, 1390, 790, 122);
     };
 
@@ -72,9 +72,9 @@
       /* vòng mực quanh ảnh */
       const X = 800, Y = 176; g.lineCap = 'round'; for (let i = 0; i < 26; i++) { const r = 112 + (i - 13) * .95, a = -1.1 + n() * .28, e = a + 5.5 + n() * .5; g.strokeStyle = `rgba(38,57,47,${.2 + n() * .42})`; g.lineWidth = 1 + n() * 2.6; g.beginPath(); g.ellipse(X + 1, Y - 1, r * 1.01, r * .985, .3, a, e); g.stroke(); }
       anhTron(g, d, X, Y, 90, '#E3E6D6', '#26392F');
-      const y = ghiTen(g, d.ten || MOI, 800, d.phap ? 430 : 466, 1060, 124, P, d.ten ? '#22372D' : '#22372D99', 'center', '700'); if (d.phap) ghiTen(g, `Pháp danh ${d.phap}`, 800, y + 92, 900, 50, V, '#5A4630', 'center', '400');
+      const y = ghiTen(g, d.ten || MOI, 800, d.phap ? 430 : 466, 1060, 124, P, d.ten ? '#22372D' : '#22372D99', 'center', '700'); if (d.phap) ghiTen(g, chuV(`Pháp danh ${d.phap}`), 800, y + 92, 900, 50, V, '#5A4630', 'center', '400');
       ghi(g, dongHanh(d), 800, y + (d.phap ? 162 : 104), `400 46px ${V}`, '#3C4A40', 'center');
-      ghi(g, 'Thẻ đồng hành', 84, 122, `600 52px ${S}`, '#3A4C41'); ghi(g, 'Sức khỏe Tỉnh thức Việt', 84, 180, `400 38px ${V}`, '#56645A'); trieng(g, d, 1396, 72, 116);
+      ghi(g, chuV('Thẻ đồng hành'), 84, 122, `600 52px ${S}`, '#3A4C41'); ghi(g, 'Sức khỏe Tỉnh thức Việt', 84, 180, `400 38px ${V}`, '#56645A'); trieng(g, d, 1396, 72, 116);
     };
 
     const menNgoc = (g, d) => {
@@ -96,7 +96,7 @@
       const Y = 462; for (const [q0, r, w] of [[Math.PI / 16, 246, 35], [0, 226, 38]]) for (let i = 0; i < 16; i++) { const q = q0 + i * Math.PI / 8, c = g.createLinearGradient(0, -r, 0, -150); c.addColorStop(0, '#DDE9DA'); c.addColorStop(1, '#93B29F'); g.fillStyle = c; g.strokeStyle = '#5F826F99'; g.lineWidth = 2.4; canh(g, X, Y, q, r, w); }
       g.beginPath(); g.arc(X, Y, 158, 0, 7); g.fillStyle = '#E3C88F'; g.fill(); anhTron(g, d, X, Y, 150, '#F3EEDF', '#24483A');
       const sang = (f) => { g.save(); g.shadowColor = '#F4FAF0'; g.shadowOffsetY = 3; g.shadowBlur = 1; const r = f(); g.restore(); return r; };
-      sang(() => ghi(g, 'Thẻ đồng hành', X, 778, `600 48px ${S}`, '#35594A', 'center')); const y = sang(() => ghiTen(g, d.ten || MOI, X, d.phap ? 910 : 930, 880, 108, S, d.ten ? '#173528' : '#17352899', 'center')); if (d.phap) sang(() => ghiTen(g, `Pháp danh ${d.phap}`, X, y + 80, 840, 46, V, '#274A3B', 'center', '400')); sang(() => ghi(g, dongHanh(d), X, y + (d.phap ? 146 : 88), `400 42px ${V}`, '#274A3B', 'center'));
+      sang(() => ghi(g, chuV('Thẻ đồng hành'), X, 778, `600 48px ${S}`, '#35594A', 'center')); const y = sang(() => ghiTen(g, d.ten || MOI, X, d.phap ? 910 : 930, 880, 108, S, d.ten ? '#173528' : '#17352899', 'center')); if (d.phap) sang(() => ghiTen(g, chuV(`Pháp danh ${d.phap}`), X, y + 80, 840, 46, V, '#274A3B', 'center', '400')); sang(() => ghi(g, dongHanh(d), X, y + (d.phap ? 146 : 88), `400 42px ${V}`, '#274A3B', 'center'));
       trieng(g, d, X - 46, 1150, 92);
     };
     return { 'son-mai': sonMai, 'giay-do': giayDo, 'men-ngoc': menNgoc };
