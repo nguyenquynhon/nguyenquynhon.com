@@ -1,4 +1,4 @@
-"""Màn mở đầu app Sức khỏe tự thân (hình thứ hai Thầy Nhơn gửi 02/01/2027, nền xanh đậm): tách cảnh nền, logo, dải cọ, ba hình thẻ, biểu tượng app.
+"""Màn mở đầu app Sức khỏe tự thân (hình thứ hai Thầy Nhơn gửi 02/01/2027, nền xanh đậm): tách cảnh nền, dải cọ, ba hình thẻ. Logo và biểu tượng app: logo/suc-khoe-tu-than/xuat.py.
 Chữ, nút, biểu tượng nhỏ là HTML (app-thu/app.js, chao). Hình thứ nhất: mo-dau-1-goc-thay-gui.png. Chạy: python3 -I anh-goc/app/mo-dau/tach.py"""
 from pathlib import Path
 import cv2, numpy as np
@@ -46,15 +46,5 @@ def tach(x0, y0, x1, y1, lo, hi, dac=None):
 k = cv2.morphologyEx((np.abs(g - nen).max(2)[447:546, 152:890] > 90).astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))  # nét chữ xanh gần màu nền: lấp kín lòng dải cọ cho chữ không bị trong
 k = cv2.GaussianBlur(cv2.erode(k, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))).astype(np.float32), (5, 5), 0)
 tach(152, 447, 890, 546, 20, 110, k).save(RA / 'dai-co.webp', quality=90, method=6)
-yy, xx = np.mgrid[0:H, 0:W]; r = np.hypot(xx - CX, yy - CY); o = slice(CY - R - 6, CY + R + 6), slice(CX - R - 6, CX + R + 6)
-tron = np.clip(R - r + .5, 0, 1)[o]
-logo = Image.fromarray(np.dstack([g[o], tron * 255]).clip(0, 255).astype(np.uint8)); logo.save(RA / 'logo.webp', quality=92, method=6)
-logo.resize((240, 240), Image.LANCZOS).save(AP / 'bieu-tuong.webp', quality=92, method=6)  # thẻ app ở trang chủ web
 for t, (x0, y0, x1, y1) in {'ban-do': (144, 568, 286, 668), 'thuc-hanh': (144, 699, 289, 798), 'nhat-ky': (144, 830, 295, 927)}.items():
     Image.fromarray(g[y0:y1, x0:x1].astype(np.uint8)).save(RA / f'{t}.webp', quality=92, method=6)
-# biểu tượng app khi đưa ra màn hình điện thoại: logo trên nền xanh đậm, chừa lề cho khung tròn của Android
-def icon(co, tile, ten):
-    y, x = np.mgrid[0:co, 0:co]; t = np.clip(np.hypot(x - co / 2, y - co * .46) / (co * .72), 0, 1)[..., None]
-    b = Image.fromarray((np.array([38, 104, 78]) * (1 - t) + np.array([9, 42, 30]) * t).astype(np.uint8)).convert('RGBA'); k = int(co * tile)
-    b.alpha_composite(logo.resize((k, k), Image.LANCZOS), ((co - k) // 2, (co - k) // 2)); b.convert('RGB').save(AP / ten, optimize=True)
-icon(192, .9, 'icon-app-192.png'); icon(512, .9, 'icon-app-512.png'); icon(512, .76, 'icon-app-512-tron.png'); icon(180, .9, 'icon-app-180.png')
