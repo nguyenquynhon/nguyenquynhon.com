@@ -36,11 +36,11 @@ const dai = (t, x, y, w, h, c) => `<div class="dai" data-o style="left:${x}px;to
 const dau = (d, x, y, w, h, c, p) => `<div data-o style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;display:flex;flex-direction:column;justify-content:center;gap:10px;--c:${c * (d.co || 1)}px"><h1 style="color:${MAU[d.khung]}">${d.chu}</h1>${p ? `<div class="phu" style="font-size:${p}px">${d.phu}</div>` : ''}</div>`;
 const nhan = (d, x, y, w) => d.nhan ? `<div style="position:absolute;left:${x}px;width:${w}px;text-align:center;top:${y}px;font-size:29px"><span class="nh">${d.nhan}</span></div>` : '';
 // khổ khung: [rộng, cao, mép trên vùng trống, mép dưới vùng trống (đáy dải lời dặn)]
-const KHO = (k, b) => { const v = !/kh0[123]/.test(k); return { goc: v ? [1254, 1254, k === 'sukien' ? 484 : 272, k === 'sukien' ? 965 : 972] : [1199, 1312, 284, 1034], doc: v ? [1254, 1568, k === 'sukien' ? 484 : 272, k === 'sukien' ? 1278 : 1286] : [1199, 1499, 284, 1221], ngang: v ? [1254, 836, 170, 528] : [1199, 799, 166, 496] }[b]; };
+const KHO = (k, b) => { const v = !/kh0[123]/.test(k); return { goc: v ? [1254, 1254, k === 'sukien' ? 484 : 272, k === 'sukien' ? 965 : 972] : [1199, 1312, 284, 1034], doc: v ? [1254, 1568, k === 'sukien' ? 484 : 272, k === 'sukien' ? 1278 : 1286] : [1199, 1499, 284, 1221], ngang: v ? [1254, 836, 170, 528] : [1199, 799, 166, 496], the: v ? [1254, 658, 162, 398] : [1199, 629, 158, 372] }[b]; };
 // thứ tự lớp: khung, ảnh, chữ mờ chống sao chép, cành lá hoa của khung, rồi mới tới chữ
 const dung = (d, b, tl, x, y, f) => { const [W, CAO, t, day] = KHO(d.khung, b), [duoi, tren] = f(W, t, day), k = `${d.khung}-${b}`;
   return `<div style="position:absolute;left:${x}px;top:${y}px;width:${W}px;height:${CAO}px;transform:scale(${tl / W});transform-origin:0 0;filter:${y ? 'drop-shadow(0 14px 34px rgba(0,0,0,.6))' : 'none'}"><img src="${hinh(k)}" style="position:absolute;inset:0">${duoi}<img src="${hinh(k + '-tren')}" style="position:absolute;inset:0">${tren}</div>`; };
-const MAN = { fb: [1200, 1500], tt1: [1080, 1920], tt2: [1080, 1920], gg: [1200, 800] };
+const MAN = { fb: [1200, 1500], tt1: [1080, 1920], tt2: [1080, 1920], gg: [1200, 800], the: [1200, 630] };
 const canhTT = d => nen(d.nen, 'linear-gradient(rgba(6,28,15,.12),rgba(6,28,15,.2) 60%,rgba(4,20,11,.72) 82%)');
 const VE = {
   fb: d => dung(d, 'doc', 1200, 0, 0, (W, t, day) => { const hai = /<br>/.test(d.chu), n = d.buoc ? d.buoc.length : 0, L = 76, R = W - 152, dY = day - 62, D = dai(d.dan, 176, dY, W - 352, 62, 31);
@@ -54,6 +54,9 @@ const VE = {
     return ['', dau({ ...d, chu: d.chu.replace('<br>', ' ') }, 76, t, W - 152, 84, 68) + (n > 6 ? buoc(d.buoc, 150, y, W - 250, dY - y - 8, 3, 106, 30, 26, 1) : buoc(d.buoc, 190, y, W - 380, dY - y - 10, 1, n > 5 ? 82 : n > 3 ? 98 : 150, n > 3 ? 38 : 44, n > 3 ? 31 : 35)) + dai(d.dan, 176, dY, W - 352, 60, 31)]; }),
   gg: d => dung(d, 'ngang', 1200, 0, 0, (W, t, day) => { d = { ...d, chu: d.chu2 || d.chu, phu: d.phu.length > 32 ? d.phu.replace(' · ', '<br>').replace(' – ', '<br>') : d.phu, dan: d.dan.length > 30 ? d.dan.replace(/\s·\s(?!.*\s·\s)/, '<br>') : d.dan }; const x = W - 640 - 4, w = 486, dY = day - 62, hai = /<br>/.test(d.chu);
     return [hinhMo(d.anh, 60, 60, x - 88, day - 62), dau(d, x, t, w, dY - t + 4 - (d.nhan ? 72 : 14), hai ? 68 : 72, 30) + nhan(d, x, dY - 60, w).replace('29px', '25px') + dai(d.dan, x, dY - 4, w, 68, 23)]; }),
+  // thẻ chia sẻ link (anh-goc/og/tao.js)
+  the: d => dung(d, 'the', 1200, 0, 0, (W, t, day) => { const x = W - 644, w = d.khung === 'kh06' ? 404 : 432, hai = /<br>/.test(d.chu), them = d.nhan ? 52 : d.dan ? 62 : 0;
+    return [(d.mat ? anh(d.anh[0], 62, 58, x - 92, day - 50, d.anh[1]) : hinhMo(d.anh, 62, 58, x - 92, day - 50)), dau(d, x, t, w, day - t - them, hai ? 62 : 68, 29) + nhan(d, x, day - 50, w).replace('29px', '23px') + (d.dan ? dai(d.dan, x + 10, day - 58, w - 20, 54, 24).replace('font-size', 'padding:0 20px;white-space:nowrap;font-size') : '')]; }),
 };
 module.exports = { VE, MAN };
 if (require.main === module) (async () => {

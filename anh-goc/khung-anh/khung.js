@@ -1,6 +1,6 @@
 // KHUNG ẢNH CHUNG cho mọi bài đăng (Thầy Nhơn giao 02/01/2027): cảnh thật phía sau, tấm giấy ngà viền vàng kép
 // góc lõm, logo đặt trên đỉnh khung, tiêu đề bằng phông theo loại nội dung, ảnh trong khung vàng, lời dặn ở dải dưới.
-// Từ trưa 02/01/2027 ảnh bài đăng dùng BỘ 7 KHUNG của Thầy (tao.js); tấm giấy ngà ở đây chỉ còn cho ảnh chia sẻ link (anh-goc/og/tao.js) và ảnh bìa trang.
+// Từ trưa 02/01/2027 ảnh bài đăng dùng BỘ 7 KHUNG của Thầy (tao.js); tấm giấy ngà ở đây chỉ còn cho ảnh bìa trang.
 const fs = require('fs'), path = require('path');
 const GOC = path.join(__dirname, '../..');
 const css = fs.readFileSync(GOC + '/site/assets/style.css', 'utf8');
