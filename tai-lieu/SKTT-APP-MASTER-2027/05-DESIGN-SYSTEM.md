@@ -1,6 +1,6 @@
 # 05 · HỆ THỐNG THIẾT KẾ
 
-Áp cho `/app/`; trang chủ `/` giữ nguyên (Thầy chốt lại 02/01/2027). Các trang nội dung theo "TN – Tĩnh Mộc 2027"; hai bảng màu cùng họ giấy ngà, xanh tùng, son nên đi liền nhau được.
+Áp cho cổng chào và năm khu, ở `/` và `/app/` (Thầy chốt 02/01/2027). Các trang nội dung theo "TN – Tĩnh Mộc 2027"; hai bảng màu cùng họ giấy ngà, xanh tùng, son nên đi liền nhau được.
 
 ## 1. Màu
 
@@ -47,7 +47,7 @@ Chế độ tối (màn thiền, tập, và tùy chọn chung): nền `#16231D`,
 
 | Thứ tự | Khối | Cao khoảng | Ghi chú |
 |---|---|---|---|
-| A | Đầu trang: ấn triện, Thầy Nhơn, chuyên môn, thông báo, hồ sơ; dải tên Không gian ngay dưới | 92 | Chuông mở danh sách tin; không xin quyền thông báo |
+| A | Đầu trang: ấn triện, lời chào đúng tên khách, thông báo, hồ sơ | 56 | Chuông mở danh sách tin; không xin quyền thông báo |
 | B | Ngày dương, âm · lời chào | 76 | |
 | C | Thông điệp: ảnh thiên nhiên, một câu | 168 | Nút nghe chỉ khi có audio |
 | D | **Một ngày tỉnh thức**: bài, phút, Bắt đầu | 112 | Nút đậm duy nhất |

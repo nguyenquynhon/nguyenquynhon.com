@@ -1,23 +1,27 @@
 # 02 · KIẾN TRÚC THÔNG TIN
 
-## 1. Trang chủ Thầy Nhơn ở trên, Không gian ở dưới (Thầy chốt lại 02/01/2027)
+## 1. Cổng chào, rồi vào Không gian (Thầy chốt 02/01/2027, 16:01)
 
-Trang chủ nguyenquynhon.com **giữ nguyên**. Nút "Bắt đầu chăm sóc chính mình" mở **Không gian Sức khỏe Tỉnh thức** ở `/app/`. Điều này thay cho lựa chọn gộp làm một trước đó.
+Lần đầu gõ nguyenquynhon.com thì gặp **cổng chào**. Khai tên gọi xong thì vào màn **Hôm nay**. Các lần sau vào thẳng Hôm nay, lời chào có tên khách ở góc trên.
 
 ```mermaid
 flowchart TD
-  G[Google, Facebook, Zalo] --> H["nguyenquynhon.com/ · Trang chủ Thầy Nhơn"]
-  G --> T[Các trang nội dung đang mở]
-  H -->|Bắt đầu chăm sóc chính mình| A["/app/ · Không gian Sức khỏe Tỉnh thức, năm khu"]
-  I[Biểu tượng đã cài] --> A
-  A -->|Khám phá mở bài| T
-  A -->|Chạm tên Thầy Nhơn| H
+  U[Gõ nguyenquynhon.com] --> Q{Máy đã nhớ khách?}
+  Q -->|Chưa| C[Cổng chào: Thầy Nhơn đón, hỏi tên] -->|Mời bạn vào| H[Hôm nay, năm khu]
+  Q -->|Rồi| H
+  G[Link bài viết, sự kiện, sản phẩm, Google] --> T[Vào thẳng trang đó]
+  H -->|Chạm ấn triện| V[Trang giới thiệu Thầy Nhơn, là trang chủ hiện nay]
+  H -->|Khám phá| T
 ```
 
-- **Uy tín.** Người vào thấy ngay có người sáng lập, điều hành: ấn triện đỏ, "Thầy Nhơn", "Yoga & Y học cổ truyền" đứng trên; "Không gian Sức khỏe Tỉnh thức" nằm ngay dưới. Áp cho màn chào và cả năm khu. Không dùng chân dung làm bìa app, không làm logo mới.
-- **Biểu tượng khi cài** là ấn triện đỏ, tên dưới biểu tượng là "Sức khỏe Tỉnh thức".
-- **Google.** Trang chủ không đổi nên không ảnh hưởng tới thứ hạng đang có. `/app/` để ngoài Google.
-- Bài viết chỉ có **một bản** ở địa chỉ web; Khám phá dẫn tới bản ấy, không chép lại.
+- **Cổng chào chỉ để giao tiếp:** ảnh thật của Thầy Nhơn, ấn triện đỏ, lời chào, xưng hô và tên, ngày sinh (không bắt buộc), nút "Mời bạn vào", đăng ký thành viên tùy chọn. Không thêm thông tin khác.
+- **Nhớ khách** trên chính máy đó. Xóa dữ liệu trình duyệt hoặc mở ẩn danh thì thấy lại cổng chào.
+- **Trang chủ hiện nay** giữ trọn nội dung và hình thức, chuyển thành trang giới thiệu có địa chỉ riêng.
+- **Google.** `/` có chữ sẵn: giới thiệu, dịch vụ, liên hệ, dữ liệu địa phương. Thứ hạng vẫn có thể thay đổi, nên đo trước và sau.
+- **Sự kiện sắp tới** nằm ngay dưới Thông điệp hôm nay, không dùng khung tin nổi chồng lên cổng.
+- Bài viết chỉ có **một bản** ở địa chỉ web; Khám phá dẫn tới bản ấy.
+
+Web đang chạy giữ nguyên cho tới khi Thầy duyệt bản xem thử.
 
 ## 2. Năm khu
 
