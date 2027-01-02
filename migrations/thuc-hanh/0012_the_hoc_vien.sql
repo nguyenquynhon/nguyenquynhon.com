@@ -51,3 +51,8 @@ CREATE TABLE IF NOT EXISTS the_anh (
   du_lieu TEXT NOT NULL,
   luc TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS the_khoa_ky (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  du_lieu TEXT NOT NULL,
+  luc TEXT NOT NULL
+);

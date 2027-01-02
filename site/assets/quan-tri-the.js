@@ -53,7 +53,7 @@
   }
   function ve() {
     const vung = h('div', {}), i = h('input', { type: 'search', value: tim, placeholder: 'Tìm tên, số điện thoại, mã thẻ', 'aria-label': 'Tìm', oninput: () => { tim = i.value; vung.replaceChildren(...ds()); } }); vung.append(...ds());
-    o.replaceChildren(h('h2', {}, 'Thẻ do Học viện cấp'), d.mo ? '' : h('p', { class: 'qt-the__bao' }, 'Chưa đặt khóa ký thẻ trên máy chủ, nên chưa cấp được thẻ.'), d.thu ? h('p', { class: 'qt-the__bao' }, 'Đang chạy thử. Mọi thẻ cấp lúc này đều ghi MẪU, không có giá trị xác thực.') : '',
+    o.replaceChildren(h('h2', {}, 'Thẻ do Học viện cấp'), d.mo ? '' : h('div', { class: 'qt-the__bao' }, h('p', {}, co('*') ? 'Phần cấp thẻ chưa bật. Thầy bấm nút này một lần, sau đó cấp được thẻ thật cho học viên và thành viên.' : 'Phần cấp thẻ chưa bật. Xin nhờ Thầy Nhơn bật.'), co('*') ? nut('Bật cấp thẻ', e => { const n = e.currentTarget; n.disabled = true; goi('/bat', {}).then(tai).catch(x => { n.disabled = false; n.after(h('p', { role: 'alert' }, x.message)); }); }, 1) : ''), d.thu ? h('p', { class: 'qt-the__bao' }, 'Đang chạy thử. Mọi thẻ cấp lúc này đều ghi MẪU, không có giá trị xác thực.') : '',
       h('div', { class: 'qt-the__loc', role: 'group', 'aria-label': 'Lọc' }, LOC.map(([k, t]) => h('button', { class: loc === k ? 'nut' : 'nut vien', type: 'button', 'aria-pressed': String(loc === k), onclick: () => { loc = k; mo = ''; ve(); } }, k === 'nguoi' ? t : `${t} (${d.ds.filter(LA[k]).length})`))), h('div', { class: 'qt-the__tim' }, i), vung, oKhoa());
   }
   const tai = () => goi('').then(x => { d = x; ve(); }).catch(e => o.replaceChildren(h('p', { class: 'mo' }, e.message)));

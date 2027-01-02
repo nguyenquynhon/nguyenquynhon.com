@@ -3,7 +3,8 @@
 // - Quản trị: qt/the/*                            · mỗi việc một quyền riêng (QUYEN), Admin '*' có đủ.
 // - Công khai: the/xac-thuc/<mã>                  · trang HTML, không đăng nhập, tra bằng mã ngẫu nhiên 24 byte, không tra được bằng số thẻ.
 // Mỗi lần đổi điều đã ký là một bản mới (the_ban) ký lại bằng Ed25519; bản cũ giữ nguyên, số thẻ không đổi. Trang xác thực luôn đọc bản mới nhất.
-// KHÓA: một Secret duy nhất THE_KHOA (Thầy đặt trong Cloudflare), sinh bằng kiem-thu/the/tao-khoa.mjs. Không có khóa thì không cấp, không xác thực được.
+// KHÓA: Admin bấm "Bật cấp thẻ" một lần trong quản trị, máy chủ tự sinh khóa và giữ ở bảng the_khoa_ky; khóa không bao giờ ra khỏi máy chủ, đừng trả về trình duyệt, đừng ghi log.
+// Chạy thử trên máy riêng thì dùng biến THE_KHOA, sinh bằng kiem-thu/the/tao-khoa.mjs (có khóa trong bảng thì bảng thắng). Không có khóa thì không cấp, không xác thực được.
 //   {"hien":"<mã khóa đang dùng>","ma":"<32 byte base64url, mã hóa đường dẫn>","ds":{"<mã khóa>":{"x":"…","d":"…","thu_hoi":false}}}
 //   Đổi khóa: thêm khóa mới vào ds, đổi "hien", giữ khóa cũ (bỏ "d" cũng được) để thẻ cũ vẫn xác thực. Lộ khóa: đặt thu_hoi:true rồi bấm "Ký lại" từng thẻ.
 //   Mã khóa bắt đầu bằng "thu-" là khóa thử: mọi thẻ và trang xác thực tự ghi MẪU – KHÔNG CÓ GIÁ TRỊ XÁC THỰC.
@@ -19,8 +20,8 @@ export const LOAI = { HV: 'STUDENT', CD: 'COMMUNITY', DH: 'COMPANION', HLV: 'COA
 const TEN_LOAI = { STUDENT: 'Thẻ học viên', COMMUNITY: 'Thẻ thành viên', COMPANION: 'Thẻ đồng hành', COACH: 'Thẻ huấn luyện viên' };
 const MAU_LOAI = { CD: 'COMMUNITY', DH: 'COMPANION', HLV: 'COACH' };   // thẻ học viên lấy màu theo khóa học
 // Màu thẻ Thầy Nhơn đã duyệt cho cấp. Duyệt thêm màu nào thì thêm vào đây, làm nền bằng anh-goc/the-hoc-vien/tao_nen.py và khai MAU trong site/assets/the/the-sktt.js.
-export const THE_MO = new Set(['YOGA']);
-const QUYEN = { '': 'the_xem', khoa: 'the_cap', cap: 'the_cap', 'tot-nghiep': 'the_tot_nghiep', 'bo-tot-nghiep': 'the_tot_nghiep', sua: 'the_ho_so', 'ky-lai': 'the_ho_so', 'thu-hoi': 'the_thu_hoi', 'doi-ma': 'the_thu_hoi' };
+export const THE_MO = new Set(['YOGA', 'COMMUNITY']);
+const QUYEN = { '': 'the_xem', khoa: 'the_cap', cap: 'the_cap', 'tot-nghiep': 'the_tot_nghiep', 'bo-tot-nghiep': 'the_tot_nghiep', sua: 'the_ho_so', 'ky-lai': 'the_ho_so', 'thu-hoi': 'the_thu_hoi', 'doi-ma': 'the_thu_hoi', bat: '*' };
 const ANH_TOI_DA = 160000, WEB = 'https://nguyenquynhon.com';
 
 export const THE_SQL = `
@@ -76,6 +77,11 @@ CREATE TABLE IF NOT EXISTS the_anh (
   du_lieu TEXT NOT NULL,
   luc TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS the_khoa_ky (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  du_lieu TEXT NOT NULL,
+  luc TEXT NOT NULL
+);
 `;
 
 // ---- mật mã (Web Crypto, không tự viết thuật toán) ----
@@ -106,6 +112,11 @@ export function kiemThe(c) {  // trả lời lỗi bằng tiếng Việt, '' là
 const goi = (c) => chuB(JSON.stringify(['SKTT-CARD-SIGNATURE-V1', ...TRUONG.map((k) => c[k])]));
 export function docKhoa(s) {
   try { const k = typeof s === 'string' ? JSON.parse(s) : s, h = k.ds[k.hien]; return h && h.x && h.d && !h.thu_hoi && tu64(k.ma).length === 32 ? k : null; } catch (e) { return null; }
+}
+const layKhoa = async (kho, bien) => { const r = (await kho.all('SELECT du_lieu FROM the_khoa_ky WHERE id=1'))[0]; return docKhoa(r ? r.du_lieu : bien); };
+async function batKhoa(kho) {   // sinh khóa thật một lần duy nhất; đã có thì giữ nguyên
+  const { x, d } = await crypto.subtle.exportKey('jwk', (await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify'])).privateKey), hien = 'sktt-' + ngayVN().slice(0, 7);
+  await kho.run('INSERT OR IGNORE INTO the_khoa_ky(id,du_lieu,luc) VALUES(1,?,?)', JSON.stringify({ hien, ma: u64(crypto.getRandomValues(new Uint8Array(32))), ds: { [hien]: { x, d } } }), nayISO());
 }
 async function ky(khoa, c) {
   const h = khoa.ds[khoa.hien], k = await crypto.subtle.importKey('jwk', { kty: 'OKP', crv: 'Ed25519', x: h.x, d: h.d }, { name: 'Ed25519' }, false, ['sign']);
@@ -157,9 +168,10 @@ async function choVe(khoa, r, anh) {
 // ---- quản trị ----
 export async function qtThe(kho, viec, phuong, t, { khoaThe, quyen = [], ai = 'Admin' } = {}) {
   const co = (q) => quyen.includes('*') || quyen.includes(q);
-  if (!Object.hasOwn(QUYEN, viec) || phuong !== (viec ? 'POST' : 'GET')) return viec === 'xem' && phuong === 'POST' ? (co('the_xem') ? xemThe(kho, docKhoa(khoaThe), t) : loi('Tài khoản này chưa được giao việc xem thẻ.', 403)) : loi('Không có chức năng này.', 404);
+  if (!Object.hasOwn(QUYEN, viec) || phuong !== (viec ? 'POST' : 'GET')) return viec === 'xem' && phuong === 'POST' ? (co('the_xem') ? xemThe(kho, await layKhoa(kho, khoaThe), t) : loi('Tài khoản này chưa được giao việc xem thẻ.', 403)) : loi('Không có chức năng này.', 404);
   if (!co(QUYEN[viec])) return loi('Tài khoản này chưa được giao việc ấy.', 403);
-  const khoa = docKhoa(khoaThe);
+  const khoa = await layKhoa(kho, khoaThe);
+  if (viec === 'bat') { if (khoa) return loi('Phần cấp thẻ đã bật rồi.', 409); await batKhoa(kho); return json({ ok: true }); }
   if (!viec) {
     const ds = (await kho.all(`${CHON} WHERE t.user_id IS NOT NULL ORDER BY t.luc DESC, t.card_id DESC LIMIT 2000`)).map((r) => { const c = JSON.parse(r.du_lieu); return { the: r.card_id, uid: r.user_id, loai: r.loai, khoa: r.khoa, ten: c.name, ten_khoa: c.programName, bat_dau: c.startedOn, xong: c.completedOn, han: c.validUntil, tn: c.graduation, tt: trangThai(c), ban: r.ban, khoa_ky: c.keyId }; });
     return json({ mo: !!khoa, thu: !!khoa && khoa.hien.startsWith('thu-'), mau: [...THE_MO], quyen: Object.values(QUYEN).filter((q, i, a) => a.indexOf(q) === i && co(q)), khoa: await kho.all('SELECT ma,ten,mau,bat_dau FROM the_khoa ORDER BY luc DESC'), ds,
@@ -216,7 +228,7 @@ async function capThe(kho, khoa, t, ai) {
 
 // ---- chủ thẻ ----
 export async function theCuaToi(kho, u, viec, phuong, t, { khoaThe } = {}) {
-  const khoa = docKhoa(khoaThe); if (!khoa) return json({ mo: false, the: [] });
+  const khoa = await layKhoa(kho, khoaThe); if (!khoa) return json({ mo: false, the: [] });
   if (viec === 'cua-toi' && phuong === 'GET') {
     const anh = await anhCua(kho, u.id), ds = [];
     for (const r of await kho.all(`${CHON} WHERE t.user_id=? ORDER BY t.thu_hoi, t.luc DESC`, u.id)) ds.push(await choVe(khoa, { ...r, c: JSON.parse(r.du_lieu) }, anh));
@@ -283,7 +295,7 @@ ${d.tn === 'GRADUATED' ? '<p class="txt__nho">Dấu tốt nghiệp là xác nh�
 <p class="txt__nho">Hỏi về thẻ: Thầy Nhơn, <a href="tel:0915472315">0915.472.315</a><br><a href="/">nguyenquynhon.com</a></p></main></body></html>`;
 }
 export async function xacThuc(kho, ma, { khoaThe, ip = '' } = {}) {
-  const khoa = docKhoa(khoaThe), d = quaNhieu(ip) ? { tt: 'NHIEU' } : khoa ? await traThe(kho, khoa, ma) : { tt: 'DONG' };
+  const khoa = await layKhoa(kho, khoaThe), d = quaNhieu(ip) ? { tt: 'NHIEU' } : khoa ? await traThe(kho, khoa, ma) : { tt: 'DONG' };
   return new Response(trangXacThuc(d), { status: { INVALID: 404, DONG: 503, NHIEU: 429 }[d.tt] || 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'x-robots-tag': 'noindex, nofollow, noarchive', 'x-frame-options': 'DENY', 'x-content-type-options': 'nosniff', 'strict-transport-security': 'max-age=31536000',
     'content-security-policy': "default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" } });
 }

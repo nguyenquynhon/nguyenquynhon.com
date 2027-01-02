@@ -9629,7 +9629,7 @@ PE_SO_TAY_HTML = f'''
   <nav class="pe-tab" aria-label="Các phần của sổ tay" data-pe-tabs>
     <a href="#so-tay-nhanh" data-pe-tab="so-tay-nhanh">Hôm nay</a><a href="#tien-trinh" data-pe-tab="tien-trinh">Tiến trình</a><a href="#nhat-ky" data-pe-tab="nhat-ky">Nhật ký</a>
     <a href="#thu-thach" data-pe-tab="thu-thach">Thử thách</a><a href="#nhac-nho" data-pe-tab="nhac-nho">Nhắc nhở</a>
-    <a href="#bai-da-luu" data-pe-tab="bai-da-luu">Bài đã lưu</a><a href="#du-lieu" data-pe-tab="du-lieu">Dữ liệu</a><a href="#tai-khoan" data-pe-tab="tai-khoan">Tài khoản</a></nav>
+    <a href="#bai-da-luu" data-pe-tab="bai-da-luu">Bài đã lưu</a><a href="#du-lieu" data-pe-tab="du-lieu">Dữ liệu</a><a href="#tai-khoan" data-pe-tab="tai-khoan">Tài khoản</a><a href="/the/">Thẻ của tôi</a></nav>
   <section class="pe-panel" id="so-tay-nhanh" data-pe-panel><h2>Ghi chép sau mỗi lần tập</h2><div data-so-tay-nhanh><p class="pe-ghi">Đang mở…</p></div></section>
   <section class="pe-panel" id="tien-trinh" data-pe-panel><h2>Tiến trình</h2><div data-pe="progress" data-pe-tat-ca></div></section>
   <section class="pe-panel" id="nhat-ky" data-pe-panel><h2>Nhật ký</h2><div data-pe="journal" data-pe-tat-ca></div></section>

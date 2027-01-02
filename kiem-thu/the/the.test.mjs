@@ -94,11 +94,11 @@ test('xóa nhật ký thì thẻ còn; xóa tài khoản thì mất tên, ảnh,
 });
 
 test('màu chưa duyệt thì chưa cấp; thẻ thành viên không có tốt nghiệp; HLV phải được công nhận; chưa có khóa thì đóng; chống dò mã', async () => {
-  const m = await dung(); assert.equal((await m.qt('cap', { uid: m.a.id, loai: 'CD' })).s, 400); assert.equal((await m.qt('khoa', { ten: 'x', mau: 'YHCT' })).s, 400);
-  THE_MO.add('COMMUNITY').add('COACH'); try {
+  const m = await dung(); assert.equal((await m.qt('cap', { uid: m.a.id, loai: 'DH' })).s, 400); assert.equal((await m.qt('khoa', { ten: 'x', mau: 'YHCT' })).s, 400);
+  THE_MO.add('COACH'); try {
     const { the } = (await m.qt('cap', { uid: m.a.id, loai: 'CD' })).d; assert.equal(the, 'SKTT-CD-000001'); assert.equal((await m.qt('tot-nghiep', { the, ngay: nay })).s, 400); assert.equal((await m.cua(m.a))[0].graduation, 'NOT_APPLICABLE');
     assert.equal((await m.cap(m.a)).s, 200, 'một người có cả hai loại'); assert.match((await m.qt('cap', { uid: m.a.id, loai: 'HLV' })).d.loi, /chưa được Thầy Nhơn công nhận/);
-  } finally { THE_MO.delete('COMMUNITY'); THE_MO.delete('COACH'); }
+  } finally { THE_MO.delete('COACH'); }
   const url = (await m.cua(m.a))[0].url; let n = 0; for (let i = 0; i < 45; i++) if ((await m.quet('x/' + 'A'.repeat(32), '7.7.7.7')).s === 429) n++; assert.equal(n, 5); assert.equal((await m.quet(url, '7.7.7.7')).s, 429);
   for (const k of [undefined, '', '{}', '{"hien":"a"}']) { m.moi.khoaThe = k; assert.equal((await m.cap(m.b)).s, k === undefined ? 503 : 503); assert.equal((await m.quet(url)).s, 503); assert.deepEqual((await m.a('the/cua-toi')).d, { mo: false, the: [] }); }
 });
@@ -112,4 +112,13 @@ test('trang quét mã: thẻ thật ghi hợp lệ, thẻ mẫu không bao giờ
   const { trangXacThuc: trang } = await import('../../worker/the.js'), d = { tt: 'VALID', the: 'SKTT-HV-000001', loai: 'Thẻ học viên' };
   const lay = async (r) => typeof r === 'string' ? r : r.text();
   assert.match(await lay(trang({ ...d, mau: false })), /Thẻ hợp lệ/); assert.doesNotMatch(await lay(trang({ ...d, mau: true })), /Thẻ hợp lệ/);
+});
+
+test('bật cấp thẻ: chỉ Admin, một lần; khóa do máy chủ sinh, không lộ ra ngoài; thẻ thật không ghi MẪU và quét ra hợp lệ', async () => {
+  const m = await dung(''); assert.equal((await m.qt('bat', {}, 'the_xem,the_cap,the_thu_hoi')).s, 403); assert.equal((await m.cap(m.a)).s, 503);
+  const r = await Promise.all([m.qt('bat', {}), m.qt('bat', {})]); assert.ok(r.some((x) => x.s === 200)); assert.equal((await m.qt('bat', {})).s, 409);
+  const k = await m.kho.all('SELECT du_lieu FROM the_khoa_ky'); assert.equal(k.length, 1); const bi = JSON.parse(k[0].du_lieu), d = bi.ds[bi.hien].d;
+  assert.equal((await m.qt('cap', { uid: m.a.id, loai: 'CD' })).d.the, 'SKTT-CD-000001'); assert.equal((await m.cap(m.a)).s, 200);
+  const the = await m.cua(m.a), q = await m.quet(the[0].url), qt = await m.qt(''); assert.ok(the.every((x) => x.mau === false)); assert.match(q.t, /Thẻ hợp lệ/); assert.equal(qt.d.mo && !qt.d.thu, true);
+  const het = JSON.stringify([r, the, q.t, qt.d, await (await m.a('xuat')).d]); assert.ok(!het.includes(d) && !het.includes(bi.ma), 'khóa không ra khỏi máy chủ');
 });
