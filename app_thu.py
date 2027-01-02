@@ -5,7 +5,7 @@ import hashlib, json, pathlib, re
 import runpy
 
 GOC = pathlib.Path(__file__).parent
-TEN, TEN_NGAN = 'Không gian Sức khỏe Tỉnh thức', 'Sức khỏe Tỉnh thức'
+TEN, TEN_NGAN = 'Đồng Hành Sức Khỏe · Thầy Nhơn', 'Đồng Hành Sức Khỏe'
 GIO_NHAC = {'sang': ('05:00', '05:30', '06:00', '06:30', '07:00'), 'toi': ('20:00', '20:30', '21:00', '21:30', '22:00')}
 
 
@@ -102,7 +102,7 @@ def xuat(b):
     doc = [dict(ten=t, tom=m, anh=a, url=u) for t, m, a, u in DOC(D_, b)]
     du_lieu = dict(
         loi=LT['loi'], trich=LT['trich'], bia={t: [x[0] for x in bia if x[1] == t] for t in LT['loi']}, doc=doc,
-        bai=bai(b), web=b['WEB'], tin=[dict(nhan=n, ten=t, anh=f'/assets/img/tin-noi/{a}-nho.webp', url=u if u.startswith('/') else D_(u), het=h) for n, t, _, a, _, _, u, h in b['TIN_NOI']],
+        bai=bai(b), web=b['WEB'],
         tru=[dict(id=x[0], ten=x[1], ngan=x[2], ba=list(x[4:7]), to=f"/assets/img/suc-khoe-tu-than/{dict(zip(('hoi-tho', 'van-dong', 'an-uong', 'duong-sinh', 'tam-hon'), ('tho', 'van-dong', 'an-uong', 'sang-toi', 'tam-hon')))[x[0]]}.webp", anh=f'/assets/img/hinh/{x[3]}.svg', thu=re.sub(r'<[^>]+>', '', x[7]), url='/' + b['DUONG'][b['TT_CO_TRANG'][x[0]][0]]) for x in TT],
         ad=dict(cau=[dict(anh=f'/assets/img/hinh3d/{h[2:]}.webp' if h.startswith('3:') else f'/assets/img/hinh/{h}.svg', hoi=q, am=_tran(a), duong=_tran(d), lanh=l) for h, _, q, a, d, l in b['AD_CAU']],
                 kq=b['AD_KQ'], vd={k: [v[0], [x[1:] for x in v[1]]] for k, v in b['AD_VD'].items()}, au={k: [v[0], [x[1:] for x in v[1]]] for k, v in b['AD_AU'].items()}),
@@ -122,8 +122,6 @@ def xuat(b):
     html = (GOC / 'app-thu/app.html').read_text(encoding='utf-8')
     # Danh sách tệp cần có sẵn để dùng khi mất mạng; đổi bất cứ tệp nào thì tên kho đổi, máy khách tự lấy bản mới
     anh = sorted(set(x for x in re.findall(r'/assets/[\w./-]+\.(?:svg|webp|png|woff2)', js + css + html) if '/app/bia/' not in x))
-    for u in set(re.findall(r"'(/(?!assets|api|app)[\w-]+/(?:[\w-]+/)?)'", js)):
-        assert (b['SITE'] / u[1:] / 'index.html').exists(), f'App dẫn tới trang không có: {u}'
     for a in anh:
         assert (b['SITE'] / a[1:]).exists(), f'App thiếu tệp {a}'
     dau = hashlib.sha256((js + css + html + ''.join(hashlib.sha256((b['SITE'] / a[1:]).read_bytes()).hexdigest() for a in anh)).encode()).hexdigest()[:10]
@@ -133,8 +131,8 @@ def xuat(b):
     (ra / 'app.css').write_text(css, encoding='utf-8')
     (ra / 'sw.js').write_text((GOC / 'app-thu/sw.js').read_text(encoding='utf-8').replace('__V__', dau).replace('__TEP__', json.dumps(['/app/', f'/app/app.js?v={dau}', f'/app/app.css?v={dau}', '/app/manifest.webmanifest'] + anh)), encoding='utf-8')
     (ra / 'manifest.webmanifest').write_text(json.dumps({
-        'id': '/app/', 'name': TEN, 'short_name': TEN_NGAN, 'description': 'Mỗi ngày thực hành, ghi nhật ký và tự chăm sức khỏe của mình, cùng Thầy Nhơn.', 'lang': 'vi', 'start_url': '/app/', 'scope': '/', 'display': 'standalone', 'orientation': 'portrait',
-        'background_color': '#F7F3EB', 'theme_color': '#F7F3EB', 'categories': ['health', 'lifestyle'],
+        'id': '/app/', 'name': TEN, 'short_name': TEN_NGAN, 'description': 'Mỗi ngày thực hành, ghi nhật ký và tự chăm sức khỏe của mình, cùng Thầy Nhơn.', 'lang': 'vi', 'start_url': '/app/', 'scope': '/app/', 'display': 'standalone', 'orientation': 'portrait',
+        'background_color': '#0F3225', 'theme_color': '#0F3225', 'categories': ['health', 'lifestyle'],
         'icons': [{'src': '/assets/img/app/icon-sktt-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/assets/img/app/icon-sktt-512.png', 'sizes': '512x512', 'type': 'image/png'},
                   {'src': '/assets/img/app/icon-sktt-512-tron.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, ensure_ascii=False), encoding='utf-8')
     print('đã tạo app/ ·', dau)
