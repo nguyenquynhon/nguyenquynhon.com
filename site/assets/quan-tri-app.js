@@ -5,7 +5,7 @@
   if (!o || !window.QT) return;
   const h = window.QT.h, API = '/api/thuc-hanh/qt/app';
   const TANG = { 'Hỏa': 'Tâm (tim mạch, giấc ngủ)', 'Mộc': 'Can (gan mật, gân cơ, mắt)', 'Thổ': 'Tỳ (dạ dày, đường ruột)', 'Kim': 'Phế (phổi, mũi họng, da)', 'Thủy': 'Thận (tiết niệu, lưng gối)' };
-  const DG = { day: ['Sáng dậy', { khoe: 'khỏe', vua: 'vừa', met: 'mệt' }], ngu: ['ngủ', { ngon: 'ngon', vua: 'tạm', kho: 'khó' }], nguoi: ['cuối ngày', { khoe: 'khỏe', vua: 'vừa', met: 'mệt' }], long: ['trong lòng', { an: 'an', vua: 'vừa', lo: 'lo, buồn' }] };
+  const DG = { day: ['Sáng dậy', { khoe: 'khỏe', vua: 'vừa', met: 'mệt' }], ngu: ['ngủ', { ngon: 'ngon', vua: 'tạm', kho: 'khó' }], nguoi: ['cuối ngày', { khoe: 'khỏe', vua: 'vừa', met: 'mệt' }], long: ['trong lòng', { an: 'an', vua: 'vừa', ban: 'bận tâm', lo: 'lo, buồn' }] };
   const CHO = { dau: 'đầu', mat: 'mắt', mui: 'mũi, họng', vaigay: 'cổ, vai, gáy', lung: 'lưng', goi: 'gối, khớp', te: 'tê tay chân', bung: 'bụng', nguc: 'tức ngực, khó thở', khac: 'chỗ khác' };
   const ngay = s => (s || '').slice(0, 10).split('-').reverse().join('/'), luc = t => new Date(t).toLocaleDateString('vi-VN');
   // Vai trò (02/01/2027): máy chủ giữ quyền ở worker/chuyen-sau.js

@@ -119,6 +119,8 @@ def xuat(b):
     for c in ('động tác', 'buổi sáng', 'buổi tối', 'bản đồ', 'Bản đồ', 'sức khỏe', 'Sức khỏe', 'hơi thở', 'một bên', 'dữ dội', 'thắt lưng', 'vai gáy', 'âm dương', 'chăm mình', 'căng thẳng', 'Thầy Nhơn', 'Trong ngày', 'thêm một', 'bác sĩ', 'hiểu mình', 'tu tập', 'trụ cột', 'dưỡng sinh', 'Dưỡng sinh', 'ngồi yên', 'tỉnh thức', 'biết ơn', 'chuỗi hạt', 'tâm hồn', 'tài khoản', 'mật khẩu', 'nhật ký', 'Nhật ký', 'hành trình', 'Hành trình', 'câu hỏi', 'tự thân', 'tiến bộ', 'bài viết', 'năm tạng', 'Đông y', 'thần số', 'Thần số', 'số học', 'dạ dày', 'giải mã', 'Giải mã', 'tư vấn', 'chia sẻ', 'Chia sẻ', 'đăng ký', 'Đăng ký', 'lưu tâm', 'lưng gối', 'ngủ dậy', 'Ngủ dậy', 'tuần trước', 'điện thoại'):
         js = js.replace(c, c.replace(' ', '\u00a0'))  # từ ghép không bị tách đôi khi xuống dòng
     css = (GOC / 'app-thu/app.css').read_text(encoding='utf-8')
+    # Viết px cho dễ đọc, khi dựng đổi cỡ chữ sang rem để mục Cỡ chữ và cài đặt chữ của trình duyệt phóng được mọi chỗ
+    css = re.sub(r'(font(?:-size)?:[^;{}]*)', lambda m: re.sub(r'(?<![\w.-])(\d*\.?\d+)px', lambda x: f'{float(x[1]) / 16:.5g}rem', m[0]), css)
     html = (GOC / 'app-thu/app.html').read_text(encoding='utf-8')
     # Danh sách tệp cần có sẵn để dùng khi mất mạng; đổi bất cứ tệp nào thì tên kho đổi, máy khách tự lấy bản mới
     anh = sorted(set(x for x in re.findall(r'/assets/[\w./-]+\.(?:svg|webp|png|woff2)', js + css + html) if '/app/bia/' not in x))  # hình năm trụ cột: bản nhỏ giữ sẵn, bản lớn xem tới đâu giữ tới đó (sw.js)
@@ -133,8 +135,8 @@ def xuat(b):
     (ra / 'app.css').write_text(css, encoding='utf-8')
     (ra / 'sw.js').write_text((GOC / 'app-thu/sw.js').read_text(encoding='utf-8').replace('__V__', dau).replace('__TEP__', json.dumps(['/app/', f'/app/app.js?v={dau}', f'/app/app.css?v={dau}', '/app/manifest.webmanifest'] + anh)), encoding='utf-8')
     (ra / 'manifest.webmanifest').write_text(json.dumps({
-        'id': '/app/', 'name': TEN, 'short_name': TEN_NGAN, 'description': 'Mỗi ngày thực hành, ghi nhật ký và tự chăm sức khỏe của mình, cùng Thầy Nhơn.', 'lang': 'vi', 'start_url': '/app/', 'scope': '/', 'display': 'standalone', 'orientation': 'portrait',
-        'background_color': '#F6F3EC', 'theme_color': '#F6F3EC', 'categories': ['health', 'lifestyle'],
+        'id': '/app/', 'name': TEN, 'short_name': TEN_NGAN, 'description': 'Mỗi ngày thực hành, ghi nhật ký và tự chăm sức khỏe của mình, cùng Thầy Nhơn.', 'lang': 'vi', 'start_url': '/app/', 'scope': '/', 'display': 'standalone',
+        'background_color': '#FAF8F2', 'theme_color': '#FAF8F2', 'categories': ['health', 'lifestyle'],
         'icons': [{'src': '/assets/img/app/icon-an-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/assets/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
                   {'src': '/assets/img/app/icon-an-512-tron.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, ensure_ascii=False), encoding='utf-8')
     print('đã tạo app/ ·', dau)
