@@ -13,3 +13,5 @@ html[data-nen=toi] u.c-ngay{background:#DFE5D8}html[data-nen=toi] u.c-toi{backgr
 html[data-nen=toi] .sao5 label{color:#A59C8A}html[data-nen=toi] .sao5 label.co{color:#E3C48F}
 html[data-nen=toi] :is(.cot14,.chuthich--s) u.m0{background:#8DB79C}html[data-nen=toi] :is(.cot14,.chuthich--s) u.m2{background:#E0977F}html[data-nen=toi] [type=checkbox]:not(:checked){appearance:none;border:1.5px solid var(--tren-o);border-radius:6px;background:transparent}
 html[data-nen=toi] :is(.tudg,.chosang .noi) button[aria-pressed=true]{background:#EAD8B7!important;border-color:#EAD8B7!important;color:#244537!important}
+
+html[data-nen=toi] .ngoac:before,html[data-nen=toi] .ngoac:after{color:#E3C48F}

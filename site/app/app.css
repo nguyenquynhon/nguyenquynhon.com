@@ -508,6 +508,14 @@ html[data-chuto] .luoi :is(a,button){font-size:min(4.8vw,1.3rem)!important}html[
 html[data-chuto] .tb-buoi{grid-template-columns:minmax(0,1fr)}html[data-chuto] .tb-tru{display:grid;grid-template-columns:minmax(0,1fr)}html[data-chuto] .tb-tru li{grid-template-columns:minmax(0,1fr) max-content}html[data-chuto] .tb-tru .tb-vach{display:none}
 html[data-chuto] .luoi>:not(b,small){font-size:min(4.8vw,1.3rem)!important}html[data-chuto] .luoi>* :not(b){font-size:min(3.4vw,1.1rem)!important}html[data-chuto] .luoiht b{font-size:min(3.8vw,1.1rem)}
 
+
+.ngoac{quotes:none}.ngoac:before,.ngoac:after{font-family:HoaiK,LoraK,Georgia,serif;font-weight:700;color:var(--c855B26);line-height:0}
+.tinh__loi .ngoac{display:block;position:relative;padding-left:36px}.tinh__loi .ngoac:before{content:"“";position:absolute;left:-3px;top:27px;font-size:3.875rem}
+.ngoac:after{content:"”";font-size:1.55em;vertical-align:-.34em;margin-left:2px}
+.ct__loi .ngoac{display:block}.ct__loi .ngoac:before{content:"“";display:block;height:26px;padding-top:30px;box-sizing:border-box;font-size:3.5rem;text-align:center}
+.tinh__loi .tinh__nguon{padding-left:36px}:is(.tinh__nguon,.ct__loi small) b{font-weight:600;color:var(--chu)}
+.ct__bia nav a{width:48px;height:48px;padding:0;justify-content:center;border-radius:50%}
+
 :root{--nga:#F7F1E6;--giay:#FFFCF6;--x:#244537;--x2:#244537;--v:#BD9454;--v2:#F4E8D4;--vang:#BD9454;--vc:#855B26;--be:#EAD8B7;--nhat:#DFE5D8;--chu:#36362E;--mo:#625B4E;--do:#963D32;--tren-o:#8B8171;--vien:#8B817138;--phu:#625B4E;--focus:#244537;--m-nen:#F7F1E6;--m-chu:#244537}
 
 .tinh__loi{background:var(--be)}.tinh__loi small,.tinh__loi p small{color:var(--mo)}
@@ -552,3 +560,5 @@ html[data-nen=toi] u.c-ngay{background:#DFE5D8}html[data-nen=toi] u.c-toi{backgr
 html[data-nen=toi] .sao5 label{color:#A59C8A}html[data-nen=toi] .sao5 label.co{color:#E3C48F}
 html[data-nen=toi] :is(.cot14,.chuthich--s) u.m0{background:#8DB79C}html[data-nen=toi] :is(.cot14,.chuthich--s) u.m2{background:#E0977F}html[data-nen=toi] [type=checkbox]:not(:checked){appearance:none;border:1.5px solid var(--tren-o);border-radius:6px;background:transparent}
 html[data-nen=toi] :is(.tudg,.chosang .noi) button[aria-pressed=true]{background:#EAD8B7!important;border-color:#EAD8B7!important;color:#244537!important}
+
+html[data-nen=toi] .ngoac:before,html[data-nen=toi] .ngoac:after{color:#E3C48F}

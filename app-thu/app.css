@@ -509,3 +509,11 @@ html[data-chuto] .ttt div{grid-template-columns:max-content 1fr;gap:12px}html[da
 html[data-chuto] .luoi :is(a,button){font-size:min(4.8vw,1.3rem)!important}html[data-chuto] .tuan7 b{font-size:min(5.2vw,1.3rem)!important}
 html[data-chuto] .tb-buoi{grid-template-columns:minmax(0,1fr)}html[data-chuto] .tb-tru{display:grid;grid-template-columns:minmax(0,1fr)}html[data-chuto] .tb-tru li{grid-template-columns:minmax(0,1fr) max-content}html[data-chuto] .tb-tru .tb-vach{display:none}
 html[data-chuto] .luoi>:not(b,small){font-size:min(4.8vw,1.3rem)!important}html[data-chuto] .luoi>* :not(b){font-size:min(3.4vw,1.1rem)!important}html[data-chuto] .luoiht b{font-size:min(3.8vw,1.1rem)}
+
+/* Câu tỉnh thức: dấu ngoặc kép cách điệu (Thầy dặn 02/01/2027, 21:25) */
+.ngoac{quotes:none}.ngoac:before,.ngoac:after{font-family:HoaiK,LoraK,Georgia,serif;font-weight:700;color:#855B26;line-height:0}
+.tinh__loi .ngoac{display:block;position:relative;padding-left:36px}.tinh__loi .ngoac:before{content:"“";position:absolute;left:-3px;top:27px;font-size:62px}
+.ngoac:after{content:"”";font-size:1.55em;vertical-align:-.34em;margin-left:2px}
+.ct__loi .ngoac{display:block}.ct__loi .ngoac:before{content:"“";display:block;height:26px;padding-top:30px;box-sizing:border-box;font-size:56px;text-align:center}
+.tinh__loi .tinh__nguon{padding-left:36px}:is(.tinh__nguon,.ct__loi small) b{font-weight:600;color:var(--chu)}
+.ct__bia nav a{width:48px;height:48px;padding:0;justify-content:center;border-radius:50%}
