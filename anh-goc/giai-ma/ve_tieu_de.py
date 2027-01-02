@@ -1,6 +1,7 @@
-"""Vẽ khối chữ tiêu đề "Giải mã · Bản đồ · Sức khỏe" (Thầy chọn mẫu 3, phông Yeseva One, 30/12/2026).
-Thầy chỉnh cùng ngày: "Giải mã Bản đồ" chung một dòng, chìa khóa đi xuống giữa hai chữ Sức và Khỏe. Cần: pip install fonttools; phông YesevaOne.ttf (Google Fonts, OFL).
-Chạy: python3 anh-goc/giai-ma/ve_tieu_de.py <đường dẫn YesevaOne.ttf>  → anh-goc/giai-ma/tieu-de.svg (build.py nhúng vào trang)."""
+"""Vẽ khối chữ tiêu đề "Giải mã · Bản đồ · Sức khỏe" (Thầy chọn mẫu 3, 30/12/2026).
+Từ 02/01/2027 dùng phông Texturina nét 800 (chữ khắc gỗ, sách in xưa), thay Yeseva One: Thầy Nhơn muốn phần Giải mã mang dấu ấn cổ xưa, không dùng phông hiện đại.
+Thầy chỉnh cùng ngày: "Giải mã Bản đồ" chung một dòng, chìa khóa đi xuống giữa hai chữ Sức và Khỏe. Cần: pip install fonttools; phông Texturina-800.ttf (Google Fonts, OFL; có ở /mnt/project-files/phong-chu-hoai-co/).
+Chạy: python3 anh-goc/giai-ma/ve_tieu_de.py <đường dẫn Texturina-800.ttf> → anh-goc/giai-ma/tieu-de.svg, rồi chép sang site/assets/img/giai-ma/tieu-de.svg (app dùng)."""
 import pathlib, sys
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -24,18 +25,18 @@ HO = {'ẢN': -.02, 'BẢ': -.04, 'ỨC': -.06, 'ĐỒ': -.02, 'HỎ': 0, 'IẢ'
 R = 860  # bề ngang khung
 LE, KHE = 20, 64                                  # lề hai bên; khe giữa SỨC và KHỎE cho chìa khóa đi qua
 CHAN, CAO1, CAO2, CAO3, CHAN2 = 292, 134, 204, 178, 304  # chân và cao của ỨC KHỎ; cao của S, của E; chân của S, E
-CAOT, CHANT = 54, 88                              # cao và chân của dòng trên
+CAOT, CHANT = 51, 86                              # cao và chân của dòng trên
 def rong(t, cao, ho): return dong(t, cao, 0, 0, ho, 0)[1]
 wS, wE = chu('S', CAO2, 0, 0)[1], chu('E', CAO3, 0, 0)[1]
-w1, w2 = wS + 4 + rong('ỨC', CAO1, 12), rong('KHỎ', CAO1, 0) + 6 + wE
+w1, w2 = wS + 4 + rong('ỨC', CAO1, 12), rong('KHỎ', CAO1, 5) + 6 + wE
 k = (R - 2 * LE - KHE) / (w1 + w2); print('co', round(k, 3))
-CAO1 *= k; CAO2 *= k; CAO3 *= k; wS *= k; wE *= k; w1 = wS + 4 + rong('ỨC', CAO1, 12); w2 = rong('KHỎ', CAO1, 0) + 6 + wE
+CAO1 *= k; CAO2 *= k; CAO3 *= k; wS *= k; wE *= k; w1 = wS + 4 + rong('ỨC', CAO1, 12); w2 = rong('KHỎ', CAO1, 5) + 6 + wE
 x = (R - w1 - w2 - KHE) / 2; K = x + w1 + KHE / 2 + 1; x2 = x + w1 + KHE   # K = trục chìa khóa
 lon = (chu('S', CAO2, x, CHAN2)[0] + dong('ỨC', CAO1, x + wS + 4, CHAN, 12, 0)[0]
-       + dong('KHỎ', CAO1, x2, CHAN, 0, 0)[0] + chu('E', CAO3, x2 + w2 - wE, CHAN2)[0])
-r1 = dong('GIẢI MÃ', CAOT, 0, 0, 8, 25)[1]
-tren = dong('GIẢI MÃ', CAOT, K - 52 - r1, CHANT, 8, 25)[0] + dong('BẢN ĐỒ', CAOT, K + 54, CHANT, 19, 38)[0]
-print('trên', round(K - 52 - r1), round(K + 54 + dong('BẢN ĐỒ', CAOT, 0, 0, 19, 38)[1]), 'dưới', round(x), round(x2 + w2), 'khóa', round(K))
+       + dong('KHỎ', CAO1, x2, CHAN, 5, 0)[0] + chu('E', CAO3, x2 + w2 - wE, CHAN2)[0])
+r1 = dong('GIẢI MÃ', CAOT, 0, 0, 7, 24)[1]
+tren = dong('GIẢI MÃ', CAOT, K - 52 - r1, CHANT, 7, 24)[0] + dong('BẢN ĐỒ', CAOT, K + 54, CHANT, 17, 54)[0]
+print('trên', round(K - 52 - r1), round(K + 54 + dong('BẢN ĐỒ', CAOT, 0, 0, 17, 54)[1]), 'dưới', round(x), round(x2 + w2), 'khóa', round(K))
 # chìa khóa: đầu là vòng tròn ôm đài sen, thân đi xuống giữa SỨC và KHỎE, răng ở dưới
 sen = 'M0 15C-7 6 -7 -6 0 -17C7 -6 7 6 0 15ZM-4 15C-16 13 -22 3 -20 -7C-11 -4 -6 4 -4 15ZM4 15C16 13 22 3 20 -7C11 -4 6 4 4 15Z'
 khoa = (f'<g transform="translate({K:.1f} 60)"><circle r="33" fill="none" stroke="url(#lt-v)" stroke-width="6"/><path fill="#FFF3CB" d="{sen}"/>'
