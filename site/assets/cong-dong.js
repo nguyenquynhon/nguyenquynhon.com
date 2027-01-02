@@ -104,7 +104,7 @@
     layHan(API + 'bai/' + encodeURIComponent(id)).then(r => r.json()).then(d => {
       const b = d.bai;
       if (!b) { oBai.replaceChildren(veCD, h('p', { class: 'cd-trong' }, 'Không tìm thấy bài.')); return; }
-      document.title = `${b.tieu_de} · Thầy Nhơn – Yoga & YHCT`;
+      document.title = `${b.tieu_de} · Thầy Nhơn – Yoga & Y học cổ truyền`;
       // Bài tu tập, phụng sự tại chùa: tiêu đề dùng phông mang nét nhà chùa (Thầy Nhơn giao 02/01/2027)
       if (/^(Tu tập|Phụng sự Tam Bảo)$/.test(b.loai)) oBai.classList.add('phat');
       const sap = sapToi(b, d.hom_nay);

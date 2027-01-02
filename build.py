@@ -52,7 +52,7 @@ def ld_nhan_dien():
     lien = [u for u in [LINK_FACEBOOK, LINK_TIKTOK, LINK_GOOGLE_MAPS, *LIEN_KET_KHAC] if u]
     nguoi = {'@type': 'Person', '@id': WEB + '/#nguoi', 'name': 'Nguyễn Quý Nhơn',
              'alternateName': ['Thầy Nhơn', 'Đức Nghiêm Trí', 'Thầy Nhơn Trị Liệu'],
-             'jobTitle': 'Y sĩ Y học cổ truyền', 'url': WEB + '/ve-toi/', 'image': WEB + '/assets/img/og-yoga-yhct.jpg',
+             'jobTitle': 'Y sĩ Y học cổ truyền', 'url': WEB + '/ve-toi/', 'image': WEB + '/assets/img/og-tinh-moc.jpg',
              'description': 'Người thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.',
              'knowsAbout': ['Y học cổ truyền', 'Xoa bóp bấm huyệt', 'Yoga trị liệu', 'Dưỡng sinh', 'Hơi thở và thiền'],
              'telephone': '+84915472315', 'email': 'ducnghiemtri@gmail.com', 'address': DIA_CHI_SEO,
@@ -61,7 +61,7 @@ def ld_nhan_dien():
              'alternateName': ['Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt', 'Thầy Nhơn', 'Nguyễn Quý Nhơn'],
              'description': 'Chăm sóc sức khỏe theo Y học cổ truyền: xoa bóp, bấm huyệt, Yoga trị liệu, dưỡng sinh tại Quảng Ngãi. Giấy phép hành nghề ' + GPHN + '.',
              'url': WEB + '/', 'telephone': '+84915472315', 'email': 'ducnghiemtri@gmail.com', 'address': DIA_CHI_SEO,
-             'image': WEB + '/assets/img/og-yoga-yhct.jpg', 'logo': WEB + '/assets/icon-512.png',
+             'image': WEB + '/assets/img/og-tinh-moc.jpg', 'logo': WEB + '/assets/icon-512.png',
              'openingHours': 'Mo-Su 08:00-19:00', 'priceRange': '150.000đ – 750.000đ',
              'areaServed': 'Quảng Ngãi', 'founder': {'@id': WEB + '/#nguoi'},
              'potentialAction': {'@type': 'ReserveAction', 'target': WEB + '/dat-lich/'}}
@@ -86,11 +86,14 @@ def mxh_bieu_tuong():
     return f'<dt>Kết nối</dt><dd class="mxh">{nut}</dd>' if nut else ''
 
 # Tên web hiện ở thẻ trình duyệt, Google, khi chia sẻ link, đầu trang (Thầy dặn 23/12/2026)
-TEN_WEB = 'Thầy Nhơn – Yoga & YHCT'
+TEN_WEB = 'Thầy Nhơn – Yoga & Y học cổ truyền'  # Thầy 02/01/2027: nhận diện chính, viết đủ chữ
+TEN_GON = 'Thầy Nhơn – Yoga & YHCT'  # dưới biểu tượng ngoài màn hình điện thoại, và cuối tiêu đề trang khi tên đủ làm tiêu đề quá 65 ký tự
 
 
 def gon_tieu_de(t, toi_da=65):
     """Google chỉ hiện khoảng 60 ký tự: bỏ bớt nhãn chuyên mục ở giữa (giữ tên bài đầu và tên thương hiệu cuối)."""
+    if t.endswith(' · ' + TEN_WEB) and len(t) > toi_da:
+        t = t[:-len(TEN_WEB)] + TEN_GON
     phan = t.split(' · ')
     while len(' · '.join(phan)) > toi_da and len(phan) >= 3 and len(phan[-2]) < max(len(x) for x in phan[:-1]):
         del phan[-2]
@@ -786,8 +789,8 @@ def trang(*a, **k):
     if a[0] in SKN or a[0] in SKN_CON:  # Thầy 31/12/2026: trang sự kiện không dùng chữ "miễn phí", kể cả ở chân trang
         html = re.sub(r'(<a [^>]*>[^<]*?) miễn phí', r'\1', html)
     html = html.replace('<!--SKN-->', doi_link(skn_the_trang_chu(), a[0]) if '<!--SKN-->' in html else '')
-    if a[0] == 'index.html':  # trang chủ có phần kết nối riêng (vuon__cuoi); tên web nằm trong trang, nhạc và liên hệ vào menu
-        html = re.sub(r'<a class="thuonghieu".*?</a>', '', html, flags=re.S)
+    if a[0] == 'index.html':  # trang chủ có phần kết nối riêng (tm__cuoi); tên web nằm trong trang, nhạc và liên hệ vào menu
+        html = re.sub(r'<a class="thuonghieu".*?</a>', '', html, flags=re.S).replace('<meta name="theme-color" content="#0F3D1F">', '<meta name="theme-color" content="#F7F4EF">')
         html = html.replace('</li></ul>\n      <a class="nut-tron nut-tien"', '</li>' + doi_link(VN_MENU_THEM, a[0]) + '</ul>\n      <a class="nut-tron nut-tien"')
         html = re.sub(r'<footer class="chan2">.*?</footer>\s*<div class="noi".*?</div>', '', html, flags=re.S)
         if 'data-mo-tho' not in html:  # không có nút nào mở hộp thở thì khỏi tải ảnh bìa video
@@ -837,15 +840,15 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{tieu_de}">
 <meta property="og:description" content="{mo_ta}">
-<meta property="og:image" content="{WEB}/assets/img/{ANH_OG.get(ten, 'og-yoga-yhct.jpg')}">
+<meta property="og:image" content="{WEB}/assets/img/{ANH_OG.get(ten, 'og-tinh-moc.jpg')}">
 {'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if ten != 'cong-dong/bai.html' and ANH_OG.get(ten, 'og/').startswith('og/') else ''}
 <meta name="twitter:card" content="summary_large_image">
 {schema_trang(ten, tieu_de, mo_ta, url)}{ld_nhan_dien() if ten in ('index.html', 'dat-lich.html', 'cham-soc.html') else ''}
 <meta name="theme-color" content="#0F3D1F">
 <link rel="icon" href="{goc}assets/favicon.png?v=att1">
 <link rel="apple-touch-icon" href="{goc}assets/apple-touch-icon.png?v=att1">
-<meta name="apple-mobile-web-app-title" content="{TEN_WEB}">
-<meta name="application-name" content="{TEN_WEB}">
+<meta name="apple-mobile-web-app-title" content="{TEN_GON}">
+<meta name="application-name" content="{TEN_GON}">
 <link rel="manifest" href="/manifest.webmanifest">
 {FONTS}
 <link rel="stylesheet" href="{goc}assets/style.css">{LN_CSS if ten in LN_TEN else ''}{AS_CSS if ten.startswith('phap-lanh/84-asana') or ten == 'quan-tri.html' else ''}
@@ -10073,8 +10076,6 @@ VN_MXH = [('tel:0915472315', 'Gọi điện 0915.472.315', '#2E9E4F', '<path d="
           (LINK_FACEBOOK, 'Facebook Thầy Nhơn', '#1877F2', '<path d="M14 8.500V6.800c0-.8.500-1.300 1.300-1.300H17V2.300h-2.600C11.600 2.300 10.500 4 10.500 6.400v2.100H8v3.200h2.500V22H14V11.700h2.700l.4-3.200z" fill="currentColor"/>'),
           (LINK_TIKTOK, 'TikTok Thầy Nhơn', '#111', '<path d="M16.600 2h-3.300v13.400a2.900 2.900 0 1 1-2.900-2.900c.3 0 .6 0 .9.1V9.200a6.300 6.300 0 1 0 5.300 6.200V8.600a7.600 7.600 0 0 0 4.400 1.400V6.700a4.400 4.400 0 0 1-4.400-4.400z" fill="currentColor"/>'),
           (LINK_GOOGLE_MAPS, 'Chỉ đường trên Google Maps', '#D93F32', '<path d="M12 2a7 7 0 0 0-7 7c0 5.200 7 13 7 13s7-7.800 7-13a7 7 0 0 0-7-7zm0 9.600A2.600 2.600 0 1 1 12 6.400a2.600 2.600 0 0 1 0 5.200z" fill="currentColor"/>')]
-VN_KHAM_PHA = [(CC_TEN, 'Hành trình Thầy Nhơn'), ('chung-nhan.html', 'Giấy phép, chứng nhận'), ('phap-lanh.html', 'Bài tập miễn phí'),
-               ('cd-nhat-ky.html', 'Nhật ký hành trình'), ('dong-hanh.html#dao-tao', 'Lớp đào tạo'), ('sk-san-pham.html', 'Sản phẩm & Sách')]
 VN_CHINH_SACH = [('quyen-rieng-tu.html', 'Chính sách quyền riêng tư'), ('phap-lanh/an-toan.html', 'An toàn khi thực hành'), ('cham-soc.html#gia', 'Giá dịch vụ')]
 
 
@@ -10094,35 +10095,20 @@ def _vn_ic(d):
     return f'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
 
 
-_VN_GOI = _vn_ic('<path d="M11 8h7l4 10-5 3a21 21 0 0 0 10 10l3-5 10 4v7a4 4 0 0 1-4 4A32 32 0 0 1 7 12a4 4 0 0 1 4-4"/>')
 _VN_SEN = ('<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M2 25c6-1 10 2 12 6 2 5 5 8 9 10C12 44 3 37 2 25zM46 25c-6-1-10 2-12 6-2 5-5 8-9 10 11 3 20-4 21-16z"/>'
            '<path d="M12 13c5 3 8 8 9 14l2 14C12 38 7 27 12 13zM36 13c-5 3-8 8-9 14l-2 14c11-3 16-14 11-28z"/><path d="M24 5c6 7 9 13 9 20 0 6-4 12-9 16-5-4-9-10-9-16 0-7 3-13 9-20z" stroke="#EBC66F" stroke-width="2"/></svg>')
-_VN_MU = '<svg class="hinh" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4 1 9l11 5 9-4.100V16h1.600V9z"/><path d="M5.500 12.600V16c0 1.500 3 3 6.500 3s6.500-1.500 6.500-3v-3.400L12 15.600z"/></svg>'
-_VN_LA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3C10 3 4 8 4 15c0 1.200.2 2.300.6 3.300C7 13 11 10 16 8c-5 3-9 7-11.500 13l1.800.8c.6-1.300 1.200-2.400 1.900-3.500C16 20 21 13 21 3z"/></svg>'
-# (hình, dòng 1, dòng 2, trang mở ra, biểu tượng, ô cổng x y rộng cao, ô nhãn x y rộng cao) — tọa độ trên tranh máy tính
-VN_CUA = [
-    ('triet-ly', 'Triết lý', 'Nhân Y Đạo', 'nyd-gt.html', '<path d="M24 38c-6-5-8-12 0-24 8 12 6 19 0 24zM24 38C14 39 8 33 7 21c6 1 10 4 12 8M24 38c10 1 16-5 17-17-6 1-10 4-12 8"/>', (198, 190, 294, 232), (232, 350, 242, 62)),
-    ('nen-tang', 'Nền tảng', 'chuyên môn', 'nen-tang.html', '<path d="M6 16 24 8l18 8-18 8zM6 25l18 8 18-8M6 33l18 8 18-8"/>', (1040, 192, 294, 232), (1060, 347, 242, 62)),
-    ('cham-soc', 'Chăm sóc và', 'dưỡng sinh', 'cham-soc-duong-sinh.html', '<path d="M5 32c6-5 11-4 16 0h7c4 0 4 5 0 5h-8M28 36l12-7c4-2 6 2 3 5L31 43H17l-5-3M25 24c-1-9 5-14 15-14 0 10-5 15-15 14zM25 24l8-8"/>', (108, 412, 316, 236), (146, 576, 260, 62)),
-    ('tu-cham-soc', 'Sức khỏe', 'tự thân', 'suc-khoe-tu-than.html', '<path d="M10 38C8 20 20 8 41 8c0 21-12 33-29 28zM7 42 28 21"/>', (1106, 412, 316, 238), (1128, 575, 258, 62)),
-    ('dao-tao', 'Đào tạo và', 'truyền nghề', 'dong-hanh.html#dao-tao', '<path d="M4 19 24 10l20 9-20 9zM13 24v10c6 5 16 5 22 0V24M8 21v14"/>', (108, 645, 312, 264), (147, 827, 248, 74)),
-    ('phung-su', 'Nhật ký', 'hành trình', 'cd-nhat-ky.html', '<path d="M24 41 8 25C3 19 6 10 14 9c5 0 8 3 10 6 2-3 5-6 10-6 8 1 11 10 6 16zM16 25l7-7 13 12M20 29l5 5"/>', (1114, 642, 308, 266), (1140, 824, 249, 76)),
+
+
+# Sáu cánh cửa, chỉ chữ, không hình (Thầy 02/01/2027): phông tên cửa theo đúng nội dung, cùng phông với trang mở ra.
+# (phông, nét, hệ số cỡ chữ cho sáu cửa trông đều nhau, tên, trang mở ra, xê dịch dọc vì mỗi phông ngồi cao thấp khác nhau)
+TM_CUA = [
+    ('--trang', 700, .93, 'Triết lý <br>Nhân Y Đạo', 'nyd-gt.html'),            # Merienda: bút lông cổ trang
+    ('--viet', 700, 1.08, 'Nền tảng <br>chuyên môn', 'nen-tang.html', '2px'),      # Old Standard: sách quốc ngữ xưa
+    ('--co', 700, 1, 'Chăm sóc & <br>dưỡng sinh', 'cham-soc-duong-sinh.html', '-2px'),  # Texturina: chữ khắc gỗ
+    ('--hoai', 700, 1.06, 'Sức khỏe <br>tự thân', 'suc-khoe-tu-than.html'),       # Bona Nova: sách báo 1970
+    ('--serif', 700, 1.06, 'Đào tạo & <br>truyền nghề', 'dong-hanh.html#dao-tao', '-1px'),  # EB Garamond: sách giáo khoa
+    ('--phat', 700, 1.15, 'Nhật ký <br>hành trình', 'cd-nhat-ky.html'),             # Charm: nét bút nhà chùa
 ]
-
-
-# Ba cổng có người: ảnh khung rộng phủ cả ô (anh-goc/trang-chu/cong_nguoi.py)
-VN_XA = {'dao-tao': ('dao-tao', 'Thầy Nhơn ngồi giảng bài trước lớp học'), 'phung-su': ('nhat-ky', 'Thầy Nhơn cùng mọi người ngồi thiền ở An Bình, Quảng Ngãi'),
-         'tu-cham-soc': ('tu-cham-soc', 'Người tập nghiêng mình trên thảm ngoài hiên nhà gỗ')}
-
-
-def _vn_cua(ten, d1, d2, h, ic, o, n):
-    vt = f'--x:{o[0]};--y:{o[1]};--w:{o[2]};--h:{o[3]};--nx:{n[0] - o[0]};--ny:{n[1] - o[1]};--nw:{n[2]};--nh:{n[3]}'
-    xa = VN_XA.get(ten)
-    anh = (f'<img src="assets/img/trang-chu/cong-{ten}-420.webp" alt="" width="420" height="180" loading="lazy" decoding="async">' if not xa else
-           f'<img class="vuon__xa" src="assets/img/trang-chu/cong-{xa[0]}-xa-300.webp" srcset="assets/img/trang-chu/cong-{xa[0]}-xa-300.webp 300w, assets/img/trang-chu/cong-{xa[0]}-xa-640.webp 640w" '
-           f'sizes="(min-width:1000px) 24vh, (min-width:600px) 266px, 147px" alt="{xa[1]}" width="640" height="554" loading="lazy" decoding="async">')
-    return (f'<li style="{vt}"><a href="{h}">{anh}'
-            f'<span class="vuon__nhan">{_vn_ic(ic)}<b>{d1} <br>{d2}</b></span></a></li>')
 
 
 # ---- Ba tin nổi trước khi vào trang chủ (Thầy giao 31/12/2026). Chỉ có ở trang chủ; mở link sự kiện hay bài viết thì vào thẳng. ----
@@ -10149,47 +10135,34 @@ def tin_noi():
 </dialog>'''
 
 
+# ---- Trang chủ "Tĩnh Mộc 2027" (định hướng Thầy giao 02/01/2027): một người thầy, hai trụ cột, sáu cánh cửa, một hành trình đồng hành.
+# Gọn một màn hình. CSS .tm và các biến --tn-* cuối style.css; ảnh Thầy: anh-goc/trang-chu/chan_dung_tinh_moc.py.
 home = f"""
-<div class="vuon">
-<picture class="vuon__nen"><source media="(min-width:1000px) and (min-height:560px) and (min-aspect-ratio:5/4)" type="image/webp" srcset="assets/img/trang-chu/vuon-mt-sang-1100.webp 1100w, assets/img/trang-chu/vuon-mt-sang-1536.webp 1536w" sizes="min(100vw, 150vh)"><img src="assets/img/trang-chu/vuon-dt-tren-sang-640.webp" srcset="assets/img/trang-chu/vuon-dt-tren-sang-640.webp 640w, assets/img/trang-chu/vuon-dt-tren-sang-1024.webp 1024w" sizes="100vw" alt="" width="1024" height="900" fetchpriority="high" decoding="async"></picture>
-<i class="vuon__la" aria-hidden="true"></i>
-<div class="vuon__san">
-  <h1 class="vuon__ten"><img src="assets/an-tam-tai-nho-192.png" alt="" width="64" height="64">{TEN_WEB}</h1>
-  <div class="vuon__danh">
-    <p class="vuon__cau">Hiểu mình <i>·</i> Biết chăm sóc <i>·</i> Sống tỉnh thức</p>
-    <p class="vuon__nghe">{_VN_LA}Y sĩ Y học cổ truyền</p>
-    <p class="vuon__goc">Y học cổ truyền và Yoga trị liệu làm gốc, <br>tích hợp các phương pháp chăm sóc tự nhiên.</p>
+<div class="tm">
+  <h1 class="tm__hieu"><img src="assets/an-tam-tai-nho-192.png" alt="" width="64" height="64"><span><b>Thầy Nhơn</b> <small>Yoga & Y học cổ truyền</small></span></h1>
+  <a class="tm__thay" href="{CC_TEN}" title="Về Thầy Nhơn"><img src="assets/img/trang-chu/thay-nhon-tinh-moc-800.webp" srcset="assets/img/trang-chu/thay-nhon-tinh-moc-480.webp 480w, assets/img/trang-chu/thay-nhon-tinh-moc-800.webp 800w, assets/img/trang-chu/thay-nhon-tinh-moc-1174.webp 1174w" sizes="(min-width:1000px) 46vw, (min-height:740px) 78vw, 50vw" alt="Về Thầy Nhơn: Thầy Nhơn mặc áo blouse trắng, khoanh tay mỉm cười" width="1174" height="1174" fetchpriority="high" decoding="async"></a>
+  <div class="tm__ten"><b>Nguyễn Quý Nhơn</b><small>Y sĩ Y học cổ truyền</small><p class="tm__cau">Hiểu mình · Biết chăm sóc · Sống tỉnh thức</p></div>
+  <nav class="tm__goc" aria-label="Hai trụ cột chuyên môn">
+    <a href="nt-yoga-ayurveda.html"><b>Yoga trị liệu</b><small>Vận động · Phục hồi</small></a>
+    <a href="nt-y-hoc-co-truyen.html"><b>Y học cổ truyền</b><small>Chăm sóc · Dưỡng sinh</small></a>
+  </nav>
+  <nav class="tm__cua" aria-label="Sáu cánh cửa"><ul>{''.join(f'<li><a href="{h}"><b style="font-family:var({f});font-weight:{n};--k:{k}{';--dy:' + dy[0] if dy else ''}">{t}</b></a></li>' for f, n, k, t, h, *dy in TM_CUA)}</ul></nav>
+  <div class="tm__hanh">
+    <!--SKN-->
+    <a class="tm__di" href="/app/"><span><b>Đồng hành sức khỏe</b><small>Bắt đầu chăm sóc chính mình</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <nav class="tm__kp" aria-label="Khám phá sức khỏe của bạn, không cần đăng nhập"><a href="{LT_TEN}">Thần số sức khỏe</a><a href="{DY_LOI_VAO}">Sức khỏe Đông y</a></nav>
   </div>
-  <div class="vuon__canh">
-    <a class="vuon__thay" href="{CC_TEN}" title="Về Thầy Nhơn"><img src="assets/img/trang-chu/chan-dung-tron-400.webp" srcset="assets/img/trang-chu/chan-dung-tron-400.webp 400w, assets/img/trang-chu/chan-dung-tron-720.webp 720w" sizes="(min-width:1000px) 19vh, (min-width:600px) 220px, 125px" alt="Về Thầy Nhơn: Thầy Nhơn mặc áo blouse trắng, khoanh tay mỉm cười" width="400" height="400" fetchpriority="high" decoding="async"></a>
-    <nav aria-label="Sáu cánh cửa"><ul class="vuon__cua">{''.join(_vn_cua(*c) for c in VN_CUA)}</ul></nav>
-  </div>
- <nav class="vuon__hai" aria-labelledby="vn-kp"><b class="vuon__moi" id="vn-kp">Khám phá sức khỏe của bạn</b>
-  <a class="vuon__kpo" href="{LT_TEN}"><img src="assets/img/kham-pha/than-so.svg" alt="" width="96" height="96"><span><b>Thần Số <br>Sức Khỏe</b><small>Xem từ tên và ngày sinh</small></span></a>
-  <a class="vuon__kpo" href="{DY_LOI_VAO}"><img src="assets/img/kham-pha/dong-y.svg" alt="" width="96" height="96"><span><b>Sức Khỏe <br>Đông Y</b><small>Xem từ biểu hiện cơ thể</small></span></a>
- </nav>
- <div class="vuon__doi">
-  <!--SKN-->
-  <a class="vuon__sk vuon__app" href="/app/"><img src="/assets/img/app/logo-sktt-dia.webp" alt="" width="120" height="120"><span><b>App Sức khỏe <span>tự thân</span></b> <small>Cần đăng nhập</small></span></a>
- </div>
-</div>
-<section class="vuon__cuoi" aria-label="Kết nối với Thầy Nhơn">
-  <div class="vuon__lh"><div class="vuon__mxh">{vuon_mxh()}</div><p><a href="tel:0915472315">0915.472.315</a><a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></p></div>
-  <div class="vuon__ghi">
-    <p>Giấy phép hành nghề: {GPHN} <span><i>· </i><a href="{LINK_GOOGLE_MAPS}" target="_blank" rel="noopener">5/5/3 Lê Lợi, Quảng Ngãi</a></span></p>
-    <p><em>Trang cá nhân chia sẻ tri thức và đồng hành chăm sóc sức khỏe tự nhiên. </em>Nội dung không thay thế việc thăm khám, chẩn đoán và điều trị y khoa.</p>
-  </div>
-  <nav class="vuon__kp" aria-label="Tìm hiểu thêm"><b>Tìm hiểu thêm</b><ul>{''.join(f'<li><a href="{u}">{t}</a></li>' for u, t in VN_KHAM_PHA)}</ul></nav>
-  <div class="vuon__bq"><p><a href="quan-tri.html" rel="nofollow" aria-label="Quản trị">©</a> <span data-nam>2026</span> <a href="index.html">nguyenquynhon.com</a> · Nguyễn Quý Nhơn</p>
-    <p>{' · '.join(f'<a href="{u}">{t}</a>' for u, t in VN_CHINH_SACH)} · <button type="button" data-noi aria-pressed="true">Hình nổi: <b>Bật</b></button></p></div>
-</section>
+  <section class="tm__cuoi" aria-label="Kết nối với Thầy Nhơn">
+    <div class="tm__mxh">{vuon_mxh()}</div>
+    <p>Giấy phép hành nghề: {GPHN}<br>Nội dung không thay thế thăm khám y khoa.</p>
+    <p class="tm__bq">{' · '.join(f'<a href="{u}">{t}</a>' for u, t in VN_CHINH_SACH)}<br><a href="quan-tri.html" rel="nofollow" aria-label="Quản trị">©</a> <span data-nam>2026</span> <a href="index.html">nguyenquynhon.com</a> · Nguyễn Quý Nhơn</p>
+  </section>
 </div>
 {tin_noi()}
 """
 # Menu trang chủ: thêm liên hệ, chính sách (đầu trang còn nút nhạc và nút menu)
 VN_MENU_THEM = (f'<li class="menu__lh"><a href="tel:0915472315">Gọi 0915.472.315</a><a href="{ZALO}" target="_blank" rel="noopener">Nhắn Zalo</a>'
-                f'<a href="{LINK_GOOGLE_MAPS}" target="_blank" rel="noopener">5/5/3 Lê Lợi, Quảng Ngãi</a><a href="quyen-rieng-tu.html">Quyền riêng tư</a><a href="quan-tri.html" rel="nofollow" aria-label="Quản trị">©</a>'
-                '<button type="button" data-noi aria-pressed="true">Hình nổi: <b>Bật</b></button></li>')
+                f'<a href="{LINK_GOOGLE_MAPS}" target="_blank" rel="noopener">5/5/3 Lê Lợi, Quảng Ngãi</a><a href="quyen-rieng-tu.html">Quyền riêng tư</a><a href="quan-tri.html" rel="nofollow" aria-label="Quản trị">©</a></li>')
 
 # ---- Bắt đầu chăm sóc chính mình: chọn nhu cầu hôm nay, mở đúng một bài (nút chính của trang chủ) ----
 BD_CHON = [('tho-bung', 'Muốn thở chậm lại', 'Thở bụng'), ('gian-co', 'Mỏi cổ, vai, gáy', 'Giãn vai gáy · 5 phút'), ('van-khop', 'Người cứng, ít vận động', 'Đánh thức khớp · 8 phút'),
@@ -11338,7 +11311,7 @@ def skn_the_trang_chu():
     nay = __import__('datetime').datetime.now(__import__('datetime').timezone.utc)
     for k, e in SKN.items():
         if __import__('datetime').datetime.fromisoformat(e['ket_thuc']) > nay:
-            return f'<a class="vuon__sk" href="{k}" data-het="{e["ket_thuc"]}">{_VN_MU}<span><b>{e["ten"]}</b> <small>{re.sub(r"(/20[0-9][0-9])$", r"<u>\1</u>", e["ngay_chu"])}</small></span><i aria-hidden="true">›</i></a>'
+            return f'<a class="tm__sk" href="{k}" data-het="{e["ket_thuc"]}"><span><b>{e["ten"]}</b> <small>{e["ngay_chu"]}</small></span><i aria-hidden="true">›</i></a>'
     return ''
 
 
@@ -11550,7 +11523,7 @@ ST_MOT_MAN = {'suc-khoe-tu-than.html', 'st-hoi-tho.html', AD_TEN, *ST_TRONG}  # 
 CN_THAN = {LT_TEN: luu_tam, **({DY_TEN: dong_y} if DY_MO else {}), AD_TEN: am_duong, CDT_TEN: chin_dong_tac, 'st-hoi-tho.html': hoi_tho_tru, 'st-hoi-tho-ba-lop.html': hoi_tho_ba_lop, 'st-hoi-tho-thuc-hanh.html': hoi_tho_tap, 'st-nam-tru-cot.html': nam_tru_cot, 'st-van-dong.html': van_dong_tru, _vqs: van_dong_quan_sat, _vdd: van_dong_dang_dau, 'st-an-uong.html': an_uong_tru, _aba: an_uong_bua_an, _ait: an_uong_it_lai, 'st-tam-hon.html': tam_hon_tru, _thb: tam_hon_ba_buoc, _thm: tam_hon_moi_ngay, 'st-duong-sinh.html': tu_duong_sinh, _dst: duong_sinh_toi, 'st-than-tam-tri.html': than_tam_tri, _tth: than_tam_tri_hieu, 'suc-khoe-tu-than.html': suc_khoe_tu_than, 'nyd-gt.html': nyd_tranh, GM_TEN: phap_danh, 'bat-dau.html': bat_dau, 'phap-lanh/an-toan.html': an_toan, 'index.html': home, 'phap-lanh.html': phap_lanh, 'dong-hanh.html': dong_hanh, 'sk-san-pham.html': sk_san_pham, 'cham-soc.html': cham_soc, 'cham-soc-duong-sinh.html': cham_soc_duong_sinh}
 # Tiêu đề ≤ 65 ký tự, từ khóa đứng đầu; mô tả ≤ 155 ký tự, nói rõ được gì, ở đâu (Thầy giao chuẩn SEO 23/12/2026).
 _t = lambda x: f'{x} · {TEN_WEB}'
-CN_TIEU_DE = {**{k: e['seo_tieu_de'] for k, e in SKN.items()}, **{k: f"{SKN_MUC[m][2]} · {e['ten_ngan']} {e['ngay_ngan']}" for k, (e, m) in SKN_CON.items()}, 'index.html': f'{TEN_WEB} | Chăm sóc sức khỏe tự nhiên tỉnh thức',
+CN_TIEU_DE = {**{k: e['seo_tieu_de'] for k, e in SKN.items()}, **{k: f"{SKN_MUC[m][2]} · {e['ten_ngan']} {e['ngay_ngan']}" for k, (e, m) in SKN_CON.items()}, 'index.html': f'{TEN_WEB} | Quảng Ngãi',
               'bat-dau.html': _t('Hôm nay bạn cần gì? Bài tập ngắn'), 'nyd-gt.html': _t('Triết lý Nhân Y Đạo'),
               'nen-tang.html': _t('Nền tảng chuyên môn'), 'cham-soc-duong-sinh.html': _t('Chăm sóc & Dưỡng sinh'),
               LT_TEN: _t('Thần số sức khỏe từ tên và ngày sinh'), DY_TEN: _t('Sức khỏe Đông y: ngũ tạng lục phủ'),
@@ -11682,7 +11655,7 @@ def _cn_doi(t, td, mt, than, goc):
 
 
 # Tên và biểu tượng khi khách lưu web ra màn hình điện thoại (25/12/2026)
-(SITE / 'manifest.webmanifest').write_text(json.dumps({'name': TEN_WEB, 'short_name': TEN_WEB, 'start_url': '/', 'display': 'browser', 'lang': 'vi', 'background_color': '#0F3225', 'theme_color': '#0F3D1F',
+(SITE / 'manifest.webmanifest').write_text(json.dumps({'name': TEN_WEB, 'short_name': TEN_GON, 'start_url': '/', 'display': 'browser', 'lang': 'vi', 'background_color': '#F7F4EF', 'theme_color': '#0F3D1F',
                'icons': [{'src': '/assets/icon-512.png?v=att1', 'sizes': '512x512', 'type': 'image/png'}, {'src': '/assets/apple-touch-icon.png?v=att1', 'sizes': '180x180', 'type': 'image/png'}]}, ensure_ascii=False), encoding='utf-8')
 
 # Trang gõ sai địa chỉ (22/12/2026): Cloudflare trả site/404.html kèm mã 404 (wrangler.jsonc: not_found_handling)
