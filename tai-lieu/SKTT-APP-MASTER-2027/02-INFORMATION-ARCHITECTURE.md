@@ -1,29 +1,23 @@
 # 02 · KIẾN TRÚC THÔNG TIN
 
-## 1. Một cửa vào (Thầy chốt 02/01/2027)
+## 1. Trang chủ Thầy Nhơn ở trên, Không gian ở dưới (Thầy chốt lại 02/01/2027)
 
-Gõ nguyenquynhon.com là vào thẳng màn **Hôm nay**. Không còn trang chủ giới thiệu riêng.
+Trang chủ nguyenquynhon.com **giữ nguyên**. Nút "Bắt đầu chăm sóc chính mình" mở **Không gian Sức khỏe Tỉnh thức** ở `/app/`. Điều này thay cho lựa chọn gộp làm một trước đó.
 
 ```mermaid
-flowchart LR
-  G[Google, Facebook, Zalo] --> A["nguyenquynhon.com/ (màn Hôm nay, năm khu)"]
+flowchart TD
+  G[Google, Facebook, Zalo] --> H["nguyenquynhon.com/ · Trang chủ Thầy Nhơn"]
   G --> T[Các trang nội dung đang mở]
-  T -->|Lưu, Thực hành bài này| A
+  H -->|Bắt đầu chăm sóc chính mình| A["/app/ · Không gian Sức khỏe Tỉnh thức, năm khu"]
+  I[Biểu tượng đã cài] --> A
   A -->|Khám phá mở bài| T
-  I[App đã cài ra màn hình chính] --> P["/app/ (cùng năm khu)"]
-  A --> M[Máy chủ dùng chung: bài, đặt lịch, tài khoản]
-  P --> M
+  A -->|Chạm tên Thầy Nhơn| H
 ```
 
-Để gộp mà không mất gì:
-
-- **Google.** `/` là HTML có chữ sẵn: tên "Thầy Nhơn – Yoga & Y học cổ truyền", hai chuyên môn, địa chỉ, điện thoại, liên kết tới các trang chính, dữ liệu địa phương. Lời chào và phần cá nhân hóa do máy khách điền sau. Tiêu đề và mô tả trang giữ như hiện nay. Thứ hạng vẫn có thể thay đổi, nên đo trước và sau.
-- **Khách mới.** Màn Hôm nay có một khối ngắn "Về Thầy Nhơn" và lối Đặt lịch, dẫn tới `/ve-toi/` và `/dat-lich/`. Không dùng chân dung làm bìa.
-- **Các phần của trang chủ cũ** (hai trụ cột, sáu cửa, sự kiện, chứng nhận, liên hệ) chia về năm khu, không bỏ phần nào. Mã trang chủ cũ giữ trong kho để quay lại được.
-- **App đã cài** vẫn mở ở `/app/`, không hỏng biểu tượng hay dữ liệu trên máy; cùng tên miền nên `/` và `/app/` dùng chung dữ liệu ấy.
+- **Uy tín.** Người vào thấy ngay có người sáng lập, điều hành: ấn triện đỏ, "Thầy Nhơn", "Yoga & Y học cổ truyền" đứng trên; "Không gian Sức khỏe Tỉnh thức" nằm ngay dưới. Áp cho màn chào và cả năm khu. Không dùng chân dung làm bìa app, không làm logo mới.
+- **Biểu tượng khi cài** là ấn triện đỏ, tên dưới biểu tượng là "Sức khỏe Tỉnh thức".
+- **Google.** Trang chủ không đổi nên không ảnh hưởng tới thứ hạng đang có. `/app/` để ngoài Google.
 - Bài viết chỉ có **một bản** ở địa chỉ web; Khám phá dẫn tới bản ấy, không chép lại.
-
-Trang chủ đang chạy giữ nguyên cho tới khi Thầy duyệt bản xem thử.
 
 ## 2. Năm khu
 
@@ -102,7 +96,7 @@ Giữ kiểu `#` đang chạy để không hỏng liên kết đã chia sẻ và
 /quan-tri/                Quản trị (không hiện, không lập chỉ mục)
 ```
 
-`sitemap.xml` giữ 77 địa chỉ. Bài ẩn chỉ vào sitemap sau khi Thầy duyệt mở lại. `/app/` để ngoài Google, vì `/` đã là bản cho Google đọc.
+`sitemap.xml` giữ 77 địa chỉ. Bài ẩn chỉ vào sitemap sau khi Thầy duyệt mở lại. `/app/` để ngoài Google, vì trang chủ và các trang nội dung đã là bản cho Google đọc.
 
 ## 5. Quy tắc
 

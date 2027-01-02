@@ -5,7 +5,7 @@
 | Yêu cầu | Trạng thái |
 |---|---|
 | Manifest, tên, tên ngắn, standalone | ✓ |
-| Icon 192, 512, maskable, Apple 180 | ✓, chờ logo mới |
+| Icon 192, 512, maskable, Apple 180 | ✓, ấn triện đỏ |
 | Service worker, ngoại tuyến | ✓ trong `/app/` |
 | Hướng dẫn cài iPhone, Android, cảnh báo khi mở trong Zalo, Facebook | ✓ |
 | Safe-area | ✓ `viewport-fit=cover` |

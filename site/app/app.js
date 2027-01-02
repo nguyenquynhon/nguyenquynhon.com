@@ -49,7 +49,8 @@
     ['nhat-ky', 'Nhật ký', N('<path d="M6 3.500h11.500a1.500 1.500 0 0 1 1.500 1.500v14a1.500 1.500 0 0 1-1.500 1.500H6zM6 3.500v17M3.800 8H6M3.800 12H6M3.800 16H6M9.500 8.500h6M9.500 12h6M9.500 15.500h3.500"/>')],
     ['cua-toi', 'Của tôi', N('<circle cx="12" cy="8" r="4"/><path d="M4 20.500c.8-4.300 4-6.500 8-6.500s7.200 2.200 8 6.500"/>')]];
   const veThanh = (k) => { thanh.innerHTML = MUC.map(([m, t, i]) => `<a href="#${m}"${m === 'thuc-hanh' ? ' class="giua-t"' : ''}${m === k ? ' aria-current="page"' : ''}><i>${i}</i><span>${t}</span></a>`).join(''); };
-  const dau = (t, ve, phu = '') => `<header class="dau">${ve ? `<a class="ve" href="#${ve}" aria-label="Quay lại">‹</a>` : ''}<h1>${t}</h1>${phu ? `<p>${phu}</p>` : ''}</header>`;
+  const KHU = ['Khám phá', 'Thực hành', 'Nhật ký', 'Của tôi'];
+  const dau = (t, ve, phu = '') => `<header class="dau">${ve ? `<a class="ve" href="#${ve}" aria-label="Quay lại">‹</a>` : KHU.includes(t) ? '<img class="dau__an" src="/assets/an-tam-tai-nho-192.png" alt="" width="38" height="38">' : ''}<h1>${t}${!ve && KHU.includes(t) ? '<small>Thầy Nhơn · Sức khỏe Tỉnh thức</small>' : ''}</h1>${phu ? `<p>${phu}</p>` : ''}</header>`;
   const hang = (ds) => `<ul class="hang">${ds.map(([h, t, m, u, ngoai]) => `<li><a href="${u}"${ngoai ? ' target="_blank" rel="noopener"' : ''}>${im(h, 48)}<span><b>${t}</b>${m ? `<small>${m}</small>` : ''}</span><i>›</i></a></li>`).join('')}</ul>`;
   const AN = '<p class="an">Không thay thế khám và điều trị. Nguy cấp gọi <a href="tel:115">115</a>.</p>';
 
@@ -63,7 +64,9 @@
   const XH = ['Bạn', 'Anh', 'Chị', 'Cô', 'Chú', 'Bác', 'Thầy', 'Sư cô'];
   const oTen = () => { const g = kho.goi || {}, rieng = g.x && !XH.includes(g.x); return `<label class="o-ten"><span class="an-chu">Tên gọi của bạn</span><input name="goi" maxlength="40" autocomplete="nickname" placeholder="Tên bạn muốn được gọi" value="${esc(g.t)}"></label>
     <fieldset class="xh"><legend>Xưng hô</legend><div>${XH.map((x) => `<label><input type="radio" name="xh" value="${x}"${(g.x || 'Bạn') === x ? ' checked' : ''}><span>${x}</span></label>`).join('')}<label><input type="radio" name="xh" value="*"${rieng ? ' checked' : ''}><span>Tự ghi</span></label></div><input name="xhr" maxlength="20" aria-label="Xưng hô tự ghi" placeholder="Ví dụ: Ông, Bà, Em"${rieng ? '' : ' hidden'} value="${rieng ? esc(g.x) : ''}"></fieldset>`; };
-  const chao = () => `<form class="kchao" id="fgoi"><img class="kchao__anh" src="/assets/img/trang-chu/nui-som-dt.webp" alt=""><div class="kchao__dau"><img src="/assets/img/app/logo-sktt-dia.webp" alt="" width="76" height="76"><p>Không gian Sức khỏe Tỉnh thức</p><small>Hiểu mình · Biết chăm sóc · Sống tỉnh thức</small></div>
+  // Thương hiệu Thầy Nhơn luôn đứng trên, Không gian nằm dưới (Thầy chốt 02/01/2027). Chạm vào thì về trang chủ.
+  const nhaThay = () => `<a class="nhathay" href="/" target="_blank" rel="noopener"><img src="/assets/an-tam-tai-nho-192.png" alt="" width="52" height="52"><span><b>Thầy Nhơn</b><small>Yoga &amp; Y học cổ truyền</small></span></a>`;
+  const chao = () => `<form class="kchao" id="fgoi"><img class="kchao__anh" src="/assets/img/trang-chu/nui-som-dt.webp" alt=""><div class="kchao__dau">${nhaThay()}<p>Không gian Sức khỏe Tỉnh thức</p><small>Do Thầy Nhơn sáng lập và đồng hành</small></div>
     <div class="kchao__than"><h1>Chúng tôi có thể gọi bạn là gì?</h1><p>Bạn có thể dùng bất kỳ tên gọi nào khiến mình thấy thoải mái.</p>${oTen()}
     <button class="nut">Bắt đầu hành trình của tôi</button><button class="nut vien" type="button" data-tudo>Khám phá tự do</button><a class="chu" href="#ket-noi">Tôi muốn kết nối sâu hơn</a><p class="nho">Tên gọi chỉ lưu trên máy này. Bạn đổi hoặc xóa lúc nào cũng được.</p></div></form>`;
   const tenGoiMan = () => dau('Tên gọi của bạn', 'cua-toi') + `<div class="ruot"><form class="the" id="fgoi">${oTen()}<button class="nut">Lưu tên gọi</button>${kho.goi ? '<button class="chu" type="button" data-xoaten>Xóa tên gọi trên máy này</button>' : ''}</form><p class="an">Tên gọi chỉ để app chào bạn. Đây không phải tài khoản, không gửi đi đâu.</p></div>`;
@@ -135,7 +138,7 @@
   const buoiCua = (x) => { if (x.k) return x.k; const g = parseInt(x.g, 10); return g >= 3 && g < 11 ? 'sang' : g >= 11 && g < 18 ? 'ngay' : 'toi'; };
   const tuanNay = () => { const t = new Date(), l = (t.getDay() + 6) % 7; return `<ul class="tuan7" aria-label="Tuần này">${['Hai', 'Ba', 'Tư', 'Năm', 'Sáu', 'Bảy', 'CN'].map((n, i) => { const d = lui(l - i), k = ma(d), a = AL(d), nd = `<small>${n}</small><b>${d.getDate()}</b><em>${a.d === 1 ? `1/${a.m}` : a.d}</em>${cham3(k)}`; return `<li${k === ma() ? ' class="nay"' : ''}>${k <= ma() ? `<a href="#lich/${k}">${nd}</a>` : `<span>${nd}</span>`}</li>`; }).join('')}</ul>`; };
   const tenGoi = () => (kho.goi && kho.goi.t) || (kho.hs && kho.hs.ten) || (kho.tk && kho.tk.ten) || '';
-  const daiDien = (r) => (kho.anh ? `<img class="daidien" src="${kho.anh}" alt="" width="${r}" height="${r}">` : tenGoi() ? `<span class="daidien" style="width:${r}px;height:${r}px;font-size:${Math.round(r * .44)}px" aria-hidden="true">${esc(tenGoi().trim().split(/\s+/).pop()[0].toUpperCase())}</span>` : `<img class="daidien" src="/assets/img/app/logo-sktt-dia.webp" alt="" width="${r}" height="${r}">`);
+  const daiDien = (r) => (kho.anh ? `<img class="daidien" src="${kho.anh}" alt="" width="${r}" height="${r}">` : tenGoi() ? `<span class="daidien" style="width:${r}px;height:${r}px;font-size:${Math.round(r * .44)}px" aria-hidden="true">${esc(tenGoi().trim().split(/\s+/).pop()[0].toUpperCase())}</span>` : `<span class="daidien" style="width:${r}px;height:${r}px" aria-hidden="true"><svg viewBox="0 0 24 24" width="${Math.round(r * .6)}" height="${Math.round(r * .6)}" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.500c.8-4.300 4-6.500 8-6.500s7.200 2.200 8 6.500"/></svg></span>`);
 
   /* ---- Bài viết: nhật ký mới lấy thẳng từ web (Thầy Nhơn đăng bài là app có), giữ bản gần nhất để đọc danh sách khi mất mạng ---- */
   let bv = null, bvLuc = 0;
@@ -159,7 +162,7 @@
   const truLon = () => `<ul class="trulon">${D.tru.map((t, i) => `<li${noTru(t.id) ? ' class="xong"' : ''}><a href="#tru/${t.id}"><img src="${i ? nhoTru(t) : hinhTru(t.id)}" alt="" width="900" height="985" loading="lazy"><b>${t.ten}${noTru(t.id) ? '<small>Hôm nay đã chăm</small>' : ''}</b></a></li>`).join('')}</ul>`;
   const CONGCU = () => [[HINH.bando, 'Bản đồ sức khỏe', '#ban-do'], [HINH.amduong, 'Thể trạng âm dương', '#ban-do/am-duong'], [HINH.sach, 'Thư viện', '#bai-viet']];
   const congCu = () => `<ul class="cc3">${CONGCU().map(([h, t, u]) => `<li><a href="${u}">${im(h, 46)}<b>${t}</b></a></li>`).join('')}</ul>`;
-  const thuongHieu = () => `<header class="kdau"><img src="/assets/img/app/logo-sktt-dia.webp" alt="" width="36" height="36"><b>Sức khỏe Tỉnh thức</b><a href="#tin" aria-label="Thông tin mới">${NET2('<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21h4"/>')}</a><a href="#cua-toi" aria-label="Của tôi">${daiDien(34)}</a></header>`;
+  const thuongHieu = () => `<header class="kdau">${nhaThay()}<a href="#tin" aria-label="Thông tin mới">${NET2('<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21h4"/>')}</a><a href="#cua-toi" aria-label="Của tôi">${daiDien(34)}</a></header><p class="khonggian">Không gian Sức khỏe Tỉnh thức</p>`;
   const homNay = () => {
     const d = new Date(), a = AL(d), x = loiNgay(d), l = le(d), c = goiYBai() || bai('quan-sat-tho'), da = nay().lam.some((y) => y.b === c.id), tin = tinMoi().slice(0, 3);
     return `${thuongHieu()}<div class="ruot ruot--hn"><div class="hn-chao"><p>${THU[d.getDay()]}, ${d.getDate()}/${d.getMonth() + 1} · ${a.d} ${thangAL(a).toLowerCase()} âm lịch${l ? ` · ${l}` : ''}</p><h1>${loiChao()}</h1></div>
@@ -685,7 +688,7 @@
   const veHinh = async (b) => {
     const c = $('.hinhcs canvas'), g = c.getContext('2d'), t = new Date(), x = loiNgay(t), a = AL(t); hinh = null;
     const tai = (u) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = u; });
-    const [nen, logo] = await Promise.all([tai(x.anh), tai('/assets/img/app/logo-sktt-dia.webp'), document.fonts.load('700 60px LoraK', 'ệ'), document.fonts.load('700 60px LoraK', 'a')]);
+    const [nen, logo] = await Promise.all([tai(x.anh), tai('/assets/an-tam-tai-nho-192.png'), document.fonts.load('700 60px LoraK', 'ệ'), document.fonts.load('700 60px LoraK', 'a')]);
     g.fillStyle = '#0F3225'; g.fillRect(0, 0, 1080, 1350); if (nen) { const r = Math.max(1080 / nen.width, 1350 / nen.height), w = nen.width * r, h = nen.height * r; g.drawImage(nen, (1080 - w) / 2, (1350 - h) / 2, w, h); }
     const m = g.createLinearGradient(0, 0, 0, 1350); [[0, '#0B2419c8'], [.3, '#0B241940'], [.48, '#0B241966'], [.72, '#0B2419e6'], [1, '#0B2419f7']].forEach(([p, k]) => m.addColorStop(p, k)); g.fillStyle = m; g.fillRect(0, 0, 1080, 1350);
     const chu = (s, y, f, k) => { g.font = f; g.fillStyle = k; g.fillText(s, 540, y); }; g.textAlign = 'center'; g.shadowColor = '#000a'; g.shadowBlur = 14;
@@ -693,7 +696,7 @@
     chu(tenNgay(t), 92, '600 38px system-ui,sans-serif', '#FFF6DC'); chu(`Âm lịch ${a.d} ${thangAL(a).toLowerCase()}, năm ${namAL(t, a)}`, 146, '400 34px system-ui,sans-serif', '#FBE3A2');
     if (b === 'hanh-trinh') { const n = ngayTap().length, l = chuoiNgay(); chu(String(n), 850, '700 250px LoraK,Georgia,serif', '#FBE3A2'); chu('ngày chăm sức khỏe tự thân', 930, '700 56px LoraK,Georgia,serif', '#FFF6DC'); if (l > 1) chu(`${l} ngày liên tục`, 1000, '400 42px system-ui,sans-serif', '#FFF6DC'); }
     else { const f = '700 70px LoraK,Georgia,serif', ds = dong(x.loi, f, 920); ds.forEach((s, i) => chu(s, 1010 - (ds.length - 1) * 94 + i * 94, f, '#FFF6DC')); }
-    g.shadowBlur = 0; g.fillStyle = '#E9BC57'; g.fillRect(490, 1062, 100, 4); if (logo) g.drawImage(logo, 474, 1086, 132, 132); chu('Mỗi ngày một điều lành', 1258, '600 34px system-ui,sans-serif', '#FFF6DC'); chu('nguyenquynhon.com/app', 1306, '400 32px system-ui,sans-serif', '#FBE3A2');
+    g.shadowBlur = 0; g.fillStyle = '#E9BC57'; g.fillRect(490, 1062, 100, 4); if (logo) g.drawImage(logo, 486, 1092, 108, 108); chu('Mỗi ngày một điều lành', 1258, '600 34px system-ui,sans-serif', '#FFF6DC'); chu('nguyenquynhon.com/app', 1306, '400 32px system-ui,sans-serif', '#FBE3A2');
     c.toBlob((o) => { if (o) hinh = new File([o], 'dong-hanh-suc-khoe.jpg', { type: 'image/jpeg' }); }, 'image/jpeg', .9);
   };
   const taiHinh = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(hinh); a.download = hinh.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); };

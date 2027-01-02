@@ -10195,7 +10195,7 @@ home = f"""
       <p class="tm__sk3"><span class="an-chu">Sống khỏe, bình an, tỉnh thức</span>{tm_chu_co(True)}{tm_chu_co(False)}</p>
     </div>
     <ul class="tm__ba"><li>{TM_SEN}Hiểu mình</li><li class="la">{TM_LA}Biết chăm sóc</li><li>{TM_TIM}Sống tỉnh thức</li></ul>
-    <a class="tm__di" href="/app/">{TM_LA}<span><b>Bắt đầu chăm sóc chính mình</b><small>App Đồng hành sức khỏe</small></span><i>{TM_TOI}</i></a>
+    <a class="tm__di" href="/app/">{TM_LA}<span><b>Bắt đầu chăm sóc chính mình</b><small>Không gian Sức khỏe Tỉnh thức</small></span><i>{TM_TOI}</i></a>
   </section>
   <nav class="tm__goc" aria-label="Hai trụ cột chuyên môn">
     <a class="yoga" href="nt-yoga-ayurveda.html"><img src="assets/img/trang-chu/tru-yoga.webp" alt="" width="720" height="745" decoding="async"><span><b>Yoga trị liệu</b><small>Vận động · Phục hồi<br>Cân bằng thân – tâm</small>{TM_XEM}</span></a>

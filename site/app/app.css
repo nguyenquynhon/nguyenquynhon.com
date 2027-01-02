@@ -286,3 +286,12 @@ button,input,textarea,select{font-family:inherit}b,strong{font-weight:600}h1,h2,
 /* khung có chữ ở đáy: kéo hình lên để chữ không đè vật chính */
 .thd [data-tru=van-dong]{object-position:0 92%!important}.thd :is([data-tru=an-uong],[data-tru=tam-hon]){object-position:50% 100%!important}.thd [data-tru=duong-sinh]{object-position:50% 88%!important}.trulon li:not(:first-child) img{object-position:50% 100%}.trulon li:not(:first-child) a{height:156px}.trulon a:after{background:linear-gradient(180deg,#16231d00 50%,#16231dd9 92%)}
 @media(min-width:600px){.thd [data-tru=van-dong]{object-position:0 60%!important}.thd :is([data-tru=an-uong],[data-tru=tam-hon]),.thd--nk img{object-position:50% 86%!important}.thd [data-tru=duong-sinh]{object-position:50% 74%!important}}
+/* ===== THẦY NHƠN Ở TRÊN, KHÔNG GIAN Ở DƯỚI ===== */
+.nhathay{display:flex;align-items:center;gap:10px;color:var(--x);text-decoration:none;text-align:left}.nhathay span{display:grid}.nhathay b{font:600 23px/1.2 var(--tieu);color:#1F4730;white-space:nowrap}.nhathay small{font-size:15px;line-height:1.3;color:#6B523D;white-space:nowrap}.nhathay img{flex:none}
+.kdau .nhathay{width:auto;height:auto;display:flex;flex:1;min-width:0;justify-content:flex-start}.kdau .nhathay b{font-size:20px;flex:none}.kdau .nhathay img{width:44px;height:44px}
+.khonggian{font:600 16px/1.3 var(--tieu);color:#1F4730;text-align:center;padding:7px 16px;border-block:1px solid var(--vien);background:var(--nhat)}
+.kchao__dau .nhathay{margin-bottom:10px}.kchao__dau .nhathay img{width:58px;height:58px}.kchao__dau .nhathay b{font-size:27px}.kchao__dau .nhathay small{font-size:16px;color:#6B523D}
+.kchao__dau>p{padding-top:10px;border-top:1px solid #C9A869}.kchao__dau>small{font-size:16px}
+.khonggian+.ruot{padding-top:14px}.dau__an{flex:none;margin-right:4px}.dau h1 small{display:block;font:400 14px/1.3 BeVN,sans-serif;white-space:nowrap;color:#6B523D}
+@media(max-height:700px) and (max-width:799px){.kchao__dau{padding-top:calc(12px + var(--tren))}.kchao__dau .nhathay{margin-bottom:6px}.kchao__dau .nhathay img{width:50px;height:50px}.khonggian{padding-block:4px}}
+@media(min-width:600px){.khonggian{font-size:18px}.kdau .nhathay b{font-size:23px}.kdau .nhathay img{width:50px;height:50px}}

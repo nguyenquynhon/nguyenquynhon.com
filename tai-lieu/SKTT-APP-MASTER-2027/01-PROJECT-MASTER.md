@@ -146,8 +146,8 @@ Nguồn: [Email Service](https://developers.cloudflare.com/email-service/platfor
 |---|---|---|
 | Q1 | Tên: "Đồng Hành Sức Khỏe" hay "Không gian Sức khỏe Tỉnh thức"? | ĐÃ CHỐT 02/01/2027: Không gian Sức khỏe Tỉnh thức, tên ngắn "Sức khỏe Tỉnh thức" |
 | Q2 | Mở app cho dùng tự do, thay việc bắt đăng ký từ sáng 02/01? | ĐÃ CHỐT 02/01/2027: mở tự do. Nhóm học chuyên sâu vẫn cần tài khoản và Thầy duyệt |
-| Q3 | Trang chủ web và màn hình chính app là một hay hai? | ĐÃ CHỐT 02/01/2027: gộp làm một, `/` là màn Hôm nay (xem 02, mục 1) |
+| Q3 | Trang chủ web và màn hình chính app là một hay hai? | ĐÃ CHỐT LẠI 02/01/2027 sau khi xem bản thử: hai nơi. `/` giữ nguyên trang chủ Thầy Nhơn, `/app/` là Không gian (xem 02, mục 1) |
 | Q4 | Phông: hai họ hay mỗi chủ đề một phông? | ĐÃ CHỐT 02/01/2027: app dùng hai họ; trang đọc trên web giữ phông hoài cổ |
 | Q5 | Duyệt kiến trúc, cho làm bản xem thử chặng 2? | ĐÃ DUYỆT 02/01/2027: làm bản xem thử, chưa đưa lên web |
 
-Việc khác cần Thầy, không chặn chặng 2: duyệt 35 câu tỉnh thức, xác nhận 108 lời nguyện được mở lại, thu âm, nguồn nhạc nền, logo app.
+Việc khác cần Thầy, không chặn chặng 2: duyệt 35 câu tỉnh thức, xác nhận 108 lời nguyện được mở lại, thu âm, nguồn nhạc nền. Không cần logo app mới: dùng ấn triện đỏ.
