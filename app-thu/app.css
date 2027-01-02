@@ -476,7 +476,7 @@ details.nkp{display:block;padding:0 16px}.nkp>summary{min-height:64px;gap:14px;f
 .datap--x li{grid-template-columns:52px minmax(0,1fr) 44px;align-items:center}.datap--x button[data-hoixoa]{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--mo)}.datap--x .hoixoa{grid-column:1/-1}
 .hoixoa{display:grid;gap:12px;padding:14px;border-radius:14px;background:var(--be);color:#36362E}.hoixoa p{margin:0;font-size:14.5px;line-height:1.5}.hoixoa>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .giunk{display:grid;gap:12px}.giunk>*{margin:0}.giunk>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.tapman .giunk{margin-top:18px;text-align:left}
-.nltong{display:grid;gap:10px}.nltong>*{margin:0}.nltong>p:first-child b{font:600 30px/1 var(--tieu);color:var(--x)}.nltong h3{margin-top:6px;font:600 15px/1.35 var(--tieu);color:var(--x)}
+.nltong{display:grid;gap:10px}.nltong>*{margin:0}.nltong>p:first-child b{font:600 30px/1 var(--tieu);color:var(--x)}.nltong h2{margin-top:6px;font:600 15px/1.35 var(--tieu);color:var(--x)}
 .nldem{display:grid;gap:8px}.nldem li{display:grid;grid-template-columns:96px minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:14px}.nldem u{height:8px;border-radius:8px;background:var(--nhat);overflow:hidden}.nldem i{display:block;height:100%;border-radius:8px;background:var(--x)}.nldem b{text-align:right;font-weight:600}
 .nlngay{display:grid;gap:10px;padding-bottom:6px}.nlngay h2{margin:0;font-size:16px}.nlngay h2 a{color:inherit;text-decoration:none}.nlngay dl{display:grid;gap:8px;margin:0}.nlngay dl>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;font-size:14.5px;line-height:1.5}.nlngay dt{color:var(--mo)}.nlngay dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
 .nlngay footer{display:flex;justify-content:flex-end;gap:4px;margin-right:-10px;border-top:1px solid var(--vien)}.nlngay footer :is(a,button){display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 12px;border:0;background:none;font:600 14px/1 BeVN,sans-serif;color:var(--x);text-decoration:none}.nlngay footer button{color:var(--do)}.nlngay .hoixoa{margin-bottom:10px}
@@ -517,3 +517,6 @@ html[data-chuto] .luoi>:not(b,small){font-size:min(4.8vw,1.3rem)!important}html[
 .ct__loi .ngoac{display:block}.ct__loi .ngoac:before{content:"“";display:block;height:26px;padding-top:30px;box-sizing:border-box;font-size:56px;text-align:center}
 .tinh__loi .tinh__nguon{padding-left:36px}:is(.tinh__nguon,.ct__loi small) b{font-weight:600;color:var(--chu)}
 .ct__bia nav a{width:48px;height:48px;padding:0;justify-content:center;border-radius:50%}
+#man:empty{visibility:hidden}
+.vongtho .btl{background:#F4E8D41c;color:#EAD8B7}.vongtho .btl .nv{position:static;inset:auto;width:56%;height:56%;transform:none}.vongtho .btl .nv :is(path,circle,line){stroke-width:1.3;fill:none;stroke:currentColor}
+@media(max-width:359px){.cong .cong__ten{grid-template-columns:104px minmax(0,1fr);gap:6px}.cong .cong__ten select{padding:0 0 0 9px}.cong .cong__ten input{padding-inline:9px}.cong .cong__hoi{padding-inline:14px}}
