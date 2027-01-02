@@ -19,7 +19,7 @@ test('app/dong-bo: hai máy một tài khoản, bỏ tích, hồ sơ, người k
   const dk = await m1('dang-ky', { ten_dang_nhap: '0912345678', mat_khau: '12345678', dong_y: true, ten_hien_thi: 'An' }); assert.ok(dk.s < 300, JSON.stringify(dk.d));
   await m2('dang-nhap', { ten_dang_nhap: '0912345678', mat_khau: '12345678' });
   await x('dang-ky', { ten_dang_nhap: '0912345679', mat_khau: '12345678', dong_y: true });
-  let r = await m1('app/dong-bo', { moc: 0, ngay: { [N]: { s: 10, lam: [lan('a')], ghi: 'Sáng thở', la: 'bỏ' }, 'sai-ngay': { s: 1 } }, ho_so: { s: 10, ten: 'Trần Minh An', sinh: '1972-09-05' } });
+  let r = await m1('app/dong-bo', { moc: 0, ngay: { [N]: { s: 10, lam: [lan('a')], ghi: 'Sáng thở', la: 'bỏ' }, 'sai-ngay': { s: 1 } }, ho_so: { s: 10, ten: 'Trần Minh An', sinh: '1972-09-05', dy: 1 } });
   assert.equal(r.s, 200); assert.deepEqual(Object.keys(r.d.ngay), [N]); assert.equal(r.d.ngay[N].la, undefined);
   r = await m2('app/dong-bo', { moc: 0, ngay: { [N]: { s: 20, lam: [lan('b', 'an-uong')] } } });
   assert.deepEqual(r.d.ngay[N].lam.map((y) => y.i).sort(), ['a', 'b'], 'gộp hai máy'); assert.equal(r.d.ho_so.ten, 'Trần Minh An');
@@ -110,4 +110,16 @@ test('app: nhóm học thêm được, học theo thứ tự trắc nghiệm, qu
   await kho.run('UPDATE app_cap_quyen SET han=? WHERE user_id=?', Date.now() - 1000, uid); r = await y('app/hoc'); assert.equal(r.s, 403); assert.match(r.d.loi, /hết hạn/); assert.equal(await mo(b1), 403); assert.ok((await y('app/dong-bo')).d.vai[0].han < Date.now());
   await qt('/vai-tro', { uid, vai: ma, tt: 'duyet', han: 'mai', ghi: 'Đóng phí duy trì' }); assert.equal(await mo(b3), 200); assert.ok((await y('app/hoc')).d.xong[t1][2]); r = (await ds()).vai[0]; assert.equal(r.han, undefined); assert.deepEqual(r.cap.map((c) => c.ghi), ['Đóng phí duy trì', 'Khóa 1']);
   await y('xoa-tai-khoan', { xac_nhan: 'XOA' }); assert.equal((await kho.all('SELECT * FROM app_cap_quyen WHERE user_id=?', uid)).length, 0);
+});
+
+test('app: không cho phép thì máy chủ không giữ nhật ký; đổi ý thì xóa, lựa chọn cũ từ máy khác không đè lên', async () => {
+  const { kho } = await taoKho(), m = may(kho), dem = async () => (await kho.all('SELECT * FROM app_ngay')).length;
+  await m('dang-ky', { ten_dang_nhap: '0912345670', mat_khau: '12345678', dong_y: true });
+  const ngay = { [N]: { s: 5, lam: [lan('a')], ghi: 'riêng' } }, gm = [{ t: 5, l: 'dy', v: ['Mộc'] }], hoSo = async () => (await m('app/dong-bo', { moc: 0 })).d.ho_so;
+  await m('app/dong-bo', { ngay }); assert.equal(await dem(), 0, 'chưa có hồ sơ, chưa đồng ý');
+  await m('app/dong-bo', { ngay, ho_so: { s: 10, ten: 'An', dy: 1, nk: 0, nkT: 100, dh: 1, dg: 1, gm } });
+  assert.equal(await dem(), 0); let h = await hoSo(); assert.deepEqual(h.gm, []); assert.equal(h.dh, 0, 'không lưu thì không chia sẻ'); assert.equal(h.ten, 'An');
+  await m('app/dong-bo', { ngay, ho_so: { s: 11, nk: 1, nkT: 200, gm } }); assert.equal(await dem(), 1); h = await hoSo(); assert.equal(h.gm.length, 1); assert.ok(h.nkLuc);
+  await m('app/dong-bo', { ho_so: { s: 12, nk: 0, nkT: 300 } }); assert.equal(await dem(), 0, 'đổi ý thì xóa bản đã lưu'); h = await hoSo(); assert.deepEqual(h.gm, []); assert.ok(h.nkThoi);
+  await m('app/dong-bo', { ngay, ho_so: { s: 13, nk: 1, nkT: 200, loi: 'máy cũ' } }); assert.equal(await dem(), 0, 'máy khác còn lựa chọn cũ'); assert.equal((await hoSo()).nk, 0);
 });

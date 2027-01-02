@@ -47,9 +47,14 @@ function sachHoSo(h, cu = {}) {
   if ('sdt' in h) ra.sdt = /^(0\d{9}|\+\d{9,15})$/.test(h.sdt || '') ? h.sdt : '';
   if ('gioi' in h) ra.gioi = ['nu', 'nam'].includes(h.gioi) ? h.gioi : '';
   for (const k of ['dy', 'lh', 'dh', 'dg']) if (k in h) { const v = h[k] ? 1 : 0; if (v && !ra[k]) ra[`${k}Luc`] = gio(); if (!v) delete ra[`${k}Luc`]; ra[k] = v; }
+  // Cho phép lưu nhật ký (nk): người dùng tự chọn, máy nào chọn SAU thì theo máy ấy (nkT); ghi lại lúc cho phép, lúc thôi để đối chiếu
+  if ('nk' in h && [0, 1].includes(h.nk) && so(h.nkT, gio() + 864e5) >= (ra.nkT || 0)) { if (ra.nk !== h.nk) ra[h.nk ? 'nkLuc' : 'nkThoi'] = gio(); ra.nk = h.nk; ra.nkT = so(h.nkT, gio() + 864e5); }
   if ('gm' in h) ra.gm = gopGM(cu.gm, sachGM(h.gm));
+  if (!choLuu(ra)) { ra.gm = []; for (const k of ['dh', 'dg']) if (ra[k]) { ra[k] = 0; delete ra[`${k}Luc`]; } }
   return ra;
 }
+// Chưa chọn nk là người đăng ký trước 02/01/2027: họ đã đánh dấu ô đồng ý lưu nhật ký (dy)
+export const choLuu = (h) => !!h && (h.nk === undefined ? !!h.dy : h.nk === 1);
 export async function appTuThan(kho, u, viec, phuong, t) {
   if (phuong !== 'POST') return json({ loi: 'Không có chức năng này.' }, 404);
   if (viec === 'xoa') { if (t.xac_nhan !== 'XOA') return json({ loi: 'Thiếu xác nhận.' }, 400); await kho.run('DELETE FROM app_ngay WHERE user_id=?', u.id); await xoaLuuTam(kho, u.id); const h = (await kho.all('SELECT data FROM app_ho_so WHERE user_id=?', u.id))[0]; if (h) await kho.run('UPDATE app_ho_so SET data=? WHERE user_id=?', JSON.stringify({ ...JSON.parse(h.data), gm: [] }), u.id); return json({ ok: true }); }
@@ -65,11 +70,11 @@ export async function appTuThan(kho, u, viec, phuong, t) {
   if (gui.length > NGAY_MOI_LAN) return json({ loi: `Mỗi lần gửi tối đa ${NGAY_MOI_LAN} ngày.` }, 413);
   // mốc luôn tăng, không để hai lần ghi trùng mốc
   const cuoi = (await kho.all('SELECT MAX(updated_at) AS m FROM app_ngay WHERE user_id=?', u.id))[0].m || 0, moc = Math.max(gio(), cuoi + 1);
-  for (const [k, v] of gui) {
+  const ghiNgay = async () => { for (const [k, v] of gui) {
     const n = RE_NGAY.test(k) && sachNgay(v); if (!n) continue;
     const cu = (await kho.all('SELECT data FROM app_ngay WHERE user_id=? AND ngay=?', u.id, k))[0];
     await kho.run('INSERT INTO app_ngay(user_id,ngay,data,updated_at) VALUES(?,?,?,?) ON CONFLICT(user_id,ngay) DO UPDATE SET data=excluded.data, updated_at=excluded.updated_at', u.id, k, JSON.stringify(cu ? gopNgay(JSON.parse(cu.data), n) : n), moc);
-  }
+  } };
   let hs = (await kho.all('SELECT data FROM app_ho_so WHERE user_id=?', u.id))[0]; hs = hs ? JSON.parse(hs.data) : null;
   if (t.ho_so && typeof t.ho_so === 'object') {
     const m = sachHoSo(t.ho_so, hs || {});
@@ -78,6 +83,8 @@ export async function appTuThan(kho, u, viec, phuong, t) {
       if (m.ten) await kho.run('UPDATE users SET ten_hien_thi=? WHERE id=?', m.ten, u.id);
     }
   }
+  // Chưa cho phép thì máy chủ không nhận nhật ký; đổi sang không cho phép thì xóa phần đã lưu
+  if (choLuu(hs)) await ghiNgay(); else if (hs && hs.nk === 0) await kho.run('DELETE FROM app_ngay WHERE user_id=?', u.id);
   if (t.vai_tro) await xinVai(kho, u.id, t.vai_tro);
   const ds = await kho.all('SELECT ngay,data,updated_at FROM app_ngay WHERE user_id=? AND updated_at>? ORDER BY updated_at', u.id, so(t.moc, 9e15));
   return json({ ngay: Object.fromEntries(ds.map((r) => [r.ngay, JSON.parse(r.data)])), ho_so: hs, moc: ds.length ? ds[ds.length - 1].updated_at : so(t.moc, 9e15), vai: await vaiCua(kho, u.id), nhom: await nhomApp(kho), nguoi: { id: u.id, ten: u.ten_hien_thi, dang_nhap: u.ten_dang_nhap } });

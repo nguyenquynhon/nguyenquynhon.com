@@ -481,28 +481,31 @@
   const goi = async (duong, than) => { const r = await fetch(`/api/thuc-hanh/${duong}`, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json', 'x-pe': '1' }, body: JSON.stringify(than || {}) }), j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.loi || 'Máy chủ chưa trả lời, xin thử lại sau.'), { ma: r.status }); return j; };
   const gop = (a, b) => { const [cu, moi] = (a.s || 0) <= (b.s || 0) ? [a, b] : [b, a], bo = [...new Set([...(a.bo || []), ...(b.bo || [])])], m = new Map(); for (const x of [...(cu.lam || []), ...(moi.lam || [])]) if (!bo.includes(x.i)) m.set(x.i, { ...m.get(x.i), ...x }); return { ...moi, bo, lam: [...m.values()].sort((x, y) => (x.g || '').padStart(5, '0').localeCompare((y.g || '').padStart(5, '0'))) }; };
   let dangDB = false, hen = 0;
+  /* ---- Cho phép lưu nhật ký (Thầy Nhơn giao 02/01/2027): không cho phép thì nhật ký chỉ ở máy này, máy chủ cũng không nhận. Người đăng ký cũ đã đồng ý bằng ô dy ---- */
+  const choLuu = () => { const h = kho.hs; return !!h && (h.nk === undefined ? !!h.dy : h.nk === 1); };
+  const danhDauLai = () => { for (const k of Object.keys(kho.ngay)) if (coGi(kho.ngay[k])) { kho.ngay[k].s ||= 1; kho.ban[k] = 1; } };
   const henDB = () => { if (!kho.tk) return; clearTimeout(hen); hen = setTimeout(dongBo, 1500); };
   async function dongBo() {
     if (!kho.tk || kho.tk.het || dangDB) return !dangDB && false; dangDB = true; let xong = false;
     try {
-      const ks = Object.keys(kho.ban).filter((k) => kho.ngay[k]).slice(0, 300), gui = Object.fromEntries(ks.map((k) => [k, kho.ngay[k]])), ds = Object.fromEntries(ks.map((k) => [k, kho.ngay[k].s])), hsS = kho.hsBan && kho.hs ? kho.hs.s : 0, xv = kho.xinVai;
-      const r = await goi('app/dong-bo', { moc: kho.moc || 0, ngay: gui, ...(hsS && { ho_so: kho.hs }), ...(xv && { vai_tro: xv }) });
+      const ks = Object.keys(choLuu() ? kho.ban : {}).filter((k) => kho.ngay[k]).slice(0, 300), gui = Object.fromEntries(ks.map((k) => [k, kho.ngay[k]])), ds = Object.fromEntries(ks.map((k) => [k, kho.ngay[k].s])), hsS = kho.hsBan && kho.hs ? kho.hs.s : 0, xv = kho.xinVai;
+      const r = await goi('app/dong-bo', { moc: kho.moc || 0, ngay: gui, ...(hsS && { ho_so: choLuu() ? kho.hs : { ...kho.hs, gm: undefined } }), ...(xv && { vai_tro: xv }) });
       if (r.nguoi.id !== kho.tk.id) { kho.tk.het = 1; luu(); return false; }
       const cu = JSON.stringify([kho.ngay, kho.hs, kho.vai]); if (JSON.stringify(r.vai) !== JSON.stringify(kho.vai)) hocDL = hocB = null; nhanNhom(r.nhom); kho.vai = r.vai || []; if (xv && kho.xinVai === xv) delete kho.xinVai;
       for (const [k, n] of Object.entries(r.ngay)) kho.ngay[k] = kho.ngay[k] ? gop(n, kho.ngay[k]) : n;
       for (const k of ks) if (kho.ngay[k].s === ds[k]) delete kho.ban[k];
-      if (r.ho_so && (!kho.hs || r.ho_so.s >= (kho.hs.s || 0))) kho.hs = r.ho_so; if (hsS && kho.hs.s === hsS) delete kho.hsBan;
+      if (r.ho_so && (!kho.hs || r.ho_so.s >= (kho.hs.s || 0))) { const gmMay = gm(); kho.hs = r.ho_so; if (!choLuu() && gmMay.length) kho.hs.gm = gmMay; } if (hsS && kho.hs.s === hsS) delete kho.hsBan;
       kho.moc = r.moc; luu(); xong = true;
       if (cu !== JSON.stringify([kho.ngay, kho.hs, kho.vai]) && lop.hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) giuCho(() => {});
       else if (location.hash === '#ca-nhan' && lop.hidden) giuCho(() => {});
     } catch (e) { if (e.ma === 401) { kho.tk.het = 1; luu(); if (/^#ca-nhan/.test(location.hash)) ve(); } } finally { dangDB = false; }
-    if (xong && Object.keys(kho.ban).length) henDB(); return xong;
+    if (xong && choLuu() && Object.keys(kho.ban).length) henDB(); return xong;
   }
   let maKP = '', nhapTK = {}, xinMoi = null;
   const vaoTK = async (r, hs) => {
     if (kho.tk && kho.tk.id !== r.nguoi.id) { kho.ngay = {}; kho.ban = {}; delete kho.hs; delete kho.anh; }
     delete kho.vai; delete kho.xinVai; if (xinMoi) kho.xinVai = xinMoi; xinMoi = null; hocDL = hocB = null;
-    kho.tk = { id: r.nguoi.id, ten: r.nguoi.ten_hien_thi, dn: r.nguoi.ten_dang_nhap }; kho.moc = 0; for (const k of Object.keys(kho.ngay)) if (coGi(kho.ngay[k])) { kho.ngay[k].s ||= 1; kho.ban[k] = 1; }
+    kho.tk = { id: r.nguoi.id, ten: r.nguoi.ten_hien_thi, dn: r.nguoi.ten_dang_nhap }; kho.moc = 0; danhDauLai();
     const cu = kho.hs; if (hs) { kho.hs = { ...hs, s: Date.now() }; kho.hsBan = 1; } else delete kho.hs; kho.xem = 1; luu(); nhapTK = {}; await dongBo();
     if (!hs && !kho.hs && cu) { kho.hs = { ...cu, s: Date.now() }; kho.hsBan = 1; luu(); henDB(); }
   };
@@ -514,7 +517,10 @@
   const duHS = () => { const h = kho.hs || {}; return !!(h.ten && sdtCua() && h.diaChi && h.tinh && h.sinh && h.dy); };
   const DIACHI = () => O('diaChi', 'Địa chỉ', 'maxlength="160" autocomplete="street-address" placeholder="Số nhà, đường, phường xã"') + `<label><span>Tỉnh, thành phố</span><select name="tinh" autocomplete="address-level1"><option value="">Chọn tỉnh, thành</option>${[...new Set([...D.tinh, 'Ngoài Việt Nam', ...(nhapTK.tinh ? [nhapTK.tinh] : [])])].map((t) => `<option${nhapTK.tinh === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
   const TICH = (n, t, co) => `<label class="tich"><input type="checkbox" name="${n}"${co ? ' checked' : ''}><span>${t}</span></label>`;
-  const DONGY = () => TICH('dongy', `Tôi đồng ý để web nguyenquynhon.com của Thầy Nhơn lưu thông tin đăng ký, kết quả giải mã, tự đánh giá sức khỏe và nhật ký của tôi. <a href="${D.link.rieng}" target="_blank" rel="noopener">Quyền riêng tư</a>`), LIENHE = (co) => TICH('lh', 'Báo cho tôi khi Thầy Nhơn có buổi chia sẻ sức khỏe <small>(không bắt buộc)</small>', co);
+  const DONGY = () => `<p class="camket"><b>Chúng tôi giữ kín thông tin của bạn.</b> Không bán, không chia sẻ cho bên thứ ba, chỉ dùng để hướng dẫn và tư vấn sức khỏe. <a href="${D.link.rieng}" target="_blank" rel="noopener">Quyền riêng tư</a></p>` + TICH('dongy', 'Tôi đồng ý để web nguyenquynhon.com của Thầy Nhơn lưu thông tin đăng ký ở trên để lập tài khoản và liên hệ khi tôi hỏi. Dưới 16 tuổi thì cha mẹ hoặc người giám hộ đồng ý giúp.') + CHONNK(),
+    // Hai việc riêng, không bắt buộc, không đánh dấu sẵn: lưu vào tài khoản, và cho Thầy Nhơn xem
+    CHONNK = () => `<fieldset class="chonnk"><legend>Nhật ký sức khỏe: bạn tự chọn</legend><p class="nho">Gồm tự đánh giá mỗi ngày, lần tập, dòng bạn viết và kết quả giải mã. Đây là dữ liệu sức khỏe, thuộc loại nhạy cảm. Không chọn thì nhật ký chỉ nằm trên máy này, app vẫn dùng bình thường.</p>${TICH('nk', 'Cho phép lưu nhật ký vào tài khoản của tôi')}${TICH('dh', 'Cho phép Thầy Nhơn xem kết quả giải mã và tự đánh giá, để hỗ trợ tôi chăm sóc sức khỏe')}</fieldset>`,
+    LIENHE = (co) => TICH('lh', 'Báo cho tôi khi Thầy Nhơn có buổi chia sẻ sức khỏe <small>(không bắt buộc)</small>', co);
   /* ---- Vai trò và tài liệu chuyên sâu (Thầy Nhơn giao 02/01/2027): máy chủ giữ quyền, worker/chuyen-sau.js ---- */
   // Tên nhóm lấy từ máy chủ vì Thầy Nhơn còn thêm nhóm; bốn dòng dưới chỉ dùng khi máy chưa lấy được
   const VAI = {}, VTEN = {};
@@ -595,16 +601,17 @@
     if (f.diaChi && v('diaChi').length < 5) return bao('Xin ghi địa chỉ: số nhà, đường, phường xã.');
     if (f.tinh && !v('tinh')) return bao('Xin chọn tỉnh, thành phố.');
     if (f.y && !sinh) return bao('Xin ghi ngày tháng năm sinh.');
-    if (f.dongy && !f.dongy.checked) return bao('Xin đánh dấu đồng ý để app lưu nhật ký cho bạn.');
+    if (f.dongy && !f.dongy.checked) return bao('Xin đánh dấu đồng ý lưu thông tin đăng ký, để lập tài khoản.');
+    const chonNK = f.nk ? { nk: f.nk.checked ? 1 : 0, nkT: Date.now(), dh: f.nk.checked && f.dh.checked ? 1 : 0 } : {};
     const them = { ten: v('ten'), diaChi: v('diaChi'), tinh: v('tinh'), sinh, lh: f.lh && f.lh.checked ? 1 : 0 };
-    if (L === 'ho-so' || L === 'bo-sung') { kho.hs = { ...kho.hs, ...them, sdt, ...(L === 'ho-so' ? { phapDanh: v('phapDanh'), loi: v('loi') } : { dy: 1 }), s: Date.now() }; kho.hsBan = 1; if (xin) kho.xinVai = xin; nhapTK = {}; luu(); henDB(); thongBao('Đã lưu.'); location.hash = L === 'ho-so' ? '#ca-nhan' : dich(); return; }
+    if (L === 'ho-so' || L === 'bo-sung') { kho.hs = { ...kho.hs, ...them, sdt, ...(L === 'ho-so' ? { phapDanh: v('phapDanh'), loi: v('loi') } : { dy: 1, ...chonNK }), s: Date.now() }; if (chonNK.nk) danhDauLai(); kho.hsBan = 1; if (xin) kho.xinVai = xin; nhapTK = {}; luu(); henDB(); thongBao('Đã lưu.'); location.hash = L === 'ho-so' ? '#ca-nhan' : dich(); return; }
     const dn = v('dn').replace(/[\s.\-()]/g, (c) => (/@/.test(v('dn')) ? c : '')).replace(/^\+?84(?=\d{9}$)/, '0'), mk = f.mk.value;
     if (!/^0\d{9}$/.test(dn) && !/^\S+@\S+\.\S+$/.test(dn) && !/^\+\d{9,15}$/.test(dn)) return bao('Số điện thoại chưa đúng. Ví dụ: 0912345678.');
     if (L !== 'dang-nhap' && mk.length < 8) return bao('Mật khẩu cần từ 8 ký tự.'); if (!mk) return bao('Xin ghi mật khẩu.');
     loi.textContent = ''; nut.disabled = true; nut.textContent = 'Xin chờ…';
     try {
       const r = L === 'dang-ky' ? await goi('dang-ky', { ten_dang_nhap: dn, ten_hien_thi: v('ten'), mat_khau: mk, dong_y: true }) : L === 'quen' ? await goi('khoi-phuc', { ten_dang_nhap: dn, ma_khoi_phuc: v('ma'), mat_khau_moi: mk }) : await goi('dang-nhap', { ten_dang_nhap: dn, mat_khau: mk });
-      if (xin) xinMoi = xin; await vaoTK(r, L === 'dang-ky' ? { ...(kho.hs || {}), ...them, sdt: dn, dy: 1 } : null); maKP = r.ma_khoi_phuc || '';
+      if (xin) xinMoi = xin; await vaoTK(r, L === 'dang-ky' ? { ...(kho.hs || {}), ...them, sdt: dn, dy: 1, ...chonNK } : null); maKP = r.ma_khoi_phuc || '';
       if (maKP) { history.replaceState(null, '', '#tai-khoan/ma'); ve(); } else { thongBao('Đã đăng nhập.'); history.replaceState(null, '', duHS() ? dich() : '#hom-nay'); ve(); }
     } catch (x) { nut.disabled = false; nut.textContent = chu; bao(x instanceof TypeError ? 'Cần có mạng. Xin thử lại khi máy có mạng.' : x.message); }
   };
@@ -613,23 +620,27 @@
   const bang7 = () => { const t = new Date(), l = (t.getDay() + 6) % 7, ds = Array.from({ length: 7 }, (_, i) => ma(lui(l - i))); return `<table class="bang bang--7"><thead><tr><th><span class="an-chu">Buổi</span></th>${['Hai', 'Ba', 'Tư', 'Năm', 'Sáu', 'Bảy', 'CN'].map((x, i) => `<th${ds[i] === ma() ? ' class="nay"' : ''}>${x}</th>`).join('')}</tr></thead><tbody>${BUOI3.map(([b, tb]) => `<tr><th>${tb}</th>${ds.map((k) => { const co = dauBuoi(k).includes(b); return `<td><i class="${co ? 'co' : k > ma() ? 'chua' : ''}">${co ? '✓<span class="an-chu">có tập</span>' : ''}</i></td>`; }).join('')}</tr>`).join('')}</tbody></table>`; };
   const caNhan = () => {
     const ks = ngayTap(), lam = ks.flatMap((k) => kho.ngay[k].lam), tu = ks[0], h = kho.hs || {}, ten = tenGoi(), m = ks.length % 108, conBan = Object.keys(kho.ban).length || kho.hsBan;
-    return `<header class="cn-bia"><img src="${G}app/bia/2.webp" alt="" width="900" height="960"></header><div class="ruot ruot--cn"><div class="cn-ten">${daiDien(104)}<h1>${ten ? esc(ten) : 'Cá nhân'}</h1>${h.phapDanh ? `<p>Pháp danh ${esc(h.phapDanh)}</p>` : ''}<p class="cn-loi">${h.loi ? `“${esc(h.loi)}”` : 'Hiểu mình, biết chăm sóc, sống tỉnh thức'}</p>${kho.tk && !kho.tk.het ? `<small>${conBan ? 'Nhật ký sẽ được gửi lên khi có mạng' : 'Nhật ký đã giữ trong tài khoản'}</small>` : ''}</div>
+    return `<header class="cn-bia"><img src="${G}app/bia/2.webp" alt="" width="900" height="960"></header><div class="ruot ruot--cn"><div class="cn-ten">${daiDien(104)}<h1>${ten ? esc(ten) : 'Cá nhân'}</h1>${h.phapDanh ? `<p>Pháp danh ${esc(h.phapDanh)}</p>` : ''}<p class="cn-loi">${h.loi ? `“${esc(h.loi)}”` : 'Hiểu mình, biết chăm sóc, sống tỉnh thức'}</p>${kho.tk && !kho.tk.het ? `<small>${!choLuu() ? 'Nhật ký chỉ nằm trên máy này' : conBan ? 'Nhật ký sẽ được gửi lên khi có mạng' : 'Nhật ký đã giữ trong tài khoản'}</small>` : ''}</div>
       ${kho.tk && kho.tk.het ? '<section class="the giua"><h2>Xin đăng nhập lại</h2><p>Nhật ký vẫn còn trên máy này. Đăng nhập để tiếp tục giữ vào tài khoản.</p><a class="nut" href="#tai-khoan/dang-nhap">Đăng nhập</a></section>' : kho.tk ? '' : `<section class="the giua"><h2>Một tài khoản cho riêng bạn</h2><p>Giữ lịch tập và nhật ký lâu dài, mở được trên nhiều máy. ${ks.length ? 'Những ngày đã tập được mang theo.' : ''}</p><a class="nut" href="#tai-khoan/dang-ky">Tạo tài khoản</a><a class="nut vien" href="#tai-khoan/dang-nhap">Đăng nhập</a></section>`}
       <section class="the"><h2 class="muc-t">Hành trình của tôi <a href="#lich">Chi tiết ›</a></h2><p class="tb-to"><b>${chuoiNgay()}</b><span>ngày liên tục <br>${tu ? `Tập từ ${tu.split('-').reverse().join('/')}` : 'Hôm nay là ngày bắt đầu'}</span></p>${bang7()}<a class="nut vien nut--nho" href="#lich/${ma()}">Ghi nhật ký hôm nay</a></section>
       <ul class="so4">${[[ks.length, 'ngày đã tập', HINH.lich], [lam.length, 'lần thực hành', HINH.tap], [lam.reduce((s, x) => s + phutCua(x), 0), 'phút cho mình', HINH.dongho], [`${m}/108`, 'ngày của chặng', HINH.hat]].map(([n, t, i]) => `<li>${im(i, 44)}<span><b>${n}</b><small>${t}</small></span></li>`).join('')}</ul>
       ${hang([[HINH.but, 'Hồ sơ của tôi', ten ? esc(ten) : 'Họ tên, ngày sinh, ảnh', '#tai-khoan/ho-so'], ...(kho.tk ? [vaiCo('duyet').length ? [HINH.sach, 'Tài liệu chuyên sâu', vaiCo('duyet').map((v) => VTEN[v] + (sapHet(hanCua(v)) ? `, ${conNgay(hanCua(v))}` : '')).join(', '), '#hoc'] : [HINH.sach, 'Vai trò của tôi', vaiHet().length ? 'Quyền xem đã hết hạn' : choDuyet().length ? 'Đang chờ Thầy Nhơn duyệt' : 'Thành viên cộng đồng', '#vai-tro']] : []), [HINH.chuong, 'Lịch nhắc', 'Nhắc giờ tập sáng, tối', '#nhac'], [HINH.tim, 'Chia sẻ điều hay', 'Gửi lời hôm nay, hành trình của bạn', '#chia-se/loi']])}
       <h2 class="muc-t">Gặp Thầy Nhơn</h2>${hang([[HINH.lk, 'Chia sẻ để được tư vấn', h.dh ? 'Thầy Nhơn đang xem được tự đánh giá của bạn' : 'Nhật ký chỉ mình bạn thấy, trừ khi bạn chia sẻ', '#hoi-thay'], [HINH.lich, 'Đặt lịch gặp', 'Chọn ngày giờ trên web', D.link.dat_lich, 1]])}
       <h2 class="muc-t">Cộng đồng</h2><ul class="kenh">${[['Zalo', D.link.zalo], ['Facebook', D.link.fb], ['TikTok', D.link.tiktok]].map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('')}</ul>
-      ${hang([...(caiRoi() ? [] : [[HINH.dt, 'Đưa app ra màn hình', 'Mở nhanh, không cần mạng', '#cai']]), [HINH.thu, 'Góp ý cho app', 'Giúp app dễ dùng hơn', '#gop-y'], [HINH.kham, 'An toàn khi tập', 'Khi nào gọi 115', '#an-toan'], [HINH.khien, 'Quyền riêng tư', 'Dữ liệu của bạn ở đâu', D.link.rieng, 1]])}
+      ${hang([...(caiRoi() ? [] : [[HINH.dt, 'Đưa app ra màn hình', 'Mở nhanh, không cần mạng', '#cai']]), [HINH.thu, 'Góp ý cho app', 'Giúp app dễ dùng hơn', '#gop-y'], [HINH.kham, 'An toàn khi tập', 'Khi nào gọi 115', '#an-toan'], ...(kho.tk ? [[HINH.khien, 'Cho phép lưu nhật ký', choLuu() ? 'Đang cho phép, chạm để đổi' : 'Đang không cho phép, chạm để đổi', '#cho-phep']] : []), [HINH.sach, 'Quyền riêng tư', 'Cam kết giữ kín thông tin của bạn', D.link.rieng, 1]])}
       ${kho.tk ? '<button class="nut vien" data-thoat>Đăng xuất</button>' : ''}<p class="an">Thầy Nhơn là Y sĩ Y học cổ truyền, giấy phép hành nghề số 802/QNG-GPHN. App không thay thế khám và điều trị.</p></div>`;
   };
 
   /* ---- Câu hỏi chuyên sâu cho Thầy Nhơn: soạn sẵn, người hỏi tự gửi qua Zalo ---- */
   const CHU = ['Giấc ngủ', 'Cổ, vai, lưng', 'Ăn uống', 'Hơi thở', 'Tinh thần', 'Bản đồ sức khỏe', 'Điều khác'], cauHoi = { c: '', y: '', dh: 0, dg: 0 };
   const tomTat = () => { const ks = Array.from({ length: 30 }, (_, i) => ma(lui(i))), co = ks.filter(coTap), lam = co.flatMap((k) => kho.ngay[k].lam), b = (x) => co.filter((k) => dauBuoi(k).includes(x)).length; return `30 ngày qua: tập ${co.length} ngày (sáng ${b('sang')}, tối ${b('toi')}), ${lam.length} lần. ${D.tru.map((t) => `${t.ngan} ${co.filter((k) => noTru(t.id, k)).length}`).join(', ')}.${DG.map(([q, t, ds]) => { const r = ds.map(([v, tv]) => [tv, ks.filter((k) => kho.ngay[k] && kho.ngay[k][q] === v).length]).filter((z) => z[1]); return r.length ? `\n${t}: ${r.map(([tv, c]) => `${tv.toLowerCase()} ${c} ngày`).join(', ')}.` : ''; }).join('')}`; };
+  const choPhep = () => { const c = choLuu(), h = kho.hs || {}; return dau('Cho phép lưu nhật ký', 'ca-nhan') + `<div class="ruot"><section class="the dangcs">${im(HINH.khien, 48)}<p><b>${c ? 'Bạn đang cho phép lưu' : 'Bạn đang không cho phép lưu'}</b><small>${c ? 'Nhật ký được giữ trong tài khoản, mở được trên nhiều máy.' : 'Nhật ký chỉ nằm trên máy này. Đổi máy hoặc xóa dữ liệu trình duyệt thì mất.'}</small></p></section>
+    <section class="the"><h2>Nhật ký là của bạn</h2><p>Cho phép thì app lưu tự đánh giá mỗi ngày, lần tập, dòng bạn viết và kết quả giải mã vào tài khoản. Đây là dữ liệu sức khỏe, thuộc loại nhạy cảm, nên bạn tự chọn và đổi ý lúc nào cũng được.</p><p>Thầy Nhơn chỉ xem khi bạn cho phép thêm ở mục <a href="#hoi-thay">Chia sẻ với Thầy Nhơn</a>, để hỗ trợ bạn chăm sóc sức khỏe. ${h.dh ? 'Bạn đang chia sẻ.' : 'Bạn đang không chia sẻ.'}</p>
+    ${c ? '<button class="nut vien" data-nk="0">Không cho phép nữa</button><p class="nho">Nhật ký trong tài khoản sẽ được xóa và thôi chia sẻ với Thầy Nhơn. Bản trên máy này vẫn còn.</p>' : '<button class="nut" data-nk="1">Cho phép lưu nhật ký</button><p class="nho">Không cho phép thì app vẫn dùng bình thường.</p>'}</section>
+    <p class="camket"><b>Chúng tôi giữ kín thông tin của bạn.</b> Không bán, không chia sẻ cho bên thứ ba, chỉ dùng để hướng dẫn và tư vấn sức khỏe. <a href="${D.link.rieng}" target="_blank" rel="noopener">Quyền riêng tư</a></p></div>`; };
   const hoiThay = () => { const h = kho.hs || {}; return dau('Chia sẻ với Thầy Nhơn', 'ca-nhan') + `<div class="ruot">${h.dh ? `<section class="the dangcs">${im(HINH.tim, 48)}<p><b>Bạn đang chia sẻ với Thầy Nhơn</b><small>Kết quả giải mã, tự đánh giá 30 ngày gần đây${h.dg ? ', cả những dòng bạn viết' : ''}.</small></p><button class="nut vien nut--nho" data-ngungcs>Ngừng chia sẻ</button></section>` : ''}
     <section class="the gopy"><fieldset><legend>Bạn muốn hỏi về</legend><div>${CHU.map((t) => `<button type="button" data-chude="${t}" aria-pressed="${cauHoi.c === t}">${t}</button>`).join('')}</div></fieldset><label>Điều bạn muốn hỏi<textarea id="hoi" rows="5" maxlength="900" placeholder="Bạn đang thấy gì, từ bao lâu, đã làm gì rồi?">${esc(cauHoi.y)}</textarea></label>
-    ${h.dh ? '' : `<label class="tich"><input type="checkbox" data-kem="dh"${cauHoi.dh ? ' checked' : ''}><span>Cho Thầy Nhơn xem kết quả giải mã và phần tự đánh giá mỗi ngày của tôi</span></label>`}${(h.dh || cauHoi.dh) && !h.dg ? `<label class="tich"><input type="checkbox" data-kem="dg"${cauHoi.dg ? ' checked' : ''}><span>Cho xem cả những dòng nhật ký tôi viết</span></label>` : ''}<button class="nut" data-guithay>Gửi cho Thầy Nhơn</button><p class="nho">Thầy Nhơn liên hệ lại qua số ${esc(sdtCua())}. Bạn ngừng chia sẻ lúc nào cũng được.</p></section>
+    ${h.dh ? '' : !choLuu() ? '<p class="nho">Muốn Thầy Nhơn xem kết quả giải mã và tự đánh giá, bạn <a href="#cho-phep">cho phép lưu nhật ký</a> trước. Không cho phép thì vẫn gửi câu hỏi được.</p>' : `<label class="tich"><input type="checkbox" data-kem="dh"${cauHoi.dh ? ' checked' : ''}><span>Cho Thầy Nhơn xem kết quả giải mã và phần tự đánh giá mỗi ngày của tôi</span></label>`}${(h.dh || cauHoi.dh) && !h.dg ? `<label class="tich"><input type="checkbox" data-kem="dg"${cauHoi.dg ? ' checked' : ''}><span>Cho xem cả những dòng nhật ký tôi viết</span></label>` : ''}<button class="nut" data-guithay>Gửi cho Thầy Nhơn</button><p class="nho">Thầy Nhơn liên hệ lại qua số ${esc(sdtCua())}. Bạn ngừng chia sẻ lúc nào cũng được.</p></section>
     <p class="doi"><button data-guihoi>Gửi qua Zalo</button><a href="${D.link.dat_lich}" target="_blank" rel="noopener">Đặt lịch gặp</a><a href="tel:0915472315">Gọi 0915.472.315</a></p><p class="an">Đau ngực, khó thở, yếu liệt, chóng mặt dữ dội: đừng chờ trả lời, gọi <a href="tel:115">115</a>.</p></div>`; };
   /* ---- Chia sẻ: vẽ một tấm hình ngay trên máy rồi mở bảng chia sẻ của điện thoại (Zalo, Facebook…) ---- */
   let hinh = null;
@@ -668,6 +679,11 @@
       kho.ngay = {}; kho.ban = {}; delete kho.bd; delete kho.ad; delete tamBD.bd; if (kho.hs) kho.hs.gm = []; if ('xoatk' in d) for (const k of ['tk', 'hs', 'hsBan', 'anh', 'moc', 'vai', 'xinVai']) delete kho[k]; luu(); thongBao('xoa' in d ? 'Đã xóa nhật ký.' : 'Đã xóa tài khoản.'); location.hash = '#ca-nhan'; ve();
     }
     else if (d.chude) giuCho(() => { cauHoi.c = cauHoi.c === d.chude ? '' : d.chude; });
+    else if (d.nk) {
+      const m = +d.nk; if (!m && Date.now() - chac > 5000) { chac = Date.now(); o.textContent = 'Chạm lần nữa để thôi lưu và xóa bản trong tài khoản'; return true; } chac = 0;
+      if (!m) await dongBo();  // lấy về máy này những ngày ghi ở máy khác trước khi xóa trên máy chủ
+      kho.hs = { ...kho.hs, nk: m, nkT: Date.now(), ...(!m && { dh: 0, dg: 0 }), s: Date.now() }; kho.hsBan = 1; if (m) danhDauLai(); luu(); ve(); man.scrollTop = 0;
+      const ok = await dongBo(); if (!ok) henDB(); thongBao(m ? (ok ? 'Đã cho phép lưu nhật ký.' : 'Sẽ lưu khi máy có mạng.') : ok ? 'Đã thôi lưu và xóa bản trong tài khoản.' : 'Máy này đã thôi gửi. Bản trong tài khoản sẽ xóa khi có mạng.'); ve(); }
     else if ('ngungcs' in d) { kho.hs = { ...kho.hs, dh: 0, dg: 0, s: Date.now() }; kho.hsBan = 1; luu(); ve(); thongBao(await dongBo() ? 'Đã ngừng chia sẻ.' : 'Sẽ ngừng chia sẻ ngay khi máy có mạng.'); }
     else if ('guithay' in d) {
       if (!cauHoi.y.trim()) { thongBao('Xin ghi điều bạn muốn hỏi.'); return true; } o.disabled = true; o.textContent = 'Đang gửi…';
@@ -708,7 +724,7 @@
     else if (!duHS() && !kho.tk.het && !(a === 'tai-khoan' && ['ma', 'dang-nhap'].includes(b)) && a !== 'an-toan') h = 'tai-khoan/bo-sung';
     else if (['chao', ''].includes(a) || h === 'tai-khoan/bo-sung') h = 'hom-nay';
     const k = h.split('/')[0] || 'hom-nay', b2 = h.split('/')[1];
-    const M = { chao, cai, 'hom-nay': homNay, tru: () => (tru(b) ? moTru(tru(b)) : dsBai()), ngoi: ngoiYen, chuong: chuongMan, hat: hatMan, tap: () => (bai(b) ? moBai(bai(b)) : dsBai()), 'ban-do': () => ({ nhap, 'ket-qua': () => ketQua(c), 'am-duong': amDuong, ...(moDY() && { 'dong-y': dongY, 'ket-qua-dy': ketQuaDY }), cham: () => cham(c) }[b] || banDo)(), lich: () => (/^\d{4}-\d\d-\d\d$/.test(b || '') && b <= ma() ? trangNgay(b) : lichMan()), 'ca-nhan': caNhan, 'tai-khoan': () => taiKhoan(b2), 'hoi-thay': hoiThay, 'vai-tro': vaiTro, hoc: () => hoc(b), 'chia-se': () => chiaSe(b), 'bai-viet': baiViet, nhac: nhacGio, 'gop-y': gopY, 'an-toan': anToan };
+    const M = { chao, cai, 'hom-nay': homNay, tru: () => (tru(b) ? moTru(tru(b)) : dsBai()), ngoi: ngoiYen, chuong: chuongMan, hat: hatMan, tap: () => (bai(b) ? moBai(bai(b)) : dsBai()), 'ban-do': () => ({ nhap, 'ket-qua': () => ketQua(c), 'am-duong': amDuong, ...(moDY() && { 'dong-y': dongY, 'ket-qua-dy': ketQuaDY }), cham: () => cham(c) }[b] || banDo)(), lich: () => (/^\d{4}-\d\d-\d\d$/.test(b || '') && b <= ma() ? trangNgay(b) : lichMan()), 'ca-nhan': caNhan, 'tai-khoan': () => taiKhoan(b2), 'hoi-thay': hoiThay, 'cho-phep': choPhep, 'vai-tro': vaiTro, hoc: () => hoc(b), 'chia-se': () => chiaSe(b), 'bai-viet': baiViet, nhac: nhacGio, 'gop-y': gopY, 'an-toan': anToan };
     man.innerHTML = (M[k] || homNay)(); man.className = `man-${M[k] ? k : 'hom-nay'}`;
     const an = !kho.tk || h === 'tai-khoan/bo-sung' || h === 'tai-khoan/ma' || (k === 'ban-do' && b === 'dong-y' && moDY()); thanh.hidden = an; document.body.classList.toggle('khongthanh', an);
     if (k === 'ngoi' && kho.ngoi.nhac) sanNhac();
