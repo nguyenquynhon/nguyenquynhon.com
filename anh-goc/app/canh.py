@@ -1,6 +1,6 @@
 """Cảnh nền màn Hôm nay do Thầy Nhơn dựng (giao 02/01/2027, 19:10). Thêm cảnh: bỏ hình gốc vào GOC, tên bắt đầu bằng sang, trua, chieu hoặc toi
 (ví dụ sang-01.png), chạy tệp này rồi python3 build.py. App tự bốc cảnh theo buổi, đổi cùng với câu; không phải sửa mã.
-Quy cách: ngang 3:2, từ 2400×1600; góc trên bên trái trống (lời chào nằm đó); vật chính lệch phải, trong khoảng 40–70% chiều cao
+Quy cách: ngang 3:2, từ 2400×1600; góc trên bên trái trống (lời chào nằm đó); vật chính lệch phải, trong khoảng 50–75% chiều cao tính từ trên
 (máy tính bảng nằm ngang cắt bớt trên và dưới); một phần tư dưới bị thẻ che; không chữ, logo, mặt người."""
 import pathlib, re
 from PIL import Image
