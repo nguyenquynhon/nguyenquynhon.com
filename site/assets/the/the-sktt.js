@@ -53,7 +53,7 @@
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (q.isDark(i, j)) g.fillRect(x + (j + 4) * o, y + (i + 4) * o, o, o); return c;
   }
   const vangDoc = (g, x, y, r) => { const m = g.createLinearGradient(x - r, y - r, x + r, y + r); [[0, '#F6E3B0'], [.3, '#B98638'], [.55, '#F3DCA3'], [.8, '#A87430'], [1, '#EBCF93']].forEach((c) => m.addColorStop(...c)); return m; };
-  function nhan(g, t, x, y, nen, chuMau) { g.font = `700 27px ${I}`; if ('letterSpacing' in g) g.letterSpacing = '1px'; const w = g.measureText(t).width + 44; g.beginPath(); g.roundRect(x, y, w, 50, 10); g.fillStyle = nen; g.fill(); g.fillStyle = chuMau; g.fillText(t, x + 22, y + 35); if ('letterSpacing' in g) g.letterSpacing = '0px'; }
+  function nhan(g, t, x, y, nen, chuMau) { g.font = `700 27px ${I}`; if ('letterSpacing' in g) g.letterSpacing = '1px'; const w = g.measureText(t).width + 44; g.beginPath(); g.roundRect(x, y, w, 50, 10); g.fillStyle = nen; g.fill(); g.fillStyle = chuMau; g.fillText(t, x + 22, y + 35); if ('letterSpacing' in g) g.letterSpacing = '0px'; return w; }
 
   async function ve(cv, d, { taiVe = false } = {}) {
     const m = MAU[d.theme]; if (!m) throw new Error('Chưa có màu thẻ này.');
@@ -68,7 +68,7 @@
     g.fillStyle = VANG; g.globalAlpha = .7; g.fillRect(98, 295, 834, 2); g.globalAlpha = 1;
     const t = dong(g, hoa(d.name), 840, 88, 62, '700', L), y0 = t.ds.length > 1 ? 388 : 428; t.ds.forEach((s, i) => chu(g, s, 98, y0 + i * t.c * 1.2, `700 ${t.c}px ${L}`, NGA));
     const y1 = t.ds.length > 1 ? y0 + t.c * 1.2 + 60 : 498; chu(g, hoa(hv ? m.hoc : 'Thành viên cộng đồng'), 98, y1, `400 40px ${I}`, NHAT, 2);
-    const nh = d.tt === 'REVOKED' ? ['ĐÃ THU HỒI', '#8E2F24'] : d.tt === 'EXPIRED' ? ['ĐÃ HẾT HẠN', '#8A5A12'] : d.tt === 'INVALID' ? ['KHÔNG XÁC THỰC ĐƯỢC', '#8E2F24'] : d.mau ? ['MẪU – KHÔNG CÓ GIÁ TRỊ XÁC THỰC', '#8E2F24'] : null; if (nh) nhan(g, nh[0], 98, 544, nh[1], '#FFF5DF');
+    const nh = d.tt === 'REVOKED' ? ['ĐÃ THU HỒI', '#8E2F24'] : d.tt === 'EXPIRED' ? ['ĐÃ HẾT HẠN', '#8A5A12'] : d.tt === 'INVALID' ? ['KHÔNG XÁC THỰC ĐƯỢC', '#8E2F24'] : d.mau ? ['MẪU – KHÔNG CÓ GIÁ TRỊ XÁC THỰC', '#8E2F24'] : null; if (nh) { const w = nhan(g, nh[0], 98, 544, nh[1], '#FFF5DF'); if (d.mau && d.tt !== 'VALID') nhan(g, 'THẺ MẪU', 98 + w + 14, 544, '#8E2F24', '#FFF5DF'); }
     g.fillStyle = '#FBE3B2'; g.fillRect(98, 633, 130, 4);
     chu(g, hv ? 'Chương trình đào tạo' : 'Cộng đồng', 98, 692, `400 39px ${I}`, NHAT);
     const k = dong(g, hoa(hv ? d.programName : 'Sức khỏe Tỉnh thức Việt'), 780, 52, 36, '700', I); k.ds.forEach((s, i) => chu(g, s, 98, (k.ds.length > 1 ? 738 : 764) + i * k.c * 1.18, `700 ${k.c}px ${I}`, NGA));
@@ -77,7 +77,7 @@
     // ảnh tròn, viền vàng
     const X = 1252, Y = 485; for (const [r, mau] of [[213, vangDoc(g, X, Y, 213)], [208, '#2A1808'], [203, vangDoc(g, X, Y, 203)], [194, '#2A1808'], [190, VANG]]) { g.beginPath(); g.arc(X, Y, r, 0, 7); g.fillStyle = mau; g.fill(); }
     g.save(); g.beginPath(); g.arc(X, Y, 188, 0, 7); g.clip(); const z = Math.min(anh.width, anh.height); g.drawImage(anh, (anh.width - z) / 2, (anh.height - z) / 2, z, z, X - 190, Y - 190, 380, 380); g.restore();
-    if (hv) { const a = 1404, b = 622; for (const [r, mau] of [[46, '#F3DCA3'], [43, '#2A1808'], [41, '#F3DCA3'], [37, d.graduation === 'GRADUATED' ? '#258B4A' : '#8C8A83']]) { g.beginPath(); g.arc(a, b, r, 0, 7); g.fillStyle = mau; g.fill(); } g.strokeStyle = '#FFF'; g.lineWidth = 8; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(a - 19, b + 2); g.lineTo(a - 5, b + 15); g.lineTo(a + 20, b - 14); g.stroke(); }
+    if (hv) { const a = 1404, b = 622; for (const [r, mau] of [[46, '#F3DCA3'], [43, '#2A1808'], [41, '#F3DCA3'], [37, d.graduation === 'GRADUATED' && ['VALID', 'EXPIRED'].includes(d.tt) ? '#258B4A' : '#8C8A83']]) { g.beginPath(); g.arc(a, b, r, 0, 7); g.fillStyle = mau; g.fill(); } g.strokeStyle = '#FFF'; g.lineWidth = 8; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(a - 19, b + 2); g.lineTo(a - 5, b + 15); g.lineTo(a + 20, b - 14); g.stroke(); }
     // mã QR, góc phải dưới
     const q = qr(g, d.url, 1290, 716, 5); g.textAlign = 'right'; g.shadowColor = '#1A0E05'; g.shadowBlur = 8; chu(g, 'Quét để xác thực', 1270, 868, `400 25px ${I}`, NGA); chu(g, d.dau.shortCode, 1270, 902, `400 21px ${I}`, NHAT, 1);
     if (taiVe) chu(g, `Bản ${d.revision}, hình lưu ${new Date().toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}`, 1270, 934, `400 19px ${I}`, NHAT); g.shadowBlur = 0; g.textAlign = 'left';
