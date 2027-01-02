@@ -78,7 +78,7 @@
       sel.replaceChildren(h('option', { value: '' }, 'Chọn loại'), ...loai.map(x => h('option', {}, x)));
       $('[data-qt-tab="dl"]').hidden = $('[data-qt-tab="app"]').hidden = !coQuyen('*');
       if ($('[data-qt-tab="the"]')) $('[data-qt-tab="the"]').hidden = !coQuyen('the_xem');
-      if (coQuyen('*')) { document.dispatchEvent(new Event('qt:dl-dem')); document.dispatchEvent(new Event('qt:app-dem')); }
+      if (coQuyen('*')) { document.dispatchEvent(new Event('qt:dl-dem')); document.dispatchEvent(new Event('qt:app-dem')); document.dispatchEvent(new Event('qt:the-dem')); }
       if (location.hash === '#app' && coQuyen('*')) { hien('app'); document.dispatchEvent(new Event('qt:app')); }
       else if (location.hash === '#the' && coQuyen('the_xem')) { hien('the'); document.dispatchEvent(new Event('qt:the')); }
       else if (location.hash === '#dat-lich' && coQuyen('*')) { hien('dl'); document.dispatchEvent(new Event('qt:dl')); }

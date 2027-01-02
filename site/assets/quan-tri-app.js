@@ -9,6 +9,8 @@
   const CHO = { dau: 'đầu', mat: 'mắt', mui: 'mũi, họng', vaigay: 'cổ, vai, gáy', lung: 'lưng', goi: 'gối, khớp', te: 'tê tay chân', bung: 'bụng', nguc: 'tức ngực, khó thở', khac: 'chỗ khác' };
   const ngay = s => (s || '').slice(0, 10).split('-').reverse().join('/'), luc = t => new Date(t).toLocaleDateString('vi-VN');
   // Vai trò (02/01/2027): máy chủ giữ quyền ở worker/chuyen-sau.js
+  let khoaThe = [];  // khóa học in trên thẻ, lấy từ mục Thẻ
+  const MAU_NHOM = { ytl: 'YOGA', yhct: 'YHCT', tn: 'YHCT' };
   let nhom = [];  // nhóm học, lấy từ máy chủ
   const tenVai = k => k === 'cong-dong' ? 'Thành viên cộng đồng' : k === 'gv' ? 'Giảng viên (xem mọi nhóm)' : (nhom.find(n => n.ma === k) || { ten: 'Nhóm đã xóa' }).ten;
   const TT = { cho: 'chờ duyệt', duyet: 'đã duyệt', 'tu-choi': 'chưa duyệt', ngung: 'đã thu quyền' };
@@ -25,7 +27,10 @@
   function oCap(x, nut, vai, cu) {
     const moc = Math.max(Date.now(), (cu && cu.han) || 0), d = h('input', { type: 'date', 'aria-label': 'Xem đến hết ngày', hidden: '' }), g = h('input', { maxlength: '160', placeholder: 'Khóa hoặc gói, ví dụ: Gói đồng hành 1 năm', 'aria-label': 'Khóa hoặc gói' });
     const s = h('select', { 'aria-label': 'Thời hạn xem', onchange: () => { d.hidden = !s.value || s.value === 'mai'; if (+s.value) { const z = new Date(moc + 7 * 36e5), n = z.getUTCDate(); z.setUTCMonth(z.getUTCMonth() + +s.value); if (z.getUTCDate() !== n) z.setUTCDate(0); d.value = z.toISOString().slice(0, 10); } } }, [['', 'Chọn thời hạn'], ['3', '3 tháng'], ['6', '6 tháng'], ['12', '1 năm'], ['ngay', 'Tới ngày tự chọn'], ['mai', 'Mãi mãi']].map(([k, t]) => h('option', { value: k }, t)));
-    return h('div', { class: 'qt-cap' }, typeof vai === 'string' ? '' : vai, s, d, g, nutV(nut, () => { const v = typeof vai === 'string' ? vai : vai.value; if (!v) return alert('Xin chọn nhóm.'); if (!s.value || (s.value !== 'mai' && !d.value)) return alert('Xin chọn thời hạn xem.'); dat(x, v, 'duyet', { han: s.value === 'mai' ? 'mai' : d.value, ghi: g.value }); }, 1));
+    // Khóa in trên thẻ học viên: chỉ hiện khi có từ hai khóa cùng màu để chọn
+    const kt = h('select', { 'aria-label': 'Khóa in trên thẻ', hidden: '' }), doiKT = () => { const ds = cu ? [] : khoaThe.filter(k => k.mau === MAU_NHOM[typeof vai === 'string' ? vai : vai.value]); kt.hidden = ds.length < 2; kt.replaceChildren(h('option', { value: '' }, 'Khóa in trên thẻ: khóa gần nhất'), ...ds.map(k => h('option', { value: k.ma }, `Thẻ: ${k.ten}${k.bat_dau ? ', ' + ngay(k.bat_dau) : ''}`))); };
+    doiKT(); if (typeof vai !== 'string') vai.addEventListener('change', doiKT);
+    return h('div', { class: 'qt-cap' }, typeof vai === 'string' ? '' : vai, s, d, kt, g, nutV(nut, () => { const v = typeof vai === 'string' ? vai : vai.value; if (!v) return alert('Xin chọn nhóm.'); if (!s.value || (s.value !== 'mai' && !d.value)) return alert('Xin chọn thời hạn xem.'); dat(x, v, 'duyet', { han: s.value === 'mai' ? 'mai' : d.value, ghi: g.value, ...(kt.value && { khoa: kt.value }) }); }, 1));
   }
   const dat = (x, vai, tt, them) => goi('/vai-tro', { uid: x.uid, vai, tt, ...them }).then(tai).catch(e => alert(e.message));
   const nutV = (t, f, chinh) => h('button', { class: chinh ? 'nut' : 'nut vien', type: 'button', onclick: f }, t);
@@ -115,7 +120,7 @@
     if (KHO[loc]) veDS();
   }
   let dau = 1;
-  const tai = () => goi('').then(d => { ds = d.ds; nhom = d.nhom; if (dau) { dau = 0; loc = soCho() ? 'cho' : moi() ? 'hoi' : 'tat'; } ve(); }).catch(e => o.replaceChildren(h('p', { class: 'mo' }, e.message)));
+  const tai = () => Promise.all([goi(''), fetch('/api/thuc-hanh/qt/the', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))]).then(([d, t]) => { ds = d.ds; nhom = d.nhom; khoaThe = t.khoa || []; if (dau) { dau = 0; loc = soCho() ? 'cho' : moi() ? 'hoi' : 'tat'; } ve(); }).catch(e => o.replaceChildren(h('p', { class: 'mo' }, e.message)));
   document.addEventListener('qt:app', () => { tai(); });
   document.addEventListener('qt:app-dem', () => goi('').then(d => { ds = d.ds; nhom = d.nhom; dem(); }).catch(() => {}));
 })();
