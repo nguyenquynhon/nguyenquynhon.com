@@ -28,12 +28,12 @@
         return d;
       });
   }
-  const oThanh = $('[data-qt-thanh]'), oPL = $('[data-pl-qt]'), oAS = $('[data-as-qt]'), oDL = $('[data-dl-qt]'), oAPP = $('[data-app-qt]');
+  const oThanh = $('[data-qt-thanh]'), oPL = $('[data-pl-qt]'), oAS = $('[data-as-qt]'), oDL = $('[data-dl-qt]'), oAPP = $('[data-app-qt]'), oTHE = $('[data-the-qt]');
   let nguoi = null;
   function hien(man) {
     fDN.hidden = man !== 'dn'; oChinh.hidden = man !== 'ds'; fSua.hidden = man !== 'sua'; oDK.hidden = man !== 'dk';
-    oPL.hidden = man !== 'pl'; oAS.hidden = man !== 'as'; oDL.hidden = man !== 'dl'; oAPP.hidden = man !== 'app'; oThanh.hidden = man === 'dn';
-    const tab = ['pl', 'as', 'dl', 'app'].includes(man) ? man : 'cd';
+    oPL.hidden = man !== 'pl'; oAS.hidden = man !== 'as'; oDL.hidden = man !== 'dl'; oAPP.hidden = man !== 'app'; if (oTHE) oTHE.hidden = man !== 'the'; oThanh.hidden = man === 'dn';
+    const tab = ['pl', 'as', 'dl', 'app', 'the'].includes(man) ? man : 'cd';
     document.querySelectorAll('[data-qt-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.qtTab === tab)));
     window.scrollTo(0, 0);
   }
@@ -43,6 +43,7 @@
     if (b.dataset.qtTab === 'pl') { hien('pl'); document.dispatchEvent(new Event('qt:pl')); }
     else if (b.dataset.qtTab === 'as') { hien('as'); document.dispatchEvent(new Event('qt:as')); }
     else if (b.dataset.qtTab === 'app') { hien('app'); document.dispatchEvent(new Event('qt:app')); }
+    else if (b.dataset.qtTab === 'the') { hien('the'); document.dispatchEvent(new Event('qt:the')); }
     else if (b.dataset.qtTab === 'dl') { hien('dl'); document.dispatchEvent(new Event('qt:dl')); } else taiDS();
   }));
   const ngayVN = s => s ? s.split('-').reverse().join('/') : '';
@@ -76,8 +77,10 @@
       const sel = fSua.elements.loai;
       sel.replaceChildren(h('option', { value: '' }, 'Chọn loại'), ...loai.map(x => h('option', {}, x)));
       $('[data-qt-tab="dl"]').hidden = $('[data-qt-tab="app"]').hidden = !coQuyen('*');
+      if ($('[data-qt-tab="the"]')) $('[data-qt-tab="the"]').hidden = !coQuyen('the_xem');
       if (coQuyen('*')) { document.dispatchEvent(new Event('qt:dl-dem')); document.dispatchEvent(new Event('qt:app-dem')); }
       if (location.hash === '#app' && coQuyen('*')) { hien('app'); document.dispatchEvent(new Event('qt:app')); }
+      else if (location.hash === '#the' && coQuyen('the_xem')) { hien('the'); document.dispatchEvent(new Event('qt:the')); }
       else if (location.hash === '#dat-lich' && coQuyen('*')) { hien('dl'); document.dispatchEvent(new Event('qt:dl')); }
       else if (location.hash === '#84-asana' && coQuyen('asana_soan')) { hien('as'); document.dispatchEvent(new Event('qt:as')); }
       else if (location.hash === '#phap-lanh' || !coQuyen('cong_dong')) { hien('pl'); document.dispatchEvent(new Event('qt:pl')); }
