@@ -9756,7 +9756,7 @@ QRT_MUC = [
         'Trang quản trị chỉ hiện những người đã chọn thêm ô "muốn được liên hệ tư vấn", và chỉ tài khoản Admin của Thầy Nhơn xem được. Bạn xóa được ngay bằng nút "Xóa thông tin đã lưu" trên trang. Xóa nhật ký hoặc xóa tài khoản trong app Không gian Sức khỏe Tỉnh thức Việt cũng xóa luôn bảng này.',
         'Phần giải mã trong app dùng cùng cách tính: kết quả và những điều bạn đánh dấu nằm trên máy của bạn, ảnh bản đồ tạo ngay trên máy, không gửi lên web.']),
     ('Khi bạn học khóa chuyên sâu', [
-        'Phần này dành cho học viên đã được Thầy Nhơn duyệt. Web lưu vào tài khoản của bạn: bài nào bạn đã đánh dấu là học xong, ngày thực hành tại lớp, điểm bảng kiểm và lời nhận xét do người giám sát ghi.',
+        'Phần này dành cho học viên đã được Thầy Nhơn duyệt. Web lưu vào tài khoản của bạn: bài nào bạn đã đánh dấu là học xong, ngày nào trong nhật ký bạn đã đánh dấu (không có lời bạn viết), ngày thực hành tại lớp, điểm bảng kiểm và lời nhận xét do người giám sát ghi.',
         'Chỉ bạn và tài khoản Admin của Thầy Nhơn xem được. Học viên khác không thấy. Xin đừng ghi tên hay bệnh sử của người bạn thực hành cùng vào đây.',
         'Dùng "Xóa dữ liệu trên máy chủ" hoặc "Xóa tài khoản" trong <a href="pe/so-tay.html">Sổ tay thực hành</a> thì những thông tin này cũng được xóa.']),
     ('Khi bạn ôn tập và làm bài tự đánh giá', [
@@ -10070,9 +10070,13 @@ CHA_RIENG['cham-soc/'] = CHA_RIENG['dat-lich/'] = 'cham-soc-duong-sinh/'
 # Ngân hàng đề của Học viện (Thầy giao 02/01/2027): trang ôn tập cho học viên và trang duyệt câu cho Admin. Câu hỏi nằm trên máy chủ, không nằm trong kho.
 # Thêm ngân hàng khác: thêm một dòng vào OT_BO, rồi nhập tệp ở /quan-tri/ngan-hang/.
 # Khóa học có duyệt từng bài (Thầy giao 02/01/2027): (khóa trang, địa chỉ, tên, mã khóa). Nội dung ở máy chủ, nhập tại /quan-tri/khoa-hoc/. Địa chỉ khai cả ở DUONG_KHOA trong worker/khoa-hoc.js.
-KH_BO = [('kh-ktv-yhct.html', 'ktv-cham-soc-suc-khoe-yhct', 'Kỹ thuật viên chăm sóc sức khỏe theo y học cổ truyền', 'SKTT-KTV-YHCT')]
+KH_BO = [('kh-ktv-yhct.html', 'ktv-cham-soc-suc-khoe-yhct', 'Kỹ thuật viên chăm sóc sức khỏe theo y học cổ truyền', 'SKTT-KTV-YHCT'),
+         ('kh-nlhh.html', 'nang-luong-huyen-hoc-ung-dung', 'Năng lượng Huyền học Ứng dụng', 'SKTT-NLHH-01')]
+# (tiêu đề, vai trò chọn trong app, tên lớp, phần đuôi mô tả); khóa không khai thì theo khóa Kỹ thuật viên
+KH_RIENG = {'SKTT-NLHH-01': ('Khóa Năng lượng Huyền học Ứng dụng', 'Học viên Năng lượng Huyền học Ứng dụng', 'khóa Năng lượng Huyền học Ứng dụng', 'bài học, bảng cặp số, ôn tập và nhật ký 21 ngày')}
 OT_BO = [('on-xoa-bop.html', 'xoa-bop-bam-huyet', 'Ôn tập Xoa bóp Bấm huyệt', 'SKTT-XBBH-100', XB_TEN),
-         ('on-phuong-duoc.html', 'nguon-va-an-toan-phuong-duoc', 'Ôn tập Nguồn và an toàn phương dược', 'SKTT-KTV-YHCT-PD', 'kh-ktv-yhct.html')]
+         ('on-phuong-duoc.html', 'nguon-va-an-toan-phuong-duoc', 'Ôn tập Nguồn và an toàn phương dược', 'SKTT-KTV-YHCT-PD', 'kh-ktv-yhct.html'),
+         ('on-linh-so.html', 'linh-so', 'Ôn tập Linh số', 'SKTT-NLHH-01-OT', 'kh-nlhh.html')]
 KHQT_TEN = 'quan-tri-khoa-hoc.html'
 DUONG[KHQT_TEN], TEN_DUONG['quan-tri/khoa-hoc/'] = 'quan-tri/khoa-hoc/', 'Khóa học'
 CHA_RIENG['quan-tri/khoa-hoc/'] = 'quan-tri/'
@@ -11815,19 +11819,22 @@ for _i, _x in enumerate(CD_PHAN):
     ANH_OG[_kh] = 'og/cham-soc-duong-sinh.jpg'
     PAGES.append((_kh, _x['t'], '', cd_trang(_i), ''))
 _OT_CSS = '<link rel="stylesheet" href="assets/on-tap.css?v=1">'
+def _kh_rieng(ma):
+    r = KH_RIENG.get(ma)
+    return f' data-vai="{r[1]}" data-lop="{r[2]}"' if r else ''
 def on_tap_trang(bo, khoa, ten):
-    return (_OT_CSS + f'<section class="ot"><div class="ot__khung" data-on-tap="{bo}" data-ten="{ten}" data-ve="/{DUONG[khoa]}" aria-busy="true"><h1 class="ot-h1">{ten}</h1><p>Đang mở…</p>'
+    return (_OT_CSS + f'<section class="ot"><div class="ot__khung" data-on-tap="{bo}" data-ten="{ten}" data-ve="/{DUONG[khoa]}"{_kh_rieng(bo.rsplit("-", 1)[0])} aria-busy="true"><h1 class="ot-h1">{ten}</h1><p>Đang mở…</p>'
             f'<noscript><p>Trang này cần bật JavaScript để làm bài.</p></noscript></div></section><script src="assets/on-tap.js?v=1" defer></script>')
 for _k, _d, _v, _bo, _khoa in OT_BO:
     CN_TIEU_DE[_k] = _t(_v)
-    CN_MO_TA[_k] = f'{_v} cho học viên lớp Kỹ thuật viên của Thầy Nhơn: làm từng câu, xem ngay lời giải thích, biết phần nào cần học thêm.'
+    CN_MO_TA[_k] = f'{_v} cho học viên {KH_RIENG[_bo[:-3]][2] if _bo[:-3] in KH_RIENG else "lớp Kỹ thuật viên"} của Thầy Nhơn: làm từng câu, xem ngay lời giải thích, biết phần nào cần học thêm.'
     PAGES.append((_k, _v, '', on_tap_trang(_bo, _khoa, _v), ''))
 _KH_CSS = _OT_CSS + '<link rel="stylesheet" href="assets/khoa-hoc.css?v=1">'
 for _k, _d, _v, _bo in KH_BO:
-    CN_TIEU_DE[_k] = _t('Khóa kỹ thuật viên y học cổ truyền')
-    CN_MO_TA[_k] = f'{_v}: lộ trình, bài học, ôn tập và thực hành có giám sát, dành cho học viên của Thầy Nhơn.'
+    CN_TIEU_DE[_k] = _t(KH_RIENG[_bo][0] if _bo in KH_RIENG else 'Khóa kỹ thuật viên y học cổ truyền')
+    CN_MO_TA[_k] = f'{_v}: {KH_RIENG[_bo][3] if _bo in KH_RIENG else "lộ trình, bài học, ôn tập và thực hành có giám sát"}, dành cho học viên của Thầy Nhơn.'
     _de = json.dumps({x[3]: '/' + DUONG[x[0]] for x in OT_BO}).replace('"', '&quot;')
-    PAGES.append((_k, _v, '', _KH_CSS + f'<section class="ot"><div class="ot__khung" data-khoa-hoc="{_bo}" data-ten="{_v}" data-de="{_de}" aria-busy="true"><h1 class="ot-h1">{_v}</h1><p>Đang mở…</p><noscript><p>Trang này cần bật JavaScript.</p></noscript></div></section><script src="assets/khoa-hoc.js?v=1" defer></script>', ''))
+    PAGES.append((_k, _v, '', _KH_CSS + f'<section class="ot"><div class="ot__khung" data-khoa-hoc="{_bo}" data-ten="{_v}" data-de="{_de}"{_kh_rieng(_bo)} aria-busy="true"><h1 class="ot-h1">{_v}</h1><p>Đang mở…</p><noscript><p>Trang này cần bật JavaScript.</p></noscript></div></section><script src="assets/khoa-hoc.js?v=1" defer></script>', ''))
 PAGES.append((KHQT_TEN, 'Khóa học · Quản trị · Đức Nghiêm Trí', 'Duyệt bài học, danh mục nội bộ và chấm thực hành.', _KH_CSS + '<section class="ot"><div class="ot__khung" data-qt-khoa aria-busy="true"><p>Đang mở…</p></div></section><script src="assets/quan-tri-khoa-hoc.js?v=1" defer></script>', ''))
 PAGES.append((NH_TEN, 'Ngân hàng đề · Quản trị · Đức Nghiêm Trí', 'Nhập và duyệt câu hỏi ôn tập.', _OT_CSS + '<section class="ot"><div class="ot__khung" data-ngan-hang aria-busy="true"><p>Đang mở…</p></div></section><script src="assets/quan-tri-ngan-hang.js?v=1" defer></script>', ''))
 PAGES.append(('404.html', 'Không tìm thấy trang · Đức Nghiêm Trí', 'Trang bạn tìm không còn ở địa chỉ này.', lac_duong, ''))

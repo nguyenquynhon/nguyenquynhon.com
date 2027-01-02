@@ -44,6 +44,11 @@ export async function dsNhom(kho) {
   for (const [ma, ten, mt, nhan] of GIEO) await kho.run('INSERT INTO app_nhom(ma,ten,mo_ta,phan,nhan) VALUES(?,?,?,?,?)', ma, ten, mt, JSON.stringify(KHUNG[ma].map((t, i) => ({ i, t }))), nhan);
   return doc();
 }
+// Nhóm học riêng của một khóa (worker/khoa-hoc.js): nhập khóa thì tạo nhóm, chưa nhận đăng ký; mở khóa thì nhận đăng ký.
+export async function nhomKhoa(kho, n, mo) {
+  const ds = await dsNhom(kho); if (n.ten && !ds.some((x) => x.ma === n.ma)) await kho.run('INSERT INTO app_nhom(ma,ten,mo_ta,phan,nhan) VALUES(?,?,?,?,0)', n.ma, n.ten, n.mo_ta || '', '[]');
+  if (mo) await kho.run("UPDATE app_nhom SET nhan=1 WHERE ma=? AND ma<>'chung'", n.ma);
+}
 // Tên nhóm cho app (ai cũng đọc được, không có nội dung bài)
 export const nhomApp = async (kho) => (await dsNhom(kho)).map(({ ma, ten, mo_ta, nhan }) => ({ ma, ten, mo_ta, nhan }));
 const BAI_XEP = 'SELECT * FROM app_tai_lieu ORDER BY thu_tu, loai, rowid';

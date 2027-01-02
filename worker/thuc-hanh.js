@@ -9,7 +9,7 @@
 // mọi truy vấn dữ liệu cá nhân đều lọc theo user_id của phiên: không có đường nào đọc nhật ký người khác.
 // Sai mật khẩu 6 lần → khóa 15 phút (theo tên đăng nhập và theo IP).
 import { SCHEMA_SQL } from './thuc-hanh-schema.js';
-import { vaiCua } from './chuyen-sau.js';
+import { vaiCua, nhomKhoa } from './chuyen-sau.js';
 import { NGAN_HANG_SQL, onTap, qtNganHang, xuatNganHang, xoaNganHang } from './ngan-hang.js';
 import { KHOA_HOC_SQL, khoaHoc, qtKhoaHoc, xuatKhoaHoc, xoaKhoaHoc } from './khoa-hoc.js';
 import { datLich, qtDatLich, xuatDatLich, xoaDatLich } from './dat-lich.js';
@@ -118,7 +118,7 @@ export async function xuLy(req, kho, { ip = '', khoaThe } = {}) {
     // Khóa học có duyệt từng bài (02/01/2027): nhập tệp, duyệt bài, danh mục nội bộ, chấm thực hành. Chỉ Admin.
     if (duong === 'qt/khoa-hoc' || duong.startsWith('qt/khoa-hoc/')) {
       if (!(req.headers.get('x-quyen') || '').split(',').includes('*')) return loi('Chỉ tài khoản Admin mở được phần khóa học.', 403);
-      return await qtKhoaHoc(kho, duong.slice(12), req.method, than, decodeURIComponent(req.headers.get('x-ten') || 'Admin').slice(0, 60));
+      return await qtKhoaHoc(kho, duong.slice(12), req.method, than, decodeURIComponent(req.headers.get('x-ten') || 'Admin').slice(0, 60), (n, mo) => nhomKhoa(kho, n, mo));
     }
     if (duong === 'app-nhom' && req.method === 'POST') return json({ nhom: await nhomApp(kho) });  // tên các nhóm học, cho màn đăng ký của app
     if (duong === 'dang-ky' && req.method === 'POST') return await dangKy(kho, than, ip);

@@ -296,6 +296,7 @@ async function nhapTep(kho, t, ai) {
   if (t.xem) return json(ra);
   const bo = await layBo(kho, d.ma);
   if (!bo || moi.length || doi.length || bo.phien_ban !== d.phien_ban || JSON.stringify(bo.data) !== JSON.stringify(d.data)) await kho.run('INSERT INTO nh_bo(ma,ten,phien_ban,data,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(ma) DO UPDATE SET ten=excluded.ten, phien_ban=excluded.phien_ban, data=excluded.data, updated_at=excluded.updated_at', d.ma, d.ten, d.phien_ban, JSON.stringify(d.data), Date.now());
+  if (!bo && RE_ID.test(t.tep.nhom || '')) await kho.run('UPDATE nh_bo SET nhom=? WHERE ma=?', t.tep.nhom, d.ma);
   for (const c of moi) await themBan(kho, d.ma, c, 0, '', '', ai);
   for (const [c, pb] of doi) await themBan(kho, d.ma, c, pb, 'Nhập bản mới từ tệp', '', ai);
   if (moi.length || doi.length) await ghiLog(kho, d.ma, '', null, 'Nhập tệp', `Bản ${d.phien_ban}: ${moi.length} câu mới, ${doi.length} câu đổi, ${giu} câu giữ nguyên`, ai);
