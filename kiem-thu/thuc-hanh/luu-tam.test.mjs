@@ -75,8 +75,8 @@ test('giải mã trên máy chủ: đúng kết quả, không lưu, không lộ 
 });
 
 test('thư mục site/ không chứa bảng số hay phép tính', () => {
-  assert.equal(fs.existsSync(new URL('../../site/assets/luu-tam/', import.meta.url)), false); // trang web cũ đã gỡ, phần giải mã nằm trong app
-  for (const t of ['app.js', 'du-lieu.js', 'index.html']) { const u = new URL('../../site/app/' + t, import.meta.url); if (fs.existsSync(u)) assert.doesNotMatch(fs.readFileSync(u, 'utf8'), /AJS|soRaHanh|nguyenAm/); }
+  assert.deepEqual(fs.readdirSync(new URL('../../site/assets/luu-tam/', import.meta.url)), ['trang.js']);
+  assert.doesNotMatch(fs.readFileSync(new URL('../../site/assets/luu-tam/trang.js', import.meta.url), 'utf8'), /AJS|soRaHanh|nguyenAm/);
 });
 
 test('"Đúng với bạn không?": chỉ cộng tổng số, đổi ý thì chuyển phiếu, chỉ Admin xem', async () => {

@@ -8,7 +8,7 @@
   "ngay": "2026-12-23"
  },
  "": {
-  "dau": "2897084b060d",
+  "dau": "84e43f2be7e0",
   "ngay": "2027-01-02"
  },
  "thuc-hanh/": {
@@ -80,7 +80,7 @@
   "ngay": "2026-12-23"
  },
  "quyen-rieng-tu/": {
-  "dau": "635808e89f58",
+  "dau": "4faa1eb594d4",
   "ngay": "2027-01-02"
  },
  "thuc-hanh/bat-dau/": {
@@ -186,6 +186,10 @@
  "su-kien/le-tot-nghiep-2027/dang-ky/": {
   "dau": "6d71b00f6951",
   "ngay": "2026-12-31"
+ },
+ "than-so-hoc-suc-khoe/": {
+  "dau": "3e100d0c6ffb",
+  "ngay": "2027-01-02"
  },
  "suc-khoe-tu-than/the-trang-am-duong/": {
   "dau": "70fa86e515b2",
