@@ -7,7 +7,6 @@ const O = {  // số thứ tư true = của Học viện, dùng logo Sức khỏ
   'cham-soc': ['Xoa bóp bấm huyệt', 'Quảng Ngãi · đặt lịch trước', ['xoa-bop', 'bam-huyet', 'ngam-chan', 'xong-hoi']],
   'cham-soc-duong-sinh': ['Chăm sóc & Dưỡng sinh', 'Từ đôi tay Thầy, đến sự tự chăm sóc của bạn', ['xoa-bop', 'ngam-chan', 'la', 'sach']],
   'suc-khoe-tu-than': ['Sức khỏe tự thân', 'Năm trụ cột · đủ Thân, Tâm, Trí', ['tho-bung', 'vung-tay', 'com', 'ngam-chan', 'thien']],
-  'giai-ma': ['Giải mã bản đồ sức khỏe', 'Tên và ngày sinh kể gì về thân tâm bạn?', ['sen', 'tim', 'mat', 'bung', 'trang']],
   'am-duong': ['Tạng thể Âm hay Dương?', '12 câu hỏi · hiểu mình trước khi tập, khi ăn', ['nang', 'am-duong', 'nuoc-am', 'di-bo', 'com']],
   'hoi-tho': ['Hơi thở', 'Đi vào ba lớp Thân, Tâm, Trí', ['tho-bung', 'hit-vao', 'tho-ra', 'thien']],
   'van-dong': ['Vận động', 'Hiểu mình trước khi tập', ['kham', 'nang', 'am-duong', 'nha']],
