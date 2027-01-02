@@ -12,6 +12,7 @@ import { SCHEMA_SQL } from './thuc-hanh-schema.js';
 import { datLich, qtDatLich, xuatDatLich, xoaDatLich } from './dat-lich.js';
 import { giaiLuuTam, gopY, luuTam, qtLuuTam, xuatLuuTam, xoaLuuTam } from './luu-tam.js';
 import { appTuThan, qtApp, xuatApp, xoaApp } from './app-tu-than.js';
+import { nhomApp } from './chuyen-sau.js';
 
 const BANG = { session: 'practice_sessions', journal: 'practice_journals', assessment: 'assessment_results', quiz: 'quiz_attempts', challenge: 'challenge_participants' };
 const PHIEN_NGAY = 60, SAI_TOI_DA = 6, KHOA_PHUT = 15, DANG_KY_TOI_DA = 30, VONG = 100000, LO_TOI_DA = 200, DU_LIEU_TOI_DA = 16000;
@@ -93,6 +94,7 @@ export async function xuLy(req, kho, { ip = '' } = {}) {
       if (!(req.headers.get('x-quyen') || '').split(',').includes('*')) return loi('Chỉ tài khoản Admin xem được danh sách này.', 403);
       return await qtApp(kho, duong.slice(7), req.method, than, decodeURIComponent(req.headers.get('x-ten') || 'Admin').slice(0, 60));
     }
+    if (duong === 'app-nhom' && req.method === 'POST') return json({ nhom: await nhomApp(kho) });  // tên các nhóm học, cho màn đăng ký của app
     if (duong === 'dang-ky' && req.method === 'POST') return await dangKy(kho, than, ip);
     if (duong === 'dang-nhap' && req.method === 'POST') return await dangNhap(kho, than, ip);
     if (duong === 'khoi-phuc' && req.method === 'POST') return await khoiPhuc(kho, than, ip);

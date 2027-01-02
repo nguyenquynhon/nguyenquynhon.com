@@ -6238,3 +6238,7 @@ body:has(.tta) .vet{display:none}
 .qt .thong-bao:not(:empty){display:block;color:#F6DFA6;font-size:17px;line-height:1.5}
 .form .qt__xem-mk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer}
 .form .qt__xem-mk input{width:22px;height:22px;min-height:0;margin:0;padding:0;flex:none;accent-color:#E1B65B}
+
+/* Quản trị · cấp quyền có thời hạn, sửa nhóm học (02/01/2027) */
+.qt-cap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}.qt-cap select,.qt-cap input{min-height:46px;padding:8px 12px;border:1px solid var(--soi-vang);border-radius:10px;background:#0b1f1c;color:var(--chu);font:inherit;font-size:16px;color-scheme:dark;max-width:100%;box-sizing:border-box}.qt-cap input:not([type=date]){flex:1 1 260px;min-width:0}.qt-quyen{padding:10px 0;border-top:1px solid var(--soi-vang)}.qt-phan{display:grid;gap:10px;padding-left:28px}.qt-phan li>div{display:flex;gap:6px;align-items:center}.qt-phan input{flex:1;min-width:0;min-height:46px}.qt-phan .nut{min-width:44px;min-height:44px;padding:0;justify-content:center;flex:none}.qt-phan .nut:disabled{opacity:.35}
+.qt-dl,.qt-dl__don>div,.qt-hoc,.qt-hoc__o{grid-template-columns:minmax(0,1fr)}.qt-dl__don{min-width:0;overflow-wrap:anywhere}.qt-hoc__o input:not([type=checkbox]){width:100%;box-sizing:border-box;min-height:46px;padding:8px 12px;border:1px solid var(--soi-vang);border-radius:10px;background:#0b1f1c;color:var(--chu);font:inherit;font-size:16px}.qt-phan{margin:0}.qt-phan li>div .nut{width:40px;min-width:40px}
