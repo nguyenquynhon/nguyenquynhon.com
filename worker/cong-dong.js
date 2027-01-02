@@ -274,6 +274,8 @@ const loi = (thong_bao, s = 400) => json({ loi: thong_bao }, s);
 function homNay() { return new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); }
 function ngauNhien(n) { const a = new Uint8Array(n); crypto.getRandomValues(a); return [...a].map(b => b.toString(16).padStart(2, '0')).join(''); }
 async function bam(s) { return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))); }
+// Dấu cách, xuống dòng dính ở đầu cuối khi chép dán và hai kiểu mã dấu tiếng Việt không làm sai mật khẩu
+const chuanMk = v => String(v ?? '').normalize('NFC').trim();
 async function giongNhau(a, b) {
   const [x, y] = [await bam(a), await bam(b)];
   let khac = 0; for (let i = 0; i < x.length; i++) khac |= x[i] ^ y[i];
@@ -542,8 +544,10 @@ export class CongDong {
         const tk = TAI_KHOAN[d.tai_khoan];
         const mk = tk && this.env[tk.bien];
         if (!tk) return loi('Sai tài khoản hoặc mật khẩu.', 401);
-        if (!mk) return loi('Sai tài khoản hoặc mật khẩu.', 401);  // 17/12/2026: không cho biết tài khoản nào chưa đặt mật khẩu
-        if (!(await giongNhau(String(d.mat_khau || ''), mk))) return loi('Sai tài khoản hoặc mật khẩu.', 401);
+        // 02/01/2027: nói rõ khi Cloudflare chưa có mật khẩu (tài khoản như vậy không ai vào được), để khỏi tưởng là gõ sai
+        if (!mk || !chuanMk(mk)) return loi(`Mật khẩu của ${tk.ten} hiện không có trên máy chủ. Cần đặt lại ${tk.bien} trong Cloudflare.`, 503);
+        if (!(await giongNhau(chuanMk(d.mat_khau), chuanMk(mk)))) return loi('Sai tài khoản hoặc mật khẩu.', 401);
+        this.sql.exec('DELETE FROM gioi_han WHERE khoa=?', 'dn:' + ip);  // vào được thì xóa số lần gõ sai
         const token = ngauNhien(32);
         this.sql.exec('DELETE FROM phien WHERE het_han < ?', Date.now());
         this.sql.exec('INSERT INTO phien VALUES (?,?,?,?)', token, d.tai_khoan, Date.now() + NGAY_PHIEN * 864e5, await this.dauMk(d.tai_khoan));
