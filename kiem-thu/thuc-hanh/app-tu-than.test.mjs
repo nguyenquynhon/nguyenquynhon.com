@@ -57,3 +57,28 @@ test('app: hồ sơ đăng ký, lịch sử giải mã, buổi sáng; quản tr�
   await a('app/xoa', { xac_nhan: 'XOA' }); assert.deepEqual((await a('app/dong-bo', { moc: 0 })).d.ho_so.gm, []);
   await a('xoa-tai-khoan', { xac_nhan: 'XOA' }); assert.equal((await kho.all('SELECT * FROM app_hoi')).length, 0); assert.equal((await qt('*')).d.ds.length, 0);
 });
+
+test('app: vai trò chuyên môn chờ duyệt, mỗi nhóm chỉ mở bài của mình, thu quyền là khóa ngay', async () => {
+  const { kho } = await taoKho(), m = { cd: may(kho), y: may(kho), k: may(kho), gv: may(kho) };
+  const qt = async (duong, than, quyen = '*') => { const r = await xuLy(new Request('https://t.vn/api/thuc-hanh/qt/app' + duong, { method: than ? 'POST' : 'GET', body: than && JSON.stringify(than), headers: { 'x-pe': '1', 'content-type': 'application/json', 'x-quyen': quyen } }), kho, { ip: '2.2.2.2' }); return { s: r.status, d: await r.json() }; };
+  let i = 0; for (const [k, v] of [['cd', 'cong-dong'], ['y', 'ytl'], ['k', 'yhct'], ['gv', 'gv']]) { await m[k]('dang-ky', { ten_dang_nhap: '091300000' + i++, mat_khau: '12345678', dong_y: true }); await m[k]('app/dong-bo', { ho_so: { ten: k, s: 1 }, vai_tro: { vai: v, hoc: 'K01', tt: 'duyet' } }); }
+  const vai = async (k) => (await m[k]('app/dong-bo', {})).d.vai;
+  assert.deepEqual(await vai('cd'), [{ v: 'cong-dong', tt: 'duyet' }]); assert.deepEqual(await vai('y'), [{ v: 'ytl', tt: 'cho' }], 'không tự duyệt được'); assert.deepEqual(await vai('gv'), [], 'không tự xin quyền giảng viên được');
+  const tao = async (nhom, loai, noi_dung, mo = 1) => (await qt('/tai-lieu', { nhom, phan: 0, loai, ten: nhom + loai, noi_dung, mo })).d.id;
+  const TN = 'Một cộng một?\n- Ba\n* Hai\n> Đếm ngón tay.\n\nTrời màu gì?\n* Xanh\n- Đỏ';
+  const a = await tao('ytl', 'bai', 'Bài Yoga'), b = await tao('yhct', 'tn', TN), c = await tao('chung', 'bai', 'Nền chung'), n = await tao('ytl', 'bai', 'Nháp', 0);
+  assert.equal((await qt('/tai-lieu', { nhom: 'ytl', phan: 0, loai: 'tn', ten: 'x', noi_dung: 'Hỏi?\n- a\n- b' })).s, 400); assert.equal((await qt('/tai-lieu', undefined, 'cong_dong')).s, 403);
+  for (const k of ['cd', 'y', 'gv']) { assert.equal((await m[k]('app/hoc')).s, 403, k); assert.equal((await m[k]('app/hoc-bai', { id: a })).s, 403); }
+  const uid = Object.fromEntries((await qt('')).d.ds.map((x) => [x.ten, x.uid]));
+  const duyet = (k, v, tt = 'duyet') => qt('/vai-tro', { uid: uid[k], vai: v, tt }); await duyet('y', 'ytl'); await duyet('k', 'yhct'); await duyet('gv', 'gv');
+  let r = (await m.y('app/hoc')).d; assert.deepEqual(r.nhom.map((x) => x.n), ['chung', 'ytl']); assert.ok(!JSON.stringify(r).includes(n), 'bài chưa mở thì không thấy');
+  assert.equal((await m.y('app/hoc-bai', { id: a })).d.noi_dung, 'Bài Yoga'); assert.equal((await m.y('app/hoc-bai', { id: c })).s, 200);
+  for (const v of ['hoc-bai', 'hoc-cham']) assert.equal((await m.y('app/' + v, { id: b, tl: [1, 0] })).s, 404, 'Yoga không mở được bài y học cổ truyền'); assert.equal((await m.y('app/hoc-bai', { id: n })).s, 404);
+  r = (await m.k('app/hoc-bai', { id: b })).d; assert.equal(r.cau.length, 2); assert.ok(!JSON.stringify(r).includes('ngón tay') && r.cau[0].d === undefined, 'đáp án không lộ trước khi chấm');
+  r = (await m.k('app/hoc-cham', { id: b, tl: [1, 1] })).d; assert.deepEqual([r.dung, r.tong, r.dat, r.cau[0].d], [1, 2, false, 1]); assert.equal((await m.k('app/hoc-cham', { id: b, tl: [1, 0] })).d.dat, true);
+  await m.k('app/hoc-cham', { id: b, tl: [] }); assert.deepEqual((await m.k('app/hoc')).d.xong[b], [2, 2], 'giữ lần cao nhất');
+  r = (await m.gv('app/hoc')).d; assert.equal(r.nhom.length, 4); assert.ok(JSON.stringify(r).includes(n)); assert.ok(r.gv);
+  await m.y('app/hoc-xong', { id: a }); assert.equal((await m.y('app/hoc')).d.xong[a], 1);
+  await duyet('y', 'ytl', 'ngung'); assert.equal((await m.y('app/hoc-bai', { id: a })).s, 403); await m.y('app/dong-bo', { vai_tro: { vai: 'ytl' } }); assert.equal((await vai('y'))[0].tt, 'cho');
+  await m.k('xoa-tai-khoan', { xac_nhan: 'XOA' }); assert.equal((await kho.all('SELECT * FROM app_vai_tro WHERE user_id=?', uid.k)).length + (await kho.all('SELECT * FROM app_hoc WHERE user_id=?', uid.k)).length, 0);
+});
