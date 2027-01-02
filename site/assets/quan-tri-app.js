@@ -5,7 +5,7 @@
   if (!o || !window.QT) return;
   const h = window.QT.h, API = '/api/thuc-hanh/qt/app';
   const TANG = { 'Hỏa': 'Tâm (tim mạch, giấc ngủ)', 'Mộc': 'Can (gan mật, gân cơ, mắt)', 'Thổ': 'Tỳ (dạ dày, đường ruột)', 'Kim': 'Phế (phổi, mũi họng, da)', 'Thủy': 'Thận (tiết niệu, lưng gối)' };
-  const DG = { day: ['Sáng dậy', { khoe: 'khỏe', vua: 'vừa', met: 'mệt' }], ngu: ['ngủ', { ngon: 'ngon', vua: 'tạm', kho: 'khó' }], nguoi: ['cuối ngày', { khoe: 'khỏe', vua: 'vừa', met: 'mệt' }], long: ['trong lòng', { an: 'an', vua: 'vừa', lo: 'lo, buồn' }] };
+  const DG = { day: ['Sáng dậy', { khoe: 'khỏe', vua: 'vừa', met: 'mệt' }], ngu: ['ngủ', { ngon: 'ngon', vua: 'tạm', kho: 'khó' }], nguoi: ['cuối ngày', { khoe: 'khỏe', vua: 'vừa', met: 'mệt' }], long: ['trong lòng', { an: 'an', vua: 'vừa', ban: 'bận tâm', lo: 'lo, buồn' }] };
   const CHO = { dau: 'đầu', mat: 'mắt', mui: 'mũi, họng', vaigay: 'cổ, vai, gáy', lung: 'lưng', goi: 'gối, khớp', te: 'tê tay chân', bung: 'bụng', nguc: 'tức ngực, khó thở', khac: 'chỗ khác' };
   const ngay = s => (s || '').slice(0, 10).split('-').reverse().join('/'), luc = t => new Date(t).toLocaleDateString('vi-VN');
   // Vai trò (02/01/2027): máy chủ giữ quyền ở worker/chuyen-sau.js
@@ -62,6 +62,17 @@
     const t = '\ufeff' + [['Họ tên', 'Số điện thoại', 'Địa chỉ', 'Tỉnh thành', 'Ngày sinh', 'Ngày đăng ký', 'Vai trò', 'Muốn được báo'], ...xs.map(x => [x.ten, x.sdt, x.diaChi, x.tinh, ngay(x.sinh), luc(x.luc), x.vai.map(v => `${tenVai(v.v)} (${TT[v.tt]}${coQ(v) ? ', ' + han(v) : ''})`).join('; '), x.lh ? 'Có' : ''])].map(r => r.map(c).join(',')).join('\r\n');
     const a = h('a', { href: URL.createObjectURL(new Blob([t], { type: 'text/csv' })), download: 'nguoi-dung-app.csv' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }
+  /* ---- Góp ý và đánh giá app (worker/gop-y.js): quản trị đọc; lời nào người viết đồng ý thì cho hiện trong app được ---- */
+  let gy = null;
+  const goiGY = than => fetch('/api/thuc-hanh/qt/gop-y', { method: than ? 'POST' : 'GET', credentials: 'same-origin', headers: { 'content-type': 'application/json', 'x-pe': '1' }, body: than ? JSON.stringify(than) : undefined }).then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.loi || 'Có lỗi, xin thử lại.'); return d; });
+  const taiGY = () => goiGY().then(d => { gy = d; ve(); }).catch(e => alert(e.message)), lamGY = t => goiGY(t).then(taiGY).catch(e => alert(e.message));
+  function gopY() {
+    if (!gy) { taiGY(); return h('p', { class: 'mo' }, 'Đang tải…'); }
+    const n = gy.dem.reduce((t, x) => t + x.so, 0); if (!n) return h('p', { class: 'mo' }, 'Chưa có góp ý nào.');
+    return h('div', {}, h('p', {}, h('b', {}, `Trung bình ${(gy.dem.reduce((t, x) => t + x.so * x.sao, 0) / n).toFixed(1).replace('.', ',')} trên 5 sao`), `, từ ${n} lượt. `, [5, 4, 3, 2, 1].map(s => `${s} sao: ${(gy.dem.find(x => x.sao === s) || { so: 0 }).so}`).join(' · ')),
+      h('ul', { class: 'qt-dl' }, gy.ds.map(x => h('li', { class: 'qt-dl__don' + (x.doc ? '' : ' qt-dl__don--moi') }, h('p', { class: 'qt-dl__ten' }, h('b', {}, '★'.repeat(x.sao) + '☆'.repeat(5 - x.sao)), ` · ${luc(x.luc)}`), x.noi_dung ? h('p', { style: 'white-space:pre-line' }, x.noi_dung) : '', x.cho_hien ? h('p', { class: 'mo' }, x.hien ? 'Đang hiện trong app.' : 'Người viết đồng ý cho hiện trong app. Lời khen hay chê đều nên giữ; lời kể khỏi bệnh hoặc có chuyện riêng thì cân nhắc, đừng cho hiện.') : '', x.ten || x.lien_he ? h('p', { class: 'qt__meta' }, [x.ten, x.lien_he].filter(Boolean).join(' · ')) : '',
+        h('div', { class: 'qt__nut' }, nutV(x.doc ? 'Đánh dấu chưa đọc' : 'Đã đọc', () => lamGY({ id: x.id, viec: 'doc', doc: !x.doc })), x.cho_hien && x.noi_dung ? nutV(x.hien ? 'Thôi hiện trong app' : 'Cho hiện trong app', () => lamGY({ id: x.id, viec: 'hien', hien: !x.hien })) : '', nutV('Xóa', () => confirm('Xóa góp ý này? Không lấy lại được.') && lamGY({ id: x.id, viec: 'xoa' })))))));
+  }
   /* ---- Soạn tài liệu chuyên sâu. Bài nằm trong kho dữ liệu của web, không nằm trong mã nguồn ---- */
   const MAU = { bai: '# Ý chính\nViết đoạn ngắn, mỗi đoạn một ý.\n\n# Các bước\n- Bước thứ nhất\n- Bước thứ hai\n\n! Lời dặn an toàn: đau thì dừng.\n\nhttps://nguyenquynhon.com/thuc-hanh/an-toan/', tn: 'Người tập thấy đau nhói khi xoay cổ, bạn làm gì?\n- Bảo tập tiếp cho quen\n* Dừng lại, hỏi thêm và khuyên đi khám\n- Tăng số lần\n> Đau nhói là dấu hiệu cần dừng.\n\nTrước buổi đầu, điều nào cần hỏi?\n* Bệnh đang điều trị và thuốc đang dùng\n- Số bạn bè trên Facebook' };
   let tl = null, sua = null;
@@ -104,8 +115,8 @@
   function ve() {
     dem();
     o.replaceChildren(h('p', {}, h('b', {}, `${ds.length} người đã đăng ký app.`), ' Thầy thấy thông tin đăng ký của mọi người. Kết quả giải mã và tự đánh giá chỉ hiện khi người ấy bấm chia sẻ.'),
-      h('div', { class: 'qt__nut qt-dl__loc' }, Object.entries(KHO).map(([k, [t, f]]) => h('button', { type: 'button', class: loc === k ? 'nut' : 'nut vien', 'aria-pressed': String(loc === k), onclick: () => { loc = k; ve(); } }, `${t} (${ds.filter(f).length})`)), [['nhom', 'Nhóm học'], ['tl', 'Tài liệu chuyên sâu']].map(([k, t]) => h('button', { type: 'button', class: loc === k ? 'nut' : 'nut vien', 'aria-pressed': String(loc === k), onclick: () => { loc = k; ve(); } }, t))),
-      loc === 'tl' ? soan() : loc === 'nhom' ? nhomHoc() : h('div', { class: 'qt-dl__sua' }, h('input', { type: 'search', value: tim, placeholder: 'Tìm tên, số điện thoại, địa chỉ', 'aria-label': 'Tìm người', oninput: e => { tim = e.target.value; veDS(); } })), KHO[loc] ? danh : '');
+      h('div', { class: 'qt__nut qt-dl__loc' }, Object.entries(KHO).map(([k, [t, f]]) => h('button', { type: 'button', class: loc === k ? 'nut' : 'nut vien', 'aria-pressed': String(loc === k), onclick: () => { loc = k; ve(); } }, `${t} (${ds.filter(f).length})`)), [['gy', `Góp ý${gy ? ` (${gy.ds.filter(x => !x.doc).length} mới)` : ''}`], ['nhom', 'Nhóm học'], ['tl', 'Tài liệu chuyên sâu']].map(([k, t]) => h('button', { type: 'button', class: loc === k ? 'nut' : 'nut vien', 'aria-pressed': String(loc === k), onclick: () => { loc = k; ve(); } }, t))),
+      loc === 'gy' ? gopY() : loc === 'tl' ? soan() : loc === 'nhom' ? nhomHoc() : h('div', { class: 'qt-dl__sua' }, h('input', { type: 'search', value: tim, placeholder: 'Tìm tên, số điện thoại, địa chỉ', 'aria-label': 'Tìm người', oninput: e => { tim = e.target.value; veDS(); } })), KHO[loc] ? danh : '');
     if (KHO[loc]) veDS();
   }
   let dau = 1;

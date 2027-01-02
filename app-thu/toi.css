@@ -1,0 +1,6 @@
+
+html{color-scheme:light}html[data-nen=toi]{color-scheme:dark;--xn:#3A6E54;--don:#A8463A;--x:#C4DECD;--x2:#A9D0B7;--nga:#121B17;--giay:#1A2620;--chu:#E4E8E1;--mo:#A9BAAA;--vien:#33433A;--do:#EC9A8E;--nhat:#26382F;--be:#2C332C;--vc:#DDC08D;--phu:#8FB093;--tren-o:#7F9083;--focus:#8CC2EA}
+html[data-nen=toi] .tinh{--m-nen:#22302A;--m-chu:#E9E6DA;--m-nhan:#C6A26D}
+html[data-nen=toi] :is(.maqr,.ma-qr){background:#fff}
+html[data-nen=toi] body{background:#0E1512}
+html[data-nen=toi] :is(.ct,.suaanh) .daidien{color:#E9E6DA}
