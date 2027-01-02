@@ -10,7 +10,7 @@
 // Sai mật khẩu 6 lần → khóa 15 phút (theo tên đăng nhập và theo IP).
 import { SCHEMA_SQL } from './thuc-hanh-schema.js';
 import { datLich, qtDatLich, xuatDatLich, xoaDatLich } from './dat-lich.js';
-import { guiGopY, qtGopY } from './gop-y.js';
+import { camNhanChung, guiGopY, qtGopY } from './gop-y.js';
 import { giaiLuuTam, gopY, luuTam, qtLuuTam, xuatLuuTam, xoaLuuTam } from './luu-tam.js';
 import { appTuThan, qtApp, xuatApp, xoaApp } from './app-tu-than.js';
 import { nhomApp } from './chuyen-sau.js';
@@ -113,6 +113,7 @@ export async function xuLy(req, kho, { ip = '', khoaThe } = {}) {
     if (duong === 'khoi-phuc' && req.method === 'POST') return await khoiPhuc(kho, than, ip);
     if (duong === 'luu-tam/giai-ma' && req.method === 'POST') return giaiLuuTam(than, ip);  // tính xong trả ngay, không lưu
     if (duong === 'luu-tam/gop-y' && req.method === 'POST') return await gopY(kho, than, ip);  // chỉ cộng vào tổng số, không biết ai
+    if (duong === 'gop-y' && req.method === 'GET') return await camNhanChung(kho);
     if (duong === 'gop-y' && req.method === 'POST') return await guiGopY(kho, than, async () => { if (!ip) return false; if (await biKhoa(kho, 'gy:' + ip)) return true; await ghiSai(kho, 'gy:' + ip); return false; });
     const nguoi = await nguoiDung(kho, req);
     if (duong.startsWith('dat-lich/')) {
