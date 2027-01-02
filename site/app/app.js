@@ -77,10 +77,10 @@
   const ketNoi = () => dau('Kết nối thành viên', kho.daChao ? 'cua-toi' : 'chao') + `<div class="ruot"><section class="the"><h2>Thành viên là tùy chọn</h2><p>Mọi bài miễn phí, lịch tập và nhật ký đều dùng được ngay, không cần tài khoản.</p><h3>Có tài khoản thì thêm</h3><ul class="cham"><li>Giữ nhật ký khi đổi máy, mở được trên nhiều máy.</li><li>Gửi câu hỏi cho Thầy Nhơn ngay trong app.</li><li>Tài liệu chuyên sâu, khi được Thầy Nhơn duyệt.</li></ul><h3>Điều được lưu</h3><p>Thông tin đăng ký. Nhật ký chỉ được lưu khi bạn cho phép, và Thầy Nhơn chỉ xem khi bạn cho phép thêm.</p></section><a class="nut" href="#tai-khoan/dang-ky">Tạo tài khoản</a><a class="nut vien" href="#tai-khoan/dang-nhap">Tôi đã có tài khoản</a><a class="chu" href="#hom-nay" data-boqua>Để sau</a><p class="an"><a href="${D.link.rieng}" target="_blank" rel="noopener">Quyền riêng tư</a></p></div>`;
   // Lời chào theo giờ trên máy; không đoán giới tính, không cắt tên
   // Lời chào đổi mỗi buổi, bốc ngẫu nhiên trên từng máy (Thầy giao 02/01/2027, 17:37). * là xưng hô và tên; chưa có tên thì bỏ phần ấy.
-  const CHAO = { sang: ['Chào buổi sáng, *', 'Ngày mới an lành, *', 'Sáng nay thong thả nhé, *', 'Một ngày mới, chào *', 'Chúc * một sáng nhẹ nhàng', 'Mừng * ghé lại sáng nay'],
-    trua: ['Chào buổi trưa, *', 'Trưa an lành, *', 'Nghỉ một chút nhé, *', 'Mừng * ghé lại trưa nay', 'Chúc * một trưa thong thả'],
-    chieu: ['Chào buổi chiều, *', 'Chiều an lành, *', 'Chậm lại một chút nhé, *', 'Mừng * ghé lại chiều nay', 'Chúc * một chiều nhẹ nhàng'],
-    toi: ['Buổi tối bình an, *', 'Chào buổi tối, *', 'Tối nay nghỉ ngơi nhé, *', 'Mừng * ghé lại tối nay', 'Chúc * một tối an yên'] };
+  const CHAO = { sang: ['Chào buổi sáng, *', 'Ngày mới an lành, *', 'Sáng nay thong thả nhé, *', 'Một ngày mới, chào *', 'Chúc * một sáng nhẹ nhàng', 'Mừng * ghé lại sáng nay'],
+    trua: ['Chào buổi trưa, *', 'Trưa an lành, *', 'Nghỉ một chút nhé, *', 'Mừng * ghé lại trưa nay', 'Chúc * một trưa thong thả'],
+    chieu: ['Chào buổi chiều, *', 'Chiều an lành, *', 'Chậm lại một chút nhé, *', 'Mừng * ghé lại chiều nay', 'Chúc * một chiều nhẹ nhàng'],
+    toi: ['Buổi tối bình an, *', 'Chào buổi tối, *', 'Tối nay nghỉ ngơi nhé, *', 'Mừng * ghé lại tối nay', 'Chúc * một tối an yên'] };
   const loiChao = () => { const c = kho.goi || {}, t = (c.t || '').trim(), x = c.x && c.x !== 'Bạn' && (t || c.x !== XH0) ? c.x.toLowerCase() : '', ai = [x, t].filter(Boolean).join(' '), m = CHAO[buoi4()][layCau().ch % CHAO[buoi4()].length];
     return esc(ai ? m.replace('*', () => ai) : m.replace(/, (chào )?\*$/, '').replace('*', 'bạn')); };
   const buoc = (ds) => `<ol class="buoc">${ds.map((x) => `<li>${x}</li>`).join('')}</ol>`;
