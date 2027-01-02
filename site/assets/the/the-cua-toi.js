@@ -29,11 +29,32 @@
   function cua(lai) {
     const bao = h('p', { class: 'bao', role: 'alert' }), f = h('form', { onsubmit: async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(f)); bao.textContent = ''; try { await goi('dang-nhap', d); await lai(''); } catch (x) { bao.textContent = x.message; } } },
       h('label', {}, 'Số điện thoại hoặc email', h('input', { name: 'ten_dang_nhap', required: true, autocomplete: 'username', autocapitalize: 'none' })), h('label', {}, 'Mật khẩu', h('input', { name: 'mat_khau', type: 'password', required: true, autocomplete: 'current-password' })), h('button', { class: 'chinh' }, 'Đăng nhập'), bao);
-    return [h('h2', {}, 'Đăng nhập để xem thẻ'), h('p', {}, 'Dùng tài khoản bạn đã có ở Thực hành, Đặt lịch hoặc app.'), f];
+    return [h('h2', {}, 'Đăng nhập để xem thẻ'), h('p', {}, 'Dùng tài khoản bạn đã có ở Thực hành, Đặt lịch hoặc app.'), f, h('details', { style: 'margin-top:20px' }, h('summary', {}, 'Chưa có tài khoản? Đăng ký'), h('div', {}, oDK({ ten: '', nhom: [{ ma: 'ytl', ten: '' }] }, lai, true)))];
+  }
+  // Mẫu đăng ký: cộng đồng hoặc học viên. Gửi xong thì chờ Thầy Nhơn duyệt, duyệt rồi thẻ tự hiện.
+  function oDK(d, lai, moi) {
+    const bao = h('p', { class: 'bao', role: 'alert' }), da = (v) => (d.don || []).some((x) => x.vai === v && x.tt !== 'khong') || (d.the || []).some((x) => x.kind === 'COMMUNITY' && x.tt === 'VALID' && v === 'cong-dong');
+    const sv = h('select', { name: 'vai', required: true, onchange: () => doi() }), oH = h('label', {}, 'Khóa bạn đang học hoặc đã học', h('input', { name: 'hoc', maxlength: 160, placeholder: 'Ví dụ: Yoga trị liệu K1, Đà Nẵng' })), doi = () => { oH.hidden = !sv.value || sv.value === 'cong-dong'; oH.querySelector('input').required = !oH.hidden; };
+    const dat = (nhom) => { sv.replaceChildren(h('option', { value: '' }, 'Xin chọn'), da('cong-dong') ? '' : h('option', { value: 'cong-dong' }, 'Thành viên cộng đồng'), ...nhom.filter((n) => !da(n.ma)).map((n) => h('option', { value: n.ma }, 'Học viên: ' + n.ten))); doi(); };
+    if (moi) { dat([]); goi('app-nhom', {}).then((r) => dat(r.nhom.filter((n) => ['ytl', 'yhct', 'tn'].includes(n.ma)))).catch(() => {}); } else dat(d.nhom || []);
+    const f = h('form', { onsubmit: async (e) => { e.preventDefault(); const t = Object.fromEntries(new FormData(f)), b = f.querySelector('button'); b.disabled = true; bao.textContent = ''; let ma = '';
+      try { if (moi) ma = (await goi('dang-ky', { ten_dang_nhap: t.ten_dang_nhap, mat_khau: t.mat_khau, dong_y: true, ten_hien_thi: t.ten })).ma_khoi_phuc; await goi('the/thanh-vien', { ten: t.ten, vai: t.vai, hoc: t.hoc, dong_y: true }); await lai('Đã gửi đăng ký.', ma); } catch (x) { if (ma) await lai(x.message, ma); else { bao.textContent = x.message; b.disabled = false; } } } },
+      h('label', {}, 'Bạn đăng ký là', sv), oH, h('label', {}, 'Họ tên in trên thẻ, đủ dấu', h('input', { name: 'ten', required: true, minlength: 2, maxlength: 60, autocomplete: 'name', value: d.ten || '' })),
+      moi ? [h('label', {}, 'Số điện thoại', h('input', { name: 'ten_dang_nhap', type: 'tel', required: true, autocomplete: 'username' })), h('label', {}, 'Mật khẩu, từ 8 ký tự', h('input', { name: 'mat_khau', type: 'password', required: true, minlength: 8, autocomplete: 'new-password' }))] : '',
+      h('label', { class: 'tsk__ck' }, h('input', { type: 'checkbox', required: true }), h('span', {}, 'Tôi đồng ý để Học viện lưu thông tin này và cấp thẻ cho tôi. ', h('a', { href: '/quyen-rieng-tu/', target: '_blank' }, 'Quyền riêng tư'))), h('button', { class: 'chinh' }, 'Gửi đăng ký'), bao);
+    return f;
+  }
+  const TEN_DON = { CD: 'Thẻ thành viên', HV: 'Thẻ học viên', HLV: 'Thẻ giảng viên' };
+  function manChinh(r, lai) {
+    const ra = r.the.map((d) => oThe(d, lai)), cho = (r.don || []).filter((x) => x.tt !== 'khong'), con = r.the.some((x) => x.tt === 'VALID');
+    if (cho.length) ra.push(h('section', { class: 'tsk__o' }, h('h2', {}, 'Đang chờ'), ...cho.map((x) => h('p', {}, `${TEN_DON[x.loai]}: ${x.tt === 'cho' ? 'Thầy Nhơn đang xem đăng ký của bạn. Duyệt xong, thẻ tự hiện ở đây.' : 'đã được duyệt, Học viện đang chuẩn bị mẫu thẻ.'}`))));
+    if (!con && !cho.length) ra.push(h('h2', {}, 'Đăng ký nhận thẻ'), h('p', {}, (r.don || []).length ? 'Đăng ký trước của bạn chưa được duyệt. Bạn có thể gửi lại, hoặc nhắn Thầy Nhơn.' : 'Dùng web và app không cần thẻ. Thẻ dành cho người muốn là thành viên cộng đồng hoặc học viên của Học viện.'), oDK(r, lai));
+    else if (r.nhom) ra.push(h('details', {}, h('summary', {}, 'Đăng ký thêm thẻ khác'), h('div', {}, oDK(r, lai))));
+    return ra;
   }
   async function gan(o, { dangNhap = true } = {}) {
     o.classList.add('tsk');
-    const lai = async (loiNhan) => { try { const r = await goi('the/cua-toi'); o.replaceChildren(...(r.the.length ? r.the.map((d) => oThe(d, lai)) : [h('h2', {}, 'Bạn chưa có thẻ'), h('p', {}, 'Thẻ thành viên và thẻ học viên do Học viện cấp cho từng người. Khi Thầy Nhơn cấp, thẻ tự hiện ở đây.')])); if (loiNhan) { const b = o.querySelector('.bao'); if (b) b.textContent = loiNhan; } return r.the.length; }
+    const lai = async (loiNhan, ma) => { try { const r = await goi('the/cua-toi'); o.replaceChildren(...(ma ? [h('section', { class: 'tsk__o' }, h('h2', {}, 'Mã lấy lại mật khẩu'), h('p', {}, h('b', { style: 'font-size:22px;letter-spacing:1px' }, ma)), h('p', {}, 'Xin chụp lại hoặc ghi ra giấy. Mã này chỉ hiện một lần, dùng khi bạn quên mật khẩu.'))] : []), ...manChinh(r, lai)); if (loiNhan) { const b = o.querySelector('.tsk__o .bao'); if (b && !ma) b.textContent = loiNhan; else o.prepend(h('p', { role: 'status' }, loiNhan)); } return r.the.length; }
       catch (x) { o.replaceChildren(...(x.s === 401 ? (dangNhap ? cua(lai) : []) : [h('p', {}, 'Chưa mở được thẻ lúc này. Xin thử lại sau.'), h('button', { type: 'button', onclick: () => lai('') }, 'Thử lại')])); return 0; } };
     o.setAttribute('aria-busy', 'true'); const n = await lai(''); o.removeAttribute('aria-busy'); return n;
   }
