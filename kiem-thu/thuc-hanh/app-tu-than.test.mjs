@@ -70,15 +70,44 @@ test('app: vai trò chuyên môn chờ duyệt, mỗi nhóm chỉ mở bài củ
   assert.equal((await qt('/tai-lieu', { nhom: 'ytl', phan: 0, loai: 'tn', ten: 'x', noi_dung: 'Hỏi?\n- a\n- b' })).s, 400); assert.equal((await qt('/tai-lieu', undefined, 'cong_dong')).s, 403);
   for (const k of ['cd', 'y', 'gv']) { assert.equal((await m[k]('app/hoc')).s, 403, k); assert.equal((await m[k]('app/hoc-bai', { id: a })).s, 403); }
   const uid = Object.fromEntries((await qt('')).d.ds.map((x) => [x.ten, x.uid]));
-  const duyet = (k, v, tt = 'duyet') => qt('/vai-tro', { uid: uid[k], vai: v, tt }); await duyet('y', 'ytl'); await duyet('k', 'yhct'); await duyet('gv', 'gv');
+  const duyet = (k, v, tt = 'duyet') => qt('/vai-tro', { uid: uid[k], vai: v, tt, han: 'mai' }); await duyet('y', 'ytl'); await duyet('k', 'yhct'); await duyet('gv', 'gv');
   let r = (await m.y('app/hoc')).d; assert.deepEqual(r.nhom.map((x) => x.n), ['chung', 'ytl']); assert.ok(!JSON.stringify(r).includes(n), 'bài chưa mở thì không thấy');
   assert.equal((await m.y('app/hoc-bai', { id: a })).d.noi_dung, 'Bài Yoga'); assert.equal((await m.y('app/hoc-bai', { id: c })).s, 200);
   for (const v of ['hoc-bai', 'hoc-cham']) assert.equal((await m.y('app/' + v, { id: b, tl: [1, 0] })).s, 404, 'Yoga không mở được bài y học cổ truyền'); assert.equal((await m.y('app/hoc-bai', { id: n })).s, 404);
   r = (await m.k('app/hoc-bai', { id: b })).d; assert.equal(r.cau.length, 2); assert.ok(!JSON.stringify(r).includes('ngón tay') && r.cau[0].d === undefined, 'đáp án không lộ trước khi chấm');
-  r = (await m.k('app/hoc-cham', { id: b, tl: [1, 1] })).d; assert.deepEqual([r.dung, r.tong, r.dat, r.cau[0].d], [1, 2, false, 1]); assert.equal((await m.k('app/hoc-cham', { id: b, tl: [1, 0] })).d.dat, true);
-  await m.k('app/hoc-cham', { id: b, tl: [] }); assert.deepEqual((await m.k('app/hoc')).d.xong[b], [2, 2], 'giữ lần cao nhất');
+  r = (await m.k('app/hoc-cham', { id: b, tl: [1, 1] })).d; assert.deepEqual([r.dung, r.tong, r.dat], [1, 2, false]); assert.deepEqual(r.cau, [{ sai: false }, { sai: true }], 'chưa đạt thì không lộ đáp án'); assert.equal((await m.k('app/hoc-cham', { id: b, tl: [1, 0] })).d.dat, true);
+  await m.k('app/hoc-cham', { id: b, tl: [] }); assert.deepEqual((await m.k('app/hoc')).d.xong[b], [2, 2, 1], 'giữ lần cao nhất');
   r = (await m.gv('app/hoc')).d; assert.equal(r.nhom.length, 4); assert.ok(JSON.stringify(r).includes(n)); assert.ok(r.gv);
   await m.y('app/hoc-xong', { id: a }); assert.equal((await m.y('app/hoc')).d.xong[a], 1);
   await duyet('y', 'ytl', 'ngung'); assert.equal((await m.y('app/hoc-bai', { id: a })).s, 403); await m.y('app/dong-bo', { vai_tro: { vai: 'ytl' } }); assert.equal((await vai('y'))[0].tt, 'cho');
   await m.k('xoa-tai-khoan', { xac_nhan: 'XOA' }); assert.equal((await kho.all('SELECT * FROM app_vai_tro WHERE user_id=?', uid.k)).length + (await kho.all('SELECT * FROM app_hoc WHERE user_id=?', uid.k)).length, 0);
+});
+
+test('app: nhóm học thêm được, học theo thứ tự trắc nghiệm, quyền có thời hạn và gia hạn', async () => {
+  const { kho } = await taoKho(), y = may(kho), cd = may(kho);
+  const qt = async (duong, than) => { const r = await xuLy(new Request('https://t.vn/api/thuc-hanh/qt/app' + duong, { method: than ? 'POST' : 'GET', body: than && JSON.stringify(than), headers: { 'x-pe': '1', 'content-type': 'application/json', 'x-quyen': '*' } }), kho, { ip: '2.2.2.2' }); return { s: r.status, d: await r.json() }; };
+  // nhóm mới hiện ngay ở màn đăng ký; nhóm không nhận đăng ký thì không tự xin được
+  const kin = (await qt('/nhom', { ten: 'Gói đồng hành', nhan: 0, phan: [{ t: 'Một' }] })).d.ma; let r = await qt('/nhom', { ten: 'Khí công', mo_ta: 'Nhóm mới', nhan: 1, phan: [{ t: 'Một' }, { t: 'Hai' }, { t: '' }, { t: 'Ba' }] }); const ma = r.d.ma;
+  assert.equal((await cd('app-nhom')).d.nhom.find((n) => n.ma === ma).ten, 'Khí công', 'chưa đăng nhập vẫn đọc được tên nhóm'); assert.equal((await qt('/nhom', { ten: 'khí công', phan: [{ t: 'x' }] })).s, 400);
+  const N = async () => (await qt('/tai-lieu')).d.nhom.find((n) => n.ma === ma); assert.deepEqual((await N()).phan, [{ i: 0, t: 'Một' }, { i: 1, t: 'Hai' }, { i: 2, t: 'Ba' }]);
+  const TN = (x) => `Câu ${x}?\n* Đúng\n- Sai`, tao = async (phan, loai, ten, o = {}) => (await qt('/tai-lieu', { nhom: ma, phan, loai, ten, noi_dung: loai === 'tn' ? TN(ten) : 'Nội dung ' + ten, mo: 1, ...o })).d.id;
+  const t1 = await tao(0, 'tn', 'TN1'), b1 = await tao(0, 'bai', 'B1'), b2 = await tao(1, 'bai', 'B2'), t2 = await tao(1, 'tn', 'TN2'), b3 = await tao(2, 'bai', 'B3');
+  for (const [m, sdt, ten] of [[y, '0914000001', 'y'], [cd, '0914000002', 'cd']]) { await m('dang-ky', { ten_dang_nhap: sdt, mat_khau: '12345678', dong_y: true }); await m('app/dong-bo', { ho_so: { ten, s: 1 }, vai_tro: { vai: ten === 'y' ? ma : kin, hoc: 'K1' } }); }
+  assert.deepEqual((await cd('app/dong-bo')).d.vai, []); const ds = async () => (await qt('')).d.ds.find((x) => x.ten === 'y'), uid = (await ds()).uid, ngay = (n) => new Date(Date.now() + 7 * 36e5 + n * 864e5).toISOString().slice(0, 10);
+  for (const han of [undefined, 'x', ngay(-1)]) assert.equal((await qt('/vai-tro', { uid, vai: ma, tt: 'duyet', han })).s, 400, 'phải chọn thời hạn'); assert.equal((await y('app/hoc')).s, 403);
+  assert.equal((await qt('/vai-tro', { uid, vai: ma, tt: 'duyet', han: ngay(10), ghi: 'Khóa 1' })).s, 200);
+  const khoa = async () => Object.fromEntries((await y('app/hoc')).d.nhom.find((n) => n.n === ma).phan.flatMap((p) => p.bai).map((b) => [b.ten, b.khoa || ''])), mo = async (id) => (await y('app/hoc-bai', { id })).s;
+  assert.deepEqual(await khoa(), { B1: '', TN1: '', B2: 'TN1', TN2: 'TN1', B3: 'TN1' }); assert.deepEqual([await mo(b1), await mo(t1), await mo(b2), await mo(t2), await mo(b3)], [200, 200, 423, 423, 423]);
+  assert.equal((await y('app/hoc-cham', { id: t2, tl: [0] })).s, 423, 'không nhảy cóc trắc nghiệm'); assert.equal((await y('app/hoc-xong', { id: b3 })).s, 423); assert.ok(!JSON.stringify((await y('app/hoc-bai', { id: b2 })).d).includes('Nội dung'));
+  await y('app/hoc-cham', { id: t1, tl: [1] }); assert.equal(await mo(b2), 423, 'làm mà chưa đạt thì vẫn khóa'); await y('app/hoc-cham', { id: t1, tl: [0] }); assert.deepEqual([await mo(b2), await mo(t2), await mo(b3)], [200, 200, 423]);
+  await y('app/hoc-cham', { id: t2, tl: [0] }); assert.equal(await mo(b3), 200); await y('app/hoc-xong', { id: b3 });
+  // thêm trắc nghiệm vào phần đầu: bài đã làm không bị khóa lại; đổi tên, xếp lại phần không lạc bài; phần có bài thì không bỏ được
+  await tao(0, 'tn', 'TN mới'); assert.equal(await mo(b3), 200);
+  assert.equal((await qt('/nhom', { ma, ten: 'Khí công', nhan: 1, phan: [{ i: 0, t: 'Một' }] })).s, 400); await qt('/nhom', { ma, ten: 'Khí công dưỡng sinh', nhan: 1, phan: [{ i: 2, t: 'Ba' }, { i: 0, t: 'Một' }, { i: 1, t: 'Hai mới' }, { t: 'Bốn' }] });
+  assert.deepEqual((await N()).phan.map((p) => p.i), [2, 0, 1, 3]); r = (await y('app/hoc')).d.nhom.find((n) => n.n === ma); assert.deepEqual([r.ten, r.phan[0].ten, r.phan[0].bai[0].ten, r.phan[2].ten], ['Khí công dưỡng sinh', 'Ba', 'B3', 'Hai mới']); assert.ok(r.han > Date.now());
+  assert.equal((await qt('/nhom-xoa', { ma })).s, 400); assert.equal((await qt('/nhom-xoa', { ma: 'ytl' })).s, 400); assert.equal((await qt('/nhom-xoa', { ma: kin })).s, 200);
+  // hết hạn là khóa ngay, kết quả học còn nguyên; gia hạn thì mở lại
+  await kho.run('UPDATE app_cap_quyen SET han=? WHERE user_id=?', Date.now() - 1000, uid); r = await y('app/hoc'); assert.equal(r.s, 403); assert.match(r.d.loi, /hết hạn/); assert.equal(await mo(b1), 403); assert.ok((await y('app/dong-bo')).d.vai[0].han < Date.now());
+  await qt('/vai-tro', { uid, vai: ma, tt: 'duyet', han: 'mai', ghi: 'Đóng phí duy trì' }); assert.equal(await mo(b3), 200); assert.ok((await y('app/hoc')).d.xong[t1][2]); r = (await ds()).vai[0]; assert.equal(r.han, undefined); assert.deepEqual(r.cap.map((c) => c.ghi), ['Đóng phí duy trì', 'Khóa 1']);
+  await y('xoa-tai-khoan', { xac_nhan: 'XOA' }); assert.equal((await kho.all('SELECT * FROM app_cap_quyen WHERE user_id=?', uid)).length, 0);
 });

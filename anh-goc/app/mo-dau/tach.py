@@ -8,6 +8,7 @@ g = np.asarray(Image.open(D / 'goc-thay-gui.png').convert('RGB')).astype(np.floa
 m = np.zeros((H, W), np.uint8)
 for x0, y0, x1, y1 in ((380, 28, 684, 250), (268, 252, 772, 322), (170, 322, 866, 356), (158, 380, 884, 486), (145, 494, 902, 876), (160, 888, 858, 1030), (174, 1030, 858, 1122), (225, 1142, 740, 1242), (738, 1142, 786, 1230), (205, 1396, 822, 1492)):
     m[y0:y1, x0:x1] = 1
+cv2.fillPoly(m, [np.array([(376, 20), (476, 20), (440, 34), (416, 52), (398, 74), (385, 98), (376, 120)])], 0)  # chùm lá sát vành logo: giữ nguyên đầu lá, không để vùng xóa chữ cắt ngang
 
 def lap(img, mask):  # làm phẳng vùng có chữ: nội suy mượt từ viền vào, từ cỡ nhỏ lên cỡ lớn
     h, w = mask.shape
@@ -27,7 +28,10 @@ g2 = g.copy(); v = np.zeros_like(m); v[1222:1300, 680:810] = 1; v = (v > 0) & (m
 nen = lap(g2, m); nen[v] = g[v]
 nen += np.random.default_rng(1).normal(0, 1.2, (H, W, 1)) * m[..., None]
 # điện thoại hẹp hơn hình gốc: kéo hai bên vào, hòa nhau ở dải giữa (chỗ vốn là sương và nền trơn)
-N, T = 730, 220; bo = W - N; a = np.clip((np.arange(N) - (N - T) / 2) / T, 0, 1); a = (a * a * (3 - 2 * a))[None, :, None]
+# Phía trên dải hòa nằm lệch sang phải để chùm lá còn nguyên, không bị mờ nửa chừng
+em = lambda z: z * z * (3 - 2 * z)
+N, T = 730, 220; bo = W - N; lech = 190 * (1 - em(np.clip((np.arange(H) - 100) / 170, 0, 1)))
+a = em(np.clip((np.arange(N)[None, :] - (N - T) / 2 - lech[:, None]) / T, 0, 1))[..., None]
 hep = nen[:, :N] * (1 - a) + nen[:, bo:] * a
 Image.fromarray(hep.clip(0, 255).astype(np.uint8)).save(RA / 'nen.webp', quality=80, method=6)
 
