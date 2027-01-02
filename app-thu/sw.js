@@ -12,8 +12,8 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(Promise.race([fetch(e.request), new Promise((_, loi) => setTimeout(loi, 4000))]).then((r) => (r.ok ? r : giu().then((g) => g || r))).catch(() => giu().then((g) => g || fetch(e.request))));
     return;
   }
-  // Ảnh bìa mỗi ngày: xem tới đâu giữ tới đó, không tải cả bộ một lúc
-  if (u.pathname.startsWith('/assets/img/app/bia/')) {
+  // Hình năm trụ cột bản lớn: xem tới đâu giữ tới đó, không tải cả bộ một lúc
+  if (/^\/assets\/img\/app\/(bia|tru)\/[\w-]*\d\.webp$/.test(u.pathname)) {
     e.respondWith(caches.open('app-bia').then((c) => c.match(e.request).then((g) => g || fetch(e.request).then((r) => { if (r.ok) c.put(e.request, r.clone()); return r; }))));
     return;
   }

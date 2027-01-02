@@ -64,12 +64,12 @@ def bai(b):
 
 
 def DOC(D_, b):
-    S = '/assets/img/suc-khoe-tu-than/'
-    return [('Hơi thở: ngồi xuống, chỉ quan sát', 'Ba bước làm quen với hơi thở, từ người mới bắt đầu.', S + 'tho.webp', D_('st-hoi-tho.html')),
-            ('Vận động: hiểu mình trước khi tập', 'Nhìn sức hôm nay, thời tiết, thể trạng rồi hãy tập.', S + 'van-dong.webp', D_('st-van-dong.html')),
-            ('Ăn uống: đúng lúc, hợp mình, đúng tâm', 'Một bữa ăn chậm rãi, vừa đủ.', S + 'an-uong.webp', D_('st-an-uong.html')),
-            ('Tự dưỡng sinh: buổi sáng và buổi tối', 'Những việc nhỏ làm được tại nhà bằng đôi bàn tay.', S + 'sang-toi.webp', D_('st-duong-sinh.html')),
-            ('Hàm dưỡng tâm hồn mỗi ngày', 'Bớt điều nặng lòng, thêm điều lành, lắng lại.', S + 'tam-hon.webp', D_('st-tam-hon.html'))]
+    S = '/assets/img/app/tru/'
+    return [('Hơi thở: ngồi xuống, chỉ quan sát', 'Ba bước làm quen với hơi thở, từ người mới bắt đầu.', S + 'hoi-tho-2-nho.webp', D_('st-hoi-tho.html')),
+            ('Vận động: hiểu mình trước khi tập', 'Nhìn sức hôm nay, thời tiết, thể trạng rồi hãy tập.', S + 'van-dong-2-nho.webp', D_('st-van-dong.html')),
+            ('Ăn uống: đúng lúc, hợp mình, đúng tâm', 'Một bữa ăn chậm rãi, vừa đủ.', S + 'an-uong-3-nho.webp', D_('st-an-uong.html')),
+            ('Tự dưỡng sinh: buổi sáng và buổi tối', 'Những việc nhỏ làm được tại nhà bằng đôi bàn tay.', S + 'duong-sinh-3-nho.webp', D_('st-duong-sinh.html')),
+            ('Hàm dưỡng tâm hồn mỗi ngày', 'Bớt điều nặng lòng, thêm điều lành, lắng lại.', S + 'tam-hon-3-nho.webp', D_('st-tam-hon.html'))]
 
 
 def _ics(buoi, gio):
@@ -103,7 +103,7 @@ def xuat(b):
     du_lieu = dict(
         loi=LT['loi'], trich=LT['trich'], bia={t: [x[0] for x in bia if x[1] == t] for t in LT['loi']}, doc=doc,
         bai=bai(b), web=b['WEB'], tin=[dict(nhan=n, ten=t, anh=f'/assets/img/tin-noi/{a}-nho.webp', url=u if u.startswith('/') else D_(u), het=h) for n, t, _, a, _, _, u, h in b['TIN_NOI']],
-        tru=[dict(id=x[0], ten=x[1], ngan=x[2], ba=list(x[4:7]), to=f"/assets/img/suc-khoe-tu-than/{dict(zip(('hoi-tho', 'van-dong', 'an-uong', 'duong-sinh', 'tam-hon'), ('tho', 'van-dong', 'an-uong', 'sang-toi', 'tam-hon')))[x[0]]}.webp", anh=f'/assets/img/hinh/{x[3]}.svg', thu=re.sub(r'<[^>]+>', '', x[7]), url='/' + b['DUONG'][b['TT_CO_TRANG'][x[0]][0]]) for x in TT],
+        tru=[dict(id=x[0], ten=x[1], ngan=x[2], ba=list(x[4:7]), to=f"/assets/img/suc-khoe-tu-than/{dict(zip(('hoi-tho', 'van-dong', 'an-uong', 'duong-sinh', 'tam-hon'), ('tho', 'van-dong', 'an-uong', 'sang-toi', 'tam-hon')))[x[0]]}.webp", anh=f'/assets/img/hinh/{x[3]}.svg', thu=re.sub(r'<[^>]+>', '', x[7]), url='/' + b['DUONG'][b['TT_CO_TRANG'][x[0]][0]], nho=[f'/assets/img/app/tru/{x[0]}-{i}-nho.webp' for i in (1, 2, 3)]) for x in TT],
         ad=dict(cau=[dict(anh=f'/assets/img/hinh3d/{h[2:]}.webp' if h.startswith('3:') else f'/assets/img/hinh/{h}.svg', hoi=q, am=_tran(a), duong=_tran(d), lanh=l) for h, _, q, a, d, l in b['AD_CAU']],
                 kq=b['AD_KQ'], vd={k: [v[0], [x[1:] for x in v[1]]] for k, v in b['AD_VD'].items()}, au={k: [v[0], [x[1:] for x in v[1]]] for k, v in b['AD_AU'].items()}),
         tang=[dict({k: x[k] for k in ('ma', 'hanh', 'ten', 'vung', 'man', 'anh', 'noi', 'cau', 'bao', 'bai')}, hoi=LU['hauThien'][x['hanh']]['hoi'], viec=LU['viecHomNay'][x['hanh']],
@@ -121,7 +121,7 @@ def xuat(b):
     css = (GOC / 'app-thu/app.css').read_text(encoding='utf-8')
     html = (GOC / 'app-thu/app.html').read_text(encoding='utf-8')
     # Danh sách tệp cần có sẵn để dùng khi mất mạng; đổi bất cứ tệp nào thì tên kho đổi, máy khách tự lấy bản mới
-    anh = sorted(set(x for x in re.findall(r'/assets/[\w./-]+\.(?:svg|webp|png|woff2)', js + css + html) if '/app/bia/' not in x))
+    anh = sorted(set(x for x in re.findall(r'/assets/[\w./-]+\.(?:svg|webp|png|woff2)', js + css + html) if '/app/bia/' not in x))  # hình năm trụ cột: bản nhỏ giữ sẵn, bản lớn xem tới đâu giữ tới đó (sw.js)
     for u in set(re.findall(r"'(/(?!assets|api|app)[\w-]+/(?:[\w-]+/)?)'", js)):
         assert (b['SITE'] / u[1:] / 'index.html').exists(), f'App dẫn tới trang không có: {u}'
     for a in anh:
