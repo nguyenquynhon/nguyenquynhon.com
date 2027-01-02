@@ -448,6 +448,18 @@ html[lang=en] .cong__ten{grid-template-columns:minmax(0,1fr)}html[lang=en] :is(.
 @media(max-width:599px){html[lang=en] .cong__thay span{font-size:min(0.84375rem,3.2vw)}}@media(max-width:374px){html[lang=en] .cong__thay span{font-size:3.3vw}}
 .hieu span.bt{flex:none}
 
+.tthai{display:grid;justify-items:center;gap:8px;padding:22px 16px;text-align:center;color:var(--mo)}.tthai p{margin:0;font-size:0.90625rem;line-height:1.5;text-wrap:balance}
+.bang tbody th a{min-height:48px}.conduoi{min-height:48px}
+
+html[data-chuto] :is(.cong__thay span,.cong__thay small,.cong__tudo,.cong footer p a,.bang tbody th a){white-space:normal}
+html[data-chuto] .cong__moi{flex-wrap:wrap}html[data-chuto] .cong__ten{grid-template-columns:minmax(0,1fr)}
+html[data-chuto] .cong__thay{display:block}html[data-chuto] .cong__thay :is(b,span,small){width:auto;max-width:none;padding-right:0}
+html[data-chuto] :is(.tuan7,.luoi) :is(small,em,b,a,span){font-size:0.8125rem;letter-spacing:-.02em}html[data-chuto] :is(.tuan7,.luoi){font-size:0.8125rem}
+html[data-chuto] :is(.tabb,.tab--3,.tuy__o,.ht6,.cacbai,.nhucau,.cc3,.hieu,.tru6,.chon4 div,.so3){grid-template-columns:minmax(0,1fr);grid-auto-flow:row}
+html[data-chuto] .vetinh{height:auto;max-width:none}html[data-chuto] .vetinh>svg{display:none}html[data-chuto] .vetinh .vt-giua{position:static;transform:none;margin:0 auto 16px;width:auto;height:auto;padding:16px 24px;border-radius:24px}
+html[data-chuto] .vetinh ul{display:grid;gap:12px}html[data-chuto] .vetinh li{position:static;transform:none;width:auto}html[data-chuto] .vetinh li a{display:flex;align-items:center;gap:14px;text-align:left}html[data-chuto] .vetinh li span{flex:none}
+html[data-chuto] :is(.tuan7,.luoi){grid-template-columns:repeat(7,minmax(0,1fr))}html[data-chuto] .luoi small{font-size:0.75rem}html[data-chuto] .cot14 :is(li,small,b,a){font-size:0.65625rem}html[data-chuto] .thd--nk:after{background:#16231db3}
+
 :root{--nga:#F7F1E6;--giay:#FFFCF6;--x:#244537;--x2:#244537;--v:#BD9454;--v2:#F4E8D4;--vang:#BD9454;--vc:#855B26;--be:#EAD8B7;--nhat:#DFE5D8;--chu:#36362E;--mo:#625B4E;--do:#963D32;--tren-o:#8B8171;--vien:#8B817138;--phu:#625B4E;--focus:#244537;--m-nen:#F7F1E6;--m-chu:#244537}
 
 .tinh__loi{background:var(--be)}.tinh__loi small,.tinh__loi p small{color:var(--mo)}
