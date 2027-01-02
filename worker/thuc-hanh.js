@@ -9,13 +9,14 @@
 // mọi truy vấn dữ liệu cá nhân đều lọc theo user_id của phiên: không có đường nào đọc nhật ký người khác.
 // Sai mật khẩu 6 lần → khóa 15 phút (theo tên đăng nhập và theo IP).
 import { SCHEMA_SQL } from './thuc-hanh-schema.js';
+import { vaiCua } from './chuyen-sau.js';
+import { NGAN_HANG_SQL, onTap, qtNganHang, xuatNganHang, xoaNganHang } from './ngan-hang.js';
+import { KHOA_HOC_SQL, khoaHoc, qtKhoaHoc, xuatKhoaHoc, xoaKhoaHoc } from './khoa-hoc.js';
 import { datLich, qtDatLich, xuatDatLich, xoaDatLich } from './dat-lich.js';
 import { giaiLuuTam, gopY, luuTam, qtLuuTam, xuatLuuTam, xoaLuuTam } from './luu-tam.js';
 import { appTuThan, qtApp, xuatApp, xoaApp } from './app-tu-than.js';
-import { nhomApp, vaiCua } from './chuyen-sau.js';
-import { NGAN_HANG_SQL, onTap, qtNganHang, xuatNganHang, xoaNganHang } from './ngan-hang.js';
-import { THE_SQL, qtThe, theCuaToi, xacThuc, xuatThe, xoaThe } from './the.js';
-import { KHOA_HOC_SQL, khoaHoc, qtKhoaHoc, xuatKhoaHoc, xoaKhoaHoc } from './khoa-hoc.js';
+import { nhomApp } from './chuyen-sau.js';
+import { THE_SQL, tuCap, thoiGiangVien, qtThe, theCuaToi, xacThuc, xuatThe, xoaThe } from './the.js';
 
 const BANG = { session: 'practice_sessions', journal: 'practice_journals', assessment: 'assessment_results', quiz: 'quiz_attempts', challenge: 'challenge_participants' };
 const PHIEN_NGAY = 60, SAI_TOI_DA = 6, KHOA_PHUT = 15, DANG_KY_TOI_DA = 30, VONG = 100000, LO_TOI_DA = 200, DU_LIEU_TOI_DA = 16000;
@@ -62,6 +63,8 @@ function tenHopLe(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) || /^\+?\d{9,
 export async function taoBang(kho) { await kho.exec(SCHEMA_SQL); await kho.exec(NGAN_HANG_SQL); await kho.exec(THE_SQL); await kho.exec(KHOA_HOC_SQL); }
 
 // ---- xử lý yêu cầu ----
+// Cấp thẻ hỏng thì việc chính (đăng ký, duyệt) vẫn xong; lần sau mở trang thẻ sẽ tự cấp tiếp
+const the = async (f) => { try { return await f(); } catch (e) { console.error('the', e && e.message); } };
 export async function xuLy(req, kho, { ip = '', khoaThe } = {}) {
   const url = new URL(req.url);
   const duong = url.pathname.replace(/^\/api\/thuc-hanh\//, '').replace(/\/$/, '');
@@ -95,7 +98,9 @@ export async function xuLy(req, kho, { ip = '', khoaThe } = {}) {
     }
     if (duong === 'qt/app' || duong.startsWith('qt/app/')) {
       if (!(req.headers.get('x-quyen') || '').split(',').includes('*')) return loi('Chỉ tài khoản Admin xem được danh sách này.', 403);
-      return await qtApp(kho, duong.slice(7), req.method, than, decodeURIComponent(req.headers.get('x-ten') || 'Admin').slice(0, 60));
+      const ai = decodeURIComponent(req.headers.get('x-ten') || 'Admin').slice(0, 60), r = await qtApp(kho, duong.slice(7), req.method, than, ai);
+      if (duong === 'qt/app/vai-tro' && r.ok) await the(() => { const u = String(than.uid); if (than.tt !== 'ngung') return tuCap(kho, khoaThe, u, { vai: than.vai, tt: than.tt === 'duyet' ? 'duyet' : 'khong', khoa: than.khoa, ai }); if (than.vai === 'gv') return thoiGiangVien(kho, khoaThe, u, ai); });   // duyệt vai trò xong thì có thẻ
+      return r;
     }
     // Ngân hàng đề (02/01/2027): nhập tệp, duyệt từng câu, mở cho học viên. Có đáp án nên chỉ Admin.
     if (duong === 'qt/ngan-hang' || duong.startsWith('qt/ngan-hang/')) {
@@ -134,7 +139,7 @@ export async function xuLy(req, kho, { ip = '', khoaThe } = {}) {
     if (duong === 'toi' && req.method === 'GET') return json({ nguoi: congKhai(nguoi) });
     if (duong === 'dang-xuat' && req.method === 'POST') { await kho.run('DELETE FROM auth_sessions WHERE token_hash=?', nguoi._phien); return json({ ok: true }, 200, { 'set-cookie': cookie('', 0) }); }
     if (duong === 'dong-bo' && req.method === 'POST') return await dongBo(kho, nguoi, than);
-    if (duong.startsWith('app/')) { const r = await appTuThan(kho, nguoi, duong.slice(4), req.method, than); r.headers.set('set-cookie', await giaHan(kho, req, nguoi)); return r; }
+    if (duong.startsWith('app/')) { const r = await appTuThan(kho, nguoi, duong.slice(4), req.method, than); if (duong === 'app/dong-bo' && than.vai_tro && r.ok) await the(() => tuCap(kho, khoaThe, nguoi.id)); r.headers.set('set-cookie', await giaHan(kho, req, nguoi)); return r; }
     if (duong.startsWith('on-tap/')) { const r = await onTap(kho, nguoi, duong.slice(7), req.method, than, await vaiCua(kho, nguoi.id)); if (duong === 'on-tap/mo') r.headers.set('set-cookie', await giaHan(kho, req, nguoi)); return r; }
     if (duong.startsWith('the/')) { const r = await theCuaToi(kho, nguoi, duong.slice(4), req.method, than, { khoaThe }); r.headers.set('set-cookie', await giaHan(kho, req, nguoi)); return r; }
     if (duong.startsWith('khoa-hoc/')) { const r = await khoaHoc(kho, nguoi, duong.slice(9), req.method, than, await vaiCua(kho, nguoi.id)); if (duong === 'khoa-hoc/mo') r.headers.set('set-cookie', await giaHan(kho, req, nguoi)); return r; }
