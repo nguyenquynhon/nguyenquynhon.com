@@ -29,6 +29,7 @@ const O = {
   'hoc-yoga': ['chieusinh', 'kh06', 'Yoga trị liệu<br>100 giờ', 'Đà Nẵng · khai giảng 01/2027', 'img/cong-dong/lop-k01-yoga-tri-lieu-2.webp', '60% 50%'],
   've-toi': ['triet', 'kh04', 'Về Thầy Nhơn', 'Nguyễn Quý Nhơn · Đức Nghiêm Trí', 'img/thay-nhon-bia-dt-1080.webp', '50% 62%'],
   'chung-nhan': ['nen', 'kh06', 'Chứng nhận<br>nghề nghiệp', 'Giấy phép số 802/QNG-GPHN', B + '25.webp', '50% 60%'],
+  'khong-gian': ['bai', 'kh01', 'Sức khỏe<br>Tỉnh thức Việt', 'Không gian tự chăm sóc · miễn phí', 'img/app/tru/hoi-tho-2.webp', '50% 60%'],
   'nhat-ky': ['bai', 'kh04', 'Nhật ký<br>hành trình', 'Lớp học · Workshop · Phụng sự', T + 'cong-nhat-ky-xa-640.webp', '50% 40%'],
   'dat-lich': ['bai', 'kh02', 'Đặt lịch<br>chăm sóc', '8:00 đến 19:00 · Quảng Ngãi', 'img/thay-nhon-bia-dt-1080.webp', '50% 62%'],
   'dau-vai-gay-gian-co-nhe': ['bai', 'kh01', 'Giãn cổ vai gáy', '5 phút · khi ngồi lâu mỏi cổ', 'img/chin-dong-tac/7.webp', '50% 0%', 'Làm chậm, nhẹ. Không bẻ cổ.'],

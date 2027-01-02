@@ -286,7 +286,7 @@ KHAM_PHA = [('phap-lanh/tim.html', 'Hôm nay bạn cần gì?'), ('tinh-thuc/mot
 # Địa chỉ dạng thư mục (Thầy đồng ý 04/12/2026). Khóa = tên file cũ, giá trị = địa chỉ mới (không có "/" đầu).
 # Địa chỉ cũ tự chuyển sang địa chỉ mới nhờ site/_redirects (sinh ở cuối file này).
 DUONG = {
-    'index.html': '',
+    'index.html': 'thay-nhon/',  # trang chủ cũ giữ trọn, từ 02/01/2027 là trang giới thiệu; địa chỉ / là cổng chào của Không gian (app_thu.cong_chao)
     'tinh-thuc.html': 'khong-gian/',
     've-nha.html': 'khong-gian/ve-nha/',  # 10/12/2026 Thầy đưa Về nhà 8 cổng Yoga về lại Không gian
     'tinh-thuc/triet-ly.html': 'khong-gian/triet-ly/',
@@ -578,7 +578,7 @@ def chuoi_cha(d):
 
 def vet(d):
     """Breadcrumb hiện trên trang + JSON-LD BreadcrumbList."""
-    if d == '' or d == 'quan-tri/':
+    if d in ('', 'quan-tri/', 'thay-nhon/'):
         return ''
     ds = chuoi_cha(d)
     the = ''.join((f'<li><a href="/{x}">{t}</a></li>' if i < len(ds) - 1 else f'<li aria-current="page">{t}</li>') for i, (x, t) in enumerate(ds))
@@ -611,6 +611,7 @@ def _doi_mot(v, ten):
 
 def doi_link(html, ten):
     """Mọi href/src/action/srcset/url() tương đối trong trang → địa chỉ tuyệt đối mới."""
+    html = html.replace('href="/"', 'href="/thay-nhon/"')  # "Trang chủ" trong web là trang giới thiệu, không phải cổng chào
     html = re.sub(r'\b(href|src|action|data-am|data-link|poster)="([^"]*)"', lambda m: f'{m.group(1)}="{_doi_mot(m.group(2), ten)}"', html)
     html = re.sub(r'\bsrcset="([^"]*)"', lambda m: 'srcset="' + ', '.join(
         ' '.join([_doi_mot(x.strip().split(' ')[0], ten)] + x.strip().split(' ')[1:]) for x in m.group(1).split(',')) + '"', html)
@@ -690,7 +691,7 @@ def nut_ve_lai(ten, goc):
     if ten == 'index.html':
         return ''
     # Thầy 25/12/2026: trang nào cũng có nút về Trang chủ dễ thấy (về trang cha thì dùng đường dẫn đầu trang)
-    return f'<a class="dau-ve" href="/" aria-label="Về trang chủ Thầy Nhơn">{_nt_ic("nha")}Trang chủ</a>'
+    return f'<a class="dau-ve" href="/thay-nhon/" aria-label="Về trang chủ Thầy Nhơn">{_nt_ic("nha")}Trang chủ</a>'
 
 
 # Nhịp Tre (Thầy duyệt 11/12/2026): hai chế độ thị giác. Night = không gian tĩnh tại; Ivory = không gian tri thức (đọc dài).
@@ -9685,7 +9686,7 @@ QRT_TOM = [
 # (tiêu đề, [đoạn hoặc ('ul', [..])])
 QRT_MUC = [
     ('Thầy Nhơn cam kết với bạn', [
-        'Web nguyenquynhon.com và app Đồng hành sức khỏe là nơi kết nối, hỗ trợ bạn tự chăm sóc sức khỏe. Nơi đây không thay thế khám, chẩn đoán và điều trị y khoa.',
+        'Web nguyenquynhon.com và app Không gian Sức khỏe Tỉnh thức Việt là nơi kết nối, hỗ trợ bạn tự chăm sóc sức khỏe. Nơi đây không thay thế khám, chẩn đoán và điều trị y khoa.',
         ('ul', ['<b>Giữ kín.</b> Ngày sinh, số điện thoại, địa chỉ, nhật ký và mọi điều bạn ghi được bảo vệ như chuyện riêng của bạn.',
                 '<b>Không bán, không chia sẻ</b> thông tin của bạn cho bất kỳ bên thứ ba nào để họ dùng. Ngoại lệ duy nhất là khi chính bạn yêu cầu, hoặc khi pháp luật buộc phải cung cấp.',
                 '<b>Dùng đúng việc.</b> Thông tin của bạn chỉ dùng để hướng dẫn, tư vấn sức khỏe, và làm đúng việc bạn nhờ như đặt lịch, đăng ký học, tham gia hoạt động. Không dùng để quảng cáo.',
@@ -9713,7 +9714,7 @@ QRT_MUC = [
         ('ul', ['Thông tin tài khoản: tên đăng nhập (email hoặc số điện thoại), tên hiển thị nếu bạn ghi.',
                 'Mật khẩu và mã khôi phục: chỉ lưu bản băm. Không ai, kể cả Thầy Nhơn, đọc được mật khẩu của bạn.',
                 'Dữ liệu bạn đồng bộ: nhật ký, phiên thực hành, thử thách, kết quả tự đánh giá, bài đã lưu, cài đặt.',
-                f'Cookie đăng nhập (tên <code>pe_tk</code>), hạn 60 ngày và tự gia hạn khi bạn mở trang Đặt lịch hoặc app Đồng hành sức khỏe, trình duyệt không cho mã trên trang đọc được.',
+                f'Cookie đăng nhập (tên <code>pe_tk</code>), hạn 60 ngày và tự gia hạn khi bạn mở trang Đặt lịch hoặc app Không gian Sức khỏe Tỉnh thức Việt, trình duyệt không cho mã trên trang đọc được.',
                 'Số lần đăng nhập sai, kèm tên đăng nhập và địa chỉ IP, để khóa 15 phút khi sai quá 6 lần và chặn tạo tài khoản hàng loạt.']),
         'Trang quản trị của web không có chức năng xem nhật ký hay kết quả tự đánh giá của thành viên. Những dữ liệu này để bạn tự theo dõi chính mình.']),
     ('Khi bạn đăng ký tham gia hoạt động Cộng đồng', [
@@ -9727,19 +9728,19 @@ QRT_MUC = [
         'Trang <a href="su-kien-le-tot-nghiep-2027.html">sự kiện</a> lưu họ tên, số điện thoại, đơn vị, tỉnh thành và địa chỉ (nếu có), bạn là học viên hay khách mời, hoạt động bạn tham gia, bạn có chung tay bữa tiệc hay không, số người, điều cần hỗ trợ, lời góp ý hoặc ghi chú (nếu có) và thời điểm gửi, để Thầy Nhơn và hai trợ lý (Support1, Support2) liên hệ, sắp chỗ. Ảnh bạn chọn cho thư mời chỉ được ghép trên máy của bạn, không gửi lên web; thông tin trong đơn được nhớ trên máy của bạn để mở lại thư mời và sửa khi cần. Khi bạn sửa đơn, web giữ thêm bản trước khi sửa để đối chiếu. Bạn nhắn Thầy Nhơn thì đơn được xóa.',
         'Tin nhắn qua Zalo và email đi theo chính sách của Zalo và Google. Thầy Nhơn chỉ dùng những gì bạn gửi để trả lời, sắp lịch và chăm sóc, không dùng vào việc khác.']),
     ('Khi bạn dùng app trên điện thoại', [
-        'App Đồng hành sức khỏe cần đăng ký trước khi dùng, để mỗi người có một nhật ký riêng. Bạn ghi họ tên, số điện thoại, địa chỉ, tỉnh thành, ngày tháng năm sinh, và pháp danh, giới tính, lời tự nhắc nếu muốn. Mục đích là lập tài khoản, tính phần giải mã, và để Thầy Nhơn liên hệ khi bạn hỏi.',
+        'App Không gian Sức khỏe Tỉnh thức Việt dùng được ngay, không cần đăng ký. Tên gọi bạn ghi ở màn chào (không bắt buộc), nhật ký và lịch tập khi ấy chỉ nằm trên máy của bạn. Trước khi giữ nhật ký trên máy, app hỏi bạn; bạn chọn không giữ thì app không lưu lại. Nếu bạn chọn tạo tài khoản, bạn ghi họ tên, số điện thoại, địa chỉ, tỉnh thành, ngày tháng năm sinh, và pháp danh, giới tính, lời tự nhắc nếu muốn. Mục đích là lập tài khoản, tính phần giải mã, và để Thầy Nhơn liên hệ khi bạn hỏi.',
         '<b>Nhật ký sức khỏe: bạn tự chọn cho phép hoặc không.</b> Nhật ký gồm phần ghi mỗi sáng (giấc ngủ, trong người, chỗ chưa ổn); tự đánh giá cuối ngày; các lần tập (bài, giờ, số phút, nơi tập, cảm nhận); những dòng bạn viết; và kết quả giải mã (ngày làm, lối đã chọn, các tạng nên chăm, mức của từng tạng, có đánh dấu dấu hiệu cần đi khám hay không). Đây là thông tin về sức khỏe, thuộc loại dữ liệu nhạy cảm.',
-        ('ul', ['<b>Không cho phép:</b> nhật ký chỉ nằm trên máy của bạn. App không gửi đi và máy chủ không lưu. Đổi máy hoặc xóa dữ liệu trình duyệt thì nhật ký mất.',
+        ('ul', ['<b>Không cho phép:</b> nhật ký, nếu bạn chọn giữ, chỉ nằm trên máy của bạn. App không gửi đi và máy chủ không lưu. Đổi máy hoặc xóa dữ liệu trình duyệt thì nhật ký mất.',
                 '<b>Cho phép:</b> nhật ký được lưu vào tài khoản của bạn, mở được trên nhiều máy. Mỗi tài khoản giữ riêng, người dùng khác không thấy.',
                 '<b>Cho phép Thầy Nhơn xem</b> là một lựa chọn riêng. Khi bạn chọn, Thầy Nhơn xem được kết quả giải mã và tự đánh giá 30 ngày gần đây để hỗ trợ bạn chăm sóc sức khỏe. Những dòng nhật ký bạn viết chỉ hiện khi bạn chọn thêm ô riêng cho phần ấy.',
-                '<b>Đổi ý:</b> vào Cá nhân, mục "Cho phép lưu nhật ký". Khi bạn thôi cho phép, bản trong tài khoản được xóa và việc chia sẻ với Thầy Nhơn cũng dừng. Muốn chỉ dừng chia sẻ, bạn vào "Chia sẻ để được tư vấn".']),
+                '<b>Đổi ý:</b> vào Của tôi, mục "Dữ liệu của tôi", rồi "Cho phép lưu nhật ký". Khi bạn thôi cho phép, bản trong tài khoản được xóa và việc chia sẻ với Thầy Nhơn cũng dừng. Muốn chỉ dừng chia sẻ, bạn vào "Cho Thầy Nhơn xem".']),
         'Nếu bạn đăng ký trước ngày 02/01/2027, bạn đã đánh dấu ô đồng ý lưu nhật ký khi đăng ký, nên app đang lưu theo lựa chọn đó. Bạn đổi lại được ngay ở mục trên.',
         'Từng câu trả lời Đông y không được lưu. Những điều bạn đánh dấu ở lối thần số học và ảnh đại diện chỉ nằm trên máy của bạn.',
         'Chỉ tài khoản Admin của Thầy Nhơn xem được danh sách người đăng ký (họ tên, số điện thoại, địa chỉ, ngày sinh, ngày đăng ký).',
         'Khi đăng ký, bạn chọn vai trò. Nếu xin vai trò chuyên môn (huấn luyện viên Yoga trị liệu, kỹ thuật viên), web lưu thêm khóa bạn đã học, tình trạng duyệt, thời hạn xem, khóa hoặc gói bạn theo học, bài đã học và điểm trắc nghiệm, để Thầy Nhơn duyệt và mở đúng tài liệu. Chỉ tài khoản Admin của Thầy Nhơn xem vai trò và duyệt được.',
-        'Câu hỏi bạn gửi trong app được lưu để Thầy Nhơn trả lời. Ô "Báo cho tôi khi có buổi chia sẻ" là tùy chọn, bỏ được trong Hồ sơ của tôi.',
-        'Khi bạn giải mã theo thần số học, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ để tính. Xem cho người khác thì kết quả không lưu lại. Góp ý cho app chỉ được gửi khi bạn tự dán và gửi qua Zalo.',
-        'Trong Hồ sơ của tôi, bạn tải được một bản nhật ký, xóa hết nhật ký cùng kết quả giải mã, hoặc xóa cả tài khoản. Xóa tài khoản thì mọi thông tin trên cũng được xóa, kể cả thông tin đã nhớ cho Đặt lịch.']),
+        'Câu hỏi bạn gửi trong app được lưu để Thầy Nhơn trả lời. Ô "Báo cho tôi khi có buổi chia sẻ" là tùy chọn, bỏ được trong Hồ sơ tài khoản.',
+        'Khi bạn giải mã theo thần số học, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ để tính. Xem cho người khác thì kết quả không lưu lại. Góp ý và đánh giá app được gửi về máy chủ khi bạn bấm gửi, gồm số sao, lời góp ý, tên và cách liên hệ nếu bạn ghi. Chỉ Admin đọc được, không kèm nhật ký. Nếu bạn tự đánh dấu ô cho phép đăng, Thầy Nhơn đọc trước rồi mới cho hiện trong app số sao, lời góp ý, tên bạn ghi và ngày gửi; cách liên hệ không bao giờ được đăng. Muốn gỡ hoặc xóa góp ý đã gửi, bạn nhắn Thầy Nhơn.',
+        'Trong mục Dữ liệu của tôi, bạn tải được một bản nhật ký, xóa hết nhật ký cùng kết quả giải mã, hoặc xóa cả tài khoản. Xóa tài khoản thì mọi thông tin trên cũng được xóa, kể cả thông tin đã nhớ cho Đặt lịch.']),
     ('Khi bạn có thẻ do Học viện cấp', [
         'Dùng web và app không cần thẻ. Khi bạn đăng ký là thành viên cộng đồng hoặc học viên, web giữ đăng ký của bạn (họ tên, loại đăng ký, khóa bạn ghi, giờ đăng ký) để Thầy Nhơn duyệt; duyệt xong thì thẻ tự được cấp. Web lưu họ tên in trên thẻ, loại thẻ, khóa học, ngày bắt đầu, ngày hoàn thành, hạn hiệu lực (nếu có), số thẻ, lịch sử thay đổi và ảnh bạn gửi khi đăng ký (nếu có). Thông tin trên thẻ do Học viện quản lý; cần sửa, xin nhắn Thầy Nhơn. Thẻ không có số điện thoại, ngày sinh, địa chỉ hay thông tin sức khỏe.',
         ('ul', ['<b>Người quét mã QR</b> luôn thấy thẻ còn hiệu lực hay không, mã thẻ, loại thẻ và nơi cấp. Họ tên, khóa học, thời gian học chỉ hiện khi bạn tự chọn cho xem; ảnh là một lựa chọn riêng. Hai ô này không đánh dấu sẵn, bạn đổi lúc nào trang xác thực đổi theo ngay.',
@@ -9752,7 +9753,7 @@ QRT_MUC = [
         'Để tải lại trang không bị mất, trình duyệt trên máy bạn tạm giữ những gì bạn đã nhập và đánh dấu. Bấm "Giải mã cho người khác" hoặc đóng hẳn thẻ trang này thì phần tạm giữ được xóa. Ảnh bản đồ được tạo ngay trên máy của bạn, không gửi lên web.',
         'Khi bạn bấm trả lời "Đúng với bạn không?", web chỉ cộng thêm một vào tổng số câu trả lời của phần đó và hành tương ứng, không ghi tên, ngày sinh hay tài khoản.',
         'Nếu bạn đánh dấu đồng ý và bấm lưu, web lưu họ tên, pháp danh, ngày sinh, giới tính và số điện thoại vào tài khoản của bạn, để lần sau mở lại được bảng. Web không lưu kết quả tra cứu.',
-        'Trang quản trị chỉ hiện những người đã chọn thêm ô "muốn được liên hệ tư vấn", và chỉ tài khoản Admin của Thầy Nhơn xem được. Bạn xóa được ngay bằng nút "Xóa thông tin đã lưu" trên trang. Xóa nhật ký hoặc xóa tài khoản trong app Đồng hành sức khỏe cũng xóa luôn bảng này.',
+        'Trang quản trị chỉ hiện những người đã chọn thêm ô "muốn được liên hệ tư vấn", và chỉ tài khoản Admin của Thầy Nhơn xem được. Bạn xóa được ngay bằng nút "Xóa thông tin đã lưu" trên trang. Xóa nhật ký hoặc xóa tài khoản trong app Không gian Sức khỏe Tỉnh thức Việt cũng xóa luôn bảng này.',
         'Phần giải mã trong app dùng cùng cách tính: kết quả và những điều bạn đánh dấu nằm trên máy của bạn, ảnh bản đồ tạo ngay trên máy, không gửi lên web.']),
     ('Khi bạn học khóa chuyên sâu', [
         'Phần này dành cho học viên đã được Thầy Nhơn duyệt. Web lưu vào tài khoản của bạn: bài nào bạn đã đánh dấu là học xong, ngày thực hành tại lớp, điểm bảng kiểm và lời nhận xét do người giám sát ghi.',
@@ -9783,11 +9784,11 @@ QRT_MUC = [
         'Theo Luật Bảo vệ dữ liệu cá nhân, bạn có quyền được biết, xem, sửa, tải về, xóa dữ liệu, hạn chế xử lý và rút lại sự đồng ý. Cách làm:',
         ('ul', ['<b>Tải về:</b> trong <a href="pe/so-tay.html">Sổ tay thực hành</a>, dùng "Xuất toàn bộ (JSON)" hoặc "Xuất nhật ký (CSV)"; khi đã đăng nhập, dùng "Tải dữ liệu trên máy chủ".',
                 '<b>Xóa:</b> "Xóa dữ liệu trên máy này", "Xóa dữ liệu trên máy chủ" hoặc "Xóa tài khoản" ngay trong Sổ tay. Xóa tài khoản là xóa luôn dữ liệu thực hành và thông tin sức khỏe đã lưu. Nếu bạn còn lịch hẹn sắp tới, web chỉ giữ tên, số điện thoại và ngày giờ của buổi hẹn đó.',
-                '<b>Rút đồng ý:</b> trong app, vào Cá nhân, mục "Cho phép lưu nhật ký" hoặc "Chia sẻ để được tư vấn"; với tài khoản, dùng "Xóa tài khoản"; hoặc nhắn Thầy Nhơn. Việc rút lại không làm thay đổi những gì đã làm trước đó theo sự đồng ý của bạn.',
+                '<b>Rút đồng ý:</b> trong app, vào Của tôi, mục "Dữ liệu của tôi"; với tài khoản, dùng "Xóa tài khoản"; hoặc nhắn Thầy Nhơn. Việc rút lại không làm thay đổi những gì đã làm trước đó theo sự đồng ý của bạn.',
                 '<b>Những việc khác</b> (xóa đăng ký hoạt động, hỏi Thầy Nhơn đang giữ gì về bạn, khiếu nại): nhắn Zalo 0915.472.315 hoặc email ducnghiemtri@gmail.com. Thầy Nhơn báo đã nhận trong 2 ngày làm việc, rồi thực hiện trong thời hạn luật định: 10 ngày với yêu cầu xem hoặc sửa, 15 ngày với rút đồng ý hoặc hạn chế xử lý, 20 ngày với yêu cầu xóa. Việc nào cần thêm thời gian, Thầy Nhơn báo lý do cho bạn.']),
         'Thầy Nhơn có thể hỏi thêm vài điều để chắc chắn đúng là bạn trước khi xóa hay gửi dữ liệu, nhưng sẽ không bao giờ hỏi mật khẩu của bạn.']),
     ('Cookie', [
-        f'Web chỉ dùng hai cookie cần thiết: <code>pe_tk</code> giữ đăng nhập tài khoản của bạn (Thực hành, Đặt lịch, {LT_TEN_TRANG} và app Đồng hành sức khỏe), <code>qt</code> giữ đăng nhập của người quản trị. Không có cookie quảng cáo. Web dùng công cụ đo lượt xem của Cloudflare (Web Analytics) để biết trang nào được xem và mở nhanh hay chậm. Theo Cloudflare, công cụ này không thu thập hay sử dụng dữ liệu cá nhân của người xem.']),
+        f'Web chỉ dùng hai cookie cần thiết: <code>pe_tk</code> giữ đăng nhập tài khoản của bạn (Thực hành, Đặt lịch, {LT_TEN_TRANG} và app Không gian Sức khỏe Tỉnh thức Việt), <code>qt</code> giữ đăng nhập của người quản trị. Không có cookie quảng cáo. Web dùng công cụ đo lượt xem của Cloudflare (Web Analytics) để biết trang nào được xem và mở nhanh hay chậm. Theo Cloudflare, công cụ này không thu thập hay sử dụng dữ liệu cá nhân của người xem.']),
     ('Người dưới 16 tuổi', [
         'Nếu bạn dưới 16 tuổi, xin có cha mẹ hoặc người giám hộ cùng đọc trang này và đồng ý trước khi tạo tài khoản hay gửi đăng ký.']),
     ('Bảo vệ dữ liệu và khi có sự cố', [
@@ -10241,7 +10242,7 @@ home = f"""
       <p class="tm__sk3"><span class="an-chu">Sống khỏe, bình an, tỉnh thức</span>{tm_chu_co(True)}{tm_chu_co(False)}</p>
     </div>
     <ul class="tm__ba"><li>{TM_SEN}Hiểu mình</li><li class="la">{TM_LA}Biết chăm sóc</li><li>{TM_TIM}Sống tỉnh thức</li></ul>
-    <a class="tm__di" href="/app/">{TM_LA}<span><b>Bắt đầu chăm sóc chính mình</b><small>App Đồng hành sức khỏe</small></span><i>{TM_TOI}</i></a>
+    <a class="tm__di" href="/app/">{TM_LA}<span><b>Bắt đầu chăm sóc chính mình</b><small>Không gian Sức khỏe Tỉnh thức Việt</small></span><i>{TM_TOI}</i></a>
   </section>
   <nav class="tm__goc" aria-label="Hai trụ cột chuyên môn">
     <a class="yoga" href="nt-yoga-ayurveda.html"><img src="assets/img/trang-chu/tru-yoga.webp" alt="" width="720" height="745" decoding="async"><span><b>Yoga trị liệu</b><small>Vận động · Phục hồi<br>Cân bằng thân – tâm</small>{TM_XEM}</span></a>
@@ -11632,7 +11633,7 @@ ST_MOT_MAN = {'suc-khoe-tu-than.html', 'st-hoi-tho.html', AD_TEN, *ST_TRONG}  # 
 CN_THAN = {LT_TEN: luu_tam, **({DY_TEN: dong_y} if DY_MO else {}), AD_TEN: am_duong, CDT_TEN: chin_dong_tac, 'st-hoi-tho.html': hoi_tho_tru, 'st-hoi-tho-ba-lop.html': hoi_tho_ba_lop, 'st-hoi-tho-thuc-hanh.html': hoi_tho_tap, 'st-nam-tru-cot.html': nam_tru_cot, 'st-van-dong.html': van_dong_tru, _vqs: van_dong_quan_sat, _vdd: van_dong_dang_dau, 'st-an-uong.html': an_uong_tru, _aba: an_uong_bua_an, _ait: an_uong_it_lai, 'st-tam-hon.html': tam_hon_tru, _thb: tam_hon_ba_buoc, _thm: tam_hon_moi_ngay, 'st-duong-sinh.html': tu_duong_sinh, _dst: duong_sinh_toi, 'st-than-tam-tri.html': than_tam_tri, _tth: than_tam_tri_hieu, 'suc-khoe-tu-than.html': suc_khoe_tu_than, 'nyd-gt.html': nyd_tranh, GM_TEN: phap_danh, 'bat-dau.html': bat_dau, 'phap-lanh/an-toan.html': an_toan, 'index.html': home, 'phap-lanh.html': phap_lanh, 'dong-hanh.html': dong_hanh, 'sk-san-pham.html': sk_san_pham, 'cham-soc.html': cham_soc, 'cham-soc-duong-sinh.html': cham_soc_duong_sinh}
 # Tiêu đề ≤ 65 ký tự, từ khóa đứng đầu; mô tả ≤ 155 ký tự, nói rõ được gì, ở đâu (Thầy giao chuẩn SEO 23/12/2026).
 _t = lambda x: f'{x} · {TEN_WEB}'
-CN_TIEU_DE = {**{k: e['seo_tieu_de'] for k, e in SKN.items()}, **{k: f"{SKN_MUC[m][2]} · {e['ten_ngan']} {e['ngay_ngan']}" for k, (e, m) in SKN_CON.items()}, 'index.html': f'{TEN_WEB} | Quảng Ngãi',
+CN_TIEU_DE = {**{k: e['seo_tieu_de'] for k, e in SKN.items()}, **{k: f"{SKN_MUC[m][2]} · {e['ten_ngan']} {e['ngay_ngan']}" for k, (e, m) in SKN_CON.items()}, 'index.html': 'Thầy Nhơn (Nguyễn Quý Nhơn), Yoga trị liệu & Y học cổ truyền',
               'bat-dau.html': _t('Hôm nay bạn cần gì? Bài tập ngắn'), 'nyd-gt.html': _t('Triết lý Nhân Y Đạo'),
               'nen-tang.html': _t('Nền tảng chuyên môn'), 'cham-soc-duong-sinh.html': _t('Chăm sóc & Dưỡng sinh'),
               LT_TEN: _t('Thần số sức khỏe từ tên và ngày sinh'), DY_TEN: _t('Sức khỏe Đông y: ngũ tạng lục phủ'),
@@ -11674,7 +11675,7 @@ CN_MO_TA = {**{k: e['seo_mo_ta'] for k, e in SKN.items()}, **{k: e['mo_ta_trang'
             'st-hoi-tho-thuc-hanh.html': 'Tập hơi thở sáng, trưa, tối, mỗi lần chừng một phút. Cách tập cho người mới, người đã quen và lời dặn an toàn.',
             'suc-khoe-tu-than.html': 'Ăn uống, vận động, hơi thở, tự dưỡng sinh, hàm dưỡng tâm hồn: năm trụ cột tự chăm sóc tại nhà, trong mỗi trụ cột có đủ Thân, Tâm, Trí.',
             'cham-soc-duong-sinh.html': 'Thầy Nhơn chăm sóc trực tiếp tại Quảng Ngãi, sản phẩm dưỡng sinh dùng tại nhà và bài tập tự chăm sóc. Mỗi mục có giá, bấm vào để xem chi tiết.',
-            'index.html': 'Thầy Nhơn (Nguyễn Quý Nhơn), Y sĩ Y học cổ truyền tại Quảng Ngãi. Hiểu mình, học cách tự chăm sóc, thực hành dưỡng sinh và sống tỉnh thức mỗi ngày.',
+            'index.html': 'Giới thiệu Thầy Nhơn: con đường làm nghề, chăm sóc sức khỏe tại Quảng Ngãi, khóa học, sự kiện, chứng nhận và cách liên hệ.',
             'bat-dau.html': 'Mỏi cổ vai gáy, căng thẳng, khó ngủ hay người cứng: chọn điều bạn cần hôm nay, làm một bài tập ngắn miễn phí cùng Thầy Nhơn.',
             'nyd-gt.html': 'Nhân là con người, Y là tri thức, Đạo là lối sống. Ba vòng gặp nhau thành y đức, phụng sự, dưỡng sinh và trí tuệ. Bấm từng phần để đọc.',
             'nen-tang.html': 'Một gốc Y học cổ truyền, bảy nhánh tích hợp: Yoga trị liệu, Diện chẩn, khí công, thiền, Kinesiology, y học tự nhiên, năng lượng. Bấm để xem từng nhánh.',
@@ -11934,7 +11935,7 @@ if __name__ == '__main__':
         return _moi[DUONG[t]]['ngay']
 
     ds = [t for t, *_ in PAGES if t not in KHONG_CHI_MUC]
-    (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + f'  <url><loc>{WEB}/</loc></url>\n'
         + ''.join(f"  <url><loc>{WEB}/{DUONG[t]}</loc><lastmod>{ngay_sua(t)}</lastmod></url>\n" for t in ds) + '</urlset>\n', encoding='utf-8')
     _so_ngay.write_text(json.dumps(_moi, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     (SITE / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /quan-tri\nDisallow: /api/\nSitemap: {WEB}/sitemap.xml\nSitemap: {WEB}/sitemap-nhat-ky.xml\n', encoding='utf-8')
