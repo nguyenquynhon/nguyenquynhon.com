@@ -1,6 +1,6 @@
 # 01 · PROJECT MASTER · Không gian Sức khỏe Tỉnh thức Việt
 
-Mã: **SKTT-APP-MASTER-2027 v1.0** · lập 02/01/2027 · trạng thái: **KIẾN TRÚC ĐÃ DUYỆT 02/01/2027, đang làm bản xem thử chặng 2; chưa duyệt đưa lên web**. Đây là quy chuẩn gốc; chín tệp còn lại diễn giải chi tiết.
+Mã: **SKTT-APP-MASTER-2027 v1.0** · lập 02/01/2027 · trạng thái: **Thầy Nhơn cho phép đưa lên web 22:03 ngày 02/01/2027, xem và sửa dần**. Đây là quy chuẩn gốc; chín tệp còn lại diễn giải chi tiết.
 
 | Tệp | Nội dung |
 |---|---|
