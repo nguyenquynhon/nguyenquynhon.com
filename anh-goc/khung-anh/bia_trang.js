@@ -1,0 +1,8 @@
+// Ảnh bìa Facebook 1640×720 (máy tính cắt trên dưới, điện thoại cắt hai bên, nên chữ và mặt nằm trong x 190–1450, y 50–670).
+const { chromium } = require('playwright'); const { trang, chup } = require('./khung.js');
+(async () => { const b = await chromium.launch(), p = await b.newPage();
+  await chup(p, trang(1640, 720, `<img src="/assets/img/thay-nhon-bia-mt-1912.webp" style="position:absolute;left:-40px;top:-60px;width:1800px;filter:blur(26px)"><img src="/assets/img/thay-nhon-bia-mt-1912.webp" style="position:absolute;left:0;top:36px;width:1640px;-webkit-mask:linear-gradient(transparent,#000 22px)">
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,244,228,.94) 42%,rgba(250,244,228,.6) 58%,transparent 72%)"></div>
+<div style="position:absolute;left:204px;top:158px;width:920px"><div style="display:flex;align-items:center;gap:36px"><img src="/assets/an-tam-tai-480.webp" style="width:190px;filter:drop-shadow(0 8px 12px rgba(60,20,0,.35))"><div><div style="font:700 92px/1.05 'Hoai DNT',serif;color:#6A2F1B">Thầy Nhơn</div><div style="font:600 42px/1.3 'Be Vietnam Pro';color:#14503b;margin-top:8px">Yoga & YHCT</div></div></div>
+<div style="height:3px;width:640px;margin:34px 0 26px;background:linear-gradient(90deg,#b08236,#f0d48c,transparent)"></div><div style="font:italic 400 42px/1.35 'Hoai DNT',serif;color:#4d3a22">Hiểu mình, tự chăm sóc mình mỗi ngày</div>
+<div style="font:600 29px/1.5 'Be Vietnam Pro';color:#14503b;margin-top:18px">nguyenquynhon.com · 0915.472.315 · Quảng Ngãi</div></div>`, 'bai'), 1640, 720, process.argv[2], 94); await b.close(); })();
