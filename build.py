@@ -9680,7 +9680,7 @@ QRT_TOM = [
 # (tiêu đề, [đoạn hoặc ('ul', [..])])
 QRT_MUC = [
     ('Thầy Nhơn cam kết với bạn', [
-        'Web nguyenquynhon.com và app Đồng hành sức khỏe là nơi kết nối, hỗ trợ bạn tự chăm sóc sức khỏe. Nơi đây không thay thế khám, chẩn đoán và điều trị y khoa.',
+        'Web nguyenquynhon.com và app Không gian Sức khỏe Tỉnh thức là nơi kết nối, hỗ trợ bạn tự chăm sóc sức khỏe. Nơi đây không thay thế khám, chẩn đoán và điều trị y khoa.',
         ('ul', ['<b>Giữ kín.</b> Ngày sinh, số điện thoại, địa chỉ, nhật ký và mọi điều bạn ghi được bảo vệ như chuyện riêng của bạn.',
                 '<b>Không bán, không chia sẻ</b> thông tin của bạn cho bất kỳ bên thứ ba nào để họ dùng. Ngoại lệ duy nhất là khi chính bạn yêu cầu, hoặc khi pháp luật buộc phải cung cấp.',
                 '<b>Dùng đúng việc.</b> Thông tin của bạn chỉ dùng để hướng dẫn, tư vấn sức khỏe, và làm đúng việc bạn nhờ như đặt lịch, đăng ký học, tham gia hoạt động. Không dùng để quảng cáo.',
@@ -9708,7 +9708,7 @@ QRT_MUC = [
         ('ul', ['Thông tin tài khoản: tên đăng nhập (email hoặc số điện thoại), tên hiển thị nếu bạn ghi.',
                 'Mật khẩu và mã khôi phục: chỉ lưu bản băm. Không ai, kể cả Thầy Nhơn, đọc được mật khẩu của bạn.',
                 'Dữ liệu bạn đồng bộ: nhật ký, phiên thực hành, thử thách, kết quả tự đánh giá, bài đã lưu, cài đặt.',
-                f'Cookie đăng nhập (tên <code>pe_tk</code>), hạn 60 ngày và tự gia hạn khi bạn mở trang Đặt lịch hoặc app Đồng hành sức khỏe, trình duyệt không cho mã trên trang đọc được.',
+                f'Cookie đăng nhập (tên <code>pe_tk</code>), hạn 60 ngày và tự gia hạn khi bạn mở trang Đặt lịch hoặc app Không gian Sức khỏe Tỉnh thức, trình duyệt không cho mã trên trang đọc được.',
                 'Số lần đăng nhập sai, kèm tên đăng nhập và địa chỉ IP, để khóa 15 phút khi sai quá 6 lần và chặn tạo tài khoản hàng loạt.']),
         'Trang quản trị của web không có chức năng xem nhật ký hay kết quả tự đánh giá của thành viên. Những dữ liệu này để bạn tự theo dõi chính mình.']),
     ('Khi bạn đăng ký tham gia hoạt động Cộng đồng', [
@@ -9722,25 +9722,25 @@ QRT_MUC = [
         'Trang <a href="su-kien-le-tot-nghiep-2027.html">sự kiện</a> lưu họ tên, số điện thoại, đơn vị, tỉnh thành và địa chỉ (nếu có), bạn là học viên hay khách mời, hoạt động bạn tham gia, bạn có chung tay bữa tiệc hay không, số người, điều cần hỗ trợ, lời góp ý hoặc ghi chú (nếu có) và thời điểm gửi, để Thầy Nhơn và hai trợ lý (Support1, Support2) liên hệ, sắp chỗ. Ảnh bạn chọn cho thư mời chỉ được ghép trên máy của bạn, không gửi lên web; thông tin trong đơn được nhớ trên máy của bạn để mở lại thư mời và sửa khi cần. Khi bạn sửa đơn, web giữ thêm bản trước khi sửa để đối chiếu. Bạn nhắn Thầy Nhơn thì đơn được xóa.',
         'Tin nhắn qua Zalo và email đi theo chính sách của Zalo và Google. Thầy Nhơn chỉ dùng những gì bạn gửi để trả lời, sắp lịch và chăm sóc, không dùng vào việc khác.']),
     ('Khi bạn dùng app trên điện thoại', [
-        'App Đồng hành sức khỏe cần đăng ký trước khi dùng, để mỗi người có một nhật ký riêng. Bạn ghi họ tên, số điện thoại, địa chỉ, tỉnh thành, ngày tháng năm sinh, và pháp danh, giới tính, lời tự nhắc nếu muốn. Mục đích là lập tài khoản, tính phần giải mã, và để Thầy Nhơn liên hệ khi bạn hỏi.',
+        'App Không gian Sức khỏe Tỉnh thức dùng được ngay, không cần đăng ký. Tên gọi, nhật ký và lịch tập khi ấy chỉ nằm trên máy của bạn. Nếu bạn chọn tạo tài khoản, bạn ghi họ tên, số điện thoại, địa chỉ, tỉnh thành, ngày tháng năm sinh, và pháp danh, giới tính, lời tự nhắc nếu muốn. Mục đích là lập tài khoản, tính phần giải mã, và để Thầy Nhơn liên hệ khi bạn hỏi.',
         '<b>Nhật ký sức khỏe: bạn tự chọn cho phép hoặc không.</b> Nhật ký gồm phần ghi mỗi sáng (giấc ngủ, trong người, chỗ chưa ổn); tự đánh giá cuối ngày; các lần tập (bài, giờ, số phút, nơi tập, cảm nhận); những dòng bạn viết; và kết quả giải mã (ngày làm, lối đã chọn, các tạng nên chăm, mức của từng tạng, có đánh dấu dấu hiệu cần đi khám hay không). Đây là thông tin về sức khỏe, thuộc loại dữ liệu nhạy cảm.',
         ('ul', ['<b>Không cho phép:</b> nhật ký chỉ nằm trên máy của bạn. App không gửi đi và máy chủ không lưu. Đổi máy hoặc xóa dữ liệu trình duyệt thì nhật ký mất.',
                 '<b>Cho phép:</b> nhật ký được lưu vào tài khoản của bạn, mở được trên nhiều máy. Mỗi tài khoản giữ riêng, người dùng khác không thấy.',
                 '<b>Cho phép Thầy Nhơn xem</b> là một lựa chọn riêng. Khi bạn chọn, Thầy Nhơn xem được kết quả giải mã và tự đánh giá 30 ngày gần đây để hỗ trợ bạn chăm sóc sức khỏe. Những dòng nhật ký bạn viết chỉ hiện khi bạn chọn thêm ô riêng cho phần ấy.',
-                '<b>Đổi ý:</b> vào Cá nhân, mục "Cho phép lưu nhật ký". Khi bạn thôi cho phép, bản trong tài khoản được xóa và việc chia sẻ với Thầy Nhơn cũng dừng. Muốn chỉ dừng chia sẻ, bạn vào "Chia sẻ để được tư vấn".']),
+                '<b>Đổi ý:</b> vào Của tôi, mục "Dữ liệu của tôi", rồi "Cho phép lưu nhật ký". Khi bạn thôi cho phép, bản trong tài khoản được xóa và việc chia sẻ với Thầy Nhơn cũng dừng. Muốn chỉ dừng chia sẻ, bạn vào "Cho Thầy Nhơn xem".']),
         'Nếu bạn đăng ký trước ngày 02/01/2027, bạn đã đánh dấu ô đồng ý lưu nhật ký khi đăng ký, nên app đang lưu theo lựa chọn đó. Bạn đổi lại được ngay ở mục trên.',
         'Từng câu trả lời Đông y không được lưu. Những điều bạn đánh dấu ở lối thần số học và ảnh đại diện chỉ nằm trên máy của bạn.',
         'Chỉ tài khoản Admin của Thầy Nhơn xem được danh sách người đăng ký (họ tên, số điện thoại, địa chỉ, ngày sinh, ngày đăng ký).',
         'Khi đăng ký, bạn chọn vai trò. Nếu xin vai trò chuyên môn (huấn luyện viên Yoga trị liệu, kỹ thuật viên), web lưu thêm khóa bạn đã học, tình trạng duyệt, thời hạn xem, khóa hoặc gói bạn theo học, bài đã học và điểm trắc nghiệm, để Thầy Nhơn duyệt và mở đúng tài liệu. Chỉ tài khoản Admin của Thầy Nhơn xem vai trò và duyệt được.',
-        'Câu hỏi bạn gửi trong app được lưu để Thầy Nhơn trả lời. Ô "Báo cho tôi khi có buổi chia sẻ" là tùy chọn, bỏ được trong Hồ sơ của tôi.',
+        'Câu hỏi bạn gửi trong app được lưu để Thầy Nhơn trả lời. Ô "Báo cho tôi khi có buổi chia sẻ" là tùy chọn, bỏ được trong Hồ sơ tài khoản.',
         'Khi bạn giải mã theo thần số học, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ để tính. Xem cho người khác thì kết quả không lưu lại. Góp ý cho app chỉ được gửi khi bạn tự dán và gửi qua Zalo.',
-        'Trong Hồ sơ của tôi, bạn tải được một bản nhật ký, xóa hết nhật ký cùng kết quả giải mã, hoặc xóa cả tài khoản. Xóa tài khoản thì mọi thông tin trên cũng được xóa, kể cả thông tin đã nhớ cho Đặt lịch.']),
+        'Trong mục Dữ liệu của tôi, bạn tải được một bản nhật ký, xóa hết nhật ký cùng kết quả giải mã, hoặc xóa cả tài khoản. Xóa tài khoản thì mọi thông tin trên cũng được xóa, kể cả thông tin đã nhớ cho Đặt lịch.']),
     (f'Khi bạn dùng trang {LT_TEN_TRANG}', [
         f'Khi bạn bấm giải mã ở trang {LT_TEN_TRANG}, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ của web để tính, rồi trả kết quả ngay. Khi bạn chưa bấm lưu, máy chủ không lưu những thông tin này. Địa chỉ IP được dùng tạm để giới hạn số lần tra liên tiếp. Những điều bạn đánh dấu ở phần câu hỏi ở lại trên máy của bạn, không gửi đi đâu.',
         'Để tải lại trang không bị mất, trình duyệt trên máy bạn tạm giữ những gì bạn đã nhập và đánh dấu. Bấm "Giải mã cho người khác" hoặc đóng hẳn thẻ trang này thì phần tạm giữ được xóa. Ảnh bản đồ được tạo ngay trên máy của bạn, không gửi lên web.',
         'Khi bạn bấm trả lời "Đúng với bạn không?", web chỉ cộng thêm một vào tổng số câu trả lời của phần đó và hành tương ứng, không ghi tên, ngày sinh hay tài khoản.',
         'Nếu bạn đánh dấu đồng ý và bấm lưu, web lưu họ tên, pháp danh, ngày sinh, giới tính và số điện thoại vào tài khoản của bạn, để lần sau mở lại được bảng. Web không lưu kết quả tra cứu.',
-        'Trang quản trị chỉ hiện những người đã chọn thêm ô "muốn được liên hệ tư vấn", và chỉ tài khoản Admin của Thầy Nhơn xem được. Bạn xóa được ngay bằng nút "Xóa thông tin đã lưu" trên trang. Xóa nhật ký hoặc xóa tài khoản trong app Đồng hành sức khỏe cũng xóa luôn bảng này.',
+        'Trang quản trị chỉ hiện những người đã chọn thêm ô "muốn được liên hệ tư vấn", và chỉ tài khoản Admin của Thầy Nhơn xem được. Bạn xóa được ngay bằng nút "Xóa thông tin đã lưu" trên trang. Xóa nhật ký hoặc xóa tài khoản trong app Không gian Sức khỏe Tỉnh thức cũng xóa luôn bảng này.',
         'Phần giải mã trong app dùng cùng cách tính: kết quả và những điều bạn đánh dấu nằm trên máy của bạn, ảnh bản đồ tạo ngay trên máy, không gửi lên web.']),
     ('Thông tin sức khỏe', [
         'Thông tin về tình trạng sức khỏe là dữ liệu cá nhân nhạy cảm. Vì vậy web không có ô nào bắt buộc bạn khai bệnh lý, và nhật ký sức khỏe chỉ được lưu khi bạn cho phép.',
@@ -9763,11 +9763,11 @@ QRT_MUC = [
         'Theo Luật Bảo vệ dữ liệu cá nhân, bạn có quyền được biết, xem, sửa, tải về, xóa dữ liệu, hạn chế xử lý và rút lại sự đồng ý. Cách làm:',
         ('ul', ['<b>Tải về:</b> trong <a href="pe/so-tay.html">Sổ tay thực hành</a>, dùng "Xuất toàn bộ (JSON)" hoặc "Xuất nhật ký (CSV)"; khi đã đăng nhập, dùng "Tải dữ liệu trên máy chủ".',
                 '<b>Xóa:</b> "Xóa dữ liệu trên máy này", "Xóa dữ liệu trên máy chủ" hoặc "Xóa tài khoản" ngay trong Sổ tay. Xóa tài khoản là xóa luôn dữ liệu thực hành và thông tin sức khỏe đã lưu. Nếu bạn còn lịch hẹn sắp tới, web chỉ giữ tên, số điện thoại và ngày giờ của buổi hẹn đó.',
-                '<b>Rút đồng ý:</b> trong app, vào Cá nhân, mục "Cho phép lưu nhật ký" hoặc "Chia sẻ để được tư vấn"; với tài khoản, dùng "Xóa tài khoản"; hoặc nhắn Thầy Nhơn. Việc rút lại không làm thay đổi những gì đã làm trước đó theo sự đồng ý của bạn.',
+                '<b>Rút đồng ý:</b> trong app, vào Của tôi, mục "Dữ liệu của tôi"; với tài khoản, dùng "Xóa tài khoản"; hoặc nhắn Thầy Nhơn. Việc rút lại không làm thay đổi những gì đã làm trước đó theo sự đồng ý của bạn.',
                 '<b>Những việc khác</b> (xóa đăng ký hoạt động, hỏi Thầy Nhơn đang giữ gì về bạn, khiếu nại): nhắn Zalo 0915.472.315 hoặc email ducnghiemtri@gmail.com. Thầy Nhơn báo đã nhận trong 2 ngày làm việc, rồi thực hiện trong thời hạn luật định: 10 ngày với yêu cầu xem hoặc sửa, 15 ngày với rút đồng ý hoặc hạn chế xử lý, 20 ngày với yêu cầu xóa. Việc nào cần thêm thời gian, Thầy Nhơn báo lý do cho bạn.']),
         'Thầy Nhơn có thể hỏi thêm vài điều để chắc chắn đúng là bạn trước khi xóa hay gửi dữ liệu, nhưng sẽ không bao giờ hỏi mật khẩu của bạn.']),
     ('Cookie', [
-        f'Web chỉ dùng hai cookie cần thiết: <code>pe_tk</code> giữ đăng nhập tài khoản của bạn (Thực hành, Đặt lịch, {LT_TEN_TRANG} và app Đồng hành sức khỏe), <code>qt</code> giữ đăng nhập của người quản trị. Không có cookie quảng cáo. Web dùng công cụ đo lượt xem của Cloudflare (Web Analytics) để biết trang nào được xem và mở nhanh hay chậm. Theo Cloudflare, công cụ này không thu thập hay sử dụng dữ liệu cá nhân của người xem.']),
+        f'Web chỉ dùng hai cookie cần thiết: <code>pe_tk</code> giữ đăng nhập tài khoản của bạn (Thực hành, Đặt lịch, {LT_TEN_TRANG} và app Không gian Sức khỏe Tỉnh thức), <code>qt</code> giữ đăng nhập của người quản trị. Không có cookie quảng cáo. Web dùng công cụ đo lượt xem của Cloudflare (Web Analytics) để biết trang nào được xem và mở nhanh hay chậm. Theo Cloudflare, công cụ này không thu thập hay sử dụng dữ liệu cá nhân của người xem.']),
     ('Người dưới 16 tuổi', [
         'Nếu bạn dưới 16 tuổi, xin có cha mẹ hoặc người giám hộ cùng đọc trang này và đồng ý trước khi tạo tài khoản hay gửi đăng ký.']),
     ('Bảo vệ dữ liệu và khi có sự cố', [

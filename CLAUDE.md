@@ -81,3 +81,16 @@ Khi Thầy đổi ý: sửa hoặc xóa dòng cũ ngay, đừng chỉ thêm dòn
 - TRANG CHỦ (hình mẫu Thầy Nhơn gửi trưa 02/01/2027, THAY bản một màn hình chỉ có chữ): CUỘN ĐƯỢC, chữ đủ lớn. Từ trên xuống: bìa (Thầy giữa núi sớm, chữ cọ "Sống khỏe – Bình an · Tỉnh thức", ba ý, nút "Bắt đầu chăm sóc chính mình · App Đồng hành sức khỏe" → /app/), hai trụ cột, "Khám phá chính mình" (Thần số sức khỏe, Sức khỏe Đông y), sáu cửa có hình, sự kiện sắp tới, chứng nhận, liên hệ. home, TM_CUA, TM_VAI, tm_chu_co, skn_the_trang_chu trong build.py; CSS .tm, .trang-nha cuối style.css. Chữ và nút là HTML; hình tách từ mẫu: anh-goc/trang-chu/tach_mau.py (đọc mau-2027/DOC-TRUOC.md), nét chữ cọ: net-chu-co.json. Ảnh Thầy là ẢNH THẬT tách nền (không dùng mặt vẽ lại trong mẫu), ảnh sự kiện là ảnh thật khu An Bình. NÚT NHẠC luôn hiện rõ trên đầu trang, vòng viền vàng, cạnh tìm kiếm và menu; chỉ phát khi khách bấm. Ảnh chia sẻ: anh-goc/trang-chu/anh_chia_se.js → img/og-nui-som.jpg. Không ghi "Nhà trị liệu": dùng "Chăm sóc sức khỏe tự nhiên".
 - QUYỀN RIÊNG TƯ, NHẬT KÝ TỰ NGUYỆN (Thầy Nhơn giao 02/01/2027): khách tự chọn cho phép hoặc không cho phép lưu nhật ký sức khỏe (ô nk, app #cho-phep); cho Thầy Nhơn xem là lựa chọn riêng (dh, dg). Không đánh dấu sẵn. Không cho phép thì máy chủ không nhận nhật ký và kết quả giải mã (choLuu() ở worker/app-tu-than.js và app.js); thôi cho phép thì xóa bản đã lưu. Người đăng ký trước 02/01/2027 đã đồng ý bằng ô dy. Cam kết: không bán, không chia sẻ cho bên thứ ba, chỉ dùng để hướng dẫn, tư vấn sức khỏe và làm việc khách nhờ. Lời cam kết ở mục đầu QRT_MUC, chỉ ghi điều hệ thống đang làm thật; thêm cách thu dữ liệu mới thì thêm lựa chọn riêng và sửa trang này trước.
 - PHÔNG TIÊU ĐỀ CHUNG TRANG TRONG: EB Garamond (--serif, site/assets/font/tieu-de.css), nét từ 600, mềm mà không mỏng.
+
+## 5. Đề án SKTT-APP-MASTER-2027 · Không gian Sức khỏe Tỉnh thức (Thầy Nhơn giao 02/01/2027)
+
+Chuyển web và app hiện có thành ứng dụng năm khu: Hôm nay · Khám phá · Thực hành · Nhật ký · Của tôi. Đọc `tai-lieu/SKTT-APP-MASTER-2027/01-PROJECT-MASTER.md` trước khi làm phần nào thuộc đề án; trạng thái duyệt ghi ở đầu tệp ấy. Đây không phải web thứ hai.
+
+- KHÔNG gộp thay đổi lớn của đề án lên web khi Thầy chưa duyệt bản xem thử. Câu này chỉ áp cho đề án; việc thường vẫn làm xong là gộp.
+- Người dùng là trung tâm: nội dung miễn phí dùng ngay, không ép đăng ký, không quảng cáo, không lấy chân dung Thầy làm màn chính của app.
+- Nhật ký nằm trên máy người dùng, đồng bộ là tự chọn. Người quản trị nội dung không xem được nhật ký. Mỗi mục đích một ô đồng ý, không tích sẵn.
+- Không chấm điểm sức khỏe, không chuỗi ngày, không xếp hạng, không kết luận nguyên nhân bệnh.
+- Không audio, bài viết, số liệu, chứng chỉ giả. Chưa có hoặc chưa duyệt thì không hiện.
+- Giữ nguyên 438 địa chỉ (03a-BANG-URL.csv); buộc đổi thì 301. Chưa thu tiền, chưa khóa nội dung.
+- Thầy chốt chiều 02/01/2027: tên app "Không gian Sức khỏe Tỉnh thức" (ngắn: "Sức khỏe Tỉnh thức"), thay "Đồng Hành Sức Khỏe"; mở app dùng tự do, chỉ nhóm học chuyên sâu cần tài khoản. Trang chủ và app gộp làm một: `/` là màn Hôm nay. Cả ba chỉ đổi trên web khi bản xem thử được duyệt; tới lúc đó mục TRANG CHỦ ở trên vẫn đúng.
+- Phông app: Lora và Be Vietnam Pro; trang đọc trên web giữ phông hoài cổ. Kiến trúc đã duyệt để làm bản xem thử, CHƯA duyệt đưa lên web.
