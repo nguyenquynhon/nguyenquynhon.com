@@ -12,6 +12,7 @@ import { SCHEMA_SQL } from './thuc-hanh-schema.js';
 import { vaiCua } from './chuyen-sau.js';
 import { NGAN_HANG_SQL, onTap, qtNganHang, xuatNganHang, xoaNganHang } from './ngan-hang.js';
 import { datLich, qtDatLich, xuatDatLich, xoaDatLich } from './dat-lich.js';
+import { camNhanChung, guiGopY, qtGopY } from './gop-y.js';
 import { giaiLuuTam, gopY, luuTam, qtLuuTam, xuatLuuTam, xoaLuuTam } from './luu-tam.js';
 import { appTuThan, qtApp, xuatApp, xoaApp } from './app-tu-than.js';
 import { nhomApp } from './chuyen-sau.js';
@@ -95,6 +96,10 @@ export async function xuLy(req, kho, { ip = '', khoaThe } = {}) {
       if (!(req.headers.get('x-quyen') || '').split(',').includes('*')) return loi('Chỉ tài khoản Admin xem được danh sách này.', 403);
       return await qtLuuTam(kho, req.method);
     }
+    if (duong === 'qt/gop-y') {
+      if (!(req.headers.get('x-quyen') || '').split(',').includes('*')) return loi('Chỉ tài khoản Admin xem được góp ý.', 403);
+      return await qtGopY(kho, req.method, than);
+    }
     if (duong === 'qt/app' || duong.startsWith('qt/app/')) {
       if (!(req.headers.get('x-quyen') || '').split(',').includes('*')) return loi('Chỉ tài khoản Admin xem được danh sách này.', 403);
       const ai = decodeURIComponent(req.headers.get('x-ten') || 'Admin').slice(0, 60), r = await qtApp(kho, duong.slice(7), req.method, than, ai);
@@ -115,6 +120,8 @@ export async function xuLy(req, kho, { ip = '', khoaThe } = {}) {
     if (duong === 'khoi-phuc' && req.method === 'POST') return await khoiPhuc(kho, than, ip);
     if (duong === 'luu-tam/giai-ma' && req.method === 'POST') return giaiLuuTam(than, ip);  // tính xong trả ngay, không lưu
     if (duong === 'luu-tam/gop-y' && req.method === 'POST') return await gopY(kho, than, ip);  // chỉ cộng vào tổng số, không biết ai
+    if (duong === 'gop-y' && req.method === 'GET') return await camNhanChung(kho);
+    if (duong === 'gop-y' && req.method === 'POST') return await guiGopY(kho, than, async () => { if (!ip) return false; if (await biKhoa(kho, 'gy:' + ip)) return true; await ghiSai(kho, 'gy:' + ip); return false; });
     const nguoi = await nguoiDung(kho, req);
     if (duong.startsWith('dat-lich/')) {
       const chan = async () => { if (!ip) return false; if (await biKhoa(kho, 'dl:' + ip)) return true; await ghiSai(kho, 'dl:' + ip); return false; }; // 6 đơn mỗi lượt từ một IP

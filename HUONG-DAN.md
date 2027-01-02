@@ -87,5 +87,5 @@ Hiện tại nút **Gửi đăng ký** mở ứng dụng email của khách vớ
 - [ ] Viết nội dung các ô `[Quý Nhơn bổ sung]`.
 - [ ] Kiểm tra lại toàn bộ thông tin bằng cấp, dịch vụ.
 - [ ] Bật Formspree cho biểu mẫu.
-- [ ] Trỏ tên miền nguyenquynhon.com và chuyển hướng thaynhontrilieu.vn về đây.
+- [ ] Trỏ tên miền nguyenquynhon.com (tên miền duy nhất; thaynhontrilieu.vn đã ngừng).
 - [ ] Xem thử trên ít nhất 2 điện thoại khác nhau.
