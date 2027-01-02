@@ -15,7 +15,7 @@ const LOAI = {
 const LOGO = {
   tt: ['img/app/logo-sktt-dia.webp', 'Thầy Nhơn · Sức khỏe tự thân', 1],
   hv: ['logo-sktt-dia-192.webp', 'Học viện Sức khỏe Tỉnh thức Việt', 1],
-  an: ['an-tam-tai-480.webp', 'Thầy Nhơn – Yoga & YHCT', 0],
+  an: ['an-tam-tai-480.webp', 'Thầy Nhơn – Yoga & Y học cổ truyền', 0],
 };
 // đường viền góc lõm
 const lom = (x, y, w, h, r) => `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 0 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 0 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 0 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 0 ${x + r} ${y}Z`;
