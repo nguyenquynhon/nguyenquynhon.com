@@ -81,9 +81,15 @@ def _ics(buoi, gio):
     return '\r\n'.join(d) + '\r\n'
 
 
+_hinh = lambda h: f'/assets/img/hinh3d/{h[2:]}.webp' if h.startswith('3:') else f'/assets/img/hinh/{h}.svg'
+# Hình đứng trước từng phần ở Tiên thiên, Hậu thiên của bản đồ
+HINH_PHAN = {'Gan mật': '3:gan', 'Gân cơ, cổ vai gáy': '3:taytren', 'Mắt và đầu': '3:mat', 'Tim mạch': '3:tim', 'Giấc ngủ': '3:trang', 'Tinh thần': '3:sen', 'Dạ dày': 'bung', 'Ruột và ăn uống': '3:salad', 'Cơ bắp và cân nặng': '3:taytren', 'Phổi, mũi họng': '3:phoi', 'Da': '3:nuoc', 'Đại tràng': 'xoa-bung', 'Thận, tiết niệu': '3:nuocly', 'Xương khớp, lưng gối': '3:xuong', 'Tai và sức bền': '3:tai'}
+
+
 def xuat(b):
     ra = b['SITE'] / 'app'
     (ra / 'nhac').mkdir(parents=True, exist_ok=True)
+    (b['SITE'] / 'assets/img/giai-ma/tieu-de.svg').write_text((GOC / 'anh-goc/giai-ma/tieu-de.svg').read_text(encoding='utf-8').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1), encoding='utf-8')
     TT = b['TT_TRU']
     LT = json.loads((GOC / 'noi-dung/loi-tinh-thuc.json').read_text(encoding='utf-8'))
     bia = runpy.run_path(str(GOC / 'anh-goc/app/bia.py'))['BIA'] if (GOC / 'anh-goc/app/bia.py').exists() else []
@@ -101,10 +107,11 @@ def xuat(b):
         ad=dict(cau=[dict(anh=f'/assets/img/hinh3d/{h[2:]}.webp' if h.startswith('3:') else f'/assets/img/hinh/{h}.svg', hoi=q, am=_tran(a), duong=_tran(d), lanh=l) for h, _, q, a, d, l in b['AD_CAU']],
                 kq=b['AD_KQ'], vd={k: [v[0], [x[1:] for x in v[1]]] for k, v in b['AD_VD'].items()}, au={k: [v[0], [x[1:] for x in v[1]]] for k, v in b['AD_AU'].items()}),
         tang=[dict({k: x[k] for k in ('ma', 'hanh', 'ten', 'vung', 'man', 'anh', 'noi', 'cau', 'bao', 'bai')}, hoi=LU['hauThien'][x['hanh']]['hoi'], viec=LU['viecHomNay'][x['hanh']],
-                   gy={k: {z: v for z, v in LU['goiY'][x['hanh']][k].items() if z in ('ten', 'lam', 'luuY')} for k in ('anUong', 'baiTap', 'hitTho', 'tamTri', 'loiSong')}) for x in NT['tang']],
+                   gy={k: {z: [[_hinh(h), t] for h, t in v] if z == 'dau' else v for z, v in LU['goiY'][x['hanh']][k].items() if v} for k in ('anUong', 'baiTap', 'hitTho', 'tamTri', 'loiSong')}) for x in NT['tang']],
+        nep=LU['lichNgay'], moi=LU['moiGap'], hp={k: _hinh(v) for k, v in HINH_PHAN.items()},
         do=NT['do'], dy=NT['mo'], tinh=b['TINH_THANH'],
         gap=[[t, m] for _, t, m in b['AT_115']], hoi=[t for _, t, _ in b['AT_HOI']],
-        gio=GIO_NHAC, link=dict(an_toan='/' + b['DUONG']['phap-lanh/an-toan.html'], rieng='/' + b['DUONG']['quyen-rieng-tu.html'], ban_do='/' + b['DUONG'][b['LT_TEN']], dat_lich='/' + b['DUONG']['dat-lich.html'], zalo=b['ZALO'], fb=b['LINK_FACEBOOK'], tiktok=b['LINK_TIKTOK'], nhat_ky='/cong-viec/nhat-ky/'))
+        gio=GIO_NHAC, link=dict(an_toan='/' + b['DUONG']['phap-lanh/an-toan.html'], rieng='/' + b['DUONG']['quyen-rieng-tu.html'], dat_lich='/' + b['DUONG']['dat-lich.html'], zalo=b['ZALO'], fb=b['LINK_FACEBOOK'], tiktok=b['LINK_TIKTOK'], nhat_ky='/cong-viec/nhat-ky/'))
     for k, ds in GIO_NHAC.items():
         for g in ds:
             (ra / 'nhac' / f"{k}-{g.replace(':', '')}.ics").write_bytes(_ics(k, g).encode())
@@ -126,6 +133,6 @@ def xuat(b):
     (ra / 'manifest.webmanifest').write_text(json.dumps({
         'id': '/app/', 'name': TEN, 'short_name': TEN_NGAN, 'description': 'Mỗi ngày thực hành, ghi nhật ký và tự chăm sức khỏe của mình, cùng Thầy Nhơn.', 'lang': 'vi', 'start_url': '/app/', 'scope': '/app/', 'display': 'standalone', 'orientation': 'portrait',
         'background_color': '#0F3225', 'theme_color': '#0F3225', 'categories': ['health', 'lifestyle'],
-        'icons': [{'src': '/assets/img/app/icon-app-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/assets/img/app/icon-app-512.png', 'sizes': '512x512', 'type': 'image/png'},
-                  {'src': '/assets/img/app/icon-app-512-tron.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, ensure_ascii=False), encoding='utf-8')
+        'icons': [{'src': '/assets/img/app/icon-sktt-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/assets/img/app/icon-sktt-512.png', 'sizes': '512x512', 'type': 'image/png'},
+                  {'src': '/assets/img/app/icon-sktt-512-tron.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, ensure_ascii=False), encoding='utf-8')
     print('đã tạo app/ ·', dau)
