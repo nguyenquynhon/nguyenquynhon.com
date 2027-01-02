@@ -105,6 +105,8 @@
       const b = d.bai;
       if (!b) { oBai.replaceChildren(veCD, h('p', { class: 'cd-trong' }, 'Không tìm thấy bài.')); return; }
       document.title = `${b.tieu_de} · Thầy Nhơn – Yoga & YHCT`;
+      // Bài tu tập, phụng sự tại chùa: tiêu đề dùng phông mang nét nhà chùa (Thầy Nhơn giao 02/01/2027)
+      if (/^(Tu tập|Phụng sự Tam Bảo)$/.test(b.loai)) oBai.classList.add('phat');
       const sap = sapToi(b, d.hom_nay);
       const meta = [b.ngay ? `${thu(b.ngay)}, ${ngayVN(b.ngay)}` : '', b.gio, b.dia_diem].filter(Boolean).join(' · ');
       // Kiểu "Nhật ký nguyện" (Thầy 19/12/2026): nền giấy sáng, tiêu đề chữ có chân xanh đậm, dòng phụ đỏ son,

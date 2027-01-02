@@ -703,6 +703,8 @@ def lop_body(ten):
     if ten == 'index.html':
         lop.append('trang-nha')
     lop.append('ivory' if ten not in IVORY_BO and (ten in IVORY_TRANG or khu_cua(ten) in IVORY_KHU) else 'night')
+    if ten == GM_TEN:  # trang Pháp danh: chữ tiêu đề mang nét nhà chùa
+        lop.append('trang-phat')
     return ' '.join(lop)
 
 
@@ -10445,7 +10447,7 @@ def nt_trang(i):
 </div></section>"""
     ke = NT_NHANH[(i + 1) % n]
     return f"""
-<div class="ntc">
+<div class="ntc ntc--viet">
 <section class="ntc-tr khung"><span class="ntc-tr__anh ntc-tr__anh--{x['k']}">{_nt_anh(x, 'eager')}</span><div>
   <p class="ntc-tr__loai">{'Nền tảng cốt lõi' if not i else f'Nhánh {i} trong {n - 1}'}</p>
   <h1>{_nt_ten(x)}</h1>
@@ -10556,7 +10558,7 @@ def tl_trang(i):
     x, ke = NYT_PHAN[i], NYT_PHAN[(i + 1) % len(NYT_PHAN)]
     viec, buoc, dan = x['thu']
     return f"""
-<div class="ntc">
+<div class="ntc ntc--nyd">
 <section class="ntc-tr khung"><span class="ntc-tr__anh tl-tr__anh"><img src="assets/img/triet-ly/{x['k']}.webp" width="400" height="400" alt="" decoding="async"></span><div>
   <p class="ntc-tr__loai">{x['loai']}</p>
   <h1>{x['t']}</h1>
