@@ -1,0 +1,18 @@
+/* Khóa học có duyệt từng bài (02/01/2027). Nằm trên on-tap.css, mọi lớp bắt đầu bằng .kh- */
+.kh-tab{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:4px}.kh-tab::-webkit-scrollbar{display:none}
+.kh-tab button{flex:1 0 auto;min-height:46px;padding:8px 14px;border:1px solid var(--vien);border-radius:12px;background:#fff;color:#26332C;font:500 15.5px/1.2 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
+.kh-tab [aria-current=page]{background:#1F4730;border-color:#1F4730;color:#fff}
+.kh-phan{display:grid;gap:4px}.kh-phan__d{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.kh-phan__d h2{flex:1;min-width:0;text-wrap:wrap}.kh-phan__d small{flex:none;white-space:nowrap}
+.kh-ds li+li{border-top:1px solid #E7E0D4}.ot .kh-ds a{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 0;color:#26332C;text-decoration:none;font-size:16.5px;line-height:1.4}.ot .kh-ds a:hover{text-decoration:underline}
+.kh-o{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #6D7A72;font-size:14px;color:var(--mo)}.kh-o--xong{background:var(--dung);border-color:var(--dung);color:#fff}.kh-o svg{width:17px;height:17px}.kh-ds span:nth-child(2){flex:1;display:grid}
+.kh-bai{max-width:800px;gap:18px}.ot .kh-doc{font-size:17.5px;line-height:1.65;white-space:pre-line}.kh-khuc{display:grid;gap:6px}.ot .kh-khuc h2{font-size:18px}.kh-mt{background:#F1F5F0;border-radius:12px;padding:14px}.ot .kh-nguon{font-size:14.5px;line-height:1.5;color:var(--mo)}
+.kh-diem li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 0!important;font-size:16px;line-height:1.45;align-items:center}.kh-diem li+li{border-top:1px solid #E7E0D4}.kh-ty{display:inline-block;font-size:14px;color:#7E2A22;font-weight:600}
+.kh-dm{display:grid;gap:4px;padding:12px 0!important}.kh-dm+.kh-dm{border-top:1px solid #E7E0D4}.ot .kh-dm p{font-size:15.5px}
+.kh-muc-do{display:inline-block;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:600;background:#F1F5F0;color:#1F4730;justify-self:start}.kh-muc-do--urgent,.kh-muc-do--high{background:#F8F1E2;color:#6B4512}.kh-muc-do--exclude{background:var(--sai-nen);color:#7E2A22}
+/* Quản trị */
+.kh-nhan{display:grid;gap:4px}.kh-nhan>b{font-size:14.5px;color:var(--mo);font-weight:600}.ot .kh-nhan p{font-size:17px;line-height:1.6;white-space:pre-line}
+.kh-cham fieldset{gap:6px;padding:12px 0;border-top:1px solid #E7E0D4}.ot .kh-cham legend{font-weight:500;font-size:16px;margin:0;float:left}.kh-cham__n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;clear:both}.ot .kh-cham__n label{position:relative;display:grid;place-items:center;text-align:center;min-height:50px;padding:6px;border:1.5px solid var(--vien);border-radius:12px;font-size:14.5px;line-height:1.3;margin:0;cursor:pointer;color:#26332C;letter-spacing:normal}.kh-cham__n input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.kh-cham__n label:has(:checked){background:#1F4730;border-color:#1F4730;color:#fff!important}.kh-cham__n label:has(:checked) b{color:#fff}.kh-cham__n label:has(:focus-visible){outline:3px solid #1F4730;outline-offset:2px}
+.kh-sua label{font-weight:600;font-size:16px}.kh-sua label.nh-thi{font-weight:400}.ot input[type=number]{width:120px;min-height:50px;padding:10px 12px;border:1.5px solid #8B958E;border-radius:12px;background:#fff;color:#26332C;font:400 17px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+body:has([data-qt-khoa]) .noi,body:has([data-khoa-hoc]) .noi{display:none}
+/* Điện thoại: bốn phần của khóa vừa một hàng từ 360px */
+@media(max-width:599px){.kh-tab{gap:5px}.kh-tab button{padding:8px 9px;font-size:15px}}
