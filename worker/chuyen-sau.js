@@ -2,6 +2,7 @@
 // Thành viên cộng đồng vào ngay, không thấy tài liệu. Vai trò chuyên môn chờ Thầy Nhơn duyệt; duyệt rồi chỉ mở được phần nền chung và nhóm của mình.
 // 'gv' (giảng viên) chỉ Admin cấp: xem mọi nhóm, cả bài chưa mở. Quyền kiểm ở đây, mỗi lần mở bài; trình duyệt không tự mở được.
 // KHO MÃ NGUỒN LÀ CÔNG KHAI: không đưa nội dung bài học vào kho. Bài nằm trong bảng app_tai_lieu, soạn ở /quan-tri/#app.
+import { khoaCuaNhom } from './khoa-hoc.js';
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const loi = (m, s = 400) => json({ loi: m }, s);
 const chu = (v, n) => String(v ?? '').replace(/[\u0000-\u0009\u000b-\u001f]/g, '').slice(0, n).trim();
@@ -73,7 +74,8 @@ export async function chuyenSau(kho, u, viec, t) {
   if (!q.nhom.length) return loi(q.het ? 'Quyền xem của bạn đã hết hạn. Xin nhắn Thầy Nhơn để được gia hạn.' : 'Phần này dành cho vai trò chuyên môn đã được Thầy Nhơn duyệt.', 403);
   const tat = await kho.all(BAI_XEP), xong = Object.fromEntries((await kho.all('SELECT bai,diem,tong FROM app_hoc WHERE user_id=?', u.id)).map((r) => [r.bai, r])), cua = ds.filter((n) => q.nhom.includes(n.ma)).map((n) => ({ n, bai: xepBai(n, tat, xong, q.gv) }));
   if (viec === 'hoc') {
-    return json({ gv: q.gv, nhom: cua.map(({ n, bai }) => ({ n: n.ma, ten: n.ten, ...(q.han[n.ma] && !q.gv && { han: q.han[n.ma] }), phan: n.phan.map((p) => ({ ten: p.t, bai: bai.filter((x) => x.b.phan === p.i).map(({ b, khoa }) => ({ id: b.id, loai: b.loai, ten: b.ten, mo: b.mo, ...(khoa && { khoa }) })) })).filter((p) => q.gv || p.bai.length) })),
+    const khoa = Object.fromEntries(await Promise.all(cua.map(async ({ n }) => [n.ma, await khoaCuaNhom(kho, n.ma)])));  // khóa học có trang riêng (worker/khoa-hoc.js)
+    return json({ gv: q.gv, nhom: cua.map(({ n, bai }) => ({ n: n.ma, ten: n.ten, ...(khoa[n.ma].length && { khoa: khoa[n.ma] }), ...(q.han[n.ma] && !q.gv && { han: q.han[n.ma] }), phan: n.phan.map((p) => ({ ten: p.t, bai: bai.filter((x) => x.b.phan === p.i).map(({ b, khoa }) => ({ id: b.id, loai: b.loai, ten: b.ten, mo: b.mo, ...(khoa && { khoa }) })) })).filter((p) => q.gv || p.bai.length) })),
       xong: Object.fromEntries(Object.values(xong).map((r) => [r.bai, r.tong ? [r.diem, r.tong, dat(r) ? 1 : 0] : 1])) });
   }
   const o = cua.flatMap(({ n, bai }) => bai.map((x) => ({ ...x, n }))).find((x) => x.b.id === String(t.id || '')), b = o && o.b;

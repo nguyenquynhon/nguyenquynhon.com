@@ -7,6 +7,7 @@ import { xuLy, apiThucHanh } from '../../worker/thuc-hanh.js';
 import { SCHEMA_SQL } from '../../worker/thuc-hanh-schema.js';
 import { NGAN_HANG_SQL } from '../../worker/ngan-hang.js';
 import { THE_SQL } from '../../worker/the.js';
+import { KHOA_HOC_SQL } from '../../worker/khoa-hoc.js';
 
 const GOC = 'https://thu.local/api/thuc-hanh/';
 function may(kho) {
@@ -27,7 +28,7 @@ test('migration .sql trùng với lược đồ trong mã', () => {
   const thuMuc = new URL('../../migrations/thuc-hanh/', import.meta.url);
   const boChu = (x) => x.split('\n').filter(d => !d.trim().startsWith('--')).join('\n').trim();
   const f = fs.readdirSync(thuMuc).filter(x => x.endsWith('.sql')).sort().map(x => boChu(fs.readFileSync(new URL(x, thuMuc), 'utf8'))).join('\n');
-  assert.equal(f, boChu(SCHEMA_SQL) + '\n' + boChu(NGAN_HANG_SQL) + '\n' + boChu(THE_SQL));   // bảng ngân hàng đề ở worker/ngan-hang.js, bảng thẻ ở worker/the.js
+  assert.equal(f, boChu(SCHEMA_SQL) + '\n' + boChu(NGAN_HANG_SQL) + '\n' + boChu(THE_SQL) + '\n' + boChu(KHOA_HOC_SQL));   // bảng ngân hàng đề ở worker/ngan-hang.js, bảng thẻ ở worker/the.js
   for (const b of ['users', 'guest_profiles', 'practice_contents', 'practice_categories', 'practice_steps', 'practice_media', 'assessment_questions', 'assessment_results', 'quiz_questions', 'quiz_attempts',
     'practice_challenges', 'challenge_days', 'challenge_participants', 'practice_sessions', 'practice_journals', 'progress_records', 'achievements', 'user_settings', 'sync_logs', 'saved_articles'])
     assert.match(SCHEMA_SQL, new RegExp(`CREATE TABLE IF NOT EXISTS ${b} \\(`), `thiếu bảng ${b}`);

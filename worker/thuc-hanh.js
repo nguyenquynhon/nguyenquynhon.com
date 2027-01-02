@@ -11,6 +11,7 @@
 import { SCHEMA_SQL } from './thuc-hanh-schema.js';
 import { vaiCua } from './chuyen-sau.js';
 import { NGAN_HANG_SQL, onTap, qtNganHang, xuatNganHang, xoaNganHang } from './ngan-hang.js';
+import { KHOA_HOC_SQL, khoaHoc, qtKhoaHoc, xuatKhoaHoc, xoaKhoaHoc } from './khoa-hoc.js';
 import { datLich, qtDatLich, xuatDatLich, xoaDatLich } from './dat-lich.js';
 import { camNhanChung, guiGopY, qtGopY } from './gop-y.js';
 import { giaiLuuTam, gopY, luuTam, qtLuuTam, xuatLuuTam, xoaLuuTam } from './luu-tam.js';
@@ -60,7 +61,7 @@ function maKhoiPhuc() { const bc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const b =
 function chuanTen(s) { return String(s || '').trim().toLowerCase().replace(/\s+/g, ''); }
 function tenHopLe(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) || /^\+?\d{9,15}$/.test(s); }
 
-export async function taoBang(kho) { await kho.exec(SCHEMA_SQL); await kho.exec(NGAN_HANG_SQL); await kho.exec(THE_SQL); }
+export async function taoBang(kho) { await kho.exec(SCHEMA_SQL); await kho.exec(NGAN_HANG_SQL); await kho.exec(THE_SQL); await kho.exec(KHOA_HOC_SQL); }
 
 // ---- xử lý yêu cầu ----
 // Cấp thẻ hỏng thì việc chính (đăng ký, duyệt) vẫn xong; lần sau mở trang thẻ sẽ tự cấp tiếp
@@ -114,6 +115,11 @@ export async function xuLy(req, kho, { ip = '', khoaThe } = {}) {
     // Thẻ do Học viện cấp (02/01/2027): quyền từng việc kiểm trong qtThe; trang xác thực thì ai cũng xem được bằng mã trong QR
     if (duong === 'qt/the' || duong.startsWith('qt/the/')) return await qtThe(kho, duong.slice(7), req.method, than, { khoaThe, quyen: (req.headers.get('x-quyen') || '').split(','), ai: decodeURIComponent(req.headers.get('x-ten') || 'Admin').slice(0, 60) });
     if (duong.startsWith('the/xac-thuc/') && req.method === 'GET') return await xacThuc(kho, duong.slice(13), { khoaThe, ip });
+    // Khóa học có duyệt từng bài (02/01/2027): nhập tệp, duyệt bài, danh mục nội bộ, chấm thực hành. Chỉ Admin.
+    if (duong === 'qt/khoa-hoc' || duong.startsWith('qt/khoa-hoc/')) {
+      if (!(req.headers.get('x-quyen') || '').split(',').includes('*')) return loi('Chỉ tài khoản Admin mở được phần khóa học.', 403);
+      return await qtKhoaHoc(kho, duong.slice(12), req.method, than, decodeURIComponent(req.headers.get('x-ten') || 'Admin').slice(0, 60));
+    }
     if (duong === 'app-nhom' && req.method === 'POST') return json({ nhom: await nhomApp(kho) });  // tên các nhóm học, cho màn đăng ký của app
     if (duong === 'dang-ky' && req.method === 'POST') return await dangKy(kho, than, ip);
     if (duong === 'dang-nhap' && req.method === 'POST') return await dangNhap(kho, than, ip);
@@ -143,6 +149,7 @@ export async function xuLy(req, kho, { ip = '', khoaThe } = {}) {
     if (duong.startsWith('app/')) { const r = await appTuThan(kho, nguoi, duong.slice(4), req.method, than); if (duong === 'app/dong-bo' && than.vai_tro && r.ok) await the(() => tuCap(kho, khoaThe, nguoi.id)); r.headers.set('set-cookie', await giaHan(kho, req, nguoi)); return r; }
     if (duong.startsWith('on-tap/')) { const r = await onTap(kho, nguoi, duong.slice(7), req.method, than, await vaiCua(kho, nguoi.id)); if (duong === 'on-tap/mo') r.headers.set('set-cookie', await giaHan(kho, req, nguoi)); return r; }
     if (duong.startsWith('the/')) { const r = await theCuaToi(kho, nguoi, duong.slice(4), req.method, than, { khoaThe }); r.headers.set('set-cookie', await giaHan(kho, req, nguoi)); return r; }
+    if (duong.startsWith('khoa-hoc/')) { const r = await khoaHoc(kho, nguoi, duong.slice(9), req.method, than, await vaiCua(kho, nguoi.id)); if (duong === 'khoa-hoc/mo') r.headers.set('set-cookie', await giaHan(kho, req, nguoi)); return r; }
     if (duong === 'khach' && req.method === 'POST') return await ghiKhach(kho, nguoi, than);
     if (duong === 'xuat' && req.method === 'GET') return await xuat(kho, nguoi);
     if (duong === 'cai-dat' && req.method === 'GET') { const r = (await kho.all('SELECT data FROM user_settings WHERE user_id=?', nguoi.id))[0]; return json({ cai_dat: r ? JSON.parse(r.data) : {} }); }
@@ -323,7 +330,7 @@ async function xuat(kho, u) {
   for (const [kind, bang] of Object.entries(BANG)) for (const r of await kho.all(`SELECT * FROM ${bang} WHERE user_id=? AND deleted_at IS NULL ORDER BY created_at`, u.id)) ban_ghi.push(raNgoai(kind, r));
   const cd = (await kho.all('SELECT data FROM user_settings WHERE user_id=?', u.id))[0];
   const bai_da_luu = await kho.all('SELECT url, title, saved_at FROM saved_articles WHERE user_id=? ORDER BY saved_at DESC', u.id);
-  return json({ dinh_dang: 'duc-nghiem-tri-thuc-hanh', schema_version: 1, xuat_luc: bayGio(), nguoi: congKhai(u), cai_dat: cd ? JSON.parse(cd.data) : {}, ban_ghi, bai_da_luu, ...await xuatDatLich(kho, u.id), ...await xuatLuuTam(kho, u.id), ...await xuatApp(kho, u.id), ...await xuatNganHang(kho, u.id), ...await xuatThe(kho, u.id) });
+  return json({ dinh_dang: 'duc-nghiem-tri-thuc-hanh', schema_version: 1, xuat_luc: bayGio(), nguoi: congKhai(u), cai_dat: cd ? JSON.parse(cd.data) : {}, ban_ghi, bai_da_luu, ...await xuatDatLich(kho, u.id), ...await xuatLuuTam(kho, u.id), ...await xuatApp(kho, u.id), ...await xuatNganHang(kho, u.id), ...await xuatThe(kho, u.id), ...await xuatKhoaHoc(kho, u.id) });
 }
 async function xoaDuLieu(kho, uid) {
   let n = 0;
@@ -333,6 +340,7 @@ async function xoaDuLieu(kho, uid) {
   await xoaLuuTam(kho, uid);
   await xoaApp(kho, uid);
   await xoaNganHang(kho, uid);
+  await xoaKhoaHoc(kho, uid);
   return n;
 }
 

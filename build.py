@@ -4746,6 +4746,7 @@ quan_tri = f'''
 <script src="assets/quan-tri.js" defer></script>
 <script src="assets/quan-tri-pl.js" defer></script>
 <p class="giua nho"><a href="quan-tri-ngan-hang.html">Ngân hàng đề, duyệt câu hỏi ôn tập →</a></p>
+<p class="giua nho"><a href="quan-tri-khoa-hoc.html">Khóa học, duyệt bài và chấm thực hành →</a></p>
 <script src="assets/quan-tri-asana.js" defer></script>
 <script src="assets/quan-tri-dl.js" defer></script>
 <script src="assets/quan-tri-app.js" defer></script>
@@ -9754,6 +9755,10 @@ QRT_MUC = [
         'Nếu bạn đánh dấu đồng ý và bấm lưu, web lưu họ tên, pháp danh, ngày sinh, giới tính và số điện thoại vào tài khoản của bạn, để lần sau mở lại được bảng. Web không lưu kết quả tra cứu.',
         'Trang quản trị chỉ hiện những người đã chọn thêm ô "muốn được liên hệ tư vấn", và chỉ tài khoản Admin của Thầy Nhơn xem được. Bạn xóa được ngay bằng nút "Xóa thông tin đã lưu" trên trang. Xóa nhật ký hoặc xóa tài khoản trong app Không gian Sức khỏe Tỉnh thức Việt cũng xóa luôn bảng này.',
         'Phần giải mã trong app dùng cùng cách tính: kết quả và những điều bạn đánh dấu nằm trên máy của bạn, ảnh bản đồ tạo ngay trên máy, không gửi lên web.']),
+    ('Khi bạn học khóa chuyên sâu', [
+        'Phần này dành cho học viên đã được Thầy Nhơn duyệt. Web lưu vào tài khoản của bạn: bài nào bạn đã đánh dấu là học xong, ngày thực hành tại lớp, điểm bảng kiểm và lời nhận xét do người giám sát ghi.',
+        'Chỉ bạn và tài khoản Admin của Thầy Nhơn xem được. Học viên khác không thấy. Xin đừng ghi tên hay bệnh sử của người bạn thực hành cùng vào đây.',
+        'Dùng "Xóa dữ liệu trên máy chủ" hoặc "Xóa tài khoản" trong <a href="pe/so-tay.html">Sổ tay thực hành</a> thì những thông tin này cũng được xóa.']),
     ('Khi bạn ôn tập và làm bài tự đánh giá', [
         'Phần ôn tập dành cho học viên lớp Kỹ thuật viên đã đăng nhập. Web lưu vào tài khoản của bạn: lượt làm (ngày giờ, số câu, thứ tự câu), lựa chọn bạn đã xác nhận ở từng câu và điểm. Mục đích là để bạn làm tiếp bài dở, xem lại kết quả và luyện lại câu chưa đúng.',
         'Kết quả không xếp hạng, không công khai, học viên khác không thấy. Trang quản trị không có chức năng xem kết quả của từng người. Phần này không hỏi gì về sức khỏe của bạn.',
@@ -10064,7 +10069,19 @@ for _k, _v in CD_TRANG:
 CHA_RIENG['cham-soc/'] = CHA_RIENG['dat-lich/'] = 'cham-soc-duong-sinh/'
 # Ngân hàng đề của Học viện (Thầy giao 02/01/2027): trang ôn tập cho học viên và trang duyệt câu cho Admin. Câu hỏi nằm trên máy chủ, không nằm trong kho.
 # Thêm ngân hàng khác: thêm một dòng vào OT_BO, rồi nhập tệp ở /quan-tri/ngan-hang/.
-OT_BO = [('on-xoa-bop.html', 'xoa-bop-bam-huyet', 'Ôn tập Xoa bóp Bấm huyệt', 'SKTT-XBBH-100', XB_TEN)]
+# Khóa học có duyệt từng bài (Thầy giao 02/01/2027): (khóa trang, địa chỉ, tên, mã khóa). Nội dung ở máy chủ, nhập tại /quan-tri/khoa-hoc/. Địa chỉ khai cả ở DUONG_KHOA trong worker/khoa-hoc.js.
+KH_BO = [('kh-ktv-yhct.html', 'ktv-cham-soc-suc-khoe-yhct', 'Kỹ thuật viên chăm sóc sức khỏe theo y học cổ truyền', 'SKTT-KTV-YHCT')]
+OT_BO = [('on-xoa-bop.html', 'xoa-bop-bam-huyet', 'Ôn tập Xoa bóp Bấm huyệt', 'SKTT-XBBH-100', XB_TEN),
+         ('on-phuong-duoc.html', 'nguon-va-an-toan-phuong-duoc', 'Ôn tập Nguồn và an toàn phương dược', 'SKTT-KTV-YHCT-PD', 'kh-ktv-yhct.html')]
+KHQT_TEN = 'quan-tri-khoa-hoc.html'
+DUONG[KHQT_TEN], TEN_DUONG['quan-tri/khoa-hoc/'] = 'quan-tri/khoa-hoc/', 'Khóa học'
+CHA_RIENG['quan-tri/khoa-hoc/'] = 'quan-tri/'
+for _k, _d, _v, _bo in KH_BO:
+    DUONG[_k], TEN_DUONG[f'hoc-vien/khoa-hoc/{_d}/'] = f'hoc-vien/khoa-hoc/{_d}/', 'Khóa học'
+    CHA_RIENG[f'hoc-vien/khoa-hoc/{_d}/'] = 'cong-viec/'
+    CN_GIU.add(_k)
+NOINDEX_THEM |= {KHQT_TEN, *(x[0] for x in KH_BO)}
+KHONG_CHI_MUC |= {KHQT_TEN, *(x[0] for x in KH_BO)}
 NH_TEN = 'quan-tri-ngan-hang.html'
 DUONG[NH_TEN], TEN_DUONG['quan-tri/ngan-hang/'] = 'quan-tri/ngan-hang/', 'Ngân hàng đề'
 CHA_RIENG['quan-tri/ngan-hang/'] = 'quan-tri/'
@@ -11805,6 +11822,13 @@ for _k, _d, _v, _bo, _khoa in OT_BO:
     CN_TIEU_DE[_k] = _t(_v)
     CN_MO_TA[_k] = f'{_v} cho học viên lớp Kỹ thuật viên của Thầy Nhơn: làm từng câu, xem ngay lời giải thích, biết phần nào cần học thêm.'
     PAGES.append((_k, _v, '', on_tap_trang(_bo, _khoa, _v), ''))
+_KH_CSS = _OT_CSS + '<link rel="stylesheet" href="assets/khoa-hoc.css?v=1">'
+for _k, _d, _v, _bo in KH_BO:
+    CN_TIEU_DE[_k] = _t('Khóa kỹ thuật viên y học cổ truyền')
+    CN_MO_TA[_k] = f'{_v}: lộ trình, bài học, ôn tập và thực hành có giám sát, dành cho học viên của Thầy Nhơn.'
+    _de = json.dumps({x[3]: '/' + DUONG[x[0]] for x in OT_BO}).replace('"', '&quot;')
+    PAGES.append((_k, _v, '', _KH_CSS + f'<section class="ot"><div class="ot__khung" data-khoa-hoc="{_bo}" data-ten="{_v}" data-de="{_de}" aria-busy="true"><h1 class="ot-h1">{_v}</h1><p>Đang mở…</p><noscript><p>Trang này cần bật JavaScript.</p></noscript></div></section><script src="assets/khoa-hoc.js?v=1" defer></script>', ''))
+PAGES.append((KHQT_TEN, 'Khóa học · Quản trị · Đức Nghiêm Trí', 'Duyệt bài học, danh mục nội bộ và chấm thực hành.', _KH_CSS + '<section class="ot"><div class="ot__khung" data-qt-khoa aria-busy="true"><p>Đang mở…</p></div></section><script src="assets/quan-tri-khoa-hoc.js?v=1" defer></script>', ''))
 PAGES.append((NH_TEN, 'Ngân hàng đề · Quản trị · Đức Nghiêm Trí', 'Nhập và duyệt câu hỏi ôn tập.', _OT_CSS + '<section class="ot"><div class="ot__khung" data-ngan-hang aria-busy="true"><p>Đang mở…</p></div></section><script src="assets/quan-tri-ngan-hang.js?v=1" defer></script>', ''))
 PAGES.append(('404.html', 'Không tìm thấy trang · Đức Nghiêm Trí', 'Trang bạn tìm không còn ở địa chỉ này.', lac_duong, ''))
 
