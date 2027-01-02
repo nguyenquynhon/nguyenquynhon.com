@@ -2,7 +2,7 @@
 // Trang chỉ vẽ: máy chủ chọn câu, trộn đáp án, chấm điểm. Đáp án và giải thích chỉ về máy sau khi học viên xác nhận câu ấy.
 (function () {
   const o = document.querySelector('[data-on-tap]'); if (!o) return;
-  const BO = o.dataset.onTap, VE = o.dataset.ve || '/', TEN_TRANG = o.dataset.ten, API = '/api/thuc-hanh/', CHU = 'ABCDEF', KHOA_TRANG = 'ot-moi-man';
+  const BO = o.dataset.onTap, VE = o.dataset.ve || '/', TEN_TRANG = o.dataset.ten, VAI = o.dataset.vai || 'Kỹ thuật viên theo y học cổ truyền', LOP = o.dataset.lop || 'lớp Kỹ thuật viên', API = '/api/thuc-hanh/', CHU = 'ABCDEF', KHOA_TRANG = 'ot-moi-man';
   const TEN = { on: 'Ôn tập', 'danh-gia': 'Tự đánh giá', thi: 'Bài thi' };
   const NUT = { dung: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', sai: '<path d="M7 7l10 10M17 7 7 17"/>', lui: '<path d="m14 6-6 6 6 6"/>', toi: '<path d="m10 6 6 6-6 6"/>' };
   function h(the, t, ...con) {
@@ -43,11 +43,11 @@
     const tb = h('p', { class: 'ot-bao', role: 'alert' }), f = h('form', { class: 'ot-dn' },
       h('label', { for: 'ot-sdt' }, 'Số điện thoại'), h('input', { id: 'ot-sdt', name: 'sdt', type: 'tel', autocomplete: 'username', required: true }), h('label', { for: 'ot-mk' }, 'Mật khẩu'), h('input', { id: 'ot-mk', name: 'mk', type: 'password', autocomplete: 'current-password', required: true }), tb, h('button', { class: 'ot-nut ot-nut--chinh' }, 'Đăng nhập'));
     f.addEventListener('submit', (e) => { e.preventDefault(); tb.textContent = ''; const b = f.querySelector('button'), t = f.sdt.value.trim(); ban(b, () => goi('dang-nhap', { ten_dang_nhap: /@/.test(t) ? t : t.replace(/[^\d+]/g, ''), mat_khau: f.mk.value })).then(vao).catch((x) => { tb.textContent = x.message; }); });
-    cua(TEN_TRANG, loiNhan || 'Phần này dành cho học viên lớp Kỹ thuật viên của Thầy Nhơn. Bạn đăng nhập bằng tài khoản đã dùng trên web hoặc trong app.', f, h('p', { class: 'ot-nho' }, 'Chưa có tài khoản? ', h('a', { href: '/app/' }, 'Mở app'), ', đăng ký và chọn vai trò Kỹ thuật viên theo y học cổ truyền. Thầy Nhơn duyệt xong, bạn quay lại đây.'));
+    cua(TEN_TRANG, loiNhan || `Phần này dành cho học viên ${LOP} của Thầy Nhơn. Bạn đăng nhập bằng tài khoản đã dùng trên web hoặc trong app.`, f, h('p', { class: 'ot-nho' }, 'Chưa có tài khoản? ', h('a', { href: '/app/' }, 'Mở app'), `, đăng ký và chọn vai trò ${VAI}. Thầy Nhơn duyệt xong, bạn quay lại đây.`));
   }
   function suCo(e, lai) {
     if (e.ma === 401) return dangNhap();
-    if (e.ma === 403) return cua(TEN_TRANG, e.message, h('p', {}, h('a', { class: 'ot-nut', href: 'https://zalo.me/0915472315', target: '_blank', rel: 'noopener' }, 'Nhắn Zalo Thầy Nhơn')), h('p', { class: 'ot-nho' }, 'Chưa xin vào nhóm học? ', h('a', { href: '/app/' }, 'Mở app'), ' và chọn vai trò Kỹ thuật viên theo y học cổ truyền.'));
+    if (e.ma === 403) return cua(TEN_TRANG, e.message, h('p', {}, h('a', { class: 'ot-nut', href: 'https://zalo.me/0915472315', target: '_blank', rel: 'noopener' }, 'Nhắn Zalo Thầy Nhơn')), h('p', { class: 'ot-nho' }, 'Chưa xin vào nhóm học? ', h('a', { href: '/app/' }, 'Mở app'), ` và chọn vai trò ${VAI}.`));
     return cua('Chưa mở được', e.message, nut('Thử lại', lai || vao, 'ot-nut--chinh'));
   }
   async function vao() {
