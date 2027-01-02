@@ -101,7 +101,7 @@ def xuat(b):
     # Bài đọc về năm trụ cột (trang có sẵn trên web); bài Nhật ký mới thì app tự lấy từ /api/cong-dong/bai
     doc = [dict(ten=t, tom=m, anh=a, url=u) for t, m, a, u in DOC(D_, b)]
     du_lieu = dict(
-        loi=LT['loi'], trich=LT['trich'], bia={t: [x[0] for x in bia if x[1] == t] for t in LT['loi']}, doc=doc,
+        loi=LT['loi'], hop=LT['hop'], trich=LT['trich'], bia={t: [x[0] for x in bia if x[1] == t] for t in LT['loi']}, doc=doc,
         bai=bai(b), web=b['WEB'], tin=[dict(nhan=n, ten=t, anh=f'/assets/img/tin-noi/{a}-nho.webp', url=u if u.startswith('/') else D_(u), het=h) for n, t, _, a, _, _, u, h in b['TIN_NOI']],
         tru=[dict(id=x[0], ten=x[1], ngan=x[2], ba=list(x[4:7]), to=f"/assets/img/suc-khoe-tu-than/{dict(zip(('hoi-tho', 'van-dong', 'an-uong', 'duong-sinh', 'tam-hon'), ('tho', 'van-dong', 'an-uong', 'sang-toi', 'tam-hon')))[x[0]]}.webp", anh=f'/assets/img/hinh/{x[3]}.svg', thu=re.sub(r'<[^>]+>', '', x[7]), url='/' + b['DUONG'][b['TT_CO_TRANG'][x[0]][0]], nho=[f'/assets/img/app/tru/{x[0]}-{i}-nho.webp' for i in (1, 2, 3)]) for x in TT],
         ad=dict(cau=[dict(anh=f'/assets/img/hinh3d/{h[2:]}.webp' if h.startswith('3:') else f'/assets/img/hinh/{h}.svg', hoi=q, am=_tran(a), duong=_tran(d), lanh=l) for h, _, q, a, d, l in b['AD_CAU']],

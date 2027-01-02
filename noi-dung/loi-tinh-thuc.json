@@ -1,5 +1,21 @@
 {
- "ghi_chu": "Lời trên thẻ bìa mỗi ngày của app. 35 câu mẫu do Claude soạn 01/01/2027, CHỜ THẦY NHƠN DUYỆT giọng văn, không ghi là lời Thầy. Thầy ưng thì viết đủ 73 câu mỗi trụ cột = 365 ngày; app tự xoay đủ vòng. Trích dẫn phải có nguồn đã đọc: Pháp Cú theo quangduc.com/a27809; Lãn Ông theo baohatinh.vn post150331; Tuệ Tĩnh theo hoidongytrunguong.vn.",
+ "ghi_chu": "Thông điệp mỗi ngày của app. 35 câu do Claude soạn 01/01/2027, THẦY NHƠN DUYỆT 02/01/2027 (16:28), được dùng; không ghi là lời Thầy. Thầy gửi thêm câu thì thêm một dòng vào trụ cột hợp ý rồi chạy build.py, app tự đưa vào vòng. Câu có chữ 'tối nay', 'đêm' chỉ hiện buổi tối; 'mỗi sáng' chỉ hiện buổi sáng. hop: khách ghi cảm nhận nào thì chọn câu trong các trụ cột ấy. Trích dẫn phải có nguồn đã đọc: Pháp Cú theo quangduc.com/a27809; Lãn Ông theo baohatinh.vn post150331; Tuệ Tĩnh theo hoidongytrunguong.vn.",
+ "hop": {
+  "khoe": [
+   "van-dong",
+   "an-uong",
+   "tam-hon"
+  ],
+  "vua": [
+   "hoi-tho",
+   "an-uong",
+   "tam-hon"
+  ],
+  "met": [
+   "hoi-tho",
+   "duong-sinh"
+  ]
+ },
  "loi": {
   "hoi-tho": [
    "Một hơi thở được nhận biết là một lần trở về nhà.",

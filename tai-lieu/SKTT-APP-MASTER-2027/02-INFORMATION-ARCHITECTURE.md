@@ -7,18 +7,18 @@ Lần đầu gõ nguyenquynhon.com thì gặp **cổng chào**. Khai tên gọi 
 ```mermaid
 flowchart TD
   U[Gõ nguyenquynhon.com] --> Q{Máy đã nhớ khách?}
-  Q -->|Chưa| C[Cổng chào: Thầy Nhơn đón, hỏi tên] -->|Mời bạn vào| H[Hôm nay, năm khu]
+  Q -->|Chưa| C[Cổng chào: hỏi tên] -->|Bắt đầu hành trình hoặc Khám phá tự do| H[Hôm nay, năm khu]
   Q -->|Rồi| H
   G[Link bài viết, sự kiện, sản phẩm, Google] --> T[Vào thẳng trang đó]
   H -->|Chạm ấn triện| V[Trang giới thiệu Thầy Nhơn, là trang chủ hiện nay]
   H -->|Khám phá| T
 ```
 
-- **Cổng chào chỉ để giao tiếp:** ảnh thật của Thầy Nhơn, ấn triện đỏ, lời chào, xưng hô và tên, ngày sinh (không bắt buộc), nút "Mời bạn vào", đăng ký thành viên tùy chọn. Không thêm thông tin khác.
+- **Cổng chào (V2.0, 16:27):** ấn triện nhỏ, tên Không gian lớn nhất, chân dung Thầy Nhơn thu nhỏ, hỏi xưng hô và tên. Không hỏi ngày sinh, địa chỉ, điện thoại, email. Ba lối: "Bắt đầu hành trình", "Khám phá tự do, không cần đăng ký", "Kết nối thành viên".
 - **Nhớ khách** trên chính máy đó. Xóa dữ liệu trình duyệt hoặc mở ẩn danh thì thấy lại cổng chào.
 - **Trang chủ hiện nay** giữ trọn nội dung và hình thức, chuyển thành trang giới thiệu có địa chỉ riêng.
 - **Google.** `/` có chữ sẵn: giới thiệu, dịch vụ, liên hệ, dữ liệu địa phương. Thứ hạng vẫn có thể thay đổi, nên đo trước và sau.
-- **Sự kiện sắp tới** nằm ngay dưới Thông điệp hôm nay, không dùng khung tin nổi chồng lên cổng.
+- **Màn Hôm nay hai vùng:** vùng tĩnh (cảnh theo giờ, lời chào, thông điệp theo buổi, một bài để bắt đầu) không có sự kiện hay quảng bá; vùng động ở dưới: cảm nhận và nhật ký, năm trụ cột, Hiểu mình hơn, sự kiện và bài mới.
 - Bài viết chỉ có **một bản** ở địa chỉ web; Khám phá dẫn tới bản ấy.
 
 Web đang chạy giữ nguyên cho tới khi Thầy duyệt bản xem thử.
