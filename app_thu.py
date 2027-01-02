@@ -148,14 +148,14 @@ def bai(b):
         return dict(id=ma, nhom=nhom, ten=n['ten'], phut=phut, cho=dung_cho[:1].upper() + dung_cho[1:], anh=H(anh), buoc=bu, nhac=n['nhac'],
                     truoc=list(them), dung=[t for _, t in n['dung']], khan=n['khan'])
     ds.append(ngan('NS-001', 'sang', 'vung-tay', {4: (60, 'Đếm 1 phút')}))
-    ds.append(dict(id='quan-sat-tho', nhom='ngay', ten='Quan sát hơi thở', phut='1–5 phút', anh='/assets/img/suc-khoe-tu-than/tho.webp', tho=1,
+    ds.append(dict(id='quan-sat-tho', nhom='ngay', ten='Quan sát hơi thở', phut='1–5 phút', anh='/assets/img/suc-khoe-tu-than/tho-nho.webp', tho=1,
                    truoc=['Ngồi hoặc nằm cho thoải mái.', 'Để ý hơi thở ở bụng hoặc ở cánh mũi. Chỗ nào rõ hơn thì theo chỗ đó.', 'Chỉ nhìn hơi thở, không sửa, không kéo dài.'],
                    nhac='Nếu càng để ý hơi thở càng thấy lo, hãy mở mắt, nhìn quanh phòng và làm việc khác.'))
     ds.append(ngan('TH-002', 'ngay', 'gian-co', {2: (20, 'Đếm 20 giây'), 4: (20, 'Đếm 20 giây')}))
     ds.append(ngan('TT-003', 'ngay', 'tho-phao'))
     ds.append(ngan('KH-002', 'ngay', 'tho-bung', them=['Bài này dành cho người đã quen quan sát hơi thở.']))
     say = lambda h, t, m: dict(anh=H(h), ten=t, lieu=m, y=['Máy sấy để mức ấm nhẹ, thử trên tay trước.', 'Cách da một gang tay, đưa qua đưa lại tới khi ấm dễ chịu.'])
-    ds.append(dict(id='buoi-toi', nhom='toi', ten='Dưỡng sinh buổi tối', phut='20–25 phút', anh='/assets/img/suc-khoe-tu-than/sang-toi.webp', buoc=[
+    ds.append(dict(id='buoi-toi', nhom='toi', ten='Dưỡng sinh buổi tối', phut='20–25 phút', anh='/assets/img/suc-khoe-tu-than/sang-toi-nho.webp', buoc=[
         {**say('say-chan', 'Sấy ấm bàn chân', 'Kỹ hơn một chút · cả kẽ ngón chân'), 'luu': 'Tiểu đường, chân tê: đừng sấy chân, nên đi tất.'},
         say('say-lung', 'Sấy ấm lưng', 'Kỹ hơn một chút · dọc cột sống'), say('say-gay', 'Sấy ấm cổ gáy', 'Tới khi ấm dễ chịu'), say('say-bung', 'Sấy ấm bụng', 'Tới khi ấm dễ chịu'),
         dict(anh=H('keo-goi'), ten='Kéo gối về ngực', lieu='Mỗi chân 2–4 lần', y=['Nằm ngửa trên giường, co một gối.', 'Hai tay ôm gối, kéo nhẹ về ngực. Thở đều.', 'Giữ 15 đến 30 giây, rồi đổi chân.'], luu='Mới mổ, đang đau nhiều hoặc mang thai: hỏi bác sĩ trước.', giay=20, dem='Đếm 20 giây'),
@@ -166,7 +166,7 @@ def bai(b):
     # Ăn uống, tóm từ trang Một bữa ăn lành (Thầy Nhơn giảng 31/12/2026)
     ds.append(dict(id='bua-an', nhom='ngay', ten='Một bữa ăn tỉnh thức', phut='Trong một bữa ăn', anh=H('com'), nhac='Dị ứng món nào thì tránh hẳn. Ăn theo lời bác sĩ dặn thì giữ đúng lời dặn ấy.', buoc=[
         dict(anh=H('thien'), ten='Lắng lại trước bữa', lieu='Một hơi thở', y=['Trước khi cầm đũa, nhận ra một hơi thở.', 'Đang giận, đang buồn nhiều thì ngồi yên vài phút rồi hãy ăn.']),
-        dict(anh='/assets/img/suc-khoe-tu-than/an-uong.webp', ten='Ăn chậm, nhai kỹ', lieu='Cất điện thoại, tắt tivi', y=['Nhai kỹ, cảm nhận vị của món ăn.', 'Chuyện căng thẳng để sau bữa.', 'Không vừa ăn vừa uống nước lạnh.']),
+        dict(anh='/assets/img/suc-khoe-tu-than/an-uong-nho.webp', ten='Ăn chậm, nhai kỹ', lieu='Cất điện thoại, tắt tivi', y=['Nhai kỹ, cảm nhận vị của món ăn.', 'Chuyện căng thẳng để sau bữa.', 'Không vừa ăn vừa uống nước lạnh.']),
         dict(anh=H('com'), ten='Dừng khi vừa đủ', lieu='Đừng để quá no', y=['Thấy vừa bụng thì dừng đũa.', 'Buổi tối ăn nhẹ, không ăn sát giờ ngủ.']),
         dict(anh=H('di-bo'), ten='Sau bữa ăn', lieu='Ngồi yên, rồi đi thong thả', y=['Ngồi yên, thở nhẹ cho cả người thư giãn.', 'Đi thong thả vài vòng quanh nhà.', 'Không nằm ngay, không làm việc ngay.'])],
         truoc=['Chọn một bữa trong ngày, sáng, trưa hay tối đều được.', 'Đọc qua bốn bước, rồi cất điện thoại và ngồi vào bàn.']))
@@ -221,7 +221,7 @@ def xuat(b):
         canh={k: [[f'canh/{f.stem}', '50% 58%', *([1] if k == 'toi' else [])] for f in sorted((b['SITE'] / 'assets/img/app/canh').glob(f'{k}-*.webp'))] for k in ('sang', 'trua', 'chieu', 'toi')},
         cau=LT['cau'], hop=LT['hop'], trich=LT['trich'], bia={t: [x[0] for x in bia if x[1] == t] for t in LT['tru']}, doc=doc,
         bai=bai(b), web=b['WEB'], tin=[dict(nhan=n, ten=t, anh=f'/assets/img/tin-noi/{a}-nho.webp', url=u if u.startswith('/') else D_(u), het=h) for n, t, _, a, _, _, u, h in b['TIN_NOI']],
-        tru=[dict(id=x[0], ten=x[1], ngan=x[2], ba=list(x[4:7]), to=f"/assets/img/suc-khoe-tu-than/{dict(zip(('hoi-tho', 'van-dong', 'an-uong', 'duong-sinh', 'tam-hon'), ('tho', 'van-dong', 'an-uong', 'sang-toi', 'tam-hon')))[x[0]]}.webp", anh=f'/assets/img/hinh/{x[3]}.svg', thu=re.sub(r'<[^>]+>', '', x[7]), url='/' + b['DUONG'][b['TT_CO_TRANG'][x[0]][0]], nho=[f'/assets/img/app/tru/{x[0]}-{i}-nho.webp' for i in (1, 2, 3)]) for x in TT],
+        tru=[dict(id=x[0], ten=x[1], ngan=x[2], ba=list(x[4:7]), to=f"/assets/img/suc-khoe-tu-than/{dict(zip(('hoi-tho', 'van-dong', 'an-uong', 'duong-sinh', 'tam-hon'), ('tho', 'van-dong', 'an-uong', 'sang-toi', 'tam-hon')))[x[0]]}-nho.webp", anh=f'/assets/img/hinh/{x[3]}.svg', thu=re.sub(r'<[^>]+>', '', x[7]), url='/' + b['DUONG'][b['TT_CO_TRANG'][x[0]][0]], nho=[f'/assets/img/app/tru/{x[0]}-{i}-nho.webp' for i in (1, 2, 3)]) for x in TT],
         ad=dict(cau=[dict(anh=f'/assets/img/hinh3d/{h[2:]}.webp' if h.startswith('3:') else f'/assets/img/hinh/{h}.svg', hoi=q, am=_tran(a), duong=_tran(d), lanh=l) for h, _, q, a, d, l in b['AD_CAU']],
                 kq=b['AD_KQ'], vd={k: [v[0], [x[1:] for x in v[1]]] for k, v in b['AD_VD'].items()}, au={k: [v[0], [x[1:] for x in v[1]]] for k, v in b['AD_AU'].items()}),
         tang=[dict({k: x[k] for k in ('ma', 'hanh', 'ten', 'vung', 'man', 'anh', 'noi', 'cau', 'bao', 'bai')}, hoi=LU['hauThien'][x['hanh']]['hoi'], viec=LU['viecHomNay'][x['hanh']],

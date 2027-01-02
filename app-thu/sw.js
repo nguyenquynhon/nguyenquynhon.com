@@ -1,7 +1,7 @@
 // Tự sinh từ app-thu/sw.js. Giữ app chạy được khi mất mạng; chỉ lo các trang trong /app/.
 const KHO = 'app-tinh-thuc-__V__', TEP = __TEP__;
 self.addEventListener('install', (e) => e.waitUntil(caches.open(KHO).then((c) => c.addAll(TEP.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
-self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ds) => Promise.all(ds.filter((k) => k.startsWith('app-tinh-thuc-') && k !== KHO).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ds) => Promise.all(ds.filter((k) => k.startsWith('app-tinh-thuc-') && k !== KHO).map((k) => caches.delete(k)))).then(() => self.clients.claim()).then(() => self.clients.matchAll({ type: 'window' })).then((ds) => ds.forEach((c) => c.postMessage({ moi: '__V__' })))));
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/api/') || u.pathname.startsWith('/app/nhac/')) return;
@@ -12,9 +12,11 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(Promise.race([fetch(e.request), new Promise((_, loi) => setTimeout(loi, 4000))]).then((r) => (r.ok ? r : giu().then((g) => g || r))).catch(() => giu().then((g) => g || fetch(e.request))));
     return;
   }
-  // Hình năm trụ cột bản lớn: xem tới đâu giữ tới đó, không tải cả bộ một lúc
-  if (/^\/assets\/img\/app\/(bia|tru)\/[\w-]*\d\.webp$/.test(u.pathname)) {
-    e.respondWith(caches.open('app-bia').then((c) => c.match(e.request).then((g) => g || fetch(e.request).then((r) => { if (r.ok) c.put(e.request, r.clone()); return r; }))));
+  // Hình lớn (năm trụ cột, cảnh theo buổi): xem tới đâu giữ tới đó. Mất mạng mà chưa có thì dùng bản nhỏ đã giữ sẵn
+  const m = /^\/assets\/img\/app\/(bia|tru|buoi|canh)\/([\w-]*\d)\.webp$/.exec(u.pathname);
+  if (m) {
+    const nho = `/assets/img/app/tru/${m[1] === 'tru' ? m[2] : 'hoi-tho-2'}-nho.webp`;
+    e.respondWith(caches.open('app-bia').then((c) => c.match(u.pathname).then((g) => g || fetch(e.request).then((r) => { if (r.ok) c.put(u.pathname, r.clone()); return r; }).catch(() => caches.match(nho).then((n) => n || Response.error())))));
     return;
   }
   e.respondWith(caches.match(e.request, { cacheName: KHO }).then((g) => g || fetch(e.request)));

@@ -486,3 +486,4 @@ html[data-chu="140"] :is(.nldem li,.nlngay dl>div){grid-template-columns:minmax(
 @media(min-width:700px){.man-nhin-lai .ruot,.man-xuat .ruot,.man-lich .ruot{max-width:680px;margin-inline:auto}}
 .loc--nl{gap:6px}.loc--nl button{flex:1 0 auto;padding:0 9px;font-size:13.5px}
 .chuthich{flex-wrap:wrap}
+.banmoi{position:fixed;left:50%;bottom:calc(92px + var(--duoi));transform:translateX(-50%);z-index:31;display:flex;align-items:center;gap:4px;width:max-content;max-width:min(94vw,520px);padding:6px 8px 6px 18px;border-radius:16px;background:#244537;color:#FFFCF6;box-shadow:0 8px 24px #16231d40}.banmoi p{margin:0 6px 0 0;font-size:14.5px;line-height:1.4}.banmoi button{min-height:44px;padding:0 10px;border:0;background:none;color:#F4E8D4;font:600 14.5px/1.2 BeVN,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}html[data-chuto] .banmoi{flex-wrap:wrap}
