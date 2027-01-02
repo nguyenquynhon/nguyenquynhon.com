@@ -1,4 +1,4 @@
-// App Sức khỏe tự thân · vai trò và tài liệu chuyên sâu (Thầy Nhơn giao 02/01/2027).
+// App Đồng hành sức khỏe · vai trò và tài liệu chuyên sâu (Thầy Nhơn giao 02/01/2027).
 // Thành viên cộng đồng vào ngay, không thấy tài liệu. Vai trò chuyên môn chờ Thầy Nhơn duyệt; duyệt rồi chỉ mở được phần nền chung và nhóm của mình.
 // 'gv' (giảng viên) chỉ Admin cấp: xem mọi nhóm, cả bài chưa mở. Quyền kiểm ở đây, mỗi lần mở bài; trình duyệt không tự mở được.
 // KHO MÃ NGUỒN LÀ CÔNG KHAI: không đưa nội dung bài học vào kho. Bài nằm trong bảng app_tai_lieu, soạn ở /quan-tri/#app.

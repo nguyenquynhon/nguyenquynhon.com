@@ -9697,7 +9697,7 @@ QRT_MUC = [
         ('ul', ['Thông tin tài khoản: tên đăng nhập (email hoặc số điện thoại), tên hiển thị nếu bạn ghi.',
                 'Mật khẩu và mã khôi phục: chỉ lưu bản băm. Không ai, kể cả tôi, đọc được mật khẩu của bạn.',
                 'Dữ liệu bạn đồng bộ: nhật ký, phiên thực hành, thử thách, kết quả tự đánh giá, bài đã lưu, cài đặt.',
-                f'Cookie đăng nhập (tên <code>pe_tk</code>), hạn 60 ngày và tự gia hạn khi bạn mở trang Đặt lịch hoặc app Sức khỏe tự thân, trình duyệt không cho mã trên trang đọc được.',
+                f'Cookie đăng nhập (tên <code>pe_tk</code>), hạn 60 ngày và tự gia hạn khi bạn mở trang Đặt lịch hoặc app Đồng hành sức khỏe, trình duyệt không cho mã trên trang đọc được.',
                 'Số lần đăng nhập sai, kèm tên đăng nhập và địa chỉ IP, để khóa 15 phút khi sai quá 6 lần và chặn tạo tài khoản hàng loạt.']),
         'Trang quản trị của web không có chức năng xem nhật ký hay kết quả tự đánh giá của thành viên. Những dữ liệu này để bạn tự theo dõi chính mình.']),
     ('Khi bạn đăng ký tham gia hoạt động Cộng đồng', [
@@ -9711,7 +9711,7 @@ QRT_MUC = [
         'Trang <a href="su-kien-le-tot-nghiep-2027.html">sự kiện</a> lưu họ tên, số điện thoại, đơn vị, tỉnh thành và địa chỉ (nếu có), bạn là học viên hay khách mời, hoạt động bạn tham gia, bạn có chung tay bữa tiệc hay không, số người, điều cần hỗ trợ, lời góp ý hoặc ghi chú (nếu có) và thời điểm gửi, để tôi và hai trợ lý (Support1, Support2) liên hệ, sắp chỗ. Ảnh bạn chọn cho thư mời chỉ được ghép trên máy của bạn, không gửi lên web; thông tin trong đơn được nhớ trên máy của bạn để mở lại thư mời và sửa khi cần. Khi bạn sửa đơn, chúng tôi giữ thêm bản trước khi sửa để đối chiếu. Bạn nhắn tôi thì đơn được xóa.',
         'Tin nhắn qua Zalo và email đi theo chính sách của Zalo và Google. Tôi chỉ dùng những gì bạn gửi để trả lời, sắp lịch và chăm sóc, không dùng vào việc khác.']),
     ('Khi bạn dùng app trên điện thoại', [
-        'App Sức khỏe tự thân cần đăng ký trước khi dùng, để mỗi người có một nhật ký riêng. Bạn ghi họ tên, số điện thoại, địa chỉ, tỉnh thành, ngày tháng năm sinh, và pháp danh, giới tính, lời tự nhắc nếu muốn. Mục đích là lập tài khoản, tính phần giải mã, và để Thầy Nhơn liên hệ khi bạn hỏi.',
+        'App Đồng hành sức khỏe cần đăng ký trước khi dùng, để mỗi người có một nhật ký riêng. Bạn ghi họ tên, số điện thoại, địa chỉ, tỉnh thành, ngày tháng năm sinh, và pháp danh, giới tính, lời tự nhắc nếu muốn. Mục đích là lập tài khoản, tính phần giải mã, và để Thầy Nhơn liên hệ khi bạn hỏi.',
         'Khi bạn đánh dấu đồng ý, web lưu thêm vào tài khoản: kết quả giải mã (ngày làm, lối đã chọn, các tạng nên chăm, mức của từng tạng, có đánh dấu dấu hiệu cần đi khám hay không); phần ghi mỗi sáng (giấc ngủ, trong người, chỗ chưa ổn); tự đánh giá cuối ngày; các lần tập (bài, giờ, số phút, nơi tập, cảm nhận); và nhật ký bạn viết. Đây là thông tin về sức khỏe, nên được giữ riêng theo từng tài khoản. Từng câu trả lời Đông y không được lưu; những điều bạn đánh dấu ở lối thần số học và ảnh đại diện chỉ nằm trên máy của bạn.',
         'Chỉ tài khoản Admin của Thầy Nhơn xem được danh sách người đăng ký (họ tên, số điện thoại, địa chỉ, ngày sinh, ngày đăng ký). Kết quả giải mã và tự đánh giá 30 ngày gần đây chỉ hiện với Thầy Nhơn khi bạn tự bấm chia sẻ để được tư vấn. Những dòng nhật ký bạn viết chỉ hiện khi bạn chọn thêm ô riêng cho phần ấy. Bạn ngừng chia sẻ lúc nào cũng được, ở mục Chia sẻ với Thầy Nhơn.',
         'Khi đăng ký, bạn chọn vai trò. Nếu xin vai trò chuyên môn (huấn luyện viên Yoga trị liệu, kỹ thuật viên), web lưu thêm khóa bạn đã học, tình trạng duyệt, thời hạn xem, khóa hoặc gói bạn theo học, bài đã học và điểm trắc nghiệm, để Thầy Nhơn duyệt và mở đúng tài liệu. Chỉ tài khoản Admin của Thầy Nhơn xem vai trò và duyệt được.',
@@ -9723,7 +9723,7 @@ QRT_MUC = [
         'Để tải lại trang không bị mất, trình duyệt trên máy bạn tạm giữ những gì bạn đã nhập và đánh dấu. Bấm "Giải mã cho người khác" hoặc đóng hẳn thẻ trang này thì phần tạm giữ được xóa. Ảnh bản đồ được tạo ngay trên máy của bạn, không gửi lên web.',
         'Khi bạn bấm trả lời "Đúng với bạn không?", web chỉ cộng thêm một vào tổng số câu trả lời của phần đó và hành tương ứng, không ghi tên, ngày sinh hay tài khoản.',
         'Nếu bạn đánh dấu đồng ý và bấm lưu, web lưu họ tên, pháp danh, ngày sinh, giới tính và số điện thoại vào tài khoản của bạn, để lần sau mở lại được bảng. Web không lưu kết quả tra cứu.',
-        'Trang quản trị chỉ hiện những người đã chọn thêm ô "muốn được liên hệ tư vấn", và chỉ tài khoản Admin của tôi xem được. Bạn xóa được ngay bằng nút "Xóa thông tin đã lưu" trên trang. Xóa nhật ký hoặc xóa tài khoản trong app Sức khỏe tự thân cũng xóa luôn bảng này.',
+        'Trang quản trị chỉ hiện những người đã chọn thêm ô "muốn được liên hệ tư vấn", và chỉ tài khoản Admin của tôi xem được. Bạn xóa được ngay bằng nút "Xóa thông tin đã lưu" trên trang. Xóa nhật ký hoặc xóa tài khoản trong app Đồng hành sức khỏe cũng xóa luôn bảng này.',
         'Phần giải mã trong app dùng cùng cách tính: kết quả và những điều bạn đánh dấu nằm trên máy của bạn, ảnh bản đồ tạo ngay trên máy, không gửi lên web.']),
     ('Thông tin sức khỏe', [
         'Thông tin về tình trạng sức khỏe là dữ liệu cá nhân nhạy cảm. Vì vậy web không có ô nào bắt buộc bạn khai bệnh lý.',
@@ -9744,7 +9744,7 @@ QRT_MUC = [
                 '<b>Những việc khác</b> (xóa đăng ký hoạt động, hỏi tôi đang giữ gì về bạn, khiếu nại): nhắn Zalo 0915.472.315 hoặc email ducnghiemtri@gmail.com. Tôi sẽ trả lời sớm nhất có thể, trong thời hạn pháp luật quy định.']),
         'Tôi có thể hỏi thêm vài điều để chắc chắn đúng là bạn trước khi xóa hay gửi dữ liệu, nhưng sẽ không bao giờ hỏi mật khẩu của bạn.']),
     ('Cookie', [
-        f'Web chỉ dùng hai cookie cần thiết: <code>pe_tk</code> giữ đăng nhập tài khoản của bạn (Thực hành, Đặt lịch, {LT_TEN_TRANG} và app Sức khỏe tự thân), <code>qt</code> giữ đăng nhập của người quản trị. Không có cookie quảng cáo. Web dùng công cụ đo lượt xem của Cloudflare (Web Analytics) để biết trang nào được xem và mở nhanh hay chậm. Theo Cloudflare, công cụ này không thu thập hay sử dụng dữ liệu cá nhân của người xem.']),
+        f'Web chỉ dùng hai cookie cần thiết: <code>pe_tk</code> giữ đăng nhập tài khoản của bạn (Thực hành, Đặt lịch, {LT_TEN_TRANG} và app Đồng hành sức khỏe), <code>qt</code> giữ đăng nhập của người quản trị. Không có cookie quảng cáo. Web dùng công cụ đo lượt xem của Cloudflare (Web Analytics) để biết trang nào được xem và mở nhanh hay chậm. Theo Cloudflare, công cụ này không thu thập hay sử dụng dữ liệu cá nhân của người xem.']),
     ('Người dưới 16 tuổi', [
         'Nếu bạn dưới 16 tuổi, xin có cha mẹ hoặc người giám hộ cùng đọc trang này và đồng ý trước khi tạo tài khoản hay gửi đăng ký.']),
     ('Bảo vệ dữ liệu và khi có sự cố', [
