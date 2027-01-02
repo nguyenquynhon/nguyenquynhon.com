@@ -146,20 +146,22 @@
   /* ---- Thẻ bìa mỗi ngày: trụ cột xoay theo ngày trong năm, câu và ảnh xoay theo vòng (đủ 73 câu mỗi trụ cột là trọn 365 ngày) ---- */
   // Hình năm trụ cột (Thầy Nhơn gửi 02/01/2027): mỗi trụ cột ba tấm, mỗi ngày một tấm khác
   const soNgay = (t = new Date()) => Math.round((new Date(t.getFullYear(), t.getMonth(), t.getDate(), 12) - new Date(t.getFullYear(), 0, 1, 12)) / 864e5), hinhTru = (id) => `${G}app/tru/${id}-${soNgay() % 3 + 1}.webp`, nhoTru = (t) => t.nho[soNgay() % 3];
-  // Bộ 365 câu Thầy Nhơn gửi 02/01/2027 (noi-dung/nhap_365.py). D.cau: [mã, trụ cột, câu, buổi hợp, nguồn, [mã gần ý]].
-  // Ngẫu nhiên thật trên từng máy, không theo ngày hay thứ tự: mỗi buổi bốc một câu rồi giữ tới hết buổi; 150 câu gặp gần đây và câu gần ý với 12 câu cuối thì chưa gặp lại.
-  // Khách ghi cảm nhận thì bốc lại, thường gặp câu thuộc trụ cột hợp cảm nhận (D.hop).
+  // Bộ 1.000 câu Thầy Nhơn gửi 02/01/2027, đã lọc (noi-dung/nhap_1000.py). D.cau: [mã, trụ cột, câu, buổi hợp, nhãn nguồn, [mã gần ý]]. Khách có ghi cảm nhận thì lần mở sau thường gặp câu hợp cảm nhận (D.hop).
   const may = (n) => { const u = new Uint32Array(1); crypto.getRandomValues(u); return Math.floor(u[0] / 4294967296 * n); };
-  const layCau = () => { const k = ma(), b = buoi4(), day = (kho.ngay[k] || {}).day || '', hop = D.hop[day], x = kho.cau, con = x && x.k === k && x.b === b, cu = con && D.cau.find((c) => c[0] === x.id);
-    if (cu && (x.day === day || !hop || hop.includes(cu[1]))) return { ...x, c: cu };
-    const gap = kho.daGap || [], ganY = new Set(D.cau.filter((c) => gap.slice(-12).includes(c[0])).flatMap((c) => c[5])), B = b[0] === 't' ? (b === 'toi' ? 'd' : 't') : b[0], hopBuoi = D.cau.filter((c) => !c[3] || c[3].includes(B));
-    let ds = hopBuoi.filter((c) => !gap.includes(c[0]) && !ganY.has(c[0])); const loc = (f) => { const r = ds.filter(f); if (r.length) ds = r; };
-    if (!ds.length) ds = hopBuoi.filter((c) => !gap.slice(-60).includes(c[0]));
-    if (hop && may(4)) loc((c) => hop.includes(c[1])); if (may(2)) loc((c) => c[3]);
-    const c = ds[may(ds.length)]; kho.cau = { k, b, id: c[0], day, ch: con ? x.ch : may(60) }; kho.daGap = [...gap, c[0]].slice(-150); luu(); return { ...kho.cau, c }; };
+  // Mỗi LẦN MỞ app là một câu khác, kể cả cùng một buổi (Thầy giao 02/01/2027, 19:09); đi lại giữa các khu thì giữ nguyên. Chưa gặp hết câu hợp buổi thì không lặp; câu cùng nguồn với ba câu vừa gặp cũng tránh.
+  let phien = 0;
+  const layCau = () => { const k = ma(), b = buoi4(), day = (kho.ngay[k] || {}).day || '', hop = D.hop[day], x = kho.cau, cu = phien && x && x.k === k && x.b === b && D.cau.find((c) => c[0] === x.id);
+    if (cu) return { ...x, c: cu };
+    const gap = kho.daGap || [], ganY = new Set(D.cau.filter((c) => gap.slice(-12).includes(c[0])).flatMap((c) => c[5])), nguon3 = gap.slice(-3).map((m) => (D.cau.find((c) => c[0] === m) || [])[4]).filter(Boolean), B = b[0] === 't' ? (b === 'toi' ? 'd' : 't') : b[0], hopBuoi = D.cau.filter((c) => !c[3] || c[3].includes(B));
+    let ds = hopBuoi.filter((c) => !gap.includes(c[0])), vong = gap; const loc = (f) => { const r = ds.filter(f); if (r.length) ds = r; };
+    if (!ds.length) { vong = gap.slice(-60); ds = hopBuoi.filter((c) => !vong.includes(c[0])); }
+    loc((c) => !ganY.has(c[0])); loc((c) => !nguon3.includes(c[4])); if (hop && may(4)) loc((c) => hop.includes(c[1])); if (!may(4)) loc((c) => c[3]);
+    const c = ds[may(ds.length)], cs = canhCua(b), cc = cs.map((_, n) => n).filter((n) => !x || x.b !== b || n !== x.canh); phien = 1; kho.cau = { k, b, id: c[0], ch: may(60), canh: cc.length ? cc[may(cc.length)] : 0 }; kho.daGap = [...vong, c[0]]; luu(); return { ...kho.cau, c }; };
   const loiNgay = (t) => { const { c } = layCau(); return { tru: c[1], loi: c[2], nguon: c[4], anh: `${G}app/tru/${c[1]}-${soNgay(t) % 3 + 1}.webp` }; };
   // Cảnh theo giờ trong ngày: [hình, điểm nhìn, 1 = nền tối, chữ sáng]; mỗi ngày đổi một cảnh
   const CANH = { sang: [['tru/hoi-tho-1', '50% 52%'], ['tru/hoi-tho-3', '50% 62%']], trua: [['bia/9', '50% 42%'], ['bia/10', '50% 40%'], ['tru/tam-hon-3', '50% 62%']], chieu: [['bia/3', '50% 22%'], ['bia/18', '50% 30%']], toi: [['buoi/toi-1', '50% 52%', 1], ['buoi/toi-3', '50% 62%', 1]] };
+  // Cảnh Thầy Nhơn dựng thêm: chỉ cần thêm tệp site/assets/img/app/canh/<buổi>-<số>.webp (anh-goc/app/canh.py), app_thu.py tự gom vào D.canh
+  const canhCua = (b) => [...(D.canh[b] || []), ...CANH[b]];
   const buoi4 = () => { const g = new Date().getHours(); return g >= 3 && g < 11 ? 'sang' : g >= 11 && g < 14 ? 'trua' : g >= 14 && g < 18 ? 'chieu' : 'toi'; };
   const tenNgay = (t) => `${THU[t.getDay()]}, ngày ${t.getDate()} tháng ${t.getMonth() + 1} năm ${t.getFullYear()}`;
   const trichDan = (q) => `<figure class="trich"><blockquote>${q.loi.map(esc).join('<br>')}</blockquote><figcaption>${esc(q.nguon)}</figcaption></figure>`;
@@ -204,7 +206,7 @@
   const CONGCU = () => [[HINH.bando, 'Bản đồ sức khỏe', '#ban-do'], [HINH.amduong, 'Thể trạng âm dương', '#ban-do/am-duong'], [HINH.sach, 'Thư viện', '#bai-viet']];
   const congCu = () => `<ul class="cc3">${CONGCU().map(([h, t, u]) => `<li><a href="${u}">${im(h, 46)}<b>${t}</b></a></li>`).join('')}</ul>`;
   // Màn Hôm nay V2.0 (Thầy giao 02/01/2027, 16:27). Vùng tĩnh: cảnh theo giờ, lời chào, thông điệp, một bài để bắt đầu; KHÔNG chen sự kiện, quảng bá vào đây. Vùng động ở dưới.
-  const vungTinh = (c, da) => { const d = new Date(), cn = loiNgay(d), a = AL(d), l = le(d), b = buoi4(), [h, vt, toi] = CANH[b][soNgay() % CANH[b].length]; return `<section class="tinh tinh--${b}${toi ? ' tinh--dem' : ''}"><img class="tinh__canh" src="${G}app/${h}.webp" style="object-position:${vt}" alt="" width="900" height="985">
+  const vungTinh = (c, da) => { const d = new Date(), cn = loiNgay(d), a = AL(d), l = le(d), b = buoi4(), cs = canhCua(b), [h, vt, toi] = cs[(kho.cau.canh || 0) % cs.length]; return `<section class="tinh tinh--${b}${toi ? ' tinh--dem' : ''}"><img class="tinh__canh" src="${G}app/${h}.webp" style="object-position:${vt}" alt="" width="900" height="985">
       <header><a class="nhathay" href="/" target="_blank" rel="noopener"><img src="/assets/an-tam-tai-nho-192.png" alt="" width="40" height="40"><span><b>Sức khỏe Tỉnh thức Việt</b><small>cùng Thầy Nhơn</small></span></a><a href="#tin" aria-label="Thông tin mới">${NET2('<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21h4"/>')}</a><a href="#cua-toi" aria-label="Của tôi">${daiDien(36)}</a></header>
       <div class="tinh__chao"><h1>${loiChao()}</h1><p>${THU[d.getDay()]}, ${d.getDate()}/${d.getMonth() + 1} · ${a.d} ${thangAL(a).toLowerCase()} âm lịch${l ? ` · ${l}` : ''}</p></div>
       <div class="tinh__to"><div class="tinh__loi${cn.loi.length > 88 ? ' tinh__loi--dai' : cn.loi.length < 52 ? ' tinh__loi--ngan' : ''}"><p><small>Thông điệp ${{ sang: 'buổi sáng', trua: 'buổi trưa', chieu: 'buổi chiều', toi: 'buổi tối' }[b]}</small>${esc(cn.loi)}${cn.nguon ? `<small class="tinh__nguon">${esc(cn.nguon)}</small>` : ''}</p><a href="#chia-se/loi" aria-label="Chia sẻ thông điệp">${NET2('<path d="M12 15V4M8 7.500 12 3.500l4 4M5 12v7.500h14V12"/>')}</a></div>
@@ -710,7 +712,7 @@
   const caNhan = () => {
     const [m, , v] = biaToi(), ten = tenToi(), c = loiToi() ? { loi: loiToi() } : loiNgay(new Date()), t = tong('thang'), cu = coNgay().length;
     return `<header class="ct"><div class="ct__bia"><img src="${G}app/${m}.webp" alt="" style="object-position:${v}"><nav aria-label="Hồ sơ và cài đặt"><a href="#ho-so">${nv('but', 20)}Hồ sơ</a><a href="#cai-dat">${nv('cham', 22)}Cài đặt</a></nav></div>
-      <div class="ct__nguoi"><div class="ct__anh">${daiDien(112)}<label aria-label="Đổi ảnh đại diện">${nv('anh', 22)}<input type="file" accept="image/*" data-anh></label></div><h1>${ten ? esc(ten) : 'Không gian của bạn'}</h1>${ten ? '' : '<a class="chu" href="#ten-goi">Thêm tên gọi</a>'}<p class="ct__loi">“${esc(c.loi)}”${c.nguon ? `<small>${esc(c.nguon)}</small>` : ''}</p></div></header>
+      <div class="ct__nguoi"><div class="ct__anh">${daiDien(112)}<label aria-label="Đổi ảnh đại diện">${nv('anh', 22)}<input type="file" accept="image/*" data-anh></label></div><h1>${ten ? esc(ten) : 'Không gian của bạn'}</h1>${ten ? '' : '<a class="chu" href="#ten-goi">Thêm tên gọi</a>'}<p class="ct__loi">${esc(c.loi)}${c.nguon ? `<small>${esc(c.nguon)}</small>` : ''}</p></div></header>
       <div class="ruot"><section class="the ht"><h2>Hành trình tỉnh thức</h2>${cu ? `<p class="nho">Tháng này</p>${so3(t)}<a class="nut" href="#ho-so">Xem hành trình của tôi</a>` : `<p>Mỗi lần quay về chăm sóc mình đều đáng trân trọng. Bạn có thể bắt đầu từ một điều nhỏ.</p>${BATDAU()}`}</section>
       ${nhomN('Hồ sơ sức khỏe của tôi', [['nguoi', 'Hiểu thể trạng của mình', 'Theo y học cổ truyền, tham khảo', '#ban-do/am-duong'], ['bando', 'Bản đồ sức khỏe', 'Góc nhìn văn hóa', '#ban-do'], ['tim', 'Ghi nhận Thân và Tâm', 'Hôm nay bạn thấy thế nào', '#ghi-nhan']])}
       ${nhomN('Kế hoạch chăm sóc', [['lich', 'Lịch chăm sóc và nhật ký', '', '#nhat-ky'], ['chuong', 'Lời nhắc tỉnh thức', 'Sáng và tối', '#nhac'], ['luu', 'Bài viết đã lưu', 'Mở trên web', '/thuc-hanh/so-tay/#bai-da-luu', 1]])}
@@ -778,7 +780,7 @@
       const tron = (r, k) => { g.beginPath(); g.arc(540, 620, r, 0, 7); g.fillStyle = k; g.fill(); }; tron(132, '#FFFCF6'); tron(120, '#E2EAE0');
       const ten = tenToi() || 'Sức khỏe Tỉnh thức Việt'; if (anh) { g.save(); g.beginPath(); g.arc(540, 620, 120, 0, 7); g.clip(); g.drawImage(anh, 420, 500, 240, 240); g.restore(); } else if (tenToi()) ghi(ten.trim().split(/\s+/).pop()[0].toUpperCase(), 660, `600 112px ${S}`, '#203C30'); else if (an) g.drawImage(an, 470, 550, 140, 140);
       let co = 64; g.font = `600 ${co}px ${S}`; while (g.measureText(ten).width > 940 && co > 34) g.font = `600 ${--co}px ${S}`; ghi(ten, 840, `600 ${co}px ${S}`, '#203C30'); if (coNgay().length) ghi(tuNgay(), 900, `400 34px ${V}`, '#526A50');
-      const cau = loiToi() ? { loi: loiToi() } : x, cl = cau.loi.length > 88 ? 44 : 52, fc = `700 ${cl}px HoaiK,Georgia,serif`, cc = `“${cau.loi}”`; let ds = xuong(cc, fc, 900); for (let w = 880; w > 480; w -= 20) { const r = xuong(cc, fc, w); if (r.length > ds.length) break; ds = r; } ds.forEach((t2, i) => ghi(t2, 1030 - (ds.length - 1) * cl * .68 + i * cl * 1.36, `700 ${cl}px HoaiK,Georgia,serif`, '#2F3A33')); if (cau.nguon) xuong(cau.nguon, `400 28px ${V}`, 900).slice(0, 2).forEach((t2, i) => ghi(t2, 1030 + (ds.length - 1) * cl * .68 + 52 + i * 36, `400 28px ${V}`, '#526A50'));
+      const cau = loiToi() ? { loi: loiToi() } : x, cl = cau.loi.length > 88 ? 44 : 52, fc = `700 ${cl}px HoaiK,Georgia,serif`, cc = cau.loi; let ds = xuong(cc, fc, 900); for (let w = 880; w > 480; w -= 20) { const r = xuong(cc, fc, w); if (r.length > ds.length) break; ds = r; } ds.forEach((t2, i) => ghi(t2, 1030 - (ds.length - 1) * cl * .68 + i * cl * 1.36, `700 ${cl}px HoaiK,Georgia,serif`, '#2F3A33')); if (cau.nguon) xuong(cau.nguon, `400 28px ${V}`, 900).slice(0, 2).forEach((t2, i) => ghi(t2, 1030 + (ds.length - 1) * cl * .68 + 52 + i * 36, `400 28px ${V}`, '#526A50'));
       g.fillStyle = '#C6A26D'; g.fillRect(490, 1210, 100, 3); ghi('Không gian Sức khỏe Tỉnh thức Việt', 1260, `600 32px ${V}`, '#203C30'); ghi('nguyenquynhon.com/app', 1302, `400 28px ${V}`, '#526A50');
       c.toBlob((o) => { if (o) hinh = new File([o], 'the-cua-toi.jpg', { type: 'image/jpeg' }); }, 'image/jpeg', .9); return;
     }
@@ -946,7 +948,8 @@
       soChon = 'baiHoc'; namXem = 0; history.replaceState(null, '', '#ban-do/ket-qua'); ve();
     } catch (x) { loi.textContent = navigator.onLine && !(x instanceof TypeError) ? x.message : 'Phần giải mã cần có mạng. Xin thử lại khi máy có mạng.'; nut.disabled = false; nut.textContent = 'Mở bản đồ'; }
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (!lop.hidden) giuSang(); else { if (!location.hash || location.hash === '#hom-nay') ve(); dongBo(); } });
+  let roi = 0;  // rời app quá một phút rồi quay lại là một lần vào mới: gặp câu khác
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { roi = Date.now(); return; } if (!lop.hidden) giuSang(); else { if (roi && Date.now() - roi > 6e4) phien = 0; if (['', '#hom-nay', '#cua-toi'].includes(location.hash)) ve(); dongBo(); } });
   addEventListener('online', () => dongBo());
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/app/sw.js', { scope: '/app/' }).catch(() => {});
   ve(); dongBo();
