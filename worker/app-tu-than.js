@@ -2,6 +2,7 @@
 // Chạy trong Durable Object ThucHanh, dùng chung tài khoản. Đường dẫn: app/dong-bo, app/xoa. Bảng app_ho_so, app_ngay (migration 0006).
 // Mọi truy vấn lọc theo user_id của phiên. Quản trị (qtApp, chỉ Admin) thấy thông tin đăng ký; kết quả giải mã, tự đánh giá và số ngày tập CHỈ hiện
 // khi người ấy tự bấm chia sẻ để được tư vấn (dh). Chữ viết tay (ghi) chỉ hiện khi người ấy bật thêm ô riêng (dg).
+import { vaiCua, xinVai, chuyenSau, qtChuyenSau } from './chuyen-sau.js';
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const RE_NGAY = /^20\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, RE_MA = /^[a-z0-9-]{1,40}$/i, LAM_TOI_DA = 80, NGAY_MOI_LAN = 400;
 const chu = (v, n) => String(v ?? '').replace(/[\u0000-\u0009\u000b-\u001f]/g, '').slice(0, n);
@@ -57,6 +58,7 @@ export async function appTuThan(kho, u, viec, phuong, t) {
     await kho.run('INSERT INTO app_hoi(id,user_id,chu_de,noi_dung,xong,created_at) VALUES(?,?,?,?,0,?)', crypto.randomUUID(), u.id, chu(t.chu_de, 40).trim(), nd, gio());
     return json({ ok: true });
   }
+  if (viec.startsWith('hoc')) return chuyenSau(kho, u, viec, t);
   if (viec !== 'dong-bo') return json({ loi: 'Không có chức năng này.' }, 404);
   const gui = Object.entries(t.ngay && typeof t.ngay === 'object' ? t.ngay : {});
   if (gui.length > NGAY_MOI_LAN) return json({ loi: `Mỗi lần gửi tối đa ${NGAY_MOI_LAN} ngày.` }, 413);
@@ -75,23 +77,25 @@ export async function appTuThan(kho, u, viec, phuong, t) {
       if (m.ten) await kho.run('UPDATE users SET ten_hien_thi=? WHERE id=?', m.ten, u.id);
     }
   }
+  if (t.vai_tro) await xinVai(kho, u.id, t.vai_tro);
   const ds = await kho.all('SELECT ngay,data,updated_at FROM app_ngay WHERE user_id=? AND updated_at>? ORDER BY updated_at', u.id, so(t.moc, 9e15));
-  return json({ ngay: Object.fromEntries(ds.map((r) => [r.ngay, JSON.parse(r.data)])), ho_so: hs, moc: ds.length ? ds[ds.length - 1].updated_at : so(t.moc, 9e15), nguoi: { id: u.id, ten: u.ten_hien_thi, dang_nhap: u.ten_dang_nhap } });
+  return json({ ngay: Object.fromEntries(ds.map((r) => [r.ngay, JSON.parse(r.data)])), ho_so: hs, moc: ds.length ? ds[ds.length - 1].updated_at : so(t.moc, 9e15), vai: await vaiCua(kho, u.id), nguoi: { id: u.id, ten: u.ten_hien_thi, dang_nhap: u.ten_dang_nhap } });
 }
 export async function xuatApp(kho, uid) {
   const h = (await kho.all('SELECT data FROM app_ho_so WHERE user_id=?', uid))[0];
-  return { app_ho_so: h ? JSON.parse(h.data) : null, app_ngay: Object.fromEntries((await kho.all('SELECT ngay,data FROM app_ngay WHERE user_id=? ORDER BY ngay', uid)).map((r) => [r.ngay, JSON.parse(r.data)])), app_hoi: await kho.all('SELECT chu_de,noi_dung,xong,created_at FROM app_hoi WHERE user_id=? ORDER BY created_at', uid) };
+  return { app_ho_so: h ? JSON.parse(h.data) : null, app_ngay: Object.fromEntries((await kho.all('SELECT ngay,data FROM app_ngay WHERE user_id=? ORDER BY ngay', uid)).map((r) => [r.ngay, JSON.parse(r.data)])), app_hoi: await kho.all('SELECT chu_de,noi_dung,xong,created_at FROM app_hoi WHERE user_id=? ORDER BY created_at', uid), app_vai_tro: await kho.all('SELECT vai,tt,hoc,xin_luc,duyet_luc FROM app_vai_tro WHERE user_id=?', uid), app_hoc: await kho.all('SELECT bai,diem,tong,luc FROM app_hoc WHERE user_id=?', uid) };
 }
-export async function xoaApp(kho, uid) { for (const b of ['app_hoi', 'app_ngay', 'app_ho_so']) await kho.run(`DELETE FROM ${b} WHERE user_id=?`, uid); }
+export async function xoaApp(kho, uid) { for (const b of ['app_hoc', 'app_vai_tro', 'app_hoi', 'app_ngay', 'app_ho_so']) await kho.run(`DELETE FROM ${b} WHERE user_id=?`, uid); }
 
 // Quản trị: danh sách người đăng ký app. Gọi từ thuc-hanh.js sau khi đã kiểm quyền Admin.
-export async function qtApp(kho, viec, phuong, t) {
+export async function qtApp(kho, viec, phuong, t, ai = 'Admin') {
+  const cs = await qtChuyenSau(kho, viec, phuong, t, ai); if (cs) return cs;
   if (viec === 'hoi-xong' && phuong === 'POST') { await kho.run('UPDATE app_hoi SET xong=? WHERE id=?', t.xong ? 1 : 0, String(t.id || '')); return json({ ok: true }); }
   if (viec || phuong !== 'GET') return json({ loi: 'Không có chức năng này.' }, 404);
   const ds = await kho.all('SELECT h.user_id, h.data, u.ten_dang_nhap, u.created_at FROM app_ho_so h JOIN users u ON u.id=h.user_id ORDER BY u.created_at DESC LIMIT 1000'), ra = [];
   const tu = new Date(gio() + 7 * 36e5 - 29 * 864e5).toISOString().slice(0, 10);
   for (const r of ds) {
-    const h = JSON.parse(r.data), x = { ten: h.ten, sdt: h.sdt || r.ten_dang_nhap, diaChi: h.diaChi, tinh: h.tinh, sinh: h.sinh, luc: r.created_at, lh: h.lh ? 1 : 0, dh: h.dh ? 1 : 0 };
+    const h = JSON.parse(r.data), x = { uid: r.user_id, vai: await kho.all('SELECT vai AS v,tt,hoc,xin_luc FROM app_vai_tro WHERE user_id=?', r.user_id), ten: h.ten, sdt: h.sdt || r.ten_dang_nhap, diaChi: h.diaChi, tinh: h.tinh, sinh: h.sinh, luc: r.created_at, lh: h.lh ? 1 : 0, dh: h.dh ? 1 : 0 };
     x.hoi = await kho.all('SELECT id,chu_de,noi_dung,xong,created_at FROM app_hoi WHERE user_id=? ORDER BY created_at DESC LIMIT 20', r.user_id);
     if (h.dh) {
       const ng = (await kho.all('SELECT ngay, data FROM app_ngay WHERE user_id=? AND ngay>=? ORDER BY ngay', r.user_id, tu)).map((z) => [z.ngay, JSON.parse(z.data)]);

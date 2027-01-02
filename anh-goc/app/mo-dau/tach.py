@@ -1,0 +1,41 @@
+"""Màn mở đầu app Sức khỏe tự thân (hình Thầy Nhơn gửi 02/01/2027): tách cảnh nền, logo, chữ viết tay, ba hình thẻ.
+Chữ, nút, biểu tượng nhỏ là HTML (app-thu/app.js, chao). Chạy: python3 -I anh-goc/app/mo-dau/tach.py"""
+from pathlib import Path
+import cv2, numpy as np
+from PIL import Image
+D = Path(__file__).parent; RA = D.parents[2] / 'site/assets/img/app/mo-dau'; RA.mkdir(exist_ok=True)
+g = np.asarray(Image.open(D / 'goc-thay-gui.png').convert('RGB')).astype(np.float32); H, W = g.shape[:2]
+m = np.zeros((H, W), np.uint8)
+for x0, y0, x1, y1 in ((380, 28, 684, 250), (268, 252, 772, 322), (170, 322, 866, 356), (158, 380, 884, 486), (145, 494, 902, 876), (160, 888, 858, 1030), (174, 1030, 858, 1122), (225, 1142, 740, 1242), (738, 1142, 786, 1230), (205, 1396, 822, 1492)):
+    m[y0:y1, x0:x1] = 1
+
+def lap(img, mask):  # làm phẳng vùng có chữ: nội suy mượt từ viền vào, từ cỡ nhỏ lên cỡ lớn
+    h, w = mask.shape
+    if min(h, w) > 24:
+        k = 1 - mask; s = (w // 2, h // 2); kk = cv2.resize(k.astype(np.float32), s, interpolation=cv2.INTER_AREA)
+        c = cv2.resize(img * k[..., None], s, interpolation=cv2.INTER_AREA) / np.maximum(kk, 1e-3)[..., None]
+        u = cv2.resize(lap(c, (kk < .5).astype(np.uint8)), (w, h), interpolation=cv2.INTER_LINEAR)
+    else:
+        u = np.broadcast_to(img[mask == 0].mean(0), img.shape).copy()
+    u = np.where(mask[..., None] > 0, u, img).astype(np.float32)
+    for _ in range(40):
+        u = np.where(mask[..., None] > 0, cv2.blur(u, (3, 3)), img)
+    return u.astype(np.float32)
+# chữ "Bền vững" sát mép đá: lúc nội suy coi cả mép đá là chưa biết để đá không hắt sáng lên, xong trả đá về
+cv2.fillPoly(m, [np.array([(736, 1228), (784, 1228), (784, 1232), (776, 1235), (756, 1241), (736, 1242)])], 1)
+da = m.copy(); da[1225:1264, 690:800] = 1
+nen = lap(g, da); nen[da > m] = g[da > m]
+nen += np.random.default_rng(1).normal(0, 1.2, (H, W, 1)) * m[..., None]
+# điện thoại hẹp hơn hình gốc: kéo hai bên vào, hòa nhau ở dải giữa (chỗ vốn là sương và nền trơn)
+N, T = 730, 220; bo = W - N; a = np.clip((np.arange(N) - (N - T) / 2) / T, 0, 1); a = (a * a * (3 - 2 * a))[None, :, None]
+hep = nen[:, :N] * (1 - a) + nen[:, bo:] * a
+Image.fromarray(hep.clip(0, 255).astype(np.uint8)).save(RA / 'nen.webp', quality=80, method=6)
+
+def tach(ten, x0, y0, x1, y1, lo, hi, rong):
+    c, b = g[y0:y1, x0:x1], nen[y0:y1, x0:x1]; d = np.abs(c - b).max(2)
+    al = np.clip((d - lo) / (hi - lo), 0, 1)[..., None]; mau = np.where(al > .02, (c - (1 - al) * b) / np.maximum(al, .02), c).clip(0, 255)
+    o = Image.fromarray(np.dstack([mau, al * 255]).astype(np.uint8)); o.thumbnail((rong, 999), Image.LANCZOS); o.save(RA / f'{ten}.webp', quality=90, method=6)
+tach('logo', 380, 28, 682, 248, 16, 64, 304)
+tach('chu-tay', 160, 382, 882, 484, 14, 90, 722)
+for t, (x0, y0, x1, y1) in {'ban-do': (170, 511, 294, 610), 'thuc-hanh': (166, 639, 296, 736), 'nhat-ky': (166, 764, 297, 860)}.items():
+    Image.fromarray(g[y0:y1, x0:x1].astype(np.uint8)).save(RA / f'{t}.webp', quality=90, method=6)

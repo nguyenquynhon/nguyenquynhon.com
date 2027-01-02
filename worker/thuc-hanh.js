@@ -91,7 +91,7 @@ export async function xuLy(req, kho, { ip = '' } = {}) {
     }
     if (duong === 'qt/app' || duong.startsWith('qt/app/')) {
       if (!(req.headers.get('x-quyen') || '').split(',').includes('*')) return loi('Chỉ tài khoản Admin xem được danh sách này.', 403);
-      return await qtApp(kho, duong.slice(7), req.method, than);
+      return await qtApp(kho, duong.slice(7), req.method, than, decodeURIComponent(req.headers.get('x-ten') || 'Admin').slice(0, 60));
     }
     if (duong === 'dang-ky' && req.method === 'POST') return await dangKy(kho, than, ip);
     if (duong === 'dang-nhap' && req.method === 'POST') return await dangNhap(kho, than, ip);
