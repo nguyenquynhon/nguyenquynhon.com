@@ -628,6 +628,8 @@
 /su-kien-le-tot-nghiep-2027--loi-moi /su-kien/le-tot-nghiep-2027/loi-moi/ 301
 /su-kien-le-tot-nghiep-2027--dang-ky.html /su-kien/le-tot-nghiep-2027/dang-ky/ 301
 /su-kien-le-tot-nghiep-2027--dang-ky /su-kien/le-tot-nghiep-2027/dang-ky/ 301
+/st-luu-tam.html /than-so-hoc-suc-khoe/ 301
+/st-luu-tam /than-so-hoc-suc-khoe/ 301
 /hoc-vien/sach-va-san-pham/ /san-pham/#sach 301
 /hoc-vien/sach-va-san-pham /san-pham/#sach 301
 /khong-gian/cau-chuyen/ /ve-toi/ 301
@@ -955,10 +957,8 @@
 /suc-khoe-tu-than/chin-dong-tac-truoc-khi-ngu /suc-khoe-tu-than/chin-dong-tac-buoi-sang/ 301
 /le-tot-nghiep/ /su-kien/le-tot-nghiep-2027/ 301
 /le-tot-nghiep /su-kien/le-tot-nghiep-2027/ 301
-/st-luu-tam.html /app/#ban-do 301
-/st-luu-tam /app/#ban-do 301
-/suc-khoe-tu-than/suc-khoe-luu-tam/ /app/#ban-do 301
-/suc-khoe-tu-than/suc-khoe-luu-tam /app/#ban-do 301
+/suc-khoe-tu-than/suc-khoe-luu-tam/ /than-so-hoc-suc-khoe/ 301
+/suc-khoe-tu-than/suc-khoe-luu-tam /than-so-hoc-suc-khoe/ 301
 /le-tot-nghiep.html /su-kien/le-tot-nghiep-2027/ 301
 /su-kien/ /cong-viec/ 302
 /su-kien /cong-viec/ 302

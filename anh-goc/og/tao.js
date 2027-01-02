@@ -8,6 +8,8 @@ const O = {
   'cham-soc': ['bai', 'an', 'Xoa bóp<br>bấm huyệt', 'Quảng Ngãi · đặt lịch trước', C + 'tay-thay.webp', '50% 50%'],
   'cham-soc-duong-sinh': ['bai', 'an', 'Chăm sóc<br>& Dưỡng sinh', 'Từ đôi tay Thầy, đến sự tự chăm sóc của bạn', C + 'cau.webp', '50% 75%'],
   'suc-khoe-tu-than': ['bai', 'tt', 'Sức khỏe tự thân', 'Năm trụ cột · đủ Thân, Tâm, Trí', B + '22.webp', '50% 40%'],
+  'than-so-hoc': ['giaima', 'an', 'Thần số<br>sức khỏe', 'Xem từ tên và ngày sinh · miễn phí', 'img/giai-ma/vong-nam-so.webp', '50% 50%', 'Góc nhìn văn hóa · tâm linh'],
+  'dong-y': ['giaima', 'an', 'Sức khỏe<br>Đông y', 'Xem từ biểu hiện cơ thể · miễn phí', S + 'sang-toi.webp', '50% 50%'],
   'am-duong': ['giaima', 'tt', 'Tạng thể<br>Âm hay Dương?', '12 câu hỏi · hiểu mình trước khi tập, khi ăn', S + 'sang-toi.webp', '50% 50%'],
   'hoi-tho': ['bai', 'tt', 'Hơi thở', 'Đi vào ba lớp Thân, Tâm, Trí', 'img/cong-kg/phap-lanh.webp', '50% 20%'],
   'van-dong': ['bai', 'tt', 'Vận động', 'Hiểu mình trước khi tập', T + 'cong-tu-cham-soc-xa-640.webp', '45% 30%'],
