@@ -1,7 +1,14 @@
 // Ảnh hiện ra khi gửi link lên Zalo, Facebook, Google (1200×630), theo KHUNG ẢNH CHUNG (anh-goc/khung-anh/).
 // Cách chạy: cd site && python3 -m http.server 8000, rồi: NODE_PATH=$(npm root -g) node anh-goc/og/tao.js [tên ảnh]
 const { chromium } = require('playwright'), path = require('path');
-const { trang, chup } = require('../khung-anh/khung.js'), { VE } = require('../khung-anh/tao.js');
+const { chim, anh, logo, nen, trang, svgGiay, chup, LOGO } = require('../khung-anh/khung.js');
+const ten = (l, c) => `<div class="ten" style="font-size:${c}px">${LOGO[l][1]}</div>`;
+const dai = (t, x, y, w, h, c) => `<div class="dai" data-o style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${c}px">${t}</div>`;
+const VE = {
+  gg(d) { return nen(d.nen, 'rgba(6,28,15,.4)') + svgGiay(1200, 630, 14, 14, 1172, 602) + anh(d.anh[0], 62, 64, 500, 502, d.anh[1], d.anh[2]) + chim(d.logo, 40, 40, 1120, 550, ...(d.logo === 'an' ? [210, 440, 230] : [600, 340, 330])) + logo(d.logo, 858, 118, 118)
+      + `<div data-o style="position:absolute;left:584px;top:186px;width:548px;height:${d.nhan ? 250 : 290}px;display:flex;flex-direction:column;justify-content:center;gap:12px;--c:${/<br>/.test(d.chu) ? 66 : 70 * (d.co || 1)}px">${ten(d.logo, 25)}<h1>${d.chu}</h1><div class="phu" style="font-size:31px">${d.phu}</div></div>`
+      + (d.nhan ? `<div style="position:absolute;left:584px;width:548px;text-align:center;top:442px;font-size:24px"><span class="nh">${d.nhan}</span></div>` : '') + dai(d.dan, 592, 498, 534, 68, 24); },
+};
 const RA = path.join(__dirname, '../../site/assets/img/og/'), S = 'img/suc-khoe-tu-than/', B = 'img/app/bia/', T = 'img/trang-chu/', C = 'img/cham-soc-duong-sinh/';
 // tên: [loại chữ, logo (tt Sức khỏe tự thân · hv Học viện · an ấn triện), tiêu đề, dòng phụ, ảnh, vị trí ảnh, dải dưới (bỏ trống = tên web)]
 const O = {

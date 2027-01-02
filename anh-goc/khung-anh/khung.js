@@ -1,6 +1,6 @@
 // KHUNG ẢNH CHUNG cho mọi bài đăng (Thầy Nhơn giao 02/01/2027): cảnh thật phía sau, tấm giấy ngà viền vàng kép
 // góc lõm, logo đặt trên đỉnh khung, tiêu đề bằng phông theo loại nội dung, ảnh trong khung vàng, lời dặn ở dải dưới.
-// Dùng ở anh-goc/khung-anh/tao.js (bài đăng) và anh-goc/og/tao.js (ảnh chia sẻ link).
+// Từ trưa 02/01/2027 ảnh bài đăng dùng BỘ 7 KHUNG của Thầy (tao.js); tấm giấy ngà ở đây chỉ còn cho ảnh chia sẻ link (anh-goc/og/tao.js) và ảnh bìa trang.
 const fs = require('fs'), path = require('path');
 const GOC = path.join(__dirname, '../..');
 const css = fs.readFileSync(GOC + '/site/assets/style.css', 'utf8');
@@ -50,8 +50,9 @@ async function chup(p, html, w, h, tep, chatLuong = 90) {
   await p.setViewportSize({ width: w, height: h });
   await p.goto('http://127.0.0.1:8000/404.html'); await p.setContent(html, { waitUntil: 'networkidle' });
   const loi = await p.evaluate(async () => { await document.fonts.ready;
-    document.querySelectorAll('[data-o] :is(h1,.phu)').forEach(e => { const o = e.closest('[data-o]'), r = document.createRange(); r.selectNodeContents(e); let c = parseFloat(getComputedStyle(e).fontSize); while (c > 24 && r.getBoundingClientRect().width > o.clientWidth - 8) e.style.fontSize = --c + 'px'; });
+    document.querySelectorAll('[data-o] :is(h1,.phu)').forEach(e => { const o = e.closest('[data-o]'), r = document.createRange(); r.selectNodeContents(e); let c = parseFloat(getComputedStyle(e).fontSize); while (c > 24 && r.getBoundingClientRect().width > o.getBoundingClientRect().width - 8) e.style.fontSize = --c + 'px'; });
     const r = [...document.images].filter(i => !i.naturalWidth).map(i => 'thiếu ' + i.src);
+    document.querySelectorAll('.buoc').forEach(g => { const m = g.getBoundingClientRect().bottom + 2; g.querySelectorAll('.b').forEach(b => { const e = b.lastElementChild.getBoundingClientRect().bottom; if (e > m || b.scrollHeight > b.clientHeight + 3) r.push('bước tràn: ' + b.textContent.trim().slice(0, 24) + ` ${b.scrollHeight}>${b.clientHeight}`); }); });
     document.querySelectorAll('[data-o]').forEach(e => { if (e.scrollHeight > e.clientHeight + 3 || e.scrollWidth > e.clientWidth + 3) r.push('tràn: ' + e.textContent.trim().slice(0, 30) + ` ${e.scrollHeight}>${e.clientHeight}`); }); return r; });
   if (loi.length) console.log(path.basename(tep), 'LỖI', loi);
   fs.mkdirSync(path.dirname(tep), { recursive: true });
@@ -61,4 +62,6 @@ async function chup(p, html, w, h, tep, chatLuong = 90) {
 const CHIM = { tt: 'img/app/logo-sktt-hinh.webp', hv: 'img/su-kien/logo-sktt-hinh.webp', an: 'an-tam-tai-nho-192.png' };
 const chim = (l, x, y, w, h, cx, cy, d) => `<img src="/assets/${CHIM[l]}" style="position:absolute;left:${cx - d / 2}px;top:${cy - d / 2}px;width:${d}px;height:${d}px;object-fit:contain;opacity:${l === 'an' ? .12 : .17};filter:saturate(.8) drop-shadow(0 0 5px #fff)">
 <svg width="${w}" height="${h}" style="position:absolute;left:${x}px;top:${y}px"><defs><pattern id="ch" width="430" height="150" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><text x="8" y="52" font-family="Be Vietnam Pro" font-size="24" font-weight="600" fill="#fff" fill-opacity=".2" stroke="#3c2405" stroke-opacity=".13" stroke-width="1">Thầy Nhơn · nguyenquynhon.com</text><text x="-207" y="127" font-family="Be Vietnam Pro" font-size="24" font-weight="600" fill="#fff" fill-opacity=".2" stroke="#3c2405" stroke-opacity=".13" stroke-width="1">Thầy Nhơn · nguyenquynhon.com</text><text x="223" y="127" font-family="Be Vietnam Pro" font-size="24" font-weight="600" fill="#fff" fill-opacity=".2" stroke="#3c2405" stroke-opacity=".13" stroke-width="1">Thầy Nhơn · nguyenquynhon.com</text></pattern></defs><rect width="100%" height="100%" fill="url(#ch)"/></svg>`;
-module.exports = { chim, LOAI, LOGO, anh, logo, nen, trang, svgGiay, chup };
+// chỉ hàng chữ tên web mờ (bộ khung của Thầy đã có ấn triện và hình chìm)
+const chuMo = (x, y, w, h) => chim('an', x, y, w, h, 0, 0, 0).replace(/<img[^>]*>/, '');
+module.exports = { chuMo, chim, LOAI, LOGO, anh, logo, nen, trang, svgGiay, chup };
