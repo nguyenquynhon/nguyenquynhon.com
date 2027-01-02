@@ -21,7 +21,7 @@ def tieng_anh():
 
 
 # Những khối vẽ sẵn trên ảnh hoặc trên nền tối riêng: giữ nguyên màu ở nền tối
-GIU_MAU = re.compile(r'tapman--tho|ngoi|chuong|chuoi|hat|chonk|chonp|cong__|\.cong|troi|nguoibd|thebia|trulon|\.thd|ct__bia|\.canh|daidien|\.chao|vetinh|vongtho|tinh--|maqr|ma-qr|thetoi|giua-t|chinh i|:root|luoi \.nay|tuan7 \.nay')
+GIU_MAU = re.compile(r'tapman--tho|ngoi|chuong|chuoi|hat|chonk|chonp|cong__|\.cong|troi|nguoibd|thebia|trulon|\.thd|ct__bia|\.canh|daidien|\.chao|vetinh|vongtho|tinh--|maqr|ma-qr|thetoi|giua-t|chinh i|:root|vt-gm|luoi \.nay|tuan7 \.nay')
 
 
 def nen_toi(css):
