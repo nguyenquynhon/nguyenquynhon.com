@@ -17,7 +17,7 @@
     const anhTron = (g, d, x, y, r, nen, chu) => {
       g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = nen; g.fill(); g.clip();
       if (d.anh) g.drawImage(d.anh, x - r, y - r, 2 * r, 2 * r);
-      else if (d.ten) { g.textBaseline = 'middle'; ghi(g, d.ten.trim().split(/\s+/).pop()[0].toUpperCase(), x, y + r * .06, `600 ${r * .95}px ${S}`, chu, 'center'); g.textBaseline = 'alphabetic'; }
+      else if (d.ten) { g.textBaseline = 'middle'; ghi(g, (d.ten.trim().split(/\s+/).reverse().join('').match(/\p{L}/u) || d.ten.trim())[0].toUpperCase(), x, y + r * .06, `600 ${r * .95}px ${S}`, chu, 'center'); g.textBaseline = 'alphabetic'; }
       else { g.strokeStyle = chu; g.lineWidth = r * .05; sen(g, x, y + r * .42, r * .85, () => nen); }
       g.restore();
     };
@@ -109,5 +109,5 @@
   /* hình gửi đi: thẻ đặt trên nền êm, có bóng và địa chỉ web ở dưới */
   const hinhThe = async (c) => { const d = await veTheVao(c); if (!d || !d.ten) return; const [id, , w, h, , nen] = theNao(), o = document.createElement('canvas'), g = o.getContext('2d'), le = 100; o.width = w + 2 * le; o.height = h + 2 * le + 70; g.fillStyle = nen; g.fillRect(0, 0, o.width, o.height); g.save(); g.shadowColor = '#1B2F2652'; g.shadowBlur = 56; g.shadowOffsetY = 24; g.drawImage(c, le, le); g.restore(); g.font = '400 34px BeVN,system-ui,sans-serif'; g.fillStyle = '#3C5146'; g.textAlign = 'center'; g.fillText('nguyenquynhon.com/app', o.width / 2, o.height - 62); const k = theLan; o.toBlob((b) => { if (b && k === theLan) hinh = new File([b], `the-${id}.jpg`, { type: 'image/jpeg' }); }, 'image/jpeg', .92); };
   const theMan = () => { const t = theNao(), co = tenThe(); return dau('Thẻ của tôi', 'ho-so') + `<div class="ruot"><div class="thetoi thetoi--${t[0]}"><canvas width="${t[2]}" height="${t[3]}" role="img" aria-label="Thẻ đồng hành" data-thetoi></canvas></div>
-    <fieldset class="chonthe"><legend>Chất liệu thẻ</legend>${THE.map(([id, n, , , m]) => `<label><input type="radio" name="the" value="${id}"${id === t[0] ? ' checked' : ''}><span><i style="background:${m}"></i>${n}</span></label>`).join('')}</fieldset>
-    ${co ? `<button class="nut nut--chia" data-guihinh>${nv('chia', 20)}Chia sẻ</button>` : '<a class="nut" href="#ten-goi">Thêm tên vào thẻ</a>'}<p class="nho giua">Thẻ làm ngay trên máy bạn, để giữ làm kỷ niệm. Không có thông tin sức khỏe, không phải giấy chứng nhận.</p></div>`; };
+    ${co ? `<div class="haiNut"><button class="nut nut--chia" data-guihinh>${nv('chia', 20)}Chia sẻ</button><button class="nut vien" data-luuhinh>${nv('tai', 20)}Lưu thẻ</button></div>` : '<a class="nut" href="#ten-goi">Điền tên trong hồ sơ</a>'}<p class="nho giua">Thẻ lấy theo hồ sơ của bạn, không sửa trên thẻ. Mẫu thẻ thuộc bản quyền của Thầy Nhơn.</p><p class="nho giua">Thẻ để giữ làm kỷ niệm, không có thông tin sức khỏe, không phải giấy chứng nhận.</p></div>`; };
+  const oKieuThe = () => `<fieldset class="chonthe"><legend>Kiểu thẻ</legend>${THE.map(([id, n, , , m]) => `<label><input type="radio" name="the" value="${id}"${id === theNao()[0] ? ' checked' : ''}><span><i style="background:${m}"></i>${n}</span></label>`).join('')}</fieldset>`;
