@@ -1,4 +1,4 @@
-// App Sức khỏe tự thân (/app/, Thầy Nhơn giao 01/01/2027): hồ sơ + nhật ký từng ngày, đồng bộ nhiều máy.
+// App Đồng hành sức khỏe (/app/, Thầy Nhơn giao 01/01/2027): hồ sơ + nhật ký từng ngày, đồng bộ nhiều máy.
 // Chạy trong Durable Object ThucHanh, dùng chung tài khoản. Đường dẫn: app/dong-bo, app/xoa. Bảng app_ho_so, app_ngay (migration 0006).
 // Mọi truy vấn lọc theo user_id của phiên. Quản trị (qtApp, chỉ Admin) thấy thông tin đăng ký; kết quả giải mã, tự đánh giá và số ngày tập CHỈ hiện
 // khi người ấy tự bấm chia sẻ để được tư vấn (dh). Chữ viết tay (ghi) chỉ hiện khi người ấy bật thêm ô riêng (dg).

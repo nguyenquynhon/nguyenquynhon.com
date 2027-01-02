@@ -1,4 +1,4 @@
-// Quản trị · thẻ App (01/01/2027): người đăng ký app Sức khỏe tự thân, câu hỏi gửi Thầy Nhơn, tự đánh giá của người đã đồng ý chia sẻ. Chỉ tài khoản Admin.
+// Quản trị · thẻ App (01/01/2027): người đăng ký app Đồng hành sức khỏe, câu hỏi gửi Thầy Nhơn, tự đánh giá của người đã đồng ý chia sẻ. Chỉ tài khoản Admin.
 // Máy chủ: qtApp trong worker/app-tu-than.js. Đăng nhập dùng chung (quan-tri.js, window.QT).
 (function () {
   const o = document.querySelector('[data-app-qt]');
