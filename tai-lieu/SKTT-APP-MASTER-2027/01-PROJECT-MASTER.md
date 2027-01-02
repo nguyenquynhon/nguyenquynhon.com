@@ -77,7 +77,7 @@ Mã: **SKTT-APP-MASTER-2027 v1.0** · lập 02/01/2027 · trạng thái: **KIẾ
 | Năm mục dưới màn hình | Có: Hôm nay · Lịch · Tự thân · Ngồi yên · Cá nhân | Đổi thành Hôm nay · Khám phá · Thực hành · Nhật ký · Của tôi |
 | Dùng không cần đăng nhập | **Chưa.** App đang bắt đăng ký họ tên, điện thoại, địa chỉ, ngày sinh | Mở (Q2) |
 | Lời chào theo giờ, theo tên | Có chào theo giờ và tên | Thêm xưng hô, hồ sơ thân mật trên máy |
-| Câu tỉnh thức mỗi ngày | Có khung, ngày âm dương; 35 câu Thầy duyệt 02/01/2027, 11 trích dẫn có nguồn | Thầy duyệt giọng, rồi viết tiếp |
+| Câu tỉnh thức mỗi ngày | Có khung, ngày âm dương; bộ 365 câu Thầy gửi 02/01/2027, dùng 363, 11 trích dẫn có nguồn | Chờ Thầy quyết 2 câu để ngoài |
 | Bài đề xuất | Có, theo buổi và trụ cột chưa tập | Dùng lại |
 | Năm trụ cột | Có ở web và app | Dùng lại |
 | Đồng hồ thiền | Có 1, 3, 5, 10, 15, 20 phút, chuông đầu cuối | Thêm 30, 45, 60, tùy chỉnh, tạm dừng, chuông định kỳ |

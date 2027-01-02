@@ -36,7 +36,7 @@ Màn chào ba lựa chọn · hồ sơ thân mật trên máy · màn Khám phá
 | 108 huyệt | 12 bản nháp do Claude soạn, 12 hình | Chưa duyệt; 96 huyệt chưa có | Chưa hiện |
 | 84 Asana | 84 tên gốc theo sách | Chưa có hướng dẫn, hình | Chưa hiện |
 | 108 pháp lành | Khung chín nhóm | 0 pháp đã đăng | Chưa hiện |
-| Câu tỉnh thức | 35 câu mẫu do Claude soạn, 11 trích dẫn có nguồn | 35 câu Thầy duyệt 02/01/2027, mỗi buổi một câu; Thầy sẽ gửi thêm | Hôm nay |
+| Câu tỉnh thức | 35 câu mẫu do Claude soạn, 11 trích dẫn có nguồn | bộ 365 câu Thầy gửi 02/01/2027, mỗi buổi một câu, ngẫu nhiên từng máy | Hôm nay |
 | Audio | 1 bản nhạc nền 3 phút | Chờ xác nhận nguồn | Nhạc nền |
 | Video | 1 video thở 1 phút | Dùng được | Hơi thở |
 | Giọng dẫn thiền, âm thanh thiên nhiên | **0** | Chưa có | Chưa hiện |
@@ -63,7 +63,6 @@ Mỗi bài khi mở: bỏ `noindex`, xưng "Thầy Nhơn", phông và khung mớ
 
 | Việc | Mở khóa cho |
 |---|---|
-| Câu tỉnh thức bổ sung (35 câu đầu đã duyệt) | Thông điệp mỗi buổi |
 | Đồng ý mở lại đợt A | Lời nguyện |
 | Thu giọng dẫn thiền sáng, tối, thư giãn, từ bi, quan sát | Thiền có hướng dẫn |
 | Duyệt 3 bài đang chờ (thở 4–6, vận động đều, thiền tối) | Thêm ba bài |
