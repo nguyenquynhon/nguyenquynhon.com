@@ -68,7 +68,7 @@ test('thu hồi, hết hạn, đổi mã: mã QR cũ luôn cho thấy tình tr�
 
 test('riêng tư: mặc định không lộ tên; rút lại là hết ngay; không xem được thẻ người khác; không lưu mã gốc', async () => {
   const m = await dung(), { the } = (await m.cap(m.a)).d, url = (await m.cua(m.a))[0].url, lo = (t) => [/NGUYỄN MINH AN/i.test(t), /100H/.test(t), /data:image/.test(t)];
-  await m.a('the/anh', { anh: JPG }); let r = await m.quet(url); assert.deepEqual(lo(r.t), [false, false, false]); assert.ok(r.t.includes(the)); assert.match(r.t, /MẪU – KHÔNG CÓ GIÁ TRỊ XÁC THỰC/);
+  await m.qt('anh', { the, anh: JPG, ly_do: 'thử' }); let r = await m.quet(url); assert.deepEqual(lo(r.t), [false, false, false]); assert.ok(r.t.includes(the)); assert.match(r.t, /MẪU – KHÔNG CÓ GIÁ TRỊ XÁC THỰC/);
   assert.match(r.h.get('cache-control'), /no-store/); assert.equal(r.h.get('referrer-policy'), 'no-referrer'); assert.match(r.h.get('x-robots-tag'), /noindex, nofollow/); assert.ok(!r.t.includes(url.split('/').pop()), 'trang không in lại mã'); assert.ok(!/<script/i.test(r.t));
   await m.a('the/chia-se', { the, cong_khai: true }); assert.deepEqual(lo((await m.quet(url)).t), [true, true, false]); await m.a('the/chia-se', { the, cong_khai: true, cong_anh: true }); assert.deepEqual(lo((await m.quet(url)).t), [true, true, true]);
   await m.a('the/chia-se', { the, cong_khai: false, cong_anh: true }); assert.deepEqual(lo((await m.quet(url)).t), [false, false, false]);
@@ -78,16 +78,16 @@ test('riêng tư: mặc định không lộ tên; rút lại là hết ngay; kh�
   assert.equal((await m.goi('the/cua-toi')).status, 401); assert.equal((await m.qt('', null, 'cong_dong')).s, 403);
 });
 
-test('ảnh: đổi ảnh thì ký lại, giữ số thẻ và mã QR; ảnh giả bị từ chối; tên có mã độc không chạy được', async () => {
+test('ảnh: quản trị đổi ảnh thì ký lại, giữ số thẻ và mã QR; ảnh giả bị từ chối; tên có mã độc không chạy được', async () => {
   const m = await dung(), { the } = (await m.cap(m.a, { ten: '<img src=x onerror=alert(1)>' })).d, u0 = (await m.cua(m.a))[0].url;
-  assert.equal((await m.a('the/anh', { anh: JPG })).d.da_doi, 1); let t = (await m.cua(m.a))[0]; assert.equal(t.anh, JPG); assert.equal(t.revision, 2); assert.equal(t.cardId, the); assert.equal(t.url, u0); assert.equal((await m.a('the/anh', { anh: JPG })).d.da_doi, 0);
-  for (const x of ['data:image/svg+xml;base64,PHN2Zz4=', 'data:image/jpeg;base64,PHN2Zz4=', 'https://x.vn/a.jpg', 5, 'data:image/jpeg;base64,/9j/' + 'A'.repeat(240000)]) assert.equal((await m.a('the/anh', { anh: x })).s, 400);
+  const doi = (t, q) => m.qt('anh', { the, ly_do: 'thử', ...t }, q); assert.equal((await doi({ anh: JPG, ly_do: '' })).s, 400); assert.equal((await doi({ anh: JPG }, 'the_xem')).s, 403); assert.equal((await doi({ anh: JPG })).s, 200); let t = (await m.cua(m.a))[0]; assert.equal(t.anh, JPG); assert.equal(t.revision, 2); assert.equal(t.cardId, the); assert.equal(t.url, u0); await doi({ anh: JPG }); assert.equal((await m.cua(m.a))[0].revision, 2, 'ảnh y cũ thì không ra bản mới');
+  for (const x of ['data:image/svg+xml;base64,PHN2Zz4=', 'data:image/jpeg;base64,PHN2Zz4=', 'https://x.vn/a.jpg', 5, 'data:image/jpeg;base64,/9j/' + 'A'.repeat(240000)]) assert.equal((await doi({ anh: x })).s, 400);
   await m.a('the/chia-se', { the, cong_khai: true, cong_anh: true }); const r = await m.quet(u0); assert.ok(!/<img src=x/i.test(r.t)); assert.match(r.h.get('content-security-policy'), /default-src 'none'/);
-  await m.a('the/anh', { bo: true }); assert.equal((await m.cua(m.a))[0].anh, null);
+  await doi({ bo: true }); assert.equal((await m.cua(m.a))[0].anh, null);
 });
 
 test('xóa nhật ký thì thẻ còn; xóa tài khoản thì mất tên, ảnh, mã QR báo ngừng, số không cấp lại', async () => {
-  const m = await dung(), { the } = (await m.cap(m.a)).d, url = (await m.cua(m.a))[0].url; await m.a('the/anh', { anh: JPG }); await m.a('the/chia-se', { the, cong_khai: true });
+  const m = await dung(), { the } = (await m.cap(m.a)).d, url = (await m.cua(m.a))[0].url; await m.qt('anh', { the, anh: JPG, ly_do: 'thử' }); await m.a('the/chia-se', { the, cong_khai: true });
   await m.a('xoa-du-lieu', { xac_nhan: 'XOA' }); assert.equal((await m.cua(m.a)).length, 1); assert.equal((await m.a('xoa-tai-khoan', { xac_nhan: 'XOA' })).s, 200);
   const r = await m.quet(url); assert.match(r.t, /ngừng hiệu lực/); assert.ok(!/MINH AN/i.test(r.t)); const kho = JSON.stringify(await Promise.all(['the_the', 'the_ban', 'the_nhat_ky', 'the_anh'].map((b) => m.kho.all('SELECT * FROM ' + b)))); assert.ok(!kho.includes('Minh An')); assert.ok(!kho.includes(m.a.id)); assert.ok(kho.includes(the));
   assert.equal((await m.cap(m.b)).d.the, 'SKTT-HV-000002'); assert.equal((await m.qt('')).d.ds.length, 1);
@@ -145,4 +145,17 @@ test('người đã đăng ký app từ trước vào hàng chờ theo đúng th
   const d = (await m.qt('')).d.don; assert.deepEqual(d.map((x) => [x.uid, x.so, x.tt]), [[m.b.id, 1, 'cho'], [m.a.id, 2, 'cho']]); const r = await m.qt('don', { don: d[0].id, cap: true }), bi = JSON.parse((await m.kho.all('SELECT du_lieu FROM the_khoa_ky'))[0].du_lieu);
   const het = JSON.stringify([r, await m.cua(m.b), (await m.qt('')).d, (await m.b('xuat')).d, (await m.quet((await m.cua(m.b))[0].url)).t]); assert.ok(!het.includes(bi.ds[bi.hien].d) && !het.includes(bi.ma));
   const { xoaThe } = await import('../../worker/the.js'); await xoaThe(m.kho, m.b.id); assert.equal((await m.kho.all('SELECT 1 FROM the_don WHERE user_id=?', m.b.id)).length, 0);
+});
+
+test('thẻ ra đúng như hồ sơ đăng ký, chủ thẻ không sửa được tên hay ảnh; Thầy bỏ được ảnh trước khi cấp', async () => {
+  const m = await dung(''), dk = (u, t) => u('the/thanh-vien', { ten: 'Nguyễn Đúng Hồ Sơ', vai: 'cong-dong', dong_y: true, ...t }), donCua = async (u, vai = 'cong-dong') => (await m.qt('')).d.don.find((x) => x.uid === u.id && x.vai === vai);
+  assert.equal((await dk(m.a, { anh: 'data:image/svg+xml;base64,PHN2Zz4=' })).s, 400); assert.equal((await dk(m.a, { anh: JPG })).s, 200);
+  const d = await donCua(m.a); assert.equal(d.co_anh, true); assert.equal((await m.qt('xem', { don: d.id })).d.anh, JPG); assert.equal((await m.qt('xem', { don: d.id }, 'cong_dong')).s, 403); await m.qt('don', { don: d.id, cap: true });
+  const goc = (await m.cua(m.a))[0]; assert.equal(goc.name, 'Nguyễn Đúng Hồ Sơ'); assert.equal(goc.anh, JPG);
+  for (const t of [{ anh: JPG }, { bo: true }, { the: goc.cardId, bo: true, ly_do: 'x' }]) assert.equal((await m.a('the/anh', t)).s, 404); for (const v of ['the/sua', 'the/ten']) assert.equal((await m.a(v, { the: goc.cardId, ten: 'Tên Khác' })).s, 404);
+  const KHAC = JPG.slice(0, -4) + 'CQkJ'; await dk(m.a, { ten: 'Tên Khác', anh: KHAC }); await dk(m.a, { ten: 'Tên Khác', anh: KHAC, vai: 'ytl', hoc: 'Yoga K1' });
+  const sau = (await m.cua(m.a))[0]; assert.deepEqual([sau.name, sau.anh, sau.revision], [goc.name, goc.anh, 1]);
+  await m.kho.run("UPDATE users SET ten_hien_thi='Tên Khác' WHERE id=?", m.a.id); assert.equal((await m.cua(m.a))[0].name, goc.name, 'đổi tên hồ sơ không đổi thẻ');
+  const d2 = await donCua(m.a, 'ytl'); assert.equal(d2.ten, goc.name); assert.equal(d2.co_anh, false); assert.equal((await m.qt('don', { don: d2.id, cap: true, han: 'mai' })).s, 200); assert.ok((await m.cua(m.a)).every((x) => x.name === goc.name && x.anh === JPG), 'thẻ thứ hai cùng tên, cùng ảnh');
+  await dk(m.b, { anh: JPG }); await m.qt('don', { don: (await donCua(m.b)).id, cap: true, bo_anh: true }); assert.equal((await m.cua(m.b))[0].anh, null);
 });

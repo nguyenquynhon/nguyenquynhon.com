@@ -1,5 +1,6 @@
 // Thẻ do Học viện cấp: thẻ học viên, thẻ thành viên (Thầy Nhơn giao 02/01/2027, đặc tả SKTT Card Security v1.0). Chạy trong Durable Object ThucHanh.
-// - Chủ thẻ:  the/cua-toi, the/anh, the/chia-se   · luôn lọc theo user_id của phiên.
+// - Chủ thẻ:  the/cua-toi, the/thanh-vien, the/chia-se   · luôn lọc theo user_id của phiên.
+// KHÓA THÔNG TIN (Thầy Nhơn dặn 02/01/2027): thẻ ra đúng như hồ sơ đăng ký. Chủ thẻ không sửa được gì trên thẻ, kể cả tên và ảnh; chỉ quản trị sửa (sua, anh), có ghi lý do. Chủ thẻ chỉ chọn cho hay không cho người quét mã thấy tên, ảnh (chia-se).
 // - Quản trị: qt/the/*                            · mỗi việc một quyền riêng (QUYEN), Admin '*' có đủ.
 // - Công khai: the/xac-thuc/<mã>                  · trang HTML, không đăng nhập, tra bằng mã ngẫu nhiên 24 byte, không tra được bằng số thẻ.
 // Mỗi lần đổi điều đã ký là một bản mới (the_ban) ký lại bằng Ed25519; bản cũ giữ nguyên, số thẻ không đổi. Trang xác thực luôn đọc bản mới nhất.
@@ -22,7 +23,7 @@ const TEN_LOAI = { STUDENT: 'Thẻ học viên', COMMUNITY: 'Thẻ thành viên'
 const MAU_LOAI = { CD: 'COMMUNITY', DH: 'COMPANION', HLV: 'COACH' };   // thẻ học viên lấy màu theo khóa học
 // Màu thẻ Thầy Nhơn đã duyệt cho cấp. Duyệt thêm màu nào thì thêm vào đây, làm nền bằng anh-goc/the-hoc-vien/tao_nen.py và khai MAU trong site/assets/the/the-sktt.js.
 export const THE_MO = new Set(['YOGA', 'COMMUNITY']);
-const QUYEN = { '': 'the_xem', khoa: 'the_cap', cap: 'the_cap', don: '*', 'tot-nghiep': 'the_tot_nghiep', 'bo-tot-nghiep': 'the_tot_nghiep', sua: 'the_ho_so', 'ky-lai': 'the_ho_so', 'thu-hoi': 'the_thu_hoi', 'doi-ma': 'the_thu_hoi' };
+const QUYEN = { '': 'the_xem', khoa: 'the_cap', cap: 'the_cap', don: '*', 'tot-nghiep': 'the_tot_nghiep', 'bo-tot-nghiep': 'the_tot_nghiep', sua: 'the_ho_so', anh: 'the_ho_so', 'ky-lai': 'the_ho_so', 'thu-hoi': 'the_thu_hoi', 'doi-ma': 'the_thu_hoi' };
 // Nhóm học trong app → màu thẻ và tên khóa in trên thẻ khi Thầy chưa chọn khóa nào. rieng: nhóm một mình một màu, nên lấy luôn khóa gần nhất cùng màu.
 const NHOM = { ytl: { mau: 'YOGA', ten: 'Yoga trị liệu 100H', rieng: 1 }, yhct: { mau: 'YHCT', ten: 'Xoa bóp ấn huyệt' }, tn: { mau: 'YHCT', ten: 'Chăm sóc sức khỏe tự nhiên' } };
 const ANH_TOI_DA = 160000, WEB = 'https://nguyenquynhon.com';
@@ -175,6 +176,15 @@ async function banMoi(kho, khoa, r, doi, viec, lyDo, ai, ma) {
   return json({ ok: true, the: r.card_id, ban: c.revision });
 }
 const anhCua = async (kho, uid) => (await kho.all('SELECT bam,kieu,du_lieu FROM the_anh WHERE user_id=?', uid))[0];
+// Kiểm và giữ ảnh; trả về dấu băm, null là ảnh không dùng được
+async function giuAnh(kho, uid, s) {
+  const m = /^data:image\/(jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(typeof s === 'string' && s.length < ANH_TOI_DA * 1.4 ? s : ''); if (!m) return null;
+  let b; try { b = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0)); } catch (e) { return null; }
+  const dung = m[1] === 'jpeg' ? b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff : String.fromCharCode(...b.slice(0, 4), ...b.slice(8, 12)) === 'RIFFWEBP'; if (!dung || b.length > ANH_TOI_DA) return null;
+  const k = await bam(b); await kho.run('INSERT INTO the_anh(user_id,bam,kieu,du_lieu,luc) VALUES(?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET bam=excluded.bam, kieu=excluded.kieu, du_lieu=excluded.du_lieu, luc=excluded.luc', uid, k, 'image/' + m[1], m[2], nayISO()); return k;
+}
+const LOI_ANH = 'Ảnh chưa đúng hoặc quá lớn. Xin chọn ảnh khác.';
+const theDangCo = async (kho, uid) => (await kho.all(`${CHON} WHERE t.user_id=? AND t.thu_hoi=0 ORDER BY t.luc`, uid)).map((r) => ({ ...r, c: JSON.parse(r.du_lieu) }));
 const anhURL = (a, c) => (a && c.avatarDigest === a.bam ? `data:${a.kieu};base64,${a.du_lieu}` : null);
 // Điều cần để vẽ thẻ. Chỉ trả cho chủ thẻ và người quản trị.
 async function choVe(khoa, r, anh) {
@@ -193,7 +203,7 @@ export async function qtThe(kho, viec, phuong, t, { khoaThe, quyen = [], ai = 'A
     await nhanDon(kho);
     const ds = (await kho.all(`${CHON} WHERE t.user_id IS NOT NULL ORDER BY t.luc DESC, t.card_id DESC LIMIT 2000`)).map((r) => { const c = JSON.parse(r.du_lieu); return { the: r.card_id, uid: r.user_id, loai: r.loai, khoa: r.khoa, ten: c.name, ten_khoa: c.programName, bat_dau: c.startedOn, xong: c.completedOn, han: c.validUntil, tn: c.graduation, tt: trangThai(c), ban: r.ban, khoa_ky: c.keyId }; });
     return json({ mo: !!khoa, thu: !!khoa && khoa.hien.startsWith('thu-'), mau: [...THE_MO], quyen: Object.values(QUYEN).filter((q, i, a) => a.indexOf(q) === i && co(q)), khoa: await kho.all('SELECT ma,ten,mau,bat_dau FROM the_khoa ORDER BY luc DESC'), ds,
-      don: (await kho.all("SELECT d.id,d.user_id AS uid,d.vai,d.loai,d.so,d.tt,d.luc,u.ten_hien_thi AS ten,u.ten_dang_nhap AS dn,v.hoc FROM the_don d JOIN users u ON u.id=d.user_id LEFT JOIN app_vai_tro v ON v.user_id=d.user_id AND v.vai=d.vai WHERE d.the IS NULL ORDER BY d.luc,d.id LIMIT 2000")).map((d) => ({ ...d, mau: d.loai === 'HV' ? NHOM[d.vai].mau : MAU_LOAI[d.loai] })), nhom: Object.fromEntries((await dsNhom(kho)).map((n) => [n.ma, n.ten])),
+      don: (await kho.all("SELECT d.id,d.user_id AS uid,d.vai,d.loai,d.so,d.tt,d.luc,u.ten_hien_thi AS ten,u.ten_dang_nhap AS dn,v.hoc,a.user_id IS NOT NULL AS co_anh FROM the_don d JOIN users u ON u.id=d.user_id LEFT JOIN app_vai_tro v ON v.user_id=d.user_id AND v.vai=d.vai LEFT JOIN the_anh a ON a.user_id=d.user_id WHERE d.the IS NULL ORDER BY d.luc,d.id LIMIT 2000")).map((d) => [d, ds.find((x) => x.uid === d.uid && x.tt !== 'REVOKED')]).map(([d, co]) => ({ ...d, ten: co ? co.ten : d.ten, co_anh: !co && !!d.co_anh, mau: d.loai === 'HV' ? NHOM[d.vai].mau : MAU_LOAI[d.loai] })), nhom: Object.fromEntries((await dsNhom(kho)).map((n) => [n.ma, n.ten])),
       nguoi: await kho.all("SELECT id AS uid, ten_hien_thi AS ten, ten_dang_nhap AS dn FROM users ORDER BY created_at DESC LIMIT 3000") });
   }
   if (viec === 'khoa') {
@@ -217,12 +227,18 @@ export async function qtThe(kho, viec, phuong, t, { khoaThe, quyen = [], ai = 'A
   if (viec === 'thu-hoi') return banMoi(kho, khoa, r, { state: 'REVOKED' }, viec, lyDo, ai);
   if (viec === 'doi-ma') { const m = await maMoi(khoa, r.card_id); return banMoi(kho, khoa, r, { tokenHash: m.ma_bam }, viec, lyDo, ai, m); }
   if (viec === 'ky-lai') return banMoi(kho, khoa, r, {}, viec, lyDo, ai);
+  if (viec === 'anh') {   // một người một ảnh: đổi thì mọi thẻ đang dùng của người ấy ra bản mới, số thẻ giữ nguyên
+    let b = null; if (t.bo === true) await kho.run('DELETE FROM the_anh WHERE user_id=?', r.user_id); else if (!(b = await giuAnh(kho, r.user_id, t.anh))) return loi(LOI_ANH);
+    for (const x of await theDangCo(kho, r.user_id)) { if (x.c.avatarDigest === b || !await dungChuKy(khoa, x.c, x.chu_ky)) continue; const k = await banMoi(kho, khoa, x, { avatarDigest: b }, viec, lyDo, ai); if (!k.ok) return k; }
+    return json({ ok: true, the: r.card_id });
+  }
   const doi = {};   // sửa: chỉ ba ô này, không đụng tới tốt nghiệp hay trạng thái
   if ('ten' in t) doi.name = chu(t.ten, 160); if ('bat_dau' in t) doi.startedOn = t.bat_dau || null; if ('han' in t) doi.validUntil = t.han || null;
   for (const k of Object.keys(doi)) if (doi[k] === r.c[k]) delete doi[k];
   return Object.keys(doi).length ? banMoi(kho, khoa, r, doi, viec, lyDo, ai) : loi('Chưa có gì thay đổi.');
 }
 async function xemThe(kho, khoa, t) {
+  if (t.don) { const d = (await kho.all('SELECT user_id FROM the_don WHERE id=?', +t.don || 0))[0], a = d && await anhCua(kho, d.user_id); return json({ anh: a ? `data:${a.kieu};base64,${a.du_lieu}` : null }); }   // ảnh người đăng ký gửi, để Thầy xem trước khi duyệt
   const r = khoa && await mot(kho, 't.card_id=?', String(t.the || '')); if (!r || !r.user_id) return loi('Không tìm thấy thẻ này.', 404);
   return json({ the: await choVe(khoa, r, await anhCua(kho, r.user_id)), nhat_ky: await kho.all('SELECT viec,truoc,sau,ly_do,ai,luc FROM the_nhat_ky WHERE card_id=? ORDER BY id DESC LIMIT 100', r.card_id) });
 }
@@ -236,7 +252,7 @@ async function capThe(kho, khoa, t, ai) {
   if (loai === 'HLV' && !(await vaiCua(kho, u.id)).some((v) => v.tt === 'duyet' && v.v === 'gv' && (!v.han || v.han > Date.now()))) return loi('Người này chưa được Thầy Nhơn công nhận vai trò giảng viên.');
   const trung = async () => (await kho.all('SELECT card_id FROM the_the WHERE user_id=? AND loai=? AND khoa=? AND thu_hoi=0', u.id, loai, kh ? kh.ma : ''))[0];
   const cu = await trung(); if (cu) return loi(`Người này đã có thẻ ${cu.card_id}.`, 409);
-  const anh = await anhCua(kho, u.id), c = { schemaVersion: 1, issuer: 'SKTT-VIET', keyId: khoa.hien, cardId: `SKTT-${loai}-000000`, revision: 1, kind: LOAI[loai], theme: mau, name: chu(t.ten, 160) || chu(u.ten_hien_thi, 160), programId: kh ? kh.ma : null, programName: kh ? kh.ten : null,
+  const anh = await anhCua(kho, u.id), c = { schemaVersion: 1, issuer: 'SKTT-VIET', keyId: khoa.hien, cardId: `SKTT-${loai}-000000`, revision: 1, kind: LOAI[loai], theme: mau, name: chu(t.ten, 160) || (await theDangCo(kho, u.id))[0]?.c.name || chu(u.ten_hien_thi, 160), programId: kh ? kh.ma : null, programName: kh ? kh.ten : null,
     startedOn: t.bat_dau || (kh && kh.bat_dau) || (loai === 'HV' ? null : ngayVN()), completedOn: null, validUntil: t.han || null, graduation: loai === 'HV' ? 'IN_PROGRESS' : 'NOT_APPLICABLE', state: 'ACTIVE', issuedAt: nayISO(), tokenHash: '0'.repeat(64), avatarDigest: anh ? anh.bam : null };
   const sai = kiemThe(c); if (sai) return loi(sai);   // kiểm trước khi lấy số, để không bỏ phí số thẻ
   const so = t.so || await laySo(kho, loai);
@@ -289,9 +305,10 @@ async function xuDon(kho, khoaThe, t, ai) {
     if (d.loai === 'HV') await vaiTro({ tt: 'tu-choi' });
     await kho.run("UPDATE the_don SET tt='khong', xu_luc=?, xu_boi=? WHERE id=?", Date.now(), ai, d.id); return json({ ok: true });
   }
-  const ten = chu(t.ten, 160) || chu((await kho.all('SELECT ten_hien_thi FROM users WHERE id=?', d.user_id))[0]?.ten_hien_thi, 160); if (!ten) return loi('Xin ghi họ tên in trên thẻ.');
+  const ten = chu(t.ten, 160) || (await theDangCo(kho, d.user_id))[0]?.c.name || chu((await kho.all('SELECT ten_hien_thi FROM users WHERE id=?', d.user_id))[0]?.ten_hien_thi, 160); if (!ten) return loi('Xin ghi họ tên in trên thẻ.');
   if (d.loai === 'HV') { const r = await vaiTro({ tt: 'duyet', han: t.han, ghi: 'Duyệt cùng lúc cấp thẻ' }); if (!r.ok) return r; }
   await kho.run("UPDATE the_don SET tt='duyet', xu_luc=?, xu_boi=? WHERE id=?", Date.now(), ai, d.id);
+  if (t.bo_anh === true && !(await theDangCo(kho, d.user_id)).length) await kho.run('DELETE FROM the_anh WHERE user_id=?', d.user_id);
   const r = await theoDon(kho, khoaThe, d, { ten, khoa: t.khoa, lai: true, ai }); return r.loi ? loi(r.loi) : json({ ok: true, ...r });
 }
 // Thôi vai trò giảng viên thì thẻ giảng viên ngừng theo. Thẻ học viên ghi việc đã học nên giữ, cần thì Thầy thu hồi riêng.
@@ -305,7 +322,11 @@ export async function theCuaToi(kho, u, viec, phuong, t, { khoaThe } = {}) {
   if (viec === 'thanh-vien' && phuong === 'POST') {   // đăng ký cộng đồng hoặc học viên, chờ Thầy duyệt
     const ten = chu(t.ten, 60); if (ten.length < 2) return loi('Xin ghi họ tên in trên thẻ.'); if (t.dong_y !== true) return loi('Xin đánh dấu đồng ý trước khi đăng ký.');
     if (!['cong-dong', ...Object.keys(NHOM)].includes(t.vai)) return loi('Xin chọn cộng đồng hoặc học viên.'); if (t.vai !== 'cong-dong' && chu(t.hoc, 160).length < 3) return loi('Xin ghi khóa bạn đang học hoặc đã học.');
-    if (!(await kho.all('SELECT 1 FROM the_the WHERE user_id=? AND thu_hoi=0', u.id)).length) await kho.run('UPDATE users SET ten_hien_thi=? WHERE id=?', ten, u.id);
+    // Tên và ảnh chỉ nhận khi chưa có gì được duyệt. Đã duyệt hoặc đã có thẻ thì khóa, gửi lên cũng bỏ qua.
+    if (!(await kho.all("SELECT 1 FROM the_the WHERE user_id=? AND thu_hoi=0 UNION ALL SELECT 1 FROM the_don WHERE user_id=? AND tt='duyet' AND the IS NULL", u.id, u.id)).length) {
+      if (t.anh && !await giuAnh(kho, u.id, t.anh)) return loi(LOI_ANH);
+      await kho.run('UPDATE users SET ten_hien_thi=? WHERE id=?', ten, u.id);
+    }
     await xinVai(kho, u.id, { vai: t.vai, hoc: t.hoc }); await tuCap(kho, khoaThe, u.id); if (t.vai === 'cong-dong') await kho.run("UPDATE the_don SET tt='cho' WHERE user_id=? AND vai='cong-dong' AND tt='khong'", u.id);
     return json({ ok: true });
   }
@@ -324,21 +345,6 @@ export async function theCuaToi(kho, u, viec, phuong, t, { khoaThe } = {}) {
     const r = await mot(kho, 't.card_id=? AND t.user_id=?', String(t.the || ''), u.id); if (!r) return loi('Không tìm thấy thẻ này.', 404);
     const k = t.cong_khai ? 1 : 0, a = k && t.cong_anh ? 1 : 0; await kho.run('UPDATE the_the SET cong_khai=?, cong_anh=? WHERE card_id=? AND user_id=?', k, a, r.card_id, u.id);
     await nhatKy(kho, r.card_id, 'chia-se', { cong_khai: r.cong_khai, cong_anh: r.cong_anh }, { cong_khai: k, cong_anh: a }, '', 'chủ thẻ'); return json({ ok: true, cong_khai: k, cong_anh: a });
-  }
-  if (viec === 'anh') {
-    if ((await kho.all("SELECT COUNT(*) AS n FROM the_nhat_ky n JOIN the_the t ON t.card_id=n.card_id WHERE t.user_id=? AND n.viec='anh' AND n.luc>?", u.id, new Date(Date.now() - 864e5).toISOString()))[0].n >= 30) return loi('Hôm nay bạn đã đổi ảnh nhiều lần. Xin đổi tiếp vào ngày mai.', 429);
-    let bamMoi = null;
-    if (t.bo !== true) {
-      const m = /^data:image\/(jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(typeof t.anh === 'string' && t.anh.length < ANH_TOI_DA * 1.4 ? t.anh : ''); if (!m) return loi('Ảnh chưa đúng. Xin chọn ảnh khác.');
-      let b; try { b = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0)); } catch (e) { return loi('Ảnh chưa đúng. Xin chọn ảnh khác.'); }
-      const dung = m[1] === 'jpeg' ? b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff : String.fromCharCode(...b.slice(0, 4), ...b.slice(8, 12)) === 'RIFFWEBP';
-      if (!dung || b.length > ANH_TOI_DA) return loi('Ảnh chưa đúng hoặc quá lớn. Xin chọn ảnh khác.');
-      bamMoi = await bam(b);
-      await kho.run('INSERT INTO the_anh(user_id,bam,kieu,du_lieu,luc) VALUES(?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET bam=excluded.bam, kieu=excluded.kieu, du_lieu=excluded.du_lieu, luc=excluded.luc', u.id, bamMoi, 'image/' + m[1], m[2], nayISO());
-    } else await kho.run('DELETE FROM the_anh WHERE user_id=?', u.id);
-    let n = 0;
-    for (const r0 of await kho.all(`${CHON} WHERE t.user_id=? AND t.thu_hoi=0`, u.id)) { const r = { ...r0, c: JSON.parse(r0.du_lieu) }; if (r.c.avatarDigest === bamMoi || !await dungChuKy(khoa, r.c, r.chu_ky)) continue; if ((await banMoi(kho, khoa, r, { avatarDigest: bamMoi }, 'anh', '', 'chủ thẻ')).ok) n++; }
-    return json({ ok: true, da_doi: n });
   }
   return loi('Không có chức năng này.', 404);
 }
@@ -371,7 +377,7 @@ const TT = { VALID: ['Thẻ hợp lệ', 'Thẻ này do Học viện Sức khỏ
 export function trangXacThuc(d) {
   const [ten, loiGiai, mau, dau] = d.mau && d.tt === 'VALID' ? ['Thẻ mẫu', '', '#8A5A12', '!'] : TT[d.tt], co = ['VALID', 'EXPIRED'].includes(d.tt);
   const dong = [['Mã thẻ', d.the], ['Loại thẻ', d.loai], ['Họ tên', d.ten && d.ten.toLocaleUpperCase('vi')], ['Khóa học', d.khoa], [d.xong ? 'Thời gian học' : 'Bắt đầu', d.bat_dau && (d.xong ? `${thang(d.bat_dau)} – ${thang(d.xong)}` : thang(d.bat_dau))], ['Kết quả', d.ten && d.tn === 'GRADUATED' ? 'Đã tốt nghiệp, Học viện xác nhận' : d.ten && d.tn === 'IN_PROGRESS' ? 'Đang học' : ''], ['Hiệu lực đến', d.han && ngay(d.han)], ['Nơi cấp', d.the && 'Học viện Sức khỏe Tỉnh thức Việt']].filter((x) => x[1]);
-  return `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>${ten} · Xác thực thẻ</title><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/the/the.css?v=2"></head><body class="txt"><main>
+  return `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>${ten} · Xác thực thẻ</title><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/the/the.css?v=3"></head><body class="txt"><main>
 <img class="txt__logo" src="/assets/logo-sktt-dia-192.webp" width="88" height="88" alt="Sức khỏe Tỉnh thức Việt">
 ${d.mau ? '<p class="txt__mau">MẪU – KHÔNG CÓ GIÁ TRỊ XÁC THỰC</p>' : ''}<section class="txt__the" style="--m:${mau}"><p class="txt__dau" aria-hidden="true">${dau}</p><h1>${ten}</h1><p>${d.mau ? 'Đây là thẻ chạy thử của Học viện, không có giá trị.' : loiGiai}</p>${d.anh ? `<img class="txt__anh" src="${d.anh}" width="132" height="132" alt="Ảnh chủ thẻ">` : ''}
 ${dong.length ? `<dl>${dong.map(([a, b]) => `<div><dt>${a}</dt><dd>${an(b)}</dd></div>`).join('')}</dl>` : ''}${co && !d.ten ? '<p class="txt__nho">Chủ thẻ chưa chọn cho xem họ tên và khóa học.</p>' : ''}${co && d.ten && d.loai === TEN_LOAI.COMMUNITY ? '<p class="txt__nho">Họ tên trên thẻ thành viên do người đăng ký tự ghi.</p>' : ''}</section>

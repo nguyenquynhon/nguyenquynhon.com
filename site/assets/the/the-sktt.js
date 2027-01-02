@@ -100,4 +100,8 @@
     return q;
   }
   window.SKTT_VE = ve; window.SKTT_QR = (cv, url) => { const o = 12, q = qrcode(0, 'M'); q.addData(url); q.make(); cv.width = cv.height = (q.getModuleCount() + 8) * o; qr(cv.getContext('2d'), url, 0, 0, o); };
+  // Ảnh: cắt vuông ở giữa, thu về 480px, nén lại nên bỏ luôn vị trí chụp và thông tin máy ảnh
+  window.SKTT_ANH = async function(f) {
+    const u = URL.createObjectURL(f); try { const i = new Image(); i.src = u; await i.decode(); const c = document.createElement('canvas'), z = Math.min(i.naturalWidth, i.naturalHeight); c.width = c.height = 480; c.getContext('2d').drawImage(i, (i.naturalWidth - z) / 2, (i.naturalHeight - z) * .35, z, z, 0, 0, 480, 480); let q = .88, s; do { s = c.toDataURL('image/jpeg', q); q -= .1; } while (s.length > 200000 && q > .3); return s; } catch (e) { throw new Error('Không đọc được ảnh này. Xin chọn ảnh khác.'); } finally { URL.revokeObjectURL(u); }
+  };
 })();
