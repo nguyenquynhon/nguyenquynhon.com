@@ -52,15 +52,22 @@
     e.preventDefault();
     const tb = fDN.querySelector('.thong-bao'); tb.textContent = 'Đang đăng nhập…';
     goi('dang-nhap', { method: 'POST', json: Object.fromEntries(new FormData(fDN)) })
-      .then(() => { fDN.reset(); tb.textContent = ''; batDau(); })
+      .then(() => { fDN.reset(); tb.textContent = ''; batDau(true); })
       .catch(err => { tb.textContent = err.message; });
   });
   $('[data-qt-thoat]').addEventListener('click', () => goi('dang-xuat', { method: 'POST' }).finally(() => hien('dn')));
 
-  function batDau() {
+  $('[data-qt-xem-mk]').addEventListener('change', e => { fDN.elements.mat_khau.type = e.target.checked ? 'text' : 'password'; });
+  fDN.addEventListener('reset', () => { fDN.elements.mat_khau.type = 'password'; });
+
+  function batDau(vuaVao) {
     goi('toi').then(d => {
       loai = d.loai;
-      if (!d.nguoi) return hien('dn');
+      if (!d.nguoi) {
+        hien('dn');
+        if (vuaVao) fDN.querySelector('.thong-bao').textContent = 'Mật khẩu đúng nhưng trình duyệt này không giữ được phiên đăng nhập. Xin mở trang bằng Safari hoặc Chrome.';
+        return;
+      }
       nguoi = { ...d.nguoi, quyen: d.nguoi.quyen || [] };
       $('[data-qt-ten]').textContent = d.nguoi.ten;
       $('[data-qt-tab="cd"]').hidden = !coQuyen('cong_dong');

@@ -1,6 +1,8 @@
 {
   "name": "nguyenquynhon-com",
   "compatibility_date": "2026-12-01",
+  // Giữ nguyên biến đặt trong bảng điều khiển Cloudflare (MK_THAY…) mỗi lần đưa bản mới lên
+  "keep_vars": true,
   "main": "worker/index.js",
   "assets": { "directory": "./site", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/", "/dat-lich/", "/cham-soc/", "/cong-viec/dang-ky-hoc/", "/su-kien/*", "/api/*", "/cong-dong/bai", "/sitemap-nhat-ky.xml", "/phap-lanh/phap/*", "/thuc-hanh/phap/*", "/thuc-hanh/bai-thuc-hanh/*"] },
   "durable_objects": { "bindings": [

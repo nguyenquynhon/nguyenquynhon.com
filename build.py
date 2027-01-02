@@ -4703,7 +4703,8 @@ quan_tri = f'''
   <h1 class="qt__h1">Trang quản trị</h1>
   <form class="form the qt__dn" data-qt-dang-nhap hidden>
     <label>Tài khoản<select name="tai_khoan"><option value="thay">Admin</option><option value="tro-ly-1">Support1</option><option value="tro-ly-2">Support2</option></select></label>
-    <label>Mật khẩu<input name="mat_khau" type="password" required autocomplete="current-password"></label>
+    <label>Mật khẩu<input name="mat_khau" type="password" required autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+    <label class="qt__xem-mk"><input type="checkbox" data-qt-xem-mk> Hiện mật khẩu để kiểm tra</label>
     <button class="nut" type="submit">Đăng nhập</button>
     <p class="thong-bao" role="status"></p>
   </form>
