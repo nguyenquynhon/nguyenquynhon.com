@@ -30,7 +30,8 @@
   const THU = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
   const doiNgay = (k) => { const [y, m, d] = k.split('-').map(Number), t = new Date(y, m - 1, d); return `${THU[t.getDay()]}, ${d}/${m}`; };
   const rong = () => matchMedia('(min-width:800px)').matches;
-  const veWeb = () => (caiRoi() || rong() ? '' : '<a class="ve-web" href="/">‹ Trang web</a>');
+  // Nút ngôi nhà về trang chủ web: luôn có, kể cả khi đã cài app hay chưa đăng ký (Thầy Nhơn giao 02/01/2027)
+  const veWeb = () => `<a class="ve-web" href="/" aria-label="Về trang chủ web Thầy Nhơn" title="Về trang chủ web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M5.500 9.800V20h13V9.800M9.800 20v-5.500h4.400V20"/></svg><span>Web</span></a>`;
   const caiRoi = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), trongMang = /Zalo|FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly/i.test(ua);
   let moiCai = null;
@@ -568,14 +569,14 @@
   const veHinh = async (b) => {
     const c = $('.hinhcs canvas'), g = c.getContext('2d'), t = new Date(), x = loiNgay(t), a = AL(t); hinh = null;
     const tai = (u) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = u; });
-    const [nen, logo] = await Promise.all([tai(x.anh), tai('/assets/logo-nyd-320.png'), document.fonts.load('700 60px Noto', 'ệ'), document.fonts.load('700 60px Noto', 'a')]);
+    const [nen, logo] = await Promise.all([tai(x.anh), tai('/assets/logo-nyd-320.png'), document.fonts.load('700 60px GaramondTT', 'ệ'), document.fonts.load('700 60px GaramondTT', 'a')]);
     g.fillStyle = '#0F3225'; g.fillRect(0, 0, 1080, 1350); if (nen) { const r = Math.max(1080 / nen.width, 1350 / nen.height), w = nen.width * r, h = nen.height * r; g.drawImage(nen, (1080 - w) / 2, (1350 - h) / 2, w, h); }
     const m = g.createLinearGradient(0, 0, 0, 1350); [[0, '#0B2419c8'], [.3, '#0B241940'], [.48, '#0B241966'], [.72, '#0B2419e6'], [1, '#0B2419f7']].forEach(([p, k]) => m.addColorStop(p, k)); g.fillStyle = m; g.fillRect(0, 0, 1080, 1350);
     const chu = (s, y, f, k) => { g.font = f; g.fillStyle = k; g.fillText(s, 540, y); }; g.textAlign = 'center'; g.shadowColor = '#000a'; g.shadowBlur = 14;
     const dong = (s, f, w) => { g.font = f; const r = []; let d = ''; for (const z of s.split(' ')) { const u = d ? `${d} ${z}` : z; if (g.measureText(u).width > w && d) { r.push(d); d = z; } else d = u; } r.push(d); if (r.length > 1 && g.measureText(r[r.length - 1]).width < w * .4) return dong(s, f, w * .86); return r; };
     chu(tenNgay(t), 92, '600 38px system-ui,sans-serif', '#FFF6DC'); chu(`Âm lịch ${a.d} ${thangAL(a).toLowerCase()}, năm ${namAL(t, a)}`, 146, '400 34px system-ui,sans-serif', '#FBE3A2');
-    if (b === 'hanh-trinh') { const n = ngayTap().length, l = chuoiNgay(); chu(String(n), 850, '700 250px Noto,Georgia,serif', '#FBE3A2'); chu('ngày chăm sức khỏe tự thân', 930, '700 56px Noto,Georgia,serif', '#FFF6DC'); if (l > 1) chu(`${l} ngày liên tục`, 1000, '400 42px system-ui,sans-serif', '#FFF6DC'); }
-    else { const f = '700 70px Noto,Georgia,serif', ds = dong(x.loi, f, 920); ds.forEach((s, i) => chu(s, 1010 - (ds.length - 1) * 94 + i * 94, f, '#FFF6DC')); }
+    if (b === 'hanh-trinh') { const n = ngayTap().length, l = chuoiNgay(); chu(String(n), 850, '700 250px GaramondTT,Georgia,serif', '#FBE3A2'); chu('ngày chăm sức khỏe tự thân', 930, '700 56px GaramondTT,Georgia,serif', '#FFF6DC'); if (l > 1) chu(`${l} ngày liên tục`, 1000, '400 42px system-ui,sans-serif', '#FFF6DC'); }
+    else { const f = '700 70px GaramondTT,Georgia,serif', ds = dong(x.loi, f, 920); ds.forEach((s, i) => chu(s, 1010 - (ds.length - 1) * 94 + i * 94, f, '#FFF6DC')); }
     g.shadowBlur = 0; g.fillStyle = '#E9BC57'; g.fillRect(490, 1062, 100, 4); if (logo) g.drawImage(logo, 474, 1086, 132, 132); chu('Sức khỏe tự thân mỗi ngày', 1258, '600 34px system-ui,sans-serif', '#FFF6DC'); chu('nguyenquynhon.com/app', 1306, '400 32px system-ui,sans-serif', '#FBE3A2');
     c.toBlob((o) => { if (o) hinh = new File([o], 'suc-khoe-tu-than.jpg', { type: 'image/jpeg' }); }, 'image/jpeg', .9);
   };
