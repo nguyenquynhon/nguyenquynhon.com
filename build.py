@@ -10170,7 +10170,7 @@ home = f"""
   </div>
  <div class="vuon__doi">
   <!--SKN-->
-  <a class="vuon__sk vuon__app" href="/app/"><img src="/assets/img/app/bieu-tuong.svg" alt="" width="120" height="120"><span><b>App Sức khỏe <span>tự thân</span></b></span></a>
+  <a class="vuon__sk vuon__app" href="/app/"><img src="/assets/img/app/bieu-tuong.webp" alt="" width="120" height="120"><span><b>App Sức khỏe <span>tự thân</span></b></span></a>
  </div>
   <a class="vuon__nut" href="{LT_TEN}">{_VN_SEN}<b>Giải mã <br>bản đồ sức khỏe</b><i aria-hidden="true">›</i></a>
 </div>
