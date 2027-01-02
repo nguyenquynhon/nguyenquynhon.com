@@ -6112,3 +6112,11 @@ body:has(.cdt-bia) .vet li[aria-current]{display:none}}
 
 @media(max-width:379px){.dau .khung{width:calc(100% - 20px)}.dau .dau-ve{font-size:15px;padding:0 10px 0 8px;gap:4px}}
 @media(max-width:359px){.dau .dau-ve svg{display:none}.dau .dau-ve{padding:0 9px}.dau .nut-hanh-trinh{padding-inline:8px;letter-spacing:0}.dau .phai{gap:4px}}
+
+/* LOGO ẤN TAM TÀI (Thầy Nhơn chọn 02/01/2027): ấn vuông đỏ, không đặt trên đĩa tròn, không ánh vàng quanh ấn. */
+.thuonghieu img,.chuong__hoa img,.tam-sen,.to-ong__tam img,.tsm__logo,.tsm__hoa{filter:none}
+.chan2__ten .chan2__an img{width:64px;height:64px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+@media (max-width:760px){.chan2__ten .chan2__an img{width:56px;height:56px}}
+.dx-moi__hoa{background:none;border-radius:0}
+body.ivory main .dx-moi__hoa{background:none}
+.dx-moi__hoa img{width:40px;height:40px}

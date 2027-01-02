@@ -126,7 +126,7 @@
   const buoiCua = (x) => { if (x.k) return x.k; const g = parseInt(x.g, 10); return g >= 3 && g < 11 ? 'sang' : g >= 11 && g < 18 ? 'ngay' : 'toi'; };
   const tuanNay = () => { const t = new Date(), l = (t.getDay() + 6) % 7; return `<ul class="tuan7" aria-label="Tuần này">${['Hai', 'Ba', 'Tư', 'Năm', 'Sáu', 'Bảy', 'CN'].map((n, i) => { const d = lui(l - i), k = ma(d), a = AL(d), nd = `<small>${n}</small><b>${d.getDate()}</b><em>${a.d === 1 ? `1/${a.m}` : a.d}</em>${cham3(k)}`; return `<li${k === ma() ? ' class="nay"' : ''}>${k <= ma() ? `<a href="#lich/${k}">${nd}</a>` : `<span>${nd}</span>`}</li>`; }).join('')}</ul>`; };
   const tenGoi = () => (kho.hs && kho.hs.ten) || (kho.tk && kho.tk.ten) || '';
-  const daiDien = (r) => (kho.anh ? `<img class="daidien" src="${kho.anh}" alt="" width="${r}" height="${r}">` : tenGoi() ? `<span class="daidien" style="width:${r}px;height:${r}px;font-size:${Math.round(r * .44)}px" aria-hidden="true">${esc(tenGoi().trim().split(/\s+/).pop()[0].toUpperCase())}</span>` : `<img class="daidien" src="/assets/logo-nyd-320.png" alt="" width="${r}" height="${r}">`);
+  const daiDien = (r) => (kho.anh ? `<img class="daidien" src="${kho.anh}" alt="" width="${r}" height="${r}">` : tenGoi() ? `<span class="daidien" style="width:${r}px;height:${r}px;font-size:${Math.round(r * .44)}px" aria-hidden="true">${esc(tenGoi().trim().split(/\s+/).pop()[0].toUpperCase())}</span>` : `<img class="daidien" src="/assets/img/app/logo-sktt-dia.webp" alt="" width="${r}" height="${r}">`);
 
   /* ---- Bài viết: nhật ký mới lấy thẳng từ web (Thầy Nhơn đăng bài là app có), giữ bản gần nhất để đọc danh sách khi mất mạng ---- */
   let bv = null, bvLuc = 0;
@@ -637,7 +637,7 @@
   const veHinh = async (b) => {
     const c = $('.hinhcs canvas'), g = c.getContext('2d'), t = new Date(), x = loiNgay(t), a = AL(t); hinh = null;
     const tai = (u) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = u; });
-    const [nen, logo] = await Promise.all([tai(x.anh), tai('/assets/logo-nyd-320.png'), document.fonts.load('700 60px GaramondTT', 'ệ'), document.fonts.load('700 60px GaramondTT', 'a')]);
+    const [nen, logo] = await Promise.all([tai(x.anh), tai('/assets/img/app/logo-sktt-dia.webp'), document.fonts.load('700 60px GaramondTT', 'ệ'), document.fonts.load('700 60px GaramondTT', 'a')]);
     g.fillStyle = '#0F3225'; g.fillRect(0, 0, 1080, 1350); if (nen) { const r = Math.max(1080 / nen.width, 1350 / nen.height), w = nen.width * r, h = nen.height * r; g.drawImage(nen, (1080 - w) / 2, (1350 - h) / 2, w, h); }
     const m = g.createLinearGradient(0, 0, 0, 1350); [[0, '#0B2419c8'], [.3, '#0B241940'], [.48, '#0B241966'], [.72, '#0B2419e6'], [1, '#0B2419f7']].forEach(([p, k]) => m.addColorStop(p, k)); g.fillStyle = m; g.fillRect(0, 0, 1080, 1350);
     const chu = (s, y, f, k) => { g.font = f; g.fillStyle = k; g.fillText(s, 540, y); }; g.textAlign = 'center'; g.shadowColor = '#000a'; g.shadowBlur = 14;

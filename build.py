@@ -52,7 +52,7 @@ def ld_nhan_dien():
     lien = [u for u in [LINK_FACEBOOK, LINK_TIKTOK, LINK_GOOGLE_MAPS, *LIEN_KET_KHAC] if u]
     nguoi = {'@type': 'Person', '@id': WEB + '/#nguoi', 'name': 'Nguyễn Quý Nhơn',
              'alternateName': ['Thầy Nhơn', 'Đức Nghiêm Trí', 'Thầy Nhơn Trị Liệu'],
-             'jobTitle': 'Y sĩ Y học cổ truyền', 'url': WEB + '/ve-toi/', 'image': WEB + '/assets/img/og-thay-nhon.jpg',
+             'jobTitle': 'Y sĩ Y học cổ truyền', 'url': WEB + '/ve-toi/', 'image': WEB + '/assets/img/og-an-tam-tai.jpg',
              'description': 'Người thực hành Y học cổ truyền, Yoga trị liệu và chăm sóc sức khỏe tự nhiên tại Quảng Ngãi. Hiểu mình · Biết chăm sóc · Sống tỉnh thức.',
              'knowsAbout': ['Y học cổ truyền', 'Xoa bóp bấm huyệt', 'Yoga trị liệu', 'Dưỡng sinh', 'Hơi thở và thiền'],
              'telephone': '+84915472315', 'email': 'ducnghiemtri@gmail.com', 'address': DIA_CHI_SEO,
@@ -61,7 +61,7 @@ def ld_nhan_dien():
              'alternateName': ['Đức Nghiêm Trí · Sức khỏe Tỉnh thức Việt', 'Thầy Nhơn', 'Nguyễn Quý Nhơn'],
              'description': 'Chăm sóc sức khỏe theo Y học cổ truyền: xoa bóp, bấm huyệt, Yoga trị liệu, dưỡng sinh tại Quảng Ngãi. Giấy phép hành nghề ' + GPHN + '.',
              'url': WEB + '/', 'telephone': '+84915472315', 'email': 'ducnghiemtri@gmail.com', 'address': DIA_CHI_SEO,
-             'image': WEB + '/assets/img/og-thay-nhon.jpg', 'logo': WEB + '/assets/icon-512.png',
+             'image': WEB + '/assets/img/og-an-tam-tai.jpg', 'logo': WEB + '/assets/icon-512.png',
              'openingHours': 'Mo-Su 08:00-19:00', 'priceRange': '150.000đ – 750.000đ',
              'areaServed': 'Quảng Ngãi', 'founder': {'@id': WEB + '/#nguoi'},
              'potentialAction': {'@type': 'ReserveAction', 'target': WEB + '/dat-lich/'}}
@@ -171,7 +171,7 @@ CUA_BT = ['sach', 'den', 'yoga', 'mat-troi']  # Hiểu · Ngộ · Hành · Th�
 
 
 def _hoa_tam(goc=''):
-    return f'<img src="{goc}assets/logo-nyd-320.png" alt="" width="96" height="96" loading="lazy">'
+    return f'<img src="{goc}assets/an-tam-tai-240.webp" alt="" width="96" height="96" loading="lazy">'
 
 
 def so_do_vong(tam, nut, lop='', goc='', mui_ten=False, nhan=''):
@@ -235,7 +235,7 @@ HAT_NGAN = {  # chữ gốc trên thanh → (biểu tượng, tên ngắn)
 
 def _hat_hinh(k, goc):
     if k == '_hoa':
-        return f'<img src="{goc}assets/dau-nyd-96.png" alt="" width="26" height="26">'
+        return f'<img src="{goc}assets/an-tam-tai-nho-96.png" alt="" width="26" height="26">'
     if k.startswith('_chu:'):
         return f'<b lang="zh">{k[5:]}</b>'
     return bt(k if k in BT else 'hat', 'bt')
@@ -766,20 +766,8 @@ def an_anh_thay(html):
 GIU_ANH_THAY = {'thuc-hanh.html', 'yoga-tri-lieu-100h.html', 'xoa-bop-bam-huyet.html'}
 
 
-def logo_theo_nen(html, ten):
-    """Thầy 11/12/2026: trên nền tối dùng logo nền trong; trang nền trắng/ngà (Ivory) dùng logo có đĩa nền xanh đậm trong phần thân."""
-    if 'ivory' not in lop_body(ten).split() or '<main>' not in html:
-        return html
-    dau, _, con = html.partition('<main>')
-    than, _, cuoi = con.partition('</main>')
-    than = re.sub(r'assets/(logo|dau)-nyd-(?=\d)', r'assets/\1-nyd-nen-', than)  # Thầy 23/12/2026: logo Nhân Y Đạo trên đĩa xanh đậm
-    # khối nền tối nằm trong trang ngà (dải chương, tâm sơ đồ hs, bìa sách) giữ logo nền trong
-    than = re.sub(r'(class="(?:chuong__hoa|hs__tam|bia-sach)"[^>]*>(?:(?!</(?:span|div)>).)*?(?:logo|dau)-nyd-)nen-', r'\1', than, flags=re.S)
-    return dau + '<main>' + than + '</main>' + cuoi
-
-
 def trang(*a, **k):
-    html = logo_theo_nen(_trang(*a, **k), a[0])
+    html = _trang(*a, **k)
     if '<!--TC_HOM_NAY-->' in html:  # widget Thực hành hôm nay (bài gợi ý lấy từ PE_BAI đã duyệt)
         html = html.replace('<!--TC_HOM_NAY-->', doi_link(tc_hom_nay(), a[0]))
     if '<!--TC_BAI-->' in html:  # khối bài thực hành đã duyệt (PE_BAI sinh sau trang chủ nên điền lúc xuất trang)
@@ -790,7 +778,7 @@ def trang(*a, **k):
         html = html.replace('<!--TIN_MOI-->', doi_link(tin_moi(), a[0]))
     if DUONG.get(a[0], '').startswith(('hoc-vien/', 'dang-ky/')):  # trang của Học viện: logo Sức khỏe Tỉnh thức Việt (Thầy chốt 31/12/2026)
         i, j = html.find('<main'), html.find('</main>')
-        html = html[:i] + re.sub(r'(assets/)dau-nyd-(?:nen-)?96\.png', r'\1logo-sktt-dia-192.webp', html[i:j]) + html[j:]
+        html = html[:i] + re.sub(r'(assets/)an-tam-tai-nho-96\.png', r'\1logo-sktt-dia-192.webp', html[i:j]) + html[j:]
     if a[0] in SKN or a[0] in SKN_CON:  # trang sự kiện: phông tải sau, chữ hiện ngay (đích Lighthouse 90 trong đặc tả 30/12/2026)
         html = re.sub(r'<link rel="stylesheet" (href="(?:https://fonts\.googleapis\.com/css2|/assets/font/tieu-de\.css)[^"]*")>', '<link rel="stylesheet" \\1 media="print" onload="this.media=&quot;all&quot;">', html)
     if a[0] in SKN or a[0] in SKN_CON:  # Thầy 31/12/2026: trang sự kiện không dùng chữ "miễn phí", kể cả ở chân trang
@@ -847,13 +835,13 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{tieu_de}">
 <meta property="og:description" content="{mo_ta}">
-<meta property="og:image" content="{WEB}/assets/img/{ANH_OG.get(ten, 'og-thay-nhon.jpg')}">
+<meta property="og:image" content="{WEB}/assets/img/{ANH_OG.get(ten, 'og-an-tam-tai.jpg')}">
 {'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if ten != 'cong-dong/bai.html' and ANH_OG.get(ten, 'og/').startswith('og/') else ''}
 <meta name="twitter:card" content="summary_large_image">
 {schema_trang(ten, tieu_de, mo_ta, url)}{ld_nhan_dien() if ten in ('index.html', 'dat-lich.html', 'cham-soc.html') else ''}
 <meta name="theme-color" content="#0F3D1F">
-<link rel="icon" href="{goc}assets/favicon.png?v=nyd2">
-<link rel="apple-touch-icon" href="{goc}assets/apple-touch-icon.png?v=nyd2">
+<link rel="icon" href="{goc}assets/favicon.png?v=att1">
+<link rel="apple-touch-icon" href="{goc}assets/apple-touch-icon.png?v=att1">
 <meta name="apple-mobile-web-app-title" content="{TEN_WEB}">
 <meta name="application-name" content="{TEN_WEB}">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -864,7 +852,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
 <header class="dau{'' if ten == 'index.html' else ' luon-nen'}">
   <div class="khung">
     {nut_ve_lai(ten, goc) or f'''<a class="thuonghieu" href="{goc}index.html" aria-label="{TEN_WEB}, về trang chủ">
-      <img src="{goc}assets/logo-nyd-160.png" alt="" width="64" height="64">
+      <img src="{goc}assets/an-tam-tai-nho-192.png" alt="" width="64" height="64">
       <span><b>{TEN_WEB}</b></span>
     </a>'''}
     <nav aria-label="Menu chính" class="phai">
@@ -886,7 +874,7 @@ def _trang(ten, tieu_de, mo_ta, than, goc=''):
     <p class="chan2__cau">Người đồng hành chăm sóc sức khỏe tự nhiên.</p>
     <div class="chan2__luoi">
       <div class="chan2__ten">
-        <picture class="chan2__an"><source srcset="{goc}assets/an-trien-120.webp 1x, {goc}assets/an-trien-240.webp 2x" type="image/webp"><img src="{goc}assets/an-trien-120.png" srcset="{goc}assets/an-trien-240.png 2x" alt="Ấn triện 德嚴智 Đức Nghiêm Trí" width="62" height="120" loading="lazy"></picture>
+        <picture class="chan2__an"><img src="{goc}assets/an-tam-tai-240.webp" alt="Ấn triện đỏ Nguyễn Quý Nhơn" width="120" height="120" loading="lazy"></picture>
         <div class="chan2__chu"><b>Nguyễn Quý Nhơn</b>
         <small>Pháp danh Đức Nghiêm Trí · Y sĩ Y học cổ truyền</small></div>
       </div>
@@ -1578,7 +1566,7 @@ def banh_xe():
     return f'''<div class="banh-xe hien-dan" data-banh-xe="#chi-tiet-canh">
     {BANH_XE_NEN}
     <span class="mat-troi-tren" aria-hidden="true"></span><span class="mat-trang-duoi" aria-hidden="true"></span>
-    <img class="tam-sen" src="assets/logo-nyd-160.png" alt="">
+    <img class="tam-sen" src="assets/an-tam-tai-nho-192.png" alt="">
     {canh}
   </div>'''
 
@@ -2071,7 +2059,7 @@ def the_dien():
 
 
 def bia_sach(goc=''):
-    return f'<div class="bia-sach" aria-hidden="true"><small>NGUYỄN QUÝ NHƠN</small><b>Âm dương<br>Yoga trị liệu<br>ứng dụng</b><img src="{goc}assets/logo-nyd-160.png" alt=""></div>'
+    return f'<div class="bia-sach" aria-hidden="true"><small>NGUYỄN QUÝ NHƠN</small><b>Âm dương<br>Yoga trị liệu<br>ứng dụng</b><img src="{goc}assets/an-tam-tai-nho-192.png" alt=""></div>'
 
 
 def canh_ve_nha_tc():
@@ -2306,12 +2294,12 @@ def truc_bia(i, k, ten, anh, anh_dt, alt, dong, nut):
                 f'<img src="assets/img/{anh}.jpg" alt="{alt}" loading="lazy" decoding="async"></picture></a>')
     else:
         hinh = (f'<a class="truc-bia__anh truc-bia__anh--logo" href="{k}" aria-label="{nut}">'
-                f'<img src="assets/logo-nyd-320.png" alt="" width="120" height="120" loading="lazy">'
+                f'<img src="assets/an-tam-tai-240.webp" alt="" width="120" height="120" loading="lazy">'
                 f'<b>Thành viên</b><span>Học viện Sức khỏe Tỉnh thức</span></a>')
     return f'''<section class="truc-bia{' dai-phu' if i % 2 else ''}" id="truc-{so}" aria-labelledby="truc-{so}-ten">
   <div class="khung">
     <header class="truc-bia__dau hien-dan">
-      <span class="chuong__hoa" aria-hidden="true"><i></i><b></b><img src="assets/dau-nyd-96.png" alt="" width="34" height="34"><b></b><i></i></span>
+      <span class="chuong__hoa" aria-hidden="true"><i></i><b></b><img src="assets/an-tam-tai-nho-96.png" alt="" width="34" height="34"><b></b><i></i></span>
       <h2 class="so-muc truc-bia__ten" id="truc-{so}-ten"><b>{so}</b><i></i>{ten}</h2>
     </header>
     {hinh}
@@ -2342,7 +2330,7 @@ def to_ong():
       <span class="to-ong__vien"><span class="to-ong__vien2"><span class="to-ong__anh"><picture><source type="image/webp" srcset="assets/img/to-ong/{a}.webp"><img src="assets/img/to-ong/{a}.jpg" alt="{alt}" loading="lazy" decoding="async"></picture></span></span></span>
       <span class="to-ong__chu"><b>{t}</b><small>{n}</small></span></a></li>''' for i, (k, a, t, n, alt) in enumerate(TO_ONG, 1))
     tam = ('<li class="to-ong__o to-ong__tam" aria-hidden="true"><span class="to-ong__vien"><span class="to-ong__vien2"><span class="to-ong__anh">'
-           '<i class="to-ong__cham-vong"></i><img src="assets/logo-nyd-320.png" alt="" width="160" height="160" loading="lazy"></span></span></span></li>')
+           '<i class="to-ong__cham-vong"></i><img src="assets/an-tam-tai-240.webp" alt="" width="160" height="160" loading="lazy"></span></span></span></li>')
     return f'<ul class="to-ong hien-dan" role="list">{o}{tam}</ul>'
 
 
@@ -2774,7 +2762,7 @@ def chuong_dau(so, nhan, ten, dan, phu, goc=''):
     """Màn mở đầu trang con, cùng kiểu màn chương Minh Tâm; tên là H1 duy nhất của trang."""
     return f'''<section class="chuong chuong--dau" aria-labelledby="h1-trang" data-chuong>
   <div class="chuong__dau">
-    <span class="chuong__hoa" aria-hidden="true"><i></i><b></b><img src="{goc}assets/dau-nyd-96.png" alt="" width="34" height="34"><b></b><i></i></span>
+    <span class="chuong__hoa" aria-hidden="true"><i></i><b></b><img src="{goc}assets/an-tam-tai-nho-96.png" alt="" width="34" height="34"><b></b><i></i></span>
     {f'<p class="chuong__dan">{dan}</p>' if dan else ''}
   </div>
   <div class="chuong__giua">
@@ -2949,13 +2937,13 @@ def tu_soi_tam(goc='../'):
     n = len(TSM_HOI)
     the = ''.join(f'<li class="tsm__the" id="soi-{i}" aria-label="Câu {i} trên {n}"><span class="tsm__so">{i:02d}<i>/ 0{n}</i></span>'
                   f'<p class="tsm__hoi">{h}</p><p class="tsm__goi">{g}</p></li>' for i, (h, g) in enumerate(TSM_HOI, 1))
-    the += (f'<li class="tsm__the tsm__the--ket" id="soi-loi-nhan" aria-label="Lời nhắn cuối"><img class="tsm__hoa" src="{goc}assets/dau-nyd-96.png" alt="" width="56" height="56" loading="lazy">'
+    the += (f'<li class="tsm__the tsm__the--ket" id="soi-loi-nhan" aria-label="Lời nhắn cuối"><img class="tsm__hoa" src="{goc}assets/an-tam-tai-nho-96.png" alt="" width="56" height="56" loading="lazy">'
             f'<span class="tsm__so tsm__so--chu">Lời nhắn</span>{"".join(f"<p>{x}</p>" for x in TSM_NHAN)}'
             '<div class="tsm__cuoi"><button type="button" class="nut vien" data-tsm-lai hidden>Soi lại từ đầu</button>'
             '<a href="#" class="nut" data-mo-tho>1 phút tĩnh tâm</a></div></li>')
     cham = ''.join(f'<button type="button" class="tsm__cham" data-tsm-di="{i}" aria-label="{"Lời nhắn cuối" if i == n else f"Câu {i + 1}"}"></button>' for i in range(n + 1))
     return f'''<div class="tsm hien-dan" id="tu-soi-tam" data-tu-soi>
-  <img class="tsm__logo" src="{goc}assets/dau-nyd-96.png" alt="" width="48" height="48" loading="lazy">
+  <img class="tsm__logo" src="{goc}assets/an-tam-tai-nho-96.png" alt="" width="48" height="48" loading="lazy">
   <h3 class="tsm__ten">Tự soi tâm</h3>
   <p class="tsm__phu">Phút tĩnh thức – Trở về chăm sóc chính mình</p>
   <p class="tsm__dan">Năm câu hỏi hiện lần lượt. Đọc chậm, dừng lại và tự trả lời trong lòng. Không cần ghi lại, không cần đăng nhập.</p>
@@ -4984,7 +4972,7 @@ def danh_xung_khoi():
   <div class="dx-nuts">{nut}</div>
   <div class="dx-mo-the">{the}</div>
   <div class="dx-moi">
-    <a class="dx-moi__nut" href="#form-dang-ky"><span class="dx-moi__hoa" aria-hidden="true"><img src="assets/dau-nyd-96.png" alt="" width="36" height="36"></span>{DX_MOI[0]} <i aria-hidden="true">→</i></a>
+    <a class="dx-moi__nut" href="#form-dang-ky"><span class="dx-moi__hoa" aria-hidden="true"><img src="assets/an-tam-tai-nho-96.png" alt="" width="36" height="36"></span>{DX_MOI[0]} <i aria-hidden="true">→</i></a>
     <p class="dx-moi__loi">{DX_MOI[1]} Đăng ký xong, bạn là <b>Sơ duyên</b> ngay.</p>
   </div>
 </div></section>'''
@@ -6972,7 +6960,7 @@ DH_4_NGAN = ['Ngủ đúng giờ', 'Ăn thuận nhịp', 'Vận động', 'Tiêu
 DH_ANH = 'dong-ho-sinh-hoc-tang-phu'  # assets/img/{DH_ANH}-1080.jpg/.webp: hình chia sẻ, chụp từ dong_ho_svg() bằng anh-goc/dong-ho/chup.py
 
 
-def dong_ho_svg(logo='/assets/logo-nyd-160.png', lien_ket=True):
+def dong_ho_svg(logo='/assets/an-tam-tai-nho-192.png', lien_ket=True):
     """Đồng hồ 12 thời thần: giờ Tý ở đỉnh, Ngọ ở đáy, đi theo chiều kim đồng hồ.
     Màu ô đi từ tối (đêm, âm) sang sáng (ngày, dương), viền vàng thương hiệu."""
     import math
@@ -7124,7 +7112,7 @@ dong_ho_trang = f"""
 # ===== Dải phân cách giữa các phần (học bố cục chùa Hưng Long, tự vẽ lại, Thầy giao 06/12/2026) =====
 def phan_cach(cau):
     return (f'<div class="phan-cach" role="presentation"><span class="phan-cach__hoa" aria-hidden="true"><i></i><b></b>'
-            f'<img src="/assets/dau-nyd-96.png" alt="" width="44" height="44" loading="lazy"><b></b><i></i></span>'
+            f'<img src="/assets/an-tam-tai-nho-96.png" alt="" width="44" height="44" loading="lazy"><b></b><i></i></span>'
             f'<p class="phan-cach__cau">{cau}</p></div>')
 
 # Câu dưới mỗi dải: lời Thầy đã có trong hồ sơ và trên web. Khóa = tên trang trong PAGES; dấu = chữ nằm trong thẻ mở phần đứng sau dải.
@@ -10154,7 +10142,7 @@ home = f"""
 <picture class="vuon__nen"><source media="(min-width:1000px) and (min-height:560px) and (min-aspect-ratio:5/4)" type="image/webp" srcset="assets/img/trang-chu/vuon-mt-sang-1100.webp 1100w, assets/img/trang-chu/vuon-mt-sang-1536.webp 1536w" sizes="min(100vw, 150vh)"><img src="assets/img/trang-chu/vuon-dt-tren-sang-640.webp" srcset="assets/img/trang-chu/vuon-dt-tren-sang-640.webp 640w, assets/img/trang-chu/vuon-dt-tren-sang-1024.webp 1024w" sizes="100vw" alt="" width="1024" height="900" fetchpriority="high" decoding="async"></picture>
 <i class="vuon__la" aria-hidden="true"></i>
 <div class="vuon__san">
-  <h1 class="vuon__ten"><img src="assets/logo-nyd-160.png" alt="" width="64" height="64">Thầy Nhơn – Nhân Y Đạo</h1>
+  <h1 class="vuon__ten"><img src="assets/an-tam-tai-nho-192.png" alt="" width="64" height="64">Thầy Nhơn – Nhân Y Đạo</h1>
   <div class="vuon__danh">
     <p class="vuon__cau">Hiểu mình <i>·</i> Biết chăm sóc <i>·</i> Sống tỉnh thức</p>
     <p class="vuon__nghe">{_VN_LA}Y sĩ Y học cổ truyền</p>
@@ -11581,7 +11569,7 @@ def _cn_doi(t, td, mt, than, goc):
 
 # Tên và biểu tượng khi khách lưu web ra màn hình điện thoại (25/12/2026)
 (SITE / 'manifest.webmanifest').write_text(json.dumps({'name': TEN_WEB, 'short_name': 'Thầy Nhơn', 'start_url': '/', 'display': 'browser', 'lang': 'vi', 'background_color': '#0F3225', 'theme_color': '#0F3D1F',
-               'icons': [{'src': '/assets/icon-512.png?v=nyd2', 'sizes': '512x512', 'type': 'image/png'}, {'src': '/assets/apple-touch-icon.png?v=nyd2', 'sizes': '180x180', 'type': 'image/png'}]}, ensure_ascii=False), encoding='utf-8')
+               'icons': [{'src': '/assets/icon-512.png?v=att1', 'sizes': '512x512', 'type': 'image/png'}, {'src': '/assets/apple-touch-icon.png?v=att1', 'sizes': '180x180', 'type': 'image/png'}]}, ensure_ascii=False), encoding='utf-8')
 
 # Trang gõ sai địa chỉ (22/12/2026): Cloudflare trả site/404.html kèm mã 404 (wrangler.jsonc: not_found_handling)
 lac_duong = f'''<section class="muc"><div class="khung lac">
