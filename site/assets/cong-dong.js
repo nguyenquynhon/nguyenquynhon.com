@@ -104,7 +104,7 @@
     layHan(API + 'bai/' + encodeURIComponent(id)).then(r => r.json()).then(d => {
       const b = d.bai;
       if (!b) { oBai.replaceChildren(veCD, h('p', { class: 'cd-trong' }, 'Không tìm thấy bài.')); return; }
-      document.title = `${b.tieu_de} · Thầy Nhơn – Nhân Y Đạo`;
+      document.title = `${b.tieu_de} · Thầy Nhơn – Yoga & YHCT`;
       const sap = sapToi(b, d.hom_nay);
       const meta = [b.ngay ? `${thu(b.ngay)}, ${ngayVN(b.ngay)}` : '', b.gio, b.dia_diem].filter(Boolean).join(' · ');
       // Kiểu "Nhật ký nguyện" (Thầy 19/12/2026): nền giấy sáng, tiêu đề chữ có chân xanh đậm, dòng phụ đỏ son,
