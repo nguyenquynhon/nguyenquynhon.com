@@ -485,3 +485,4 @@ html[data-chuto] :is(.nldem li,.nlngay dl>div,.hoixoa>div,.datap--x li){grid-tem
 html[data-chu="140"] :is(.nldem li,.nlngay dl>div){grid-template-columns:minmax(0,1fr);gap:4px}html[data-chu="140"] .nldem b{text-align:left}
 @media(min-width:700px){.man-nhin-lai .ruot,.man-xuat .ruot,.man-lich .ruot{max-width:680px;margin-inline:auto}}
 .loc--nl{gap:6px}.loc--nl button{flex:1 0 auto;padding:0 9px;font-size:13.5px}
+.chuthich{flex-wrap:wrap}
