@@ -11,7 +11,7 @@ from ngat_dong import ngat_dong  # Thầy 12/12/2026: chữ không rớt dòng s
 SITE = pathlib.Path(__import__('os').environ.get('NQN_SITE') or pathlib.Path(__file__).parent / 'site')  # NQN_SITE: chỉ dùng khi xem thử bản nháp ngoài thư mục site/
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap">'
-         '<link rel="stylesheet" href="/assets/font/noto-serif.css">')  # Tiêu đề Noto Serif (Thầy chọn 11/12/2026, thay Cormorant Garamond)
+         '<link rel="stylesheet" href="/assets/font/tieu-de.css">')  # Tiêu đề EB Garamond (Thầy 02/01/2027: chữ mềm, vẫn đậm, như chữ chùa Hưng Long; thay Noto Serif)
 CONNECTY = 'https://connecty.vn/com/459/discussion'
 CONNECTY_HOC = 'https://connecty.vn/com/459/learning'
 ZALO = 'https://zalo.me/0915472315'
@@ -792,7 +792,7 @@ def trang(*a, **k):
         i, j = html.find('<main'), html.find('</main>')
         html = html[:i] + re.sub(r'(assets/)dau-nyd-(?:nen-)?96\.png', r'\1logo-sktt-dia-192.webp', html[i:j]) + html[j:]
     if a[0] in SKN or a[0] in SKN_CON:  # trang sự kiện: phông tải sau, chữ hiện ngay (đích Lighthouse 90 trong đặc tả 30/12/2026)
-        html = re.sub(r'<link rel="stylesheet" (href="(?:https://fonts\.googleapis\.com/css2|/assets/font/noto-serif\.css)[^"]*")>', '<link rel="stylesheet" \\1 media="print" onload="this.media=&quot;all&quot;">', html)
+        html = re.sub(r'<link rel="stylesheet" (href="(?:https://fonts\.googleapis\.com/css2|/assets/font/tieu-de\.css)[^"]*")>', '<link rel="stylesheet" \\1 media="print" onload="this.media=&quot;all&quot;">', html)
     if a[0] in SKN or a[0] in SKN_CON:  # Thầy 31/12/2026: trang sự kiện không dùng chữ "miễn phí", kể cả ở chân trang
         html = re.sub(r'(<a [^>]*>[^<]*?) miễn phí', r'\1', html)
     html = html.replace('<!--SKN-->', doi_link(skn_the_trang_chu(), a[0]) if '<!--SKN-->' in html else '')
@@ -10155,7 +10155,7 @@ def tin_noi():
 
 home = f"""
 <div class="vuon">
-<picture class="vuon__nen"><source media="(min-width:1000px) and (min-height:560px) and (min-aspect-ratio:5/4)" type="image/webp" srcset="assets/img/trang-chu/vuon-mt-1100.webp 1100w, assets/img/trang-chu/vuon-mt-1536.webp 1536w" sizes="min(100vw, 150vh)"><img src="assets/img/trang-chu/vuon-dt-tren-640.webp" srcset="assets/img/trang-chu/vuon-dt-tren-640.webp 640w, assets/img/trang-chu/vuon-dt-tren-1024.webp 1024w" sizes="100vw" alt="" width="1024" height="900" fetchpriority="high" decoding="async"></picture>
+<picture class="vuon__nen"><source media="(min-width:1000px) and (min-height:560px) and (min-aspect-ratio:5/4)" type="image/webp" srcset="assets/img/trang-chu/vuon-mt-sang-1100.webp 1100w, assets/img/trang-chu/vuon-mt-sang-1536.webp 1536w" sizes="min(100vw, 150vh)"><img src="assets/img/trang-chu/vuon-dt-tren-sang-640.webp" srcset="assets/img/trang-chu/vuon-dt-tren-sang-640.webp 640w, assets/img/trang-chu/vuon-dt-tren-sang-1024.webp 1024w" sizes="100vw" alt="" width="1024" height="900" fetchpriority="high" decoding="async"></picture>
 <i class="vuon__la" aria-hidden="true"></i>
 <div class="vuon__san">
   <h1 class="vuon__ten"><img src="assets/logo-nyd-160.png" alt="" width="64" height="64">Thầy Nhơn – Nhân Y Đạo</h1>
@@ -10172,13 +10172,13 @@ home = f"""
   <!--SKN-->
   <a class="vuon__sk vuon__app" href="/app/"><img src="/assets/img/app/bieu-tuong.svg" alt="" width="120" height="120"><span><b>App Sức khỏe <span>tự thân</span></b></span></a>
  </div>
-  <a class="vuon__nut" href="{LT_TEN}">{_VN_SEN}<b>Giải mã <br>bản đồ sức khỏe</b><i aria-hidden="true">›</i></a>
+  <a class="vuon__nut" href="{LT_TEN}">{_VN_SEN}<b>Giải mã bản đồ sức khỏe</b><i aria-hidden="true">›</i></a>
 </div>
 <section class="vuon__cuoi" aria-label="Kết nối với Thầy Nhơn">
   <div class="vuon__lh"><div class="vuon__mxh">{vuon_mxh()}</div><p><a href="tel:0915472315">0915.472.315</a><a href="mailto:ducnghiemtri@gmail.com">ducnghiemtri@gmail.com</a></p></div>
   <div class="vuon__ghi">
     <p>Giấy phép hành nghề: {GPHN} <span><i>· </i><a href="{LINK_GOOGLE_MAPS}" target="_blank" rel="noopener">5/5/3 Lê Lợi, Quảng Ngãi</a></span></p>
-    <p>Trang cá nhân chia sẻ tri thức và đồng hành chăm sóc sức khỏe tự nhiên. Nội dung không thay thế việc thăm khám, chẩn đoán và điều trị y khoa.</p>
+    <p><em>Trang cá nhân chia sẻ tri thức và đồng hành chăm sóc sức khỏe tự nhiên. </em>Nội dung không thay thế việc thăm khám, chẩn đoán và điều trị y khoa.</p>
   </div>
   <nav class="vuon__kp" aria-label="Tìm hiểu thêm"><b>Tìm hiểu thêm</b><ul>{''.join(f'<li><a href="{u}">{t}</a></li>' for u, t in VN_KHAM_PHA)}</ul></nav>
   <div class="vuon__bq"><p><a href="quan-tri.html" rel="nofollow" aria-label="Quản trị">©</a> <span data-nam>2026</span> <a href="index.html">nguyenquynhon.com</a> · Nguyễn Quý Nhơn</p>
