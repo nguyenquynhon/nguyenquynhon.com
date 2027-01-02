@@ -4749,8 +4749,8 @@ quan_tri = f'''
 <script src="assets/quan-tri-asana.js" defer></script>
 <script src="assets/quan-tri-dl.js" defer></script>
 <script src="assets/quan-tri-app.js" defer></script>
-<link rel="stylesheet" href="assets/the/the.css?v=2"><script src="assets/the/qrcode.js?v=1" defer></script><script src="assets/the/the-sktt.js?v=2" defer></script>
-<script src="assets/quan-tri-the.js?v=2" defer></script>
+<link rel="stylesheet" href="assets/the/the.css?v=3"><script src="assets/the/qrcode.js?v=1" defer></script><script src="assets/the/the-sktt.js?v=3" defer></script>
+<script src="assets/quan-tri-the.js?v=3" defer></script>
 <p class="giua nho"><a href="pe/soan.html">Soạn bài thực hành (Practice Engine) →</a></p>
 '''
 
@@ -9741,7 +9741,7 @@ QRT_MUC = [
         'Khi bạn giải mã theo thần số học, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ để tính. Xem cho người khác thì kết quả không lưu lại. Góp ý cho app chỉ được gửi khi bạn tự dán và gửi qua Zalo.',
         'Trong Hồ sơ của tôi, bạn tải được một bản nhật ký, xóa hết nhật ký cùng kết quả giải mã, hoặc xóa cả tài khoản. Xóa tài khoản thì mọi thông tin trên cũng được xóa, kể cả thông tin đã nhớ cho Đặt lịch.']),
     ('Khi bạn có thẻ do Học viện cấp', [
-        'Dùng web và app không cần thẻ. Khi bạn đăng ký là thành viên cộng đồng hoặc học viên, web giữ đăng ký của bạn (họ tên, loại đăng ký, khóa bạn ghi, giờ đăng ký) để Thầy Nhơn duyệt; duyệt xong thì thẻ tự được cấp. Web lưu họ tên in trên thẻ, loại thẻ, khóa học, ngày bắt đầu, ngày hoàn thành, hạn hiệu lực (nếu có), số thẻ, lịch sử thay đổi và ảnh bạn chọn đặt lên thẻ. Thẻ không có số điện thoại, ngày sinh, địa chỉ hay thông tin sức khỏe.',
+        'Dùng web và app không cần thẻ. Khi bạn đăng ký là thành viên cộng đồng hoặc học viên, web giữ đăng ký của bạn (họ tên, loại đăng ký, khóa bạn ghi, giờ đăng ký) để Thầy Nhơn duyệt; duyệt xong thì thẻ tự được cấp. Web lưu họ tên in trên thẻ, loại thẻ, khóa học, ngày bắt đầu, ngày hoàn thành, hạn hiệu lực (nếu có), số thẻ, lịch sử thay đổi và ảnh bạn gửi khi đăng ký (nếu có). Thông tin trên thẻ do Học viện quản lý; cần sửa, xin nhắn Thầy Nhơn. Thẻ không có số điện thoại, ngày sinh, địa chỉ hay thông tin sức khỏe.',
         ('ul', ['<b>Người quét mã QR</b> luôn thấy thẻ còn hiệu lực hay không, mã thẻ, loại thẻ và nơi cấp. Họ tên, khóa học, thời gian học chỉ hiện khi bạn tự chọn cho xem; ảnh là một lựa chọn riêng. Hai ô này không đánh dấu sẵn, bạn đổi lúc nào trang xác thực đổi theo ngay.',
                 '<b>Hình thẻ bạn gửi đi</b> có in tên và khóa học, nên ai nhận hình thì đọc được.',
                 '<b>Trang quản trị:</b> tài khoản Admin của Thầy Nhơn duyệt đăng ký, sửa, thu hồi thẻ và xem lịch sử.',
@@ -11782,8 +11782,8 @@ CN_GIU.add('404.html')
 PAGES.append(('bat-dau.html', 'Bắt đầu', '', bat_dau, ''))
 # Thẻ do Học viện cấp (Thầy giao 02/01/2027): trang /the/ cho người đã đăng nhập; phần hiển thị ở assets/the/the-cua-toi.js, gắn được cả vào app
 CN_TIEU_DE[THE_TEN], CN_MO_TA[THE_TEN] = 'Thẻ của tôi', 'Xem, tải và xác thực thẻ thành viên, thẻ học viên do Học viện Sức khỏe Tỉnh thức Việt cấp.'
-PAGES.append((THE_TEN, 'Thẻ của tôi', '', '''<link rel="stylesheet" href="assets/the/the.css?v=2"><section class="muc trang-the"><div class="khung"><h1>Thẻ của tôi</h1><div data-the-cua-toi aria-busy="true"><p>Đang mở…</p></div>
-<noscript><p>Trang này cần bật JavaScript để hiện thẻ.</p></noscript></div></section><script src="assets/the/qrcode.js?v=1" defer></script><script src="assets/the/the-sktt.js?v=2" defer></script><script src="assets/the/the-cua-toi.js?v=2" defer></script>''', ''))
+PAGES.append((THE_TEN, 'Thẻ của tôi', '', '''<link rel="stylesheet" href="assets/the/the.css?v=3"><section class="muc trang-the"><div class="khung"><h1>Thẻ của tôi</h1><div data-the-cua-toi aria-busy="true"><p>Đang mở…</p></div>
+<noscript><p>Trang này cần bật JavaScript để hiện thẻ.</p></noscript></div></section><script src="assets/the/qrcode.js?v=1" defer></script><script src="assets/the/the-sktt.js?v=3" defer></script><script src="assets/the/the-cua-toi.js?v=3" defer></script>''', ''))
 PAGES.append(('nen-tang.html', 'Nền tảng chuyên môn', '', nen_tang, ''))
 for _i, _x in enumerate(NT_NHANH):
     _kh = f"nt-{_x['k']}.html"
