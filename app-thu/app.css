@@ -487,3 +487,25 @@ html[data-chu="140"] :is(.nldem li,.nlngay dl>div){grid-template-columns:minmax(
 .loc--nl{gap:6px}.loc--nl button{flex:1 0 auto;padding:0 9px;font-size:13.5px}
 .chuthich{flex-wrap:wrap}
 .banmoi{position:fixed;left:50%;bottom:calc(92px + var(--duoi));transform:translateX(-50%);z-index:31;display:flex;align-items:center;gap:4px;width:max-content;max-width:min(94vw,520px);padding:6px 8px 6px 18px;border-radius:16px;background:#244537;color:#FFFCF6;box-shadow:0 8px 24px #16231d40}.banmoi p{margin:0 6px 0 0;font-size:14.5px;line-height:1.4}.banmoi button{min-height:44px;padding:0 10px;border:0;background:none;color:#F4E8D4;font:600 14.5px/1.2 BeVN,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}html[data-chuto] .banmoi{flex-wrap:wrap}
+
+/* Chữ lớn, máy hẹp: cho xuống hàng, bớt cột (rà toàn app, 02/01/2027) */
+.tb-tru li{grid-template-columns:auto minmax(40px,1fr) auto}.tb-tru li>*{white-space:nowrap}.tb-tru{grid-template-columns:max-content minmax(40px,1fr) max-content}.tb-tru li{grid-column:1/-1;grid-template-columns:subgrid}
+@media(max-width:374px){html[data-chu="120"] .cot14,html[data-chu="140"] .cot14{grid-template-columns:minmax(0,1fr)}.bang tbody th img{display:none}}
+html:is([data-chu="140"],[data-chuto]) :is(.tudg p,.hoidy fieldset p){grid-template-columns:minmax(0,1fr)}
+html:is([data-chu="120"],[data-chu="140"],[data-chuto]) .bang tbody th a{white-space:normal}html:is([data-chu="140"],[data-chuto]) .bang tbody th img{display:none}
+html[data-chuto] .bang th:first-child{width:36%}
+html:is([data-chu="140"],[data-chuto]) .vetinh li b{white-space:normal}
+html[data-chuto] .quan ul{grid-template-columns:minmax(0,1fr)}html[data-chuto] .quan li{grid-column:1/-1}
+html[data-chuto] :is(.kenh,.chonk){grid-template-columns:minmax(0,1fr)}html[data-chuto] .chonp button{flex-direction:column;gap:0}html[data-chuto] .chonp button small{font-size:14px}
+html[data-chuto] .thelon{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+html[data-chuto] :is(.tuan7,.luoi) *{font-size:13px;letter-spacing:-.03em}html[data-chuto] .luoi small{font-size:12px}
+html[data-chuto] .tich{align-items:flex-start}
+html[data-chuto] :is(.tuan7,.luoi) :is(*,small){font-size:min(3.4vw,1.1rem)!important;letter-spacing:-.03em;white-space:nowrap}html[data-chuto] .tuan7,html[data-chuto] .luoi{gap:2px}
+html[data-chuto] .bang thead th{font-size:min(3.8vw,1rem)}html[data-chuto] .bang tbody th a{font-size:min(4.4vw,1rem);overflow-wrap:anywhere}html[data-chuto] .bang th:first-child{width:40%}
+html:is([data-chu="140"],[data-chuto]) .bang tbody th a{display:block;padding:10px 0;min-height:0}
+.tabb button{white-space:normal;line-height:1.2;padding:4px}
+@media(max-width:374px){html:is([data-chu="120"],[data-chu="140"]) .tabb{grid-template-columns:auto auto auto}html[data-chu="140"] .tabb button{font-size:13px}html[data-chu="140"] .chonk{grid-template-columns:minmax(0,1fr)}html[data-chu="140"] .bang thead th{font-size:12px}}
+html[data-chuto] .ttt div{grid-template-columns:max-content 1fr;gap:12px}html[data-chuto] .fcn .chon4>div:not(.x){grid-template-columns:minmax(0,1fr)!important}html[data-chuto] .trulon b{overflow-wrap:anywhere;white-space:normal}html[data-chuto] .trulon li{grid-column:1/-1!important}
+html[data-chuto] .luoi :is(a,button){font-size:min(4.8vw,1.3rem)!important}html[data-chuto] .tuan7 b{font-size:min(5.2vw,1.3rem)!important}
+html[data-chuto] .tb-buoi{grid-template-columns:minmax(0,1fr)}html[data-chuto] .tb-tru{display:grid;grid-template-columns:minmax(0,1fr)}html[data-chuto] .tb-tru li{grid-template-columns:minmax(0,1fr) max-content}html[data-chuto] .tb-tru .tb-vach{display:none}
+html[data-chuto] .luoi>:not(b,small){font-size:min(4.8vw,1.3rem)!important}html[data-chuto] .luoi>* :not(b){font-size:min(3.4vw,1.1rem)!important}html[data-chuto] .luoiht b{font-size:min(3.8vw,1.1rem)}

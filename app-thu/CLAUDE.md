@@ -21,3 +21,8 @@ Mã: app_thu.py (gọi ở cuối build.py) và thư mục này; không sửa ta
 - Hôm nay: vungTinh() khoảng nửa màn đầu: cảnh theo giờ (CANH: sáng, trưa, chiều, tối; cảnh tối làm bằng anh-goc/app/buoi_toi.py), ấn + Thầy Nhơn, lời chào, thông điệp, một bài + Bắt đầu. KHÔNG chen sự kiện, khóa học, quảng bá vào vùng này. Dưới là vùng động: cảm nhận (ghi vào nhật ký), năm trụ cột, Hiểu mình hơn, rồi mới tới sự kiện, bài mới. Chưa có audio thật nên không có nút nghe.
 - THÔNG ĐIỆP: bộ 1.000 câu (CLAUDE.md mục 5; sửa bằng noi-dung/nhap_1000.py). Mỗi lần mở app, hoặc rời app quá một phút rồi quay lại, là một câu và một cảnh khác; trong một lần mở thì giữ nguyên. kho.daGap giữ các câu đã gặp, hết câu hợp buổi mới lặp.
 - KHI ĐƯỢC DUYỆT CÒN PHẢI LÀM: `/` thành cổng chào rồi Hôm nay, có chữ sẵn cho Google; trang chủ cũ giữ trọn, chuyển sang địa chỉ riêng, và đổi link của ấn triện trong app (đang là "/") sang địa chỉ ấy; bỏ khung tin nổi ở `/`; ảnh chia sẻ.
+
+## Rà toàn app (PROMPT 6, 02/01/2027)
+- im() tự đổi hình nhiều màu của giao diện (HINH) sang nét mảnh theo NETHINH; hình chỉ động tác giữ nguyên.
+- Một cách gọi cho cảm nhận: Khỏe khoắn, Bình thường, Mệt mỏi · Bình an, Bình thường, Bận tâm, Nặng lòng. Mã lưu (khoe, vua, met, an, ban, lo) không đổi.
+- "Thẻ của tôi": chừa chỗ phía trên cho thẻ do Học viện cấp (site/assets/the/the-cua-toi.js, hàm SKTT_THE.gan, luồng khác làm); chưa gắn khi Thầy chưa duyệt thẻ. Không làm thêm mẫu thẻ tự tạo.
