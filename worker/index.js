@@ -241,6 +241,9 @@ export default {
     if (url.pathname.startsWith('/api/phap-lanh/')) return apiPhapLanh(req, env, url);
     if (url.pathname.startsWith('/api/asana/')) return apiAsana(req, env, url);
     if (url.pathname.startsWith('/api/thuc-hanh/')) return apiThucHanhQT(req, env, url);
+    // Trang xác thực thẻ (mã QR trên thẻ do Học viện cấp): worker/the.js
+    const mxt = url.pathname.match(/^\/the\/xac-thuc\/([^/]*)\/?$/);
+    if (mxt && (req.method === 'GET' || req.method === 'HEAD')) return apiThucHanh(new Request(`${url.origin}/api/thuc-hanh/the/xac-thuc/${mxt[1] || '-'}`, { headers: { 'cf-connecting-ip': req.headers.get('cf-connecting-ip') || '' } }), env);
     const mpe = url.pathname.match(/^\/thuc-hanh\/bai-thuc-hanh\/(?:([a-z0-9-]+)\/)?$/);
     if (mpe && req.method === 'GET') return trangBaiThucHanh(req, env, url, mpe[1]);
     if (url.pathname === '/api/tuong-tac') return apiTuongTac(req, env, url);
