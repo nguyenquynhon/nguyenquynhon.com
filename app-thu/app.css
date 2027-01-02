@@ -448,3 +448,4 @@ html[lang=en] .cong__ten{grid-template-columns:minmax(0,1fr)}html[lang=en] :is(.
 .bt{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--nhat);color:var(--x)}.bt .nv{stroke-width:1.5}.th4 .bt{width:60px;height:60px;background:var(--giay)}.cacbai .bt{width:76px;height:76px}.hieu .bt,.cc3 .bt{background:var(--giay)}.hieu a:first-child .bt{width:60px;height:60px}.hieu .bt{width:38px;height:38px}.nhom .bt{width:38px;height:38px}.cacbai .bt .nv,.th4 .bt .nv{stroke-width:1.3}.vt-gm span,.vt-lang span{color:#203C30}
 .hang .bt{flex:none}.vetinh li .nv{position:static;inset:auto;width:26px;height:26px;transform:none}.vetinh li .nv :is(circle,path){fill:none;stroke:currentColor;stroke-width:1.5;stroke-dasharray:none}
 @media(max-width:599px){html[lang=en] .cong__thay span{font-size:min(13.5px,3.2vw)}}@media(max-width:374px){html[lang=en] .cong__thay span{font-size:3.3vw}}
+.hieu span.bt{flex:none}

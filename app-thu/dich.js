@@ -24,5 +24,5 @@
   const datNN = () => { nghe.disconnect(); document.documentElement.lang = nn(); thanh.setAttribute('aria-label', 'Các mục của app'); if (laAnh()) { dichKhoi(document.body); nghe.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt'] }); } };
   const mayToi = matchMedia('(prefers-color-scheme: dark)'), NEN = [['sang', 'Sáng'], ['toi', 'Tối'], ['may', 'Theo máy']];
   let trongCong = false;  // cổng chào luôn giữ nền sáng, vì cảnh và chân dung vẽ cho nền sáng
-  const datNen = () => { const t = !trongCong && (kho.nen === 'toi' || (kho.nen === 'may' && mayToi.matches)); document.documentElement.dataset.nen = t ? 'toi' : 'sang'; const m = $('meta[name="theme-color"]'); if (m) m.content = t ? '#121B17' : '#FAF8F2'; };
+  const datNen = () => { const t = !trongCong && (kho.nen === 'toi' || (kho.nen === 'may' && mayToi.matches)); document.documentElement.dataset.nen = t ? 'toi' : 'sang'; const m = $('meta[name="theme-color"]'); if (m) m.content = t ? '#233B40' : '#F7F1E6'; };
   mayToi.addEventListener('change', datNen);

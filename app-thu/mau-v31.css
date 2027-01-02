@@ -1,0 +1,19 @@
+/* SKTT COLOR SYSTEM V3.1 "Tĩnh Mộc – Noãn Quang" (Thầy gửi 02/01/2027, 20:11). Chỉ màu; bố cục, cỡ chữ, phông ở app.css. Quay về bảng cũ: MAU = 'v30' trong app_thu.py */
+:root{--nga:#F7F1E6;--giay:#FFFCF6;--x:#244537;--x2:#244537;--v:#BD9454;--v2:#F4E8D4;--vang:#BD9454;--vc:#855B26;--be:#EAD8B7;--nhat:#DFE5D8;--chu:#36362E;--mo:#625B4E;--do:#963D32;--tren-o:#8B8171;--vien:#8B817138;--phu:#625B4E;--focus:#244537;--m-nen:#F7F1E6;--m-chu:#244537}
+/* Vàng cát: thẻ chiêm nghiệm, hành trình, cảm nhận. Chữ nhãn dùng #625B4E (4,8:1), vì #855B26 trên #EAD8B7 chỉ 4,26:1 */
+.tinh__loi{background:var(--be)}.tinh__loi small,.tinh__loi p small{color:var(--mo)}
+:is(.ht,.camn,.ruot--hn .camn){background:var(--be)}:is(.ht,.camn) :is(small,.nho,p){color:var(--mo)}.so3--n{background:var(--be)}.so3--n small{color:var(--mo)}
+.ht .hang--n,.ht6 a{background:var(--giay)}
+/* Xanh sương: thực hành, dưỡng sinh */
+.tuy__o{background:var(--nhat)}.tabb,.tab--3{background:var(--be)}.tuy__o span,.tabb button{color:var(--chu)}
+/* Ảnh ngả ấm nhẹ, bớt lạnh; không phủ lên ảnh Thầy Nhơn */
+:is(.tinh__canh,.tru6 img,.trulon img,.thd img,.ct__bia img,.baiviet img,.cong__nen){filter:sepia(.14) saturate(.94) brightness(1.01)}
+/* Viền ô nhập, nút viền: #8B8171, từ 3:1 với nền ô */
+:is(.nut.vien,.tuy__o){border-color:var(--tren-o)}
+.luoi .ram small,.nhantl,.socau{color:var(--mo)}
+.tinh--trua{--m-nen:#F7F1E6}.tinh--sang{--m-nen:#F4E8D4}.tinh--chieu{--m-nen:#F4E8D4;--m-chu:#36362E}
+/* Dấu có nghĩa (chấm "có ghi chép", vạch tiến độ) cần từ 3:1, nên dùng #855B26 hay #244537, không dùng #BD9454 */
+.vach .co{background:var(--xn)}#thanh .giua-t[aria-current] i{background:var(--xn);box-shadow:0 0 0 2px var(--giay),0 0 0 4px var(--xn)}
+.cacbai i{background:var(--xn);color:var(--on)}.cacbai li i{white-space:nowrap}
+u.c-sang{background:var(--vc)}u.c-toi{background:#625B9A}.nay u.c-sang{background:#E3C48F}.nay u.c-ngay{background:#DFE5D8}.nay u.c-toi{background:#B9BEEA}
+.sao5 label.co{color:var(--vc)}.sao5 label.co svg{fill:var(--vc)}.sao5 label:focus-within{outline-color:var(--focus)}

@@ -24,24 +24,65 @@ def tieng_anh():
 GIU_MAU = re.compile(r'tapman--tho|ngoi|chuong|chuoi|hat|chonk|chonp|cong__|\.cong|troi|nguoibd|thebia|trulon|\.thd|ct__bia|\.canh|daidien|\.chao|vetinh|vongtho|tinh--|maqr|ma-qr|thetoi|giua-t|chinh i|:root|vt-gm|luoi \.nay|tuan7 \.nay')
 
 
-def nen_toi(css):
+# Bảng màu của app: 'v31' = Tĩnh Mộc – Noãn Quang (Thầy gửi 02/01/2027, 20:11); 'v30' = bảng trước đó, giữ để quay về
+MAU = 'v31'
+# Màu cứng cũ trong app.css đổi về đúng mã trong bảng V3.1
+DOI_V31 = {moi: cu.split() for moi, cu in {
+    '244537': '3E8A55 3E6650 203C30 14503B 2F5A43 24562F 1F4A2B 1F5B2B 2F7A4E 2F7A3E 4FA36B 0F3225 0F3B2A 2B4A3A',
+    '2E5444': '2C6B50 1F5B49', '1B342A': '0B2419',
+    'BD9454': 'D9AE55 E9BC57 C99A3F D39A2C E3B65B B98A34 C6A26D D9B77D F0BE4E C48D2B EBCB79 E9BE5C C08F35 E1B65B D9A032 E3AE3E E2AE49 B9862A F0B429 C9B48C E3C079',
+    'EAD8B7': 'F6D98C FBE3A2 FFF0C9 FFF0C4 FDF0D0 FFF3D2 FBE9BD EDE4CB F5E9CB EBE1C6 EAE0C4 EFE7D0 DCD3B6 F5EAD4 F0E0D0 F3EBD5',
+    'DFE5D8': 'E3EFDD EEF3E3 E9F2E4 E6F0E6 DDEBDD E1F0DD EAF3E6 F3F6E9 C9D6B3 E5ECDF A9D6B2 9DBF8C E2E9DF',
+    'FFFCF6': 'FFF8E2 FFF9EA FFFDF6 FFFFFF FFF',
+    '8B8171': 'CDBF95 B9AE8D A9A08C 8F8A7B 7B877A DFD5B6 DCCFA8 A9BC8F',
+    '855B26': 'A57B2B 8A5C0C 7A4F08 8A5A08 75591A 6B4606 7A5A2C',
+    '625B4E': '414B43 566058 656D62 6B7268 5B665C 6F7768 6A6B62 6A6450 4F6B52 3B463E',
+    '36362E': '1D1606', 'F7F1E6': 'FAF8F2'}.items()}
+
+
+def mau_v31(css):
+    bang = {c: m for m, ds in DOI_V31.items() for c in ds}
+
+    def doi(m):
+        than = m[2]
+        ra = []
+        for d in than.split(';'):
+            k, c, v = d.partition(':')
+            if c and not k.strip().startswith('--') and 'url(' not in v:
+                def mot(x):
+                    h = x[1].upper()
+                    if h == 'FFF' or h[:6] == 'FFFFFF':  # trắng: chữ trên nút giữ trắng, nền đổi sang trắng ngà
+                        return '#FFFCF6' if h in ('FFF', 'FFFFFF') and 'background' in k else x[0]
+                    return f'#{bang[h[:6]]}{h[6:]}' if h[:6] in bang else x[0]
+                v = re.sub(r'#([0-9A-Fa-f]{3,8})\b', mot, v)
+            ra.append(k + c + v)
+        return f'{m[1]}{{{";".join(ra)}}}'
+    return re.sub(r'([^{};]+)\{([^{}]*)\}', doi, css) + (GOC / 'app-thu/mau-v31.css').read_text(encoding='utf-8')
+
+
+def nen_toi(css, mau='v31'):
     """Nền tối: đổi mọi màu cứng sáng/tối thành biến, tự tính màu cho nền tối; bảng màu chính viết tay ở cuối."""
-    sang, toi = {}, {}
+    sang, toi, mau31 = {}, {}, mau == 'v31'
 
     def doi(kieu, h):
         x = h[1:]
         x = ''.join(c * 2 for c in x) if len(x) in (3, 4) else x
-        mau, mo = x[:6].upper(), x[6:]
-        r, g, b = (int(mau[i:i + 2], 16) / 255 for i in (0, 2, 4))
+        ma, mo = x[:6].upper(), x[6:]
+        r, g, b = (int(ma[i:i + 2], 16) / 255 for i in (0, 2, 4))
         hh, l, s = colorsys.rgb_to_hls(r, g, b)
         y = .3 * r + .59 * g + .11 * b
-        if mau in ('F6D98C', 'E1B65B', '16231D', 'EFE9DC'):
+        if not mau31 and ma in ('F6D98C', 'E1B65B', '16231D', 'EFE9DC'):
             return h
-        if kieu == 'n' and y > .6:
+        if mau31 and kieu == 'n' and y > .6 and not (hh < .05 and s > .3 and y < .97):
+            l2, s2, hh = .235 + (1 - y) * .22, .26, .525
+            if ma == 'EAD8B7':
+                hh, l2, s2 = .2, .265, .08
+        elif kieu == 'n' and y > .6:
             l2, s2 = .135 + (1 - y) * .32, min(s, .24) if s > .05 and y < .97 else .18
             hh = hh if y < .97 else .41
         elif kieu == 'c' and y < .5:
-            l2, s2 = .80 - y * .22, min(s, .42)
+            l2, s2 = (.86 - y * .12, .30) if mau31 else (.80 - y * .22, min(s, .42))
+            hh = .105 if mau31 and hh > .05 else hh
         elif kieu == 'v' and y > .62:
             l2, s2 = .33, min(s, .28)
         elif kieu == 'v' and y < .3:
@@ -49,12 +90,14 @@ def nen_toi(css):
         else:
             return h
         t = '{:02X}{:02X}{:02X}'.format(*(round(v * 255) for v in colorsys.hls_to_rgb(hh, l2, s2)))
-        ten = f'--{kieu}{mau}{mo}'
-        sang[ten], toi[ten] = f'#{mau}{mo}', f'#{t}{mo}'
+        ten = f'--{kieu}{ma}{mo}'
+        sang[ten], toi[ten] = f'#{ma}{mo}', f'#{t}{mo}'
         return f'var({ten})'
 
     def luat(m):
         chon, than = m[1], m[2]
+        if mau31 and not re.search(r'trulon|\.thd|moitv|\.chinh|\.tapman', chon) and re.search(r'background(?:-color)?:[^;]*var\(--x2?\)', than):
+            than = re.sub(r'(?<![-\w])color:(?:#(?:fff|FFF|FFFFFF|FFFCF6|FFF6DC)\b|var\(--(?:v2|nga|giay)\))', 'color:var(--on)', than)
         if GIU_MAU.search(chon):
             return f'{chon}{{' + re.sub(r'(background(?:-color)?:[^;]*?)var\(--x2?\)', r'\1var(--xn)', re.sub(r'(?<![-\w])color:var\(--x2?\)', 'color:#203C30', than)) + '}'
         ra = []
@@ -69,7 +112,18 @@ def nen_toi(css):
         return f'{chon}{{{";".join(ra)}}}'
     css = re.sub(r'([^{};]+)\{([^{}]*)\}', luat, re.sub(r'/\*.*?\*/', '', css, flags=re.S))
     b = lambda d: ';'.join(f'{k}:{v}' for k, v in d.items())
-    return f':root{{--xn:#203C30;--don:#963D32;{b(sang)}}}' + css + 'html[data-nen=toi]{' + b(toi) + '}' + (GOC / 'app-thu/toi.css').read_text(encoding='utf-8')
+    xn = '244537' if mau31 else '203C30'
+    css = css.replace('color:#203C30', f'color:#{xn}')
+    return f':root{{--xn:#{xn};--on:#FFFFFF;--don:#963D32;{b(sang)}}}' + css + 'html[data-nen=toi]{' + b(toi) + '}' + (GOC / f"app-thu/{'toi-v31' if mau31 else 'toi'}.css").read_text(encoding='utf-8')
+
+
+def dung_css(mau):
+    css = re.sub(r'/\*.*?\*/', '', (GOC / 'app-thu/app.css').read_text(encoding='utf-8'), flags=re.S)
+    if mau == 'v31':
+        css = mau_v31(css)
+    # Viết px cho dễ đọc, khi dựng đổi cỡ chữ sang rem để mục Cỡ chữ và cài đặt chữ của trình duyệt phóng được mọi chỗ
+    css = re.sub(r'(font(?:-size)?:[^;{}]*)', lambda m: re.sub(r'(?<![\w.-])(\d*\.?\d+)px', lambda x: f'{float(x[1]) / 16:.5g}rem', m[0]), css)
+    return nen_toi(css, mau)
 
 
 def _tran(s):  # bỏ <br> đặt riêng cho trang web
@@ -184,10 +238,7 @@ def xuat(b):
     for c in ('động tác', 'buổi sáng', 'buổi tối', 'bản đồ', 'Bản đồ', 'sức khỏe', 'Sức khỏe', 'hơi thở', 'một bên', 'dữ dội', 'thắt lưng', 'vai gáy', 'âm dương', 'chăm mình', 'căng thẳng', 'Thầy Nhơn', 'Trong ngày', 'thêm một', 'bác sĩ', 'hiểu mình', 'tu tập', 'trụ cột', 'dưỡng sinh', 'Dưỡng sinh', 'ngồi yên', 'tỉnh thức', 'biết ơn', 'chuỗi hạt', 'tâm hồn', 'tài khoản', 'mật khẩu', 'nhật ký', 'Nhật ký', 'hành trình', 'Hành trình', 'câu hỏi', 'tự thân', 'tiến bộ', 'bài viết', 'năm tạng', 'Đông y', 'thần số', 'Thần số', 'số học', 'dạ dày', 'giải mã', 'Giải mã', 'tư vấn', 'chia sẻ', 'Chia sẻ', 'đăng ký', 'Đăng ký', 'lưu tâm', 'lưng gối', 'ngủ dậy', 'Ngủ dậy', 'tuần trước', 'điện thoại'):
         js = js.replace(c, c.replace(' ', '\u00a0'))  # từ ghép không bị tách đôi khi xuống dòng
     js = js.replace('/*__DICH__*/', (GOC / 'app-thu/dich.js').read_text(encoding='utf-8')).replace('__EN__', json.dumps(tieng_anh(), ensure_ascii=False, separators=(',', ':')))  # sau bước nối từ ghép, để mẫu câu không bị đổi dấu cách
-    css = (GOC / 'app-thu/app.css').read_text(encoding='utf-8')
-    # Viết px cho dễ đọc, khi dựng đổi cỡ chữ sang rem để mục Cỡ chữ và cài đặt chữ của trình duyệt phóng được mọi chỗ
-    css = re.sub(r'(font(?:-size)?:[^;{}]*)', lambda m: re.sub(r'(?<![\w.-])(\d*\.?\d+)px', lambda x: f'{float(x[1]) / 16:.5g}rem', m[0]), css)
-    css = nen_toi(css)
+    css = dung_css(MAU)
     html = (GOC / 'app-thu/app.html').read_text(encoding='utf-8')
     # Danh sách tệp cần có sẵn để dùng khi mất mạng; đổi bất cứ tệp nào thì tên kho đổi, máy khách tự lấy bản mới
     anh = sorted(set(x for x in re.findall(r'/assets/[\w./-]+\.(?:svg|webp|png|woff2)', js + css + html) if '/app/bia/' not in x))  # hình năm trụ cột: bản nhỏ giữ sẵn, bản lớn xem tới đâu giữ tới đó (sw.js)
@@ -203,7 +254,7 @@ def xuat(b):
     (ra / 'sw.js').write_text((GOC / 'app-thu/sw.js').read_text(encoding='utf-8').replace('__V__', dau).replace('__TEP__', json.dumps(['/app/', f'/app/app.js?v={dau}', f'/app/app.css?v={dau}', '/app/manifest.webmanifest'] + anh)), encoding='utf-8')
     (ra / 'manifest.webmanifest').write_text(json.dumps({
         'id': '/app/', 'name': TEN, 'short_name': TEN_NGAN, 'description': 'Mỗi ngày thực hành, ghi nhật ký và tự chăm sức khỏe của mình, cùng Thầy Nhơn.', 'lang': 'vi', 'start_url': '/app/', 'scope': '/', 'display': 'standalone',
-        'background_color': '#FAF8F2', 'theme_color': '#FAF8F2', 'categories': ['health', 'lifestyle'],
+        'background_color': '#F7F1E6', 'theme_color': '#F7F1E6', 'categories': ['health', 'lifestyle'],
         'icons': [{'src': '/assets/img/app/icon-an-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/assets/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
                   {'src': '/assets/img/app/icon-an-512-tron.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, ensure_ascii=False), encoding='utf-8')
     print('đã tạo app/ ·', dau)

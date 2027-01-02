@@ -1,0 +1,13 @@
+/* Buổi tối: xanh đêm #233B40, chữ #F4E8D4, nút vàng cát như ánh đèn */
+html{color-scheme:light}html[data-nen=toi]{color-scheme:dark;--nga:#233B40;--giay:#2C474C;--xn:#EAD8B7;--on:#244537;--don:#963D32;--x:#F4E8D4;--x2:#F4E8D4;--v2:#F4E8D4;--vc:#E3C48F;--be:#45493E;--nhat:#34524F;--chu:#F4E8D4;--mo:#D3C8B3;--do:#F0B3A6;--tren-o:#A59C8A;--vien:#F4E8D42E;--phu:#D3C8B3;--focus:#EAD8B7;--vang:#BD9454}
+html[data-nen=toi] .tinh{--m-nen:#233B40;--m-chu:#F4E8D4;--m-nhan:#BD9454}
+html[data-nen=toi] :is(.maqr,.ma-qr){background:#fff}html[data-nen=toi] body{background:#1C3035}
+html[data-nen=toi] .tinh__canh{filter:sepia(.2) saturate(.85) brightness(.62)}
+html[data-nen=toi] :is(.ct,.suaanh) .daidien{color:#F4E8D4}
+html[data-nen=toi] :is(.moitv,.chinh,.trulon a,.thd){background:#1C3035;color:#F4E8D4}html[data-nen=toi] .thd p{color:#FFFCF6}
+html[data-nen=toi] .nut--do,html[data-nen=toi] .quan .hoi.do{color:#fff}
+html[data-nen=toi] :is(.luoi .nay,.tuan7 .nay a){background:#EAD8B7;color:#244537}html[data-nen=toi] :is(.luoi .nay,.tuan7 .nay) :is(b,em,small){color:#244537}
+html[data-nen=toi] :is(.tab--2,.tuy__o,.tabb) :is(:checked+span,[aria-pressed=true],[aria-selected=true]){background:#EAD8B7;color:#244537}
+html[data-nen=toi] .vetinh .nv{color:#244537}
+html[data-nen=toi] u.c-ngay{background:#DFE5D8}html[data-nen=toi] u.c-toi{background:#B9BEEA}html[data-nen=toi] .nay u.c-sang{background:#855B26}html[data-nen=toi] .nay u.c-ngay{background:#244537}html[data-nen=toi] .nay u.c-toi{background:#625B9A}
+html[data-nen=toi] .sao5 label{color:#A59C8A}html[data-nen=toi] .sao5 label.co{color:#E3C48F}
