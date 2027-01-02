@@ -2,8 +2,9 @@
 // window.SKTT_VE(canvas, d) với d lấy từ máy chủ (worker/the.js, choVe). Không tự nghĩ ra dữ liệu ở đây.
 (function () {
   const A = '/assets/the/', W = 1600, H = 1000, NGA = '#FFF5DF', VANG = '#D6AF68', NHAT = '#E6CD98';
-  const MAU = { YOGA: { nen: 'nen-yoga', hoc: 'Học viên Yoga trị liệu', chim: 'yoga' }, COMMUNITY: { nen: 'nen-cong-dong', chim: 'cong-dong' } };   // thêm màu khi Thầy Nhơn duyệt
-  const TEN = { STUDENT: 'THẺ HỌC VIÊN', COMMUNITY: 'THẺ THÀNH VIÊN', COMPANION: 'THẺ ĐỒNG HÀNH', COACH: 'THẺ HUẤN LUYỆN VIÊN' };
+  const MAU = { YOGA: { nen: 'nen-yoga', hoc: 'Học viên Yoga trị liệu', chim: 'yoga' }, COMMUNITY: { nen: 'nen-cong-dong', chim: 'cong-dong' },
+    YHCT: { nen: 'nen-yhct', hoc: 'Học viên chăm sóc sức khỏe', chim: 'yhct' }, COACH: { nen: 'nen-giang-vien', chim: 'giang-vien' } };   // hai màu dòng này chờ Thầy Nhơn duyệt, máy chủ chưa cho cấp (THE_MO)
+  const TEN = { STUDENT: 'THẺ HỌC VIÊN', COMMUNITY: 'THẺ THÀNH VIÊN', COMPANION: 'THẺ ĐỒNG HÀNH', COACH: 'THẺ GIẢNG VIÊN' };
   const nho = new Map(), hinh = (u) => { if (!nho.has(u)) nho.set(u, new Promise((ok, hong) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { nho.delete(u); hong(new Error('Chưa tải được hình thẻ.')); }; i.src = u; })); return nho.get(u); };
   const P = '"Playfair The",Georgia,serif', L = '"Lora The",Georgia,serif', I = '"Inter The",system-ui,sans-serif';
   const phong = () => Promise.all([`700 90px ${P}`, `700 80px ${L}`, `400 40px ${I}`, `700 50px ${I}`].flatMap((f) => ['Ẻ', 'H'].map((c) => document.fonts.load(f, c))));
@@ -28,6 +29,19 @@
       p('M-27 -14C-22 10 -24 26 -28 42M27 -14C22 10 24 26 28 42M-30 -6C-38 14 -48 28 -66 42M30 -6C38 14 48 28 66 42');
       p('M-28 42C-58 38 -92 44 -98 58C-96 72 -40 74 4 60M28 42C58 38 92 44 98 58C96 72 40 74 -4 60M-34 69C-14 78 14 78 34 69');
       p('M-112 92C-70 84 -36 88 0 92C36 88 70 84 112 92');
+    },
+    // lá dược liệu và đường nối huyệt
+    yhct(g) {
+      g.beginPath(); g.arc(0, -10, 205, 0, 7); g.stroke(); g.lineWidth = 3.2; g.stroke(new Path2D('M0 176C-6 90 6 10 0 -150'));
+      for (const [y, d] of [[120, 92], [66, 104], [12, 98], [-42, 80], [-94, 56]]) for (const k of [-1, 1]) { g.stroke(new Path2D(`M0 ${y}C${k * d * .25} ${y - 46} ${k * d * .8} ${y - 58} ${k * d} ${y - 50}C${k * d * .86} ${y - 12} ${k * d * .4} ${y + 8} 0 ${y}M0 ${y}L${k * d * .74} ${y - 36}`)); }
+      g.stroke(new Path2D('M0 -150C-18 -172 -12 -192 0 -206C12 -192 18 -172 0 -150')); const h = [[-150, 92], [-176, 20], [-158, -58], [-104, -128], [104, -128], [158, -58], [176, 20], [150, 92]];
+      g.lineWidth = 2; g.setLineDash([5, 9]); for (const a of [h.slice(0, 4), h.slice(4)]) { g.beginPath(); a.forEach((q) => g.lineTo(...q)); g.stroke(); } g.setLineDash([]); for (const q of h) { g.beginPath(); g.arc(...q, 7, 0, 7); g.stroke(); }
+    },
+    // đóa sen cách điệu trong vòng tròn dẫn dắt
+    'giang-vien'(g) {
+      for (const r of [150, 180, 210]) { g.beginPath(); g.arc(0, -10, r, 0, 7); g.stroke(); } g.lineWidth = 3.2;
+      const c = (q, d, w) => { g.save(); g.translate(0, 62); g.rotate(q); g.stroke(new Path2D(`M0 0C${-w} ${-d * .35} ${-w * .8} ${-d * .75} 0 ${-d}C${w * .8} ${-d * .75} ${w} ${-d * .35} 0 0`)); g.restore(); };
+      c(0, 150, 44); for (const k of [-1, 1]) { c(k * .42, 142, 40); c(k * .84, 128, 36); c(k * 1.24, 112, 28); } g.stroke(new Path2D('M-96 84C-50 100 50 100 96 84M-62 106C-28 116 28 116 62 106'));
     },
     // vòng tròn kết nối và mầm lá
     'cong-dong'(g) {
@@ -67,10 +81,10 @@
     let c = dong(g, TEN[d.kind], 850, 118, 60, '700', P).c; g.font = `700 ${c}px ${P}`; const mt = g.createLinearGradient(0, 120, 0, 226); mt.addColorStop(0, '#FFF6DC'); mt.addColorStop(1, '#FBE3B2'); g.textAlign = 'center'; chu(g, TEN[d.kind], 812, 216, g.font, mt); g.textAlign = 'left';
     g.fillStyle = VANG; g.globalAlpha = .7; g.fillRect(98, 295, 834, 2); g.globalAlpha = 1;
     const t = dong(g, hoa(d.name), 840, 88, 62, '700', L), y0 = t.ds.length > 1 ? 388 : 428; t.ds.forEach((s, i) => chu(g, s, 98, y0 + i * t.c * 1.2, `700 ${t.c}px ${L}`, NGA));
-    const y1 = t.ds.length > 1 ? y0 + t.c * 1.2 + 60 : 498; chu(g, hoa(hv ? m.hoc : 'Thành viên cộng đồng'), 98, y1, `400 40px ${I}`, NHAT, 2);
+    const y1 = t.ds.length > 1 ? y0 + t.c * 1.2 + 60 : 498; chu(g, hoa(hv ? m.hoc : d.kind === 'COACH' ? 'Giảng viên Học viện' : 'Thành viên cộng đồng'), 98, y1, `400 40px ${I}`, NHAT, 2);
     const nh = d.tt === 'REVOKED' ? ['ĐÃ THU HỒI', '#8E2F24'] : d.tt === 'EXPIRED' ? ['ĐÃ HẾT HẠN', '#8A5A12'] : d.tt === 'INVALID' ? ['KHÔNG XÁC THỰC ĐƯỢC', '#8E2F24'] : d.mau ? ['MẪU – KHÔNG CÓ GIÁ TRỊ XÁC THỰC', '#8E2F24'] : null; if (nh) { const w = nhan(g, nh[0], 98, 544, nh[1], '#FFF5DF'); if (d.mau && d.tt !== 'VALID') nhan(g, 'THẺ MẪU', 98 + w + 14, 544, '#8E2F24', '#FFF5DF'); }
     g.fillStyle = '#FBE3B2'; g.fillRect(98, 633, 130, 4);
-    chu(g, hv ? 'Chương trình đào tạo' : 'Cộng đồng', 98, 692, `400 39px ${I}`, NHAT);
+    chu(g, hv ? 'Chương trình đào tạo' : d.kind === 'COACH' ? 'Học viện' : 'Cộng đồng', 98, 692, `400 39px ${I}`, NHAT);
     const k = dong(g, hoa(hv ? d.programName : 'Sức khỏe Tỉnh thức Việt'), 780, 52, 36, '700', I); k.ds.forEach((s, i) => chu(g, s, 98, (k.ds.length > 1 ? 738 : 764) + i * k.c * 1.18, `700 ${k.c}px ${I}`, NGA));
     const tg = hv ? (d.graduation === 'GRADUATED' ? `Thời gian: ${thang(d.startedOn)} – ${thang(d.completedOn)}` : `Bắt đầu: ${thang(d.startedOn)}`) : d.validUntil ? `Hiệu lực: ${thang(d.startedOn)} – ${thang(d.validUntil)}` : `Tham gia từ: ${thang(d.startedOn)}`;
     chu(g, tg, 98, 830, `400 37px ${I}`, NHAT); chu(g, `Mã thẻ: ${d.cardId}`, 98, 894, `400 33px ${I}`, NHAT, 1);
