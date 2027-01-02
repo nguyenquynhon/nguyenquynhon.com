@@ -6233,3 +6233,8 @@ body:has(.tta) .vet{display:none}
 @media(min-width:1000px) and (min-height:560px) and (min-aspect-ratio:5/4){.vuon .vuon__app{border-radius:22px}.vuon__app img{width:96px;height:96px}.vuon__app b{font-size:25px!important;line-height:1.25!important}}
 /* Quản trị · soạn tài liệu chuyên sâu của app (02/01/2027) */
 .qt-hoc__o{display:grid;gap:12px;max-width:760px;margin:12px 0 22px;padding:16px;border:1px solid var(--soi-vang);border-radius:14px}.qt-hoc__o .qt-dl__o{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin:0}.qt-hoc{margin-top:14px}.qt-hoc__o textarea{padding:12px;border-radius:10px;border:1px solid var(--soi-vang);background:rgba(7,16,17,.5);color:var(--chu);font:inherit;font-size:16px;line-height:1.55;width:100%;box-sizing:border-box}.qt-hoc__mo{display:flex;align-items:center;gap:8px}.qt-hoc__mo input{width:22px;height:22px}.qt-hoc summary{padding:10px 0;cursor:pointer}.qt-hoc select{width:100%}
+
+/* Trang quản trị: dòng báo phải luôn hiện khi có chữ (trước 02/01/2027 bị ẩn nên gõ sai mật khẩu không thấy gì) */
+.qt .thong-bao:not(:empty){display:block;color:#F6DFA6;font-size:17px;line-height:1.5}
+.form .qt__xem-mk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer}
+.form .qt__xem-mk input{width:22px;height:22px;min-height:0;margin:0;padding:0;flex:none;accent-color:#E1B65B}
