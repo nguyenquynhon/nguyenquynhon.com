@@ -4702,7 +4702,7 @@ quan_tri = f'''
     <p class="thong-bao" role="status"></p>
   </form>
   <div class="qt__thanh" data-qt-thanh hidden><span>Xin chào <b data-qt-ten></b></span>
-    <span class="qt__tab" role="tablist"><button type="button" role="tab" data-qt-tab="dl" hidden>Đặt lịch</button><button type="button" role="tab" data-qt-tab="app" hidden>App</button><button type="button" role="tab" data-qt-tab="cd">Cộng đồng</button><button type="button" role="tab" data-qt-tab="pl">Pháp Lành</button><button type="button" role="tab" data-qt-tab="as" hidden>84 Asana</button></span>
+    <span class="qt__tab" role="tablist"><button type="button" role="tab" data-qt-tab="dl" hidden>Đặt lịch</button><button type="button" role="tab" data-qt-tab="app" hidden>App</button><button type="button" role="tab" data-qt-tab="the" hidden>Thẻ</button><button type="button" role="tab" data-qt-tab="cd">Cộng đồng</button><button type="button" role="tab" data-qt-tab="pl">Pháp Lành</button><button type="button" role="tab" data-qt-tab="as" hidden>84 Asana</button></span>
     <button class="nut vien" type="button" data-qt-thoat>Đăng xuất</button></div>
   <div data-qt-chinh hidden>
     <section class="the qt__hoc" data-qt-le hidden></section>
@@ -4714,6 +4714,7 @@ quan_tri = f'''
   <div data-as-qt hidden></div>
   <div data-dl-qt hidden></div>
   <div data-app-qt hidden></div>
+  <div data-the-qt class="qt-the" hidden></div>
   <form class="form the qt__sua" data-qt-sua hidden>
     <h2 data-qt-sua-tieu-de>Bài mới</h2>
     <div class="hai">
@@ -4746,6 +4747,8 @@ quan_tri = f'''
 <script src="assets/quan-tri-asana.js" defer></script>
 <script src="assets/quan-tri-dl.js" defer></script>
 <script src="assets/quan-tri-app.js" defer></script>
+<link rel="stylesheet" href="assets/the/the.css?v=1"><script src="assets/the/qrcode.js?v=1" defer></script><script src="assets/the/the-sktt.js?v=1" defer></script>
+<script src="assets/quan-tri-the.js?v=1" defer></script>
 <p class="giua nho"><a href="pe/soan.html">Soạn bài thực hành (Practice Engine) →</a> · <a href="quan-tri-ngan-hang.html">Ngân hàng đề, duyệt câu hỏi ôn tập →</a></p>
 '''
 
@@ -9626,7 +9629,7 @@ PE_SO_TAY_HTML = f'''
   <nav class="pe-tab" aria-label="Các phần của sổ tay" data-pe-tabs>
     <a href="#so-tay-nhanh" data-pe-tab="so-tay-nhanh">Hôm nay</a><a href="#tien-trinh" data-pe-tab="tien-trinh">Tiến trình</a><a href="#nhat-ky" data-pe-tab="nhat-ky">Nhật ký</a>
     <a href="#thu-thach" data-pe-tab="thu-thach">Thử thách</a><a href="#nhac-nho" data-pe-tab="nhac-nho">Nhắc nhở</a>
-    <a href="#bai-da-luu" data-pe-tab="bai-da-luu">Bài đã lưu</a><a href="#du-lieu" data-pe-tab="du-lieu">Dữ liệu</a><a href="#tai-khoan" data-pe-tab="tai-khoan">Tài khoản</a></nav>
+    <a href="#bai-da-luu" data-pe-tab="bai-da-luu">Bài đã lưu</a><a href="#du-lieu" data-pe-tab="du-lieu">Dữ liệu</a><a href="#tai-khoan" data-pe-tab="tai-khoan">Tài khoản</a><a href="/the/">Thẻ của tôi</a></nav>
   <section class="pe-panel" id="so-tay-nhanh" data-pe-panel><h2>Ghi chép sau mỗi lần tập</h2><div data-so-tay-nhanh><p class="pe-ghi">Đang mở…</p></div></section>
   <section class="pe-panel" id="tien-trinh" data-pe-panel><h2>Tiến trình</h2><div data-pe="progress" data-pe-tat-ca></div></section>
   <section class="pe-panel" id="nhat-ky" data-pe-panel><h2>Nhật ký</h2><div data-pe="journal" data-pe-tat-ca></div></section>
@@ -9735,6 +9738,13 @@ QRT_MUC = [
         'Câu hỏi bạn gửi trong app được lưu để Thầy Nhơn trả lời. Ô "Báo cho tôi khi có buổi chia sẻ" là tùy chọn, bỏ được trong Hồ sơ của tôi.',
         'Khi bạn giải mã theo thần số học, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ để tính. Xem cho người khác thì kết quả không lưu lại. Góp ý cho app chỉ được gửi khi bạn tự dán và gửi qua Zalo.',
         'Trong Hồ sơ của tôi, bạn tải được một bản nhật ký, xóa hết nhật ký cùng kết quả giải mã, hoặc xóa cả tài khoản. Xóa tài khoản thì mọi thông tin trên cũng được xóa, kể cả thông tin đã nhớ cho Đặt lịch.']),
+    ('Khi bạn có thẻ do Học viện cấp', [
+        'Thẻ thành viên và thẻ học viên do Thầy Nhơn cấp cho từng tài khoản. Web lưu họ tên in trên thẻ, loại thẻ, khóa học, ngày bắt đầu, ngày hoàn thành, hạn hiệu lực (nếu có), số thẻ, lịch sử thay đổi và ảnh bạn chọn đặt lên thẻ. Thẻ không có số điện thoại, ngày sinh, địa chỉ hay thông tin sức khỏe.',
+        ('ul', ['<b>Người quét mã QR</b> luôn thấy thẻ còn hiệu lực hay không, mã thẻ, loại thẻ và nơi cấp. Họ tên, khóa học, thời gian học chỉ hiện khi bạn tự chọn cho xem; ảnh là một lựa chọn riêng. Hai ô này không đánh dấu sẵn, bạn đổi lúc nào trang xác thực đổi theo ngay.',
+                '<b>Hình thẻ bạn gửi đi</b> có in tên và khóa học, nên ai nhận hình thì đọc được.',
+                '<b>Trang quản trị:</b> tài khoản Admin của Thầy Nhơn cấp, sửa, thu hồi thẻ và xem lịch sử.',
+                '<b>Xóa tài khoản</b> thì tên, ảnh và mọi bản ghi của thẻ được xóa, mã QR báo thẻ đã ngừng. Web chỉ giữ lại số thẻ và ngày giờ các lần thay đổi, để số ấy không cấp cho người khác. Xóa nhật ký hay xóa dữ liệu thực hành thì thẻ vẫn còn.']),
+        'Địa chỉ IP của người quét mã chỉ dùng tạm trong bộ nhớ để chặn dò mã hàng loạt, không lưu lại.']),
     (f'Khi bạn dùng trang {LT_TEN_TRANG}', [
         f'Khi bạn bấm giải mã ở trang {LT_TEN_TRANG}, họ tên, pháp danh, ngày sinh và giới tính được gửi về máy chủ của web để tính, rồi trả kết quả ngay. Khi bạn chưa bấm lưu, máy chủ không lưu những thông tin này. Địa chỉ IP được dùng tạm để giới hạn số lần tra liên tiếp. Những điều bạn đánh dấu ở phần câu hỏi ở lại trên máy của bạn, không gửi đi đâu.',
         'Để tải lại trang không bị mất, trình duyệt trên máy bạn tạm giữ những gì bạn đã nhập và đánh dấu. Bấm "Giải mã cho người khác" hoặc đóng hẳn thẻ trang này thì phần tạm giữ được xóa. Ảnh bản đồ được tạo ngay trên máy của bạn, không gửi lên web.',
@@ -9996,6 +10006,8 @@ CN_BAI = ['pe/tho-bung-cham-deu.html', 'pe/dau-vai-gay-gian-co-nhe.html', 'pe/da
 CN_GIU = {'index.html', 'bat-dau.html', 'nen-tang.html', 'nyd-gt.html', CC_TEN, 'chung-nhan.html', GM_TEN, 'cham-soc.html', 'dat-lich.html', 'phap-lanh.html', 'phap-lanh/an-toan.html',
           'sk-san-pham.html', 'dong-hanh.html', 'cd-nhat-ky.html', 'cong-dong/bai.html', YT_TEN, XB_TEN, 'hv-dang-ky.html',
           'quyen-rieng-tu.html', 'tim-kiem.html', 'pe/so-tay.html'} | set(CN_BAI)
+THE_TEN = 'the-cua-toi.html'  # thẻ do Học viện cấp: cần đăng nhập, không đưa lên Google
+CN_GIU.add(THE_TEN); DUONG[THE_TEN], TEN_DUONG['the/'] = 'the/', 'Thẻ của tôi'; NOINDEX_THEM.add(THE_TEN); KHONG_CHI_MUC.add(THE_TEN)
 # Địa chỉ mới cho trang giữ lại (địa chỉ cũ tự chuyển 301)
 CN_DUONG = {CC_TEN: 've-toi/', 'chung-nhan.html': 've-toi/chung-nhan/', GM_TEN: 've-toi/phap-danh/',
             'cham-soc.html': 'cham-soc/', 'sk-cham-soc.html': 'cham-soc/',
@@ -11750,6 +11762,10 @@ KHONG_CHI_MUC.add('404.html')
 CHO_HOAN_THIEN.add('404.html')
 CN_GIU.add('404.html')
 PAGES.append(('bat-dau.html', 'Bắt đầu', '', bat_dau, ''))
+# Thẻ do Học viện cấp (Thầy giao 02/01/2027): trang /the/ cho người đã đăng nhập; phần hiển thị ở assets/the/the-cua-toi.js, gắn được cả vào app
+CN_TIEU_DE[THE_TEN], CN_MO_TA[THE_TEN] = 'Thẻ của tôi', 'Xem, tải và xác thực thẻ thành viên, thẻ học viên do Học viện Sức khỏe Tỉnh thức Việt cấp.'
+PAGES.append((THE_TEN, 'Thẻ của tôi', '', '''<link rel="stylesheet" href="assets/the/the.css?v=1"><section class="muc trang-the"><div class="khung"><h1>Thẻ của tôi</h1><div data-the-cua-toi aria-busy="true"><p>Đang mở…</p></div>
+<noscript><p>Trang này cần bật JavaScript để hiện thẻ.</p></noscript></div></section><script src="assets/the/qrcode.js?v=1" defer></script><script src="assets/the/the-sktt.js?v=1" defer></script><script src="assets/the/the-cua-toi.js?v=1" defer></script>''', ''))
 PAGES.append(('nen-tang.html', 'Nền tảng chuyên môn', '', nen_tang, ''))
 for _i, _x in enumerate(NT_NHANH):
     _kh = f"nt-{_x['k']}.html"

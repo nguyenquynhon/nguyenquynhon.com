@@ -6314,3 +6314,11 @@ body.ivory main .dx-moi__hoa{background:none}
 .tin-noi li:first-child .tin-noi__nut{border-radius:var(--tn-bo);background:var(--tn-tung);color:var(--tn-giay);font-weight:600}
 .tin-noi :is(a,button):focus-visible{outline:2px solid var(--tn-go)}
 @media(hover:hover){.tin-noi li:not(:first-child) .tin-noi__o:hover{background:#EFE9E0}}
+
+/* THẺ DO HỌC VIỆN CẤP (02/01/2027): trang /the/ nền giấy ngà; mục Thẻ trong quản trị. Khung thẻ: assets/the/the.css */
+.trang-the{background:#F7F4EF;min-height:70vh;padding-top:150px!important}body:has(.trang-the) .vet{top:92px}body:has(.trang-the) .vet,body:has(.trang-the) .vet *{color:#4A594F!important}.trang-the h1{max-width:640px;margin:0 auto 20px;font-size:30px;color:#1F4730;text-align:left;text-shadow:none}
+.qt-the h2{margin:0 0 14px}.qt-the__loc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.qt-the__loc .nut{padding:10px 14px;font-size:16px}.qt-the__tim{margin-bottom:16px}
+.qt-the input:not([type=checkbox]),.qt-the select{width:100%;box-sizing:border-box;min-height:48px;padding:8px 12px;border:1px solid var(--soi-vang);border-radius:10px;background:#0b1f1c;color:var(--chu);font:inherit;font-size:17px;color-scheme:dark}
+.qt-the__form{display:grid;gap:12px;max-width:460px;padding-bottom:10px}.qt-the__form .nut{justify-self:start}.qt-the__nhan{display:grid;gap:4px;font-size:16px}.qt-the__nhan[hidden]{display:none}
+.qt-the .qt-dl{list-style:none;margin:0;padding:0;display:grid;gap:14px}.qt-the summary::before{content:"";flex:none;width:8px;height:8px;margin:0 12px 0 3px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}.qt-the details[open]>summary::before{transform:rotate(45deg)}.qt-the summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--vang-2)}.qt-the__hinh{display:block;width:100%;max-width:560px;height:auto;margin:4px 0 14px;border-radius:3.6%/5.8%}
+.qt-the__bao{margin-bottom:16px;padding:12px 16px;border:1px solid var(--vang);border-radius:12px}.qt-the__khoa{margin-top:24px;padding:4px 18px;border:1px solid var(--soi-vang);border-radius:14px}
